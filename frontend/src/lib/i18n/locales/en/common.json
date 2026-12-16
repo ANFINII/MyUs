@@ -1187,8 +1187,15 @@
       "hint": "Up to {{count}} images. JPEG, PNG, GIF or WEBP"
     }
   },
+  "commentSort": {
+    "Popular": "Popular",
+    "Latest": "Newest",
+    "Oldest": "Oldest",
+    "Reply": "Most replies"
+  },
   "comment": {
     "total": "Comments",
+    "sort": "Sort comments",
     "placeholder": "Add a comment",
     "loginRequired": "Log in to comment",
     "submit": "Comment",

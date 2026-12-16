@@ -8,11 +8,11 @@ import { CommentOut, CommentCreateIn } from 'api/schema/media/interaction/commen
 import { LikeMediaIn } from 'api/schema/media/interaction/like'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaUserOut } from 'api/schema/user'
-import { FetchError, MediaPath } from 'utils/constants/enum'
+import { CommentSort, FetchError, MediaPath } from 'utils/constants/enum'
 import { mediaTypeMap } from 'utils/constants/map'
 import { pathMediaName } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
-import { commentTypeNameEnum } from 'utils/functions/media/common'
+import { commentTypeNameEnum, sortComments } from 'utils/functions/media/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
@@ -72,6 +72,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const [isContentView, setIsContentView] = useState<boolean>(false)
   const [isCommentView, setIsCommentView] = useState<boolean>(false)
+  const [commentSort, setCommentSort] = useState<CommentSort>(CommentSort.Latest)
   const [formState, setFormState] = useState<MediaDetailState>(initFormState)
 
   const { isLike, isSubscribe, likeCount, subscriberCount, text, comments, hashtags } = formState
@@ -79,6 +80,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const isSubscribeDisabled = !user.isActive || user.ulid === channel.owner.ulid
   const handleContentView = () => setIsContentView(!isContentView)
   const handleCommentView = () => setIsCommentView(!isCommentView)
+  const handleCommentSort = (e: ChangeEvent<HTMLSelectElement>) => setCommentSort(e.target.value as CommentSort)
   const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
   const handleComment = (e: ChangeEvent<HTMLTextAreaElement>) => setFormState((prev) => ({ ...prev, text: e.target.value }))
   const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
@@ -137,10 +139,10 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
       </section>
 
       <section className={style.comment}>
-        <CommentInput count={comments.length} loading={loading} value={text} onChange={handleComment} onClick={handleMediaComment} />
+        <CommentInput count={comments.length} sort={commentSort} loading={loading} value={text} onChange={handleComment} onClick={handleMediaComment} onSort={handleCommentSort} />
         <View isView={isCommentView} onView={handleCommentView} gap="6" content={isCommentView ? t('action.collapse') : t('action.expand')}>
           <VStack gap="10" className={cx(style.comment_aria, isCommentView && style.active)}>
-            {comments.map((comment) => (
+            {sortComments(comments, commentSort).map((comment) => (
               <CommentContent key={comment.ulid} comment={comment} setFormState={setFormState} />
             ))}
           </VStack>

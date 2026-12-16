@@ -1,10 +1,12 @@
 import { TFunction } from 'i18next'
 import { getLocale } from 'lib/i18n'
 import { HomeOut } from 'api/schema/media'
+import { CommentOut } from 'api/schema/media/interaction/comment'
 import { RelationItemOut } from 'api/schema/media/metadata/relation'
-import { CommentType, MediaType } from 'utils/constants/enum'
+import { CommentSort, CommentType, MediaType } from 'utils/constants/enum'
 import { mediaPathMap, pageTitleMap } from 'utils/constants/map'
 import { assertUnexpected } from 'utils/functions/common'
+import { toDate } from 'utils/functions/datetime'
 
 export const SKIP_SECONDS = 10
 
@@ -33,6 +35,22 @@ export const saveVolume = (volume: number): void => {
 }
 
 export const gainVolume = (volume: number, gain: number): number => volume * Math.pow(10, gain / 20)
+
+export const sortComments = (comments: CommentOut[], sort: CommentSort): CommentOut[] => {
+  const time = (comment: CommentOut) => toDate(comment.createdAt).getTime()
+  switch (sort) {
+    case CommentSort.Popular:
+      return [...comments].sort((a, b) => b.likeCount - a.likeCount || time(b) - time(a))
+    case CommentSort.Latest:
+      return [...comments].sort((a, b) => time(b) - time(a))
+    case CommentSort.Oldest:
+      return [...comments].sort((a, b) => time(a) - time(b))
+    case CommentSort.Reply:
+      return [...comments].sort((a, b) => b.replys.length - a.replys.length || time(b) - time(a))
+    default:
+      return assertUnexpected(sort)
+  }
+}
 
 export const commentTypeNameEnum = (typeName: string): CommentType => {
   switch (typeName) {
