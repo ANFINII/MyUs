@@ -103,7 +103,7 @@ export default function AiPanel(props: Props): React.JSX.Element {
               {t('textEditor.ai.scopeSelection')}
             </button>
             <span className={style.space} />
-            <Button size="s" color="purple" name={t(isAsking ? 'message.ai.asking' : aiBlogEdits.length > 0 ? 'textEditor.ai.retry' : 'textEditor.ai.proofread')} disabled={isAsking} onClick={handleProofread} />
+            <Button size="s" color="purple" name={t(aiBlogEdits.length > 0 ? 'textEditor.ai.retry' : 'textEditor.ai.proofread')} loading={isAsking} onClick={handleProofread} />
           </div>
           {aiBlogEdits.length > 0 && (
             <div className={style.filters}>
@@ -133,25 +133,17 @@ export default function AiPanel(props: Props): React.JSX.Element {
                 {edit.after !== '' && <span className={style.after}>{edit.after}</span>}
               </button>
               <div className={style.actions}>
-                <button type="button" className={style.line} onClick={() => handleAiBlogEditRemove(index)}>
-                  {t('textEditor.ai.ignore')}
-                </button>
+                <Button name={t('textEditor.ai.ignore')} size="s" onClick={() => handleAiBlogEditRemove(index)} />
                 {edit.kind !== AiBlogEditKind.Structure && (
-                  <button type="button" className={style.solid} onClick={() => handleApply(edit, index)}>
-                    {t('textEditor.ai.apply')}
-                  </button>
+                  <Button name={t('textEditor.ai.apply')} color="purple" size="s" onClick={() => handleApply(edit, index)} />
                 )}
               </div>
             </div>
           ))}
           {applicableEdits.length > 0 && (
             <div className={style.actions}>
-              <button type="button" className={style.line} onClick={handleAiBlogEditClear}>
-                {t('textEditor.ai.ignoreAll')}
-              </button>
-              <button type="button" className={style.solid} onClick={handleApplyAll}>
-                {t('textEditor.ai.applyAll')}
-              </button>
+              <Button name={t('textEditor.ai.ignoreAll')} size="s" onClick={handleAiBlogEditClear} />
+              <Button name={t('textEditor.ai.applyAll')} color="purple" size="s" onClick={handleApplyAll} />
             </div>
           )}
           <p className={style.note}>{aiBlogProvider ? t('textEditor.ai.noteDone', { provider: aiBlogProvider }) : t('textEditor.ai.note')}</p>

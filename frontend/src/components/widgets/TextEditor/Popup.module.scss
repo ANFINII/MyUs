@@ -27,26 +27,6 @@
     color: rgb(100, 100, 100);
   }
 
-  .submit {
-    height: 30px;
-    padding: 0 12px;
-    font-size: 12px;
-    font-weight: 600;
-    color: rgb(255, 255, 255);
-    border: none;
-    border-radius: 6px;
-    background: rgb(40, 130, 255);
-    cursor: pointer;
-
-    &:hover {
-      background: rgb(30, 120, 240);
-    }
-
-    &:active {
-      background: rgb(20, 110, 220);
-    }
-  }
-
   .cancel {
     margin-left: auto;
   }

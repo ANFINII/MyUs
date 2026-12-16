@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import Button from 'components/parts/Button'
 import ButtonClose from 'components/parts/Button/Close'
 import style from '../Popup.module.scss'
 
@@ -34,9 +35,7 @@ export default function LinkInput(props: Props): React.JSX.Element {
   return (
     <div className={style.popup}>
       <input ref={inputRef} type="url" className={style.field} placeholder={t('textEditor.urlPlaceholder')} autoFocus onKeyDown={handleKeyDown} />
-      <button type="button" className={style.submit} onClick={handleSubmit}>
-        {t('textEditor.insert')}
-      </button>
+      <Button name={t('textEditor.insert')} color="blue" size="s" onClick={handleSubmit} />
       <ButtonClose title={t('action.close')} size="l" className={style.cancel} onClick={onCancel} />
     </div>
   )
