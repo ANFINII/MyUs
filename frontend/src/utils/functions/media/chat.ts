@@ -95,7 +95,7 @@ export const bottomSpace = (element: HTMLElement): number => {
 
 export const messageElementId = (ulid: string): string => `message_${ulid}`
 
-const MESSAGE_LINK_MAX = 5
+export const MESSAGE_LINK_MAX = 5
 const MESSAGE_LINK_PATTERN = /\/media\/chat\/[^/]+\/(?:message|thread\/[^/]+)\/([^/]+)$/
 
 export const messageLinkUlid = (href: string): string => {

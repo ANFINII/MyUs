@@ -18,6 +18,7 @@ from myus.utils.functions.crypto import decrypt_secret
 from myus.utils.functions.map import ai_design_kind, ai_design_mood, ai_model
 from ..analytics.core import get_analytics, get_analytics_compare, get_media_analytics
 from ..analytics.dto import AnalyticsAiDTO, AnalyticsAiHistoryCreateDTO
+from ..media.interaction.message.core import get_message_links
 from ..media.interaction.message.dto import MessageAiDTO
 from ..media.main.blog.dto import BlogAiDesignDTO, BlogAiEditDTO, BlogAiFixDTO, BlogAiFormatDTO, BlogAiProofreadDTO
 from ..payment.membership.convert import get_chat_joinable_data
@@ -93,7 +94,7 @@ BLOG_AI_COLOR_PATTERN = re.compile(r"rgb\(\d+, \d+, \d+\)")
 
 
 @Result.shield_exception()
-def ask_chat_ai(user_id: int, chat_ulid: str, question: str) -> Result[MessageAiDTO, WriteError]:
+def ask_chat_ai(user_id: int, chat_ulid: str, question: str, message_ulids: list[str]) -> Result[MessageAiDTO, WriteError]:
     ai_ret = get_ai_data(user_id)
     if ai_ret.is_err:
         return Result.err(ai_ret.err_value)
@@ -139,8 +140,14 @@ def ask_chat_ai(user_id: int, chat_ulid: str, question: str) -> Result[MessageAi
         return Result.err(author_map_ret.err_value)
 
     author_map = author_map_ret.ok_value
+    links_ret = get_message_links(user_id, message_ulids)
+    if links_ret.is_err:
+        return Result.err(links_ret.err_value)
+
+    links = links_ret.ok_value
     chat = chats[0]
     lines = [f"{author_map[m.author_id].nickname}: {html_text(remove_ai_heads(m.text))}" for m in messages if m.author_id in author_map]
+    link_lines = [f"{m.chat_title} / {m.author.nickname}: {html_text(remove_ai_heads(m.text))}" for m in links if m.is_joinable]
     prompt = "\n".join([
         "<chat>",
         f"タイトル: {chat.title}",
@@ -149,6 +156,7 @@ def ask_chat_ai(user_id: int, chat_ulid: str, question: str) -> Result[MessageAi
         "メッセージ:",
         *lines,
         "</chat>",
+        *(["", "<linked_messages>", *link_lines, "</linked_messages>"] if link_lines else []),
         "",
         f"質問: {question}",
     ])

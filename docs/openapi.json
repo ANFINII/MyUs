@@ -3955,7 +3955,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AnalyticsAiIn"
+                "$ref": "#/components/schemas/AnalyticsIn"
               }
             }
           },
@@ -4008,21 +4008,6 @@
               "type": "integer"
             },
             "required": true
-          },
-          {
-            "in": "query",
-            "name": "provider",
-            "schema": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/AiProvider"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "required": false
           }
         ],
         "responses": {
@@ -4106,7 +4091,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AnalyticsCompareAiIn"
+                "$ref": "#/components/schemas/AnalyticsCompareIn"
               }
             }
           },
@@ -15920,84 +15905,6 @@
         "title": "AnalyticsAiOut",
         "type": "object"
       },
-      "AnalyticsAiIn": {
-        "properties": {
-          "period": {
-            "$ref": "#/components/schemas/AnalyticsPeriod"
-          },
-          "media_type": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/MediaType"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "counted_from": {
-            "anyOf": [
-              {
-                "format": "date",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Counted From"
-          },
-          "counted_to": {
-            "anyOf": [
-              {
-                "format": "date",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Counted To"
-          },
-          "provider": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AiProvider"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "period"
-        ],
-        "title": "AnalyticsAiIn",
-        "type": "object"
-      },
-      "AnalyticsCompareAiIn": {
-        "properties": {
-          "metric": {
-            "$ref": "#/components/schemas/AnalyticsCompareMetric"
-          },
-          "provider": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AiProvider"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "metric"
-        ],
-        "title": "AnalyticsCompareAiIn",
-        "type": "object"
-      },
       "UserProfileOut": {
         "properties": {
           "avatar": {
@@ -17666,21 +17573,10 @@
             "minLength": 1,
             "title": "Html",
             "type": "string"
-          },
-          "provider": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AiProvider"
-              },
-              {
-                "type": "null"
-              }
-            ]
           }
         },
         "required": [
-          "html",
-          "provider"
+          "html"
         ],
         "title": "BlogAiProofreadIn",
         "type": "object"
@@ -17745,23 +17641,12 @@
           "is_text_keep": {
             "title": "Is Text Keep",
             "type": "boolean"
-          },
-          "provider": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AiProvider"
-              },
-              {
-                "type": "null"
-              }
-            ]
           }
         },
         "required": [
           "html",
           "kinds",
-          "is_text_keep",
-          "provider"
+          "is_text_keep"
         ],
         "title": "BlogAiFormatIn",
         "type": "object"
@@ -17886,22 +17771,11 @@
             "minLength": 1,
             "title": "Instruction",
             "type": "string"
-          },
-          "provider": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AiProvider"
-              },
-              {
-                "type": "null"
-              }
-            ]
           }
         },
         "required": [
           "html",
-          "instruction",
-          "provider"
+          "instruction"
         ],
         "title": "BlogAiFixIn",
         "type": "object"
@@ -20319,21 +20193,19 @@
             "title": "Question",
             "type": "string"
           },
-          "provider": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AiProvider"
-              },
-              {
-                "type": "null"
-              }
-            ]
+          "message_ulids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Message Ulids",
+            "type": "array"
           }
         },
         "required": [
           "chat_ulid",
           "question",
-          "provider"
+          "message_ulids"
         ],
         "title": "MessageAiIn",
         "type": "object"
