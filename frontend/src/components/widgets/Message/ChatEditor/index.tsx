@@ -256,8 +256,8 @@ export default function ChatEditor(props: Props): React.JSX.Element {
   const handleModal = () => setIsModal(!isModal)
   const handleAi = () => setIsAi(!isAi)
 
-  const handleAiAsk = async (question: string) => {
-    const ai = await askAi(String(router.query.ulid ?? ''), question)
+  const handleAiAsk = async (question: string, messageUlids: string[]) => {
+    const ai = await askAi(String(router.query.ulid ?? ''), question, messageUlids)
     if (!ai) return
     onChange?.(valueRef.current + aiBlockHtml(ai.text, t('message.ai.label'), ai.provider, ai.model))
     setIsAi(false)

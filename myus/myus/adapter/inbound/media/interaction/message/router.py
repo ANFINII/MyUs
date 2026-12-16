@@ -298,7 +298,7 @@ class MessageAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ask_ret = ask_chat_ai(user_id, input.chat_ulid, input.question)
+        ask_ret = ask_chat_ai(user_id, input.chat_ulid, input.question, input.message_ulids)
         if ask_ret.is_err:
             message = ask_ret.err_value.message
             match ask_ret.err_value:

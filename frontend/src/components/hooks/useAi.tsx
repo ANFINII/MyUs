@@ -51,7 +51,7 @@ interface OutProps {
   handleAiKey: (provider: AiProvider, e: ChangeEvent<HTMLInputElement>) => void
   handleAiConnect: (provider: AiProvider) => Promise<void>
   handleAiDisconnect: (provider: AiProvider) => Promise<void>
-  handleAiAsk: (chatUlid: string, question: string) => Promise<MessageAiOut | undefined>
+  handleAiAsk: (chatUlid: string, question: string, messageUlids: string[]) => Promise<MessageAiOut | undefined>
   handleAiAnalytics: (target: AiAnalyticsTarget) => Promise<void>
   handleAiHistorySave: (target: AiAnalyticsTarget) => Promise<void>
   handleAiHistoryDelete: (target: AiAnalyticsTarget, ulid: string) => Promise<void>
@@ -136,9 +136,9 @@ export function useAi(props: Props = {}): OutProps {
     handleToast(t('setting.custom.aiDisconnectDone'), false)
   }
 
-  const handleAiAsk = async (chatUlid: string, question: string): Promise<MessageAiOut | undefined> => {
+  const handleAiAsk = async (chatUlid: string, question: string, messageUlids: string[]): Promise<MessageAiOut | undefined> => {
     handleAsking(true)
-    const ret = await postMessageAi({ chatUlid, question, provider: aiProvider })
+    const ret = await postMessageAi({ chatUlid, question, messageUlids, provider: aiProvider })
     handleAsking(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
