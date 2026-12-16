@@ -36,29 +36,12 @@
     height: 20px;
     background: rgb(200, 200, 200);
   }
-
-  .ai {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    height: 32px;
-    padding: 0 10px;
-    margin-left: 4px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    color: rgb(115, 40, 205);
-    border: none;
-    border-radius: 4px;
-    background: rgb(245, 240, 255);
-    cursor: pointer;
-  }
 }
 
 .popover {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   width: 560px;
   max-width: 100%;
   padding: 12px;
