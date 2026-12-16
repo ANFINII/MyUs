@@ -18,6 +18,7 @@ import Button from 'components/parts/Button'
 import IconAi from 'components/parts/Icon/Ai'
 import IconPoll from 'components/parts/Icon/Poll'
 import HStack from 'components/parts/Stack/Horizontal'
+import ExternalLink from 'components/widgets/Link/External'
 import MediaLink from 'components/widgets/Media/Link'
 import PollCreateModal from 'components/widgets/Modal/PollCreate'
 import Toolbar, { ToolbarConfig } from 'components/widgets/TextEditor/Toolbar'
@@ -194,7 +195,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
       const href = String(mark.attrs.href)
       const from = tr.mapping.map(pos)
       const to = tr.mapping.map(pos + node.nodeSize)
-      if (isAttachLink(href)) {
+      if (isAttachLink(href, node.text)) {
         hrefs.push(href)
         tr.delete(from, to)
       } else if (node.text === href && /^https?:\/\//.test(href)) {
@@ -249,7 +250,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
     [editor],
   )
 
-  const { links, mediaLinks } = useMessageLinks(value)
+  const { links, mediaLinks, externalLinks } = useMessageLinks(value)
 
   const handleLinkRemove = (href: string) => onChange?.(removeMessageLinks(value, [href]))
 
@@ -281,13 +282,16 @@ export default function ChatEditor(props: Props): React.JSX.Element {
             <EditorContent editor={editor} />
           </>
         )}
-        {(links.length > 0 || mediaLinks.length > 0) && (
+        {(links.length > 0 || mediaLinks.length > 0 || externalLinks.length > 0) && (
           <div className={style.links}>
             {links.map((l) => (
               <MessageLink key={l.href} href={l.href} link={l.link} onRemove={() => handleLinkRemove(l.href)} />
             ))}
             {mediaLinks.map((item) => (
               <MediaLink key={item.href} item={item} onRemove={() => handleLinkRemove(item.href)} />
+            ))}
+            {externalLinks.map((item) => (
+              <ExternalLink key={item.href} item={item} onRemove={() => handleLinkRemove(item.href)} />
             ))}
           </div>
         )}

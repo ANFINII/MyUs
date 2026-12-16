@@ -27,6 +27,7 @@ import Link from 'components/parts/Link'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LightBoxOverlay from 'components/widgets/LightBox/Overlay'
+import ExternalLink from 'components/widgets/Link/External'
 import MediaLink from 'components/widgets/Media/Link'
 import PageLink from 'components/widgets/Media/Link/Page'
 import DeleteModal from 'components/widgets/Modal/Delete'
@@ -194,7 +195,9 @@ export default function QuipItem(props: Props): React.JSX.Element {
             )}
             {links.map((link) => (
               <div key={link.item.href} className={style.media}>
-                {link.kind === 'media' ? <MediaLink item={link.item} /> : <PageLink item={link.item} />}
+                {link.kind === 'media' && <MediaLink item={link.item} />}
+                {link.kind === 'page' && <PageLink item={link.item} />}
+                {link.kind === 'external' && <ExternalLink item={link.item} />}
               </div>
             ))}
             {images.length > 0 && (

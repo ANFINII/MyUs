@@ -13,18 +13,19 @@ interface Props {
   thumbnail?: string
   icon?: React.ReactNode
   isMessage?: boolean
+  isExternal?: boolean
   isDisabled?: boolean
   onRemove?: () => void
 }
 
 export default function LinkCard(props: Props): React.JSX.Element {
-  const { href, title, sub, badge, thumbnail, icon, isMessage = false, isDisabled = false, onRemove } = props
+  const { href, title, sub, badge, thumbnail, icon, isMessage = false, isExternal = false, isDisabled = false, onRemove } = props
 
   return (
     <div className={style.wrap}>
-      <Link href={href} className={cx(style.card, isMessage && style.message, isDisabled && style.disabled)}>
+      <Link href={href} isNewTab={isExternal} className={cx(style.card, isMessage && style.message, isDisabled && style.disabled)}>
         {!isMessage && (
-          <span className={cx(style.thumb, !thumbnail && style.none)}>
+          <span className={cx(style.thumb, !thumbnail && style.none, isExternal && style.external)}>
             {thumbnail ? (
               <>
                 <ExImage src={thumbnail} className={style.bg} />

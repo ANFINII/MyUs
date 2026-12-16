@@ -1181,6 +1181,9 @@
     "submit": "コメント",
     "thread": "スレッド {{count}} 件"
   },
+  "link": {
+    "external": "外部サイト"
+  },
   "message": {
     "detail": "詳細",
     "chatList": "チャットの一覧",
