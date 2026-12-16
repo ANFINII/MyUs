@@ -3,13 +3,14 @@ import { useQuery } from '@tanstack/react-query'
 import { getLocale } from 'lib/i18n'
 import { messageLinksQuery } from 'lib/query/options'
 import { MessageLinkOut } from 'api/schema/media/interaction/message'
-import { mediaLinkItemsOf, messageLinkHrefs, messageLinkUlid } from 'utils/functions/media/chat'
-import { MediaLinkItem } from 'utils/functions/media/common'
+import { externalLinkItemsOf, mediaLinkItemsOf, messageLinkHrefs, messageLinkUlid } from 'utils/functions/media/chat'
+import { ExternalLinkItem, MediaLinkItem } from 'utils/functions/media/common'
 import { useRouter } from 'components/hooks/useRouter'
 
 interface OutProps {
   links: { href: string; link: MessageLinkOut }[]
   mediaLinks: MediaLinkItem[]
+  externalLinks: ExternalLinkItem[]
   handleLinkClick: (e: MouseEvent<HTMLElement>) => void
 }
 
@@ -18,6 +19,7 @@ export function useMessageLinks(html: string): OutProps {
 
   const hrefs = useMemo(() => messageLinkHrefs(html), [html])
   const mediaLinks = useMemo(() => mediaLinkItemsOf(html), [html])
+  const externalLinks = useMemo(() => externalLinkItemsOf(html), [html])
   const linkQuery = useQuery(messageLinksQuery(hrefs.map(messageLinkUlid)))
 
   const links = hrefs.flatMap((href) => {
@@ -36,5 +38,5 @@ export function useMessageLinks(html: string): OutProps {
     router.push(`${pathname}${url.search}`)
   }
 
-  return { links, mediaLinks, handleLinkClick }
+  return { links, mediaLinks, externalLinks, handleLinkClick }
 }

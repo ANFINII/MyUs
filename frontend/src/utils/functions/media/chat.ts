@@ -1,6 +1,6 @@
 import { getLocale } from 'lib/i18n'
 import { ChatSound } from 'utils/constants/enum'
-import { MediaLinkItem, mediaLinkItems } from 'utils/functions/media/common'
+import { ExternalLinkItem, MediaLinkItem, mediaLinkItems, parseExternalLink } from 'utils/functions/media/common'
 
 const NAV_WIDTH_KEY = 'chat_nav_width'
 const THREAD_WIDTH_KEY = 'chat_thread_width'
@@ -119,16 +119,20 @@ export const messageLinkHrefs = (html: string): string[] => {
   return [...new Set(hrefs)].slice(0, MESSAGE_LINK_MAX)
 }
 
-const anchorHrefs = (html: string): string[] => {
-  const doc = new DOMParser().parseFromString(html, 'text/html')
-  return Array.from(doc.querySelectorAll('a'), (a) => a.getAttribute('href') ?? '')
+const anchors = (html: string): HTMLAnchorElement[] => Array.from(new DOMParser().parseFromString(html, 'text/html').querySelectorAll('a'))
+
+const anchorHrefs = (html: string): string[] => anchors(html).map((a) => a.getAttribute('href') ?? '')
+
+export const externalLinkItemsOf = (html: string): ExternalLinkItem[] => {
+  const items = anchors(html).flatMap((a) => (a.textContent === a.getAttribute('href') ? (parseExternalLink(a.getAttribute('href') ?? '') ?? []) : []))
+  return items.filter((item, i) => items.findIndex((x) => x.href === item.href) === i).slice(0, 3)
 }
 
 export const mediaLinkItemsOf = (html: string): MediaLinkItem[] => mediaLinkItems(anchorHrefs(html).join(' '))
 
-export const isAttachLink = (href: string): boolean => !!messageLinkUlid(href) || mediaLinkItems(href).length > 0
+export const isAttachLink = (href: string, text?: string): boolean => !!messageLinkUlid(href) || mediaLinkItems(href).length > 0 || (text === href && !!parseExternalLink(href))
 
-export const attachedLinkHrefs = (html: string): string[] => [...messageLinkHrefs(html), ...mediaLinkItemsOf(html).map((item) => item.href)]
+export const attachedLinkHrefs = (html: string): string[] => [...messageLinkHrefs(html), ...mediaLinkItemsOf(html).map((item) => item.href), ...externalLinkItemsOf(html).map((item) => item.href)]
 
 export const removeMessageLinks = (html: string, hrefs: string[]): string => {
   if (hrefs.length === 0) return html

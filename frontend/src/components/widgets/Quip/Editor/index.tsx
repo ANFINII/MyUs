@@ -1,24 +1,29 @@
 import { useCallback } from 'react'
 import Placeholder from '@tiptap/extension-placeholder'
+import { EditorView } from '@tiptap/pm/view'
 import { Editor, EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
+import { MediaType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
-import { MEDIA_LINK_MAX, MediaLinkItem, mediaLinkItems } from 'utils/functions/media/common'
+import { MEDIA_LINK_MAX, MediaLinkItem, mediaLinkItems, parseExternalLink } from 'utils/functions/media/common'
 import MediaLinkNode from './MediaLinkNode'
 import style from './QuipEditor.module.scss'
 
 const ULID_LENGTH = 26
 const URL_PATTERN = /https?:\/\/\S+/g
 
-const toLinkItem = (href: string): MediaLinkItem | undefined => {
+type LinkAttrs = MediaLinkItem & { isExternal: boolean }
+
+const toLinkItem = (href: string): LinkAttrs | undefined => {
   const item = mediaLinkItems(href)[0]
-  return item && item.href === href && item.ulid.length === ULID_LENGTH ? item : undefined
+  if (item && item.href === href && item.ulid.length === ULID_LENGTH) return { ...item, isExternal: false }
+  return parseExternalLink(href) ? { href, mediaType: MediaType.Video, ulid: '', isExternal: true } : undefined
 }
 
 const textToContent = (text: string) => ({
   type: 'doc',
   content: text.split('\n').map((line) => {
-    const parts: { type: string; text?: string; attrs?: MediaLinkItem }[] = []
+    const parts: { type: string; text?: string; attrs?: LinkAttrs }[] = []
     let last = 0
     for (const m of line.matchAll(URL_PATTERN)) {
       const item = toLinkItem(m[0])
@@ -81,6 +86,7 @@ export default function QuipEditor(props: Props): React.JSX.Element {
         for (const m of node.text.matchAll(URL_PATTERN)) {
           const item = toLinkItem(m[0])
           if (!item || count >= MEDIA_LINK_MAX) continue
+          if (item.isExternal && !/\s/.test(node.text[m.index + m[0].length] ?? '')) continue
           const from = tr.mapping.map(pos + m.index)
           tr.replaceWith(from, from + m[0].length, mediaLink.create(item))
           count += 1
@@ -92,10 +98,25 @@ export default function QuipEditor(props: Props): React.JSX.Element {
     [onChange],
   )
 
+  const handlePaste = useCallback((view: EditorView, event: ClipboardEvent) => {
+    const text = event.clipboardData?.getData('text/plain').trim() ?? ''
+    const item = toLinkItem(text)
+    const mediaLink = view.state.schema.nodes.mediaLink
+    if (!item || !mediaLink) return false
+    let count = 0
+    view.state.doc.descendants((node) => {
+      if (node.type.name === 'mediaLink') count += 1
+    })
+    if (count >= MEDIA_LINK_MAX) return false
+    view.dispatch(view.state.tr.replaceSelectionWith(mediaLink.create(item)))
+    return true
+  }, [])
+
   const editor = useEditor({
     extensions: [...baseExtensions, Placeholder.configure({ placeholder, showOnlyWhenEditable: false })],
     content: textToContent(value),
     immediatelyRender: false,
+    editorProps: { handlePaste },
     onUpdate: handleUpdate,
   })
 
