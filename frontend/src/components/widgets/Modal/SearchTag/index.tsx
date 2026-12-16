@@ -62,7 +62,7 @@ export default function SearchTagModal(props: Props): React.JSX.Element {
     <Modal
       open={open}
       onClose={onClose}
-      size="s"
+      size="m"
       title={t('searchTag.title')}
       actions={[
         { name: t('action.save'), color: 'blue', loading, disabled: !isChanged, onClick: handleSave },
