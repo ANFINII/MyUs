@@ -2,7 +2,7 @@ import { Ref } from 'react'
 import cx from 'utils/functions/cx'
 import style from './Horizontal.module.scss'
 
-type StackGap = '0' | '0.5' | '1' | '2' | '2.5' | '3' | '4' | '5' | '6' | '8' | '10' | '12'
+type StackGap = '0' | '0.5' | '1' | '2' | '2.5' | '3' | '4' | '6' | '8' | '10' | '12'
 
 interface Props {
   justify?: 'start' | 'center' | 'end' | 'around' | 'between' | 'evenly'

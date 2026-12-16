@@ -104,7 +104,7 @@ export default function Signup(props: Props): React.JSX.Element {
 
             <VStack gap="4">
               <p>{t('account.signup.gender')}</p>
-              <HStack gap="5">
+              <HStack gap="6">
                 {Object.entries(GenderType).map(([key, value]) => (
                   <Radio key={key} name="gender" label={t(`gender.${value}`)} value={value} checked={value === values.gender} onChange={handleInput} />
                 ))}

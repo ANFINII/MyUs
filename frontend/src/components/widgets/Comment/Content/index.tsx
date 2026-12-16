@@ -104,7 +104,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
       </CommentItem>
 
       {isThreadView && (
-        <VStack gap="5" className={cx(replys.length > 0 && 'mt_10 ml_50')}>
+        <VStack gap="4" className={cx(replys.length > 0 && 'mt_8 ml_50')}>
           {replys.map((reply) => (
             <CommentItem key={reply.ulid} comment={reply} size="s" onUpdate={handleReplyUpdate} onDelete={handleReplyDelete} />
           ))}
