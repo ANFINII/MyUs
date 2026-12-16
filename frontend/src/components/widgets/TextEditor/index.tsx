@@ -7,6 +7,7 @@ import Superscript from '@tiptap/extension-superscript'
 import TextAlign from '@tiptap/extension-text-align'
 import { TextStyle } from '@tiptap/extension-text-style'
 import Underline from '@tiptap/extension-underline'
+import { EditorView } from '@tiptap/pm/view'
 import { EditorContent, Extension, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import cx from 'utils/functions/cx'
@@ -15,6 +16,7 @@ import { useUser } from 'components/hooks/useUser'
 import VStack from 'components/parts/Stack/Vertical'
 import AiPanel from './AiPanel'
 import AiSelect from './AiSelect'
+import LinkCardNode from './LinkCardNode'
 import Toolbar from './Toolbar'
 import style from './TextEditor.module.scss'
 
@@ -90,6 +92,7 @@ const extensions = [
   RoundedImage.configure({ allowBase64: true, resize: { enabled: true, minWidth: 50, alwaysPreserveAspectRatio: true } }),
   Subscript,
   Superscript,
+  LinkCardNode,
 ]
 
 interface Props {
@@ -120,10 +123,19 @@ export default function TextEditor(props: Props): React.JSX.Element {
     onChangeRef.current?.(e.getHTML())
   }, [])
 
+  const handlePaste = useCallback((view: EditorView, event: ClipboardEvent) => {
+    const href = event.clipboardData?.getData('text/plain').trim() ?? ''
+    const linkCard = view.state.schema.nodes.linkCard
+    if (!linkCard || !/^https?:\/\/\S+$/.test(href)) return false
+    view.dispatch(view.state.tr.replaceSelectionWith(linkCard.create({ href })))
+    return true
+  }, [])
+
   const editor = useEditor({
     extensions,
     content: value ?? '',
     immediatelyRender: false,
+    editorProps: { handlePaste },
     onUpdate: handleUpdate,
   })
 

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { addHeadingLinks, decorateCodeBlocks } from 'utils/functions/media/blog'
 import { useRouter } from 'components/hooks/useRouter'
 import Alert from 'components/parts/Alert'
-import FormatHtml from 'components/parts/FormatHtml'
+import FormatHtml from 'components/widgets/FormatHtml'
 import LightBoxOverlay from 'components/widgets/LightBox/Overlay'
 import style from './BlogArticle.module.scss'
 
@@ -40,7 +40,7 @@ export default function BlogArticle(props: Props): React.JSX.Element {
 
   const handleClick = async (e: MouseEvent<HTMLDivElement>) => {
     if (!(e.target instanceof Element)) return
-    if (e.target instanceof HTMLImageElement) {
+    if (e.target instanceof HTMLImageElement && !e.target.closest('a')) {
       setZoomSrc(e.target.src)
       return
     }
