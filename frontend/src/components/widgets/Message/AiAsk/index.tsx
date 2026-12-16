@@ -28,7 +28,7 @@ export default function AiAsk(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const [question, setQuestion] = useState<string>('')
   const [hrefs, setHrefs] = useState<string[]>([])
-  const { links, handleLinkClick } = useMessageLinks(hrefs.map((href) => `<a href="${href}"></a>`).join(''))
+  const { links } = useMessageLinks(hrefs.map((href) => `<a href="${href}"></a>`).join(''))
 
   const isDisabled = isAsking || question.trim() === ''
 
@@ -65,12 +65,9 @@ export default function AiAsk(props: Props): React.JSX.Element {
       <div className={style.editor}>
         <textarea value={question} maxLength={QUESTION_LIMIT} rows={1} disabled={isAsking} className={style.input} onChange={handleQuestion} onKeyDown={handleKeyDown} />
         {links.length > 0 && (
-          <div className={style.links} onClick={handleLinkClick}>
+          <div className={style.links}>
             {links.map((l) => (
-              <div key={l.href} className={style.link}>
-                <MessageLink href={l.href} link={l.link} />
-                <ButtonClose title={t('action.delete')} className={style.link_close} onClick={() => handleLinkRemove(l.href)} />
-              </div>
+              <MessageLink key={l.href} href={l.href} link={l.link} onRemove={() => handleLinkRemove(l.href)} />
             ))}
           </div>
         )}

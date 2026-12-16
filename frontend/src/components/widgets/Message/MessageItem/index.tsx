@@ -20,6 +20,7 @@ import IconCopy from 'components/parts/Icon/Copy'
 import IconEdit from 'components/parts/Icon/Edit'
 import IconSmile from 'components/parts/Icon/Smile'
 import IconTrash from 'components/parts/Icon/Trash'
+import MediaLink from 'components/widgets/Media/Link'
 import DeleteModal from 'components/widgets/Modal/Delete'
 import style from './MessageItem.module.scss'
 import ChatEditor from '../ChatEditor'
@@ -68,14 +69,14 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const [isDeleting, setIsDeleting] = useState<boolean>(false)
   const [isSheet, setIsSheet] = useState<boolean>(false)
   const [editText, setEditText] = useState<string>(message.text)
-  const { links, handleLinkClick } = useMessageLinks(message.text)
+  const { links, mediaLinks, handleLinkClick } = useMessageLinks(message.text)
 
   useClickOutside({ actionRef: pickerRef, triggerRef: pickerTriggerRef, isActive: isPicker, onClick: () => setIsPicker(false) })
 
   const chatUlid = String(router.query.ulid ?? '')
   const linkPath = 'parentUlid' in message ? `/media/chat/${chatUlid}/thread/${message.parentUlid}/${message.ulid}` : `/media/chat/${chatUlid}/message/${message.ulid}`
   const isOwner = message.author.ulid === user.ulid
-  const text = removeMessageLinks(message.text, links.map((l) => l.href))
+  const text = removeMessageLinks(message.text, [...links.map((l) => l.href), ...mediaLinks.map((item) => item.href)])
 
   const isPopupUp = (): boolean => {
     if (!actionRef.current) return false
@@ -196,10 +197,13 @@ export default function MessageItem(props: Props): React.JSX.Element {
             onClose={onPollClose && (() => onPollClose(message.ulid))}
           />
         )}
-        {!isEdit && links.length > 0 && (
-          <div onClick={handleLinkClick}>
+        {!isEdit && (links.length > 0 || mediaLinks.length > 0) && (
+          <div className={style.message_links}>
             {links.map((l) => (
               <MessageLink key={l.href} href={l.href} link={l.link} />
+            ))}
+            {mediaLinks.map((item) => (
+              <MediaLink key={item.href} item={item} />
             ))}
           </div>
         )}

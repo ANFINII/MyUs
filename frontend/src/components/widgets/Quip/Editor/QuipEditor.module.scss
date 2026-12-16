@@ -36,15 +36,8 @@
   }
 
   .link {
-    position: relative;
     display: block;
     max-width: 400px;
     margin: 4px 0;
-
-    .link_close {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-    }
   }
 }
