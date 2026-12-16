@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { getPlaylist, getPlaylistsMe } from 'api/internal/media/collection/playlist'
@@ -7,6 +7,7 @@ import { PlaylistOut } from 'api/schema/media/collection/playlist'
 import { FetchError } from 'utils/constants/enum'
 import { ALL_PLAYLIST } from 'utils/constants/playlist'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
+import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ButtonClose from 'components/parts/Button/Close'
@@ -25,6 +26,7 @@ export default function MiniPlayer(): React.JSX.Element {
   const { user } = useUser()
   const { handleToast } = useToast()
   const { current, playlistUlid, audioRef, isShuffle, repeat, play, next, prev, toggleShuffle, toggleRepeat, close } = useAudioPlayer()
+  const miniPlayerRef = useRef<HTMLDivElement>(null)
   const [isPlaylist, setIsPlaylist] = useState<boolean>(false)
   const [playlists, setPlaylists] = useState<PlaylistOut[]>([])
 
@@ -60,10 +62,12 @@ export default function MiniPlayer(): React.JSX.Element {
     close()
   }
 
+  useClickOutside({ actionRef: miniPlayerRef, triggerRef: miniPlayerRef, isActive: isPlaylist, onClick: () => setIsPlaylist(false) })
+
   if (current === undefined) return <></>
 
   return (
-    <div className={style.mini_player}>
+    <div ref={miniPlayerRef} className={style.mini_player}>
       <ExImage src={current.thumbnail || current.channel.avatar} width="40" height="40" className={style.thumbnail} />
       <div className={style.info}>
         <MiniPlayerTitle key={current.ulid} href={`/media/audio/${current.ulid}`} title={current.title} />
