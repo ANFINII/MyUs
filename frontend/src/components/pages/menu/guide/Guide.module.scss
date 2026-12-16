@@ -317,7 +317,7 @@
   .views {
     display: flex;
     gap: 4px;
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   .view {
@@ -363,7 +363,7 @@
   }
 
   .fact {
-    padding: 10px;
+    padding: 12px;
     text-align: center;
     border: 1px solid rgb(230, 235, 245);
     border-radius: 8px;
@@ -407,8 +407,8 @@
   .nest_label {
     display: flex;
     align-items: baseline;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 8px;
+    margin-bottom: 8px;
 
     b {
       font-size: 14px;
@@ -757,7 +757,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 12px 16px;
       font-size: 14px;
       font-weight: bold;
       list-style: none;
