@@ -7,7 +7,8 @@ import { QuipNoteOut, QuipOut } from 'api/schema/quip'
 import { FetchError, UserpageTab } from 'utils/constants/enum'
 import { QUIP_IMAGE_MAX_HEIGHT, quipTextParts } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
-import { linkItems, removeMediaLinks } from 'utils/functions/media/common'
+import { removeMediaLinks } from 'utils/functions/media/common'
+import { cardHrefs } from 'utils/functions/media/link'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
@@ -27,9 +28,7 @@ import Link from 'components/parts/Link'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LightBoxOverlay from 'components/widgets/LightBox/Overlay'
-import ExternalLink from 'components/widgets/Link/External'
-import MediaLink from 'components/widgets/Media/Link'
-import PageLink from 'components/widgets/Media/Link/Page'
+import LinkEmbed from 'components/widgets/Link/Embed'
 import DeleteModal from 'components/widgets/Modal/Delete'
 import QuipEditModal from 'components/widgets/Modal/QuipEdit'
 import QuipNoteModal from 'components/widgets/Modal/QuipNote'
@@ -66,8 +65,8 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const [editNote, setEditNote] = useState<QuipNoteOut>()
   const [deleteNote, setDeleteNote] = useState<QuipNoteOut>()
 
-  const links = linkItems(text)
-  const bodyText = removeMediaLinks(text, links.map((link) => link.item))
+  const hrefs = cardHrefs(text)
+  const bodyText = removeMediaLinks(text, hrefs.map((href) => ({ href })))
   const imageRows = Array.from({ length: Math.ceil(images.length / 2) }, (_, i) => images.slice(i * 2, i * 2 + 2))
   const isAuthor = author.ulid === user.ulid
 
@@ -193,11 +192,9 @@ export default function QuipItem(props: Props): React.JSX.Element {
                 )}
               </p>
             )}
-            {links.map((link) => (
-              <div key={link.item.href} className={style.media}>
-                {link.kind === 'media' && <MediaLink item={link.item} />}
-                {link.kind === 'page' && <PageLink item={link.item} />}
-                {link.kind === 'external' && <ExternalLink item={link.item} />}
+            {hrefs.map((href) => (
+              <div key={href} className={style.media}>
+                <LinkEmbed href={href} />
               </div>
             ))}
             {images.length > 0 && (

@@ -3,33 +3,30 @@ import Placeholder from '@tiptap/extension-placeholder'
 import { EditorView } from '@tiptap/pm/view'
 import { Editor, EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
-import { MediaType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
-import { MEDIA_LINK_MAX, MediaLinkItem, mediaLinkItems, parseExternalLink } from 'utils/functions/media/common'
-import MediaLinkNode from './MediaLinkNode'
+import { MEDIA_LINK_MAX } from 'utils/functions/media/common'
+import { linkKind } from 'utils/functions/media/link'
+import LinkCardNode from 'components/widgets/Link/Node'
 import style from './QuipEditor.module.scss'
 
-const ULID_LENGTH = 26
 const URL_PATTERN = /https?:\/\/\S+/g
 
-type LinkAttrs = MediaLinkItem & { isExternal: boolean }
+const InlineLinkCardNode = LinkCardNode.extend({ group: 'inline', inline: true })
 
-const toLinkItem = (href: string): LinkAttrs | undefined => {
-  const item = mediaLinkItems(href)[0]
-  if (item && item.href === href && item.ulid.length === ULID_LENGTH) return { ...item, isExternal: false }
-  return parseExternalLink(href) ? { href, mediaType: MediaType.Video, ulid: '', isExternal: true } : undefined
+const isCardHref = (href: string): boolean => {
+  const kind = linkKind(href)
+  return kind === 'media' || kind === 'message' || kind === 'external'
 }
 
 const textToContent = (text: string) => ({
   type: 'doc',
   content: text.split('\n').map((line) => {
-    const parts: { type: string; text?: string; attrs?: LinkAttrs }[] = []
+    const parts: { type: string; text?: string; attrs?: { href: string } }[] = []
     let last = 0
     for (const m of line.matchAll(URL_PATTERN)) {
-      const item = toLinkItem(m[0])
-      if (!item || parts.filter((p) => p.type === 'mediaLink').length >= MEDIA_LINK_MAX) continue
+      if (!isCardHref(m[0]) || parts.filter((p) => p.type === 'linkCard').length >= MEDIA_LINK_MAX) continue
       if (m.index > last) parts.push({ type: 'text', text: line.slice(last, m.index) })
-      parts.push({ type: 'mediaLink', attrs: item })
+      parts.push({ type: 'linkCard', attrs: { href: m[0] } })
       last = m.index + m[0].length
     }
     if (last < line.length) parts.push({ type: 'text', text: line.slice(last) })
@@ -37,7 +34,7 @@ const textToContent = (text: string) => ({
   }),
 })
 
-const editorText = (editor: Editor): string => editor.state.doc.textBetween(0, editor.state.doc.content.size, '\n', (node) => (node.type.name === 'mediaLink' ? String(node.attrs.href) : ''))
+const editorText = (editor: Editor): string => editor.state.doc.textBetween(0, editor.state.doc.content.size, '\n', (node) => (node.type.name === 'linkCard' ? String(node.attrs.href) : ''))
 
 const baseExtensions = [
   StarterKit.configure({
@@ -57,7 +54,7 @@ const baseExtensions = [
     strike: false,
     underline: false,
   }),
-  MediaLinkNode,
+  InlineLinkCardNode,
 ]
 
 interface Props {
@@ -74,21 +71,20 @@ export default function QuipEditor(props: Props): React.JSX.Element {
   const handleUpdate = useCallback(
     ({ editor }: { editor: Editor }) => {
       const { state } = editor
-      const mediaLink = state.schema.nodes.mediaLink
-      if (!mediaLink) return
+      const linkCard = state.schema.nodes.linkCard
+      if (!linkCard) return
       const tr = state.tr
       let count = 0
       state.doc.descendants((node) => {
-        if (node.type.name === 'mediaLink') count += 1
+        if (node.type.name === 'linkCard') count += 1
       })
       state.doc.descendants((node, pos) => {
         if (!node.isText || !node.text) return
         for (const m of node.text.matchAll(URL_PATTERN)) {
-          const item = toLinkItem(m[0])
-          if (!item || count >= MEDIA_LINK_MAX) continue
-          if (item.isExternal && !/\s/.test(node.text[m.index + m[0].length] ?? '')) continue
+          if (!isCardHref(m[0]) || count >= MEDIA_LINK_MAX) continue
+          if (linkKind(m[0]) === 'external' && !/\s/.test(node.text[m.index + m[0].length] ?? '')) continue
           const from = tr.mapping.map(pos + m.index)
-          tr.replaceWith(from, from + m[0].length, mediaLink.create(item))
+          tr.replaceWith(from, from + m[0].length, linkCard.create({ href: m[0] }))
           count += 1
         }
       })
@@ -100,15 +96,14 @@ export default function QuipEditor(props: Props): React.JSX.Element {
 
   const handlePaste = useCallback((view: EditorView, event: ClipboardEvent) => {
     const text = event.clipboardData?.getData('text/plain').trim() ?? ''
-    const item = toLinkItem(text)
-    const mediaLink = view.state.schema.nodes.mediaLink
-    if (!item || !mediaLink) return false
+    const linkCard = view.state.schema.nodes.linkCard
+    if (!isCardHref(text) || !linkCard) return false
     let count = 0
     view.state.doc.descendants((node) => {
-      if (node.type.name === 'mediaLink') count += 1
+      if (node.type.name === 'linkCard') count += 1
     })
     if (count >= MEDIA_LINK_MAX) return false
-    view.dispatch(view.state.tr.replaceSelectionWith(mediaLink.create(item)))
+    view.dispatch(view.state.tr.replaceSelectionWith(linkCard.create({ href: text })))
     return true
   }, [])
 
