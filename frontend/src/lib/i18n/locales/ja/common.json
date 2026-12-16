@@ -1180,7 +1180,9 @@
     "Oldest": "古い順"
   },
   "comment": {
-    "total": "コメント総数",
+    "title": "コメント",
+    "count": "{{count}}件",
+    "more": "さらに表示（残り {{count}} 件）",
     "sort": "コメントの並び替え",
     "placeholder": "コメントを入力",
     "loginRequired": "コメントするにはログインが必要です",

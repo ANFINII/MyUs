@@ -16,6 +16,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import { MediaDetailState } from 'components/widgets/Media/Detail/Left'
 import View from 'components/widgets/View'
+import style from './Content.module.scss'
 import CommentForm from '../Form'
 import CommentItem from '../Item'
 
@@ -89,7 +90,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
   )
 
   return (
-    <div>
+    <div className={style.content}>
       <CommentItem comment={comment} actions={actions} onUpdate={handleUpdate} onDelete={handleDelete}>
         {isReplyView && (
           <HStack gap="4" align="start">

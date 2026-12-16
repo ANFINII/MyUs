@@ -1,0 +1,8 @@
+.content {
+  padding: 16px;
+  border-bottom: 1px solid rgb(240, 240, 240);
+
+  &:last-of-type {
+    border-bottom: 0;
+  }
+}

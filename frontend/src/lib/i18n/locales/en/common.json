@@ -1193,7 +1193,9 @@
     "Oldest": "Oldest"
   },
   "comment": {
-    "total": "Comments",
+    "title": "Comments",
+    "count": "{{count}}",
+    "more": "Show more ({{count}} left)",
     "sort": "Sort comments",
     "placeholder": "Add a comment",
     "loginRequired": "Log in to comment",
