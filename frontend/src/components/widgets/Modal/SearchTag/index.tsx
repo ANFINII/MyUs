@@ -74,19 +74,21 @@ export default function SearchTagModal(props: Props): React.JSX.Element {
         <Button name={t('action.add')} color="blue" onClick={handleAdd} />
       </HStack>
       <div className={style.count}>{t('searchTag.count', { count: items.length, total: editTags.length })}</div>
-      {items.length === 0 ? (
-        <div className={style.empty}>{t('searchTag.empty')}</div>
-      ) : (
-        items.map(({ tag, index }) => (
-          <div key={tag.name} className={cx(style.item, dragIndex === index && style.dragging, dragOverIndex === index && style.drag_over)} {...dragItem(index)}>
-            <span className={style.drag_handle}>
-              <IconGrip size="12" />
-            </span>
-            <span className={style.name}>{tag.name}</span>
-            <ButtonTrash size="m" background="gray" onClick={() => handleDelete(index)} />
-          </div>
-        ))
-      )}
+      <div className={style.list}>
+        {items.length === 0 ? (
+          <div className={style.empty}>{t('searchTag.empty')}</div>
+        ) : (
+          items.map(({ tag, index }) => (
+            <div key={tag.name} className={cx(style.item, dragIndex === index && style.dragging, dragOverIndex === index && style.drag_over)} {...dragItem(index)}>
+              <span className={style.drag_handle}>
+                <IconGrip size="12" />
+              </span>
+              <span className={style.name}>{tag.name}</span>
+              <ButtonTrash size="m" background="gray" onClick={() => handleDelete(index)} />
+            </div>
+          ))
+        )}
+      </div>
     </Modal>
   )
 }

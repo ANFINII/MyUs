@@ -8,6 +8,11 @@
   color: rgb(130, 135, 145);
 }
 
+.list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
 .empty {
   padding: 16px;
   text-align: center;
