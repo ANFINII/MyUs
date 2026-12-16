@@ -237,7 +237,7 @@
   inset: auto 0 0 0;
   display: flex;
   flex-direction: column;
-  padding: 0 10px 4px 10px;
+  padding: 0 12px 4px 12px;
   background: linear-gradient(180deg, rgba(5, 10, 20, 0), rgba(5, 10, 20, 0.8));
   transition: opacity 0.2s;
   z-index: 10;
@@ -349,7 +349,7 @@
   }
 
   .pointer_time {
-    padding: 4px 10px;
+    padding: 4px 12px;
     font-size: 12px;
     font-variant-numeric: tabular-nums;
     border-radius: 6px;
@@ -371,7 +371,7 @@
   &:hover .volume_slider,
   &:focus-within .volume_slider {
     width: 60px;
-    margin: 0 10px 0 4px;
+    margin: 0 12px 0 4px;
   }
 
   .volume_slider {
