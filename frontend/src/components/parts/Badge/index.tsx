@@ -4,6 +4,7 @@ import style from './Badge.module.scss'
 interface Props {
   label: string
   color: 'gray' | 'dark' | 'blue' | 'green' | 'yellow' | 'orange' | 'red' | 'purple'
+  size?: 's' | 'm'
   weight?: 'normal' | 'bold'
   title?: string
   icon?: React.ReactNode
@@ -12,10 +13,10 @@ interface Props {
 }
 
 export default function Badge(props: Props): React.JSX.Element {
-  const { label, color, weight = 'normal', title, icon, className, onClick } = props
+  const { label, color, size = 'm', weight = 'normal', title, icon, className, onClick } = props
 
   return (
-    <span className={cx(style.badge, style[color], weight === 'bold' && style.bold, onClick && style.click, className)} title={title} onClick={onClick}>
+    <span className={cx(style.badge, style[color], size === 's' && style.s, weight === 'bold' && style.bold, onClick && style.click, className)} title={title} onClick={onClick}>
       {icon}
       {label}
     </span>
