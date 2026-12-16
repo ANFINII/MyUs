@@ -1,3 +1,7 @@
 .content {
   padding: 12px 16px;
+
+  &:last-child {
+    padding-bottom: 20px;
+  }
 }
