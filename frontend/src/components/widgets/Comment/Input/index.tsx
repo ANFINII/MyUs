@@ -1,7 +1,6 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CommentSort } from 'utils/constants/enum'
-import cx from 'utils/functions/cx'
 import { useUser } from 'components/hooks/useUser'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
@@ -53,7 +52,7 @@ export default function CommentInput(props: Props): React.JSX.Element {
               <TextareaLine name="text" placeholder={t('comment.loginRequired')} disabled />
             )}
           </HStack>
-          <HStack justify="end" className={cx(style.actions, !!value?.trim() && style.show)}>
+          <HStack justify="end">
             <Button color="blue" size="s" name={t('comment.submit')} disabled={!value?.trim()} loading={loading} onClick={onClick} />
           </HStack>
         </VStack>

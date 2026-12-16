@@ -18,16 +18,4 @@
 
 .form {
   padding: 16px;
-
-  .actions {
-    visibility: hidden;
-
-    &.show {
-      visibility: visible;
-    }
-  }
-
-  &:focus-within .actions {
-    visibility: visible;
-  }
 }
