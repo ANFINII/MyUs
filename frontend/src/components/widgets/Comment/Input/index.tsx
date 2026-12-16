@@ -1,7 +1,6 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CommentSort } from 'utils/constants/enum'
-import cx from 'utils/functions/cx'
 import { useUser } from 'components/hooks/useUser'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
@@ -35,27 +34,29 @@ export default function CommentInput(props: Props): React.JSX.Element {
   }
 
   return (
-    <form method="POST" action="" className={style.form}>
-      <VStack gap="4">
-        <HStack justify="between">
-          <p>
-            {t('comment.total')}
-            <span className="ml_4">{count}</span>
-          </p>
-          <Select size="s" value={sort} aria-label={t('comment.sort')} options={sortOptions} onChange={onSort} />
-        </HStack>
-        <HStack gap="4" align="start">
-          <AvatarLink src={user.avatar} ulid={user.ulid} title={user.nickname} />
-          {user.isActive ? (
-            <TextareaLine name="text" placeholder={t('comment.placeholder')} value={value} onChange={onChange} onSubmit={handleSubmit} />
-          ) : (
-            <TextareaLine name="text" placeholder={t('comment.loginRequired')} disabled />
-          )}
-        </HStack>
-        <HStack justify="end" className={cx(style.actions, !!value?.trim() && style.show)}>
-          <Button color="blue" size="s" name={t('comment.submit')} disabled={!value?.trim()} loading={loading} onClick={onClick} />
-        </HStack>
-      </VStack>
-    </form>
+    <>
+      <div className={style.head}>
+        <h3>
+          {t('comment.title')}
+          <span>{t('comment.count', { count })}</span>
+        </h3>
+        <Select value={sort} aria-label={t('comment.sort')} options={sortOptions} onChange={onSort} />
+      </div>
+      <form method="POST" action="" className={style.form}>
+        <VStack gap="4">
+          <HStack gap="4" align="start">
+            <AvatarLink src={user.avatar} ulid={user.ulid} title={user.nickname} />
+            {user.isActive ? (
+              <TextareaLine name="text" placeholder={t('comment.placeholder')} value={value} onChange={onChange} onSubmit={handleSubmit} />
+            ) : (
+              <TextareaLine name="text" placeholder={t('comment.loginRequired')} disabled />
+            )}
+          </HStack>
+          <HStack justify="end">
+            <Button color="blue" size="s" name={t('comment.submit')} disabled={!value?.trim()} loading={loading} onClick={onClick} />
+          </HStack>
+        </VStack>
+      </form>
+    </>
   )
 }

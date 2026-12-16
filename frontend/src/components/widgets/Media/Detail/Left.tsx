@@ -11,18 +11,18 @@ import { MediaUserOut } from 'api/schema/user'
 import { CommentSort, FetchError, MediaPath } from 'utils/constants/enum'
 import { mediaTypeMap } from 'utils/constants/map'
 import { pathMediaName } from 'utils/functions/common'
-import cx from 'utils/functions/cx'
 import { commentTypeNameEnum, sortComments } from 'utils/functions/media/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
-import VStack from 'components/parts/Stack/Vertical'
+import Button from 'components/parts/Button'
 import CommentContent from 'components/widgets/Comment/Content'
 import CommentInput from 'components/widgets/Comment/Input'
 import MediaInfo from 'components/widgets/Media/Info'
-import View from 'components/widgets/View'
 import style from './Common.module.scss'
+
+const COMMENT_PAGE_SIZE = 20
 
 export interface MediaDetailState {
   isLike: boolean
@@ -71,16 +71,21 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [isContentView, setIsContentView] = useState<boolean>(false)
-  const [isCommentView, setIsCommentView] = useState<boolean>(false)
+  const [commentLimit, setCommentLimit] = useState<number>(COMMENT_PAGE_SIZE)
   const [commentSort, setCommentSort] = useState<CommentSort>(CommentSort.Latest)
   const [formState, setFormState] = useState<MediaDetailState>(initFormState)
 
   const { isLike, isSubscribe, likeCount, subscriberCount, text, comments, hashtags } = formState
   const isOwner = user.isActive && user.ulid === channel.owner.ulid
+  const commentRest = comments.length - commentLimit
   const isSubscribeDisabled = !user.isActive || user.ulid === channel.owner.ulid
   const handleContentView = () => setIsContentView(!isContentView)
-  const handleCommentView = () => setIsCommentView(!isCommentView)
-  const handleCommentSort = (e: ChangeEvent<HTMLSelectElement>) => setCommentSort(e.target.value as CommentSort)
+  const handleCommentMore = () => setCommentLimit(commentLimit + COMMENT_PAGE_SIZE)
+  const handleCommentClose = () => setCommentLimit(COMMENT_PAGE_SIZE)
+  const handleCommentSort = (e: ChangeEvent<HTMLSelectElement>) => {
+    setCommentSort(e.target.value as CommentSort)
+    setCommentLimit(COMMENT_PAGE_SIZE)
+  }
   const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
   const handleComment = (e: ChangeEvent<HTMLTextAreaElement>) => setFormState((prev) => ({ ...prev, text: e.target.value }))
   const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
@@ -140,13 +145,20 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
 
       <section className={style.comment}>
         <CommentInput count={comments.length} sort={commentSort} loading={loading} value={text} onChange={handleComment} onClick={handleMediaComment} onSort={handleCommentSort} />
-        <View isView={isCommentView} onView={handleCommentView} gap="6" content={isCommentView ? t('action.collapse') : t('action.expand')}>
-          <VStack gap="10" className={cx(style.comment_aria, isCommentView && style.active)}>
-            {sortComments(comments, commentSort).map((comment) => (
-              <CommentContent key={comment.ulid} comment={comment} setFormState={setFormState} />
-            ))}
-          </VStack>
-        </View>
+        {sortComments(comments, commentSort)
+          .slice(0, commentLimit)
+          .map((comment) => (
+            <CommentContent key={comment.ulid} comment={comment} setFormState={setFormState} />
+          ))}
+        {comments.length > COMMENT_PAGE_SIZE && (
+          <div className={style.comment_more}>
+            {commentRest > 0 ? (
+              <Button className="w_full" name={t('comment.more')} onClick={handleCommentMore} />
+            ) : (
+              <Button className="w_full" name={t('action.close')} onClick={handleCommentClose} />
+            )}
+          </div>
+        )}
       </section>
     </div>
   )
