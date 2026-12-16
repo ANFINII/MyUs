@@ -185,8 +185,8 @@
       display: grid;
       gap: 10px;
       flex-shrink: 0;
-      grid-template-columns: 80px 1fr;
-      padding: 10px 20px;
+      grid-template-columns: 112px 1fr;
+      padding: 12px 20px;
       margin: 0 -20px;
       border-top: 1px solid rgb(240, 240, 240);
     }
@@ -258,7 +258,7 @@
 
     .info_list {
       div {
-        padding: 10px 16px;
+        padding: 12px 16px;
         margin: 0 -16px;
       }
     }
