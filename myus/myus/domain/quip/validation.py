@@ -5,9 +5,9 @@ from .data import QuipData, QuipNoteData
 
 
 QUIP_TEXT_MAX = 300
-QUIP_TEXT_RAW_MAX = 1000
+QUIP_TEXT_RAW_MAX = 2000
 QUIP_LINK_MAX_COUNT = 3
-QUIP_LINK_MAX_LENGTH = 200
+QUIP_LINK_MAX_LENGTH = 500
 URL_PATTERN = re.compile(r"https?://\S+")
 QUIP_IMAGE_MAX_COUNT = 4
 QUIP_NOTE_MAX_COUNT = 5
@@ -15,7 +15,7 @@ QUIP_NOTE_MAX_COUNT = 5
 
 def text_length(text: str) -> int:
     links = [m.group() for m in URL_PATTERN.finditer(text)][:QUIP_LINK_MAX_COUNT]
-    return len(text) - sum(len(link) for link in links if len(link) <= QUIP_LINK_MAX_LENGTH)
+    return len(text) - sum(min(len(link), QUIP_LINK_MAX_LENGTH) for link in links)
 
 
 def validate(obj: QuipData) -> Result[None, ValidationError]:
