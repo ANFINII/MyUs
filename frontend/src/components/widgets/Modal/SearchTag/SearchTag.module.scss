@@ -1,0 +1,55 @@
+.input {
+  flex: 1;
+}
+
+.count {
+  margin: 12px 0 4px;
+  font-size: 12px;
+  color: rgb(130, 135, 145);
+}
+
+.empty {
+  padding: 16px;
+  text-align: center;
+  color: rgb(150, 150, 150);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px;
+  margin-bottom: 4px;
+  border: 1px solid rgb(230, 235, 245);
+  border-radius: 6px;
+  background: rgb(255, 255, 255);
+  user-select: none;
+
+  &.dragging {
+    opacity: 0.4;
+  }
+
+  &.drag_over {
+    border-top: 2px solid rgb(40, 130, 250);
+  }
+}
+
+.drag_handle {
+  display: flex;
+  align-items: center;
+  color: rgb(130, 135, 145);
+  cursor: grab;
+
+  &:hover {
+    color: rgb(40, 130, 250);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.name {
+  flex: 1;
+}
