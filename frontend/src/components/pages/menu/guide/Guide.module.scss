@@ -220,7 +220,7 @@
 
   ul,
   p {
-    padding: 0 14px 14px 32px;
+    padding: 0 16px 16px 32px;
     margin: 0;
     font-size: 13px;
     line-height: 1.8;
@@ -228,7 +228,7 @@
   }
 
   p {
-    padding-left: 14px;
+    padding-left: 16px;
   }
 
   li + li {
@@ -453,7 +453,7 @@
 
   .col_notes {
     display: grid;
-    gap: 25px;
+    gap: 24px;
     grid-template-columns: repeat(3, 1fr);
   }
 
@@ -506,7 +506,7 @@
     }
 
     ul {
-      padding: 0 0 0 18px;
+      padding: 0 0 0 16px;
       margin: 0;
       font-size: 12px;
       line-height: 1.75;
