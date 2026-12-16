@@ -65,7 +65,8 @@ const EXTERNAL_TITLE_MAX = 60
 
 export const quipTextLength = (text: string): number => {
   const hrefs = (text.match(/https?:\/\/\S+/g) ?? []).slice(0, MEDIA_LINK_MAX)
-  return text.length - hrefs.reduce((sum, href) => sum + Math.min(href.length, QUIP_LINK_MAX_LENGTH), 0)
+  const removed = hrefs.reduce((acc, href) => acc.replace(href, href.slice(QUIP_LINK_MAX_LENGTH)), text)
+  return removed.trim().length
 }
 
 export const externalLinkTitle = (href: string): string => {

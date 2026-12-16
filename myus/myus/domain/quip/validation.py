@@ -15,7 +15,10 @@ QUIP_NOTE_MAX_COUNT = 5
 
 def text_length(text: str) -> int:
     links = [m.group() for m in URL_PATTERN.finditer(text)][:QUIP_LINK_MAX_COUNT]
-    return len(text) - sum(min(len(link), QUIP_LINK_MAX_LENGTH) for link in links)
+    for link in links:
+        text = text.replace(link, link[QUIP_LINK_MAX_LENGTH:], 1)
+
+    return len(text.strip())
 
 
 def validate(obj: QuipData) -> Result[None, ValidationError]:
