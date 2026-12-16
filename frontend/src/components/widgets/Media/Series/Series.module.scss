@@ -1,5 +1,5 @@
 .series {
-  border: 1px solid rgb(220, 220, 220);
+  border: 1px solid rgb(230, 235, 245);
   border-radius: 8px;
   overflow: hidden;
 
@@ -10,7 +10,7 @@
     grid-template-columns: 100px minmax(0, 1fr) auto;
     padding: 8px 12px;
     font-size: 13px;
-    border-bottom: 1px solid rgb(220, 220, 220);
+    border-bottom: 1px solid rgb(230, 235, 245);
     background: rgb(245, 245, 245);
   }
 
@@ -107,7 +107,7 @@
   font-size: 12px;
   color: rgb(120, 120, 120);
   border: none;
-  border-top: 1px solid rgb(220, 220, 220);
+  border-top: 1px solid rgb(230, 235, 245);
   background: rgb(245, 245, 245);
   cursor: pointer;
 
