@@ -44,9 +44,7 @@
   }
 
   &.s {
-    height: 16px;
-    padding: 0 8px;
-    font-size: 11px;
+    @include mixin.badge(s);
   }
 
   &.bold {

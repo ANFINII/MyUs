@@ -116,7 +116,7 @@
     }
 
     span[data-ai-provider] {
-      @include badge.badge;
+      @include badge.badge(s);
       font-weight: bold;
       color: rgb(120, 85, 230);
       background: rgb(255, 255, 255);
