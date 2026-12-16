@@ -445,9 +445,11 @@
     "priceDown": "The monthly price of {{title}} drops to {{price}} from your next bill"
   },
   "searchTag": {
-    "done": "Done",
     "tag": "Tags",
-    "name": "Tag name"
+    "title": "Edit search tags",
+    "name": "Tag name",
+    "count": "{{count}} / {{total}}",
+    "empty": "No matching tags. Press Add to create one"
   },
   "manage": {
     "title": "Manage posts",
@@ -1709,7 +1711,7 @@
       },
       "searchTag": {
         "label": "Search tags",
-        "content": "Save up to 20 words you search for often. You can also reorder them in the tag bar."
+        "content": "Save up to 20 words you search for often. You can also reorder and delete them with the Tags button."
       },
       "manage": {
         "label": "Manage posts",
