@@ -68,6 +68,10 @@
   .input {
     display: flex;
     gap: 8px;
+
+    .solid {
+      height: 36px;
+    }
   }
 
   .textarea {
@@ -110,5 +114,32 @@
   .actions {
     display: flex;
     gap: 8px;
+  }
+
+  .solid,
+  .line {
+    height: 32px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .solid {
+    color: rgb(255, 255, 255);
+    border: 1px solid rgb(115, 40, 205);
+    background: rgb(115, 40, 205);
+
+    &:disabled {
+      border-color: rgb(210, 195, 250);
+      background: rgb(210, 195, 250);
+    }
+  }
+
+  .line {
+    color: rgb(50, 50, 50);
+    border: 1px solid rgb(200, 200, 200);
+    background: rgb(255, 255, 255);
   }
 }
