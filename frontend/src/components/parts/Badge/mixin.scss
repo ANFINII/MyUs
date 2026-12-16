@@ -1,4 +1,4 @@
-@mixin badge {
+@mixin badge($size: m) {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -8,10 +8,10 @@
   font-size: 12px;
   text-decoration: none;
   border-radius: calc(infinity * 1px);
-}
 
-@mixin badge_s {
-  height: 16px;
-  padding: 0 8px;
-  font-size: 11px;
+  @if $size == s {
+    height: 16px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
 }

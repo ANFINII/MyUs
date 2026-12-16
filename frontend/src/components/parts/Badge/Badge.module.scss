@@ -44,7 +44,7 @@
   }
 
   &.s {
-    @include mixin.badge_s;
+    @include mixin.badge(s);
   }
 
   &.bold {
