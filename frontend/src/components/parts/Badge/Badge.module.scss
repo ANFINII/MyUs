@@ -43,6 +43,15 @@
     background: rgb(245, 240, 255);
   }
 
+  &.dark.transparent {
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  &.gray.transparent {
+    color: rgb(255, 255, 255);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
   &.s {
     @include mixin.badge(s);
   }
