@@ -55,7 +55,7 @@
   .sticky {
     position: sticky;
     top: -20px;
-    margin: 16px 0 20px;
+    margin: 16px 0 20px 0;
     border-top: 1px solid rgb(230, 230, 230);
     border-bottom: 1px solid rgb(230, 230, 230);
     background: rgb(255, 255, 255);
@@ -208,7 +208,7 @@
 
   .info_description {
     grid-row: 3;
-    padding: 10px 20px 0;
+    padding: 12px 20px 0 20px;
     margin: 0 -20px;
     border-top: 1px solid rgb(240, 240, 240);
   }
@@ -218,7 +218,7 @@
   .userpage {
     .banner {
       width: auto;
-      margin: -12px -12px 0;
+      margin: -12px -12px 0 -12px;
       border-radius: 0;
     }
 
@@ -264,7 +264,7 @@
     }
 
     .info_description {
-      padding: 10px 16px 0;
+      padding: 12px 16px 0 16px;
       margin: 0 -16px;
     }
   }

@@ -16,7 +16,7 @@
   }
 
   &.theater {
-    margin: -20px -20px 0;
+    margin: -20px -20px 0 -20px;
 
     .contents {
       width: min(100%, calc((100dvh - 140px) * 16 / 9));
@@ -27,14 +27,14 @@
 
 @media screen and (max-width: 760px) {
   .media_detail_video {
-    margin: -12px -12px 0;
+    margin: -12px -12px 0 -12px;
 
     .contents {
       width: 100%;
     }
 
     &.theater {
-      margin: -12px -12px 0;
+      margin: -12px -12px 0 -12px;
     }
   }
 }
