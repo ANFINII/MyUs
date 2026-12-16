@@ -3,7 +3,7 @@ import style from './Badge.module.scss'
 
 interface Props {
   label: string
-  color: 'gray' | 'dark' | 'blue' | 'green' | 'yellow' | 'orange' | 'red' | 'purple'
+  color: 'gray' | 'dark' | 'image' | 'blue' | 'green' | 'yellow' | 'orange' | 'red' | 'purple'
   size?: 's' | 'm'
   weight?: 'normal' | 'bold'
   title?: string

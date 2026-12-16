@@ -34,7 +34,7 @@ export default function LinkCard(props: Props): React.JSX.Element {
             ) : (
               icon
             )}
-            {badge && <Badge label={badge} color="dark" size="s" className={style.badge} />}
+            {badge && <Badge label={badge} color="image" size="s" className={style.badge} />}
           </span>
         )}
         <span className={style.body}>
