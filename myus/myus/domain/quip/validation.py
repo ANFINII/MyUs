@@ -1,11 +1,19 @@
+import re
 from myus.domain.hashtag.validation import ALLOWED_PATTERN, HASHTAG_MAX_LENGTH
 from myus.utils.common.result import Result, ValidationError
 from .data import QuipData, QuipNoteData
 
 
 QUIP_TEXT_MAX = 300
+QUIP_TEXT_RAW_MAX = 6500
+QUIP_LINK_MAX_COUNT = 3
+URL_PATTERN = re.compile(r"https?://\S+")
 QUIP_IMAGE_MAX_COUNT = 4
 QUIP_NOTE_MAX_COUNT = 5
+
+
+def text_length(text: str) -> int:
+    return len(URL_PATTERN.sub("", text, count=QUIP_LINK_MAX_COUNT))
 
 
 def validate(obj: QuipData) -> Result[None, ValidationError]:
@@ -33,7 +41,7 @@ def validate_text(text: str, image_count: int) -> Result[None, ValidationError]:
     if len(text.strip()) == 0 and image_count == 0:
         return Result.err(ValidationError("error.textRequired"))
 
-    if len(text) > QUIP_TEXT_MAX:
+    if text_length(text) > QUIP_TEXT_MAX:
         return Result.err(ValidationError("error.textLength"))
 
     return Result.ok(None)

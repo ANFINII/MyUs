@@ -60,6 +60,11 @@ export interface MediaLinkItem {
   ulid: string
 }
 
+export const quipTextLength = (text: string): number => {
+  let count = 0
+  return text.replace(/https?:\/\/\S+/g, (href) => (count++ < MEDIA_LINK_MAX ? '' : href)).length
+}
+
 const linkHrefs = (text: string): string[] => text.match(/https?:\/\/\S+/g) ?? []
 
 const parseMediaLink = (href: string): MediaLinkItem | undefined => {
