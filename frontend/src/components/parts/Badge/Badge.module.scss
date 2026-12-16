@@ -43,6 +43,12 @@
     background: rgb(245, 240, 255);
   }
 
+  &.s {
+    height: 16px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
   &.bold {
     font-weight: bold;
   }

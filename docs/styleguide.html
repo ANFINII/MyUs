@@ -1537,6 +1537,11 @@
         text-decoration: none;
         border-radius: 10px;
       }
+      .sg-badge .badge.s {
+        height: 16px;
+        padding: 0 8px;
+        font-size: 11px;
+      }
       .sg-badge .badge.gray {
         color: rgb(100, 100, 100);
         background: rgb(240, 240, 240);
@@ -4196,7 +4201,7 @@
         <p class="note">
           アイコンと文字のセット（<code>parts/Badge</code>）。<code>color</code> は
           <code>gray</code>・<code>dark</code>・<code>blue</code>・<code>green</code>・<code>yellow</code>・<code>orange</code>・<code>red</code>・<code>purple</code>
-          で、必須。アイコンは任意。<code>onClick</code> を渡すと、押せるバッジになり、ホバーで文字が青・背景が薄い青になる（ハッシュタグ）。
+          で、必須。アイコンは任意。<code>onClick</code> を渡すと、押せるバッジになり、ホバーで文字が青・背景が薄い青になる（ハッシュタグ）。<code>size="s"</code> は高さ 16px・左右 8px・文字 11px で、リンクのカードのサムネイルの上と、メッセージのカードで使う。
         </p>
         <div class="row" style="margin-top: 12px; margin-bottom: 8px">
           <div class="sg-badge">
@@ -4210,6 +4215,8 @@
             <span class="badge purple">purple</span>
             <span class="badge gray bold">gray + bold</span>
             <span class="badge gray click">gray + click</span>
+            <span class="badge dark s">dark・s</span>
+            <span class="badge blue s">blue・s</span>
           </div>
         </div>
         <div class="row">

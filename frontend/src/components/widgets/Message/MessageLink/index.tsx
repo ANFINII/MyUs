@@ -18,7 +18,7 @@ export default function MessageLink(props: Props): React.JSX.Element {
 
   const sub = (
     <>
-      <Badge label={t('message.linkLabel')} color="blue" weight="bold" />
+      <Badge label={t('message.linkLabel')} color="blue" size="s" weight="bold" />
       <Avatar src={link.author.avatar} title={link.author.nickname} size="16" />
       <span>{`${link.author.nickname} ・ ${link.chatTitle}`}</span>
     </>
