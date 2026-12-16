@@ -64,6 +64,13 @@
       @include tiptap.chat;
     }
 
+    .message_links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
     .message_edit {
       margin-top: 4px;
     }

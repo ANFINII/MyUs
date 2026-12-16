@@ -1212,6 +1212,7 @@
     "endsOn": "Ends {{date}}",
     "expiresAt": "You can join until {{datetime}}",
     "addReaction": "Add reaction",
+    "linkLabel": "Message",
     "linkNotJoined": "Only members can view this message",
     "poll": {
       "create": "Create poll",
