@@ -300,7 +300,6 @@ export enum CommentSort {
   Popular = 'Popular',
   Latest = 'Latest',
   Oldest = 'Oldest',
-  Reply = 'Reply',
 }
 
 export enum QuipTab {

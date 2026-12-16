@@ -1177,8 +1177,7 @@
   "commentSort": {
     "Popular": "人気順",
     "Latest": "新しい順",
-    "Oldest": "古い順",
-    "Reply": "返信が多い順"
+    "Oldest": "古い順"
   },
   "comment": {
     "total": "コメント総数",

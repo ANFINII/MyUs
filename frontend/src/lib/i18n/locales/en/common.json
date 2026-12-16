@@ -1190,8 +1190,7 @@
   "commentSort": {
     "Popular": "Popular",
     "Latest": "Newest",
-    "Oldest": "Oldest",
-    "Reply": "Most replies"
+    "Oldest": "Oldest"
   },
   "comment": {
     "total": "Comments",

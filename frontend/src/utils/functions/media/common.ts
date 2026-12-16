@@ -45,8 +45,6 @@ export const sortComments = (comments: CommentOut[], sort: CommentSort): Comment
       return [...comments].sort((a, b) => time(b) - time(a))
     case CommentSort.Oldest:
       return [...comments].sort((a, b) => time(a) - time(b))
-    case CommentSort.Reply:
-      return [...comments].sort((a, b) => b.replys.length - a.replys.length || time(b) - time(a))
     default:
       return assertUnexpected(sort)
   }
