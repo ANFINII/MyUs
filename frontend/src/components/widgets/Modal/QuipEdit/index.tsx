@@ -6,6 +6,7 @@ import { QuipOut } from 'api/schema/quip'
 import { FetchError } from 'utils/constants/enum'
 import { QUIP_TEXT_MAX } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
+import { quipTextLength } from 'utils/functions/media/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import Modal from 'components/parts/Modal'
@@ -31,7 +32,8 @@ export default function QuipEditModal(props: Props): React.JSX.Element {
   const [text, setText] = useState<string>(current)
 
   const isEmpty = !text.trim() && !hasImage
-  const isOver = text.length > QUIP_TEXT_MAX
+  const textLength = quipTextLength(text)
+  const isOver = textLength > QUIP_TEXT_MAX
   const isSame = text.trim() === current
 
   const handleClose = () => {
@@ -61,7 +63,7 @@ export default function QuipEditModal(props: Props): React.JSX.Element {
       <VStack gap="2">
         <QuipEditor key={String(open)} label={t('quip.content')} placeholder={t('quip.placeholder')} value={text} onChange={setText} />
         <span className={cx(style.count, isOver && style.over)}>
-          {text.length} / {QUIP_TEXT_MAX}
+          {textLength} / {QUIP_TEXT_MAX}
         </span>
       </VStack>
     </Modal>

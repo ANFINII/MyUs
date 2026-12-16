@@ -104,6 +104,10 @@
     overflow: hidden;
   }
 
+  &.removable .title {
+    padding-right: 24px;
+  }
+
   &.message .title {
     font-weight: normal;
   }

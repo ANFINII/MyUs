@@ -60,6 +60,19 @@ export interface MediaLinkItem {
   ulid: string
 }
 
+const QUIP_LINK_MAX_LENGTH = 200
+const EXTERNAL_TITLE_MAX = 60
+
+export const quipTextLength = (text: string): number => {
+  const hrefs = (text.match(/https?:\/\/\S+/g) ?? []).slice(0, MEDIA_LINK_MAX).filter((href) => href.length <= QUIP_LINK_MAX_LENGTH)
+  return text.length - hrefs.reduce((sum, href) => sum + href.length, 0)
+}
+
+export const externalLinkTitle = (href: string): string => {
+  const title = href.replace(/^https?:\/\//, '').replace(/\/$/, '')
+  return title.length > EXTERNAL_TITLE_MAX ? `${title.slice(0, EXTERNAL_TITLE_MAX)}…` : title
+}
+
 const linkHrefs = (text: string): string[] => text.match(/https?:\/\/\S+/g) ?? []
 
 const parseMediaLink = (href: string): MediaLinkItem | undefined => {

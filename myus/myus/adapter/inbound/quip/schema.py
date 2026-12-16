@@ -1,6 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field
-from myus.domain.quip.validation import QUIP_TEXT_MAX
+from myus.domain.quip.validation import QUIP_TEXT_MAX, QUIP_TEXT_RAW_MAX
 from ..common.schema import Limit, Offset
 from ..user.schema import AuthorOut
 
@@ -8,13 +8,13 @@ from ..user.schema import AuthorOut
 class QuipCreateIn(BaseModel):
     channel_ulid: str
     parent_ulid: str
-    text: str = Field(max_length=QUIP_TEXT_MAX)
+    text: str = Field(max_length=QUIP_TEXT_RAW_MAX)
 
 
 class QuipUpdateIn(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    text: str = Field(max_length=QUIP_TEXT_MAX)
+    text: str = Field(max_length=QUIP_TEXT_RAW_MAX)
 
 
 class QuipNoteIn(BaseModel):

@@ -11646,7 +11646,7 @@
                     "type": "string"
                   },
                   "text": {
-                    "maxLength": 300,
+                    "maxLength": 1000,
                     "title": "Text",
                     "type": "string"
                   },
@@ -20426,7 +20426,7 @@
             "type": "string"
           },
           "text": {
-            "maxLength": 300,
+            "maxLength": 1000,
             "title": "Text",
             "type": "string"
           }
@@ -20520,7 +20520,7 @@
       "QuipUpdateIn": {
         "properties": {
           "text": {
-            "maxLength": 300,
+            "maxLength": 1000,
             "title": "Text",
             "type": "string"
           }

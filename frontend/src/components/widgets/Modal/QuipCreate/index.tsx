@@ -11,7 +11,7 @@ import { FetchError, MediaType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { QUIP_IMAGE_MAX, QUIP_MEDIA_PAGE_SIZE, QUIP_TEXT_MAX } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
-import { MEDIA_LINK_MAX, mediaLinkItems } from 'utils/functions/media/common'
+import { MEDIA_LINK_MAX, mediaLinkItems, quipTextLength } from 'utils/functions/media/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
@@ -56,7 +56,8 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
 
   const channelOptions = [{ label: t('quip.channel.personal', { nickname: user.nickname }), value: '' }, ...channels.map((c) => ({ label: c.name, value: c.ulid }))]
   const isEmpty = !text.trim() && images.length === 0
-  const isOver = text.length > QUIP_TEXT_MAX
+  const textLength = quipTextLength(text)
+  const isOver = textLength > QUIP_TEXT_MAX
   const attachedUlids = mediaLinkItems(text).map((item) => item.ulid)
 
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannelUlid(e.target.value)
@@ -132,7 +133,7 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
           </div>
           <ImageListEditor label={t('quip.image.label')} addLabel={t('quip.image.add')} hint={t('quip.image.hint', { count: QUIP_IMAGE_MAX })} items={images} max={QUIP_IMAGE_MAX} onChange={setImages} />
           <span className={cx(style.count, isOver && style.over)}>
-            {text.length} / {QUIP_TEXT_MAX}
+            {textLength} / {QUIP_TEXT_MAX}
           </span>
         </VStack>
       </Modal>
