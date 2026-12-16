@@ -66,7 +66,7 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
         {items.map((item, index) => (
           <li key={item.key} className={cx(style.item, dragIndex === index && style.dragging, dragOverIndex === index && style.drag_over)} {...dragItem(index)}>
             <ExImage src={item.src} className={style.image} />
-            <Badge label={String(index + 1)} color="image" size="s" className={style.number} />
+            <Badge label={String(index + 1)} color="dark" size="s" isTransparent className={style.number} />
             <div className={style.actions}>
               <button type="button" className={style.action} title={t('manage.form.pagePrev')} disabled={index === 0} onClick={handleMove(index, -1)}>
                 <IconChevron size="14" type="left" />

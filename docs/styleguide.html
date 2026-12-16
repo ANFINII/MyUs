@@ -1562,8 +1562,7 @@
         color: rgb(185, 115, 25);
         background: rgb(255, 245, 225);
       }
-      .sg-badge .badge.image {
-        color: rgb(255, 255, 255);
+      .sg-badge .badge.dark.transparent {
         background: rgba(0, 0, 0, 0.6);
       }
       .sg-badge .badge.dark {
@@ -4208,14 +4207,13 @@
         <h2>バッジ</h2>
         <p class="note">
           アイコンと文字のセット（<code>parts/Badge</code>）。<code>color</code> は
-          <code>gray</code>・<code>dark</code>・<code>image</code>・<code>blue</code>・<code>green</code>・<code>yellow</code>・<code>orange</code>・<code>red</code>・<code>purple</code>
-          で、必須。アイコンは任意。<code>onClick</code> を渡すと、押せるバッジになり、ホバーで文字が青・背景が薄い青になる（ハッシュタグ）。<code>size="s"</code> は高さ 16px・左右 8px・文字 11px で、リンクのカードのサムネイルの上と、メッセージのカードで使う。
+          <code>gray</code>・<code>dark</code>・<code>blue</code>・<code>green</code>・<code>yellow</code>・<code>orange</code>・<code>red</code>・<code>purple</code>
+          で、必須。アイコンは任意。<code>onClick</code> を渡すと、押せるバッジになり、ホバーで文字が青・背景が薄い青になる（ハッシュタグ）。<code>isTransparent</code> は <code>dark</code> のとき、背景を黒の半透明（<code>rgba(0, 0, 0, 0.6)</code>）にし、画像の上に載せるバッジで使う。<code>size="s"</code> は高さ 16px・左右 8px・文字 11px で、リンクのカードのサムネイルの上と、メッセージのカードで使う。
         </p>
         <div class="row" style="margin-top: 12px; margin-bottom: 8px">
           <div class="sg-badge">
             <span class="badge gray">gray</span>
             <span class="badge dark">dark</span>
-            <span class="badge image">image</span>
             <span class="badge blue">blue</span>
             <span class="badge green">green</span>
             <span class="badge yellow">yellow</span>
@@ -4225,6 +4223,7 @@
             <span class="badge gray bold">gray + bold</span>
             <span class="badge gray click">gray + click</span>
             <span class="badge dark s">dark・s</span>
+            <span class="badge dark transparent">dark・透明</span>
             <span class="badge blue s">blue・s</span>
           </div>
         </div>

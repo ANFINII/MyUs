@@ -13,11 +13,6 @@
     background: rgb(120, 120, 120);
   }
 
-  &.image {
-    color: rgb(255, 255, 255);
-    background: rgba(0, 0, 0, 0.6);
-  }
-
   &.blue {
     color: rgb(40, 130, 250);
     background: rgb(235, 245, 255);
@@ -46,6 +41,10 @@
   &.purple {
     color: rgb(120, 85, 230);
     background: rgb(245, 240, 255);
+  }
+
+  &.dark.transparent {
+    background: rgba(0, 0, 0, 0.6);
   }
 
   &.s {
