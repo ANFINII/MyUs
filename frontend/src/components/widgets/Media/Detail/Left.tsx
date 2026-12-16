@@ -22,7 +22,7 @@ import CommentInput from 'components/widgets/Comment/Input'
 import MediaInfo from 'components/widgets/Media/Info'
 import style from './Common.module.scss'
 
-const COMMENT_PAGE_SIZE = 5
+const COMMENT_PAGE_SIZE = 20
 
 export interface MediaDetailState {
   isLike: boolean
