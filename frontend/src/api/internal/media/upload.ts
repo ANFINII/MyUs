@@ -15,5 +15,5 @@ export const postVideoUploadPart = async (request: VideoUploadPartIn): Promise<A
 }
 
 export const putVideoUploadPart = async (url: string, body: Blob, onProgress: (loaded: number) => void): Promise<ApiOut<void>> => {
-  return await apiOut(apiStorageClient.put<void>(url, body, { onUploadProgress: (e) => onProgress(e.loaded) }))
+  return await apiOut(apiStorageClient.put<void>(url, body, { headers: { 'Content-Type': 'application/octet-stream' }, onUploadProgress: (e) => onProgress(e.loaded) }))
 }
