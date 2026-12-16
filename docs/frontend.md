@@ -340,6 +340,12 @@ const { t } = useTranslation()
 - 作成の画面の初期値は `datetimeHour()` にする。`toDate()` にしない
 - 編集の画面では、公開日時を過ぎていたら入力欄を `disabled` にする: `disabled={!(toDate(publishedAt) > toDate())}`
 
+## ボタンとバッジ
+
+- 四角い文字のボタンは `Button`、丸い小さな印は `Badge` を使い、自前の `<button>` と専用の CSS を書かない
+- 待っている間は、文字を変えず、`Button` の `loading` で見せる
+- 置き換えないもの: 文字のリンクの形・全幅の「もっと見る」の帯・アイコンだけのボタン・動画の上のボタン・チップ。迷ったら聞く
+
 ## アイコン
 
 - `parts/Icon/` のアイコンは Bootstrap Icons の SVG をそのまま使い、`d` を公式と変えない。名前は https://icons.getbootstrap.jp/ で探す

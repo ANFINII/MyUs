@@ -43,7 +43,7 @@
 ## 値の記述
 
 - 単位は `px` を基本にする
-- `padding`・`margin`・`gap` は4の倍数を基本にし、合わなければ偶数にする: `padding: 8px 12px`
+- `padding`・`margin`・`gap` は4の倍数にする。小さな線の間だけ `2px` を使ってよい。6px・10px・奇数は使わない: `padding: 8px 12px`
 - `font-size` は奇数を使ってよい: `font-size: 13px`
 - 色は `rgb()` で書く。`transparent` はよい
 - 色の値は1桁目を 0 か 5 にする: `rgb(230, 235, 245)`
@@ -77,7 +77,7 @@
 
 `docs/styleguide.html` の回数は、`frontend/src` の `**/*.scss` を数える。
 
-- 余白: `padding*`・`margin*`・`gap` の宣言の中の px を、1 つずつ数える
+- 余白: `padding*`・`margin*`・`gap` の宣言の中の px を、1 つずつ数える。負の値は絶対値で数え、`1px * $value` のような式は数えない。差分で足し引きせず、数え直して表に書く。回数が 0 になった値の行は消す
 - 角丸: `border-radius` の値ごとに数える。`6px 6px 0 0` のような上だけ丸い形は別に数える
 - transition: 宣言ごとに、含まれる秒数を 1 回数える
 - font-size・`@media` の `max-width`・`box-shadow`・`z-index`: 値ごとに数える
