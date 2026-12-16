@@ -5,6 +5,7 @@ import { AiProvider } from 'utils/constants/enum'
 import { selectionHtml } from 'utils/functions/media/blog'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useAi } from 'components/hooks/useAi'
+import Badge from 'components/parts/Badge'
 import IconAi from 'components/parts/Icon/Ai'
 import style from './AiSelect.module.scss'
 
@@ -156,10 +157,7 @@ export default function AiSelect(props: Props): React.JSX.Element {
         <u>U</u>
       </button>
       <span className={style.divider} />
-      <button type="button" className={style.ai} onClick={handleOpen}>
-        <IconAi size="14" />
-        {t('textEditor.ai.fix')}
-      </button>
+      <Badge label={t('textEditor.ai.fix')} color="purple" weight="bold" icon={<IconAi size="14" />} onClick={handleOpen} />
     </div>
   )
 }
