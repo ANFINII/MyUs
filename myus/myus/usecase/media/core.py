@@ -3,6 +3,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
 from myus.utils.enum.analytics import AnalyticsSource
 from myus.utils.enum.media import MediaSort, MediaType
+from myus.utils.functions.common import create_url
 from myus.utils.functions.map import prefecture_region
 from myus.utils.functions.transaction import atomic_result
 from .common import get_media_repository, save_view_count_data
@@ -70,7 +71,7 @@ def get_media_link(media_type: MediaType, ulid: str) -> Result[MediaLinkDTO, Fin
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    return Result.ok(MediaLinkDTO(media_type=media_type, ulid=obj.ulid, title=obj.title, thumbnail=obj.thumbnail, channel_name=obj.channel.name))
+    return Result.ok(MediaLinkDTO(media_type=media_type, ulid=obj.ulid, title=obj.title, thumbnail=create_url(obj.thumbnail), channel_name=obj.channel.name))
 
 
 @Result.shield_exception()

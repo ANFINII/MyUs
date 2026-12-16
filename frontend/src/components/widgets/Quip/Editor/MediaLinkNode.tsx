@@ -11,6 +11,7 @@ function MediaLinkView(props: NodeViewProps): React.JSX.Element {
   const isExternal: boolean = node.attrs.isExternal
 
   const handleClick = (e: React.MouseEvent) => {
+    if (!(e.target as Element).closest('a')) return
     e.preventDefault()
     e.stopPropagation()
   }
