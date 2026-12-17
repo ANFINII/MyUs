@@ -54,13 +54,13 @@ export default function PictureCreate(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/manage/picture')
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
-  const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handlePrice = (price: number) => setValues({ ...values, price })
+  const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
 
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content } = values
