@@ -2074,8 +2074,7 @@
           "title": "Once someone has it",
           "items": {
             "i1": "If even one person has a work, you can't make it free or delete it. This keeps it available to the people who have it.",
-            "i2": "For pictures, the creator decides whether supporters may use them commercially.",
-            "i3": "A membership cannot be closed once anyone has joined. To stop only new joins, change your plan to one below Premium."
+            "i2": "For pictures, the creator decides whether supporters may use them commercially."
           }
         },
         "membership": {
@@ -2083,7 +2082,8 @@
           "items": {
             "i1": "Set the monthly price between 300 and 10,000.",
             "i2": "If you raise it, current members are notified by email and pay the new price from their first bill 30 days later. A lower price applies from the next bill.",
-            "i3": "After closing, current members keep access until the end of their period."
+            "i3": "After closing, current members keep access until the end of their period.",
+            "i4": "To stop only new joins, change your plan to one below Premium."
           }
         },
         "advertise": {
