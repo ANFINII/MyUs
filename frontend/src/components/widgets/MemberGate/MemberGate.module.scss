@@ -26,14 +26,16 @@
       background: rgb(255, 255, 255);
     }
   }
-}
 
-.gate.full .cover {
-  inset: -20px;
+  &.full .cover {
+    inset: -20px;
+  }
 }
 
 @media screen and (max-width: 760px) {
-  .gate.full .cover {
-    inset: -12px;
+  .gate {
+    &.full .cover {
+      inset: -12px;
+    }
   }
 }
