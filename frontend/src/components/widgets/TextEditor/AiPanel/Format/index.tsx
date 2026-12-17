@@ -27,8 +27,8 @@ export default function Format(props: Props): React.JSX.Element {
   const [kinds, setKinds] = useState<AiBlogFormatKind[]>([AiBlogFormatKind.Heading, AiBlogFormatKind.List, AiBlogFormatKind.Paragraph, AiBlogFormatKind.Emphasis])
 
   const handleKeep = () => setIsTextKeep(!isTextKeep)
-  const handleKind = (kind: AiBlogFormatKind) => setKinds(kinds.includes(kind) ? kinds.filter((k) => k !== kind) : [...kinds, kind])
   const handleFormat = async () => await handleAiBlogFormat(before, kinds, isTextKeep)
+  const handleKind = (kind: AiBlogFormatKind) => setKinds(kinds.includes(kind) ? kinds.filter((k) => k !== kind) : [...kinds, kind])
 
   const handleModal = () => {
     setBefore(editor.getHTML())

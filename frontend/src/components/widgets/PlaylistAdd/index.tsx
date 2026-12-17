@@ -42,10 +42,10 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
   const isAdded = selected?.audioUlids.includes(audioUlid) ?? false
   const options = playlists.map((p) => ({ label: p.title, value: p.ulid }))
 
-  const handleError = (content: string) => setError(isTranslationKey(i18n, content) ? t(content) : content)
+  const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setSelectedUlid(e.target.value)
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)
   const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setIsPublished(e.target.checked)
-  const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setSelectedUlid(e.target.value)
+  const handleError = (content: string) => setError(isTranslationKey(i18n, content) ? t(content) : content)
 
   const handleModal = async () => {
     if (isModal) return setIsModal(false)

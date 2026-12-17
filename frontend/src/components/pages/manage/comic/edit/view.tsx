@@ -63,8 +63,8 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const isPublishedAtEdit = toDate(publishedAt) > toDate()
 
   const handleBack = () => router.push('/manage/comic')
-  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
+  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })

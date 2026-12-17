@@ -33,14 +33,14 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
   const voteLimitOptions = Array.from({ length: voteLimitMax - 1 }, (_, i) => ({ label: t('message.poll.voteLimitItem', { count: i + 2 }), value: String(i + 2) }))
   const isCreateDisabled = question.trim() === '' || filledOptions.length < POLL_OPTION_MIN
 
+  const handleMultiple = () => setIsMultiple(!isMultiple)
   const handleQuestion = (e: ChangeEvent<HTMLInputElement>) => setQuestion(e.target.value)
   const handleOption = (index: number) => (e: ChangeEvent<HTMLInputElement>) => setOptions(options.map((o, i) => (i === index ? e.target.value : o)))
   const handleOptionAdd = () => setOptions([...options, ''])
   const handleOptionRemove = (index: number) => () => setOptions(options.filter((_, i) => i !== index))
-  const handleMultiple = () => setIsMultiple(!isMultiple)
-  const handleVoteLimit = (e: ChangeEvent<HTMLSelectElement>) => setVoteLimit(Number(e.target.value))
   const handleEndsAt = (value: Date) => setEndsAt(value)
   const handleEndsAtClear = () => setEndsAt(undefined)
+  const handleVoteLimit = (e: ChangeEvent<HTMLSelectElement>) => setVoteLimit(Number(e.target.value))
 
   const handleReset = () => {
     setIsMultiple(false)

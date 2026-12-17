@@ -51,15 +51,15 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
 
   const handleBack = () => router.push('/manage/video')
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
+  const handleAdShown = () => setValues({ ...values, isAdShown: !values.isAdShown })
+  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
+  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleFile = (file: File) => setValues({ ...values, thumbnail: file })
   const handleMovie = (file: File) => setVideo(file)
-  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
-  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
-  const handleAdShown = () => setValues({ ...values, isAdShown: !values.isAdShown })
 
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content, thumbnail } = values
