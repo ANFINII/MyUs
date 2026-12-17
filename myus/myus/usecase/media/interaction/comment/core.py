@@ -5,7 +5,7 @@ from myus.domain.comment.interface import CommentInterface, FilterOption, PageOp
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import AccessError, FindError, ForbiddenError, NotFoundError, Result
+from myus.utils.common.result import AccessError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.analytics import AnalyticsMetric
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
@@ -16,11 +16,12 @@ from .dto import CommentCreateDTO, CommentDTO
 from ...common import get_media_repository
 from ....analytics.convert import media_analytics_data, save_analytics_daily_data
 from ....notification.convert import create_notification_data
+from ....payment.membership.convert import check_member_data
 from ....user.convert import get_author_data
 
 
 @Result.shield_exception()
-def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, FindError]:
+def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, AccessError]:
     repo = injector.get(CommentInterface)
     media_repo = get_media_repository(MediaType(input.type_name.value))
     media_ids_ret = media_repo.get_ids(MediaFilterOption(ulid=input.object_ulid, is_published=True), MediaSortOption(), MediaPageOption())
@@ -37,6 +38,9 @@ def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, 
         return Result.err(medias_ret.err_value)
 
     medias = medias_ret.ok_value
+    member_ret = check_member_data(medias[0].is_limited, medias[0].channel, user_id)
+    if member_ret.is_err:
+        return Result.err(member_ret.err_value)
 
     type_no = comment_type_no_map(input.type_name)
     parent: CommentData | None = None

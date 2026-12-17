@@ -1,10 +1,10 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
+from myus.usecase.like.core import like_comment, like_media
 from myus.usecase.quip.core import like_quip
-from myus.usecase.user.core import like_comment, like_media
 from myus.utils.common.logger import log
-from myus.utils.common.result import FatalError, NotFoundError
+from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from myus.utils.enum.error import ErrorType
 from .schema import LikeCommentIn, LikeMediaIn, LikeOut, LikeQuipIn
 from ....auth.router import auth_check
@@ -35,6 +35,8 @@ class LikeAPI:
             match like_ret.err_value:
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
@@ -63,6 +65,8 @@ class LikeAPI:
             match like_ret.err_value:
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:

@@ -84,6 +84,22 @@ def get_channel_member_data(channel: ChannelData, user_id: int | None) -> Result
 
 
 @Result.shield_exception()
+def check_member_data(is_limited: bool, channel: ChannelData, user_id: int | None) -> Result[None, AccessError]:
+    if not is_limited:
+        return Result.ok(None)
+
+    member_ret = get_channel_member_data(channel, user_id)
+    if member_ret.is_err:
+        return Result.err(member_ret.err_value)
+
+    if not member_ret.ok_value:
+        log.info("members only", channel_ulid=channel.ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.membersOnlyAction"))
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
 def check_limited_data(user_id: int, channel: ChannelData) -> Result[None, AccessError]:
     user_ret = get_user_data(user_id=user_id)
     if user_ret.is_err:
