@@ -5,36 +5,13 @@
   overflow: hidden;
 
   .link {
-    display: inline-flex;
-    align-items: center;
-    max-width: 100%;
-    text-decoration: none;
+    text-decoration-line: underline;
+    text-underline-offset: 2px;
     color: rgb(255, 255, 255);
 
     &:hover {
       color: rgb(0, 240, 240);
-
-      .chevron {
-        color: inherit;
-      }
     }
-  }
-
-  .item {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-  }
-
-  .text {
-    text-overflow: ellipsis;
-    overflow: hidden;
-  }
-
-  .chevron {
-    flex-shrink: 0;
-    margin-left: 2px;
-    color: rgb(170, 170, 170);
   }
 
   .copy {
@@ -48,22 +25,13 @@
 
     &.flow {
       .link {
+        display: inline-flex;
         gap: 40px;
-        max-width: none;
         animation: title_flow 12s linear infinite;
       }
 
-      .item {
-        flex-shrink: 0;
-      }
-
-      .text {
-        text-overflow: clip;
-        overflow: visible;
-      }
-
       .copy {
-        display: flex;
+        display: inline;
       }
     }
   }
