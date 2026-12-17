@@ -1464,6 +1464,40 @@
         ]
       }
     },
+    "/api/ogp/media/{media_path}/{ulid}": {
+      "get": {
+        "operationId": "myus_adapter_inbound_ogp_router_get_media",
+        "summary": "Get Media",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "media_path",
+            "schema": {
+              "title": "Media Path",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Ogp"
+        ]
+      }
+    },
     "/api/channel": {
       "post": {
         "operationId": "myus_adapter_inbound_channel_router_create",

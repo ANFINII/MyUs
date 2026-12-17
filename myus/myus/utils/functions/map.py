@@ -96,6 +96,40 @@ def country_currency(country: Country) -> Currency:
     return Currency.JPY
 
 
+def media_type_ogp(media_type: MediaType) -> str:
+    match media_type:
+        case MediaType.VIDEO:
+            return "video.other"
+        case MediaType.AUDIO:
+            return "music.song"
+        case MediaType.BLOG:
+            return "article"
+        case MediaType.COMIC:
+            return "book"
+        case MediaType.PICTURE | MediaType.CHAT:
+            return "website"
+        case _:
+            assert_never(media_type)
+
+
+def path_media_type(path: str) -> MediaType | None:
+    match path:
+        case "video":
+            return MediaType.VIDEO
+        case "audio":
+            return MediaType.AUDIO
+        case "blog":
+            return MediaType.BLOG
+        case "comic":
+            return MediaType.COMIC
+        case "picture":
+            return MediaType.PICTURE
+        case "chat":
+            return MediaType.CHAT
+        case _:
+            return None
+
+
 def product_media_type(product_type: ProductType) -> MediaType | None:
     match product_type:
         case ProductType.PLAN:

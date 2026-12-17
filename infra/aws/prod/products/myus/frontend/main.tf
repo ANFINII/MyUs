@@ -52,6 +52,13 @@ resource "aws_cloudfront_origin_access_control" "frontend" {
   signing_protocol                  = "sigv4"
 }
 
+resource "aws_cloudfront_function" "ogp" {
+  name    = "myus-ogp-${local.p.env}"
+  runtime = "cloudfront-js-2.0"
+  publish = true
+  code    = templatefile("${path.module}/ogp.js", { api_domain = "api.${local.p.domain}" })
+}
+
 module "frontend" {
   source = "../../../../modules/cloudfront-oac"
 
@@ -63,5 +70,6 @@ module "frontend" {
   cache_policy_id                     = data.aws_cloudfront_cache_policy.caching_optimized.id
   response_headers_policy_id          = data.aws_cloudfront_response_headers_policy.security_headers.id
   is_spa                              = true
+  viewer_request_function_arn         = aws_cloudfront_function.ogp.arn
   noncurrent_version_expiration_days  = 7
 }

@@ -21,6 +21,7 @@ from .media.metadata.category.router import CategoryAPI
 from .media.metadata.hashtag.router import HashtagAPI
 from .media.metadata.relation.router import RelationAPI
 from .media.router import HomeAPI, MediaLinkAPI, MediaViewAPI
+from .ogp.router import OgpAPI
 from .payment.router import PaymentAPI
 from .quip.router import QuipAPI
 from .setting.router import SettingProfileAPI, SettingMypageAPI, SettingCustomAPI, SettingNotificationAPI
@@ -34,6 +35,7 @@ api.add_router("/health", HealthAPI().router, tags=["Health"])
 api.add_router("/auth", AuthAPI().router, tags=["auth"])
 api.add_router("/user", UserAPI().router, tags=["user"])
 api.add_router("/user", UserpageAPI().router, tags=["user"])
+api.add_router("/ogp", OgpAPI().router, tags=["Ogp"])
 api.add_router("/channel", ChannelAPI().router, tags=["Channel"])
 api.add_router("/payment", PaymentAPI().router, tags=["Payment"])
 api.add_router("/advertise", AdvertiseAPI().router, tags=["Advertise"])
