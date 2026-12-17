@@ -1,11 +1,12 @@
 from django.conf import settings
+from myus.domain.media.blog.data import BlogData
 from myus.domain.media.common import FilterOption, PageOption, SortOption
 from myus.utils.common.logger import log
 from myus.utils.common.result import FindError, NotFoundError, Result
 from myus.utils.enum.media import MediaType
 from myus.utils.functions.common import create_url
 from myus.utils.functions.map import media_type_ogp, media_type_schema
-from myus.utils.functions.ogp import OGP_FIT_TYPES, ogp_fit_image
+from myus.utils.functions.ogp import OGP_FIT_TYPES, ogp_fit_image, ogp_text
 from .dto import OgpDTO
 from ..media.collection.series.core import get_series
 from ..media.common import get_media_repository
@@ -37,6 +38,8 @@ def get_media_ogp(media_type: MediaType, ulid: str) -> Result[OgpDTO, FindError]
     path = media_type.value.lower()
     description = obj.content[:OGP_DESCRIPTION_MAX] if len(obj.content) > 0 else obj.channel.name
     image = f"{settings.FRONTEND_URL}/ogp/{path}/{obj.ulid}.jpg" if media_type in OGP_FIT_TYPES and len(obj.thumbnail) > 0 else create_url(obj.thumbnail)
+    body = ogp_text(obj.richtext) if isinstance(obj, BlogData) and not obj.is_limited else ""
+    is_free = len(obj.paid_text) == 0 if isinstance(obj, BlogData) else True
     data = OgpDTO(
         title=obj.title,
         description=description,
@@ -47,6 +50,8 @@ def get_media_ogp(media_type: MediaType, ulid: str) -> Result[OgpDTO, FindError]
         schema=media_type_schema(media_type),
         author=obj.channel.owner.nickname,
         published_at=obj.published_at,
+        body=body,
+        is_free=is_free,
     )
     return Result.ok(data)
 
@@ -100,6 +105,8 @@ def get_userpage_ogp(ulid: str) -> Result[OgpDTO, FindError]:
         schema="ProfilePage",
         author=nickname,
         published_at=None,
+        body="",
+        is_free=True,
     )
     return Result.ok(data)
 
@@ -122,6 +129,8 @@ def get_series_ogp(ulid: str) -> Result[OgpDTO, FindError]:
         schema="CreativeWorkSeries",
         author=series.channel.owner.nickname,
         published_at=None,
+        body="",
+        is_free=True,
     )
     return Result.ok(data)
 
@@ -156,5 +165,7 @@ def get_quip_ogp(ulid: str) -> Result[OgpDTO, FindError]:
         schema="SocialMediaPosting",
         author=author.user.nickname,
         published_at=quip.created_at,
+        body="",
+        is_free=True,
     )
     return Result.ok(data)

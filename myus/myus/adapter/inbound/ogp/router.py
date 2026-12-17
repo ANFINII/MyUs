@@ -4,7 +4,8 @@ from myus.usecase.ogp.core import get_media_ogp, get_media_ogp_image, get_quip_o
 from myus.usecase.ogp.dto import OgpDTO
 from myus.utils.common.result import FindError, Result
 from myus.utils.functions.map import path_media_type
-from myus.utils.functions.ogp import OGP_FIT_TYPES, ogp_html
+from myus.utils.functions.ogp import OGP_FIT_TYPES
+from .convert import ogp_html
 
 
 class OgpAPI:
@@ -56,5 +57,5 @@ def ogp_response(data_ret: Result[OgpDTO, FindError]) -> HttpResponse:
         return HttpResponse(status=400)
 
     data = data_ret.ok_value
-    html = ogp_html(data.title, data.description, data.image, data.url, data.type, data.card, data.schema, data.author, data.published_at)
+    html = ogp_html(data)
     return HttpResponse(html, content_type="text/html; charset=utf-8")
