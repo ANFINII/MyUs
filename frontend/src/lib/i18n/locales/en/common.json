@@ -497,10 +497,8 @@
       "deleteRow": "Delete line"
     },
     "hires": {
-      "title": "Hi-Res audio sales",
       "file": "Hi-Res audio (FLAC)",
-      "fileHint": "You can choose a 24-bit FLAC file at 48kHz to 192kHz",
-      "stop": "Stop selling"
+      "fileHint": "You can choose a 24-bit FLAC file at 48kHz to 192kHz"
     },
     "header": {
       "selected": "{{count}} selected",

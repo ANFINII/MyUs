@@ -1,13 +1,13 @@
 from typing import assert_never
 from ninja import File, Form, Query, Router, UploadedFile
 from django.http import HttpRequest
-from myus.usecase.media.main.audio.core import get_audios_me, get_audio_me, update_audio, delete_audios, update_hires, delete_hires, create_audio, get_audios, get_audio_detail, get_hires_url
+from myus.usecase.media.main.audio.core import get_audios_me, get_audio_me, update_audio, delete_audios, create_audio, get_audios, get_audio_detail, get_hires_url
 from myus.usecase.media.main.audio.dto import AudioCreateDTO, AudioUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from .convert import convert_audios, convert_hires
-from .schema import AudioCreateIn, HiresUrlOut, AudioListOut, AudioDetailOut, AudioDetailsOut, AudioUpdateIn, HiresIn, AudioOut
+from .schema import AudioCreateIn, HiresUrlOut, AudioListOut, AudioDetailOut, AudioDetailsOut, AudioUpdateIn, AudioOut
 from ..schema import MediaCreateOut, MediaSeriesOut
 from ...interaction.comment.convert import convert_comments
 from ...metadata.hashtag.convert import convert_hashtags
@@ -25,8 +25,8 @@ class AudioAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: AudioCreateIn = Form(...), audio: UploadedFile = File(...), thumbnail: UploadedFile | None = File(None)):
-        log.info("request", input=input, audio=audio)
+    def create(request: HttpRequest, input: AudioCreateIn = Form(...), audio: UploadedFile = File(...), thumbnail: UploadedFile | None = File(None), hires: UploadedFile | None = File(None)):
+        log.info("request", input=input, audio=audio, hires=hires)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -37,7 +37,7 @@ class AudioAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = AudioCreateDTO(**input.model_dump())
-        obj_ret = create_audio(user_id=user_id, input=dto, audio=audio, thumbnail=thumbnail)
+        obj_ret = create_audio(user_id=user_id, input=dto, audio=audio, thumbnail=thumbnail, hires=hires)
         if obj_ret.is_err:
             message = obj_ret.err_value.message
             match obj_ret.err_value:
@@ -187,8 +187,8 @@ class AudioAPI:
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def update(request: HttpRequest, ulid: str, input: AudioUpdateIn = Form(...), thumbnail: UploadedFile | None = File(None), audio: UploadedFile | None = File(None)):
-        log.info("request", ulid=ulid, input=input, thumbnail=thumbnail, audio=audio)
+    def update(request: HttpRequest, ulid: str, input: AudioUpdateIn = Form(...), thumbnail: UploadedFile | None = File(None), audio: UploadedFile | None = File(None), hires: UploadedFile | None = File(None)):
+        log.info("request", ulid=ulid, input=input, thumbnail=thumbnail, audio=audio, hires=hires)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -199,7 +199,7 @@ class AudioAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = AudioUpdateDTO(**input.model_dump())
-        update_ret = update_audio(user_id, ulid, dto, thumbnail, audio)
+        update_ret = update_audio(user_id, ulid, dto, thumbnail, audio, hires)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:
@@ -272,61 +272,3 @@ class AudioAPI:
 
         url = url_ret.ok_value
         return 200, HiresUrlOut(url=url)
-
-    @staticmethod
-    @router.put("/{ulid}/hires", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def update_hires(request: HttpRequest, ulid: str, input: HiresIn = Form(...), hires: UploadedFile | None = File(None)):
-        log.info("request", ulid=ulid, input=input, hires=hires)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        update_ret = update_hires(user_id, ulid, input.price, input.sale_status, hires)
-        if update_ret.is_err:
-            message = update_ret.err_value.message
-            match update_ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(update_ret.err_value)
-
-        return 200, SuccessOut(message="OK")
-
-    @staticmethod
-    @router.delete("/{ulid}/hires", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def delete_hires(request: HttpRequest, ulid: str):
-        log.info("request", ulid=ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        delete_ret = delete_hires(user_id, ulid)
-        if delete_ret.is_err:
-            message = delete_ret.err_value.message
-            match delete_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(delete_ret.err_value)
-
-        return 200, SuccessOut(message="OK")

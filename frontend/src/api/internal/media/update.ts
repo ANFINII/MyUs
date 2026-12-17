@@ -1,8 +1,8 @@
 import { LARGE_UPLOAD_TIMEOUT_MS, apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { SuccessOut } from 'api/schema/common'
-import { VideoUpdateIn, AudioUpdateIn, HiresIn, BlogUpdateIn, ComicUpdateIn, PictureUpdateIn, ChatUpdateIn } from 'api/schema/media'
-import { apiVideo, apiAudio, apiHires, apiBlog, apiComic, apiPicture, apiChat } from 'api/uri'
+import { VideoUpdateIn, AudioUpdateIn, BlogUpdateIn, ComicUpdateIn, PictureUpdateIn, ChatUpdateIn } from 'api/schema/media'
+import { apiVideo, apiAudio, apiBlog, apiComic, apiPicture, apiChat } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const putVideo = async (ulid: string, request: VideoUpdateIn): Promise<ApiOut<SuccessOut>> => {
@@ -10,11 +10,7 @@ export const putVideo = async (ulid: string, request: VideoUpdateIn): Promise<Ap
 }
 
 export const putAudio = async (ulid: string, request: AudioUpdateIn): Promise<ApiOut<SuccessOut>> => {
-  return await apiOut(apiClient('form').put(apiAudio(ulid), camelSnake(request)))
-}
-
-export const putHires = async (ulid: string, request: HiresIn): Promise<ApiOut<SuccessOut>> => {
-  return await apiOut(apiClient('form', LARGE_UPLOAD_TIMEOUT_MS).put(apiHires(ulid), camelSnake(request)))
+  return await apiOut(apiClient('form', LARGE_UPLOAD_TIMEOUT_MS).put(apiAudio(ulid), camelSnake(request)))
 }
 
 export const putBlog = async (ulid: string, request: BlogUpdateIn): Promise<ApiOut<SuccessOut>> => {

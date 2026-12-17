@@ -5,12 +5,14 @@ import { putAudio } from 'api/internal/media/update'
 import { ChannelOut } from 'api/schema/channel'
 import { AudioUpdateIn } from 'api/schema/media'
 import { AudioOut } from 'api/schema/media'
+import { HiresOut } from 'api/schema/media'
 import { CategoryOut } from 'api/schema/media/metadata/category'
 import { PaymentSellerOut } from 'api/schema/payment'
-import { Fetch, FetchError } from 'utils/constants/enum'
+import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
 import { previewUrl } from 'utils/functions/file'
+import { flacHires, hiresError } from 'utils/functions/media/audio'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -26,7 +28,8 @@ import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
-import HiresSale from '../HiresSale'
+import SaleInput from 'components/widgets/SaleInput'
+import HiresFile from '../HiresFile'
 import LyricEditor from '../LyricEditor'
 import LyricHint from '../LyricHint'
 
@@ -40,6 +43,9 @@ interface Props {
 export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
   const { title, content, lyric, isLimited, isPublished, publishedAt, category } = data
+  const price = data.product?.price.amount ?? 0
+  const currency = data.product?.price.currency ?? seller.currency
+  const saleStatus = data.product?.status === ProductStatus.Stopped ? SaleStatus.Stopped : SaleStatus.OnSale
   const categoryUlid = category.ulid
 
   const router = useRouter()
@@ -49,7 +55,9 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [audioUrl, setAudioUrl] = useState<string>('')
-  const [values, setValues] = useState<AudioUpdateIn>({ categoryUlid, title, content, lyric, isLimited, isPublished, publishedAt })
+  const [isSale, setIsSale] = useState<boolean>(!!data.product)
+  const [fileHires, setFileHires] = useState<HiresOut | undefined>(undefined)
+  const [values, setValues] = useState<AudioUpdateIn>({ categoryUlid, title, content, lyric, price, saleStatus, isLimited, isPublished, publishedAt })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -64,10 +72,23 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleImage = (file: File) => setValues({ ...values, thumbnail: file })
+  const handlePrice = (price: number) => setValues({ ...values, price })
+  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
 
   const handleFile = (file: File) => {
     setValues({ ...values, audio: file })
     setAudioUrl(previewUrl(file, audioUrl))
+  }
+
+  const handleSale = () => {
+    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, hires: undefined } : { saleStatus: SaleStatus.OnSale }
+    setValues({ ...values, ...sale })
+    setIsSale(!isSale)
+  }
+
+  const handleHires = async (file: File) => {
+    setValues({ ...values, hires: file })
+    setFileHires(await flacHires(file))
   }
 
   const handleLyric = (lyric: string) => {
@@ -78,6 +99,11 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const handleForm = async () => {
     const { categoryUlid, title, content } = values
     if (!validate({ categoryUlid, title, content })) return
+    const hiresMessage = isSale ? hiresError(values.hires ? fileHires : data.hires, values.price) : ''
+    if (hiresMessage !== '') {
+      handleToast(hiresMessage, true)
+      return
+    }
     handleLoading(true)
     const ret = await putAudio(data.ulid, values)
     handleLoading(false)
@@ -110,7 +136,19 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
           <LyricHint onClick={handleModal} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleImage} />
           <InputFile label={t('manage.form.audio')} accept="audio/*" onChange={handleFile} />
-          <HiresSale ulid={data.ulid} seller={seller} hires={data.hires} product={data.product} />
+          <SaleInput
+            isSale={isSale}
+            isStopped={values.saleStatus === SaleStatus.Stopped}
+            price={values.price}
+            currency={currency}
+            isAvailable={seller.isAvailable || !!data.product}
+            isEnabled={seller.isEnabled || !!data.product}
+            onSale={handleSale}
+            onPrice={handlePrice}
+            onStop={data.product ? handleStop : undefined}
+          >
+            <HiresFile hires={values.hires ? fileHires : data.hires} onChange={handleHires} />
+          </SaleInput>
         </VStack>
       </form>
       {isModal && <LyricEditor src={audioUrl || data.audio} lyric={values.lyric} onClose={handleModal} onApply={handleLyric} />}

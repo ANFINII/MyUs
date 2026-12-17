@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { BulkDeleteIn, SuccessOut } from 'api/schema/common'
-import { apiVideos, apiAudios, apiHires, apiBlogs, apiComics, apiPictures, apiChats } from 'api/uri'
+import { apiVideos, apiAudios, apiBlogs, apiComics, apiPictures, apiChats } from 'api/uri'
 
 export const deleteVideos = async (request: BulkDeleteIn): Promise<ApiOut<SuccessOut>> => {
   return await apiOut(apiClient('json').delete(apiVideos, { data: request }))
@@ -9,10 +9,6 @@ export const deleteVideos = async (request: BulkDeleteIn): Promise<ApiOut<Succes
 
 export const deleteAudios = async (request: BulkDeleteIn): Promise<ApiOut<SuccessOut>> => {
   return await apiOut(apiClient('json').delete(apiAudios, { data: request }))
-}
-
-export const deleteHires = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
-  return await apiOut(apiClient('json').delete(apiHires(ulid)))
 }
 
 export const deleteBlogs = async (request: BulkDeleteIn): Promise<ApiOut<SuccessOut>> => {

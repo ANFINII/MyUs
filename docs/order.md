@@ -95,7 +95,7 @@ class PaymentEvent(models.Model):
 - API の節: [api.md](api.md) の節は、モデルの番号の順に近づける。Auth → User → Setting → Channel → Userpage → Home・MediaView → Video・Audio・Blog・Comic・Picture・Chat → Category・Hashtag・Relation → Series・Playlist・WatchLater・WatchHistory → Like・Comment・Message → Quip → Advertise → Payment → Analytics。`routers.py` の `add_router` は、先頭の Auth・User・Userpage・Channel・Payment・Advertise・Analytics を変えない
 - API の class のメソッド: `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → その API だけの操作。無いものは飛ばす
   - 閲覧や視聴の記録を作る補助の `create_view`・`create_watch` は、その API だけの操作として後ろに置く。アナリティクスは `get` → `get_compare` → `list_ai_history` → `create_ai_history` → `delete_ai_history` → `get_media` → `create_watch` → `create_impression` → `create_ai` → `create_media_ai` → `create_compare_ai`
-  - その API だけの操作は、流れのあるものを起きる順 `create_upload` → `create_upload_part`、下のリソースを `get_hires` → `update_hires` → `delete_hires` にする
+  - その API だけの操作は、流れのあるものを起きる順 `create_upload` → `create_upload_part`、下のリソースを `get_hires` にする
   - パスが `/upload`・`/global`・`/subscribe` のように固定の語で始まる操作も、基本のメソッドの後ろに置く
   - 例: 動画は `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → `create_upload` → `create_upload_part`、チャンネルは `create` → `list` → `update` → `archive` → `save_subscribe` → `list_subscribe`、広告は `create` → `list_me` → `list_personal` → `list_global` → `get` → `update` → `delete` → `create_view`
 - FE の hooks と useState: [frontend.md](frontend.md) の「hooks の並び」「hooks の前後の変数」「useState」に従う
