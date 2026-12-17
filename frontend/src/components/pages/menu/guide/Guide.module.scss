@@ -833,12 +833,22 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .media .media_panel,
-  .support,
-  .collect .nest,
-  .collect .col_notes,
-  .collect .spec_cols {
+  .media {
+    .media_panel {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .support {
     grid-template-columns: 1fr;
+  }
+
+  .collect {
+    .nest,
+    .col_notes,
+    .spec_cols {
+      grid-template-columns: 1fr;
+    }
   }
 
   .connect {
@@ -852,7 +862,11 @@
     grid-template-columns: 1fr;
   }
 
-  .media .fact b {
-    font-size: 15px;
+  .media {
+    .fact {
+      b {
+        font-size: 15px;
+      }
+    }
   }
 }

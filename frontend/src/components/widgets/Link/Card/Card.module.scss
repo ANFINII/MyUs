@@ -137,7 +137,9 @@
 }
 
 @media screen and (max-width: 760px) {
-  .card .thumb {
-    width: 96px;
+  .card {
+    .thumb {
+      width: 96px;
+    }
   }
 }
