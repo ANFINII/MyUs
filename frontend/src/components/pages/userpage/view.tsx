@@ -40,6 +40,7 @@ import PlaylistCard from 'components/widgets/Card/Playlist'
 import SeriesCard from 'components/widgets/Card/Series'
 import MediaDescription from 'components/widgets/Media/Description'
 import MembershipBanner from 'components/widgets/MembershipBanner'
+import MembershipBar from 'components/widgets/MembershipBar'
 import MembershipButton from 'components/widgets/MembershipButton'
 import QuipItem from 'components/widgets/Quip/Item'
 import Empty from 'components/widgets/Status/Empty'
@@ -80,6 +81,7 @@ export default function Userpage(props: Props): React.JSX.Element {
   const selectedTab = Object.values(UserpageTab).find((value) => value === router.query.tab) ?? (search.name ? UserpageTab.Posts : UserpageTab.Info)
   const formattedDate = toDate(joinedAt).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long', day: 'numeric' })
   const selectedChannel = userChannels.find((c) => c.ulid === channelUlid)
+  const limitedCount = [...media.videos, ...media.audios, ...media.blogs, ...media.comics, ...media.pictures, ...media.chats].filter((item) => item.isLimited).length
   const isSubscribe = !!selectedChannel && subscribeChannelUlids.includes(selectedChannel.ulid)
 
   const seriesGroups = Object.values(MediaType)
@@ -241,7 +243,12 @@ export default function Userpage(props: Props): React.JSX.Element {
           </div>
         )}
 
-        {selectedTab === UserpageTab.Posts && <MediaIndexList media={media} />}
+        {selectedTab === UserpageTab.Posts && (
+          <>
+            {selectedChannel && <MembershipBar channel={selectedChannel} count={limitedCount} />}
+            <MediaIndexList media={media} />
+          </>
+        )}
 
         {selectedTab === UserpageTab.Quip &&
           (quipItems.length === 0 ? (

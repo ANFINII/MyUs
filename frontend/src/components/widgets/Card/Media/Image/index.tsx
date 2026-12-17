@@ -2,10 +2,10 @@ import { MediaOut } from 'api/schema/media/common'
 import { MediaType } from 'utils/constants/enum'
 import Card from 'components/parts/Card'
 import ExImage from 'components/parts/ExImage'
-import Label from 'components/parts/Label'
 import Link from 'components/parts/Link'
 import style from './Image.module.scss'
 import CardMediaContent from '../Content'
+import CardMediaLabels from '../Labels'
 
 interface Props {
   mediaType: MediaType
@@ -24,7 +24,7 @@ export default function ImageCard(props: Props): React.JSX.Element {
         <Link href={href}>
           <ExImage src={thumbnail} width="312" height="176" className={style.thumbnail} />
         </Link>
-        {badge && <Label label={badge} color="dark" className={style.badge} />}
+        <CardMediaLabels isLimited={media.isLimited} badge={badge} />
       </div>
       <CardMediaContent mediaType={mediaType} href={href} media={media} />
     </Card>

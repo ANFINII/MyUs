@@ -10,6 +10,7 @@ import ExImage from 'components/parts/ExImage'
 import PlaylistAdd from 'components/widgets/PlaylistAdd'
 import style from './Audio.module.scss'
 import CardMediaContent from '../Content'
+import CardMediaLabels from '../Labels'
 
 interface Props {
   item: AudioOut
@@ -53,6 +54,7 @@ export default function AudioCard(props: Props): React.JSX.Element {
         <ExImage src={thumbnail || channel.avatar} width="176" height="176" className={style.thumbnail} />
         <span className={style.play} />
         {duration > 0 && <span className={style.duration}>{formatTime(duration)}</span>}
+        <CardMediaLabels isLimited={item.isLimited} />
       </div>
       <PlaylistAdd audioUlid={ulid} className={style.playlist_add} />
       <CardMediaContent mediaType={MediaType.Audio} href={`/media/audio/${ulid}`} media={item} />
