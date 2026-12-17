@@ -39,7 +39,7 @@ export const clampDate = (date: Date, bounds: Bounds): Date => {
   return date
 }
 
-export const initialDate = (mode: DateMode, isTime: boolean): Date => {
+export const initDate = (mode: DateMode, isTime: boolean): Date => {
   const now = new Date()
   if (mode === 'past') return new Date(now.getFullYear() - PAST_INITIAL_AGE, 5, 15)
   if (!isTime) return new Date(now.getFullYear(), now.getMonth(), now.getDate())

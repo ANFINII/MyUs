@@ -26,6 +26,7 @@
 | イベントハンドラー | `handle${Event}` | `handleSubmit` |
 | Props で受ける関数 | `on${Event}` | `onChange`・`onClose` |
 | 真偽値の変数 | `is${State}` | `isLoading`・`isOpen` |
+| 最初の値 | `init${Name}` | `initText`・`initDate` |
 
 ### 型の名前
 

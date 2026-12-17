@@ -28,12 +28,13 @@ import style from './QuipCreate.module.scss'
 interface Props {
   open: boolean
   channels?: ChannelOut[]
+  text?: string
   onClose: () => void
   onCreate: (quip: QuipOut) => void
 }
 
 export default function QuipCreateModal(props: Props): React.JSX.Element {
-  const { open, channels = [], onClose, onCreate } = props
+  const { open, channels = [], text: initText = '', onClose, onCreate } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -42,7 +43,7 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { loading: isMediaLoading, handleLoading: handleMediaLoading } = useLoading()
   const [channelUlid, setChannelUlid] = useState<string>('')
-  const [text, setText] = useState<string>('')
+  const [text, setText] = useState<string>(initText)
   const [images, setImages] = useState<ImageItem[]>([])
   const [editorKey, setEditorKey] = useState<number>(0)
   const [isMediaModal, setIsMediaModal] = useState<boolean>(false)
@@ -106,7 +107,7 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     onCreate(ret.value)
-    setText('')
+    setText(initText)
     setImages([])
   }
 
