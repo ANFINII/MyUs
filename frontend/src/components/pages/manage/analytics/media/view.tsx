@@ -32,7 +32,7 @@ interface Props {
   data?: AnalyticsMediaOut
 }
 
-export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
+export default function AnalyticsMedia(props: Props): React.JSX.Element {
   const { period, isPlan, data } = props
 
   const isWatch = !!data && WATCH_MEDIA_TYPES.includes(data.mediaType)
