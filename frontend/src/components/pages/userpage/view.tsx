@@ -205,7 +205,7 @@ export default function Userpage(props: Props): React.JSX.Element {
             </div>
             {limitedCount > 0 && (
               <Button
-                color={isLimitedOnly && selectedTab === UserpageTab.Posts ? 'gold' : 'white'}
+                color="gold"
                 size="s"
                 name={`${t('membership.limited')} ${limitedCount}`}
                 icon={<LimitedMark />}
