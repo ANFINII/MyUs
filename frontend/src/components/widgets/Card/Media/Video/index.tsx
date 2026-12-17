@@ -7,6 +7,7 @@ import Card from 'components/parts/Card'
 import WatchLaterAdd from 'components/widgets/WatchLaterAdd'
 import style from './Video.module.scss'
 import CardMediaContent from '../Content'
+import CardMediaLabels from '../Labels'
 
 interface Props {
   item: VideoOut
@@ -42,6 +43,7 @@ export default function VideoCard(props: Props): React.JSX.Element {
       <div className={style.thumbnail_box} onClick={handleClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
         <video ref={videoRef} src={convert} poster={thumbnail} muted loop playsInline preload="none" className={style.video} onLoadedMetadata={handleLoadedMetadata} />
         {duration > 0 && <span className={style.duration}>{formatTime(duration)}</span>}
+        <CardMediaLabels isLimited={item.isLimited} />
       </div>
       <WatchLaterAdd videoUlid={ulid} isWatchLater={isWatchLater} className={style.watch_later_add} />
       <CardMediaContent mediaType={MediaType.Video} href={`/media/video/${ulid}`} media={item} />

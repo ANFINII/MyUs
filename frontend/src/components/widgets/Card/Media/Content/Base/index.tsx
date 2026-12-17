@@ -4,7 +4,6 @@ import { useDatetime } from 'components/hooks/useDatetime'
 import CountStat from 'components/parts/Count/Stat'
 import CardName from 'components/widgets/Card/Name'
 import CardTitle from 'components/widgets/Card/Title'
-import LimitedMark from 'components/widgets/LimitedMark'
 import style from './Base.module.scss'
 
 interface Props {
@@ -14,7 +13,7 @@ interface Props {
 
 export default function CardMediaContentBase(props: Props): React.JSX.Element {
   const { media, isSide } = props
-  const { title, viewCount, likeCount, isLimited, createdAt, channel } = media
+  const { title, viewCount, likeCount, createdAt, channel } = media
   const { name } = channel
 
   const { formatTimeAgo } = useDatetime()
@@ -23,7 +22,6 @@ export default function CardMediaContentBase(props: Props): React.JSX.Element {
     <div className={cx(style.content_base, isSide && style.side)}>
       <CardTitle title={title} lines={isSide ? 3 : 2} />
       <CardName className={style.channel}>
-        {isLimited && <LimitedMark />}
         <span>{name}</span>
       </CardName>
       <div className={style.stats}>
