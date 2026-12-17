@@ -28,7 +28,7 @@ def create_comic_data(data: ComicData, price: PriceData | None) -> Result[int, F
 
     if price is not None:
         product_repo = injector.get(ProductInterface)
-        product = ProductData(id=0, ulid="", owner_id=data.channel.owner.id, type=ProductType.COMIC, name="", status=ProductStatus.ON_SALE, items=[ProductItemData(object_type=ProductItemType.COMIC, object_id=new_ids[0])], price=price, past_prices=[])
+        product = ProductData(id=0, ulid="", owner_id=data.channel.owner.id, type=ProductType.COMIC, name="", description="", status=ProductStatus.ON_SALE, items=[ProductItemData(object_type=ProductItemType.COMIC, object_id=new_ids[0])], price=price, past_prices=[])
         product_ret = product_repo.bulk_save([product])
         if product_ret.is_err:
             return Result.err(product_ret.err_value)

@@ -11,6 +11,7 @@ class ProductData:
     owner_id: int
     type: ProductType
     name: str
+    description: str
     status: ProductStatus
     items: list[ProductItemData]
     price: PriceData

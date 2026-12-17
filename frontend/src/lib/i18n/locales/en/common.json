@@ -141,6 +141,7 @@
     "membershipPlanRequired": "You need the Premium plan or higher to open a membership",
     "membershipSubscriberRequired": "You need at least 10,000 channel subscribers to open a membership",
     "membershipPriceRange": "Set the monthly price between 300 and 10,000",
+    "membershipDescriptionLength": "Keep the introduction to 500 characters",
     "limitedNotOpen": "Open a membership to make posts members-only",
     "membershipNotFound": "This channel does not have a membership",
     "membershipClosed": "This channel is not accepting new members",

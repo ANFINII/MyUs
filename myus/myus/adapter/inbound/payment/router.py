@@ -283,7 +283,7 @@ class PaymentAPI:
 
         membership = membership_ret.ok_value
         price = MoneyOut(amount=membership.price.amount, currency=membership.price.currency) if membership.price is not None else None
-        return 200, PaymentMembershipOut(price=price, is_closed=membership.is_closed, is_member=membership.is_member, is_canceled=membership.is_canceled, period_ends_at=membership.period_ends_at)
+        return 200, PaymentMembershipOut(price=price, description=membership.description, is_closed=membership.is_closed, is_member=membership.is_member, is_canceled=membership.is_canceled, period_ends_at=membership.period_ends_at)
 
     @staticmethod
     @router.post("/membership/checkout", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
@@ -332,7 +332,7 @@ class PaymentAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        save_ret = save_membership(user_id, input.channel_ulid, input.price)
+        save_ret = save_membership(user_id, input.channel_ulid, input.price, input.description)
         if save_ret.is_err:
             message = save_ret.err_value.message
             match save_ret.err_value:

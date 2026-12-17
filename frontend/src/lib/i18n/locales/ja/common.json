@@ -141,6 +141,7 @@
     "membershipPlanRequired": "メンバーシップは Premium 以上のプランで開けます",
     "membershipSubscriberRequired": "メンバーシップは、チャンネル登録者が 10,000 人以上で開けます",
     "membershipPriceRange": "月額は 300〜10,000 の間にしてください",
+    "membershipDescriptionLength": "紹介の文は 500 文字までにしてください",
     "limitedNotOpen": "メンバー限定は、メンバーシップを開くと選べます",
     "membershipNotFound": "このチャンネルはメンバーシップを開いていません",
     "membershipClosed": "このチャンネルはメンバーの受付を止めています",

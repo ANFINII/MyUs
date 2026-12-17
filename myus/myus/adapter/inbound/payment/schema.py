@@ -60,6 +60,7 @@ class PaymentProductCheckoutIn(BaseModel):
 class PaymentMembershipIn(BaseModel):
     channel_ulid: str
     price: int
+    description: str
 
 
 class PaymentMembershipChannelIn(BaseModel):
@@ -73,6 +74,7 @@ class PaymentMembershipCheckoutIn(BaseModel):
 
 class PaymentMembershipOut(BaseModel):
     price: MoneyOut | None
+    description: str
     is_closed: bool
     is_member: bool
     is_canceled: bool

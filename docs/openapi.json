@@ -15125,6 +15125,10 @@
               }
             ]
           },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
           "is_closed": {
             "title": "Is Closed",
             "type": "boolean"
@@ -15152,6 +15156,7 @@
         },
         "required": [
           "price",
+          "description",
           "is_closed",
           "is_member",
           "is_canceled",
@@ -15169,11 +15174,16 @@
           "price": {
             "title": "Price",
             "type": "integer"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
           }
         },
         "required": [
           "channel_ulid",
-          "price"
+          "price",
+          "description"
         ],
         "title": "PaymentMembershipIn",
         "type": "object"
