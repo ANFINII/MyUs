@@ -33,6 +33,16 @@ export const apiChannel = (ulid: string) => base + `/channel/${ulid}`
 export const apiChannelArchive = (ulid: string) => base + `/channel/${ulid}/archive`
 export const apiChannelSubscribe = base + '/channel/subscribe'
 
+// Quip
+export const apiQuips = base + '/quip'
+export const apiQuipTimeline = base + '/quip/timeline'
+export const apiQuipTrend = base + '/quip/trend'
+export const apiQuipHashtagTrend = base + '/quip/hashtag/trend'
+export const apiQuip = (ulid: string) => base + `/quip/${ulid}`
+export const apiQuipNotes = (ulid: string) => base + `/quip/${ulid}/note`
+export const apiQuipNote = (ulid: string, noteUlid: string) => base + `/quip/${ulid}/note/${noteUlid}`
+export const apiQuipRepost = (ulid: string) => base + `/quip/${ulid}/repost`
+
 // Payment
 export const apiPaymentSubscription = base + '/payment/subscription'
 export const apiPaymentPlans = base + '/payment/plan'
@@ -144,16 +154,6 @@ export const apiMessagePollVote = (ulid: string) => base + `/media/interaction/m
 export const apiMessagePollClose = (ulid: string) => base + `/media/interaction/message/${ulid}/poll/close`
 export const apiMessageLinks = base + '/media/interaction/message/link'
 export const apiMessageAi = base + '/media/interaction/message/ai'
-
-// Quip
-export const apiQuips = base + '/quip'
-export const apiQuipTimeline = base + '/quip/timeline'
-export const apiQuipTrend = base + '/quip/trend'
-export const apiQuipHashtagTrend = base + '/quip/hashtag/trend'
-export const apiQuip = (ulid: string) => base + `/quip/${ulid}`
-export const apiQuipNotes = (ulid: string) => base + `/quip/${ulid}/note`
-export const apiQuipNote = (ulid: string, noteUlid: string) => base + `/quip/${ulid}/note/${noteUlid}`
-export const apiQuipRepost = (ulid: string) => base + `/quip/${ulid}/repost`
 
 // Collection
 export const apiSeriesListMe = base + '/media/collection/series/me'
