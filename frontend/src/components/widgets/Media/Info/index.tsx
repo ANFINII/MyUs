@@ -84,7 +84,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
         <div className={cx(style.counts, style[size])}>
           <CountView size={iconSize} viewCount={viewCount} />
           <CountLike isLike={isLike} disable={!user.isActive} size={iconSize} count={likeCount} onClick={onLike} />
-          <div className={style.share}>
+          <div className={cx(style.share, style[size])}>
             <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} />
           </div>
         </div>
