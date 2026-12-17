@@ -61,8 +61,8 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/manage/blog')
   const handleModal = () => setIsModal(!isModal)
-  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePromotion = () => setValues({ ...values, isPromotion: !values.isPromotion })
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
