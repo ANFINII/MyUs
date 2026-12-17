@@ -13,3 +13,5 @@ class OgpDTO:
     schema: str
     author: str
     published_at: datetime | None
+    body: str
+    is_free: bool

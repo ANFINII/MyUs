@@ -1,15 +1,15 @@
-import json
-from datetime import datetime
-from html import escape
+import re
+from html import unescape
 from io import BytesIO
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
-from django.conf import settings
 from django.core.files.storage import default_storage
+from django.utils.html import strip_tags
 from ..enum.media import MediaType
 
 
 OGP_WIDTH = 1200
 OGP_HEIGHT = 630
+OGP_BODY_MAX = 5000
 OGP_FIT_TYPES = (MediaType.AUDIO, MediaType.COMIC)
 
 
@@ -26,45 +26,8 @@ def ogp_fit_image(path: str) -> bytes:
     return buf.getvalue()
 
 
-def ogp_json_ld(title: str, description: str, image: str, url: str, schema: str, author: str, published_at: datetime | None) -> str:
-    data: dict[str, object] = {"@context": "https://schema.org", "@type": schema, "name": title, "description": description, "url": url, "image": image}
-    if schema == "ProfilePage":
-        data["mainEntity"] = {"@type": "Person", "name": author, "image": image}
-    else:
-        data["author"] = {"@type": "Person", "name": author}
-        if published_at is not None:
-            data["uploadDate" if schema in ("VideoObject", "AudioObject") else "datePublished"] = published_at.isoformat()
-        if schema == "VideoObject" or schema == "AudioObject":
-            data["thumbnailUrl"] = image
-    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
-
-
-def ogp_html(title: str, description: str, image: str, url: str, type: str, card: str, schema: str, author: str, published_at: datetime | None) -> str:
-    page_title = escape(f"{title} | MyUs")
-    desc = escape(description)
-    page_url = escape(url)
-    image_url = image if len(image) > 0 else f"{settings.FRONTEND_URL}/image/ogp.png"
-    page_image = escape(image_url)
-    json_ld = ogp_json_ld(title, description, image_url, url, schema, author, published_at)
-    return f"""<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<title>{page_title}</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="{page_url}">
-<meta property="og:title" content="{page_title}">
-<meta property="og:description" content="{desc}">
-<meta property="og:type" content="{escape(type)}">
-<meta property="og:url" content="{page_url}">
-<meta property="og:site_name" content="MyUs">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="{page_image}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="{escape(card)}">
-<script type="application/ld+json">{json_ld}</script>
-</head>
-<body></body>
-</html>
-"""
+def ogp_text(html: str) -> str:
+    html = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S | re.I)
+    html = re.sub(r"</(p|h[1-6]|li|div|blockquote|pre|tr)>|<br\s*/?>", " ", html, flags=re.I)
+    text = unescape(strip_tags(html))
+    return re.sub(r"\s+", " ", text).strip()[:OGP_BODY_MAX]
