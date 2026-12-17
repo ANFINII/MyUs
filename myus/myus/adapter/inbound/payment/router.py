@@ -7,7 +7,7 @@ from myus.usecase.advertise.core import get_ad_price
 from myus.usecase.payment.advertise.core import create_ad_checkout, cancel_ad
 from myus.usecase.payment.event.core import verify_webhook, receive_payment_event
 from myus.usecase.payment.purchase.core import get_purchases, get_seller_purchases
-from myus.usecase.payment.membership.core import get_membership, save_membership, delete_membership, create_membership_checkout, cancel_membership
+from myus.usecase.payment.membership.core import get_membership, get_membership_joins, get_membership_members, save_membership, delete_membership, create_membership_checkout, cancel_membership
 from myus.usecase.payment.seller.core import get_seller, onboard_seller, get_sales
 from myus.usecase.payment.subscription.core import get_subscription, get_plan_prices, create_checkout, change_plan, create_payment_method_session, cancel_subscription, revoke_cancellation
 from myus.usecase.product.core import create_product_checkout
@@ -16,7 +16,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, 
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.payment import PaymentProvider, RefundError, SubscriptionStatus, WebhookVerifyError
 from myus.utils.functions.common import create_url
-from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentPurchaseOut, PaymentSellerPurchaseOut, PaymentSellerOnboardOut, PaymentWebhookOut
+from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentMembershipJoinOut, PaymentMembershipMemberOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentPurchaseOut, PaymentSellerPurchaseOut, PaymentSellerOnboardOut, PaymentWebhookOut
 from ..advertise.schema import AdvertisePriceIn, AdvertisePriceOut
 from ..auth.router import auth_check
 from ..channel.convert import convert_channel
@@ -287,6 +287,46 @@ class PaymentAPI:
         membership = membership_ret.ok_value
         price = MoneyOut(amount=membership.price.amount, currency=membership.price.currency) if membership.price is not None else None
         return 200, PaymentMembershipOut(price=price, description=membership.description, banner=create_url(membership.banner), is_closed=membership.is_closed, is_member=membership.is_member, is_canceled=membership.is_canceled, period_ends_at=membership.period_ends_at)
+
+    @staticmethod
+    @router.get("/membership/join", response={200: list[PaymentMembershipJoinOut], 400: ErrorOut, 500: ErrorOut})
+    def list_membership_join(request: HttpRequest):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = get_membership_joins(user_id)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        joins = ret.ok_value
+        return 200, [PaymentMembershipJoinOut(channel=convert_channel(j.channel), price=MoneyOut(amount=j.price.amount, currency=j.price.currency), started_at=j.started_at, period_ends_at=j.period_ends_at, is_canceled=j.is_canceled) for j in joins]
+
+    @staticmethod
+    @router.get("/membership/member", response={200: list[PaymentMembershipMemberOut], 400: ErrorOut, 500: ErrorOut})
+    def list_membership_member(request: HttpRequest):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = get_membership_members(user_id)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        members = ret.ok_value
+        return 200, [PaymentMembershipMemberOut(started_at=m.started_at, months=m.months, is_canceled=m.is_canceled) for m in members]
 
     @staticmethod
     @router.post("/membership/checkout", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})

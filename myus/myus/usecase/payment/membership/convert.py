@@ -32,6 +32,22 @@ def get_membership_subscription_data(user_id: int, product_id: int) -> Result[Su
 
 
 @Result.shield_exception()
+def get_membership_subscriptions_data(filter: SubscriptionFilterOption) -> Result[list[SubscriptionData], FatalError]:
+    repo = injector.get(SubscriptionInterface)
+    ids_ret = repo.get_ids(filter, SubscriptionSortOption(is_asc=False), SubscriptionPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    subscriptions_ret = repo.bulk_get(ids)
+    if subscriptions_ret.is_err:
+        return Result.err(subscriptions_ret.err_value)
+
+    subscriptions = subscriptions_ret.ok_value
+    return Result.ok([s for s in subscriptions if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE)])
+
+
+@Result.shield_exception()
 def cancel_memberships_data(user_id: int, filter: SubscriptionFilterOption) -> Result[list[CancelResult], FindError]:
     repo = injector.get(SubscriptionInterface)
     ids_ret = repo.get_ids(filter, SubscriptionSortOption(), SubscriptionPageOption())

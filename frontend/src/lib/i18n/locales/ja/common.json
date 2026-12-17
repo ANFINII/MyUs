@@ -474,7 +474,15 @@
     },
     "purchaseTab": {
       "purchase": "購入",
-      "sale": "販売"
+      "sale": "販売",
+      "membership": "メンバーシップ"
+    },
+    "membership": {
+      "join": "入っているチャンネル",
+      "member": "自分のチャンネルのメンバー",
+      "active": "加入中",
+      "canceled": "解約済み",
+      "endsOn": "{{date}} で終了"
     },
     "series": {
       "mediaType": "種類",
@@ -538,7 +546,11 @@
       "status": "状態",
       "price": "料金",
       "fee": "手数料",
-      "earning": "売上"
+      "earning": "売上",
+      "monthly": "月額",
+      "joinedAt": "加入日時",
+      "renewalAt": "次の更新日",
+      "months": "加入の月数"
     },
     "encode": {
       "encoding": "変換中",
