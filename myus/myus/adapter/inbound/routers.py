@@ -33,7 +33,7 @@ api = NinjaAPI(title="MyUs API")
 
 api.add_router("/auth", AuthAPI().router, tags=["auth"])
 api.add_router("/user", UserAPI().router, tags=["user"])
-api.add_router("/user", UserpageAPI().router, tags=["user"])
+api.add_router("/userpage", UserpageAPI().router, tags=["Userpage"])
 api.add_router("/channel", ChannelAPI().router, tags=["Channel"])
 api.add_router("/quip", QuipAPI().router, tags=["Quip"])
 api.add_router("/payment", PaymentAPI().router, tags=["Payment"])

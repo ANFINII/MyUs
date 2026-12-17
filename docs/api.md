@@ -99,10 +99,10 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `get` | GET | `/api/user/userpage/{ulid}` | `getUserpage`（user/index.ts） |
-| `list_media` | GET | `/api/user/userpage/{ulid}/media` | `getUserpageMedia`（user/index.ts） |
-| `list_advertise` | GET | `/api/user/userpage/{ulid}/advertise` | `getUserpageAdvertises`（user/index.ts） |
-| `create_view` | POST | `/api/user/userpage/{ulid}/view` | `postUserpageView`（user/index.ts） |
+| `get` | GET | `/api/userpage/{ulid}` | `getUserpage`（user/index.ts） |
+| `list_media` | GET | `/api/userpage/{ulid}/media` | `getUserpageMedia`（user/index.ts） |
+| `list_advertise` | GET | `/api/userpage/{ulid}/advertise` | `getUserpageAdvertises`（user/index.ts） |
+| `create_view` | POST | `/api/userpage/{ulid}/view` | `postUserpageView`（user/index.ts） |
 
 ## HomeAPI
 
