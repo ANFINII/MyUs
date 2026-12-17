@@ -3,9 +3,9 @@ import { manageAnalyticsMediaQuery, settingMypageQuery } from 'lib/query/options
 import { analyticsParams, capitalize } from 'utils/functions/common'
 import { hasPlanFeature } from 'utils/functions/user'
 import { useRouter } from 'components/hooks/useRouter'
-import AnalyticsMedia from './view'
+import ManageAnalyticsMedia from './view'
 
-export default function AnalyticsMediaPage(): React.JSX.Element {
+export default function ManageAnalyticsMediaPage(): React.JSX.Element {
   const router = useRouter()
   const mediaType = capitalize(String(router.query.type ?? ''))
   const ulid = String(router.query.ulid ?? '')
@@ -14,5 +14,5 @@ export default function AnalyticsMediaPage(): React.JSX.Element {
   const isPlan = hasPlanFeature(mypage.plan, 'analytics')
   const { data } = useQuery({ ...manageAnalyticsMediaQuery(mediaType, ulid, period), enabled: isPlan })
 
-  return <AnalyticsMedia period={period} isPlan={isPlan} data={data} />
+  return <ManageAnalyticsMedia period={period} isPlan={isPlan} data={data} />
 }

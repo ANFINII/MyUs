@@ -31,7 +31,7 @@ interface Props {
   data: PlaylistListOut
 }
 
-export default function ManagePlaylists(props: Props): React.JSX.Element {
+export default function Playlists(props: Props): React.JSX.Element {
   const { data } = props
   const { items } = data
 

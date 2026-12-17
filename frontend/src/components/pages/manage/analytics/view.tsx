@@ -48,7 +48,7 @@ interface Props {
   data?: AnalyticsOut
 }
 
-export default function Analytics(props: Props): React.JSX.Element {
+export default function ManageAnalytics(props: Props): React.JSX.Element {
   const { params, isPlan, data } = props
 
   const { t } = useTranslation()
