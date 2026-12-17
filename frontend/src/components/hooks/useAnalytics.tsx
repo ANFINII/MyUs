@@ -35,7 +35,6 @@ export function useAnalytics(): OutProps {
   const { t, i18n } = useTranslation()
 
   const periodItems = (Object.keys(AnalyticsPeriod) as (keyof typeof AnalyticsPeriod)[]).map((name) => ({ key: AnalyticsPeriod[name], label: t(`manage.analytics.period.${name}`) }))
-
   const formatCount = (value: number): string => value.toLocaleString(i18n.language)
 
   const dateLabels = (countedFrom: Date, count: number, step: number): string[] => {

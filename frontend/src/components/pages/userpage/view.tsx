@@ -104,7 +104,6 @@ export default function Userpage(props: Props): React.JSX.Element {
   }
 
   const handleBioView = () => setIsBioView(!isBioView)
-
   const handleDescriptionView = () => setIsDescriptionView(!isDescriptionView)
   const handleQuipDelete = (quipUlid: string) => setDeletedQuipUlids([...deletedQuipUlids, quipUlid])
 
