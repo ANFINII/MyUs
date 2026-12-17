@@ -62,6 +62,11 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
 
+  const handleSale = () => {
+    if (isSale) setValues({ ...values, price: 0, isCommercial: false })
+    setIsSale(!isSale)
+  }
+
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content } = values
     const files = images.flatMap((image) => (image.file ? [image.file] : []))
@@ -79,11 +84,6 @@ export default function PictureCreate(props: Props): React.JSX.Element {
       return
     }
     router.push({ pathname: '/manage/picture', query: { channel: channelUlid } })
-  }
-
-  const handleSale = () => {
-    if (isSale) setValues({ ...values, price: 0, isCommercial: false })
-    setIsSale(!isSale)
   }
 
   const button = (

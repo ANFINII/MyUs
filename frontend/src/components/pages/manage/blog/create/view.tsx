@@ -68,6 +68,16 @@ export default function BlogCreate(props: Props): React.JSX.Element {
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handlePaidText = (html: string) => setValues({ ...values, paidText: normalizeRichtext(html) })
 
+  const handleRichtext = (html: string) => {
+    const richtext = normalizeRichtext(html)
+    setValues({ ...values, richtext })
+  }
+
+  const handleSale = () => {
+    if (isSale) setValues({ ...values, paidText: '', price: 0 })
+    setIsSale(!isSale)
+  }
+
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content, richtext, thumbnail } = values
     if (!validate({ channelUlid, categoryUlid, title, content, richtext, thumbnail })) return
@@ -84,16 +94,6 @@ export default function BlogCreate(props: Props): React.JSX.Element {
       return
     }
     router.push({ pathname: '/manage/blog', query: { channel: channelUlid } })
-  }
-
-  const handleRichtext = (html: string) => {
-    const richtext = normalizeRichtext(html)
-    setValues({ ...values, richtext })
-  }
-
-  const handleSale = () => {
-    if (isSale) setValues({ ...values, paidText: '', price: 0 })
-    setIsSale(!isSale)
   }
 
   const button = (

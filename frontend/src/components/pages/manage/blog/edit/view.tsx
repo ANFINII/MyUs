@@ -73,6 +73,17 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
   const handlePaidText = (html: string) => setValues({ ...values, paidText: normalizeRichtext(html) })
 
+  const handleRichtext = (html: string) => {
+    const richtext = normalizeRichtext(html)
+    setValues({ ...values, richtext })
+  }
+
+  const handleSale = () => {
+    const sale = isSale ? { saleStatus: SaleStatus.Free, paidText: '', price: 0 } : { saleStatus: SaleStatus.OnSale }
+    setValues({ ...values, ...sale })
+    setIsSale(!isSale)
+  }
+
   const handleForm = async () => {
     const { categoryUlid, title, content, richtext } = values
     if (!validate({ categoryUlid, title, content, richtext })) return
@@ -89,17 +100,6 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
       return
     }
     handleToast(Fetch.Save, false)
-  }
-
-  const handleRichtext = (html: string) => {
-    const richtext = normalizeRichtext(html)
-    setValues({ ...values, richtext })
-  }
-
-  const handleSale = () => {
-    const sale = isSale ? { saleStatus: SaleStatus.Free, paidText: '', price: 0 } : { saleStatus: SaleStatus.OnSale }
-    setValues({ ...values, ...sale })
-    setIsSale(!isSale)
   }
 
   const button = (

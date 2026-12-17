@@ -77,6 +77,11 @@ export default function ComicCreate(props: Props): React.JSX.Element {
     setIsModal(!isModal)
   }
 
+  const handleSale = () => {
+    if (isSale) setValues({ ...values, price: 0, freePages: 0 })
+    setIsSale(!isSale)
+  }
+
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content, thumbnail } = values
     const files = pages.flatMap((page) => (page.file ? [page.file] : []))
@@ -94,11 +99,6 @@ export default function ComicCreate(props: Props): React.JSX.Element {
       return
     }
     router.push({ pathname: '/manage/comic', query: { channel: channelUlid } })
-  }
-
-  const handleSale = () => {
-    if (isSale) setValues({ ...values, price: 0, freePages: 0 })
-    setIsSale(!isSale)
   }
 
   const button = (
