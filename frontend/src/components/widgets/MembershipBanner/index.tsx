@@ -18,7 +18,7 @@ export default function MembershipBanner(props: Props): React.JSX.Element {
   const { t, i18n } = useTranslation()
   const { data } = useMembership(channel.ulid)
 
-  if (data?.price === undefined || data.description === '') return <></>
+  if (data?.price === undefined) return <></>
 
   return (
     <section className={style.banner}>
@@ -26,7 +26,7 @@ export default function MembershipBanner(props: Props): React.JSX.Element {
         <ExImage src={channel.avatar} title={channel.name} className={style.avatar} />
         <div className={style.body}>
           <h3 className={style.title}>{t('membership.bannerTitle', { name: channel.name })}</h3>
-          <MembershipIntro text={data.description} className={style.intro} />
+          {data.description !== '' && <MembershipIntro text={data.description} className={style.intro} />}
         </div>
       </div>
       <div className={style.side}>

@@ -38,10 +38,9 @@ import CardList from 'components/widgets/Card/List'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
 import PlaylistCard from 'components/widgets/Card/Playlist'
 import SeriesCard from 'components/widgets/Card/Series'
+import LimitedMark from 'components/widgets/LimitedMark'
 import MediaDescription from 'components/widgets/Media/Description'
 import MembershipBanner from 'components/widgets/MembershipBanner'
-import MembershipBar from 'components/widgets/MembershipBar'
-import MembershipButton from 'components/widgets/MembershipButton'
 import QuipItem from 'components/widgets/Quip/Item'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Userpage.module.scss'
@@ -72,6 +71,7 @@ export default function Userpage(props: Props): React.JSX.Element {
   const [moreQuips, setMoreQuips] = useState<QuipOut[]>([])
   const [isBioView, setIsBioView] = useState<boolean>(false)
   const [isDescriptionView, setIsDescriptionView] = useState<boolean>(false)
+  const [isLimitedOnly, setIsLimitedOnly] = useState<boolean>(false)
   const [isFollow, setIsFollow] = useState<boolean>(userpage.isFollow)
   const [followerCount, setFollowerCount] = useState<number>(userpage.followerCount)
   const [userChannels, setUserChannels] = useState<ChannelOut[]>(channels)
@@ -82,6 +82,16 @@ export default function Userpage(props: Props): React.JSX.Element {
   const formattedDate = toDate(joinedAt).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long', day: 'numeric' })
   const selectedChannel = userChannels.find((c) => c.ulid === channelUlid)
   const limitedCount = [...media.videos, ...media.audios, ...media.blogs, ...media.comics, ...media.pictures, ...media.chats].filter((item) => item.isLimited).length
+
+  const limitedMedia = {
+    videos: media.videos.filter((item) => item.isLimited),
+    audios: media.audios.filter((item) => item.isLimited),
+    blogs: media.blogs.filter((item) => item.isLimited),
+    comics: media.comics.filter((item) => item.isLimited),
+    pictures: media.pictures.filter((item) => item.isLimited),
+    chats: media.chats.filter((item) => item.isLimited),
+  }
+
   const isSubscribe = !!selectedChannel && subscribeChannelUlids.includes(selectedChannel.ulid)
 
   const seriesGroups = Object.values(MediaType)
@@ -108,6 +118,7 @@ export default function Userpage(props: Props): React.JSX.Element {
 
   const handleBioView = () => setIsBioView(!isBioView)
   const handleDescriptionView = () => setIsDescriptionView(!isDescriptionView)
+  const handleLimitedOnly = () => setIsLimitedOnly(!isLimitedOnly)
   const handleQuipDelete = (quipUlid: string) => setDeletedQuipUlids([...deletedQuipUlids, quipUlid])
 
   const handleFollow = (data: FollowOut) => {
@@ -187,7 +198,6 @@ export default function Userpage(props: Props): React.JSX.Element {
           </div>
           <Tabs items={tabItems} selected={selectedTab} onSelect={handleTab} />
         </div>
-        {selectedChannel && <MembershipBanner channel={selectedChannel} isSelf={isSelf} />}
       </div>
 
       <div>
@@ -227,10 +237,10 @@ export default function Userpage(props: Props): React.JSX.Element {
                       channel={selectedChannel}
                       onSubscribe={handleSubscribe}
                     />
-                    <MembershipButton channelUlid={selectedChannel.ulid} isSelf={isSelf} />
                   </span>
                 </div>
               )}
+              {selectedChannel && <MembershipBanner channel={selectedChannel} isSelf={isSelf} />}
               <div className={style.info_description}>
                 <MediaDescription
                   content={selectedChannel?.description ?? ''}
@@ -245,8 +255,17 @@ export default function Userpage(props: Props): React.JSX.Element {
 
         {selectedTab === UserpageTab.Posts && (
           <>
-            {selectedChannel && <MembershipBar channel={selectedChannel} count={limitedCount} />}
-            <MediaIndexList media={media} />
+            {limitedCount > 0 && (
+              <Button
+                color={isLimitedOnly ? 'gold' : 'white'}
+                size="s"
+                name={`${t('membership.limited')} ${limitedCount}`}
+                icon={<LimitedMark />}
+                className={style.limited_button}
+                onClick={handleLimitedOnly}
+              />
+            )}
+            <MediaIndexList media={isLimitedOnly ? limitedMedia : media} />
           </>
         )}
 

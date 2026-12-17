@@ -1065,7 +1065,6 @@
     "perMonth": "/ 月",
     "wallTitle": "メンバー限定の投稿です",
     "bannerTitle": "{{name}}のメンバーシップ",
-    "bar": "{{name}}の、メンバー限定の投稿が {{count}} 件あります。メンバーになると、すべて見られます。",
     "notice": "メンバーになると、{{name}}のメンバー限定の投稿をすべて見られます。",
     "nextPayment": "次の支払は {{periodEnd}} です。",
     "cancel": "解約する",
