@@ -56,8 +56,8 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const isPublishedAtEdit = toDate(publishedAt) > toDate()
 
   const handleBack = () => router.push('/manage/audio')
-  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handleModal = () => setIsModal(!isModal)
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
