@@ -130,6 +130,18 @@ class PaymentPurchaseOut(BaseModel):
     channel: ChannelOut
 
 
+class PaymentSellerPurchaseOut(BaseModel):
+    media_type: MediaType
+    ulid: str
+    title: str
+    thumbnail: str
+    currency: Currency
+    amount: int
+    fee: int
+    earning: int
+    created_at: datetime
+
+
 class PaymentSellerOnboardOut(BaseModel):
     url: str
 

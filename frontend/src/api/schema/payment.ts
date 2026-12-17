@@ -125,6 +125,18 @@ export interface PaymentPurchaseOut {
   channel: ChannelOut
 }
 
+export interface PaymentSellerPurchaseOut {
+  mediaType: MediaType
+  ulid: string
+  title: string
+  thumbnail: string
+  currency: Currency
+  amount: number
+  fee: number
+  earning: number
+  createdAt: Date
+}
+
 export interface PaymentSellerOnboardOut {
   url: string
 }

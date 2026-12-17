@@ -478,8 +478,12 @@
       "series": "Group posts",
       "playlist": "Group audio",
       "advertise": "Manage ads",
-      "purchase": "View purchased works",
+      "purchase": "View purchases and sales",
       "analytics": "Views, subscribers and earnings over time"
+    },
+    "purchaseTab": {
+      "purchase": "Purchases",
+      "sale": "Sales"
     },
     "series": {
       "mediaType": "Type",
@@ -542,7 +546,9 @@
       "audioCount": "Tracks",
       "type": "Type",
       "status": "Status",
-      "price": "Price"
+      "price": "Price",
+      "fee": "Fee",
+      "earning": "Earning"
     },
     "encode": {
       "encoding": "Converting",

@@ -3511,6 +3511,52 @@
         ]
       }
     },
+    "/api/payment/seller/purchase": {
+      "get": {
+        "operationId": "myus_adapter_inbound_payment_router_list_seller_purchase",
+        "summary": "List Seller Purchase",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PaymentSellerPurchaseOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Payment"
+        ]
+      }
+    },
     "/api/payment/purchase": {
       "get": {
         "operationId": "myus_adapter_inbound_payment_router_list_purchase",
@@ -15485,6 +15531,58 @@
         ],
         "title": "PaymentType",
         "type": "string"
+      },
+      "PaymentSellerPurchaseOut": {
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "thumbnail": {
+            "title": "Thumbnail",
+            "type": "string"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "fee": {
+            "title": "Fee",
+            "type": "integer"
+          },
+          "earning": {
+            "title": "Earning",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "media_type",
+          "ulid",
+          "title",
+          "thumbnail",
+          "currency",
+          "amount",
+          "fee",
+          "earning",
+          "created_at"
+        ],
+        "title": "PaymentSellerPurchaseOut",
+        "type": "object"
       },
       "PaymentPurchaseOut": {
         "properties": {

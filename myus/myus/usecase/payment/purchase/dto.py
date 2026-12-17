@@ -16,3 +16,16 @@ class PaymentPurchaseDTO:
     expires_at: datetime | None
     created_at: datetime
     channel: ChannelData
+
+
+@dataclass(frozen=True, slots=True)
+class PaymentSellerPurchaseDTO:
+    media_type: MediaType
+    ulid: str
+    title: str
+    thumbnail: str
+    currency: Currency
+    amount: int
+    fee: int
+    earning: int
+    created_at: datetime
