@@ -58,10 +58,11 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle="Picture">
       <MediaDetail isPublished={isPublished}>
-        <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
-          <ImageViewer pages={pages} labels={labels} isFillScreen />
-        </div>
-        <MemberGate media={media} />
+        <MemberGate media={media}>
+          <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
+            <ImageViewer pages={pages} labels={labels} isFillScreen />
+          </div>
+        </MemberGate>
         {isDownload && (
           <section className={style.original}>
             <p className={style.original_title}>{t('media.picture.originalTitle')}</p>

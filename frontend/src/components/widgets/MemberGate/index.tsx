@@ -1,24 +1,25 @@
+import cx from 'utils/functions/cx'
 import { isMemberLocked } from 'utils/functions/media/common'
 import PaywallMembership from 'components/widgets/Paywall/Membership'
+import style from './MemberGate.module.scss'
 
 interface Props {
   media: { isLimited: boolean; channel: { ulid: string }; mediaUser: { isMember: boolean } }
-  fallback?: React.ReactNode
   className?: string
-  children?: React.ReactNode
+  children: React.ReactNode
 }
 
 export default function MemberGate(props: Props): React.JSX.Element {
-  const { media, fallback, className, children } = props
+  const { media, className, children } = props
 
   if (!isMemberLocked(media)) return <>{children}</>
 
-  const wall = <PaywallMembership channelUlid={media.channel.ulid} />
-
   return (
-    <>
-      {fallback}
-      {className ? <div className={className}>{wall}</div> : wall}
-    </>
+    <div className={cx(style.gate, className)}>
+      {children}
+      <div className={style.cover}>
+        <PaywallMembership channelUlid={media.channel.ulid} className={style.card} />
+      </div>
+    </div>
   )
 }
