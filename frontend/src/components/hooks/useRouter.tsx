@@ -8,6 +8,7 @@ type Url = string | { pathname: string; query?: ParsedUrlQueryInput }
 interface OutProps {
   pathname: string
   query: ParsedUrlQuery
+  hash: string
   locale?: string
   push: (url: Url) => Promise<boolean>
   replace: (url: Url) => Promise<boolean>
@@ -62,6 +63,7 @@ export function useRouter(): OutProps {
     return {
       pathname,
       query,
+      hash: location.hash,
       locale,
       push: (url) => navigate(url, false),
       replace: (url) => navigate(url, true),

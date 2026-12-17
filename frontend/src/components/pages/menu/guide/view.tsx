@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { plans } from 'utils/constants/plan'
+import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
 import Link from 'components/parts/Link'
 import Toc from 'components/widgets/Toc'
@@ -34,6 +35,7 @@ const FAQ_KEYS = ['encode', 'bitrate', 'loudness', 'picture', 'resume', 'cancel'
 const HERO_IMAGES = ['hero_audio_list', 'hero_picture_detail', 'hero_video_list'] as const
 
 export default function Guide(): React.JSX.Element {
+  const router = useRouter()
   const { t } = useTranslation()
 
   const comparePlans = [...plans.filter((plan) => plan.name === 'Free'), ...plans.filter((plan) => plan.name !== 'Free')]
@@ -131,7 +133,7 @@ export default function Guide(): React.JSX.Element {
                   <p className={style.advertise_note}>{t('menu.guide.support.advertise.note')}</p>
                 </div>
                 {SUPPORT_NOTES.map((key) => (
-                  <details key={key} className={style.details}>
+                  <details key={key} id={`support_${key}`} open={router.hash === `support_${key}`} className={style.details}>
                     <summary>{t(`menu.guide.support.${key}.title`)}</summary>
                     <ul>
                       {Object.values(t(`menu.guide.support.${key}.items`, { returnObjects: true })).map((text) => (
