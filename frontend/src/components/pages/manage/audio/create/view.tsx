@@ -37,7 +37,7 @@ interface Props {
   seller: PaymentSellerOut
 }
 
-export default function AudioCreate(props: Props): React.JSX.Element {
+export default function ManageAudioCreate(props: Props): React.JSX.Element {
   const { channels, categories, seller } = props
 
   const channelUlid = channels.find((c) => c.isDefault)!.ulid

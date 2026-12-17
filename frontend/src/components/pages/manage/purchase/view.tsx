@@ -16,7 +16,7 @@ interface Props {
   data: PaymentPurchaseOut[]
 }
 
-export default function Purchases(props: Props): React.JSX.Element {
+export default function ManagePurchase(props: Props): React.JSX.Element {
   const { data } = props
 
   const { t, i18n } = useTranslation()

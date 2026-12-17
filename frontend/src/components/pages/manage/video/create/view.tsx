@@ -32,7 +32,7 @@ interface Props {
   categories: CategoryOut[]
 }
 
-export default function VideoCreate(props: Props): React.JSX.Element {
+export default function ManageVideoCreate(props: Props): React.JSX.Element {
   const { channels, categories } = props
 
   const channelUlid = channels.find((c) => c.isDefault)!.ulid

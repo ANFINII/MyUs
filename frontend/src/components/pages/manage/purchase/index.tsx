@@ -1,9 +1,9 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { paymentPurchaseQuery } from 'lib/query/options'
-import Purchases from './view'
+import ManagePurchase from './view'
 
-export default function PurchasesPage(): React.JSX.Element {
+export default function ManagePurchasePage(): React.JSX.Element {
   const { data } = useSuspenseQuery(paymentPurchaseQuery())
 
-  return <Purchases data={data} />
+  return <ManagePurchase data={data} />
 }

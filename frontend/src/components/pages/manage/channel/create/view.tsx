@@ -18,7 +18,7 @@ const initChannel: ChannelIn = {
   description: '',
 }
 
-export default function ChannelCreate(): React.JSX.Element {
+export default function ManageChannelCreate(): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { handleToast } = useToast()
