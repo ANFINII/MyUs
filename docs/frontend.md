@@ -206,25 +206,26 @@ const handleForm = async () => {
 
 ## JSX を入れる変数
 
-- 1回しか使わず1行で書けるものは、変数にせず JSX に直接入れる
-- 変数にするものは、最後の `return` の直前に置く。早い `return` で使うものは、その `return` の中に直接書く
+- 複数の所で使うものと、複数行の大きなもので変数のほうが読みやすいものは、変数に入れてよい
+- 変数は最後の `return` の直前に置く。早い `return` でも使うものは、その `return` の前に置く
+- 1回しか使わない小さなものは、変数にせず JSX に直接入れてよい
+- 同じ props に渡すものは書き方をそろえる。`Main` の `button` は `const button` に入れ、`button={button}` で渡す。`AnalyticsSection` の `head` は直接入れる
 
 ```typescript
-if (!isPlan) {
+const button = <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+
+if (!isPlan || !data) {
   return (
-    <Main title="Analytics" button={<Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />}>
+    <Main title="Analytics" button={button}>
       <PlanHint text={t('error.analyticsPlanRequired')} />
     </Main>
   )
 }
 
-const wall = <PaywallMembership channelUlid={media.channel.ulid} />
-
 return (
-  <>
-    {fallback}
-    {className ? <div className={className}>{wall}</div> : wall}
-  </>
+  <Main title="Analytics" button={button}>
+    ...
+  </Main>
 )
 ```
 
