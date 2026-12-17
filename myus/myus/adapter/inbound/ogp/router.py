@@ -1,6 +1,8 @@
 from ninja import Router
 from django.http import HttpRequest, HttpResponse
-from myus.usecase.ogp.core import get_media_ogp, get_media_ogp_image
+from myus.usecase.ogp.core import get_media_ogp, get_media_ogp_image, get_quip_ogp, get_series_ogp, get_userpage_ogp
+from myus.usecase.ogp.dto import OgpDTO
+from myus.utils.common.result import FindError, Result
 from myus.utils.functions.map import path_media_type
 from myus.utils.functions.ogp import OGP_FIT_TYPES, ogp_html
 
@@ -17,13 +19,22 @@ class OgpAPI:
         if media_type is None:
             return HttpResponse(status=400)
 
-        data_ret = get_media_ogp(media_type, ulid)
-        if data_ret.is_err:
-            return HttpResponse(status=400)
+        return ogp_response(get_media_ogp(media_type, ulid))
 
-        data = data_ret.ok_value
-        html = ogp_html(data.title, data.description, data.image, data.url, data.type, data.card)
-        return HttpResponse(html, content_type="text/html; charset=utf-8")
+    @staticmethod
+    @router.get("/userpage/{ulid}")
+    def get_userpage(request: HttpRequest, ulid: str):
+        return ogp_response(get_userpage_ogp(ulid))
+
+    @staticmethod
+    @router.get("/series/{ulid}")
+    def get_series(request: HttpRequest, ulid: str):
+        return ogp_response(get_series_ogp(ulid))
+
+    @staticmethod
+    @router.get("/quip/{ulid}")
+    def get_quip(request: HttpRequest, ulid: str):
+        return ogp_response(get_quip_ogp(ulid))
 
     @staticmethod
     @router.get("/image/{media_path}/{ulid}")
@@ -38,3 +49,12 @@ class OgpAPI:
 
         image = image_ret.ok_value
         return HttpResponse(image, content_type="image/jpeg")
+
+
+def ogp_response(data_ret: Result[OgpDTO, FindError]) -> HttpResponse:
+    if data_ret.is_err:
+        return HttpResponse(status=400)
+
+    data = data_ret.ok_value
+    html = ogp_html(data.title, data.description, data.image, data.url, data.type, data.card)
+    return HttpResponse(html, content_type="text/html; charset=utf-8")
