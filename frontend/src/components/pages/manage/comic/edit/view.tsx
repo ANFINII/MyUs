@@ -129,7 +129,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
           <Select label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} full required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" maxHeight="m" value={values.content} required error={error} onChange={handleText} />
-          <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
+          <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleFile} />
           <ImageListEditor label={t('manage.form.pages')} addLabel={t('manage.form.pageAdd')} hint={t('manage.form.pageHint')} thumbnail={thumbnailSrc} items={pages} required error={error} onChange={setPages} />
           <SaleInput
             isSale={isSale}
