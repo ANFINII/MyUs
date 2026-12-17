@@ -56,6 +56,7 @@ export interface PaymentProductCheckoutIn {
 export interface PaymentMembershipIn {
   channelUlid: string
   price: number
+  description: string
 }
 
 export interface PaymentMembershipChannelIn {
@@ -69,6 +70,7 @@ export interface PaymentMembershipCheckoutIn {
 
 export interface PaymentMembershipOut {
   price?: MoneyOut
+  description: string
   isClosed: boolean
   isMember: boolean
   isCanceled: boolean

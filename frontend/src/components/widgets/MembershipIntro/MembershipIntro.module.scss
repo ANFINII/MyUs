@@ -1,0 +1,25 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+
+  .text {
+    width: 100%;
+    margin: 0;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: left;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: rgb(70, 70, 70);
+
+    &.clamp {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      overflow: hidden;
+    }
+  }
+}

@@ -11,12 +11,14 @@ import { hasPlanFeature } from 'utils/functions/user'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import Input from 'components/parts/Input'
+import Textarea from 'components/parts/Input/Textarea'
 import ToggleField from 'components/parts/Input/ToggleField'
 import Modal from 'components/parts/Modal'
 import VStack from 'components/parts/Stack/Vertical'
 import PlanHint from 'components/widgets/PlanHint'
 
 const MEMBERSHIP_SUBSCRIBER_MIN = 10000
+const MEMBERSHIP_DESCRIPTION_MAX = 500
 
 interface Props {
   open: boolean
@@ -40,6 +42,7 @@ export default function MembershipModal(props: Props): React.JSX.Element {
 
   const [isOpen, setIsOpen] = useState<boolean>(price !== undefined)
   const [text, setText] = useState<string>(price ? priceText(price.amount, price.currency) : '')
+  const [description, setDescription] = useState<string>(membership.data?.description ?? '')
 
   const currency = price?.currency ?? seller.data?.currency
   const isPlanOk = hasPlanFeature(plan, 'membership')
@@ -49,17 +52,19 @@ export default function MembershipModal(props: Props): React.JSX.Element {
 
   const handleOpen = () => setIsOpen(!isOpen)
   const handlePrice = (e: ChangeEvent<HTMLInputElement>) => setText(e.target.value)
+  const handleDescription = (e: ChangeEvent<HTMLTextAreaElement>) => setDescription(e.target.value.slice(0, MEMBERSHIP_DESCRIPTION_MAX))
 
   const handleClose = () => {
     setIsOpen(price !== undefined)
     setText(price ? priceText(price.amount, price.currency) : '')
+    setDescription(membership.data?.description ?? '')
     onClose()
   }
 
   const handleSave = async () => {
     if (currency === undefined) return
     handleLoading(true)
-    const ret = isOpen ? await postPaymentMembership({ channelUlid, price: priceAmount(text, currency) }) : await deletePaymentMembership({ channelUlid })
+    const ret = isOpen ? await postPaymentMembership({ channelUlid, price: priceAmount(text, currency), description }) : await deletePaymentMembership({ channelUlid })
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -86,6 +91,15 @@ export default function MembershipModal(props: Props): React.JSX.Element {
         <ToggleField label={t('setting.mypage.membershipOpen')} isActive={isOpen} disable={!isOpenable} onClick={isOpenable ? handleOpen : undefined} />
         {!isOpenable && <PlanHint text={membershipHint()} />}
         <Input label={t('setting.mypage.membershipPriceLabel', { currency })} type="number" name="price" value={text} disabled={!isOpen} onChange={handlePrice} />
+        <Textarea
+          label={t('setting.mypage.membershipDescription')}
+          name="description"
+          value={description}
+          placeholder={t('setting.mypage.membershipDescriptionPlaceholder')}
+          maxHeight="m"
+          disabled={!isOpen}
+          onChange={handleDescription}
+        />
         <PlanHint text={t('setting.mypage.membershipHint')} href="/menu/guide#support_membership" linkText={t('setting.mypage.membershipRule')} />
       </VStack>
     </Modal>
