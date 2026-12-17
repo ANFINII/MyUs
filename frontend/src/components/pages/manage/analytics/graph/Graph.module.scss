@@ -33,6 +33,13 @@ $dot: 12px;
   position: relative;
   height: $dot;
   margin: 0 calc(#{$dot} / 2);
+
+  .dot,
+  .dot_active {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+  }
 }
 
 .post_line {
@@ -55,13 +62,6 @@ $dot: 12px;
 
 .dot_active {
   background: rgb(30, 120, 200);
-}
-
-.post_track .dot,
-.post_track .dot_active {
-  position: absolute;
-  top: 0;
-  transform: translateX(-50%);
 }
 
 .post_rate {
