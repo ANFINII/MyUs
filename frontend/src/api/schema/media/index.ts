@@ -1,12 +1,19 @@
-import { MediaCreateIn, MediaDetailOut, MediaOut, MediaSeriesOut, MediaUpdateIn } from 'api/schema/media/common'
+import { MediaDetailOut, MediaOut, MediaSeriesOut } from 'api/schema/media/common'
 import { CommentOut } from 'api/schema/media/interaction/comment'
 import { MessageOut } from 'api/schema/media/interaction/message'
 import { ProductOut } from 'api/schema/payment'
 import { AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiProvider, EncodeStatus, SaleStatus } from 'utils/constants/enum'
 
-export interface VideoCreateIn extends MediaCreateIn {
+export interface VideoCreateIn {
+  channelUlid: string
+  categoryUlid: string
+  title: string
+  content: string
   videoUpload: string
   isAdShown: boolean
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
   thumbnail?: File
 }
 
@@ -22,9 +29,15 @@ export interface VideoUploadPartIn {
   partNumbers: number[]
 }
 
-export interface VideoUpdateIn extends MediaUpdateIn {
+export interface VideoUpdateIn {
+  categoryUlid: string
+  title: string
+  content: string
   videoUpload: string
   isAdShown: boolean
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
   thumbnail?: File
 }
 
@@ -72,18 +85,31 @@ export interface VideoDetailsOut {
   series: MediaSeriesOut<VideoOut>
 }
 
-export interface AudioCreateIn extends MediaCreateIn {
+export interface AudioCreateIn {
+  channelUlid: string
+  categoryUlid: string
+  title: string
+  content: string
   lyric: string
   price: number
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
   thumbnail?: File
   audio?: File
   hires?: File
 }
 
-export interface AudioUpdateIn extends MediaUpdateIn {
+export interface AudioUpdateIn {
+  categoryUlid: string
+  title: string
+  content: string
   lyric: string
   price: number
   saleStatus: SaleStatus
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
   thumbnail?: File
   audio?: File
   hires?: File
@@ -130,20 +156,33 @@ export interface AudioDetailsOut {
   series: MediaSeriesOut<AudioOut>
 }
 
-export interface BlogCreateIn extends MediaCreateIn {
+export interface BlogCreateIn {
+  channelUlid: string
+  categoryUlid: string
+  title: string
+  content: string
   richtext: string
   paidText: string
   price: number
   isPromotion: boolean
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
   thumbnail?: File
 }
 
-export interface BlogUpdateIn extends MediaUpdateIn {
+export interface BlogUpdateIn {
+  categoryUlid: string
+  title: string
+  content: string
   richtext: string
   paidText: string
   price: number
   saleStatus: SaleStatus
   isPromotion: boolean
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
   thumbnail?: File
 }
 
@@ -234,17 +273,30 @@ export interface BlogAiFixOut {
   html: string
 }
 
-export interface ComicCreateIn extends MediaCreateIn {
+export interface ComicCreateIn {
+  channelUlid: string
+  categoryUlid: string
+  title: string
+  content: string
   price: number
   freePages: number
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
   thumbnail?: File
   pages?: File[]
 }
 
-export interface ComicUpdateIn extends MediaUpdateIn {
+export interface ComicUpdateIn {
+  categoryUlid: string
+  title: string
+  content: string
   price: number
   saleStatus: SaleStatus
   freePages: number
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
   pages: string[]
   thumbnail?: File
   newPages?: File[]
@@ -282,16 +334,29 @@ export interface ComicDetailsOut {
   series: MediaSeriesOut<ComicOut>
 }
 
-export interface PictureCreateIn extends MediaCreateIn {
+export interface PictureCreateIn {
+  channelUlid: string
+  categoryUlid: string
+  title: string
+  content: string
   price: number
   isCommercial: boolean
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
   images?: File[]
 }
 
-export interface PictureUpdateIn extends MediaUpdateIn {
+export interface PictureUpdateIn {
+  categoryUlid: string
+  title: string
+  content: string
   price: number
   saleStatus: SaleStatus
   isCommercial: boolean
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
   images: string[]
   newImages?: File[]
 }
@@ -335,18 +400,31 @@ export interface PictureDetailsOut {
   series: MediaSeriesOut<PictureOut>
 }
 
-export interface ChatCreateIn extends MediaCreateIn {
+export interface ChatCreateIn {
+  channelUlid: string
+  categoryUlid: string
+  title: string
+  content: string
   price: number
   endsOn?: Date
   saleEndsOn?: Date
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
   thumbnail?: File
 }
 
-export interface ChatUpdateIn extends MediaUpdateIn {
+export interface ChatUpdateIn {
+  categoryUlid: string
+  title: string
+  content: string
   price: number
   saleStatus: SaleStatus
   endsOn?: Date
   saleEndsOn?: Date
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
   thumbnail?: File
 }
 

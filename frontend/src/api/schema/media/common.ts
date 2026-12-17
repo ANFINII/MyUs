@@ -4,25 +4,6 @@ import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaUserOut } from 'api/schema/user'
 import { AnalyticsSource, MediaType } from 'utils/constants/enum'
 
-export interface MediaCreateIn {
-  channelUlid: string
-  categoryUlid: string
-  title: string
-  content: string
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
-}
-
-export interface MediaUpdateIn {
-  categoryUlid: string
-  title: string
-  content: string
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
-}
-
 export interface MediaCreateOut {
   ulid: string
 }
