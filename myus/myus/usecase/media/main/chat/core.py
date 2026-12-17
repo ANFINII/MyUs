@@ -37,7 +37,7 @@ from ....product.convert import get_active_purchase_data, get_product_data, get_
 
 
 @Result.shield_exception()
-def create_chat(user_id: int, input: ChatCreateDTO, thumbnail: UploadedFile | None = None) -> Result[MediaCreateDTO, WriteError]:
+def create_chat(user_id: int, input: ChatCreateDTO, thumbnail: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
     published_at_ret = validate_published_at(input.published_at, timezone.localtime())
     if published_at_ret.is_err:
         return Result.err(published_at_ret.err_value)
@@ -100,7 +100,7 @@ def create_chat(user_id: int, input: ChatCreateDTO, thumbnail: UploadedFile | No
         ulid="",
         title=input.title,
         content=input.content,
-        thumbnail=save_upload(thumbnail, ImageUpload.CHAT, channel.ulid) if thumbnail is not None else "",
+        thumbnail=save_upload(thumbnail, ImageUpload.CHAT, channel.ulid),
         ends_on=input.ends_on,
         sale_ends_on=input.sale_ends_on if is_sale else None,
         view_count=0,
