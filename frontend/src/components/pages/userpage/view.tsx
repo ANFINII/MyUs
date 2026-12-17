@@ -118,7 +118,6 @@ export default function Userpage(props: Props): React.JSX.Element {
 
   const handleBioView = () => setIsBioView(!isBioView)
   const handleDescriptionView = () => setIsDescriptionView(!isDescriptionView)
-  const handleLimitedOnly = () => setIsLimitedOnly(!isLimitedOnly)
   const handleQuipDelete = (quipUlid: string) => setDeletedQuipUlids([...deletedQuipUlids, quipUlid])
 
   const handleFollow = (data: FollowOut) => {
@@ -134,6 +133,15 @@ export default function Userpage(props: Props): React.JSX.Element {
 
   const handleTab = (key: UserpageTab) => {
     router.replace({ pathname: `/userpage/${ulid}`, query: { search: router.query.search, channel: router.query.channel, tab: key } })
+  }
+
+  const handleLimitedOnly = () => {
+    if (selectedTab !== UserpageTab.Posts) {
+      setIsLimitedOnly(true)
+      handleTab(UserpageTab.Posts)
+      return
+    }
+    setIsLimitedOnly(!isLimitedOnly)
   }
 
   const quipItems = [...quips, ...moreQuips].filter((q) => !deletedQuipUlids.includes(q.ulid))
@@ -195,6 +203,16 @@ export default function Userpage(props: Props): React.JSX.Element {
                 </a>
               ))}
             </div>
+            {limitedCount > 0 && (
+              <Button
+                color={isLimitedOnly && selectedTab === UserpageTab.Posts ? 'gold' : 'white'}
+                size="s"
+                name={`${t('membership.limited')} ${limitedCount}`}
+                icon={<LimitedMark />}
+                className={style.limited_button}
+                onClick={handleLimitedOnly}
+              />
+            )}
           </div>
           <Tabs items={tabItems} selected={selectedTab} onSelect={handleTab} />
         </div>
@@ -255,16 +273,6 @@ export default function Userpage(props: Props): React.JSX.Element {
 
         {selectedTab === UserpageTab.Posts && (
           <>
-            {limitedCount > 0 && (
-              <Button
-                color={isLimitedOnly ? 'gold' : 'white'}
-                size="s"
-                name={`${t('membership.limited')} ${limitedCount}`}
-                icon={<LimitedMark />}
-                className={style.limited_button}
-                onClick={handleLimitedOnly}
-              />
-            )}
             <MediaIndexList media={isLimitedOnly ? limitedMedia : media} />
           </>
         )}

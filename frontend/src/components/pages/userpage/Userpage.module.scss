@@ -111,12 +111,12 @@
         background: rgb(200, 215, 240);
       }
     }
-  }
-}
 
-.limited_button {
-  display: flex;
-  margin: 0 0 12px auto;
+    .limited_button {
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+  }
 }
 
 .information {
