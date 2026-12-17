@@ -105,7 +105,7 @@ def ad_paid(user: User, ad_ulid: str) -> AdvertisePaidContentData:
 
 def make_product(seller: User, product_type: ProductType) -> Product:
     channel = Channel.objects.create(owner=seller, name="channel", is_default=False)
-    created = Product.objects.create(owner=seller, type=product_type)
+    created = Product.objects.create(owner=seller, type=product_type, perks=[])
     ProductItem.objects.create(product=created, channel=channel)
     Price.objects.create(product=created, type=PriceType.RECURRING if product_type == ProductType.MEMBERSHIP else PriceType.ONE_TIME, interval=PriceInterval.MONTH if product_type == ProductType.MEMBERSHIP else "", currency=Currency.JPY, amount=500)
     product = Product.objects.get(id=created.id)
@@ -116,7 +116,7 @@ def make_chat_product(seller: User, period: date | None) -> Product:
     channel = Channel.objects.create(owner=seller, name="channel", is_default=False)
     category = Category.objects.create(jp_name="その他", en_name="Other")
     chat = Chat.objects.create(channel=channel, category=category, title="チャット", content="チャット", ends_on=period, is_limited=False, is_published=True, published_at=datetime.now(timezone.utc))
-    created = Product.objects.create(owner=seller, type=ProductType.CHAT)
+    created = Product.objects.create(owner=seller, type=ProductType.CHAT, perks=[])
     ProductItem.objects.create(product=created, chat=chat)
     Price.objects.create(product=created, type=PriceType.ONE_TIME, currency=Currency.JPY, amount=500)
     product = Product.objects.get(id=created.id)

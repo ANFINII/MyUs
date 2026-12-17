@@ -15125,6 +15125,17 @@
               }
             ]
           },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "perks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Perks",
+            "type": "array"
+          },
           "is_closed": {
             "title": "Is Closed",
             "type": "boolean"
@@ -15152,6 +15163,8 @@
         },
         "required": [
           "price",
+          "description",
+          "perks",
           "is_closed",
           "is_member",
           "is_canceled",
@@ -15169,11 +15182,24 @@
           "price": {
             "title": "Price",
             "type": "integer"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "perks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Perks",
+            "type": "array"
           }
         },
         "required": [
           "channel_ulid",
-          "price"
+          "price",
+          "description",
+          "perks"
         ],
         "title": "PaymentMembershipIn",
         "type": "object"

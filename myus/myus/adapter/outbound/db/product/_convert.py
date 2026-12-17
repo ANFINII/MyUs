@@ -14,6 +14,8 @@ def convert_data(obj: Product) -> ProductData:
         owner_id=obj.owner_id or 0,
         type=ProductType(obj.type),
         name=obj.name,
+        description=obj.description,
+        perks=list(obj.perks),
         status=ProductStatus(obj.status),
         items=[convert_item(i) for i in obj.items.all()],
         price=convert_price_data(next(p for p in prices if p.is_active)),
@@ -68,6 +70,8 @@ def marshal_data(data: ProductData) -> Product:
         owner_id=data.owner_id if data.owner_id != 0 else None,
         type=data.type,
         name=data.name,
+        description=data.description,
+        perks=data.perks,
         status=data.status,
     )
 
