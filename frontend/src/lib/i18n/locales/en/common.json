@@ -1538,11 +1538,11 @@
       "article9": {
         "title": "Article 9. Membership",
         "p1": "Users on the Premium plan or higher who have registered an account to receive earnings can open a membership for each channel.",
-        "p2": "The poster sets the monthly price between ¥300 and ¥10,000. A new price applies only to people who join after the change.",
+        "p2": "The poster sets the monthly price between ¥300 and ¥10,000. If the poster raises it, current members are notified by email and pay the new price from their first bill 30 days later. A lower price applies from the next bill.",
         "p3": "Members pay on the day they join, and the membership then renews automatically every month. Members can see the members-only posts and chats on that channel.",
         "p4": "Members can cancel at any time and can still see members-only content until the end of the paid period. No prorated refund is given.",
         "p5": "At the time of each monthly payment, the payment minus 15% is sent to the poster. The operator pays the payment processing fees.",
-        "p6": "A membership cannot be closed once anyone has joined. If the poster's plan drops below Premium, only new joins stop, and current members continue until they cancel."
+        "p6": "The poster can close a membership at any time. After closing, current members keep access until the end of their period. If the poster's plan drops below Premium, only new joins stop, and current members continue until they cancel."
       },
       "article10": {
         "title": "Article 10. Site-wide Ads",
@@ -2074,8 +2074,7 @@
           "title": "Once someone has it",
           "items": {
             "i1": "If even one person has a work, you can't make it free or delete it. This keeps it available to the people who have it.",
-            "i2": "For pictures, the creator decides whether supporters may use them commercially.",
-            "i3": "A membership cannot be closed once anyone has joined. To stop only new joins, change your plan to one below Premium."
+            "i2": "For pictures, the creator decides whether supporters may use them commercially."
           }
         },
         "membership": {
@@ -2083,7 +2082,8 @@
           "items": {
             "i1": "Set the monthly price between 300 and 10,000.",
             "i2": "If you raise it, current members are notified by email and pay the new price from their first bill 30 days later. A lower price applies from the next bill.",
-            "i3": "After closing, current members keep access until the end of their period."
+            "i3": "After closing, current members keep access until the end of their period.",
+            "i4": "To stop only new joins, change your plan to one below Premium."
           }
         },
         "advertise": {
