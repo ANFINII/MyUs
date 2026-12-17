@@ -90,7 +90,7 @@ resource "aws_route53_record" "receive_spf" {
   name    = local.p.domain
   type    = "TXT"
   ttl     = 300
-  records = ["v=spf1 include:spf.improvmx.com include:amazonses.com ~all"]
+  records = ["v=spf1 include:spf.improvmx.com include:amazonses.com ~all", "google-site-verification=Ej53mhEw-CiE5Eo_oPZkkaNs5vzHuvABsbE5K2wGnPE"]
 }
 
 resource "aws_route53_record" "dmarc" {
