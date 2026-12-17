@@ -78,8 +78,8 @@ export default function VideoDetail(props: Props): React.JSX.Element {
               </Suspense>
             ),
           )}
+          <MediaDetailCommon media={media} list={list} series={series} />
         </MemberGate>
-        <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
   )

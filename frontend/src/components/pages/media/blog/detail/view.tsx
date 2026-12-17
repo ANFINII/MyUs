@@ -32,26 +32,26 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle="Blog">
       <MediaDetail isPublished={isPublished}>
-        <div className={style.media_detail}>
-          <div className={style.main}>
-            <h1 className={style.title}>{other.title}</h1>
-            {article.headings.length > 0 && <TocMobile headings={article.headings} className={style.mobile_toc} />}
-            <MemberGate media={media}>
+        <MemberGate media={media}>
+          <div className={style.media_detail}>
+            <div className={style.main}>
+              <h1 className={style.title}>{other.title}</h1>
+              {article.headings.length > 0 && <TocMobile headings={article.headings} className={style.mobile_toc} />}
               <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} />
-            </MemberGate>
-            {isLocked && product && <Paywall title={t('media.blog.paywallTitle')} notice={t('media.blog.paywallNotice')} product={product} />}
-            <MediaSeriesPager
-              series={series}
-              mediaPath={MediaPath.Blog}
-              ulid={other.ulid}
-              prevLabel={t('media.blog.prevArticle')}
-              nextLabel={t('media.blog.nextArticle')}
-              className={style.pager}
-            />
+              {isLocked && product && <Paywall title={t('media.blog.paywallTitle')} notice={t('media.blog.paywallNotice')} product={product} />}
+              <MediaSeriesPager
+                series={series}
+                mediaPath={MediaPath.Blog}
+                ulid={other.ulid}
+                prevLabel={t('media.blog.prevArticle')}
+                nextLabel={t('media.blog.nextArticle')}
+                className={style.pager}
+              />
+            </div>
+            <aside className={style.side}>{article.headings.length > 0 && <Toc headings={article.headings} className={style.toc} />}</aside>
           </div>
-          <aside className={style.side}>{article.headings.length > 0 && <Toc headings={article.headings} className={style.toc} />}</aside>
-        </div>
-        <MediaDetailCommon media={media} list={list} series={series} />
+          <MediaDetailCommon media={media} list={list} series={series} />
+        </MemberGate>
       </MediaDetail>
     </Main>
   )

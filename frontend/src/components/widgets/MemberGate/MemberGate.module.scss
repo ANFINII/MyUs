@@ -2,22 +2,36 @@
   position: relative;
   min-height: 224px;
 
+  .body {
+    display: contents;
+  }
+
   .cover {
     position: absolute;
-    inset: 0;
+    inset: calc(var(--gate-bleed, 1) * -20px);
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     padding: 16px;
     background: rgba(0, 0, 0, 0.3);
     z-index: 1;
 
     .card {
+      position: sticky;
+      top: 96px;
       width: 100%;
       max-width: 280px;
-      margin-top: 0;
+      margin-top: 80px;
       box-shadow: 0 4px 12px rgba(20, 30, 60, 0.10);
       background: rgb(255, 255, 255);
+    }
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .gate {
+    .cover {
+      inset: calc(var(--gate-bleed, 1) * -12px);
     }
   }
 }

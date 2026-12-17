@@ -16,7 +16,9 @@ export default function MemberGate(props: Props): React.JSX.Element {
 
   return (
     <div className={cx(style.gate, className)}>
-      {children}
+      <div className={style.body} inert>
+        {children}
+      </div>
       <div className={style.cover}>
         <PaywallMembership channelUlid={media.channel.ulid} channelName={media.channel.name} className={style.card} />
       </div>
