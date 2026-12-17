@@ -121,6 +121,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - `django-ses` は使わない
 - 今はサンドボックスで、一般の宛先に送るには本番利用の申請が要る
 - SPF・DKIM・DMARC・MAIL FROM は `mail` のスタックが Route 53 に作る
+- Search Console の所有権の確認は、ドメインのプロパティの TXT レコードで行う。同じ名前の TXT は1つのレコードにまとめるので、SPF の `receive_spf` の値に足している
 - SES は送るだけなので、`myus.media` に届くメールは転送サービスの ImprovMX で運営用の Gmail に転送する。MX も `mail` のスタックが作る
 - 転送するのは `support@` だけで、転送されたメールは Gmail で迷惑メールに入りやすい
 
