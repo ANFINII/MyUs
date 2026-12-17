@@ -65,22 +65,6 @@ def comment_type_no_map(type_name: CommentType) -> CommentTypeNo:
     return CommentTypeNo[type_name.name]
 
 
-def media_type_schema(media_type: MediaType) -> str:
-    match media_type:
-        case MediaType.VIDEO:
-            return "VideoObject"
-        case MediaType.AUDIO:
-            return "AudioObject"
-        case MediaType.BLOG:
-            return "Article"
-        case MediaType.COMIC:
-            return "ComicStory"
-        case MediaType.PICTURE | MediaType.CHAT:
-            return "CreativeWork"
-        case _:
-            assert_never(media_type)
-
-
 def path_media_type(path: str) -> MediaType | None:
     match path:
         case "video":
@@ -111,6 +95,22 @@ def media_type_ogp(media_type: MediaType) -> str:
             return "book"
         case MediaType.PICTURE | MediaType.CHAT:
             return "website"
+        case _:
+            assert_never(media_type)
+
+
+def media_type_schema(media_type: MediaType) -> str:
+    match media_type:
+        case MediaType.VIDEO:
+            return "VideoObject"
+        case MediaType.AUDIO:
+            return "AudioObject"
+        case MediaType.BLOG:
+            return "Article"
+        case MediaType.COMIC:
+            return "ComicStory"
+        case MediaType.PICTURE | MediaType.CHAT:
+            return "CreativeWork"
         case _:
             assert_never(media_type)
 
