@@ -34,7 +34,7 @@ interface Props {
 }
 
 export default function QuipCreateModal(props: Props): React.JSX.Element {
-  const { open, channels = [], text: initialText = '', onClose, onCreate } = props
+  const { open, channels = [], text: initText = '', onClose, onCreate } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -43,7 +43,7 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { loading: isMediaLoading, handleLoading: handleMediaLoading } = useLoading()
   const [channelUlid, setChannelUlid] = useState<string>('')
-  const [text, setText] = useState<string>(initialText)
+  const [text, setText] = useState<string>(initText)
   const [images, setImages] = useState<ImageItem[]>([])
   const [editorKey, setEditorKey] = useState<number>(0)
   const [isMediaModal, setIsMediaModal] = useState<boolean>(false)
@@ -107,7 +107,7 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     onCreate(ret.value)
-    setText(initialText)
+    setText(initText)
     setImages([])
   }
 
