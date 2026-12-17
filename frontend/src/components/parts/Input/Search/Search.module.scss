@@ -41,6 +41,12 @@
       width: auto;
     }
   }
+
+  @media screen and (max-width: 760px) {
+    &:not(.full) {
+      background: none;
+    }
+  }
 }
 
 .input {
@@ -89,10 +95,6 @@
 
 /* 760pxまでの幅の場合に適応される  */
 @media screen and (max-width: 760px) {
-  .searchbar:not(.full) {
-    background: none;
-  }
-
   .input {
     width: 0;
   }
