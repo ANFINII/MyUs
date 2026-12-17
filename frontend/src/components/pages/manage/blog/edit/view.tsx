@@ -59,8 +59,8 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
   const isPublishedAtEdit = toDate(publishedAt) > toDate()
 
-  const handleModal = () => setIsModal(!isModal)
   const handleBack = () => router.push('/manage/blog')
+  const handleModal = () => setIsModal(!isModal)
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
