@@ -15,10 +15,9 @@ interface OutProps {
 }
 
 export function useMessageLinks(html: string): OutProps {
-  const router = useRouter()
-
   const hrefs = useMemo(() => messageLinkHrefs(html), [html])
 
+  const router = useRouter()
   const linkQuery = useQuery(messageLinksQuery(hrefs.map(messageLinkUlid)))
 
   const mediaLinks = useMemo(() => mediaLinkItemsOf(html), [html])
