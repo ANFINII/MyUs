@@ -62,7 +62,11 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleSale = () => setIsSale(!isSale)
+  const handleSale = () => {
+    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, isCommercial: false } : { saleStatus: SaleStatus.OnSale }
+    setValues({ ...values, ...sale })
+    setIsSale(!isSale)
+  }
   const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
@@ -78,9 +82,8 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
       handleToast(priceError, true)
       return
     }
-    const sale = isSale ? values : { ...values, saleStatus: SaleStatus.Free, price: 0, isCommercial: false }
     const newImages = images.flatMap((image) => (image.file ? [image.file] : []))
-    const request = { ...sale, images: images.map((image) => (image.file ? '' : image.key)), newImages }
+    const request = { ...values, images: images.map((image) => (image.file ? '' : image.key)), newImages }
     handleLoading(true)
     const ret = await putPicture(data.ulid, request)
     handleLoading(false)

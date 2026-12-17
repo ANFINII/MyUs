@@ -67,7 +67,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const handleImage = (file: File) => setValues({ ...values, image: file })
 
   const handleType = async (type: AdType) => {
-    setValues({ ...values, type })
+    setValues({ ...values, type, endsOn: type === AdType.All ? undefined : values.endsOn })
     if (type === AdType.All && !isAdVideoLong(duration)) await handlePrice(values.weeks, format, values.regions)
   }
 
@@ -99,7 +99,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
       return
     }
     handleLoading(true)
-    const ret = await postAdvertise({ ...values, endsOn: isAll ? undefined : endsOn })
+    const ret = await postAdvertise(values)
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)
