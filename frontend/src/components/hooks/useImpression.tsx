@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { impressionSource } from 'lib/source'
 import { postAnalyticsImpression } from 'api/internal/analytics'
 import { AnalyticsImpressionItemIn } from 'api/schema/analytics'
@@ -23,19 +24,22 @@ const enqueue = (item: AnalyticsImpressionItemIn) => {
 }
 
 export function useImpression(mediaType: MediaType, ulid: string): (element: HTMLElement | null) => (() => void) | undefined {
-  return (element: HTMLElement | null) => {
-    if (!element) return
+  return useCallback(
+    (element: HTMLElement | null) => {
+      if (!element) return
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return
-        enqueue({ ulid, mediaType })
-        observer.disconnect()
-      },
-      { threshold: 0.5 },
-    )
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return
+          enqueue({ ulid, mediaType })
+          observer.disconnect()
+        },
+        { threshold: 0.5 },
+      )
 
-    observer.observe(element)
-    return () => observer.disconnect()
-  }
+      observer.observe(element)
+      return () => observer.disconnect()
+    },
+    [mediaType, ulid],
+  )
 }
