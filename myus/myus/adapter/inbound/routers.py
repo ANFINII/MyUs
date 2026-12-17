@@ -3,6 +3,7 @@ from .advertise.router import AdvertiseAPI
 from .analytics.router import AnalyticsAPI
 from .auth.router import AuthAPI
 from .channel.router import ChannelAPI
+from .health.router import HealthAPI
 from .media.collection.playlist.router import PlaylistAPI
 from .media.collection.series.router import SeriesAPI
 from .media.collection.watch_later.router import WatchLaterAPI
@@ -29,6 +30,7 @@ from .userpage.router import UserpageAPI
 
 api = NinjaAPI(title="MyUs API")
 
+api.add_router("/health", HealthAPI().router, tags=["Health"])
 api.add_router("/auth", AuthAPI().router, tags=["auth"])
 api.add_router("/user", UserAPI().router, tags=["user"])
 api.add_router("/user", UserpageAPI().router, tags=["user"])
