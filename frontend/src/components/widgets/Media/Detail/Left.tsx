@@ -16,7 +16,6 @@ import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
-import Button from 'components/parts/Button'
 import Select from 'components/parts/Input/Select'
 import CommentContent from 'components/widgets/Comment/Content'
 import CommentInput from 'components/widgets/Comment/Input'
@@ -161,13 +160,9 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
             <CommentContent key={comment.ulid} comment={comment} setFormState={setFormState} />
           ))}
         {comments.length > COMMENT_PAGE_SIZE && (
-          <div className={style.comment_more}>
-            {commentRest > 0 ? (
-              <Button className="w_full" name={t('comment.more')} onClick={handleCommentMore} />
-            ) : (
-              <Button className="w_full" name={t('action.close')} onClick={handleCommentClose} />
-            )}
-          </div>
+          <button type="button" className={style.comment_more} onClick={commentRest > 0 ? handleCommentMore : handleCommentClose}>
+            {commentRest > 0 ? t('comment.more') : t('action.close')}
+          </button>
         )}
       </section>
     </div>

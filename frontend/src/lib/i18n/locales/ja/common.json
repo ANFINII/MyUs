@@ -1187,7 +1187,7 @@
     "placeholder": "コメントを入力",
     "loginRequired": "コメントするにはログインが必要です",
     "submit": "コメント",
-    "thread": "スレッド {{count}} 件"
+    "replys": "返信 {{count}} 件"
   },
   "link": {
     "external": "外部サイト"

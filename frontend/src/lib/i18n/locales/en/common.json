@@ -1200,8 +1200,8 @@
     "placeholder": "Add a comment",
     "loginRequired": "Log in to comment",
     "submit": "Comment",
-    "thread_one": "{{count}} reply",
-    "thread_other": "{{count}} replies"
+    "replys_one": "{{count}} reply",
+    "replys_other": "{{count}} replies"
   },
   "link": {
     "external": "External"
