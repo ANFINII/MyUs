@@ -33,29 +33,6 @@
   &.current .name {
     color: rgb(0, 240, 240);
   }
-
-  @media screen and (max-width: 880px) {
-    &.playlist {
-      width: auto;
-      height: 28px;
-      padding: 0 12px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.1);
-
-      &.current {
-        background: rgba(0, 105, 255, 0.6);
-      }
-
-      &.current .name {
-        color: rgb(255, 255, 255);
-      }
-
-      .thumbnail,
-      .sub {
-        display: none;
-      }
-    }
-  }
 }
 
 .thumbnail {
@@ -129,6 +106,29 @@
 
     &:nth-child(3) {
       height: 40%;
+    }
+  }
+}
+
+@media screen and (max-width: 880px) {
+  .item.playlist {
+    width: auto;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+
+    &.current {
+      background: rgba(0, 105, 255, 0.6);
+    }
+
+    &.current .name {
+      color: rgb(255, 255, 255);
+    }
+
+    .thumbnail,
+    .sub {
+      display: none;
     }
   }
 }
