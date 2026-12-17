@@ -112,6 +112,22 @@ def media_type_ogp(media_type: MediaType) -> str:
             assert_never(media_type)
 
 
+def media_type_schema(media_type: MediaType) -> str:
+    match media_type:
+        case MediaType.VIDEO:
+            return "VideoObject"
+        case MediaType.AUDIO:
+            return "AudioObject"
+        case MediaType.BLOG:
+            return "Article"
+        case MediaType.COMIC:
+            return "ComicStory"
+        case MediaType.PICTURE | MediaType.CHAT:
+            return "CreativeWork"
+        case _:
+            assert_never(media_type)
+
+
 def path_media_type(path: str) -> MediaType | None:
     match path:
         case "video":

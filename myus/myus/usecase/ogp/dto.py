@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import datetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -9,3 +10,6 @@ class OgpDTO:
     url: str
     type: str
     card: str
+    schema: str
+    author: str
+    published_at: datetime | None

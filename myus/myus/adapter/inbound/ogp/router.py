@@ -56,5 +56,5 @@ def ogp_response(data_ret: Result[OgpDTO, FindError]) -> HttpResponse:
         return HttpResponse(status=400)
 
     data = data_ret.ok_value
-    html = ogp_html(data.title, data.description, data.image, data.url, data.type, data.card)
+    html = ogp_html(data.title, data.description, data.image, data.url, data.type, data.card, data.schema, data.author, data.published_at)
     return HttpResponse(html, content_type="text/html; charset=utf-8")

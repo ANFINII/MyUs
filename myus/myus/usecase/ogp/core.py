@@ -4,7 +4,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FindError, NotFoundError, Result
 from myus.utils.enum.media import MediaType
 from myus.utils.functions.common import create_url
-from myus.utils.functions.map import media_type_ogp
+from myus.utils.functions.map import media_type_ogp, media_type_schema
 from myus.utils.functions.ogp import OGP_FIT_TYPES, ogp_fit_image
 from .dto import OgpDTO
 from ..media.collection.series.core import get_series
@@ -44,6 +44,9 @@ def get_media_ogp(media_type: MediaType, ulid: str) -> Result[OgpDTO, FindError]
         url=f"{settings.FRONTEND_URL}/media/{path}/{obj.ulid}",
         type=media_type_ogp(media_type),
         card="summary_large_image",
+        schema=media_type_schema(media_type),
+        author=obj.channel.owner.nickname,
+        published_at=obj.published_at,
     )
     return Result.ok(data)
 
@@ -94,6 +97,9 @@ def get_userpage_ogp(ulid: str) -> Result[OgpDTO, FindError]:
         url=f"{settings.FRONTEND_URL}/userpage/{user.user.ulid}",
         type="profile",
         card="summary_large_image" if len(banner) > 0 else "summary",
+        schema="ProfilePage",
+        author=nickname,
+        published_at=None,
     )
     return Result.ok(data)
 
@@ -113,6 +119,9 @@ def get_series_ogp(ulid: str) -> Result[OgpDTO, FindError]:
         url=f"{settings.FRONTEND_URL}/userpage/series/{series.ulid}",
         type="website",
         card="summary_large_image",
+        schema="CreativeWorkSeries",
+        author=series.channel.owner.nickname,
+        published_at=None,
     )
     return Result.ok(data)
 
@@ -144,5 +153,8 @@ def get_quip_ogp(ulid: str) -> Result[OgpDTO, FindError]:
         url=f"{settings.FRONTEND_URL}/quip/{quip.ulid}",
         type="article",
         card="summary_large_image" if has_image else "summary",
+        schema="SocialMediaPosting",
+        author=author.user.nickname,
+        published_at=quip.created_at,
     )
     return Result.ok(data)
