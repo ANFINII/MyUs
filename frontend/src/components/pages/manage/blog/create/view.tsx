@@ -65,7 +65,10 @@ export default function BlogCreate(props: Props): React.JSX.Element {
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
-  const handleSale = () => setIsSale(!isSale)
+  const handleSale = () => {
+    if (isSale) setValues({ ...values, paidText: '', price: 0 })
+    setIsSale(!isSale)
+  }
   const handlePaidText = (html: string) => setValues({ ...values, paidText: normalizeRichtext(html) })
   const handlePrice = (price: number) => setValues({ ...values, price })
 
@@ -82,9 +85,8 @@ export default function BlogCreate(props: Props): React.JSX.Element {
       handleToast(paidError, true)
       return
     }
-    const request = isSale ? values : { ...values, paidText: '', price: 0 }
     handleLoading(true)
-    const ret = await postBlog(request)
+    const ret = await postBlog(values)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
