@@ -9,6 +9,7 @@ import style from '../Account.module.scss'
 export default function Withdrawal(): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
+
   const handleBack = () => router.push('/')
   const handleNext = () => router.push('/account/withdrawal/confirm')
 

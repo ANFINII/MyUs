@@ -7,6 +7,7 @@ interface OutProps {
 
 export function useLoading(): OutProps {
   const [loading, setLoading] = useState<boolean>(false)
+
   const handleLoading = (loading: boolean) => setLoading(loading)
   return { loading, handleLoading }
 }

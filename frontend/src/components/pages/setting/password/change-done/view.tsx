@@ -9,6 +9,7 @@ import style from '../../Setting.module.scss'
 export default function PasswordChangeDone(): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
+
   const handleBack = () => router.push('/setting/profile')
 
   return (

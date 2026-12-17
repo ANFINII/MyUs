@@ -36,7 +36,9 @@ export default function MembershipModal(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const membership = useQuery(paymentMembershipQuery(channelUlid))
   const seller = useQuery(paymentSellerQuery())
+
   const price = membership.data?.price
+
   const [isOpen, setIsOpen] = useState<boolean>(price !== undefined)
   const [text, setText] = useState<string>(price ? priceText(price.amount, price.currency) : '')
 

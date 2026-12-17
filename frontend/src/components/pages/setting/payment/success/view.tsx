@@ -7,6 +7,7 @@ import style from '../Result.module.scss'
 export default function PaymentSuccess(): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
+
   const handleBack = () => router.push('/setting/payment')
 
   return (

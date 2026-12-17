@@ -15,6 +15,7 @@ export default function QuipTrend(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const trend = useQuery(quipHashtagTrendQuery())
+
   const items = trend.data ?? []
 
   if (items.length === 0) return <></>

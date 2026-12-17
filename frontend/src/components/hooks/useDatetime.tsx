@@ -15,6 +15,7 @@ interface OutProps {
 
 export function useDatetime(): OutProps {
   const { t, i18n } = useTranslation()
+
   const locale = i18n.language
 
   const formatDatetime = (datetime: Date): string => {

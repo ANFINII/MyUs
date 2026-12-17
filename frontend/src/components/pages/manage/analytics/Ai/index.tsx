@@ -24,6 +24,7 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { isAsking, aiProvider, aiProviders, aiAnalytics, isAiSaved, handleAiProvider, handleAiAnalytics, handleAiHistorySave, handleAiHistoryDelete } = useAi()
   const { data: histories = [] } = useQuery(manageAnalyticsAiHistoryQuery(aiHistoryParams(target)))
+
   const handleAsk = async () => await handleAiAnalytics(target)
   const handleSave = async () => await handleAiHistorySave(target)
   const handleDelete = (ulid: string) => async () => await handleAiHistoryDelete(target, ulid)

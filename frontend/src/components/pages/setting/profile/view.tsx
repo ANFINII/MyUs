@@ -20,6 +20,7 @@ export default function SettingProfile(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
+
   const handleEdit = () => router.push('/setting/profile/edit')
   const handlePassword = () => router.push('/setting/password/change')
 
