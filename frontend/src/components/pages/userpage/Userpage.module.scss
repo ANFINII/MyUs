@@ -111,6 +111,11 @@
         background: rgb(200, 215, 240);
       }
     }
+
+    .limited_button {
+      flex-shrink: 0;
+      margin-left: auto;
+    }
   }
 }
 

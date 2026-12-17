@@ -1077,7 +1077,6 @@
     "perMonth": "/ month",
     "wallTitle": "This post is for members only",
     "bannerTitle": "{{name}} membership",
-    "bar": "{{name}} has {{count}} members-only posts. Become a member to see them all.",
     "notice": "Members can see all members-only posts on {{name}}.",
     "nextPayment": "Your next payment is on {{periodEnd}}.",
     "cancel": "Cancel membership",
