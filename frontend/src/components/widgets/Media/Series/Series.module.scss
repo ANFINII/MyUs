@@ -99,20 +99,3 @@
     color: rgb(120, 120, 120);
   }
 }
-
-.toggle {
-  display: block;
-  width: 100%;
-  padding: 8px;
-  font-size: 12px;
-  color: rgb(120, 120, 120);
-  border: none;
-  border-top: 1px solid rgb(230, 235, 245);
-  background: rgb(245, 245, 245);
-  cursor: pointer;
-
-  &:hover {
-    color: rgb(40, 130, 250);
-    background: rgb(235, 245, 255);
-  }
-}

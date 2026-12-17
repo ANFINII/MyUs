@@ -6,6 +6,7 @@ import { queryKeys } from 'lib/query/keys'
 import { globalAdvertisesQuery } from 'lib/query/options'
 import { getPersonalAdvertises } from 'api/internal/advertise'
 import cx from 'utils/functions/cx'
+import ButtonMore from 'components/parts/Button/More'
 import Card from 'components/parts/Card'
 import AdvertiseLargeCard from 'components/widgets/Card/Advertise/Large'
 import style from './Advertise.module.scss'
@@ -72,9 +73,7 @@ export default function Advertise(props: Props): React.JSX.Element {
         ))}
       </div>
       {isFoldable && (
-        <button type="button" className={style.more} onClick={handleMore}>
-          {isMore ? t('action.close') : t('action.more')}
-        </button>
+        <ButtonMore name={isMore ? t('action.close') : t('action.more')} onClick={handleMore} />
       )}
     </Card>
   )
