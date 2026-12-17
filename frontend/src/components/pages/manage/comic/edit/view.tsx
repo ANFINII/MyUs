@@ -84,6 +84,12 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
     setIsModal(!isModal)
   }
 
+  const handleSale = () => {
+    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, freePages: 0 } : { saleStatus: SaleStatus.OnSale }
+    setValues({ ...values, ...sale })
+    setIsSale(!isSale)
+  }
+
   const handleForm = async () => {
     const { categoryUlid, title, content } = values
     if (!validate({ categoryUlid, title, content, pages })) return
@@ -102,12 +108,6 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
       return
     }
     handleToast(Fetch.Save, false)
-  }
-
-  const handleSale = () => {
-    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, freePages: 0 } : { saleStatus: SaleStatus.OnSale }
-    setValues({ ...values, ...sale })
-    setIsSale(!isSale)
   }
 
   const button = (

@@ -63,6 +63,11 @@ export default function ChatCreate(props: Props): React.JSX.Element {
   const handleSaleEndsOn = (saleEndsOn: Date) => setValues({ ...values, saleEndsOn })
   const handleSaleEndsOnClear = () => setValues({ ...values, saleEndsOn: undefined })
 
+  const handleSale = () => {
+    if (isSale) setValues({ ...values, price: 0, saleEndsOn: undefined })
+    setIsSale(!isSale)
+  }
+
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content } = values
     if (!validate({ channelUlid, categoryUlid, title, content })) return
@@ -79,11 +84,6 @@ export default function ChatCreate(props: Props): React.JSX.Element {
       return
     }
     router.push({ pathname: '/manage/chat', query: { channel: channelUlid } })
-  }
-
-  const handleSale = () => {
-    if (isSale) setValues({ ...values, price: 0, saleEndsOn: undefined })
-    setIsSale(!isSale)
   }
 
   const button = (

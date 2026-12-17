@@ -70,6 +70,12 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const handleSaleEndsOn = (saleEndsOn: Date) => setValues({ ...values, saleEndsOn })
   const handleSaleEndsOnClear = () => setValues({ ...values, saleEndsOn: undefined })
 
+  const handleSale = () => {
+    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, saleEndsOn: undefined } : { saleStatus: SaleStatus.OnSale }
+    setValues({ ...values, ...sale })
+    setIsSale(!isSale)
+  }
+
   const handleForm = async () => {
     const { categoryUlid, title, content } = values
     if (!validate({ categoryUlid, title, content })) return
@@ -86,12 +92,6 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
       return
     }
     handleToast(Fetch.Save, false)
-  }
-
-  const handleSale = () => {
-    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, saleEndsOn: undefined } : { saleStatus: SaleStatus.OnSale }
-    setValues({ ...values, ...sale })
-    setIsSale(!isSale)
   }
 
   const button = (

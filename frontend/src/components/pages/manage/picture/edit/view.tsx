@@ -69,6 +69,12 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
   const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
 
+  const handleSale = () => {
+    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, isCommercial: false } : { saleStatus: SaleStatus.OnSale }
+    setValues({ ...values, ...sale })
+    setIsSale(!isSale)
+  }
+
   const handleForm = async () => {
     const { categoryUlid, title, content } = values
     if (!validate({ categoryUlid, title, content, images })) return
@@ -87,12 +93,6 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
       return
     }
     handleToast(Fetch.Save, false)
-  }
-
-  const handleSale = () => {
-    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, isCommercial: false } : { saleStatus: SaleStatus.OnSale }
-    setValues({ ...values, ...sale })
-    setIsSale(!isSale)
   }
 
   const button = (
