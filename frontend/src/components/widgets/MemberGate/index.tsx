@@ -1,9 +1,8 @@
-import { MediaPath } from 'utils/constants/enum'
 import { isMemberLocked } from 'utils/functions/media/common'
 import PaywallMembership from 'components/widgets/Paywall/Membership'
 
 interface Props {
-  media: { mediaPath: MediaPath; isLimited: boolean; channel: { ulid: string }; mediaUser: { isMember: boolean } }
+  media: { isLimited: boolean; channel: { ulid: string }; mediaUser: { isMember: boolean } }
   fallback?: React.ReactNode
   className?: string
   children?: React.ReactNode
@@ -14,7 +13,7 @@ export default function MemberGate(props: Props): React.JSX.Element {
 
   if (!isMemberLocked(media)) return <>{children}</>
 
-  const wall = <PaywallMembership mediaPath={media.mediaPath} channelUlid={media.channel.ulid} />
+  const wall = <PaywallMembership channelUlid={media.channel.ulid} />
 
   return (
     <>
