@@ -72,9 +72,9 @@ export default function PictureCreate(props: Props): React.JSX.Element {
       handleToast(priceError, true)
       return
     }
-    const request = isSale ? values : { ...values, price: 0, isCommercial: false }
+    const request = isSale ? { ...values, images: files } : { ...values, price: 0, isCommercial: false, images: files }
     handleLoading(true)
-    const ret = await postPicture({ ...request, images: files })
+    const ret = await postPicture(request)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
