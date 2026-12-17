@@ -58,8 +58,6 @@ export default function AudioCreate(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/manage/audio')
   const handleModal = () => setIsModal(!isModal)
-  const handleSale = () => setIsSale(!isSale)
-  const handlePrice = (price: number) => setValues({ ...values, price })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
@@ -67,6 +65,7 @@ export default function AudioCreate(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleImage = (file: File) => setValues({ ...values, thumbnail: file })
+  const handlePrice = (price: number) => setValues({ ...values, price })
 
   const handleFile = (file: File) => {
     setValues({ ...values, audio: file })
@@ -91,15 +90,19 @@ export default function AudioCreate(props: Props): React.JSX.Element {
       handleToast(hiresMessage, true)
       return
     }
-    const request = isSale ? values : { ...values, price: 0, hires: undefined }
     handleLoading(true)
-    const ret = await postAudio(request)
+    const ret = await postAudio(values)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
     router.push({ pathname: '/manage/audio', query: { channel: channelUlid } })
+  }
+
+  const handleSale = () => {
+    if (isSale) setValues({ ...values, price: 0, hires: undefined })
+    setIsSale(!isSale)
   }
 
   const button = (

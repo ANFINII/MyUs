@@ -65,9 +65,6 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/manage/audio')
   const handleModal = () => setIsModal(!isModal)
-  const handleSale = () => setIsSale(!isSale)
-  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
-  const handlePrice = (price: number) => setValues({ ...values, price })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
@@ -75,6 +72,8 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleImage = (file: File) => setValues({ ...values, thumbnail: file })
+  const handlePrice = (price: number) => setValues({ ...values, price })
+  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
 
   const handleFile = (file: File) => {
     setValues({ ...values, audio: file })
@@ -99,15 +98,20 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
       handleToast(hiresMessage, true)
       return
     }
-    const request = isSale ? values : { ...values, saleStatus: SaleStatus.Free, price: 0, hires: undefined }
     handleLoading(true)
-    const ret = await putAudio(data.ulid, request)
+    const ret = await putAudio(data.ulid, values)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)
       return
     }
     handleToast(Fetch.Save, false)
+  }
+
+  const handleSale = () => {
+    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, hires: undefined } : { saleStatus: SaleStatus.OnSale }
+    setValues({ ...values, ...sale })
+    setIsSale(!isSale)
   }
 
   const button = (
