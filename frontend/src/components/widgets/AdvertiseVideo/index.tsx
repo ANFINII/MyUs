@@ -23,6 +23,8 @@ export default function AdvertiseVideo(props: Props): React.JSX.Element {
   const [isMuted, setIsMuted] = useState<boolean>(false)
   const startedRef = useRef<boolean>(false)
 
+  const handleTime = (e: SyntheticEvent<HTMLVideoElement>) => setRemain(Math.max(SKIP_SECONDS - Math.floor(e.currentTarget.currentTime), 0))
+
   const handleCanPlay = async (e: SyntheticEvent<HTMLVideoElement>) => {
     if (startedRef.current) return
     startedRef.current = true
@@ -36,7 +38,6 @@ export default function AdvertiseVideo(props: Props): React.JSX.Element {
     }
   }
 
-  const handleTime = (e: SyntheticEvent<HTMLVideoElement>) => setRemain(Math.max(SKIP_SECONDS - Math.floor(e.currentTarget.currentTime), 0))
   const href = isHttpsUrl(url) ? url : undefined
   const handleMute = () => setIsMuted(!isMuted)
   const handleView = () => postAdvertiseView(ulid)

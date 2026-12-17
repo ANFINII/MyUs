@@ -41,6 +41,8 @@ export default function WatchHistory(props: Props): React.JSX.Element {
 
   const mediaTypeOptions = [{ label: t('manage.analytics.all'), value: '' }, ...Object.values(MediaType).map((type) => ({ label: type, value: type }))]
 
+  const handleClear = () => setSelectedKeys(new Set())
+
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => {
     setSelectedKeys(new Set())
     router.push({ pathname: router.pathname, query: { ...router.query, mediaType: e.target.value || undefined, page: undefined } })
@@ -50,8 +52,6 @@ export default function WatchHistory(props: Props): React.JSX.Element {
     setSelectedKeys(new Set())
     handlePage(page)
   }
-
-  const handleClear = () => setSelectedKeys(new Set())
 
   const handleDelete = async () => {
     const ids = Array.from(selectedKeys).map(Number)

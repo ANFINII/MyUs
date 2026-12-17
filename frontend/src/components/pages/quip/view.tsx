@@ -47,6 +47,7 @@ export default function Quips(props: Props): React.JSX.Element {
   ]
 
   const handleTab = (key: QuipTab) => router.push({ pathname: '/quip', query: { tab: key } })
+  const handleDelete = (ulid: string) => setQuips(quips.filter((q) => q.ulid !== ulid))
 
   const handleModal = async () => {
     if (!isModal && channels.length === 0) {
@@ -61,8 +62,6 @@ export default function Quips(props: Props): React.JSX.Element {
     setQuips([quip, ...quips])
     setIsModal(false)
   }
-
-  const handleDelete = (ulid: string) => setQuips(quips.filter((q) => q.ulid !== ulid))
 
   const handleMore = async () => {
     handleLoading(true)

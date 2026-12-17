@@ -155,6 +155,9 @@ export default function Toolbar(props: Props): React.JSX.Element {
   const blockType = () => (editor.isActive('heading') ? 'heading' : 'paragraph')
   const isLine = !!editor.getAttributes(blockType()).lineStyle
 
+  const handleLine = () => setIsLineInput((prev) => !prev)
+  const handleImageClick = () => fileRef.current?.click()
+
   const handleUnderline = () => {
     if (editor.isActive('underline')) {
       editor.chain().focus().unsetUnderline().run()
@@ -171,8 +174,6 @@ export default function Toolbar(props: Props): React.JSX.Element {
     setIsUnderlineInput(false)
     editor.commands.focus()
   }
-
-  const handleLine = () => setIsLineInput((prev) => !prev)
 
   const handleLineSubmit = (values: LineValues) => {
     const { linePlace, ...attrs } = values
@@ -211,8 +212,6 @@ export default function Toolbar(props: Props): React.JSX.Element {
     setIsLinkInput(false)
     editor.commands.focus()
   }
-
-  const handleImageClick = () => fileRef.current?.click()
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]

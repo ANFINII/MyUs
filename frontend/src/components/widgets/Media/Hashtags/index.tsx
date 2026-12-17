@@ -31,6 +31,9 @@ export default function Hashtags(props: Props): React.JSX.Element {
 
   const canEdit = isOwner && mediaUlid !== undefined
 
+  const handleCancel = () => setIsEdit(false)
+  const handleOpen = () => setIsOpen(!isOpen)
+
   const handleRouter = (name: string) => {
     router.push({ pathname: `/media/${mediaPath}`, query: { search: name } })
   }
@@ -46,9 +49,6 @@ export default function Hashtags(props: Props): React.JSX.Element {
     }
     setMaster(ret.value)
   }
-
-  const handleCancel = () => setIsEdit(false)
-  const handleOpen = () => setIsOpen(!isOpen)
 
   const handleSave = (saved: HashtagOut[]) => {
     onUpdate?.(saved)

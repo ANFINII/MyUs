@@ -78,6 +78,10 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
     setIsMediaMore(ret.value.items.length === QUIP_MEDIA_PAGE_SIZE)
   }
 
+  const handleMediaSearchChange = (e: ChangeEvent<HTMLInputElement>) => setMediaSearch(e.target.value)
+  const handleMediaSearch = () => fetchMedias(mediaType, 0, mediaSearch)
+  const handleMediaMore = () => fetchMedias(mediaType, mediaOffset, mediaQuery)
+
   const handleMediaModal = async () => {
     setIsMediaModal(!isMediaModal)
     if (!isMediaModal && mediaItems.length === 0) await fetchMedias(mediaType, 0, mediaSearch)
@@ -87,12 +91,6 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
     setMediaType(type)
     await fetchMedias(type, 0, mediaSearch)
   }
-
-  const handleMediaSearchChange = (e: ChangeEvent<HTMLInputElement>) => setMediaSearch(e.target.value)
-
-  const handleMediaSearch = () => fetchMedias(mediaType, 0, mediaSearch)
-
-  const handleMediaMore = () => fetchMedias(mediaType, mediaOffset, mediaQuery)
 
   const handleMediaSelect = (item: MediaMeOut) => {
     const url = router.buildUrl(`/media/${mediaPathMap[mediaType]}/${item.ulid}`)

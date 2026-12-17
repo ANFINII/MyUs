@@ -29,13 +29,13 @@ export default function ColorSelect<T extends string>(props: Props<T>): React.JS
 
   const selected = options.find((option) => option.value === value)
 
+  const handleClose = () => setPosition(null)
+
   const handleOpen = (e: MouseEvent<HTMLButtonElement>) => {
     if (position) return setPosition(null)
     const rect = e.currentTarget.getBoundingClientRect()
     setPosition({ top: rect.bottom + 4, left: rect.left, width: rect.width })
   }
-
-  const handleClose = () => setPosition(null)
 
   const handleSelect = (next: T) => () => {
     onChange?.(next)

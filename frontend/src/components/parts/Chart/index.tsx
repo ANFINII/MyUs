@@ -23,13 +23,13 @@ export default function Chart(props: Props): React.JSX.Element {
 
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
+  const handleLeave = () => setActiveIndex(null)
+
   const handlePointer = (e: PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
     const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1)
     setActiveIndex(Math.round(ratio * (values.length - 1)))
   }
-
-  const handleLeave = () => setActiveIndex(null)
 
   const max = Math.max(0, ...values, ...previousValues)
   const min = Math.min(0, ...values, ...previousValues)

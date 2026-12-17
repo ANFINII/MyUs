@@ -42,13 +42,13 @@ export default function LineInput(props: Props): React.JSX.Element {
     ...(linePlace === 'bottom' ? [{ label: t('textEditor.lineAccent'), value: 'accent' }] : []),
   ]
 
+  const handleLineStyle = (e: ChangeEvent<HTMLSelectElement>) => setLineStyle(e.target.value)
+  const handleSubmit = () => onSubmit({ linePlace, lineStyle, lineColor })
+
   const handleLinePlace = (e: ChangeEvent<HTMLSelectElement>) => {
     setLinePlace(e.target.value)
     setLineStyle('solid')
   }
-
-  const handleLineStyle = (e: ChangeEvent<HTMLSelectElement>) => setLineStyle(e.target.value)
-  const handleSubmit = () => onSubmit({ linePlace, lineStyle, lineColor })
 
   return (
     <div className={style.popup}>

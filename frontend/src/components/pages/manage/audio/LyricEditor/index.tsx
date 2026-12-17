@@ -33,6 +33,8 @@ export default function LyricEditor(props: Props): React.JSX.Element {
 
   const updateTime = (index: number, time: number) => setRows(rows.map((row, i) => (i === index ? { ...row, time } : row)))
   const handleApply = () => onApply(lyric)
+  const handleClear = (index: number) => updateTime(index, -1)
+  const handleText = (index: number, text: string) => setRows(rows.map((row, i) => (i === index ? { ...row, text } : row)))
 
   const handleSelect = (index: number) => {
     setSelected(index)
@@ -54,8 +56,6 @@ export default function LyricEditor(props: Props): React.JSX.Element {
     updateTime(index, Math.max(0, Math.round((row.time + delta) * 100) / 100))
   }
 
-  const handleClear = (index: number) => updateTime(index, -1)
-
   const handleTime = (index: number, input: HTMLInputElement) => {
     const row = rows[index]
     if (!row) return
@@ -73,8 +73,6 @@ export default function LyricEditor(props: Props): React.JSX.Element {
     e.preventDefault()
     e.currentTarget.blur()
   }
-
-  const handleText = (index: number, text: string) => setRows(rows.map((row, i) => (i === index ? { ...row, text } : row)))
 
   const handleAddRow = (index: number) => {
     setRows([...rows.slice(0, index + 1), { time: -1, text: '' }, ...rows.slice(index + 1)])

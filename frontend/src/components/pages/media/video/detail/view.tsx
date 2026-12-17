@@ -36,12 +36,12 @@ export default function VideoDetail(props: Props): React.JSX.Element {
 
   const media = { mediaPath: MediaPath.Video, ...other }
 
+  const handleTheater = () => setIsTheater(!isTheater)
+
   const handleAdEnd = () => {
     setAdvertise(null)
     setIsAutoplay(true)
   }
-
-  const handleTheater = () => setIsTheater(!isTheater)
 
   const renderVideo = (content: React.ReactNode) => (
     <div className={cx(style.media_detail_video, isTheater && style.theater)}>

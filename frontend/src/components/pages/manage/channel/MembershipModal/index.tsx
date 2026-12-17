@@ -46,14 +46,14 @@ export default function MembershipModal(props: Props): React.JSX.Element {
   const isSubscriberOk = subscriberCount >= MEMBERSHIP_SUBSCRIBER_MIN || price !== undefined
   const isOpenable = isPlanOk && isSellerOk && isSubscriberOk
 
+  const handleOpen = () => setIsOpen(!isOpen)
+  const handlePrice = (e: ChangeEvent<HTMLInputElement>) => setText(e.target.value)
+
   const handleClose = () => {
     setIsOpen(price !== undefined)
     setText(price ? priceText(price.amount, price.currency) : '')
     onClose()
   }
-
-  const handleOpen = () => setIsOpen(!isOpen)
-  const handlePrice = (e: ChangeEvent<HTMLInputElement>) => setText(e.target.value)
 
   const handleSave = async () => {
     if (currency === undefined) return
