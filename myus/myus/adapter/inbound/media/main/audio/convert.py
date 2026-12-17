@@ -4,15 +4,15 @@ from ...metadata.category.convert import convert_category
 from ....channel.convert import convert_channel
 
 
-def convert_audios(objs: list[AudioData], is_owner: bool = False) -> list[AudioOut]:
+def convert_audios(objs: list[AudioData], is_owner: bool = False, unlocked: frozenset[str] = frozenset()) -> list[AudioOut]:
     data = [
         AudioOut(
             ulid=x.ulid,
             title=x.title,
             content=x.content,
-            lyric=x.lyric if is_owner or not x.is_limited else "",
+            lyric=x.lyric if is_owner or not x.is_limited or x.ulid in unlocked else "",
             thumbnail=x.thumbnail,
-            audio=x.audio if is_owner or not x.is_limited else "",
+            audio=x.audio if is_owner or not x.is_limited or x.ulid in unlocked else "",
             gain=x.gain,
             encode_status=x.encode_status,
             view_count=x.view_count,
