@@ -11,10 +11,10 @@ class UserProfileDTO:
     nickname: str
     last_name: str
     first_name: str
-    gender: GenderType
     year: int
     month: int
     day: int
+    gender: GenderType
     phone: str
     country: Country
     postal_code: str

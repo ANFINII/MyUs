@@ -17,8 +17,8 @@ export interface QuipNoteIn {
 
 export interface QuipListIn {
   author?: string
-  hashtag?: string
   parent?: string
+  hashtag?: string
   limit?: number
   offset?: number
 }
