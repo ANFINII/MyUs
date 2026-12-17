@@ -255,7 +255,7 @@
 - ページ順序制御
 - 作成・編集画面のページのエディタ `widgets/ImageListEditor` で、ページを足す・外す・並べ替える。画像と同じ部品。編集では `PUT /media/comic/{ulid}` に、残すページの保存先のパスと新しいページの目印の空の文字を並べた `pages` と、新しいページのファイル `new_pages` を送る。外したページの行は消し、残すページの行は消さずに並びだけ変える。行を作り直すと、django_cleanup が残すページのファイルまで消す
 - 販売するときは、投稿者が決めたページ数までを試し読みにし、その先は購入した人と投稿者だけに URL を返す
-  - 値段は作成のあと、編集画面で付ける。範囲の外は `error.comicPriceRange`
+  - 値段は作成と編集のどちらでも付ける。作成は `price` が 1 以上のときに `Product` を作る。範囲の外は `error.comicPriceRange`
 - 表紙を除く全部のページは、配信しない保存先 `STORAGES["comic"]` に置く。開発は `myus/private` の `comics/`、本番は別の S3 のバケット `COMIC_BUCKET_NAME`。表紙は公開の保存先に置く
   - ページの URL は `create_comic_page_url` で作る、1時間 `COMIC_URL_EXPIRE` だけ使える署名付き URL
   - 管理画面の取得はページを `path`・`url` の組で返し、編集では `path` で残すページを送る。一覧ではページを返さない

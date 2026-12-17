@@ -236,6 +236,8 @@ export interface BlogAiFixOut {
 }
 
 export interface ComicCreateIn extends MediaCreateIn {
+  price: number
+  freePages: number
   thumbnail?: File
   pages?: File[]
 }

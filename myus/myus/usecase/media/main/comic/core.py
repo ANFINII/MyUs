@@ -61,6 +61,15 @@ def create_comic(user_id: int, input: ComicCreateDTO, thumbnail: UploadedFile, p
         if limited_ret.is_err:
             return Result.err(limited_ret.err_value)
 
+    price: PriceData | None = None
+    if input.price > 0:
+        currency_ret = get_seller_currency_data(user_id)
+        if currency_ret.is_err:
+            return Result.err(currency_ret.err_value)
+
+        currency = currency_ret.ok_value
+        price = PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min, externals=[])
+
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -73,7 +82,7 @@ def create_comic(user_id: int, input: ComicCreateDTO, thumbnail: UploadedFile, p
         title=input.title,
         content=input.content,
         thumbnail=save_upload(thumbnail, ImageUpload.COMIC, channel.ulid),
-        free_pages=0,
+        free_pages=input.free_pages,
         view_count=0,
         like_count=0,
         is_limited=input.is_limited,
@@ -88,7 +97,7 @@ def create_comic(user_id: int, input: ComicCreateDTO, thumbnail: UploadedFile, p
     )
 
     repo = injector.get(ComicInterface)
-    create_ret = atomic_result(lambda: create_comic_data(new_data))
+    create_ret = atomic_result(lambda: create_comic_data(new_data, price))
     if create_ret.is_err:
         return Result.err(create_ret.err_value)
 

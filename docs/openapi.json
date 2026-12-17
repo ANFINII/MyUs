@@ -8192,6 +8192,14 @@
                     "title": "Content",
                     "type": "string"
                   },
+                  "price": {
+                    "title": "Price",
+                    "type": "integer"
+                  },
+                  "free_pages": {
+                    "title": "Free Pages",
+                    "type": "integer"
+                  },
                   "is_limited": {
                     "title": "Is Limited",
                     "type": "boolean"
@@ -8224,6 +8232,8 @@
                   "category_ulid",
                   "title",
                   "content",
+                  "price",
+                  "free_pages",
                   "is_limited",
                   "is_published",
                   "published_at",
@@ -18568,6 +18578,14 @@
             "title": "Content",
             "type": "string"
           },
+          "price": {
+            "title": "Price",
+            "type": "integer"
+          },
+          "free_pages": {
+            "title": "Free Pages",
+            "type": "integer"
+          },
           "is_limited": {
             "title": "Is Limited",
             "type": "boolean"
@@ -18587,6 +18605,8 @@
           "category_ulid",
           "title",
           "content",
+          "price",
+          "free_pages",
           "is_limited",
           "is_published",
           "published_at"
