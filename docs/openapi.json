@@ -6,6 +6,28 @@
     "description": ""
   },
   "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "myus_adapter_inbound_health_router_get",
+        "summary": "Get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    },
     "/api/auth": {
       "get": {
         "operationId": "myus_adapter_inbound_auth_router_get",
