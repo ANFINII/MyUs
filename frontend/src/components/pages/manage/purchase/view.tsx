@@ -33,7 +33,12 @@ export default function Purchases(props: Props): React.JSX.Element {
       className: table.title,
       cell: (p) => <TextLink href={`/media/${mediaPathMap[p.mediaType]}/${p.ulid}`}>{p.title}</TextLink>,
     },
-    { key: 'channel', header: t('manage.table.channel'), className: table.normal, cell: (p) => p.channelName },
+    {
+      key: 'channel',
+      header: t('manage.table.channel'),
+      className: table.normal,
+      cell: (p) => <TextLink href={`/userpage/${p.channel.owner.ulid}?channel=${p.channel.ulid}`}>{p.channel.name}</TextLink>,
+    },
     {
       key: 'amount',
       header: t('manage.table.price'),

@@ -59,6 +59,6 @@ def get_purchases(user_id: int) -> Result[list[PaymentPurchaseDTO], FatalError]:
             log.error("not found", purchase_id=obj.id, product_id=product.id)
             continue
 
-        purchases.append(PaymentPurchaseDTO(media_type=media_type, ulid=media.ulid, title=media.title, thumbnail=create_url(media.thumbnail), channel_name=media.channel.name, currency=price.currency, amount=price.amount, expires_at=obj.expires_at, created_at=obj.created_at))
+        purchases.append(PaymentPurchaseDTO(media_type=media_type, ulid=media.ulid, title=media.title, thumbnail=create_url(media.thumbnail), currency=price.currency, amount=price.amount, expires_at=obj.expires_at, created_at=obj.created_at, channel=media.channel))
 
     return Result.ok(purchases)

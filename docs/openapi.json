@@ -15510,10 +15510,6 @@
             "title": "Thumbnail",
             "type": "string"
           },
-          "channel_name": {
-            "title": "Channel Name",
-            "type": "string"
-          },
           "currency": {
             "$ref": "#/components/schemas/Currency"
           },
@@ -15537,6 +15533,9 @@
             "format": "date-time",
             "title": "Created At",
             "type": "string"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/ChannelOut"
           }
         },
         "required": [
@@ -15544,11 +15543,11 @@
           "ulid",
           "title",
           "thumbnail",
-          "channel_name",
           "currency",
           "amount",
           "expires_at",
-          "created_at"
+          "created_at",
+          "channel"
         ],
         "title": "PaymentPurchaseOut",
         "type": "object"

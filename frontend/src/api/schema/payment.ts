@@ -1,3 +1,4 @@
+import { ChannelOut } from 'api/schema/channel'
 import { Currency, Locale, MediaType, ProductStatus } from 'utils/constants/enum'
 
 export interface MoneyOut {
@@ -114,11 +115,11 @@ export interface PaymentPurchaseOut {
   ulid: string
   title: string
   thumbnail: string
-  channelName: string
   currency: Currency
   amount: number
   expiresAt?: Date
   createdAt: Date
+  channel: ChannelOut
 }
 
 export interface PaymentSellerOnboardOut {

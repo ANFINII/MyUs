@@ -3,6 +3,7 @@ from pydantic import BaseModel
 from myus.utils.enum.i18n import Currency, Locale
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType, PaymentType, ProductStatus
+from ..channel.schema import ChannelOut
 
 
 class MoneyOut(BaseModel):
@@ -121,11 +122,11 @@ class PaymentPurchaseOut(BaseModel):
     ulid: str
     title: str
     thumbnail: str
-    channel_name: str
     currency: Currency
     amount: int
     expires_at: datetime | None
     created_at: datetime
+    channel: ChannelOut
 
 
 class PaymentSellerOnboardOut(BaseModel):

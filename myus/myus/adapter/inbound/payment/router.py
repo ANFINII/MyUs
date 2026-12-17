@@ -18,6 +18,7 @@ from myus.utils.enum.payment import PaymentProvider, RefundError, SubscriptionSt
 from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentPurchaseOut, PaymentSellerOnboardOut, PaymentWebhookOut
 from ..advertise.schema import AdvertisePriceIn, AdvertisePriceOut
 from ..auth.router import auth_check
+from ..channel.convert import convert_channel
 from ..common.schema import ErrorOut
 
 
@@ -611,7 +612,7 @@ class PaymentAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         purchases = ret.ok_value
-        return 200, [PaymentPurchaseOut(media_type=p.media_type, ulid=p.ulid, title=p.title, thumbnail=p.thumbnail, channel_name=p.channel_name, currency=p.currency, amount=p.amount, expires_at=p.expires_at, created_at=p.created_at) for p in purchases]
+        return 200, [PaymentPurchaseOut(media_type=p.media_type, ulid=p.ulid, title=p.title, thumbnail=p.thumbnail, currency=p.currency, amount=p.amount, expires_at=p.expires_at, created_at=p.created_at, channel=convert_channel(p.channel)) for p in purchases]
 
     @staticmethod
     @router.post("/webhook", response={200: PaymentWebhookOut, 400: ErrorOut, 500: ErrorOut})
