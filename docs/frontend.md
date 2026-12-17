@@ -204,6 +204,30 @@ const handleForm = async () => {
 }
 ```
 
+## JSX を入れる変数
+
+- 1回しか使わず1行で書けるものは、変数にせず JSX に直接入れる
+- 変数にするものは、最後の `return` の直前に置く。早い `return` で使うものは、その `return` の中に直接書く
+
+```typescript
+if (!isPlan) {
+  return (
+    <Main title="Analytics" button={<Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />}>
+      <PlanHint text={t('error.analyticsPlanRequired')} />
+    </Main>
+  )
+}
+
+const wall = <PaywallMembership channelUlid={media.channel.ulid} />
+
+return (
+  <>
+    {fallback}
+    {className ? <div className={className}>{wall}</div> : wall}
+  </>
+)
+```
+
 ## 非同期処理
 
 - 結果は `const ret = await xxx()` で受け、`if (ret.isErr())` で失敗を先に扱う

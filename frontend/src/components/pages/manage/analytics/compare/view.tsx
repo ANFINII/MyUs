@@ -40,11 +40,9 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
   const handleBack = () => router.push('/manage/analytics')
   const handleMetric = (metric: AnalyticsCompareMetric) => router.push({ pathname: router.pathname, query: { ...router.query, metric } })
 
-  const button = <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
-
   if (!isPlan || !data) {
     return (
-      <Main title="Analytics" type="table" isFooter={false} button={button}>
+      <Main title="Analytics" type="table" isFooter={false} button={<Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />}>
         <PlanHint text={t('error.analyticsPlanRequired')} />
       </Main>
     )
@@ -88,7 +86,7 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
   ]
 
   return (
-    <Main title="Analytics" type="table" isFooter={false} button={button}>
+    <Main title="Analytics" type="table" isFooter={false} button={<Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />}>
       <div className={style.analytics}>
         <div className={style.filter}>
           <Tabs items={metricItems} selected={params.metric} type="pill" onSelect={handleMetric} />

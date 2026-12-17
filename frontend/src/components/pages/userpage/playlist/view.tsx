@@ -43,10 +43,8 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
     setDurations((prev) => ({ ...prev, [audioUlid]: formatTime(duration) }))
   }
 
-  const button = <Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserpage} />
-
   return (
-    <Main title="Playlist" type="table" isFooter={false} button={button}>
+    <Main title="Playlist" type="table" isFooter={false} button={<Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserpage} />}>
       <section className={style.header}>
         <div className={style.thumbnail_box}>{thumbnail ? <ExImage src={thumbnail} className={style.thumbnail} /> : <IconPlaylist size="48" className={style.icon} />}</div>
         <div className={style.info}>

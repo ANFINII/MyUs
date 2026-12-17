@@ -52,11 +52,9 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
     document.getElementById(`analytics-${key}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const button = <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
-
   if (!isPlan || !data) {
     return (
-      <Main title="Analytics" type="table" isFooter={false} button={button}>
+      <Main title="Analytics" type="table" isFooter={false} button={<Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />}>
         <PlanHint text={t('error.analyticsPlanRequired')} />
       </Main>
     )
@@ -79,7 +77,7 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
   ]
 
   return (
-    <Main title="Analytics" type="table" isFooter={false} button={button}>
+    <Main title="Analytics" type="table" isFooter={false} button={<Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />}>
       <div className={style.layout}>
         <aside className={style.side}>
           <AnalyticsSidePeriod period={period} onPeriod={handlePeriod} />

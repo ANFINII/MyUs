@@ -18,10 +18,9 @@ export default function AnalyticsHour(props: Props): React.JSX.Element {
   const max = Math.max(...viewHours)
   const best = viewHours.indexOf(max)
   const title = t('manage.analytics.hour')
-  const head = max > 0 ? <AnalyticsNote>{t('manage.analytics.hourBest', { hour: best })}</AnalyticsNote> : undefined
 
   return (
-    <AnalyticsSection title={title} head={head}>
+    <AnalyticsSection title={title} head={max > 0 ? <AnalyticsNote>{t('manage.analytics.hourBest', { hour: best })}</AnalyticsNote> : undefined}>
       <BarChart label={title} type="bar" labels={labels} series={[{ label: title, values: viewHours }]} activeIndex={max > 0 ? best : undefined} formatValue={formatCount} />
     </AnalyticsSection>
   )
