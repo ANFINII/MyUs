@@ -66,6 +66,29 @@ def create_chat(user_id: int, input: ChatCreateDTO, thumbnail: UploadedFile | No
     if input.ends_on is not None and timezone.localdate(input.published_at) > input.ends_on:
         return Result.err(ValidationError("error.publishedAtAfterPeriod"))
 
+    is_sale = input.price > 0
+    if is_sale and input.ends_on is not None and input.sale_ends_on is None:
+        return Result.err(ValidationError("error.salePeriodRequired"))
+
+    price: PriceData | None = None
+    if is_sale:
+        currency_ret = get_seller_currency_data(user_id)
+        if currency_ret.is_err:
+            return Result.err(currency_ret.err_value)
+
+        currency = currency_ret.ok_value
+        if input.price > standard_price_max(ProductType.CHAT):
+            high_price_ret = get_high_price_data(user_id)
+            if high_price_ret.is_err:
+                return Result.err(high_price_ret.err_value)
+
+            is_high_price = high_price_ret.ok_value
+            if not is_high_price:
+                log.info("plan required", user_id=user_id, price=input.price)
+                return Result.err(ForbiddenError("error.highPricePlanRequired"))
+
+        price = PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min, externals=[])
+
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -79,7 +102,7 @@ def create_chat(user_id: int, input: ChatCreateDTO, thumbnail: UploadedFile | No
         content=input.content,
         thumbnail=save_upload(thumbnail, ImageUpload.CHAT, channel.ulid) if thumbnail is not None else "",
         ends_on=input.ends_on,
-        sale_ends_on=None,
+        sale_ends_on=input.sale_ends_on if is_sale else None,
         view_count=0,
         like_count=0,
         thread_count=0,
@@ -95,7 +118,7 @@ def create_chat(user_id: int, input: ChatCreateDTO, thumbnail: UploadedFile | No
     )
 
     repo = injector.get(ChatInterface)
-    create_ret = atomic_result(lambda: create_chat_data(new_data))
+    create_ret = atomic_result(lambda: create_chat_data(new_data, price))
     if create_ret.is_err:
         return Result.err(create_ret.err_value)
 

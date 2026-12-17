@@ -333,7 +333,9 @@ export interface PictureDetailsOut {
 }
 
 export interface ChatCreateIn extends MediaCreateIn {
+  price: number
   endsOn?: Date
+  saleEndsOn?: Date
   thumbnail?: File
 }
 

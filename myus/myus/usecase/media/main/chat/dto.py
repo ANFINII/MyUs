@@ -12,7 +12,9 @@ class ChatCreateDTO:
     category_ulid: str
     title: str
     content: str
+    price: int
     ends_on: date | None
+    sale_ends_on: date | None
     is_limited: bool
     is_published: bool
     published_at: datetime

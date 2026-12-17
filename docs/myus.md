@@ -301,7 +301,7 @@
 ##### 有料チャット
 
 - チャットへの参加を売る。値段を付けると `Product` を作り、行があれば有料。チャットに有料の印のカラムは持たない
-- 値段は作成のあと、編集画面で付ける。範囲の外は `error.chatPriceRange`
+- 値段は作成と編集のどちらでも付ける。作成は `price` が 1 以上のときに `Product` を作る。範囲の外は `error.chatPriceRange`
 - 販売の締め切り `sale_ends_on` は投稿者が決める。期限 `ends_on` があるときは必須で `error.salePeriodRequired`、期限より前の日にする。期限より前かは `domain/media/chat/validation.py` が確かめる。締め切りを過ぎると買えない `error.saleClosed`
 - 買った人は、期限まで参加できる。期限が無ければ、買ってから30日。参加できる期限が切れたら買い直せる。参加できる期限は `Purchase.expires_at` に持つ
 - 参加できるのは、期限内の購入がある人と投稿者だけ。判定は `get_chat_joinable_data`。読む・書き込む・WebSocket でつなぐのすべてで確かめる
