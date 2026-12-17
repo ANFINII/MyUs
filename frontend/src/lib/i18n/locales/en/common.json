@@ -1069,7 +1069,7 @@
     "closed": "Not accepting new members",
     "perMonth": "/ month",
     "wallTitle": "This post is for members only",
-    "notice": "Members can see all members-only posts on this channel.",
+    "notice": "Members can see all members-only posts on {{name}}.",
     "nextPayment": "Your next payment is on {{periodEnd}}.",
     "cancel": "Cancel membership",
     "canceled": "Membership canceled. You can still see members-only posts until {{periodEnd}}",
