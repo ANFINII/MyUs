@@ -469,8 +469,12 @@
       "series": "投稿をまとめる",
       "playlist": "オーディオをまとめる",
       "advertise": "広告の投稿管理",
-      "purchase": "買った作品を見る",
+      "purchase": "購入と販売を見る",
       "analytics": "閲覧数・登録者・売上の推移"
+    },
+    "purchaseTab": {
+      "purchase": "購入",
+      "sale": "販売"
     },
     "series": {
       "mediaType": "種類",
@@ -532,7 +536,9 @@
       "audioCount": "曲数",
       "type": "種類",
       "status": "状態",
-      "price": "料金"
+      "price": "料金",
+      "fee": "手数料",
+      "earning": "売上"
     },
     "encode": {
       "encoding": "変換中",
