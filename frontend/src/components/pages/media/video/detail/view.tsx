@@ -5,6 +5,7 @@ import { AdvertiseOut } from 'api/schema/advertise'
 import { VideoDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
+import { isMemberLocked } from 'utils/functions/media/common'
 import { sceneUrl } from 'utils/functions/media/video'
 import Main from 'components/layout/Main'
 import ExImage from 'components/parts/ExImage'
@@ -30,13 +31,13 @@ export default function VideoDetail(props: Props): React.JSX.Element {
 
   const globalAdvertises = useQuery(globalAdvertisesQuery(true))
 
-  const videoAd = detail.isAdShown && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
+  const media = { mediaPath: MediaPath.Video, ...other }
+  const videoAd = detail.isAdShown && !isMemberLocked(media) && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
 
   const [isAutoplay, setIsAutoplay] = useState<boolean>(false)
   const [isTheater, setIsTheater] = useState<boolean>(false)
   const [advertise, setAdvertise] = useState<AdvertiseOut | null>(videoAd)
 
-  const media = { mediaPath: MediaPath.Video, ...other }
   const handleTheater = () => setIsTheater(!isTheater)
 
   const handleAdEnd = () => {
@@ -55,7 +56,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle="Video">
       <MediaDetail isPublished={isPublished}>
-        <MemberGate media={media} fallback={renderVideo(<ExImage src={thumbnail} />)}>
+        <MemberGate media={media}>
           {renderVideo(
             advertise !== null ? (
               <AdvertiseVideo item={advertise} onEnd={handleAdEnd} />

@@ -387,8 +387,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
               <div className={style.main_column}>
                 <SectionHeader detail={headerDetail} sound={sound} onDrawer={handleDrawer} onContent={handleContent} onSound={handleSound} />
                 <div className={style.main_body}>
-                  <MemberGate media={media} className={style.paywall_area}>
-                    {isLocked && product ? (
+                  <MemberGate media={media} className={style.member_area}>
+                    {!isMemberLocked(media) && isLocked && product ? (
                       <div className={style.paywall_area}>
                         <Paywall
                           title={t('media.chat.paywallTitle')}

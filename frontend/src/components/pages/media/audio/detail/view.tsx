@@ -2,7 +2,6 @@ import { ChangeEvent, useRef, useState } from 'react'
 import { RepeatMode } from 'types/internal/media/common'
 import { AudioDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
-import { isMemberLocked } from 'utils/functions/media/common'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import ExImage from 'components/parts/ExImage'
@@ -36,7 +35,6 @@ export default function AudioDetail(props: Props): React.JSX.Element {
 
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
   const media = { mediaPath: MediaPath.Audio, ...other }
-  const isLocked = isMemberLocked(media)
 
   const handleLyricView = () => setIsLyricView(!isLyricView)
   const handleRepeat = () => setRepeat(repeat === 'off' ? 'one' : 'off')
@@ -52,22 +50,23 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle="Audio">
       <MediaDetail isPublished={isPublished}>
-        <div className={style.media_detail_audio}>
-          <div className={style.thumbnail_box}>
-            <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
+        <MemberGate media={media}>
+          <div className={style.media_detail_audio}>
+            <div className={style.thumbnail_box}>
+              <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
+            </div>
+            <VStack gap="6" className={style.controls}>
+              <AudioPlayer src={audio} ulid={other.ulid} gain={gain} playbackRate={speed} isVolumeInline repeat={repeat} audioRef={audioRef} isMain onTimeUpdate={setCurrentTime} onRepeat={handleRepeat} />
+              <HStack justify="between">
+                <SpeedControl value={speed} onChange={handleSpeed} className={style.speed} />
+                <div className={style.actions}>
+                  {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} product={product} isPurchased={isOwner || isPurchased} />}
+                  <PlaylistAdd audioUlid={other.ulid} />
+                </div>
+              </HStack>
+            </VStack>
           </div>
-          <VStack gap="6" className={style.controls}>
-            {!isLocked && <AudioPlayer src={audio} ulid={other.ulid} gain={gain} playbackRate={speed} isVolumeInline repeat={repeat} audioRef={audioRef} isMain onTimeUpdate={setCurrentTime} onRepeat={handleRepeat} />}
-            <HStack justify="between">
-              <SpeedControl value={speed} onChange={handleSpeed} className={style.speed} />
-              <div className={style.actions}>
-                {hires && product && !isLocked && <HiresDownload audioUlid={other.ulid} hires={hires} product={product} isPurchased={isOwner || isPurchased} />}
-                <PlaylistAdd audioUlid={other.ulid} />
-              </div>
-            </HStack>
-          </VStack>
-        </div>
-        <MemberGate media={media} />
+        </MemberGate>
         {lyric && (
           <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} onSeek={handleSeek} onExpand={handleLyricView} />
         )}
