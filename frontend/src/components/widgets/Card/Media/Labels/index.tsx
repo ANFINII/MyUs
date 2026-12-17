@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import Label from 'components/parts/Label'
+import LimitedMark from 'components/widgets/LimitedMark'
 import style from './Labels.module.scss'
 
 interface Props {
@@ -16,7 +17,7 @@ export default function CardMediaLabels(props: Props): React.JSX.Element {
 
   return (
     <div className={style.labels}>
-      {isLimited && <Label label={t('membership.limited')} color="dark" />}
+      {isLimited && <Label label={t('membership.limited')} icon={<LimitedMark />} color="dark" />}
       {badge && <Label label={badge} color="dark" />}
     </div>
   )
