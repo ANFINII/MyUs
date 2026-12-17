@@ -18,8 +18,16 @@
   }
 
   &.l {
-    gap: 32px;
+    gap: 40px;
     font-size: 16px;
+  }
+}
+
+.share {
+  margin-left: auto;
+
+  &.l {
+    margin-right: 4px;
   }
 }
 

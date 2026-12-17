@@ -84,7 +84,9 @@ export default function MediaInfo(props: Props): React.JSX.Element {
         <div className={cx(style.counts, style[size])}>
           <CountView size={iconSize} viewCount={viewCount} />
           <CountLike isLike={isLike} disable={!user.isActive} size={iconSize} count={likeCount} onClick={onLike} />
-          <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} />
+          <div className={cx(style.share, style[size])}>
+            <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} />
+          </div>
         </div>
         <HStack gap="4" justify="between" className={style.profile}>
           <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />

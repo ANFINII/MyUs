@@ -2,6 +2,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  width: max-content;
   min-width: 140px;
   padding: 8px;
   border: 1px solid rgb(230, 230, 230);
@@ -11,15 +12,15 @@
   z-index: 90;
 
   &.s {
-    width: 140px;
+    min-width: 140px;
   }
 
   &.m {
-    width: 180px;
+    min-width: 180px;
   }
 
   &.l {
-    width: 220px;
+    min-width: 220px;
   }
 
   .item {
@@ -30,6 +31,7 @@
     padding: 0 12px;
     font-size: 14px;
     text-align: left;
+    white-space: nowrap;
     color: rgb(50, 50, 50);
     border: none;
     border-radius: 6px;
