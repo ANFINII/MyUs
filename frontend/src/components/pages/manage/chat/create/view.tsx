@@ -56,7 +56,10 @@ export default function ChatCreate(props: Props): React.JSX.Element {
   const handleThumbnail = (file: File) => setValues({ ...values, thumbnail: file })
   const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
   const handleEndsOnClear = () => setValues({ ...values, endsOn: undefined })
-  const handleSale = () => setIsSale(!isSale)
+  const handleSale = () => {
+    if (isSale) setValues({ ...values, price: 0, saleEndsOn: undefined })
+    setIsSale(!isSale)
+  }
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleSaleEndsOn = (saleEndsOn: Date) => setValues({ ...values, saleEndsOn })
   const handleSaleEndsOnClear = () => setValues({ ...values, saleEndsOn: undefined })
@@ -72,9 +75,8 @@ export default function ChatCreate(props: Props): React.JSX.Element {
       handleToast(priceError, true)
       return
     }
-    const request = isSale ? values : { ...values, price: 0, saleEndsOn: undefined }
     handleLoading(true)
-    const ret = await postChat(request)
+    const ret = await postChat(values)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)

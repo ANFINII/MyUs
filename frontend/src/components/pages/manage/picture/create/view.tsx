@@ -56,7 +56,10 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleSale = () => setIsSale(!isSale)
+  const handleSale = () => {
+    if (isSale) setValues({ ...values, price: 0, isCommercial: false })
+    setIsSale(!isSale)
+  }
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
@@ -72,9 +75,8 @@ export default function PictureCreate(props: Props): React.JSX.Element {
       handleToast(priceError, true)
       return
     }
-    const request = isSale ? { ...values, images: files } : { ...values, price: 0, isCommercial: false, images: files }
     handleLoading(true)
-    const ret = await postPicture(request)
+    const ret = await postPicture({ ...values, images: files })
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
