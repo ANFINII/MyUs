@@ -15181,6 +15181,10 @@
             "title": "Description",
             "type": "string"
           },
+          "banner": {
+            "title": "Banner",
+            "type": "string"
+          },
           "is_closed": {
             "title": "Is Closed",
             "type": "boolean"
@@ -15209,6 +15213,7 @@
         "required": [
           "price",
           "description",
+          "banner",
           "is_closed",
           "is_member",
           "is_canceled",
