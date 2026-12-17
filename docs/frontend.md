@@ -256,7 +256,8 @@ const title = t('manage.analytics.weekday')
 ## メモ化
 
 - `useCallback`・`useMemo` は書かない。React Compiler がメモ化する
-- 書くのは、`useEffect` の依存配列に入れる関数（`exhaustive-deps` が求める）と、コンパイルされないファイルだけ。props の分割代入に既定値がある（`const { a = 1 } = props`）と、今の Babel 8・Compiler 1.0 ではコンパイルされない
+- 書くのは、`useEffect` の依存配列に入れる関数（`exhaustive-deps` が求める）と、コンパイルされないファイルだけ
+- `@babel/core` は 7 系にする。8 系では、Compiler 1.0 が props の分割代入の既定値（`const { a = 1 } = props`）をコンパイルせず、そのコンポーネントを黙って飛ばす
 - ほかの hooks を呼ばないカスタム hooks は、Compiler が飛ばすので、戻り値の関数に `useCallback` を書く（`useImpression`）。値を返す hooks で、外すとメモ化が弱くなるものも残す（`useMessageLinks`）
 - 外してよいかは、`vite build` の出力を外す前と比べて確かめる
 - 書くときは hooks に入れず、ハンドラーとして並べる
