@@ -87,9 +87,9 @@ export default function ComicCreate(props: Props): React.JSX.Element {
       handleToast(paidError, true)
       return
     }
-    const sale = isSale ? values : { ...values, price: 0, freePages: 0 }
+    const request = isSale ? values : { ...values, price: 0, freePages: 0 }
     handleLoading(true)
-    const ret = await postComic({ ...sale, pages: files })
+    const ret = await postComic({ ...request, pages: files })
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
