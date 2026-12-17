@@ -48,7 +48,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
-  const [previewCover, setPreviewCover] = useState<string>('')
+  const [thumbnailSrc, setThumbnailSrc] = useState<string>('')
   const [isSale, setIsSale] = useState<boolean>(false)
   const [pages, setPages] = useState<ImageItem[]>([])
   const [values, setValues] = useState<ComicCreateIn>({ channelUlid, categoryUlid: '', title: '', content: '', price: 0, freePages: 0, isLimited: false, isPublished: true, publishedAt: datetimeHour() })
@@ -63,19 +63,17 @@ export default function ComicCreate(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleFile = (file: File) => setValues({ ...values, thumbnail: file })
+
+  const handleFile = (file: File) => {
+    if (thumbnailSrc) URL.revokeObjectURL(thumbnailSrc)
+    setThumbnailSrc(previewUrl(file))
+    setValues({ ...values, thumbnail: file })
+  }
+
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleFreePages = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, freePages: Number(e.target.value) })
 
-  const handleModal = () => {
-    if (isModal) {
-      URL.revokeObjectURL(previewCover)
-      setPreviewCover('')
-    } else {
-      setPreviewCover(values.thumbnail ? previewUrl(values.thumbnail) : '')
-    }
-    setIsModal(!isModal)
-  }
+  const handleModal = () => setIsModal(!isModal)
 
   const handleSale = () => {
     if (isSale) setValues({ ...values, price: 0, freePages: 0 })
@@ -121,13 +119,13 @@ export default function ComicCreate(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" maxHeight="m" required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
-          <ImageListEditor label={t('manage.form.pages')} addLabel={t('manage.form.pageAdd')} hint={t('manage.form.pageHint')} items={pages} required error={error} onChange={setPages} />
+          <ImageListEditor label={t('manage.form.pages')} addLabel={t('manage.form.pageAdd')} hint={t('manage.form.pageHint')} thumbnail={thumbnailSrc} items={pages} required error={error} onChange={setPages} />
           <SaleInput isSale={isSale} price={values.price} currency={seller.currency} isAvailable={seller.isAvailable} isEnabled={seller.isEnabled} onSale={handleSale} onPrice={handlePrice}>
             <Input label={t('manage.form.freePages')} type="number" name="freePages" value={String(values.freePages)} onChange={handleFreePages} />
           </SaleInput>
         </VStack>
       </form>
-      <ComicModal open={isModal} onClose={handleModal} pages={[previewCover, ...pages.map((page) => page.src)].filter((src) => src !== '')} />
+      <ComicModal open={isModal} onClose={handleModal} pages={[thumbnailSrc, ...pages.map((page) => page.src)].filter((src) => src !== '')} />
     </Main>
   )
 }

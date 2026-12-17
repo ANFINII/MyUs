@@ -1,5 +1,5 @@
 from typing import assert_never
-from ninja import File, Form, Query, Router
+from ninja import File, Form, Query, Router, UploadedFile
 from django.http import HttpRequest
 from myus.usecase.media.main.picture.core import get_pictures_me, get_picture_me, update_picture, delete_pictures, create_picture, get_pictures, get_picture_url, get_picture_detail
 from myus.usecase.media.main.picture.dto import PictureCreateDTO, PictureUpdateDTO
@@ -25,8 +25,8 @@ class PictureAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: PictureCreateIn = Form(...), images: UploadedFiles = File(...)):
-        log.info("request", input=input, images=images)
+    def create(request: HttpRequest, input: PictureCreateIn = Form(...), thumbnail: UploadedFile = File(...), images: UploadedFiles = File(...)):
+        log.info("request", input=input, thumbnail=thumbnail, images=images)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -37,7 +37,7 @@ class PictureAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = PictureCreateDTO(**input.model_dump())
-        obj_ret = create_picture(user_id=user_id, input=dto, images=images)
+        obj_ret = create_picture(user_id=user_id, input=dto, thumbnail=thumbnail, images=images)
         if obj_ret.is_err:
             message = obj_ret.err_value.message
             match obj_ret.err_value:
@@ -185,8 +185,8 @@ class PictureAPI:
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def update(request: HttpRequest, ulid: str, input: PictureUpdateIn = Form(...), new_images: UploadedFiles | None = File(None)):
-        log.info("request", ulid=ulid, input=input, new_images=new_images)
+    def update(request: HttpRequest, ulid: str, input: PictureUpdateIn = Form(...), thumbnail: UploadedFile | None = File(None), new_images: UploadedFiles | None = File(None)):
+        log.info("request", ulid=ulid, input=input, thumbnail=thumbnail, new_images=new_images)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -197,7 +197,7 @@ class PictureAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = PictureUpdateDTO(**input.model_dump())
-        update_ret = update_picture(user_id, ulid, dto, new_images or [])
+        update_ret = update_picture(user_id, ulid, dto, thumbnail, new_images or [])
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:

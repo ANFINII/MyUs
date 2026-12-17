@@ -40,6 +40,10 @@
     overflow: hidden;
     cursor: grab;
 
+    &.thumbnail {
+      cursor: default;
+    }
+
     &.dragging {
       opacity: 0.4;
     }

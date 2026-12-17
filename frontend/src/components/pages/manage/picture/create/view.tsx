@@ -10,6 +10,7 @@ import { PaymentSellerOut } from 'api/schema/payment'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour } from 'utils/functions/datetime'
+import { previewUrl } from 'utils/functions/file'
 import { PICTURE_IMAGE_MAX } from 'utils/functions/media/picture'
 import { picturePriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
@@ -20,6 +21,7 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import DateSelect from 'components/parts/Input/DateSelect'
+import InputFile from 'components/parts/Input/File'
 import Select from 'components/parts/Input/Select'
 import Textarea from 'components/parts/Input/Textarea'
 import ToggleField from 'components/parts/Input/ToggleField'
@@ -46,6 +48,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isSale, setIsSale] = useState<boolean>(false)
+  const [thumbnailSrc, setThumbnailSrc] = useState<string>('')
   const [images, setImages] = useState<ImageItem[]>([])
   const [values, setValues] = useState<PictureCreateIn>({ channelUlid, categoryUlid: '', title: '', content: '', price: 0, isCommercial: false, isLimited: false, isPublished: true, publishedAt: datetimeHour() })
 
@@ -59,6 +62,13 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+
+  const handleFile = (file: File) => {
+    if (thumbnailSrc) URL.revokeObjectURL(thumbnailSrc)
+    setThumbnailSrc(previewUrl(file))
+    setValues({ ...values, thumbnail: file })
+  }
+
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
 
@@ -68,9 +78,9 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   }
 
   const handleForm = async () => {
-    const { channelUlid, categoryUlid, title, content } = values
+    const { channelUlid, categoryUlid, title, content, thumbnail } = values
     const files = images.flatMap((image) => (image.file ? [image.file] : []))
-    if (!validate({ channelUlid, categoryUlid, title, content, images: files })) return
+    if (!validate({ channelUlid, categoryUlid, title, content, thumbnail, images: files })) return
     const priceError = isSale ? picturePriceError(values.price) : ''
     if (priceError !== '') {
       handleToast(priceError, true)
@@ -104,7 +114,8 @@ export default function PictureCreate(props: Props): React.JSX.Element {
           <Select label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} full required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" maxHeight="m" required error={error} onChange={handleText} />
-          <ImageListEditor label={t('manage.form.image')} addLabel={t('manage.form.imageAdd')} hint={t('manage.form.imageHint')} items={images} max={PICTURE_IMAGE_MAX} required error={error} onChange={setImages} />
+          <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
+          <ImageListEditor label={t('manage.form.image')} addLabel={t('manage.form.imageAdd')} hint={t('manage.form.imageHint')} thumbnail={thumbnailSrc} items={images} max={PICTURE_IMAGE_MAX} required error={error} onChange={setImages} />
           <SaleInput isSale={isSale} price={values.price} currency={seller.currency} isAvailable={seller.isAvailable} isEnabled={seller.isEnabled} onSale={handleSale} onPrice={handlePrice}>
             <ToggleField label={t('manage.form.commercial')} isActive={values.isCommercial} onClick={handleCommercial} />
           </SaleInput>
