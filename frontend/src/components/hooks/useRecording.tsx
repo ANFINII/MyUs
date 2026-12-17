@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const getRecognitionClass = (): (new () => Recognition) | undefined => {
   const speechWindow = window as unknown as Record<string, (new () => Recognition) | undefined>
@@ -63,7 +63,7 @@ export function useRecording(props: Props): OutProps {
     speakingTimerRef.current = null
   }
 
-  const handleToggle = useCallback((): void => {
+  const handleToggle = (): void => {
     if (isRecording) {
       recognitionRef.current?.stop()
       setIsRecording(false)
@@ -104,7 +104,7 @@ export function useRecording(props: Props): OutProps {
     recognitionRef.current = recognition
     recognition.start()
     setIsRecording(true)
-  }, [isRecording, lang, onResult])
+  }
 
   const isSupported = getRecognitionClass() !== undefined
 

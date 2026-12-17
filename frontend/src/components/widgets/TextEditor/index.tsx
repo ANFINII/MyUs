@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Color } from '@tiptap/extension-color'
 import Highlight from '@tiptap/extension-highlight'
 import Image from '@tiptap/extension-image'
@@ -118,18 +118,18 @@ export default function TextEditor(props: Props): React.JSX.Element {
     onChangeRef.current = onChange
   }, [onChange])
 
-  const handleUpdate = useCallback(({ editor: e }: { editor: { getHTML: () => string } }) => {
+  const handleUpdate = ({ editor: e }: { editor: { getHTML: () => string } }) => {
     if (suppressRef.current) return
     onChangeRef.current?.(e.getHTML())
-  }, [])
+  }
 
-  const handlePaste = useCallback((view: EditorView, event: ClipboardEvent) => {
+  const handlePaste = (view: EditorView, event: ClipboardEvent) => {
     const href = event.clipboardData?.getData('text/plain').trim() ?? ''
     const linkCard = view.state.schema.nodes.linkCard
     if (!linkCard || !/^https?:\/\/\S+$/.test(href)) return false
     view.dispatch(view.state.tr.replaceSelectionWith(linkCard.create({ href })))
     return true
-  }, [])
+  }
 
   const editor = useEditor({
     extensions,
