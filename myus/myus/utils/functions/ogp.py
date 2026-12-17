@@ -1,3 +1,5 @@
+import json
+from datetime import datetime
 from html import escape
 from io import BytesIO
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
@@ -24,11 +26,26 @@ def ogp_fit_image(path: str) -> bytes:
     return buf.getvalue()
 
 
-def ogp_html(title: str, description: str, image: str, url: str, type: str, card: str) -> str:
+def ogp_json_ld(title: str, description: str, image: str, url: str, schema: str, author: str, published_at: datetime | None) -> str:
+    data: dict[str, object] = {"@context": "https://schema.org", "@type": schema, "name": title, "description": description, "url": url, "image": image}
+    if schema == "ProfilePage":
+        data["mainEntity"] = {"@type": "Person", "name": author, "image": image}
+    else:
+        data["author"] = {"@type": "Person", "name": author}
+        if published_at is not None:
+            data["uploadDate" if schema in ("VideoObject", "AudioObject") else "datePublished"] = published_at.isoformat()
+        if schema == "VideoObject" or schema == "AudioObject":
+            data["thumbnailUrl"] = image
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+
+
+def ogp_html(title: str, description: str, image: str, url: str, type: str, card: str, schema: str, author: str, published_at: datetime | None) -> str:
     page_title = escape(f"{title} | MyUs")
     desc = escape(description)
     page_url = escape(url)
-    page_image = escape(image if len(image) > 0 else f"{settings.FRONTEND_URL}/image/ogp.png")
+    image_url = image if len(image) > 0 else f"{settings.FRONTEND_URL}/image/ogp.png"
+    page_image = escape(image_url)
+    json_ld = ogp_json_ld(title, description, image_url, url, schema, author, published_at)
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -46,6 +63,7 @@ def ogp_html(title: str, description: str, image: str, url: str, type: str, card
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="{escape(card)}">
+<script type="application/ld+json">{json_ld}</script>
 </head>
 <body></body>
 </html>
