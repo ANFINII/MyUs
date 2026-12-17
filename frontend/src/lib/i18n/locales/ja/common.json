@@ -1084,9 +1084,11 @@
     "button": "共有",
     "titleLink": "タイトルとリンク",
     "timeLink": "この位置のリンク",
+    "quip": "Quip で共有",
     "copied": "リンクをコピーしました",
     "titleLinkCopied": "タイトルとリンクをコピーしました",
     "timeLinkCopied": "この位置のリンクをコピーしました",
+    "quipShared": "Quip で共有しました",
     "failed": "リンクのコピーに失敗しました"
   },
   "playlist": {

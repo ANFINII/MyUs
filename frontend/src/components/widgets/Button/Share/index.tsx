@@ -1,12 +1,17 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useRouter } from 'components/hooks/useRouter'
 import { useShare } from 'components/hooks/useShare'
+import { useToast } from 'components/hooks/useToast'
+import { useUser } from 'components/hooks/useUser'
 import ActionList from 'components/parts/Action/List'
 import Button from 'components/parts/Button'
 import IconCardText from 'components/parts/Icon/CardText'
 import IconCopy from 'components/parts/Icon/Copy'
 import IconPlay from 'components/parts/Icon/Play'
+import IconQuip from 'components/parts/Icon/Quip'
 import IconShare from 'components/parts/Icon/Share'
+import QuipCreateModal from 'components/widgets/Modal/QuipCreate'
 import style from './Share.module.scss'
 
 interface Props {
@@ -18,17 +23,28 @@ interface Props {
 export default function ShareButton(props: Props): React.JSX.Element {
   const { path, title, isTime = false } = props
 
+  const router = useRouter()
   const { t } = useTranslation()
+  const { user } = useUser()
   const { handleCopyLink, handleCopyTitleLink, handleCopyTimeLink } = useShare()
+  const { handleToast } = useToast()
   const [isMenu, setIsMenu] = useState<boolean>(false)
+  const [isModal, setIsModal] = useState<boolean>(false)
   const triggerRef = useRef<HTMLDivElement>(null)
 
   const handleMenu = () => setIsMenu(!isMenu)
+  const handleModal = () => setIsModal(!isModal)
+
+  const handleCreate = () => {
+    setIsModal(false)
+    handleToast('share.quipShared', false)
+  }
 
   const actionItems = [
     { icon: <IconCopy size="16" />, label: t('action.copyLink'), onClick: () => handleCopyLink(path) },
     { icon: <IconCardText size="16" />, label: t('share.titleLink'), onClick: () => handleCopyTitleLink(path, title) },
     ...(isTime ? [{ icon: <IconPlay size="16" type="play" />, label: t('share.timeLink'), onClick: () => handleCopyTimeLink(path) }] : []),
+    ...(user.isActive ? [{ icon: <IconQuip size="16" />, label: t('share.quip'), onClick: handleModal }] : []),
   ]
 
   return (
@@ -37,6 +53,7 @@ export default function ShareButton(props: Props): React.JSX.Element {
       <div className={style.share_list}>
         <ActionList open={isMenu} onClose={handleMenu} size="m" triggerRef={triggerRef} items={actionItems} />
       </div>
+      <QuipCreateModal open={isModal} text={`${title}\n${router.buildUrl(path)}`} onClose={handleModal} onCreate={handleCreate} />
     </div>
   )
 }
