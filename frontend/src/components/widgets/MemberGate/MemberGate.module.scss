@@ -8,7 +8,7 @@
 
   .cover {
     position: absolute;
-    inset: 0;
+    inset: calc(var(--gate-bleed, 1) * -20px);
     display: flex;
     justify-content: center;
     align-items: flex-start;
@@ -26,16 +26,12 @@
       background: rgb(255, 255, 255);
     }
   }
-
-  &.full .cover {
-    inset: -20px;
-  }
 }
 
 @media screen and (max-width: 760px) {
   .gate {
-    &.full .cover {
-      inset: -12px;
+    .cover {
+      inset: calc(var(--gate-bleed, 1) * -12px);
     }
   }
 }

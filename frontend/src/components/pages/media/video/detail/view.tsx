@@ -57,7 +57,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle="Video">
       <MediaDetail isPublished={isPublished}>
-        <MemberGate media={media} isFull>
+        <MemberGate media={media}>
           {renderVideo(
             isLocked ? (
               <ExImage src={thumbnail} />

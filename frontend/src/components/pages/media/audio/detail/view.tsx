@@ -50,7 +50,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle="Audio">
       <MediaDetail isPublished={isPublished}>
-        <MemberGate media={media} isFull>
+        <MemberGate media={media}>
           <div className={style.media_detail_audio}>
             <div className={style.thumbnail_box}>
               <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />

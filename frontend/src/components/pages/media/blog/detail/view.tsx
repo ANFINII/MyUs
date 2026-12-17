@@ -32,7 +32,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle="Blog">
       <MediaDetail isPublished={isPublished}>
-        <MemberGate media={media} isFull>
+        <MemberGate media={media}>
           <div className={style.media_detail}>
             <div className={style.main}>
               <h1 className={style.title}>{other.title}</h1>
