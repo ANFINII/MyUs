@@ -1,6 +1,8 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
+import { queryKeys } from 'lib/query/keys'
 import { ImageItem } from 'types/internal/media/common'
 import { putPicture } from 'api/internal/media/update'
 import { ChannelOut } from 'api/schema/channel'
@@ -46,6 +48,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const categoryUlid = category.ulid
 
   const router = useRouter()
+  const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
@@ -92,6 +95,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
       handleToast(errorMessage(ret.error, FetchError.Put), true)
       return
     }
+    await queryClient.invalidateQueries({ queryKey: queryKeys.managePicture(data.ulid) })
     handleToast(Fetch.Save, false)
   }
 
