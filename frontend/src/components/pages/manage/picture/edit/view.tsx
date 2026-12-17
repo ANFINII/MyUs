@@ -56,7 +56,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
-  const [cover, setCover] = useState<string>(data.thumbnail)
+  const [thumbnailSrc, setThumbnailSrc] = useState<string>(data.thumbnail)
   const [images, setImages] = useState<ImageItem[]>(data.images.map((image) => ({ key: image.path, src: image.url })))
   const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ title, content, price, saleStatus, isCommercial, isLimited, isPublished, publishedAt, categoryUlid })
 
@@ -73,8 +73,8 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
 
   const handleFile = (file: File) => {
-    if (values.thumbnail) URL.revokeObjectURL(cover)
-    setCover(previewUrl(file))
+    if (values.thumbnail) URL.revokeObjectURL(thumbnailSrc)
+    setThumbnailSrc(previewUrl(file))
     setValues({ ...values, thumbnail: file })
   }
 
@@ -128,7 +128,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" maxHeight="m" value={values.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
-          <ImageListEditor label={t('manage.form.image')} addLabel={t('manage.form.imageAdd')} hint={t('manage.form.imageHint')} cover={cover} items={images} max={PICTURE_IMAGE_MAX} required error={error} onChange={setImages} />
+          <ImageListEditor label={t('manage.form.image')} addLabel={t('manage.form.imageAdd')} hint={t('manage.form.imageHint')} thumbnail={thumbnailSrc} items={images} max={PICTURE_IMAGE_MAX} required error={error} onChange={setImages} />
           <SaleInput
             isSale={isSale}
             isStopped={values.saleStatus === SaleStatus.Stopped}

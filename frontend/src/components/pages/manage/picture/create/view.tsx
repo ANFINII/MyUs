@@ -48,7 +48,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isSale, setIsSale] = useState<boolean>(false)
-  const [cover, setCover] = useState<string>('')
+  const [thumbnailSrc, setThumbnailSrc] = useState<string>('')
   const [images, setImages] = useState<ImageItem[]>([])
   const [values, setValues] = useState<PictureCreateIn>({ channelUlid, categoryUlid: '', title: '', content: '', price: 0, isCommercial: false, isLimited: false, isPublished: true, publishedAt: datetimeHour() })
 
@@ -64,8 +64,8 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
 
   const handleFile = (file: File) => {
-    if (cover) URL.revokeObjectURL(cover)
-    setCover(previewUrl(file))
+    if (thumbnailSrc) URL.revokeObjectURL(thumbnailSrc)
+    setThumbnailSrc(previewUrl(file))
     setValues({ ...values, thumbnail: file })
   }
 
@@ -115,7 +115,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" maxHeight="m" required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
-          <ImageListEditor label={t('manage.form.image')} addLabel={t('manage.form.imageAdd')} hint={t('manage.form.imageHint')} cover={cover} items={images} max={PICTURE_IMAGE_MAX} required error={error} onChange={setImages} />
+          <ImageListEditor label={t('manage.form.image')} addLabel={t('manage.form.imageAdd')} hint={t('manage.form.imageHint')} thumbnail={thumbnailSrc} items={images} max={PICTURE_IMAGE_MAX} required error={error} onChange={setImages} />
           <SaleInput isSale={isSale} price={values.price} currency={seller.currency} isAvailable={seller.isAvailable} isEnabled={seller.isEnabled} onSale={handleSale} onPrice={handlePrice}>
             <ToggleField label={t('manage.form.commercial')} isActive={values.isCommercial} onClick={handleCommercial} />
           </SaleInput>

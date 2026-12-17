@@ -15,7 +15,7 @@ interface Props {
   label: string
   addLabel: string
   hint: string
-  cover?: string
+  thumbnail?: string
   items: ImageItem[]
   max?: number
   error?: string
@@ -24,7 +24,7 @@ interface Props {
 }
 
 export default function ImageListEditor(props: Props): React.JSX.Element {
-  const { label, addLabel, hint, cover, items, max = Infinity, error, required = false, onChange } = props
+  const { label, addLabel, hint, thumbnail, items, max = Infinity, error, required = false, onChange } = props
 
   const { t } = useTranslation()
   const inputEl = useRef<HTMLInputElement>(null)
@@ -63,9 +63,9 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
         {required && <span className={style.required}>*</span>}
       </span>
       <ul className={cx(style.items, isError && style.error)}>
-        {cover && (
-          <li className={cx(style.item, style.cover)}>
-            <ExImage src={cover} className={style.image} />
+        {thumbnail && (
+          <li className={cx(style.item, style.thumbnail)}>
+            <ExImage src={thumbnail} className={style.image} />
             <Badge label={t('manage.form.thumbnail')} color="dark" size="s" isClear className={style.number} />
           </li>
         )}
