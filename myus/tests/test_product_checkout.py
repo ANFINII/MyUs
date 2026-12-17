@@ -14,7 +14,7 @@ def test_stopped_product_is_not_sold(make_user: Callable[[str], User]) -> None:
     seller = make_user("bob")
     buyer = make_user("alice")
     channel = Channel.objects.create(owner=seller, name="channel", is_default=False)
-    product = Product.objects.create(owner=seller, type=ProductType.HIRES, status=ProductStatus.STOPPED, perks=[])
+    product = Product.objects.create(owner=seller, type=ProductType.HIRES, status=ProductStatus.STOPPED)
     ProductItem.objects.create(product=product, channel=channel)
     Price.objects.create(product=product, type=PriceType.ONE_TIME, currency=Currency.JPY, amount=500)
 

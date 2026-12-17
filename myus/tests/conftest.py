@@ -20,7 +20,7 @@ PLAN_PRICES = {PlanName.BASIC: 550, PlanName.STANDARD: 1100, PlanName.PREMIUM: 1
 @pytest.fixture
 def plan_products(db: None) -> None:
     for name, amount in PLAN_PRICES.items():
-        product = Product.objects.create(type=ProductType.PLAN, name=name, perks=[])
+        product = Product.objects.create(type=ProductType.PLAN, name=name)
         Price.objects.create(product=product, type=PriceType.RECURRING, interval=PriceInterval.MONTH, currency=Currency.JPY, amount=amount)
 
 

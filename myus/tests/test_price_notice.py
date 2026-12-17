@@ -18,7 +18,7 @@ from tests.fakes import FakePayment, provider_subscription
 
 def open_membership(owner: User, amount: int) -> Product:
     channel = Channel.objects.create(owner=owner, name="channel", is_default=False)
-    product = Product.objects.create(owner=owner, type=ProductType.MEMBERSHIP, perks=[])
+    product = Product.objects.create(owner=owner, type=ProductType.MEMBERSHIP)
     ProductItem.objects.create(product=product, channel=channel)
     Price.objects.create(product=product, type=PriceType.RECURRING, interval=PriceInterval.MONTH, currency=Currency.JPY, amount=amount)
     return product

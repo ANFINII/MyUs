@@ -29,7 +29,7 @@ def create_picture_data(data: PictureData, price: PriceData | None) -> Result[in
 
     if price is not None:
         product_repo = injector.get(ProductInterface)
-        product = ProductData(id=0, ulid="", owner_id=data.channel.owner.id, type=ProductType.PICTURE, name="", description="", perks=[], status=ProductStatus.ON_SALE, items=[ProductItemData(object_type=ProductItemType.PICTURE, object_id=new_ids[0])], price=price, past_prices=[])
+        product = ProductData(id=0, ulid="", owner_id=data.channel.owner.id, type=ProductType.PICTURE, name="", description="", status=ProductStatus.ON_SALE, items=[ProductItemData(object_type=ProductItemType.PICTURE, object_id=new_ids[0])], price=price, past_prices=[])
         product_ret = product_repo.bulk_save([product])
         if product_ret.is_err:
             return Result.err(product_ret.err_value)

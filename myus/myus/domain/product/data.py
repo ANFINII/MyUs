@@ -12,7 +12,6 @@ class ProductData:
     type: ProductType
     name: str
     description: str
-    perks: list[str]
     status: ProductStatus
     items: list[ProductItemData]
     price: PriceData

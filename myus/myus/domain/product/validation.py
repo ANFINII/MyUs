@@ -23,8 +23,6 @@ MEMBERSHIP_PRICE_MIN = 300
 MEMBERSHIP_PRICE_MAX = 10000
 MEMBERSHIP_SUBSCRIBER_MIN = 10000
 MEMBERSHIP_DESCRIPTION_MAX = 500
-MEMBERSHIP_PERK_COUNT_MAX = 3
-MEMBERSHIP_PERK_MAX = 50
 PLAN_PRICE_MIN = 100
 PLAN_PRICE_MAX = 10000
 PRICE_UNIT = 10
@@ -118,9 +116,6 @@ def validate(obj: ProductData) -> Result[None, ValidationError]:
 
     if len(obj.description) > MEMBERSHIP_DESCRIPTION_MAX:
         return Result.err(ValidationError("error.membershipDescriptionLength"))
-
-    if len(obj.perks) > MEMBERSHIP_PERK_COUNT_MAX or any(len(p) == 0 or len(p) > MEMBERSHIP_PERK_MAX for p in obj.perks):
-        return Result.err(ValidationError("error.membershipPerks"))
 
     if obj.price.type != price_type(obj.type):
         return Result.err(ValidationError("error.priceType"))

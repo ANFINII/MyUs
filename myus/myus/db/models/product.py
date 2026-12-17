@@ -19,7 +19,6 @@ class Product(models.Model):
     type        = models.CharField(max_length=20, choices=PRODUCT_TYPE_CHOICES)
     name        = models.CharField(max_length=50, blank=True)
     description = models.TextField(blank=True)
-    perks       = models.JSONField()
     status      = models.CharField(max_length=20, choices=PRODUCT_STATUS_CHOICES, default=ProductStatus.ON_SALE)
 
     def __str__(self) -> str:

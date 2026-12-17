@@ -367,7 +367,6 @@ def update_comic(user_id: int, ulid: str, input: ComicUpdateDTO, thumbnail: Uplo
             type=ProductType.COMIC,
             name="",
             description="",
-            perks=[],
             status=status,
             items=[ProductItemData(object_type=ProductItemType.COMIC, object_id=obj.id)],
             price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min, externals=[]),

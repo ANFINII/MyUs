@@ -14,10 +14,4 @@ class Migration(migrations.Migration):
             field=models.TextField(blank=True, default=''),
             preserve_default=False,
         ),
-        migrations.AddField(
-            model_name='product',
-            name='perks',
-            field=models.JSONField(default=list),
-            preserve_default=False,
-        ),
     ]
