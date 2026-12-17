@@ -29,7 +29,7 @@ interface Props {
   data?: AnalyticsCompareOut
 }
 
-export default function ManageAnalyticsCompare(props: Props): React.JSX.Element {
+export default function AnalyticsCompare(props: Props): React.JSX.Element {
   const { params, isPlan, data } = props
 
   const router = useRouter()
