@@ -6631,16 +6631,9 @@
                     "type": "string"
                   },
                   "thumbnail": {
-                    "anyOf": [
-                      {
-                        "format": "binary",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ],
-                    "title": "Thumbnail"
+                    "format": "binary",
+                    "title": "Thumbnail",
+                    "type": "string"
                   },
                   "hires": {
                     "anyOf": [
@@ -6665,7 +6658,8 @@
                   "is_limited",
                   "is_published",
                   "published_at",
-                  "audio"
+                  "audio",
+                  "thumbnail"
                 ]
               }
             }
@@ -9502,16 +9496,9 @@
                     "type": "string"
                   },
                   "thumbnail": {
-                    "anyOf": [
-                      {
-                        "format": "binary",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ],
-                    "title": "Thumbnail"
+                    "format": "binary",
+                    "title": "Thumbnail",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -9522,7 +9509,8 @@
                   "price",
                   "is_limited",
                   "is_published",
-                  "published_at"
+                  "published_at",
+                  "thumbnail"
                 ]
               }
             }

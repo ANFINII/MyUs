@@ -25,7 +25,7 @@ class AudioAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: AudioCreateIn = Form(...), audio: UploadedFile = File(...), thumbnail: UploadedFile | None = File(None), hires: UploadedFile | None = File(None)):
+    def create(request: HttpRequest, input: AudioCreateIn = Form(...), audio: UploadedFile = File(...), thumbnail: UploadedFile = File(...), hires: UploadedFile | None = File(None)):
         log.info("request", input=input, audio=audio, hires=hires)
 
         user_id_ret = auth_check(request)

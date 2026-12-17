@@ -36,7 +36,7 @@ from ....product.convert import get_product_data, get_product_purchase_ids_data,
 
 
 @Result.shield_exception()
-def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, thumbnail: UploadedFile | None = None, hires: UploadedFile | None = None) -> Result[MediaCreateDTO, WriteError]:
+def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, thumbnail: UploadedFile, hires: UploadedFile | None = None) -> Result[MediaCreateDTO, WriteError]:
     published_at_ret = validate_published_at(input.published_at, timezone.localtime())
     if published_at_ret.is_err:
         return Result.err(published_at_ret.err_value)
@@ -94,7 +94,7 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, thumb
         title=input.title,
         content=input.content,
         lyric=input.lyric,
-        thumbnail=save_upload(thumbnail, ImageUpload.AUDIO, channel.ulid) if thumbnail is not None else "",
+        thumbnail=save_upload(thumbnail, ImageUpload.AUDIO, channel.ulid),
         audio=audio_path,
         gain=0.0,
         encode_status=EncodeStatus.ENCODING,

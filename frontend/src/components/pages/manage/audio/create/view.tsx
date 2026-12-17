@@ -88,8 +88,8 @@ export default function AudioCreate(props: Props): React.JSX.Element {
   }
 
   const handleForm = async () => {
-    const { channelUlid, categoryUlid, title, content, audio } = values
-    if (!validate({ channelUlid, categoryUlid, title, content, audio })) return
+    const { channelUlid, categoryUlid, title, content, thumbnail, audio } = values
+    if (!validate({ channelUlid, categoryUlid, title, content, thumbnail, audio })) return
     const hiresMessage = isSale ? hiresError(values.hires ? fileHires : undefined, values.price) : ''
     if (hiresMessage !== '') {
       handleToast(hiresMessage, true)
@@ -125,7 +125,7 @@ export default function AudioCreate(props: Props): React.JSX.Element {
           <Textarea label={t('manage.form.content')} name="content" maxHeight="m" required error={error} onChange={handleText} />
           <Textarea label={t('manage.form.lyric')} name="lyric" maxHeight="m" value={values.lyric} onChange={handleText} />
           <LyricHint disabled={!values.audio} onClick={handleModal} />
-          <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleImage} />
+          <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleImage} />
           <VStack gap="2">
             <InputFile label={t('manage.form.audio')} accept="audio/*" required error={error} onChange={handleFile} />
           </VStack>

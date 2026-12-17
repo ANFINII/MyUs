@@ -69,8 +69,8 @@ export default function ChatCreate(props: Props): React.JSX.Element {
   }
 
   const handleForm = async () => {
-    const { channelUlid, categoryUlid, title, content } = values
-    if (!validate({ channelUlid, categoryUlid, title, content })) return
+    const { channelUlid, categoryUlid, title, content, thumbnail } = values
+    if (!validate({ channelUlid, categoryUlid, title, content, thumbnail })) return
     const priceError = isSale ? chatPriceError(values.price, values.endsOn, values.saleEndsOn) : ''
     if (priceError !== '') {
       handleToast(priceError, true)
@@ -105,7 +105,7 @@ export default function ChatCreate(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" maxHeight="m" required error={error} onChange={handleText} />
           <DateSelect label={t('manage.form.period')} value={values.endsOn} mode="future" onChange={handleEndsOn} onClear={handleEndsOnClear} />
-          <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleThumbnail} />
+          <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleThumbnail} />
           <SaleInput isSale={isSale} price={values.price} currency={seller.currency} isAvailable={seller.isAvailable} isEnabled={seller.isEnabled} onSale={handleSale} onPrice={handlePrice}>
             <DateSelect label={t('manage.form.salePeriod')} value={values.saleEndsOn} mode="future" maxDate={values.endsOn} onChange={handleSaleEndsOn} onClear={handleSaleEndsOnClear} />
           </SaleInput>

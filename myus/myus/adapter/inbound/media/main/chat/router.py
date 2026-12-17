@@ -25,7 +25,7 @@ class ChatAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: ChatCreateIn = Form(...), thumbnail: UploadedFile | None = File(None)):
+    def create(request: HttpRequest, input: ChatCreateIn = Form(...), thumbnail: UploadedFile = File(...)):
         log.info("request", input=input, thumbnail=thumbnail)
 
         user_id_ret = auth_check(request)
