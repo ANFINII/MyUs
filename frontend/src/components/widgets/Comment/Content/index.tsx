@@ -85,7 +85,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
   const actions = (
     <>
       <View isView={isReplyView} onView={handleReplyView} size="s" color="grey" content={t('action.reply')} />
-      <View isView={isThreadView} onView={handleThreadView} size="s" color="grey" content={t('comment.thread', { count: replys.length })} />
+      {replys.length > 0 && <View isView={isThreadView} onView={handleThreadView} size="s" color="grey" content={t('comment.replys', { count: replys.length })} />}
     </>
   )
 

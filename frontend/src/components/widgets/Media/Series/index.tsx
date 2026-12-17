@@ -6,6 +6,7 @@ import { MediaPath, UserpageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import Badge from 'components/parts/Badge'
+import ButtonMore from 'components/parts/Button/More'
 import ExImage from 'components/parts/ExImage'
 import IconLayers from 'components/parts/Icon/Layers'
 import Link from 'components/parts/Link'
@@ -63,9 +64,7 @@ export default function MediaDetailSeries(props: Props): React.JSX.Element {
         ))}
       </ol>
       {items.length > LIST_MIN && (
-        <button type="button" className={style.toggle} onClick={handleOpen}>
-          {isOpen ? t('action.close') : t('action.more')}
-        </button>
+        <ButtonMore name={isOpen ? t('action.close') : t('action.more')} onClick={handleOpen} />
       )}
     </section>
   )
