@@ -44,4 +44,4 @@ def empty_none(value: object) -> object:
     return None if value == "" else value
 
 
-FormDate = Annotated[date | None, BeforeValidator(empty_none)]
+FormDate = Annotated[date | None, BeforeValidator(empty_none), Field(default=None)]

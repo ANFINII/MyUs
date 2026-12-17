@@ -12,7 +12,9 @@ class ChatCreateIn(BaseModel):
     category_ulid: str
     title: Title
     content: str
+    price: int
     ends_on: FormDate
+    sale_ends_on: FormDate
     is_limited: bool
     is_published: bool
     published_at: datetime

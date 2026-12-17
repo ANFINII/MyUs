@@ -5,9 +5,11 @@ import { postChat } from 'api/internal/media/create'
 import { ChannelOut } from 'api/schema/channel'
 import { ChatCreateIn } from 'api/schema/media'
 import { CategoryOut } from 'api/schema/media/metadata/category'
+import { PaymentSellerOut } from 'api/schema/payment'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour } from 'utils/functions/datetime'
+import { chatPriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -23,14 +25,16 @@ import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
+import SaleInput from 'components/widgets/SaleInput'
 
 interface Props {
   channels: ChannelOut[]
   categories: CategoryOut[]
+  seller: PaymentSellerOut
 }
 
 export default function ChatCreate(props: Props): React.JSX.Element {
-  const { channels, categories } = props
+  const { channels, categories, seller } = props
 
   const channelUlid = channels.find((c) => c.isDefault)!.ulid
 
@@ -39,7 +43,8 @@ export default function ChatCreate(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<ChatCreateIn>({ channelUlid, categoryUlid: '', title: '', content: '', isLimited: false, isPublished: true, publishedAt: datetimeHour() })
+  const [isSale, setIsSale] = useState<boolean>(false)
+  const [values, setValues] = useState<ChatCreateIn>({ channelUlid, categoryUlid: '', title: '', content: '', price: 0, isLimited: false, isPublished: true, publishedAt: datetimeHour() })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -51,6 +56,10 @@ export default function ChatCreate(props: Props): React.JSX.Element {
   const handleThumbnail = (file: File) => setValues({ ...values, thumbnail: file })
   const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
   const handleEndsOnClear = () => setValues({ ...values, endsOn: undefined })
+  const handleSale = () => setIsSale(!isSale)
+  const handlePrice = (price: number) => setValues({ ...values, price })
+  const handleSaleEndsOn = (saleEndsOn: Date) => setValues({ ...values, saleEndsOn })
+  const handleSaleEndsOnClear = () => setValues({ ...values, saleEndsOn: undefined })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
@@ -58,8 +67,14 @@ export default function ChatCreate(props: Props): React.JSX.Element {
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content } = values
     if (!validate({ channelUlid, categoryUlid, title, content })) return
+    const priceError = isSale ? chatPriceError(values.price, values.endsOn, values.saleEndsOn) : ''
+    if (priceError !== '') {
+      handleToast(priceError, true)
+      return
+    }
+    const request = isSale ? values : { ...values, price: 0, saleEndsOn: undefined }
     handleLoading(true)
-    const ret = await postChat(values)
+    const ret = await postChat(request)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -88,6 +103,9 @@ export default function ChatCreate(props: Props): React.JSX.Element {
           <Textarea label={t('manage.form.content')} name="content" maxHeight="m" required error={error} onChange={handleText} />
           <DateSelect label={t('manage.form.period')} value={values.endsOn} mode="future" onChange={handleEndsOn} onClear={handleEndsOnClear} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleThumbnail} />
+          <SaleInput isSale={isSale} price={values.price} currency={seller.currency} isAvailable={seller.isAvailable} isEnabled={seller.isEnabled} onSale={handleSale} onPrice={handlePrice}>
+            <DateSelect label={t('manage.form.salePeriod')} value={values.saleEndsOn} mode="future" maxDate={values.endsOn} onChange={handleSaleEndsOn} onClear={handleSaleEndsOnClear} />
+          </SaleInput>
         </VStack>
       </form>
     </Main>

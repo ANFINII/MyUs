@@ -6,7 +6,7 @@ import { apiAdvertisesMe, apiAdvertises, apiAdvertise, apiGlobalAdvertises, apiP
 import { camelSnake } from 'utils/functions/convert'
 
 export const postAdvertise = async (request: AdvertiseCreateIn): Promise<ApiOut<AdvertiseCreateOut>> => {
-  return await apiOut(apiClient('form').post(apiAdvertises, camelSnake({ ...request, endsOn: request.endsOn ?? null })))
+  return await apiOut(apiClient('form').post(apiAdvertises, camelSnake(request)))
 }
 
 export const getAdvertisesMe = async (params: SearchIn): Promise<ApiOut<AdvertiseListOut>> => {
@@ -26,7 +26,7 @@ export const getAdvertise = async (ulid: string): Promise<ApiOut<AdvertiseOut>> 
 }
 
 export const putAdvertise = async (ulid: string, request: AdvertiseUpdateIn): Promise<ApiOut<SuccessOut>> => {
-  return await apiOut(apiClient('form').put(apiAdvertise(ulid), camelSnake({ ...request, endsOn: request.endsOn ?? null })))
+  return await apiOut(apiClient('form').put(apiAdvertise(ulid), camelSnake(request)))
 }
 
 export const deleteAdvertises = async (request: BulkDeleteIn): Promise<ApiOut<SuccessOut>> => {

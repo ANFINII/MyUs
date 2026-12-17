@@ -3686,7 +3686,6 @@
                   "type",
                   "weeks",
                   "is_published",
-                  "ends_on",
                   "image"
                 ]
               }
@@ -4121,8 +4120,7 @@
                   "title",
                   "url",
                   "content",
-                  "is_published",
-                  "ends_on"
+                  "is_published"
                 ]
               }
             }
@@ -9496,6 +9494,10 @@
                     "title": "Content",
                     "type": "string"
                   },
+                  "price": {
+                    "title": "Price",
+                    "type": "integer"
+                  },
                   "ends_on": {
                     "anyOf": [
                       {
@@ -9507,6 +9509,18 @@
                       }
                     ],
                     "title": "Ends On"
+                  },
+                  "sale_ends_on": {
+                    "anyOf": [
+                      {
+                        "format": "date",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Sale Ends On"
                   },
                   "is_limited": {
                     "title": "Is Limited",
@@ -9539,7 +9553,7 @@
                   "category_ulid",
                   "title",
                   "content",
-                  "ends_on",
+                  "price",
                   "is_limited",
                   "is_published",
                   "published_at"
@@ -10052,8 +10066,6 @@
                   "content",
                   "price",
                   "sale_status",
-                  "ends_on",
-                  "sale_ends_on",
                   "is_limited",
                   "is_published",
                   "published_at"
@@ -15596,8 +15608,7 @@
           "content",
           "type",
           "weeks",
-          "is_published",
-          "ends_on"
+          "is_published"
         ],
         "title": "AdvertiseCreateIn",
         "type": "object"
@@ -15674,8 +15685,7 @@
           "title",
           "url",
           "content",
-          "is_published",
-          "ends_on"
+          "is_published"
         ],
         "title": "AdvertiseUpdateIn",
         "type": "object"
@@ -19218,6 +19228,10 @@
             "title": "Content",
             "type": "string"
           },
+          "price": {
+            "title": "Price",
+            "type": "integer"
+          },
           "ends_on": {
             "anyOf": [
               {
@@ -19229,6 +19243,18 @@
               }
             ],
             "title": "Ends On"
+          },
+          "sale_ends_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sale Ends On"
           },
           "is_limited": {
             "title": "Is Limited",
@@ -19249,7 +19275,7 @@
           "category_ulid",
           "title",
           "content",
-          "ends_on",
+          "price",
           "is_limited",
           "is_published",
           "published_at"
@@ -19733,8 +19759,6 @@
           "content",
           "price",
           "sale_status",
-          "ends_on",
-          "sale_ends_on",
           "is_limited",
           "is_published",
           "published_at"
