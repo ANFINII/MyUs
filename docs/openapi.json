@@ -3511,6 +3511,52 @@
         ]
       }
     },
+    "/api/payment/purchase": {
+      "get": {
+        "operationId": "myus_adapter_inbound_payment_router_list_purchase",
+        "summary": "List Purchase",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PaymentPurchaseOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Payment"
+        ]
+      }
+    },
     "/api/payment/webhook": {
       "post": {
         "operationId": "myus_adapter_inbound_payment_router_create_webhook",
@@ -15446,6 +15492,65 @@
         ],
         "title": "PaymentType",
         "type": "string"
+      },
+      "PaymentPurchaseOut": {
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "thumbnail": {
+            "title": "Thumbnail",
+            "type": "string"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/ChannelOut"
+          }
+        },
+        "required": [
+          "media_type",
+          "ulid",
+          "title",
+          "thumbnail",
+          "currency",
+          "amount",
+          "expires_at",
+          "created_at",
+          "channel"
+        ],
+        "title": "PaymentPurchaseOut",
+        "type": "object"
       },
       "PaymentWebhookOut": {
         "properties": {

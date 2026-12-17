@@ -10,3 +10,4 @@ class PurchaseData:
     price_id: int
     transaction_id: int
     expires_at: datetime | None
+    created_at: datetime

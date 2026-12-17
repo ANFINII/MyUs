@@ -6,6 +6,7 @@ from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessDat
 from myus.usecase.advertise.core import get_ad_price
 from myus.usecase.payment.advertise.core import create_ad_checkout, cancel_ad
 from myus.usecase.payment.event.core import verify_webhook, receive_payment_event
+from myus.usecase.payment.purchase.core import get_purchases
 from myus.usecase.payment.membership.core import get_membership, save_membership, delete_membership, create_membership_checkout, cancel_membership
 from myus.usecase.payment.seller.core import get_seller, onboard_seller, get_sales
 from myus.usecase.payment.subscription.core import get_subscription, get_plan_prices, create_checkout, change_plan, create_payment_method_session, cancel_subscription, revoke_cancellation
@@ -14,9 +15,10 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.payment import PaymentProvider, RefundError, SubscriptionStatus, WebhookVerifyError
-from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentSellerOnboardOut, PaymentWebhookOut
+from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentPurchaseOut, PaymentSellerOnboardOut, PaymentWebhookOut
 from ..advertise.schema import AdvertisePriceIn, AdvertisePriceOut
 from ..auth.router import auth_check
+from ..channel.convert import convert_channel
 from ..common.schema import ErrorOut
 
 
@@ -591,6 +593,26 @@ class PaymentAPI:
 
         sales = ret.ok_value
         return 200, [PaymentSaleOut(entry_type=s.entry_type, payment_type=s.payment_type, currency=s.currency, amount=s.amount, fee=s.fee, earning=s.earning, occurred_at=s.occurred_at) for s in sales]
+
+    @staticmethod
+    @router.get("/purchase", response={200: list[PaymentPurchaseOut], 400: ErrorOut, 500: ErrorOut})
+    def list_purchase(request: HttpRequest):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = get_purchases(user_id)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        purchases = ret.ok_value
+        return 200, [PaymentPurchaseOut(media_type=p.media_type, ulid=p.ulid, title=p.title, thumbnail=p.thumbnail, currency=p.currency, amount=p.amount, expires_at=p.expires_at, created_at=p.created_at, channel=convert_channel(p.channel)) for p in purchases]
 
     @staticmethod
     @router.post("/webhook", response={200: PaymentWebhookOut, 400: ErrorOut, 500: ErrorOut})

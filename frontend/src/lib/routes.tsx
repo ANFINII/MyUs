@@ -46,6 +46,7 @@ import {
   quipsLoader,
   seriesLoader,
   playlistLoader,
+  paymentPurchaseLoader,
   playlistsLoader,
   relationChildrenLoader,
   settingMypageLoader,
@@ -168,6 +169,7 @@ export const routeTree = rootRoute.addChildren([
   page('/manage/series/$ulid', () => import('components/pages/manage/series/edit'), manageSeriesLoader),
   page('/manage/playlist', () => import('components/pages/manage/playlist'), playlistsLoader),
   page('/manage/playlist/$ulid', () => import('components/pages/manage/playlist/edit'), playlistLoader),
+  page('/manage/purchase', () => import('components/pages/manage/purchase'), paymentPurchaseLoader),
 
   page('/setting/profile', () => import('components/pages/setting/profile'), settingProfileLoader),
   page('/setting/profile/edit', () => import('components/pages/setting/profile/edit'), settingProfileLoader),

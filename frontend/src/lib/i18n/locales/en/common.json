@@ -477,6 +477,7 @@
       "series": "Group posts",
       "playlist": "Group audio",
       "advertise": "Manage ads",
+      "purchase": "View purchased works",
       "analytics": "Views, subscribers and earnings over time"
     },
     "series": {
@@ -520,6 +521,7 @@
       "image": "Image",
       "thumbnail": "Thumbnail",
       "title": "Title",
+      "channel": "Channel",
       "detail": "Details",
       "content": "Description",
       "encodeStatus": "Conversion status",
@@ -533,6 +535,7 @@
       "deadline": "Ends",
       "displayPeriod": "Display until",
       "publishedAt": "Publish at",
+      "purchasedAt": "Purchased",
       "createdAt": "Created",
       "updatedAt": "Updated",
       "audioCount": "Tracks",

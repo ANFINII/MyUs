@@ -10,6 +10,7 @@ def convert_data(obj: Purchase) -> PurchaseData:
         price_id=obj.price_id,
         transaction_id=obj.transaction_id,
         expires_at=obj.expires_at,
+        created_at=obj.created_at,
     )
 
 
