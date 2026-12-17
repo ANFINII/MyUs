@@ -84,6 +84,20 @@ class PaymentMembershipOut(BaseModel):
     period_ends_at: datetime | None
 
 
+class PaymentMembershipJoinOut(BaseModel):
+    channel: ChannelOut
+    price: MoneyOut
+    started_at: datetime
+    period_ends_at: datetime
+    is_canceled: bool
+
+
+class PaymentMembershipMemberOut(BaseModel):
+    started_at: datetime
+    months: int
+    is_canceled: bool
+
+
 class PaymentAdvertiseCheckoutIn(BaseModel):
     advertise_ulid: str
     locale: Locale

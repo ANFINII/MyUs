@@ -39,6 +39,8 @@ import {
   paymentMembershipQuery,
   paymentPlansQuery,
   paymentPurchaseQuery,
+  paymentMembershipJoinQuery,
+  paymentMembershipMemberQuery,
   paymentSellerPurchaseQuery,
   paymentSellerQuery,
   paymentSubscriptionQuery,
@@ -170,7 +172,13 @@ export const chatThreadLoader = ({ queryClient, params }: PageLoad<{ ulid: strin
 export const seriesLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(seriesQuery(params.ulid))
 
 export const paymentPurchaseLoader = ({ queryClient }: PageLoad<object>) =>
-  Promise.all([queryClient.query(paymentPurchaseQuery()), queryClient.query(paymentSellerQuery()), queryClient.query(paymentSellerPurchaseQuery())])
+  Promise.all([
+    queryClient.query(paymentPurchaseQuery()),
+    queryClient.query(paymentSellerQuery()),
+    queryClient.query(paymentSellerPurchaseQuery()),
+    queryClient.query(paymentMembershipJoinQuery()),
+    queryClient.query(paymentMembershipMemberQuery()),
+  ])
 
 export const playlistsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(playlistsQuery())
 export const playlistLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(playlistQuery(params.ulid))

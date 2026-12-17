@@ -3065,6 +3065,98 @@
         }
       }
     },
+    "/api/payment/membership/join": {
+      "get": {
+        "operationId": "myus_adapter_inbound_payment_router_list_membership_join",
+        "summary": "List Membership Join",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PaymentMembershipJoinOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Payment"
+        ]
+      }
+    },
+    "/api/payment/membership/member": {
+      "get": {
+        "operationId": "myus_adapter_inbound_payment_router_list_membership_member",
+        "summary": "List Membership Member",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PaymentMembershipMemberOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Payment"
+        ]
+      }
+    },
     "/api/payment/membership/checkout": {
       "post": {
         "operationId": "myus_adapter_inbound_payment_router_create_membership_checkout",
@@ -15302,6 +15394,63 @@
           "channel_ulid"
         ],
         "title": "PaymentMembershipChannelIn",
+        "type": "object"
+      },
+      "PaymentMembershipJoinOut": {
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/ChannelOut"
+          },
+          "price": {
+            "$ref": "#/components/schemas/MoneyOut"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "period_ends_at": {
+            "format": "date-time",
+            "title": "Period Ends At",
+            "type": "string"
+          },
+          "is_canceled": {
+            "title": "Is Canceled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "channel",
+          "price",
+          "started_at",
+          "period_ends_at",
+          "is_canceled"
+        ],
+        "title": "PaymentMembershipJoinOut",
+        "type": "object"
+      },
+      "PaymentMembershipMemberOut": {
+        "properties": {
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "months": {
+            "title": "Months",
+            "type": "integer"
+          },
+          "is_canceled": {
+            "title": "Is Canceled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "started_at",
+          "months",
+          "is_canceled"
+        ],
+        "title": "PaymentMembershipMemberOut",
         "type": "object"
       },
       "PaymentMembershipCheckoutIn": {

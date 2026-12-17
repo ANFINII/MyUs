@@ -1,28 +1,29 @@
 from dataclasses import replace
 from datetime import datetime, timezone
 from typing import assert_never
+from myus.domain.channel.interface import ChannelInterface
 from myus.domain.payment.plan import get_plan
 from myus.domain.product.data import PriceData, ProductData, ProductItemData
-from myus.domain.product.interface import ProductInterface
+from myus.domain.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
 from myus.domain.product.validation import validate_membership_open
 from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PriceCreateFailedData, RedirectUrlsData
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import FindError, ForbiddenError, NotFoundError, Result, ValidationError, InputError, WriteError
+from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidationError, InputError, WriteError
 from myus.utils.enum.payment import CancelError, PriceInterval, PriceType, ProductItemType, ProductStatus, ProductType, PaymentType
 from myus.domain.payment.data import MoneyData
 from myus.utils.enum.i18n import Locale
 from myus.utils.functions.common import create_frontend_url
 from myus.utils.functions.map import price_create_checkout_error
-from .convert import cancel_memberships_data, get_membership_subscription_data
-from .dto import PaymentMembershipDTO
+from .convert import cancel_memberships_data, get_membership_subscription_data, get_membership_subscriptions_data
+from .dto import PaymentMembershipDTO, PaymentMembershipJoinDTO, PaymentMembershipMemberDTO
 from ..common import PLATFORM_FEE_RATE, get_payment_repository
 from ..seller.convert import get_payment_seller_data, get_seller_currency_data
 from ..subscription.convert import cancel_subscription_data
 from ...channel.core import get_channel_data
-from ...product.convert import get_price_external_id_data, get_product_data
+from ...product.convert import find_price, get_price_external_id_data, get_product_data
 from ...user.core import get_user_data
 
 
@@ -67,6 +68,77 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[PaymentMemb
 
     is_canceled = subscription.canceled_at != datetime.min.replace(tzinfo=timezone.utc)
     return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), description=product.description, banner=owner.mypage.banner if owner is not None else "", is_closed=is_closed, is_member=True, is_canceled=is_canceled, period_ends_at=subscription.period_ends_at))
+
+
+@Result.shield_exception()
+def get_membership_joins(user_id: int) -> Result[list[PaymentMembershipJoinDTO], FatalError]:
+    subscriptions_ret = get_membership_subscriptions_data(SubscriptionFilterOption(customer_user_id=user_id, product_type=ProductType.MEMBERSHIP))
+    if subscriptions_ret.is_err:
+        return Result.err(subscriptions_ret.err_value)
+
+    subscriptions = subscriptions_ret.ok_value
+    if len(subscriptions) == 0:
+        return Result.ok([])
+
+    product_repo = injector.get(ProductInterface)
+    product_ids_ret = product_repo.get_ids(ProductFilterOption(price_ids=[s.price_id for s in subscriptions]), ProductSortOption(), ProductPageOption())
+    if product_ids_ret.is_err:
+        return Result.err(product_ids_ret.err_value)
+
+    product_ids = product_ids_ret.ok_value
+    products_ret = product_repo.bulk_get(product_ids)
+    if products_ret.is_err:
+        return Result.err(products_ret.err_value)
+
+    products = products_ret.ok_value
+    channel_repo = injector.get(ChannelInterface)
+    channels_ret = channel_repo.bulk_get([p.items[0].object_id for p in products if len(p.items) > 0])
+    if channels_ret.is_err:
+        return Result.err(channels_ret.err_value)
+
+    channels = channels_ret.ok_value
+    channel_map = {c.id: c for c in channels}
+    not_canceled_at = datetime.min.replace(tzinfo=timezone.utc)
+    joins: list[PaymentMembershipJoinDTO] = []
+    for subscription in subscriptions:
+        product = next((p for p in products if find_price(p, subscription.price_id) is not None), None)
+        price = find_price(product, subscription.price_id) if product is not None else None
+        channel = channel_map.get(product.items[0].object_id) if product is not None and len(product.items) > 0 else None
+        if price is None or channel is None:
+            log.error("not found", subscription_id=subscription.id)
+            continue
+
+        joins.append(PaymentMembershipJoinDTO(channel=channel, price=MoneyData(amount=price.amount, currency=price.currency), started_at=subscription.started_at, period_ends_at=subscription.period_ends_at, is_canceled=subscription.canceled_at != not_canceled_at))
+
+    return Result.ok(joins)
+
+
+@Result.shield_exception()
+def get_membership_members(user_id: int) -> Result[list[PaymentMembershipMemberDTO], FatalError]:
+    product_repo = injector.get(ProductInterface)
+    product_ids_ret = product_repo.get_ids(ProductFilterOption(owner_id=user_id, type=ProductType.MEMBERSHIP), ProductSortOption(), ProductPageOption())
+    if product_ids_ret.is_err:
+        return Result.err(product_ids_ret.err_value)
+
+    product_ids = product_ids_ret.ok_value
+    if len(product_ids) == 0:
+        return Result.ok([])
+
+    subscriptions_ret = get_membership_subscriptions_data(SubscriptionFilterOption(product_ids=product_ids))
+    if subscriptions_ret.is_err:
+        return Result.err(subscriptions_ret.err_value)
+
+    subscriptions = subscriptions_ret.ok_value
+    now = datetime.now(timezone.utc)
+    not_canceled_at = datetime.min.replace(tzinfo=timezone.utc)
+    members: list[PaymentMembershipMemberDTO] = []
+    for subscription in subscriptions:
+        is_canceled = subscription.canceled_at != not_canceled_at
+        ended_at = min(now, subscription.period_ends_at) if is_canceled else now
+        months = (ended_at.year - subscription.started_at.year) * 12 + ended_at.month - subscription.started_at.month + 1
+        members.append(PaymentMembershipMemberDTO(started_at=subscription.started_at, months=months, is_canceled=is_canceled))
+
+    return Result.ok(members)
 
 
 @Result.shield_exception()

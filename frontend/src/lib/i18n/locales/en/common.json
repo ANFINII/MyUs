@@ -483,7 +483,15 @@
     },
     "purchaseTab": {
       "purchase": "Purchases",
-      "sale": "Sales"
+      "sale": "Sales",
+      "membership": "Memberships"
+    },
+    "membership": {
+      "join": "Channels you joined",
+      "member": "Members of your channels",
+      "active": "Active",
+      "canceled": "Canceled",
+      "endsOn": "Ends on {{date}}"
     },
     "series": {
       "mediaType": "Type",
@@ -548,7 +556,11 @@
       "status": "Status",
       "price": "Price",
       "fee": "Fee",
-      "earning": "Earning"
+      "earning": "Earning",
+      "monthly": "Monthly",
+      "joinedAt": "Joined",
+      "renewalAt": "Next renewal",
+      "months": "Months joined"
     },
     "encode": {
       "encoding": "Converting",

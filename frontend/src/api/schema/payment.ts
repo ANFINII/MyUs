@@ -79,6 +79,20 @@ export interface PaymentMembershipOut {
   periodEndsAt?: Date
 }
 
+export interface PaymentMembershipJoinOut {
+  channel: ChannelOut
+  price: MoneyOut
+  startedAt: Date
+  periodEndsAt: Date
+  isCanceled: boolean
+}
+
+export interface PaymentMembershipMemberOut {
+  startedAt: Date
+  months: number
+  isCanceled: boolean
+}
+
 export interface PaymentAdvertiseCheckoutIn {
   advertiseUlid: string
   locale: Locale

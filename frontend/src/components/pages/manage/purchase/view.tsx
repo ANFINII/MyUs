@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { PaymentPurchaseOut, PaymentSellerPurchaseOut } from 'api/schema/payment'
+import { PaymentMembershipJoinOut, PaymentMembershipMemberOut, PaymentPurchaseOut, PaymentSellerPurchaseOut } from 'api/schema/payment'
 import { mediaPathMap } from 'utils/constants/map'
 import { toDate } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
 import Main from 'components/layout/Main'
+import Badge from 'components/parts/Badge'
 import ButtonLink from 'components/parts/Button/Link'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
@@ -15,26 +16,29 @@ import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import TextLink from 'components/widgets/TextLink'
 import style from './Purchase.module.scss'
 
-type TabKey = 'purchase' | 'sale'
+type TabKey = 'purchase' | 'sale' | 'membership'
 
 type Media = Pick<PaymentPurchaseOut, 'mediaType' | 'ulid' | 'title' | 'thumbnail'>
 
 interface Props {
   purchases: PaymentPurchaseOut[]
   sales: PaymentSellerPurchaseOut[]
+  joins: PaymentMembershipJoinOut[]
+  members: PaymentMembershipMemberOut[]
   isSale: boolean
 }
 
 export default function ManagePurchase(props: Props): React.JSX.Element {
-  const { purchases, sales, isSale } = props
+  const { purchases, sales, joins, members, isSale } = props
 
   const { t, i18n } = useTranslation()
-  const { formatDatetime } = useDatetime()
+  const { formatDatetime, formatNumericDate } = useDatetime()
   const [tab, setTab] = useState<TabKey>('purchase')
 
   const tabItems = [
     { key: 'purchase' as const, label: t('manage.purchaseTab.purchase') },
-    { key: 'sale' as const, label: t('manage.purchaseTab.sale') },
+    ...(isSale ? [{ key: 'sale' as const, label: t('manage.purchaseTab.sale') }] : []),
+    { key: 'membership' as const, label: t('manage.purchaseTab.membership') },
   ]
 
   const mediaColumns = <T extends Media>(): Column<T>[] => [
@@ -139,14 +143,100 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
     detailColumn<PaymentSellerPurchaseOut>(),
   ]
 
+  const joinColumns: Column<PaymentMembershipJoinOut>[] = [
+    {
+      key: 'channel',
+      header: t('manage.table.channel'),
+      className: table.title,
+      cell: (p) => <TextLink href={`/userpage/${p.channel.owner.ulid}?channel=${p.channel.ulid}`}>{p.channel.name}</TextLink>,
+    },
+    {
+      key: 'price',
+      header: t('manage.table.monthly'),
+      align: 'right',
+      sortable: true,
+      sortValue: (p) => p.price.amount,
+      className: table.normal,
+      cellClass: table.number,
+      cell: (p) => formatPrice(p.price.amount, p.price.currency, i18n.language),
+    },
+    {
+      key: 'startedAt',
+      header: t('manage.table.joinedAt'),
+      sortable: true,
+      sortValue: (p) => toDate(p.startedAt).getTime(),
+      className: table.datetime,
+      cell: (p) => formatDatetime(p.startedAt),
+    },
+    {
+      key: 'periodEndsAt',
+      header: t('manage.table.renewalAt'),
+      sortable: true,
+      sortValue: (p) => toDate(p.periodEndsAt).getTime(),
+      className: table.datetime,
+      cell: (p) => (p.isCanceled ? t('manage.membership.endsOn', { date: formatNumericDate(p.periodEndsAt) }) : formatNumericDate(p.periodEndsAt)),
+    },
+    {
+      key: 'status',
+      header: t('manage.table.status'),
+      className: table.narrow,
+      cell: (p) => <Badge label={p.isCanceled ? t('manage.membership.canceled') : t('manage.membership.active')} color={p.isCanceled ? 'gray' : 'green'} />,
+    },
+    {
+      key: 'detail',
+      header: t('manage.table.detail'),
+      align: 'center',
+      className: table.narrow,
+      cellClass: table.detail,
+      cell: (p) => <ButtonLink href={`/userpage/${p.channel.owner.ulid}?channel=${p.channel.ulid}`} background="row_gray" />,
+    },
+  ]
+
+  const memberColumns: Column<PaymentMembershipMemberOut>[] = [
+    {
+      key: 'startedAt',
+      header: t('manage.table.joinedAt'),
+      sortable: true,
+      sortValue: (p) => toDate(p.startedAt).getTime(),
+      className: table.datetime,
+      cell: (p) => formatDatetime(p.startedAt),
+    },
+    {
+      key: 'months',
+      header: t('manage.table.months'),
+      align: 'right',
+      sortable: true,
+      sortValue: (p) => p.months,
+      className: table.normal,
+      cellClass: table.number,
+      cell: (p) => p.months,
+    },
+    {
+      key: 'status',
+      header: t('manage.table.status'),
+      className: table.narrow,
+      cell: (p) => <Badge label={p.isCanceled ? t('manage.membership.canceled') : t('manage.membership.active')} color={p.isCanceled ? 'gray' : 'green'} />,
+    },
+  ]
+
   return (
     <Main title="Purchase" type="table" isFooter={false}>
-      {isSale && <Tabs items={tabItems} selected={tab} type="pill" className={style.tabs} onSelect={setTab} />}
-      {(!isSale || tab === 'purchase') && (
+      <Tabs items={tabItems} selected={tab} type="pill" className={style.tabs} onSelect={setTab} />
+      {tab === 'purchase' && (
         <DataListTable table={{ datas: purchases, columns: purchaseColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} />
       )}
-      {isSale && tab === 'sale' && (
-        <DataListTable table={{ datas: sales, columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} />
+      {tab === 'sale' && <DataListTable table={{ datas: sales, columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} />}
+      {tab === 'membership' && (
+        <>
+          <h2 className={style.heading}>{t('manage.membership.join')}</h2>
+          <DataListTable table={{ datas: joins, columns: joinColumns, rowKey: (p) => `${p.channel.ulid}-${toDate(p.startedAt).getTime()}` }} />
+          {members.length > 0 && (
+            <>
+              <h2 className={style.heading}>{t('manage.membership.member')}</h2>
+              <DataListTable table={{ datas: members, columns: memberColumns, rowKey: (p) => `${toDate(p.startedAt).getTime()}-${p.months}` }} />
+            </>
+          )}
+        </>
       )}
     </Main>
   )

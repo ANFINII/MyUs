@@ -55,6 +55,8 @@ export const queryKeys = {
   paymentPurchase: ['payment', 'purchase'] as const,
   paymentSellerPurchase: ['payment', 'seller', 'purchase'] as const,
   paymentMembership: (channelUlid: string) => ['payment', 'membership', channelUlid] as const,
+  paymentMembershipJoin: ['payment', 'membership', 'join'] as const,
+  paymentMembershipMember: ['payment', 'membership', 'member'] as const,
   paymentAdPrice: (params: AdvertisePriceIn) => ['payment', 'advertisePrice', params] as const,
 
   subscribeChannels: ['subscribe', 'channels'] as const,
