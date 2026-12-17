@@ -148,6 +148,7 @@
     "joinSelf": "You cannot become a member of your own channel",
     "joined": "You are already a member",
     "membersOnly": "Only members can buy this",
+    "membersOnlyAction": "Only members can do this on a members-only post",
     "sellerCountryUnavailable": "Only users whose country/region is Japan can register an account",
     "sellerOnboardFailed": "Could not start the account registration. Please try again later",
     "sellerNotEnabled": "The account to receive earnings is not registered",

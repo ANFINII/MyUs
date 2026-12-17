@@ -148,6 +148,7 @@
     "joinSelf": "自分のチャンネルのメンバーにはなれません",
     "joined": "既にメンバーです",
     "membersOnly": "メンバー限定のため、メンバーだけが購入できます",
+    "membersOnlyAction": "メンバー限定の投稿は、メンバーだけが操作できます",
     "sellerCountryUnavailable": "口座を登録できるのは、国/地域が日本の人だけです",
     "sellerOnboardFailed": "口座の登録を始められませんでした。時間をおいてお試しください",
     "sellerNotEnabled": "売上を受け取る口座の登録が済んでいません",
