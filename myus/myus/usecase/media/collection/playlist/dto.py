@@ -28,6 +28,7 @@ class PlaylistDetailDTO:
     updated_at: datetime
     author: AuthorDTO
     audios: list[AudioData]
+    member_audio_ulids: list[str]
 
 
 @dataclass(frozen=True, slots=True)

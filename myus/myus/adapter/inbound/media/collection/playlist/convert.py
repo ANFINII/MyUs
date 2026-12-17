@@ -31,6 +31,6 @@ def convert_playlist_detail(obj: PlaylistDetailDTO) -> PlaylistDetailOut:
         is_owner=obj.is_owner,
         updated_at=obj.updated_at,
         author=convert_author(obj.author),
-        audios=convert_audios(obj.audios),
+        audios=convert_audios(obj.audios, unlocked=frozenset(obj.member_audio_ulids)),
     )
     return data
