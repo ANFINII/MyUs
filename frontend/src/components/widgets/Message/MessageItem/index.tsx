@@ -71,7 +71,6 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const [isSheet, setIsSheet] = useState<boolean>(false)
   const [editText, setEditText] = useState<string>(message.text)
   const { links, mediaLinks, externalLinks, handleLinkClick } = useMessageLinks(message.text)
-
   useClickOutside({ actionRef: pickerRef, triggerRef: pickerTriggerRef, isActive: isPicker, onClick: () => setIsPicker(false) })
 
   const chatUlid = String(router.query.ulid ?? '')

@@ -23,7 +23,6 @@ export default function LineInput(props: Props): React.JSX.Element {
   const { isLine, onSubmit, onRemove, onCancel } = props
 
   const { t } = useTranslation()
-
   const [linePlace, setLinePlace] = useState<string>('bottom')
   const [lineStyle, setLineStyle] = useState<string>('solid')
   const [lineColor, setLineColor] = useState<string>(COLORS[0].value)

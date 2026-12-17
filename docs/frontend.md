@@ -138,6 +138,7 @@ components/pages/media/video/
 
 - `useDatetime` などのほかの hooks は `useUser` と `useToast` の間に置く
 - `usePagination(total, page)` のように引数を取る hooks は一番下に置く
+- hooks のまとまりの中には空行を入れない。1行の hooks は続けて書く
 
 ```typescript
 const router = useRouter()

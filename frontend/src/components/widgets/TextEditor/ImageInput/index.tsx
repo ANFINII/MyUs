@@ -24,7 +24,6 @@ export default function ImageInput(props: Props): React.JSX.Element {
   const { values, isEdit = false, onSubmit, onCancel } = props
 
   const { t } = useTranslation()
-
   const [width, setWidth] = useState<string>(values?.width ? String(Math.round(values.width)) : '')
   const [rounded, setRounded] = useState<string>(values?.rounded ?? '')
 
