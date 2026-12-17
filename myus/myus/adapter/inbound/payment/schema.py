@@ -77,6 +77,7 @@ class PaymentMembershipCheckoutIn(BaseModel):
 class PaymentMembershipOut(BaseModel):
     price: MoneyOut | None
     description: str
+    banner: str
     is_closed: bool
     is_member: bool
     is_canceled: bool

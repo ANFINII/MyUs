@@ -15,6 +15,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.payment import PaymentProvider, RefundError, SubscriptionStatus, WebhookVerifyError
+from myus.utils.functions.common import create_url
 from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentPurchaseOut, PaymentSellerOnboardOut, PaymentWebhookOut
 from ..advertise.schema import AdvertisePriceIn, AdvertisePriceOut
 from ..auth.router import auth_check
@@ -285,7 +286,7 @@ class PaymentAPI:
 
         membership = membership_ret.ok_value
         price = MoneyOut(amount=membership.price.amount, currency=membership.price.currency) if membership.price is not None else None
-        return 200, PaymentMembershipOut(price=price, description=membership.description, is_closed=membership.is_closed, is_member=membership.is_member, is_canceled=membership.is_canceled, period_ends_at=membership.period_ends_at)
+        return 200, PaymentMembershipOut(price=price, description=membership.description, banner=create_url(membership.banner), is_closed=membership.is_closed, is_member=membership.is_member, is_canceled=membership.is_canceled, period_ends_at=membership.period_ends_at)
 
     @staticmethod
     @router.post("/membership/checkout", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})

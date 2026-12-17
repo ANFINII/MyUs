@@ -4,7 +4,7 @@ import PaywallMembership from 'components/widgets/Paywall/Membership'
 import style from './MemberGate.module.scss'
 
 interface Props {
-  media: { isLimited: boolean; channel: { ulid: string; name: string }; mediaUser: { isMember: boolean } }
+  media: { isLimited: boolean; channel: { ulid: string; name: string; avatar: string }; mediaUser: { isMember: boolean } }
   className?: string
   children: React.ReactNode
 }
@@ -20,7 +20,7 @@ export default function MemberGate(props: Props): React.JSX.Element {
         {children}
       </div>
       <div className={style.cover}>
-        <PaywallMembership channelUlid={media.channel.ulid} channelName={media.channel.name} className={style.card} />
+        <PaywallMembership channelUlid={media.channel.ulid} channelName={media.channel.name} channelAvatar={media.channel.avatar} className={style.card} />
       </div>
     </div>
   )
