@@ -1094,7 +1094,9 @@
   },
   "share": {
     "button": "Share",
+    "titleLink": "Title and link",
     "copied": "Link copied",
+    "titleLinkCopied": "Title and link copied",
     "failed": "Failed to copy the link"
   },
   "playlist": {

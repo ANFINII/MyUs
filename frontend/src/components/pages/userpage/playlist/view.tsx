@@ -62,7 +62,7 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
           <div className={style.actions}>
             <Button name={t('playlist.playAll')} color="blue" size="s" disabled={audios.length === 0} onClick={() => handlePlay(0)} />
             <Button name={t('playlist.playShuffle')} color="purple" size="s" disabled={audios.length === 0} onClick={handlePlayShuffle} />
-            {isPublished && <ShareButton path={`/userpage/playlist/${ulid}`} />}
+            {isPublished && <ShareButton path={`/userpage/playlist/${ulid}`} title={title} />}
           </div>
         </div>
       </section>
