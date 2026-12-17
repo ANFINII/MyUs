@@ -94,10 +94,6 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
     setIndex(0)
   }
 
-  const prev = () => setIndex((i) => (i > 0 ? i - 1 : i))
-
-  const select = (i: number) => setIndex(i)
-
   const toggleShuffle = () => {
     setIsShuffle(!isShuffle)
     if (!current) return
@@ -110,6 +106,8 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
     setIndex(0)
   }
 
+  const prev = () => setIndex((i) => (i > 0 ? i - 1 : i))
+  const select = (i: number) => setIndex(i)
   const toggleRepeat = () => setRepeat(NEXT_REPEAT[repeat])
 
   const close = useCallback(() => {

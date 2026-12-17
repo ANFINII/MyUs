@@ -45,8 +45,6 @@ export default function AnalyticsSide(props: Props): React.JSX.Element {
     router.push({ pathname: router.pathname, query: { ...router.query, mediaType: e.target.value || undefined } })
   }
 
-  const mediaTypeOptions = [{ label: t('manage.analytics.all'), value: '' }, ...Object.values(MediaType).map((type) => ({ label: type, value: type }))]
-
   const tabLabels: Record<TabKey, string> = {
     overview: t('manage.analytics.tabOverview'),
     viewer: t('manage.analytics.tabViewer'),
@@ -55,6 +53,7 @@ export default function AnalyticsSide(props: Props): React.JSX.Element {
     earning: t('manage.analytics.tabEarning'),
   }
 
+  const mediaTypeOptions = [{ label: t('manage.analytics.all'), value: '' }, ...Object.values(MediaType).map((type) => ({ label: type, value: type }))]
   const tabItems = TAB_KEYS.map((key) => ({ key, label: tabLabels[key], color: TAB_COLORS[key] }))
 
   return (

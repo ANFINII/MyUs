@@ -231,6 +231,22 @@ return (
 )
 ```
 
+## const の並び
+
+- 1行の `const` は続けて置く。複数行の `const` が間に入るときは、前後の変数に依存しないなら、1行のまとまりの上に出す
+
+```typescript
+const labels = WEEK_DAYS.map((_, i) => {
+  const date = toDate(MONDAY)
+  date.setDate(date.getDate() + i)
+  return date.toLocaleDateString(i18n.language, { weekday: 'short' })
+})
+
+const averages = totals.map((total) => Math.round(total.sum / (total.days || 1)))
+const best = averages.indexOf(Math.max(...averages))
+const title = t('manage.analytics.weekday')
+```
+
 ## 非同期処理
 
 - 結果は `const ret = await xxx()` で受け、`if (ret.isErr())` で失敗を先に扱う
