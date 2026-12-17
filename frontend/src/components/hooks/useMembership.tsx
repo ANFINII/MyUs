@@ -11,6 +11,7 @@ import { useToast } from 'components/hooks/useToast'
 
 interface OutProps {
   data: PaymentMembershipOut | undefined
+  isLoading: boolean
   loading: boolean
   handleLoading: (loading: boolean) => void
   handleJoin: () => Promise<void>
@@ -34,5 +35,5 @@ export function useMembership(channelUlid: string): OutProps {
     router.push(ret.value.url)
   }
 
-  return { data: membership.data, loading, handleLoading, handleJoin }
+  return { data: membership.data, isLoading: membership.isLoading, loading, handleLoading, handleJoin }
 }

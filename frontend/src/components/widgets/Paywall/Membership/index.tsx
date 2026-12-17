@@ -9,15 +9,16 @@ import style from '../Paywall.module.scss'
 
 interface Props {
   channelUlid: string
+  channelName: string
   className?: string
 }
 
 export default function PaywallMembership(props: Props): React.JSX.Element {
-  const { channelUlid, className } = props
+  const { channelUlid, channelName, className } = props
 
   const { t, i18n } = useTranslation()
   const { user } = useUser()
-  const { data, loading, handleJoin } = useMembership(channelUlid)
+  const { data, isLoading, loading, handleJoin } = useMembership(channelUlid)
 
   const price = data?.price
   const isOpen = price !== undefined && !data?.isClosed
@@ -25,20 +26,27 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
   return (
     <section className={cx(style.paywall, className)}>
       <p className={style.paywall_title}>{t('membership.wallTitle')}</p>
+      {isLoading && (
+        <>
+          <span className={style.skeleton_price} />
+          <span className={style.skeleton_button} />
+        </>
+      )}
       {price && (
         <p className={style.paywall_price}>
           {formatPrice(price.amount, price.currency, i18n.language)}
           <span className={style.paywall_unit}>{t('membership.perMonth')}</span>
         </p>
       )}
-      {!isOpen ? (
-        <p className={style.paywall_label}>{t('membership.closed')}</p>
-      ) : user.isActive ? (
-        <Button color="gold" name={t('membership.join')} loading={loading} onClick={handleJoin} />
-      ) : (
-        <LoginRequired />
-      )}
-      <p className={style.paywall_notice}>{t('membership.notice')}</p>
+      {!isLoading &&
+        (!isOpen ? (
+          <p className={style.paywall_label}>{t('membership.closed')}</p>
+        ) : user.isActive ? (
+          <Button color="gold" name={t('membership.join')} loading={loading} onClick={handleJoin} />
+        ) : (
+          <LoginRequired />
+        ))}
+      <p className={style.paywall_notice}>{t('membership.notice', { name: channelName })}</p>
     </section>
   )
 }
