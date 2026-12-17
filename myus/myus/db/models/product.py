@@ -18,7 +18,7 @@ class Product(models.Model):
     owner       = models.ForeignKey(User, on_delete=models.PROTECT, related_name="products", null=True, blank=True)
     type        = models.CharField(max_length=20, choices=PRODUCT_TYPE_CHOICES)
     name        = models.CharField(max_length=50, blank=True)
-    description = models.CharField(max_length=200, blank=True)
+    description = models.TextField(blank=True)
     perks       = models.JSONField()
     status      = models.CharField(max_length=20, choices=PRODUCT_STATUS_CHOICES, default=ProductStatus.ON_SALE)
 

@@ -11,7 +11,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='product',
             name='description',
-            field=models.CharField(blank=True, default='', max_length=200),
+            field=models.TextField(blank=True, default=''),
             preserve_default=False,
         ),
         migrations.AddField(
