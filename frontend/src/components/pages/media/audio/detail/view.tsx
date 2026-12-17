@@ -66,11 +66,11 @@ export default function AudioDetail(props: Props): React.JSX.Element {
               </HStack>
             </VStack>
           </div>
+          {lyric && (
+            <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} onSeek={handleSeek} onExpand={handleLyricView} />
+          )}
+          <MediaDetailCommon media={media} list={list} series={series} />
         </MemberGate>
-        {lyric && (
-          <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} onSeek={handleSeek} onExpand={handleLyricView} />
-        )}
-        <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
   )
