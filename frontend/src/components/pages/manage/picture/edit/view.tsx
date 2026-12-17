@@ -59,15 +59,15 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const isPublishedAtEdit = toDate(publishedAt) > toDate()
 
   const handleBack = () => router.push('/manage/picture')
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
+  const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
-  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
-  const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
 
   const handleForm = async () => {
     const { categoryUlid, title, content } = values

@@ -85,9 +85,9 @@ export default function MessageItem(props: Props): React.JSX.Element {
   }
 
   const handleModal = () => setIsModal(!isModal)
+  const handleSheet = () => setIsSheet(!isSheet)
   const handlePressCancel = () => window.clearTimeout(pressRef.current)
   const handleEditCancel = () => setIsEdit(false)
-  const handleSheet = () => setIsSheet(!isSheet)
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(router.buildUrl(linkPath))

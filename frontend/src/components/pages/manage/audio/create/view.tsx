@@ -50,13 +50,13 @@ export default function AudioCreate(props: Props): React.JSX.Element {
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
 
   const handleBack = () => router.push('/manage/audio')
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
+  const handleModal = () => setIsModal(!isModal)
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
-  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleModal = () => setIsModal(!isModal)
   const handleImage = (file: File) => setValues({ ...values, thumbnail: file })
 
   const handleFile = (file: File) => {

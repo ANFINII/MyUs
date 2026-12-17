@@ -70,17 +70,17 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const imageRows = Array.from({ length: Math.ceil(images.length / 2) }, (_, i) => images.slice(i * 2, i * 2 + 2))
   const isAuthor = author.ulid === user.ulid
 
+  const handleEditModal = () => setIsEditModal(!isEditModal)
+  const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
+  const handleMenu = () => setIsMenu(!isMenu)
   const handleNoteModal = () => setIsNoteModal(!isNoteModal)
   const handleNoteMenu = (noteUlid: string) => () => setMenuNoteUlid(menuNoteUlid === noteUlid ? '' : noteUlid)
   const handleNoteEdit = (note: QuipNoteOut) => () => setEditNote(note)
   const handleNoteEditClose = () => setEditNote(undefined)
   const handleNoteDeleteModal = (note: QuipNoteOut) => () => setDeleteNote(note)
   const handleNoteDeleteClose = () => setDeleteNote(undefined)
-  const handleEditModal = () => setIsEditModal(!isEditModal)
-  const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
   const handleZoom = (src: string) => () => setZoomSrc(src)
   const handleZoomClose = () => setZoomSrc('')
-  const handleMenu = () => setIsMenu(!isMenu)
 
   const handleLike = async () => {
     const ret = await postLikeQuip({ ulid })

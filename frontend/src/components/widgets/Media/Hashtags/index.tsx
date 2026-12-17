@@ -30,8 +30,8 @@ export default function Hashtags(props: Props): React.JSX.Element {
   const [master, setMaster] = useState<HashtagOut[]>([])
 
   const canEdit = isOwner && mediaUlid !== undefined
-  const handleCancel = () => setIsEdit(false)
   const handleOpen = () => setIsOpen(!isOpen)
+  const handleCancel = () => setIsEdit(false)
 
   const handleRouter = (name: string) => {
     router.push({ pathname: `/media/${mediaPath}`, query: { search: name } })
