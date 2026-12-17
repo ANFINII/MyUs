@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Mention from '@tiptap/extension-mention'
 import Placeholder from '@tiptap/extension-placeholder'
@@ -163,7 +163,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
     onSaveRef.current = onSave
   }, [onSave])
 
-  const handleKeyDown = useCallback((view: EditorView, event: KeyboardEvent) => {
+  const handleKeyDown = (view: EditorView, event: KeyboardEvent) => {
     if (event.key === 'Backspace') {
       const { state } = view
       const { empty, $from } = state.selection
@@ -187,9 +187,9 @@ export default function ChatEditor(props: Props): React.JSX.Element {
       return true
     }
     return false
-  }, [])
+  }
 
-  const handleUpdate = useCallback(({ editor: e }: { editor: Editor }) => {
+  const handleUpdate = ({ editor: e }: { editor: Editor }) => {
     if (suppressRef.current) return
     const { state } = e
     const link = state.schema.marks.link
@@ -215,7 +215,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
     }
     const attachedHrefs = attachedLinkHrefs(valueRef.current)
     onChangeRef.current?.(appendMessageLinks(e.getHTML(), [...new Set([...attachedHrefs, ...hrefs])]))
-  }, [])
+  }
 
   const extensions = [...baseExtensions, ChatMention, Placeholder.configure({ placeholder, showOnlyWhenEditable: false })]
 
@@ -249,12 +249,9 @@ export default function ChatEditor(props: Props): React.JSX.Element {
     mentionStorages.set(editor, { users: mentionUsers, onChange: setMention })
   }, [editor, mentionUsers])
 
-  const handleSpeechResult = useCallback(
-    (transcript: string) => {
-      editor?.commands.insertContent(transcript)
-    },
-    [editor],
-  )
+  const handleSpeechResult = (transcript: string) => {
+    editor?.commands.insertContent(transcript)
+  }
 
   const { links, mediaLinks, externalLinks } = useMessageLinks(value)
 
