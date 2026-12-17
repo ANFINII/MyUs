@@ -229,7 +229,7 @@
 - ファイルは変換せずに、公開しない置き場 `STORAGES["private"]` に置く。開発は `myus/private`、本番は別の S3 のバケット
 - 詳細 `GET /media/audio/{ulid}` は、`hires` にサンプリングレートとビット深度を返し、売っていなければ null。ファイルの場所は返さない
 - ダウンロード `GET /media/audio/{ulid}/hires`・`get_hires_url`：投稿者と購入した人にだけ、5分 `PRIVATE_URL_EXPIRE` だけ使える URL を返す。購入していなければ `error.hiresNotPurchased`
-- 作成・編集画面は、ほかの有料のメディアと同じ `widgets/SaleInput` の中に FLAC の入力 `pages/manage/audio/HiresFile` を置く。作成・更新の API `POST /media/audio`・`PUT /media/audio/{ulid}` に、`price` と `hires`（編集は `sale_status` も）を一緒に送る。作成は `price` が 1 以上のとき、`hires` が必須で `Product` を作る。編集で `sale_status` を `Free` にすると、ハイレゾ音源の行と `Product` を消す。購入した人がいるときは `error.saleStopPurchased`
+- 作成・編集画面は `widgets/SaleInput` の中に FLAC の入力 `pages/manage/audio/HiresFile` を置き、`POST /media/audio`・`PUT /media/audio/{ulid}` に `price` と `hires`（編集は `sale_status` も）を送る。作成は `price` が 1 以上のとき `hires` が必須。編集で `sale_status` を `Free` にすると、ハイレゾ音源の行と `Product` を消す。購入した人がいるときは `error.saleStopPurchased`
 - FE は FLAC の先頭の STREAMINFO を読んで、24bit・48kHz〜192kHz かと値段の範囲を確かめてから送る。`utils/functions/media/audio.ts` の `flacHires`・`hiresError`。送信のタイムアウトは30分 `LARGE_UPLOAD_TIMEOUT_MS`。プランが足りないときや口座が無いときは切り替えを押せなくし、案内 `widgets/PlanHint` を出す
 - 詳細画面：投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。ブログの有料部分と同じ部品
 - 本番は S3 の署名付き URL。開発は `config/storages.py` の `SignedFileSystemStorage` が署名付きの URL `/private/{token}` を作り、DEBUG のときだけの `serve_private` が署名と期限を確かめて渡す
@@ -256,7 +256,7 @@
 - ページ順序制御
 - 作成・編集画面のページのエディタ `widgets/ImageListEditor` で、ページを足す・外す・並べ替える。画像と同じ部品。編集では `PUT /media/comic/{ulid}` に、残すページの保存先のパスと新しいページの目印の空の文字を並べた `pages` と、新しいページのファイル `new_pages` を送る。外したページの行は消し、残すページの行は消さずに並びだけ変える。行を作り直すと、django_cleanup が残すページのファイルまで消す
 - 販売するときは、投稿者が決めたページ数までを試し読みにし、その先は購入した人と投稿者だけに URL を返す
-  - 値段は作成と編集のどちらでも付ける。作成は `price` が 1 以上のときに `Product` を作る。範囲の外は `error.comicPriceRange`
+  - 値段の範囲の外は `error.comicPriceRange`
 - 表紙を除く全部のページは、配信しない保存先 `STORAGES["comic"]` に置く。開発は `myus/private` の `comics/`、本番は別の S3 のバケット `COMIC_BUCKET_NAME`。表紙は公開の保存先に置く
   - ページの URL は `create_comic_page_url` で作る、1時間 `COMIC_URL_EXPIRE` だけ使える署名付き URL
   - 管理画面の取得はページを `path`・`url` の組で返し、編集では `path` で残すページを送る。一覧ではページを返さない
@@ -281,7 +281,7 @@
 ##### 原寸の販売
 
 - 値段を付けると `Product` を作り、買った人は投稿の全部の画像をダウンロードできる。見せる画像とダウンロードする画像は同じファイルで、見るのは誰でも全部できる
-- 値段は作成と編集のどちらでも付ける。作成は `price` が 1 以上のときに `Product` を作る。範囲の外は `error.picturePriceRange`
+- 値段の範囲の外は `error.picturePriceRange`
 - 買った人が商用で使ってよいかを、投稿者が `is_commercial` で決める。著作権の扱いは投稿者に任せる
 - 販売の入力は漫画と同じ `widgets/SaleInput` に、商用の可否の切り替えを入れる
 - 詳細 `GET /media/picture/{ulid}` は、`images`・`is_commercial` も返す
@@ -302,7 +302,7 @@
 ##### 有料チャット
 
 - チャットへの参加を売る。値段を付けると `Product` を作り、行があれば有料。チャットに有料の印のカラムは持たない
-- 値段は作成と編集のどちらでも付ける。作成は `price` が 1 以上のときに `Product` を作る。範囲の外は `error.chatPriceRange`
+- 値段の範囲の外は `error.chatPriceRange`
 - 販売の締め切り `sale_ends_on` は投稿者が決める。期限 `ends_on` があるときは必須で `error.salePeriodRequired`、期限より前の日にする。期限より前かは `domain/media/chat/validation.py` が確かめる。締め切りを過ぎると買えない `error.saleClosed`
 - 買った人は、期限まで参加できる。期限が無ければ、買ってから30日。参加できる期限が切れたら買い直せる。参加できる期限は `Purchase.expires_at` に持つ
 - 参加できるのは、期限内の購入がある人と投稿者だけ。判定は `get_chat_joinable_data`。読む・書き込む・WebSocket でつなぐのすべてで確かめる
