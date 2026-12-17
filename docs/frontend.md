@@ -193,7 +193,7 @@ const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', co
 - 1行のハンドラーを先に続けて並べ、複数行のハンドラーはその下に置く。複数行のものが1行のものの間に入らないようにする
 - 1行のハンドラーは、`router.push` を呼ぶもの（`handleBack`・`handleRouter` など）、真偽値を切り替えるもの、ほかの順に並べる。真偽値は、状態を切り替えるもの（`handleModal`）を先に、値を切り替えるもの（`handleLimited`・`handlePublish`）をその次に置く。対や関連は、真偽値のまとめより優先する。相手が真偽値でないとき（`handlePublish` と `handlePublishedAt`）は、真偽値の最後に置いて相手を続ける。値段まわり（`handlePrice` と `handleCommercial`）は、真偽値でも上に出さず、そのまま続ける
 - ハンドラーが別のハンドラーを呼ぶときは、呼ばれる側の下に置く。使う側が下。1行でも複数行でも同じ
-- `handleForm` は、入力側のハンドラーが入れた値を送るので、ハンドラーの中で最後に置く。本文の JSX で使う `handleSale`・`handleRichtext` は `handleForm` の前に置く
+- `handleForm` は、ハンドラーの中で最後に置く
 
 ```typescript
 const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
