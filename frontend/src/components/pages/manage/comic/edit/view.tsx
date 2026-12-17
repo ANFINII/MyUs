@@ -66,24 +66,22 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const isPublishedAtEdit = toDate(publishedAt) > toDate()
 
   const handleBack = () => router.push('/manage/comic')
+  const handleModal = () => setIsModal(!isModal)
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handlePrice = (price: number) => setValues({ ...values, price })
+  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
+  const handleFreePages = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, freePages: Number(e.target.value) })
 
   const handleFile = (file: File) => {
     if (values.thumbnail) URL.revokeObjectURL(thumbnailSrc)
     setThumbnailSrc(previewUrl(file))
     setValues({ ...values, thumbnail: file })
   }
-
-  const handlePrice = (price: number) => setValues({ ...values, price })
-  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
-  const handleFreePages = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, freePages: Number(e.target.value) })
-
-  const handleModal = () => setIsModal(!isModal)
 
   const handleSale = () => {
     const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, freePages: 0 } : { saleStatus: SaleStatus.OnSale }

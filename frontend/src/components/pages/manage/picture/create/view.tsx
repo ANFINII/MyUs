@@ -62,15 +62,14 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handlePrice = (price: number) => setValues({ ...values, price })
+  const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
 
   const handleFile = (file: File) => {
     if (thumbnailSrc) URL.revokeObjectURL(thumbnailSrc)
     setThumbnailSrc(previewUrl(file))
     setValues({ ...values, thumbnail: file })
   }
-
-  const handlePrice = (price: number) => setValues({ ...values, price })
-  const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
 
   const handleSale = () => {
     if (isSale) setValues({ ...values, price: 0, isCommercial: false })
