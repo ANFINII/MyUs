@@ -115,6 +115,9 @@ export default function Toolbar(props: Props): React.JSX.Element {
 
   const btnClass = (isActive: boolean) => cx(style.button, isActive && style.button_active)
 
+  const handleLine = () => setIsLineInput((prev) => !prev)
+  const handleImageClick = () => fileRef.current?.click()
+
   const handleHeading = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const value = e.target.value
     setHeading(value)
@@ -154,9 +157,6 @@ export default function Toolbar(props: Props): React.JSX.Element {
 
   const blockType = () => (editor.isActive('heading') ? 'heading' : 'paragraph')
   const isLine = !!editor.getAttributes(blockType()).lineStyle
-
-  const handleLine = () => setIsLineInput((prev) => !prev)
-  const handleImageClick = () => fileRef.current?.click()
 
   const handleUnderline = () => {
     if (editor.isActive('underline')) {

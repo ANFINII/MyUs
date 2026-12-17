@@ -48,6 +48,8 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
   const rows: ChannelRow[] = channels.map((channel, index) => ({ channel, membership: memberships[index] }))
 
   const handleCreate = () => router.push('/manage/channel/create')
+  const handleDeleteSubmit = () => handleArchive(true)
+  const handleUnarchive = () => handleArchive(false)
 
   const handleArchive = async (isArchived: boolean): Promise<boolean> => {
     const ulids = channels.filter((c) => selectedKeys.has(c.ulid) && !c.isDefault && !!c.archivedAt !== isArchived).map((c) => c.ulid)
@@ -70,9 +72,6 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
   const selectedChannels = channels.filter((c) => selectedKeys.has(c.ulid))
   const hasPublic = selectedChannels.some((c) => !c.archivedAt)
   const hasArchived = selectedChannels.some((c) => !!c.archivedAt)
-
-  const handleDeleteSubmit = () => handleArchive(true)
-  const handleUnarchive = () => handleArchive(false)
 
   const columns: Column<ChannelRow>[] = [
     {
