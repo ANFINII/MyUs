@@ -11,7 +11,7 @@ import ExImage from 'components/parts/ExImage'
 import AdvertiseVideo from 'components/widgets/AdvertiseVideo'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
-import PaywallMembership from 'components/widgets/Paywall/Membership'
+import MemberGate from 'components/widgets/MemberGate'
 import style from './Detail.module.scss'
 
 const loadVideoPlayer = () => import('components/widgets/Video')
@@ -34,7 +34,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const [isTheater, setIsTheater] = useState<boolean>(false)
   const [advertise, setAdvertise] = useState<AdvertiseOut | null>(videoAd)
 
-  const isMemberLocked = detail.isLimited && !detail.mediaUser.isMember
+  const media = { mediaPath: MediaPath.Video, ...other }
 
   const handleAdEnd = () => {
     setAdvertise(null)
@@ -43,16 +43,20 @@ export default function VideoDetail(props: Props): React.JSX.Element {
 
   const handleTheater = () => setIsTheater(!isTheater)
 
+  const renderVideo = (content: React.ReactNode) => (
+    <div className={cx(style.media_detail_video, isTheater && style.theater)}>
+      <div className={cx(style.contents, advertise !== null && style.advertise)}>{content}</div>
+    </div>
+  )
+
   const renderBreak = videoAd ? (onEnd: () => void) => <AdvertiseVideo item={videoAd} onEnd={onEnd} /> : undefined
 
   return (
     <Main metaTitle="Video">
       <MediaDetail isPublished={isPublished}>
-        <div className={cx(style.media_detail_video, isTheater && style.theater)}>
-          <div className={cx(style.contents, advertise !== null && style.advertise)}>
-            {isMemberLocked ? (
-              <ExImage src={thumbnail} />
-            ) : advertise !== null ? (
+        <MemberGate media={media} fallback={renderVideo(<ExImage src={thumbnail} />)}>
+          {renderVideo(
+            advertise !== null ? (
               <AdvertiseVideo item={advertise} onEnd={handleAdEnd} />
             ) : (
               <Suspense fallback={<ExImage src={thumbnail} />}>
@@ -67,11 +71,10 @@ export default function VideoDetail(props: Props): React.JSX.Element {
                   onTheater={handleTheater}
                 />
               </Suspense>
-            )}
-          </div>
-        </div>
-        {isMemberLocked && <PaywallMembership channelUlid={other.channel.ulid} />}
-        <MediaDetailCommon media={{ mediaPath: MediaPath.Video, ...other }} list={list} series={series} />
+            ),
+          )}
+        </MemberGate>
+        <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
   )

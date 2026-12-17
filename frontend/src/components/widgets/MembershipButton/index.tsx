@@ -1,15 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { paymentMembershipQuery } from 'lib/query/options'
-import { postPaymentMembershipCancel, postPaymentMembershipCheckout } from 'api/internal/payment'
+import { postPaymentMembershipCancel } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
-import { toLocale } from 'utils/functions/convert'
 import { toDate } from 'utils/functions/datetime'
-import { useLoading } from 'components/hooks/useLoading'
-import { useRouter } from 'components/hooks/useRouter'
+import { useMembership } from 'components/hooks/useMembership'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
@@ -23,33 +20,18 @@ interface Props {
 export default function MembershipButton(props: Props): React.JSX.Element {
   const { channelUlid, isSelf } = props
 
-  const router = useRouter()
   const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
   const { user } = useUser()
   const { handleToast } = useToast()
-  const { loading, handleLoading } = useLoading()
+  const { data, loading, handleLoading, handleJoin } = useMembership(channelUlid)
   const [isModal, setIsModal] = useState<boolean>(false)
-  const membership = useQuery(paymentMembershipQuery(channelUlid))
 
-  const data = membership.data
   if (isSelf || data?.price === undefined) return <></>
 
   const periodEnd = data.periodEndsAt ? toDate(data.periodEndsAt).toLocaleDateString(i18n.language) : ''
 
   const handleModal = () => setIsModal(!isModal)
-
-  const handleJoin = async () => {
-    handleLoading(true)
-    const locale = toLocale(router.locale)
-    const ret = await postPaymentMembershipCheckout({ channelUlid, locale })
-    if (ret.isErr()) {
-      handleLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
-      return
-    }
-    router.push(ret.value.url)
-  }
 
   const handleCancel = async () => {
     handleLoading(true)

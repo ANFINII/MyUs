@@ -2,13 +2,14 @@ import { useTranslation } from 'react-i18next'
 import { BlogDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
 import { buildToc } from 'utils/functions/media/blog'
+import { isMemberLocked } from 'utils/functions/media/common'
 import Main from 'components/layout/Main'
 import BlogArticle from 'components/widgets/BlogArticle'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import MediaSeriesPager from 'components/widgets/Media/Series/Pager'
+import MemberGate from 'components/widgets/MemberGate'
 import Paywall from 'components/widgets/Paywall'
-import PaywallMembership from 'components/widgets/Paywall/Membership'
 import Toc from 'components/widgets/Toc'
 import TocMobile from 'components/widgets/Toc/Mobile'
 import style from './BlogDetail.module.scss'
@@ -24,8 +25,8 @@ export default function BlogDetail(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
 
-  const isMemberLocked = other.isLimited && !other.mediaUser.isMember
-  const isLocked = !isMemberLocked && !!product && paidText === '' && !isPurchased
+  const media = { mediaPath: MediaPath.Blog, ...other }
+  const isLocked = !isMemberLocked(media) && !!product && paidText === '' && !isPurchased
   const article = buildToc(richtext, paidText)
 
   return (
@@ -35,11 +36,9 @@ export default function BlogDetail(props: Props): React.JSX.Element {
           <div className={style.main}>
             <h1 className={style.title}>{other.title}</h1>
             {article.headings.length > 0 && <TocMobile headings={article.headings} className={style.mobile_toc} />}
-            {isMemberLocked ? (
-              <PaywallMembership channelUlid={other.channel.ulid} />
-            ) : (
+            <MemberGate media={media}>
               <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} />
-            )}
+            </MemberGate>
             {isLocked && product && <Paywall title={t('media.blog.paywallTitle')} notice={t('media.blog.paywallNotice')} product={product} />}
             <MediaSeriesPager
               series={series}
@@ -52,7 +51,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
           </div>
           <aside className={style.side}>{article.headings.length > 0 && <Toc headings={article.headings} className={style.toc} />}</aside>
         </div>
-        <MediaDetailCommon media={{ mediaPath: MediaPath.Blog, ...other }} list={list} series={series} />
+        <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
   )

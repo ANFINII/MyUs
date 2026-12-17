@@ -5,6 +5,7 @@ import { getPictureUrl } from 'api/internal/media/common'
 import { PictureDetailsOut } from 'api/schema/media'
 import { FetchError, MediaPath } from 'utils/constants/enum'
 import { downloadUrl } from 'utils/functions/file'
+import { isMemberLocked } from 'utils/functions/media/common'
 import { pictureImageLabel } from 'utils/functions/media/picture'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
@@ -14,8 +15,8 @@ import Button from 'components/parts/Button'
 import ImageViewer from 'components/widgets/ImageViewer'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
+import MemberGate from 'components/widgets/MemberGate'
 import Paywall from 'components/widgets/Paywall'
-import PaywallMembership from 'components/widgets/Paywall/Membership'
 import style from './Detail.module.scss'
 
 const DOWNLOAD_INTERVAL_MS = 500
@@ -38,7 +39,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
   const isDownload = !!product && (isOwner || isPurchased)
   const labels = images.map((item) => (item.width > 0 ? pictureImageLabel(item) : ''))
-  const isMemberLocked = other.isLimited && !other.mediaUser.isMember
+  const media = { mediaPath: MediaPath.Picture, ...other }
   const commercialLabel = isCommercial ? t('media.picture.commercialAllowed') : t('media.picture.commercialNotAllowed')
   const saleLabel = t('media.picture.saleLabel', { count: images.length, commercial: commercialLabel })
 
@@ -61,7 +62,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
         <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
           <ImageViewer pages={pages} labels={labels} isFillScreen />
         </div>
-        {isMemberLocked && <PaywallMembership channelUlid={other.channel.ulid} />}
+        <MemberGate media={media} />
         {isDownload && (
           <section className={style.original}>
             <p className={style.original_title}>{t('media.picture.originalTitle')}</p>
@@ -69,10 +70,10 @@ export default function PictureDetail(props: Props): React.JSX.Element {
             <Button color="green" size="s" name={t('action.download')} loading={loading} onClick={handleDownload} />
           </section>
         )}
-        {product && !isOwner && !isPurchased && !isMemberLocked && (
+        {product && !isOwner && !isPurchased && !isMemberLocked(media) && (
           <Paywall title={t('media.picture.originalTitle')} label={saleLabel} notice={t('media.picture.originalNotice')} product={product} />
         )}
-        <MediaDetailCommon media={{ mediaPath: MediaPath.Picture, ...other }} list={list} series={series} />
+        <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
   )

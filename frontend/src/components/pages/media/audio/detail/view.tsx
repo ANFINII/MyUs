@@ -2,6 +2,7 @@ import { ChangeEvent, useRef, useState } from 'react'
 import { RepeatMode } from 'types/internal/media/common'
 import { AudioDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
+import { isMemberLocked } from 'utils/functions/media/common'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import ExImage from 'components/parts/ExImage'
@@ -12,7 +13,7 @@ import AudioPlayer from 'components/widgets/AudioPlayer'
 import Lyric from 'components/widgets/Lyric'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
-import PaywallMembership from 'components/widgets/Paywall/Membership'
+import MemberGate from 'components/widgets/MemberGate'
 import PlaylistAdd from 'components/widgets/PlaylistAdd'
 import style from './Detail.module.scss'
 import HiresDownload from '../HiresDownload'
@@ -34,7 +35,8 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   const audioRef = useRef<HTMLAudioElement>(null)
 
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
-  const isMemberLocked = other.isLimited && !other.mediaUser.isMember
+  const media = { mediaPath: MediaPath.Audio, ...other }
+  const isLocked = isMemberLocked(media)
 
   const handleSpeed = (e: ChangeEvent<HTMLInputElement>) => setSpeed(Number(e.target.value))
   const handleLyricView = () => setIsLyricView(!isLyricView)
@@ -55,21 +57,21 @@ export default function AudioDetail(props: Props): React.JSX.Element {
             <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
           </div>
           <VStack gap="6" className={style.controls}>
-            {!isMemberLocked && <AudioPlayer src={audio} ulid={other.ulid} gain={gain} playbackRate={speed} isVolumeInline repeat={repeat} audioRef={audioRef} onTimeUpdate={setCurrentTime} onRepeat={handleRepeat} />}
+            {!isLocked && <AudioPlayer src={audio} ulid={other.ulid} gain={gain} playbackRate={speed} isVolumeInline repeat={repeat} audioRef={audioRef} onTimeUpdate={setCurrentTime} onRepeat={handleRepeat} />}
             <HStack justify="between">
               <SpeedControl value={speed} onChange={handleSpeed} className={style.speed} />
               <div className={style.actions}>
-                {hires && product && !isMemberLocked && <HiresDownload audioUlid={other.ulid} hires={hires} product={product} isPurchased={isOwner || isPurchased} />}
+                {hires && product && !isLocked && <HiresDownload audioUlid={other.ulid} hires={hires} product={product} isPurchased={isOwner || isPurchased} />}
                 <PlaylistAdd audioUlid={other.ulid} />
               </div>
             </HStack>
           </VStack>
         </div>
-        {isMemberLocked && <PaywallMembership channelUlid={other.channel.ulid} />}
+        <MemberGate media={media} />
         {lyric && (
           <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} onSeek={handleSeek} onExpand={handleLyricView} />
         )}
-        <MediaDetailCommon media={{ mediaPath: MediaPath.Audio, ...other }} list={list} series={series} />
+        <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
   )

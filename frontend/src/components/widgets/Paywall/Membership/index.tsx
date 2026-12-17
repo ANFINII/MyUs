@@ -1,52 +1,31 @@
 import { useTranslation } from 'react-i18next'
-import { useQuery } from '@tanstack/react-query'
-import { errorMessage } from 'lib/error'
-import { paymentMembershipQuery } from 'lib/query/options'
-import { postPaymentMembershipCheckout } from 'api/internal/payment'
-import { FetchError } from 'utils/constants/enum'
-import { toLocale } from 'utils/functions/convert'
+import { MediaPath } from 'utils/constants/enum'
 import { formatPrice } from 'utils/functions/price'
-import { useLoading } from 'components/hooks/useLoading'
-import { useRouter } from 'components/hooks/useRouter'
-import { useToast } from 'components/hooks/useToast'
+import { useMembership } from 'components/hooks/useMembership'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
 import LoginRequired from 'components/widgets/Status/LoginRequired'
 import style from '../Paywall.module.scss'
 
 interface Props {
-  title?: string
+  mediaPath: MediaPath
   channelUlid: string
 }
 
 export default function PaywallMembership(props: Props): React.JSX.Element {
-  const { title, channelUlid } = props
+  const { mediaPath, channelUlid } = props
 
-  const router = useRouter()
   const { t, i18n } = useTranslation()
   const { user } = useUser()
-  const { handleToast } = useToast()
-  const { loading, handleLoading } = useLoading()
-  const membership = useQuery(paymentMembershipQuery(channelUlid))
+  const { data, loading, handleJoin } = useMembership(channelUlid)
 
-  const price = membership.data?.price
-  const isOpen = price !== undefined && !membership.data?.isClosed
-
-  const handleJoin = async () => {
-    handleLoading(true)
-    const locale = toLocale(router.locale)
-    const ret = await postPaymentMembershipCheckout({ channelUlid, locale })
-    if (ret.isErr()) {
-      handleLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
-      return
-    }
-    router.push(ret.value.url)
-  }
+  const price = data?.price
+  const isOpen = price !== undefined && !data?.isClosed
+  const title = mediaPath === MediaPath.Chat ? t('membership.chatWallTitle') : t('membership.wallTitle')
 
   return (
     <section className={style.paywall}>
-      <p className={style.paywall_title}>{title ?? t('membership.wallTitle')}</p>
+      <p className={style.paywall_title}>{title}</p>
       {price && (
         <p className={style.paywall_price}>
           {formatPrice(price.amount, price.currency, i18n.language)}
