@@ -7,15 +7,6 @@ from myus.utils.functions.map import path_media_type
 from myus.utils.functions.ogp import OGP_FIT_TYPES, ogp_html
 
 
-def ogp_response(data_ret: Result[OgpDTO, FindError]) -> HttpResponse:
-    if data_ret.is_err:
-        return HttpResponse(status=400)
-
-    data = data_ret.ok_value
-    html = ogp_html(data.title, data.description, data.image, data.url, data.type, data.card)
-    return HttpResponse(html, content_type="text/html; charset=utf-8")
-
-
 class OgpAPI:
     """OgpAPI"""
 
@@ -58,3 +49,12 @@ class OgpAPI:
 
         image = image_ret.ok_value
         return HttpResponse(image, content_type="image/jpeg")
+
+
+def ogp_response(data_ret: Result[OgpDTO, FindError]) -> HttpResponse:
+    if data_ret.is_err:
+        return HttpResponse(status=400)
+
+    data = data_ret.ok_value
+    html = ogp_html(data.title, data.description, data.image, data.url, data.type, data.card)
+    return HttpResponse(html, content_type="text/html; charset=utf-8")
