@@ -1,11 +1,11 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { manageAdvertisesQuery, paymentAdPriceQuery } from 'lib/query/options'
 import { AD_PRICE_PARAMS } from 'utils/functions/advertise'
-import ManageAdvertiseCreate from './view'
+import AdvertiseCreate from './view'
 
-export default function ManageAdvertiseCreatePage(): React.JSX.Element {
+export default function AdvertiseCreatePage(): React.JSX.Element {
   const { data: advertises } = useSuspenseQuery(manageAdvertisesQuery({}))
   const { data: price } = useSuspenseQuery(paymentAdPriceQuery(AD_PRICE_PARAMS))
 
-  return <ManageAdvertiseCreate advertises={advertises} price={price} />
+  return <AdvertiseCreate advertises={advertises} price={price} />
 }

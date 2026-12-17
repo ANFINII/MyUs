@@ -1,11 +1,11 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { categoriesQuery, channelsQuery, paymentSellerQuery } from 'lib/query/options'
-import ManageBlogCreate from './view'
+import BlogCreate from './view'
 
-export default function ManageBlogCreatePage(): React.JSX.Element {
+export default function BlogCreatePage(): React.JSX.Element {
   const { data: channels } = useSuspenseQuery(channelsQuery())
   const { data: categories } = useSuspenseQuery(categoriesQuery())
   const { data: seller } = useSuspenseQuery(paymentSellerQuery())
 
-  return <ManageBlogCreate channels={channels} categories={categories} seller={seller} />
+  return <BlogCreate channels={channels} categories={categories} seller={seller} />
 }

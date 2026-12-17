@@ -84,7 +84,7 @@ export const getMessageReplies = ...  // GET apiMessage
 - 1ページを1フォルダにし、`components/pages/` の下に URL と同じ階層で置く
 - `index.tsx` はデータの取得と `view.tsx` の呼び出しだけにする。ルートが読み込む入口になる
 - `view.tsx` にページの表示と状態を置く。データは props で受け取る
-- `components/pages/manage/` の下のページは、`index.tsx` と `view.tsx` のコンポーネント名を `Manage` で始める: `ManagePictureCreatePage`・`ManagePictureCreate`
+- `components/pages/manage/` の下の一覧ページは、`index.tsx` と `view.tsx` のコンポーネント名を `Manage` で始める: `ManagePicturesPage`・`ManagePictures`
 - そのページだけで使う scss・部品は同じフォルダに置く。近いページで共有するものは共通の親フォルダに置く
 
 ```

@@ -24,7 +24,7 @@ interface Props {
   plan: string
 }
 
-export default function ManageChannelEdit(props: Props): React.JSX.Element {
+export default function ChannelEdit(props: Props): React.JSX.Element {
   const { channel, membership, plan } = props
 
   const router = useRouter()

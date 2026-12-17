@@ -1,5 +1,5 @@
-import ManageChannelCreate from './view'
+import ChannelCreate from './view'
 
-export default function ManageChannelCreatePage(): React.JSX.Element {
-  return <ManageChannelCreate />
+export default function ChannelCreatePage(): React.JSX.Element {
+  return <ChannelCreate />
 }

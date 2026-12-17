@@ -1,11 +1,11 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { categoriesQuery, channelsQuery, paymentSellerQuery } from 'lib/query/options'
-import ManageComicCreate from './view'
+import ComicCreate from './view'
 
-export default function ManageComicCreatePage(): React.JSX.Element {
+export default function ComicCreatePage(): React.JSX.Element {
   const { data: channels } = useSuspenseQuery(channelsQuery())
   const { data: categories } = useSuspenseQuery(categoriesQuery())
   const { data: seller } = useSuspenseQuery(paymentSellerQuery())
 
-  return <ManageComicCreate channels={channels} categories={categories} seller={seller} />
+  return <ComicCreate channels={channels} categories={categories} seller={seller} />
 }

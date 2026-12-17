@@ -1,10 +1,10 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { categoriesQuery, channelsQuery } from 'lib/query/options'
-import ManageVideoCreate from './view'
+import VideoCreate from './view'
 
-export default function ManageVideoCreatePage(): React.JSX.Element {
+export default function VideoCreatePage(): React.JSX.Element {
   const { data: channels } = useSuspenseQuery(channelsQuery())
   const { data: categories } = useSuspenseQuery(categoriesQuery())
 
-  return <ManageVideoCreate channels={channels} categories={categories} />
+  return <VideoCreate channels={channels} categories={categories} />
 }

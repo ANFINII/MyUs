@@ -1,9 +1,9 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { channelsQuery, paymentMembershipQuery, settingMypageQuery } from 'lib/query/options'
 import { useRouter } from 'components/hooks/useRouter'
-import ManageChannelEdit from './view'
+import ChannelEdit from './view'
 
-export default function ManageChannelEditPage(): React.JSX.Element {
+export default function ChannelEditPage(): React.JSX.Element {
   const router = useRouter()
   const ulid = String(router.query.ulid ?? '')
 
@@ -12,5 +12,5 @@ export default function ManageChannelEditPage(): React.JSX.Element {
   const { data: mypage } = useSuspenseQuery(settingMypageQuery())
   const channel = channels.find((c) => c.ulid === ulid)!
 
-  return <ManageChannelEdit key={ulid} channel={channel} membership={membership} plan={mypage.plan} />
+  return <ChannelEdit key={ulid} channel={channel} membership={membership} plan={mypage.plan} />
 }
