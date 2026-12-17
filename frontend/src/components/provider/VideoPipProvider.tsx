@@ -1,4 +1,4 @@
-import { useState, createContext, useCallback } from 'react'
+import { useState, createContext } from 'react'
 
 export interface VideoPip {
   ulid: string
@@ -22,8 +22,8 @@ export function VideoPipProvider(props: Props): React.JSX.Element {
   const { children } = props
 
   const [pip, setPip] = useState<VideoPip>()
-  const open = useCallback((next: VideoPip) => setPip(next), [])
-  const close = useCallback(() => setPip(undefined), [])
+  const open = (next: VideoPip) => setPip(next)
+  const close = () => setPip(undefined)
 
   const value = { pip, open, close }
   return <VideoPipContext.Provider value={value}>{children}</VideoPipContext.Provider>

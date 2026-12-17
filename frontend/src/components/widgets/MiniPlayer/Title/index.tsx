@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 import cx from 'utils/functions/cx'
 import Link from 'components/parts/Link'
 import style from './Title.module.scss'
@@ -13,9 +13,9 @@ export default function MiniPlayerTitle(props: Props): React.JSX.Element {
 
   const [isFlow, setIsFlow] = useState<boolean>(false)
 
-  const handleTitle = useCallback((el: HTMLDivElement | null) => {
+  const handleTitle = (el: HTMLDivElement | null) => {
     if (el) setIsFlow(el.scrollWidth > el.clientWidth)
-  }, [])
+  }
 
   return (
     <div ref={handleTitle} className={cx(style.title, isFlow && style.flow)}>

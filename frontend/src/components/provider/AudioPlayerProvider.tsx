@@ -1,4 +1,4 @@
-import { useRef, useState, createContext, useCallback } from 'react'
+import { useRef, useState, createContext } from 'react'
 import { RepeatMode } from 'types/internal/media/common'
 import { AudioOut } from 'api/schema/media'
 import { shuffleItems } from 'utils/functions/common'
@@ -43,10 +43,10 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
   const [queue, setQueue] = useState<AudioOut[]>([])
   const [playlistUlid, setPlaylistUlid] = useState<string>('')
 
-  const close = useCallback(() => {
+  const close = () => {
     setQueue([])
     setPlaylistUlid('')
-  }, [])
+  }
 
   const current = queue[index]
 

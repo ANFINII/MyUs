@@ -24,10 +24,10 @@ export function UserProvider(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const [user, setUser] = useState<UserOut>(initUser)
 
-  const resetUser = useCallback(() => {
+  const resetUser = () => {
     queryClient.clear()
     setUser(initUser)
-  }, [queryClient])
+  }
 
   const updateUser = useCallback(async () => {
     const ret = await getUserMe()

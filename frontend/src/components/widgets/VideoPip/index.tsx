@@ -1,4 +1,4 @@
-import { SyntheticEvent, useCallback } from 'react'
+import { SyntheticEvent } from 'react'
 import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
 import { getVolume } from 'utils/functions/media/common'
 import { clearResumeTime, saveResumeTime } from 'utils/functions/media/video'
@@ -13,21 +13,18 @@ export default function VideoPip(): React.JSX.Element {
   const router = useRouter()
   const { pip, close } = useVideoPip()
 
-  const handleMedia = useCallback(
-    (el: HTMLVideoElement | null) => {
-      if (!el || !pip) return
+  const handleMedia = (el: HTMLVideoElement | null) => {
+    if (!el || !pip) return
 
-      const handleLeave = () => {
-        saveResumeTime(pip.ulid, el.currentTime)
-        if (el.paused) return close()
-        router.push(`/media/video/${pip.ulid}`)
-      }
+    const handleLeave = () => {
+      saveResumeTime(pip.ulid, el.currentTime)
+      if (el.paused) return close()
+      router.push(`/media/video/${pip.ulid}`)
+    }
 
-      el.addEventListener('leavepictureinpicture', handleLeave)
-      return () => el.removeEventListener('leavepictureinpicture', handleLeave)
-    },
-    [pip, close, router],
-  )
+    el.addEventListener('leavepictureinpicture', handleLeave)
+    return () => el.removeEventListener('leavepictureinpicture', handleLeave)
+  }
 
   if (!pip || VIDEO_DETAIL_PATH.test(router.pathname)) return <></>
 
