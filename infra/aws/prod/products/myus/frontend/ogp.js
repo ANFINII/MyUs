@@ -2,6 +2,7 @@ import cf from 'cloudfront'
 
 const BOT = /Twitterbot|facebookexternalhit|Facebot|Discordbot|Slackbot|WhatsApp|TelegramBot|Applebot|Googlebot|bingbot|Pinterest|Hatena/i
 const IMAGE = /^\/ogp\/(audio|comic)\/([0-9A-Za-z]+)\.jpg$/
+const PAGE = /^\/(userpage\/series|userpage|quip)\/([0-9A-Za-z]+)$/
 const MEDIA = /^\/media\/(video|audio|blog|comic|picture|chat)\/([0-9A-Za-z]+)$/
 
 function toApi(request, uri) {
@@ -34,6 +35,12 @@ function handler(event) {
   const match = MEDIA.exec(request.uri)
   if (match && BOT.test(ua)) {
     toApi(request, '/api/ogp/media/' + match[1] + '/' + match[2])
+    return request
+  }
+
+  const page = PAGE.exec(request.uri)
+  if (page && BOT.test(ua)) {
+    toApi(request, '/api/ogp/' + page[1].replace('userpage/', '') + '/' + page[2])
   }
 
   return request

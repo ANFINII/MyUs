@@ -12426,6 +12426,81 @@
         ]
       }
     },
+    "/api/ogp/userpage/{ulid}": {
+      "get": {
+        "operationId": "myus_adapter_inbound_ogp_router_get_userpage",
+        "summary": "Get Userpage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Ogp"
+        ]
+      }
+    },
+    "/api/ogp/series/{ulid}": {
+      "get": {
+        "operationId": "myus_adapter_inbound_ogp_router_get_series",
+        "summary": "Get Series",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Ogp"
+        ]
+      }
+    },
+    "/api/ogp/quip/{ulid}": {
+      "get": {
+        "operationId": "myus_adapter_inbound_ogp_router_get_quip",
+        "summary": "Get Quip",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Ogp"
+        ]
+      }
+    },
     "/api/ogp/image/{media_path}/{ulid}": {
       "get": {
         "operationId": "myus_adapter_inbound_ogp_router_get_media_image",

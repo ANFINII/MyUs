@@ -7,9 +7,13 @@ from myus.utils.functions.common import create_url
 from myus.utils.functions.map import media_type_ogp
 from myus.utils.functions.ogp import OGP_FIT_TYPES, ogp_fit_image
 from .dto import OgpDTO
+from ..media.collection.series.core import get_series
 from ..media.common import get_media_repository
+from ..quip.convert import get_quip_data
+from ..user.core import get_user_data
 
 OGP_DESCRIPTION_MAX = 100
+OGP_QUIP_MAX = 140
 
 
 @Result.shield_exception()
@@ -67,3 +71,78 @@ def get_media_ogp_image(media_type: MediaType, ulid: str) -> Result[bytes, FindE
         return Result.err(NotFoundError("error.mediaNotFound"))
 
     return Result.ok(ogp_fit_image(obj.thumbnail))
+
+
+@Result.shield_exception()
+def get_userpage_ogp(ulid: str) -> Result[OgpDTO, FindError]:
+    user_ret = get_user_data(ulid=ulid)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    if user is None or not user.user.is_active:
+        log.info("not found", ulid=ulid)
+        return Result.err(NotFoundError("error.userNotFound"))
+
+    nickname = user.user.nickname
+    bio = user.mypage.bio
+    banner = create_url(user.mypage.banner)
+    data = OgpDTO(
+        title=nickname,
+        description=bio[:OGP_DESCRIPTION_MAX] if len(bio) > 0 else f"{nickname}のページ",
+        image=banner if len(banner) > 0 else create_url(user.user.avatar),
+        url=f"{settings.FRONTEND_URL}/userpage/{user.user.ulid}",
+        type="profile",
+        card="summary_large_image" if len(banner) > 0 else "summary",
+    )
+    return Result.ok(data)
+
+
+@Result.shield_exception()
+def get_series_ogp(ulid: str) -> Result[OgpDTO, FindError]:
+    series_ret = get_series(ulid)
+    if series_ret.is_err:
+        return Result.err(series_ret.err_value)
+
+    series = series_ret.ok_value
+    items = series.items
+    data = OgpDTO(
+        title=series.title,
+        description=f"{series.channel.name}のシリーズ。全 {len(items)} 作品",
+        image=items[0].thumbnail if len(items) > 0 else "",
+        url=f"{settings.FRONTEND_URL}/userpage/series/{series.ulid}",
+        type="website",
+        card="summary_large_image",
+    )
+    return Result.ok(data)
+
+
+@Result.shield_exception()
+def get_quip_ogp(ulid: str) -> Result[OgpDTO, FindError]:
+    quip_ret = get_quip_data(ulid)
+    if quip_ret.is_err:
+        return Result.err(quip_ret.err_value)
+
+    quip = quip_ret.ok_value
+    if quip is None:
+        return Result.err(NotFoundError("error.quipNotFound"))
+
+    author_ret = get_user_data(user_id=quip.author_id)
+    if author_ret.is_err:
+        return Result.err(author_ret.err_value)
+
+    author = author_ret.ok_value
+    if author is None:
+        log.error("not found", ulid=ulid, author_id=quip.author_id)
+        return Result.err(NotFoundError("error.userNotFound"))
+
+    has_image = len(quip.images) > 0
+    data = OgpDTO(
+        title=f"{author.user.nickname} さんの Quip",
+        description=quip.text[:OGP_QUIP_MAX],
+        image=create_url(quip.images[0].image) if has_image else create_url(author.user.avatar),
+        url=f"{settings.FRONTEND_URL}/quip/{quip.ulid}",
+        type="article",
+        card="summary_large_image" if has_image else "summary",
+    )
+    return Result.ok(data)
