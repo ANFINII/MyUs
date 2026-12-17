@@ -80,6 +80,12 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
     setAudioUrl(previewUrl(file, audioUrl))
   }
 
+  const handleSale = () => {
+    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, hires: undefined } : { saleStatus: SaleStatus.OnSale }
+    setValues({ ...values, ...sale })
+    setIsSale(!isSale)
+  }
+
   const handleHires = async (file: File) => {
     setValues({ ...values, hires: file })
     setFileHires(await flacHires(file))
@@ -106,12 +112,6 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
       return
     }
     handleToast(Fetch.Save, false)
-  }
-
-  const handleSale = () => {
-    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, hires: undefined } : { saleStatus: SaleStatus.OnSale }
-    setValues({ ...values, ...sale })
-    setIsSale(!isSale)
   }
 
   const button = (

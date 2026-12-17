@@ -72,6 +72,11 @@ export default function AudioCreate(props: Props): React.JSX.Element {
     setAudioUrl(previewUrl(file, audioUrl))
   }
 
+  const handleSale = () => {
+    if (isSale) setValues({ ...values, price: 0, hires: undefined })
+    setIsSale(!isSale)
+  }
+
   const handleHires = async (file: File) => {
     setValues({ ...values, hires: file })
     setFileHires(await flacHires(file))
@@ -98,11 +103,6 @@ export default function AudioCreate(props: Props): React.JSX.Element {
       return
     }
     router.push({ pathname: '/manage/audio', query: { channel: channelUlid } })
-  }
-
-  const handleSale = () => {
-    if (isSale) setValues({ ...values, price: 0, hires: undefined })
-    setIsSale(!isSale)
   }
 
   const button = (
