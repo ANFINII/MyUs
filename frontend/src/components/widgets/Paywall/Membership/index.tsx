@@ -4,6 +4,7 @@ import { formatPrice } from 'utils/functions/price'
 import { useMembership } from 'components/hooks/useMembership'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
+import MembershipIntro from 'components/widgets/MembershipIntro'
 import LoginRequired from 'components/widgets/Status/LoginRequired'
 import style from '../Paywall.module.scss'
 
@@ -38,6 +39,7 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
           <span className={style.paywall_unit}>{t('membership.perMonth')}</span>
         </p>
       )}
+      {!isLoading && !!data?.description && <MembershipIntro text={data.description} />}
       {!isLoading &&
         (!isOpen ? (
           <p className={style.paywall_label}>{t('membership.closed')}</p>

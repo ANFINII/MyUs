@@ -39,6 +39,7 @@ import MediaIndexList from 'components/widgets/Card/MediaIndexList'
 import PlaylistCard from 'components/widgets/Card/Playlist'
 import SeriesCard from 'components/widgets/Card/Series'
 import MediaDescription from 'components/widgets/Media/Description'
+import MembershipBanner from 'components/widgets/MembershipBanner'
 import MembershipButton from 'components/widgets/MembershipButton'
 import QuipItem from 'components/widgets/Quip/Item'
 import Empty from 'components/widgets/Status/Empty'
@@ -184,6 +185,7 @@ export default function Userpage(props: Props): React.JSX.Element {
           </div>
           <Tabs items={tabItems} selected={selectedTab} onSelect={handleTab} />
         </div>
+        {selectedChannel && <MembershipBanner channel={selectedChannel} isSelf={isSelf} />}
       </div>
 
       <div>
