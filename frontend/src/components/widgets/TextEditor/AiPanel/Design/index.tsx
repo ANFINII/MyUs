@@ -34,10 +34,11 @@ export default function Design(props: Props): React.JSX.Element {
   const handleCustom = (e: ChangeEvent<HTMLInputElement>) => setColor(e.target.value)
   const handleKind = (kind: AiBlogDesignKind) => setKinds(kinds.includes(kind) ? kinds.filter((k) => k !== kind) : [...kinds, kind])
 
-  const handleApply = () => {
-    if (!aiBlogDesign) return
-    editor.chain().focus().setContent(aiBlogDesign.html, { emitUpdate: true }).run()
-    handleClose()
+  const handleOpen = async () => {
+    const html = editor.getHTML()
+    setBefore(html)
+    setIsModal(true)
+    await handleAiBlogDesign(html, color, mood, kinds)
   }
 
   const handleClose = () => {
@@ -45,11 +46,10 @@ export default function Design(props: Props): React.JSX.Element {
     handleAiBlogDesignClear()
   }
 
-  const handleOpen = async () => {
-    const html = editor.getHTML()
-    setBefore(html)
-    setIsModal(true)
-    await handleAiBlogDesign(html, color, mood, kinds)
+  const handleApply = () => {
+    if (!aiBlogDesign) return
+    editor.chain().focus().setContent(aiBlogDesign.html, { emitUpdate: true }).run()
+    handleClose()
   }
 
   const actions = [
