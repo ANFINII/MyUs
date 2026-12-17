@@ -54,8 +54,8 @@ export default function Signup(props: Props): React.JSX.Element {
   const countryOptions = Object.entries(t('country', { returnObjects: true })).map(([value, label]) => ({ label, value }))
   const handleBack = () => router.push('/account/login')
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleBirthday = (date: Date) => setValues({ ...values, ...birthdayParts(date) })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handleBirthday = (date: Date) => setValues({ ...values, ...birthdayParts(date) })
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()

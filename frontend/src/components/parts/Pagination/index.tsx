@@ -30,8 +30,8 @@ export default function Pagination(props: Props): React.JSX.Element {
   const pages = calcPages(currentPage, totalPages)
 
   const handlePrev = () => onChange(currentPage - 1)
-  const handlePage = (page: number) => () => onChange(page)
   const handleNext = () => onChange(currentPage + 1)
+  const handlePage = (page: number) => () => onChange(page)
 
   return (
     <nav className={cx(style.pagination, style[margin])}>

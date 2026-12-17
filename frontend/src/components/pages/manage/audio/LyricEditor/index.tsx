@@ -32,8 +32,8 @@ export default function LyricEditor(props: Props): React.JSX.Element {
   const lyric = buildLyric(rows)
   const updateTime = (index: number, time: number) => setRows(rows.map((row, i) => (i === index ? { ...row, time } : row)))
   const handleApply = () => onApply(lyric)
-  const handleText = (index: number, text: string) => setRows(rows.map((row, i) => (i === index ? { ...row, text } : row)))
   const handleClear = (index: number) => updateTime(index, -1)
+  const handleText = (index: number, text: string) => setRows(rows.map((row, i) => (i === index ? { ...row, text } : row)))
 
   const handleSelect = (index: number) => {
     setSelected(index)

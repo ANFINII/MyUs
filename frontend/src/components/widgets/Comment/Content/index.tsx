@@ -40,8 +40,8 @@ export default function CommentContent(props: Props): React.JSX.Element {
   const [replys, setReplys] = useState<ReplyOut[]>(comment.replys)
 
   const handleReplyView = () => setIsReplyView(!isReplyView)
-  const handleThreadView = () => setIsThreadView(!isThreadView)
   const handleReply = (e: ChangeEvent<HTMLTextAreaElement>) => setReplyText(e.target.value)
+  const handleThreadView = () => setIsThreadView(!isThreadView)
 
   const handleMediaReply = async () => {
     handleLoading(true)

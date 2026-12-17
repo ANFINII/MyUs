@@ -35,8 +35,8 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
 
   const handleQuestion = (e: ChangeEvent<HTMLInputElement>) => setQuestion(e.target.value)
   const handleOption = (index: number) => (e: ChangeEvent<HTMLInputElement>) => setOptions(options.map((o, i) => (i === index ? e.target.value : o)))
-  const handleOptionRemove = (index: number) => () => setOptions(options.filter((_, i) => i !== index))
   const handleOptionAdd = () => setOptions([...options, ''])
+  const handleOptionRemove = (index: number) => () => setOptions(options.filter((_, i) => i !== index))
   const handleEndsAt = (value: Date) => setEndsAt(value)
   const handleEndsAtClear = () => setEndsAt(undefined)
   const handleMultiple = () => setIsMultiple(!isMultiple)

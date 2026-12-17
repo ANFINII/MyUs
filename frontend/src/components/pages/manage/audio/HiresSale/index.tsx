@@ -49,8 +49,8 @@ export default function HiresSale(props: Props): React.JSX.Element {
   const selectedHires = file === null ? hires : fileHires
 
   const handleSale = () => setIsSale(!isSale)
-  const handlePrice = (e: ChangeEvent<HTMLInputElement>) => setText(e.target.value)
   const handleSaleStop = () => setSaleStatus(saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped)
+  const handlePrice = (e: ChangeEvent<HTMLInputElement>) => setText(e.target.value)
 
   const handleFile = async (selected: File) => {
     setFile(selected)

@@ -173,11 +173,11 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   const handleDrawer = () => setIsDrawer(!isDrawer)
   const handleContent = () => setIsContent(!isContent)
+  const handleContentExpand = () => setIsContentExpand(!isContentExpand)
   const handleMessage = (value: string) => setFormState((prev) => ({ ...prev, message: value }))
   const handleReply = (value: string) => setFormState((prev) => ({ ...prev, reply: value }))
   const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
   const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
-  const handleContentExpand = () => setIsContentExpand(!isContentExpand)
 
   const handleWsCreateMessage = (message: MessageOut) => {
     if (isSoundPlay(message.author.ulid, message.text)) playChatSound()
