@@ -12377,6 +12377,21 @@
         ]
       }
     },
+    "/api/sitemap": {
+      "get": {
+        "operationId": "myus_adapter_inbound_sitemap_router_get",
+        "summary": "Get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Sitemap"
+        ]
+      }
+    },
     "/api/ogp/media/{media_path}/{ulid}": {
       "get": {
         "operationId": "myus_adapter_inbound_ogp_router_get_media",

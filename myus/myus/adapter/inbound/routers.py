@@ -25,6 +25,7 @@ from .ogp.router import OgpAPI
 from .payment.router import PaymentAPI
 from .quip.router import QuipAPI
 from .setting.router import SettingProfileAPI, SettingMypageAPI, SettingCustomAPI, SettingNotificationAPI
+from .sitemap.router import SitemapAPI
 from .user.router import UserAPI
 from .userpage.router import UserpageAPI
 
@@ -70,4 +71,5 @@ api.add_router("/media/interaction/comment", CommentAPI().router, tags=["Media I
 api.add_router("/media/interaction/message", MessageAPI().router, tags=["Media Interaction Message"])
 
 api.add_router("/health", HealthAPI().router, tags=["Health"])
+api.add_router("/sitemap", SitemapAPI().router, tags=["Sitemap"])
 api.add_router("/ogp", OgpAPI().router, tags=["Ogp"])
