@@ -71,16 +71,15 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handlePrice = (price: number) => setValues({ ...values, price })
+  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
+  const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
 
   const handleFile = (file: File) => {
     if (values.thumbnail) URL.revokeObjectURL(thumbnailSrc)
     setThumbnailSrc(previewUrl(file))
     setValues({ ...values, thumbnail: file })
   }
-
-  const handlePrice = (price: number) => setValues({ ...values, price })
-  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
-  const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
 
   const handleSale = () => {
     const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, isCommercial: false } : { saleStatus: SaleStatus.OnSale }
