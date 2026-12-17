@@ -1,6 +1,7 @@
 import cf from 'cloudfront'
 
 const BOT = /Twitterbot|facebookexternalhit|Facebot|Discordbot|Slackbot|WhatsApp|TelegramBot|Applebot|Googlebot|bingbot|Pinterest|Hatena/i
+const IMAGE = /^\/ogp\/(audio|comic)\/([0-9A-Za-z]+)\.jpg$/
 const MEDIA = /^\/media\/(video|audio|blog|comic|picture|chat)\/([0-9A-Za-z]+)$/
 
 function toApi(request, uri) {
@@ -20,6 +21,12 @@ function handler(event) {
 
   if (request.uri === '/sitemap.xml') {
     toApi(request, '/api/sitemap')
+    return request
+  }
+
+  const image = IMAGE.exec(request.uri)
+  if (image) {
+    toApi(request, '/api/ogp/image/' + image[1] + '/' + image[2])
     return request
   }
 

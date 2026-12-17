@@ -62,6 +62,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 - SPA なので、`/` と S3 に無いパスには `index.html` を返す
 - 作品の詳細 `/media/{種類}/{ulid}` へ X・LINE・Google などのクローラーが来たら、CloudFront Functions（`frontend/ogp.js`）が `api.myus.media` の `/api/ogp/media/{種類}/{ulid}` に向け直し、OGP の meta タグだけの HTML を返す。ふつうのブラウザは今までどおり `index.html`
+- オーディオと漫画の OGP の画像は、サムネイルを 1200×630 の背景に縮めて置いた画像にする。`/ogp/{種類}/{ulid}.jpg` を同じ Function が `/api/ogp/image/{種類}/{ulid}` に向け直す。CloudFront に 1 日残る
 - `/sitemap.xml` は同じ Function が `/api/sitemap` に向け直し、公開中の作品の URL を動的に返す。CloudFront に 1 日残る
 
 #### API の入口
