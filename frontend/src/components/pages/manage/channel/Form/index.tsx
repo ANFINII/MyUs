@@ -36,6 +36,7 @@ export default function ChannelForm(props: Props): React.JSX.Element {
     onChange({ ...values, avatarFile: file })
     setAvatarPreview(previewUrl(file, avatarPreview))
   }
+
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => onChange({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => onChange({ ...values, [e.target.name]: e.target.value })
 

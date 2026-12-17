@@ -20,6 +20,7 @@ const axiosInstance = (baseURL: string, contentType: ContentType, timeout: numbe
     paramsSerializer: { indexes: null },
     formSerializer: { indexes: null },
   })
+
   axiosInterceptor(client)
   return client
 }

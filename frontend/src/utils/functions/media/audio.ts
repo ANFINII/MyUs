@@ -9,10 +9,12 @@ const toSeconds = (minutes: string, seconds: string, fraction: string | undefine
 
 export const parseLyric = (lyric: string): ParsedLyric => {
   const rows = lyric.split(/\r?\n/)
+
   const synced = rows.flatMap((row) => {
     const text = row.replace(TIME_TAG, '').trim()
     return [...row.matchAll(TIME_TAG)].map((m) => ({ time: toSeconds(m[1] ?? '0', m[2] ?? '0', m[3]), text }))
   })
+
   if (synced.length === 0) return { isSynced: false, lines: rows.map((text) => ({ time: -1, text })) }
   return { isSynced: true, lines: synced.sort((a, b) => a.time - b.time) }
 }

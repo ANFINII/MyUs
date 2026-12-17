@@ -66,6 +66,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
 
   const [viewCard, ...reactionCards] = countCards(data.series)
   const isWatch = params.mediaType === undefined || WATCH_MEDIA_TYPES.includes(params.mediaType)
+
   const cards = [
     ...reachCards(data.series, data.sources),
     viewCard!,

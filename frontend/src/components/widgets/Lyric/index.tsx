@@ -42,11 +42,13 @@ export default function Lyric(props: Props): React.JSX.Element {
     const from = box.scrollTop
     const to = Math.max(0, line.offsetTop - box.clientHeight / 2 + line.clientHeight / 2)
     const start = performance.now()
+
     const step = (now: number) => {
       const progress = Math.min(1, (now - start) / SCROLL_MS)
       box.scrollTop = from + (to - from) * easeOutQuint(progress)
       if (progress < 1) frameRef.current = requestAnimationFrame(step)
     }
+
     cancelAnimationFrame(frameRef.current)
     frameRef.current = requestAnimationFrame(step)
     return () => cancelAnimationFrame(frameRef.current)

@@ -21,5 +21,6 @@ export function useApiError(): OutProps {
       handleToast(content, true)
     }
   }
+
   return { message, setMessage, handleError }
 }

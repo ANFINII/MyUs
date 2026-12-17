@@ -27,6 +27,7 @@ export function useImpression(mediaType: MediaType, ulid: string): (element: HTM
   return useCallback(
     (element: HTMLElement | null) => {
       if (!element) return
+
       const observer = new IntersectionObserver(
         (entries) => {
           if (!entries.some((entry) => entry.isIntersecting)) return
@@ -35,6 +36,7 @@ export function useImpression(mediaType: MediaType, ulid: string): (element: HTM
         },
         { threshold: 0.5 },
       )
+
       observer.observe(element)
       return () => observer.disconnect()
     },

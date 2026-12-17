@@ -85,10 +85,12 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const handleContentView = () => setIsContentView(!isContentView)
   const handleCommentMore = () => setCommentLimit(commentLimit + COMMENT_PAGE_SIZE)
   const handleCommentClose = () => setCommentLimit(COMMENT_PAGE_SIZE)
+
   const handleCommentSort = (e: ChangeEvent<HTMLSelectElement>) => {
     setCommentSort(e.target.value as CommentSort)
     setCommentLimit(COMMENT_PAGE_SIZE)
   }
+
   const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
   const handleComment = (e: ChangeEvent<HTMLTextAreaElement>) => setFormState((prev) => ({ ...prev, text: e.target.value }))
   const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))

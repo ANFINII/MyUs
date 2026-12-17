@@ -98,6 +98,7 @@ export default function Payment(props: Props): React.JSX.Element {
       handleToast('setting.payment.sales.empty', false)
       return
     }
+
     const header = [
       t('setting.payment.sales.occurredAt'),
       t('setting.payment.sales.entryType'),
@@ -107,6 +108,7 @@ export default function Payment(props: Props): React.JSX.Element {
       t('setting.payment.sales.earning'),
       t('setting.payment.sales.currency'),
     ]
+
     const rows = sales.map((s) => [
       datetimeLocal(s.occurredAt).replace('T', ' '),
       t(s.entryType === 'Sale' ? 'setting.payment.sales.sale' : 'setting.payment.sales.refund'),
@@ -116,6 +118,7 @@ export default function Payment(props: Props): React.JSX.Element {
       amountText(s.earning, s.currency),
       s.currency,
     ])
+
     downloadCsv(`myus-sales-${year}.csv`, [header, ...rows])
   }
 

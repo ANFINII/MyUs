@@ -89,10 +89,12 @@ export default function MessageItem(props: Props): React.JSX.Element {
     if (!isMenu) setIsMenuUp(isPopupUp())
     setIsMenu(!isMenu)
   }
+
   const handlePicker = () => {
     if (!isPicker) setIsPickerUp(isPopupUp())
     setIsPicker(!isPicker)
   }
+
   const handleModal = () => setIsModal(!isModal)
 
   const handleEditStart = () => {

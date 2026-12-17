@@ -62,11 +62,13 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const handleThumbnail = (file: File) => setValues({ ...values, thumbnail: file })
   const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
   const handleEndsOnClear = () => setValues({ ...values, endsOn: undefined })
+
   const handleSale = () => {
     const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, saleEndsOn: undefined } : { saleStatus: SaleStatus.OnSale }
     setValues({ ...values, ...sale })
     setIsSale(!isSale)
   }
+
   const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleSaleEndsOn = (saleEndsOn: Date) => setValues({ ...values, saleEndsOn })

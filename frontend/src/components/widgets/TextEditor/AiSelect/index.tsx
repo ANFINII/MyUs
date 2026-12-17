@@ -38,6 +38,7 @@ export default function AiSelect(props: Props): React.JSX.Element {
   const [html, setHtml] = useState<string>('')
   const [range, setRange] = useState<Range>({ from: 0, to: 0 })
   const [anchor, setAnchor] = useState<Anchor>({ top: 0, left: 0 })
+
   const selected = useEditorState({
     editor,
     selector: ({ editor: e }): (Anchor & { isFocused: boolean }) | undefined => {

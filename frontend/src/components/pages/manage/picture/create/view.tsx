@@ -56,10 +56,12 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+
   const handleSale = () => {
     if (isSale) setValues({ ...values, price: 0, isCommercial: false })
     setIsSale(!isSale)
   }
+
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })

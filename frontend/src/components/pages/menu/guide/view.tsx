@@ -11,12 +11,14 @@ import GuideSection from './Section'
 import style from './Guide.module.scss'
 
 const NAV_KEYS = ['start', 'media', 'collect', 'support', 'connect', 'plan', 'faq'] as const
+
 const STEPS = [
   { key: 'signup', href: '/account/signup' },
   { key: 'mypage', href: '/setting/mypage' },
   { key: 'post', href: '/manage' },
   { key: 'deliver', href: '/setting/payment' },
 ] as const
+
 const SUPPORT_ROWS = [
   { key: 'hires', media: 'audio' },
   { key: 'blog', media: 'blog' },
@@ -25,6 +27,7 @@ const SUPPORT_ROWS = [
   { key: 'chat', media: 'chat' },
   { key: 'membership', media: 'all' },
 ] as const
+
 const SUPPORT_NOTES = ['begin', 'currency', 'after', 'membership'] as const
 const CONNECT_KEYS = ['follow', 'subscribe', 'comment', 'notice', 'searchTag', 'quip', 'related', 'watch', 'advertise'] as const
 const FAQ_KEYS = ['encode', 'bitrate', 'loudness', 'picture', 'resume', 'cancel'] as const

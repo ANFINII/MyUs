@@ -67,6 +67,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const handleCreate = () => router.push(`/manage/${path}/create`)
+
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => {
     router.push({ pathname: router.pathname, query: { ...router.query, channel: e.target.value, page: 1 } })
   }

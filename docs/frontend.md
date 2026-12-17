@@ -185,6 +185,25 @@ const [video, setVideo] = useState<File>()
 const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', content: '' })
 ```
 
+## ハンドラー
+
+- `useState` の下に、JSX で使う順に並べる。関連するもの（`handleEndsOn` と `handleEndsOnClear` など）は隣に置く
+
+```typescript
+const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
+const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
+
+const handleSale = () => {
+  const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0 } : { saleStatus: SaleStatus.OnSale }
+  setValues({ ...values, ...sale })
+  setIsSale(!isSale)
+}
+
+const handleForm = async () => {
+  ...
+}
+```
+
 ## 非同期処理
 
 - 結果は `const ret = await xxx()` で受け、`if (ret.isErr())` で失敗を先に扱う

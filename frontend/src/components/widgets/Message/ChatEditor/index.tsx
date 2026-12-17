@@ -75,14 +75,17 @@ const ChatMention = Mention.configure({
     render: () => {
       let current: MentionState | null = null
       let storage: MentionStorage | undefined
+
       const handleChange = (next: MentionState | null) => {
         current = next
         storage?.onChange(next)
       }
+
       const handleStart = (suggestion: SuggestionProps<MentionUser>) => {
         storage = mentionStorages.get(suggestion.editor)
         handleChange({ users: suggestion.items, index: 0, onSelect: (u) => suggestion.command({ id: u.ulid, label: u.nickname }) })
       }
+
       const handleKey = ({ event }: SuggestionKeyDownProps): boolean => {
         if (!current || current.users.length === 0) return false
         const { users, index, onSelect } = current
@@ -105,6 +108,7 @@ const ChatMention = Mention.configure({
         }
         return false
       }
+
       return { onStart: handleStart, onUpdate: handleStart, onKeyDown: handleKey, onExit: () => handleChange(null) }
     },
   },

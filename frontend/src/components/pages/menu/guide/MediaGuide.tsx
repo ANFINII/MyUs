@@ -17,6 +17,7 @@ export default function MediaGuide(): React.JSX.Element {
   const facts = Object.values(t(`menu.guide.media.${media}.facts`, { returnObjects: true }))
   const howto = Object.values(t(`menu.guide.media.${media}.howto`, { returnObjects: true }))
   const spec = Object.values(t(`menu.guide.media.${media}.spec`, { returnObjects: true }))
+
   const views: { key: ViewKey; label: string }[] = [
     { key: 'detail', label: t('menu.guide.media.detailView') },
     { key: 'list', label: t('menu.guide.media.listView') },

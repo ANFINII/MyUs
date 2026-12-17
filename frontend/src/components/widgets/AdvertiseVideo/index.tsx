@@ -40,6 +40,7 @@ export default function AdvertiseVideo(props: Props): React.JSX.Element {
   const href = isHttpsUrl(url) ? url : undefined
   const handleMute = () => setIsMuted(!isMuted)
   const handleView = () => postAdvertiseView(ulid)
+
   const handleDetail = () => {
     if (!href) return
     handleView()

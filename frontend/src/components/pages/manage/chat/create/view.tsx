@@ -56,10 +56,12 @@ export default function ChatCreate(props: Props): React.JSX.Element {
   const handleThumbnail = (file: File) => setValues({ ...values, thumbnail: file })
   const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
   const handleEndsOnClear = () => setValues({ ...values, endsOn: undefined })
+
   const handleSale = () => {
     if (isSale) setValues({ ...values, price: 0, saleEndsOn: undefined })
     setIsSale(!isSale)
   }
+
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleSaleEndsOn = (saleEndsOn: Date) => setValues({ ...values, saleEndsOn })
   const handleSaleEndsOnClear = () => setValues({ ...values, saleEndsOn: undefined })

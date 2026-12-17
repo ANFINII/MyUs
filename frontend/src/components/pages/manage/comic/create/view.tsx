@@ -61,10 +61,12 @@ export default function ComicCreate(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleFile = (file: File) => setValues({ ...values, thumbnail: file })
+
   const handleSale = () => {
     if (isSale) setValues({ ...values, price: 0, freePages: 0 })
     setIsSale(!isSale)
   }
+
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleFreePages = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, freePages: Number(e.target.value) })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })

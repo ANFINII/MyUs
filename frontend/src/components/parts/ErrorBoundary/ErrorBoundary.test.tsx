@@ -45,6 +45,7 @@ describe('ErrorBoundary', (): void => {
         <Bomb />
       </ErrorBoundary>,
     )
+
     expect(screen.getByText('エラー画面')).toBeTruthy()
 
     rerender(

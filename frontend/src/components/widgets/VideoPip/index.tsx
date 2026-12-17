@@ -16,11 +16,13 @@ export default function VideoPip(): React.JSX.Element {
   const handleMedia = useCallback(
     (el: HTMLVideoElement | null) => {
       if (!el || !pip) return
+
       const handleLeave = () => {
         saveResumeTime(pip.ulid, el.currentTime)
         if (el.paused) return close()
         router.push(`/media/video/${pip.ulid}`)
       }
+
       el.addEventListener('leavepictureinpicture', handleLeave)
       return () => el.removeEventListener('leavepictureinpicture', handleLeave)
     },

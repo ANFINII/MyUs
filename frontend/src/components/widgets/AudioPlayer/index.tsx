@@ -188,6 +188,7 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
       const audio = audioRef.current
       if (audio && (e as CustomEvent).detail !== audio) audio.pause()
     }
+
     window.addEventListener(PLAY_EVENT, handleGlobalPlay)
     return () => window.removeEventListener(PLAY_EVENT, handleGlobalPlay)
   }, [])

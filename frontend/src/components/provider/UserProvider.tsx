@@ -39,6 +39,7 @@ export function UserProvider(props: Props): React.JSX.Element {
     const fetchUser = async () => {
       await updateUser()
     }
+
     fetchUser()
   }, [updateUser])
 

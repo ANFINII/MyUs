@@ -69,11 +69,13 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
+
   const handleSale = () => {
     const sale = isSale ? { saleStatus: SaleStatus.Free, paidText: '', price: 0 } : { saleStatus: SaleStatus.OnSale }
     setValues({ ...values, ...sale })
     setIsSale(!isSale)
   }
+
   const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
   const handlePaidText = (html: string) => setValues({ ...values, paidText: normalizeRichtext(html) })
   const handlePrice = (price: number) => setValues({ ...values, price })

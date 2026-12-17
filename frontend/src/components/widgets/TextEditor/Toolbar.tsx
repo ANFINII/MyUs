@@ -67,6 +67,7 @@ export default function Toolbar(props: Props): React.JSX.Element {
   const [isUnderlineInput, setIsUnderlineInput] = useState<boolean>(false)
   const [isLineInput, setIsLineInput] = useState<boolean>(false)
   const [imageWidth, setImageWidth] = useState<number>(MAX_WIDTH)
+
   const selectedImage = useEditorState({
     editor,
     selector: ({ editor: e }): ImageValues | null => {

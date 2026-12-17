@@ -58,11 +58,13 @@ export default function HashtagsEdit(props: Props): React.JSX.Element {
 
   const handleSave = async () => {
     setIsLoading(true)
+
     const ret = await putHashtags({
       mediaType: mediaTypeMap[mediaPath],
       mediaUlid,
       hashtags: editTags,
     })
+
     setIsLoading(false)
     if (ret.isErr()) {
       handleToast(t('hashtag.saveError'), true)
@@ -88,6 +90,7 @@ export default function HashtagsEdit(props: Props): React.JSX.Element {
       : []),
     ...filteredMaster.map((m) => ({ key: m.ulid, label: `#${m.name}`, onAdd: () => handleAddMaster(m) })),
   ]
+
   const chips = editTags.map((tag, index) => ({ key: tag.name, label: <span>#{tag.name}</span>, onDelete: () => handleDelete(index) }))
 
   return (

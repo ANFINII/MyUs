@@ -28,6 +28,7 @@ export default function Chart(props: Props): React.JSX.Element {
     const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1)
     setActiveIndex(Math.round(ratio * (values.length - 1)))
   }
+
   const handleLeave = () => setActiveIndex(null)
 
   const max = Math.max(0, ...values, ...previousValues)

@@ -56,11 +56,13 @@ export default function DateSelect(props: Props): React.JSX.Element {
   const selected = partsDate(parts)
   const isError = !!error || (error === '' && required && !value)
   const years = range(bounds.min.getFullYear(), bounds.max.getFullYear())
+
   const dateKeys: [PartKey, number[], string][] = [
     ['year', mode === 'past' ? [...years].reverse() : years, t('input.year')],
     ['month', range(1, 12), t('input.month')],
     ['day', range(1, 31), t('input.day')],
   ]
+
   const timeKeys: [PartKey, number[], string][] = [
     ['hour', range(0, 23), ':'],
     ['minute', range(0, 60 - MINUTE_STEP, MINUTE_STEP), ''],

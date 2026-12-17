@@ -51,10 +51,12 @@ export default function Header(props: Props): React.JSX.Element {
   const handleRouter = (url: string) => router.push(url)
   const handleSideMenu = () => setIsSideMenu(!isSideMenu)
   const handleCloud = () => setIsCloud(!isCloud)
+
   const handleNotice = () => {
     if (!isNotice && user.isActive) notificationQuery.refetch()
     setIsNotice(!isNotice)
   }
+
   const handleProfile = () => setIsProfile(!isProfile)
   const handleSearchBar = () => setIsSearchBar(!isSearchBar)
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)

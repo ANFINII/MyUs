@@ -78,6 +78,7 @@ export default function MediaRelationEdit(props: Props): React.JSX.Element {
     ),
     onAdd: () => handleAdd(item),
   }))
+
   const chips = editParents.map((parent) => ({
     key: parent.ulid,
     label: (

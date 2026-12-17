@@ -142,8 +142,10 @@ export const removeMediaLinks = (text: string, items: { href: string }[]): strin
 
 export const relationItems = (media: HomeOut): (RelationItemOut & { thumbnail: string; channelName: string; createdAt: Date })[] => {
   const { videos, audios, blogs, comics, pictures, chats } = media
+
   const items = (mediaType: MediaType, list: { ulid: string; title: string; thumbnail: string; createdAt: Date; channel: { name: string } }[]) =>
     list.map((m) => ({ mediaType, ulid: m.ulid, title: m.title, thumbnail: m.thumbnail, createdAt: m.createdAt, channelName: m.channel.name }))
+
   return [
     ...items(MediaType.Video, videos),
     ...items(MediaType.Audio, audios),

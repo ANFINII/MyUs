@@ -22,6 +22,7 @@ export function useVideoUpload(): OutProps {
 
     const { token, partSize, partCount } = startRet.value
     const loaded = new Array<number>(partCount).fill(0)
+
     const handleLoaded = (index: number) => (value: number) => {
       loaded[index] = value
       setPercent(Math.floor((loaded.reduce((sum, n) => sum + n, 0) / file.size) * 100))
@@ -35,12 +36,14 @@ export function useVideoUpload(): OutProps {
       const { urls } = urlRet.value
       for (let i = 0; i < partNumbers.length; i += PARALLEL_COUNT) {
         const batch = partNumbers.slice(i, i + PARALLEL_COUNT)
+
         const rets = await Promise.all(
           batch.map((partNumber, j) => {
             const index = partNumber - 1
             return putVideoUploadPart(urls[i + j] ?? '', file.slice(index * partSize, (index + 1) * partSize), handleLoaded(index))
           }),
         )
+
         for (const ret of rets) {
           if (ret.isErr()) return err(ret.error)
         }

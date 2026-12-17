@@ -62,6 +62,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
       if (e.key === 'ArrowRight') (isRtl ? handlePrev : handleNext)()
       if (e.key === 'Escape' && isFull) setIsFull(false)
     }
+
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [handlePrev, handleNext, isFull, isRtl])
@@ -77,6 +78,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
       window.clearTimeout(idleRef.current)
       setIsIdle(false)
     }
+
     document.addEventListener('fullscreenchange', handleChange)
     return () => {
       document.removeEventListener('fullscreenchange', handleChange)

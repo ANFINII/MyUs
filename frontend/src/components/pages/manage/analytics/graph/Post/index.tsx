@@ -29,10 +29,12 @@ export default function AnalyticsPost(props: Props): React.JSX.Element {
   const views = view?.counts ?? []
   const previousViews = view?.previousCounts ?? []
   const all = [...previousViews, ...views]
+
   const startOfDay = (value: Date) => {
     const date = toDate(value)
     return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime()
   }
+
   const average = (from: number, to: number) => {
     const days = all.slice(Math.max(from, 0), to)
     return days.reduce((sum, value) => sum + value, 0) / (days.length || 1)
@@ -45,6 +47,7 @@ export default function AnalyticsPost(props: Props): React.JSX.Element {
       return { post, index, before: average(start - COMPARE_DAYS, start), after: average(start, start + COMPARE_DAYS), isEnough: start + COMPARE_DAYS <= all.length }
     })
     .filter((item) => item.index >= 0 && item.index < views.length)
+
   const max = Math.max(1, ...items.flatMap((item) => [item.before, item.after]))
   const title = t('manage.analytics.post')
 
