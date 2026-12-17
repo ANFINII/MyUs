@@ -11,7 +11,6 @@ interface Props {
 
 export default function Toast(props: Props): React.JSX.Element {
   const { content, isError, isToast, setIsToast } = props
-
   const handleClose = () => setIsToast?.(false)
 
   return (

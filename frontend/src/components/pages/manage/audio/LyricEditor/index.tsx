@@ -30,7 +30,6 @@ export default function LyricEditor(props: Props): React.JSX.Element {
   const [rows, setRows] = useState<LyricLine[]>(toLyricRows(initLyric))
 
   const lyric = buildLyric(rows)
-
   const updateTime = (index: number, time: number) => setRows(rows.map((row, i) => (i === index ? { ...row, time } : row)))
   const handleApply = () => onApply(lyric)
   const handleClear = (index: number) => updateTime(index, -1)

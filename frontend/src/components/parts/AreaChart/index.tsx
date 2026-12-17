@@ -22,8 +22,10 @@ export default function AreaChart(props: Props): React.JSX.Element {
   const step = niceStep(max)
   const top = Math.ceil(max / step) * step
   const ticks = Array.from({ length: Math.round(top / step) + 1 }, (_, i) => top - i * step)
+
   const toY = (value: number) => ((top - value) / top) * 100
   const toX = (index: number) => (labels.length > 1 ? (index / (labels.length - 1)) * 100 : 50)
+
   const lastIndex = labels.length - 1
   const axisLabels = [labels[0], labels[Math.floor(lastIndex / 2)], labels[lastIndex]]
 

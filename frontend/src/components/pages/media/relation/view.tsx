@@ -41,7 +41,6 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
   const [isRemove, setIsRemove] = useState<boolean>(false)
 
   const items = relationItems(children)
-
   const handleRemove = () => setIsRemove(!isRemove)
 
   const handleDelete = (item: RelationItemOut) => async () => {

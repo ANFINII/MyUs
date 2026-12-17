@@ -30,7 +30,6 @@ export default function Hashtags(props: Props): React.JSX.Element {
   const [master, setMaster] = useState<HashtagOut[]>([])
 
   const canEdit = isOwner && mediaUlid !== undefined
-
   const handleCancel = () => setIsEdit(false)
   const handleOpen = () => setIsOpen(!isOpen)
 

@@ -51,7 +51,6 @@ export default function AiSelect(props: Props): React.JSX.Element {
   })
 
   const isSending = instruction.trim() === '' || isAsking
-
   const handleInstruction = (e: ChangeEvent<HTMLTextAreaElement>) => setInstruction(e.target.value)
   const handleChip = async (chip: (typeof CHIPS)[number]) => await handleSend(t(`textEditor.ai.fixInstruction.${chip}`))
 

@@ -16,7 +16,6 @@ export default function SortSelect(props: Props): React.JSX.Element {
   const { t } = useTranslation()
 
   const options = sorts.map((sort) => ({ label: t(`mediaSort.${sort}`), value: sort }))
-
   const handleSort = (e: ChangeEvent<HTMLSelectElement>) => router.push({ pathname: router.pathname, query: { ...router.query, sort: e.target.value, page: undefined } })
 
   return <Select value={value} options={options} onChange={handleSort} />

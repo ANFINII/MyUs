@@ -50,7 +50,6 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => router.push({ pathname: router.pathname, query: { channel: e.target.value } })
   const handleModal = () => setIsModal(!isModal)
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => setMediaType(Object.values(MediaType).find((type) => type === e.target.value) ?? MediaType.Video)

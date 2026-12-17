@@ -75,7 +75,6 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const [isBreak, setIsBreak] = useState<boolean>(false)
 
   const thumbnails = sceneThumbnails(scene, duration)
-
   const handleVolumeChange = (e: SyntheticEvent<HTMLVideoElement>) => saveVolume(e.currentTarget.volume)
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {

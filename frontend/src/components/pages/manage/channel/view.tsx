@@ -46,7 +46,6 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const rows: ChannelRow[] = channels.map((channel, index) => ({ channel, membership: memberships[index] }))
-
   const handleCreate = () => router.push('/manage/channel/create')
   const handleDeleteSubmit = () => handleArchive(true)
   const handleUnarchive = () => handleArchive(false)

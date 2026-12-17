@@ -14,7 +14,6 @@ export default function AiProviderSelect(props: Props): React.JSX.Element {
   const { value, providers, color, className, onChange } = props
 
   const options = providers.map((provider) => ({ label: provider, value: provider }))
-
   const handleChange = (e: ChangeEvent<HTMLSelectElement>) => onChange(e.target.value as AiProvider)
 
   if (providers.length === 0) return <></>

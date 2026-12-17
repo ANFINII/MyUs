@@ -35,7 +35,6 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const [advertise, setAdvertise] = useState<AdvertiseOut | null>(videoAd)
 
   const media = { mediaPath: MediaPath.Video, ...other }
-
   const handleTheater = () => setIsTheater(!isTheater)
 
   const handleAdEnd = () => {

@@ -28,7 +28,6 @@ export default function ColorSelect<T extends string>(props: Props<T>): React.JS
   const [position, setPosition] = useState<Position | null>(null)
 
   const selected = options.find((option) => option.value === value)
-
   const handleClose = () => setPosition(null)
 
   const handleOpen = (e: MouseEvent<HTMLButtonElement>) => {

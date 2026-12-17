@@ -42,7 +42,6 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   const media = { mediaPath: MediaPath.Picture, ...other }
   const commercialLabel = isCommercial ? t('media.picture.commercialAllowed') : t('media.picture.commercialNotAllowed')
   const saleLabel = t('media.picture.saleLabel', { count: images.length, commercial: commercialLabel })
-
   const handleProtect = (e: SyntheticEvent) => e.preventDefault()
 
   const handleDownload = async () => {

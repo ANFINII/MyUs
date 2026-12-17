@@ -37,8 +37,10 @@ export default function Chart(props: Props): React.JSX.Element {
   const top = Math.ceil(max / step) * step || step
   const bottom = Math.floor(min / step) * step
   const ticks = Array.from({ length: Math.round((top - bottom) / step) + 1 }, (_, i) => top - i * step)
+
   const toY = (value: number) => ((top - value) / (top - bottom)) * 100
   const toX = (index: number) => (values.length > 1 ? (index / (values.length - 1)) * 100 : 50)
+
   const line = smoothPath(values.map((value, i) => [toX(i), toY(value)]))
   const previousLine = smoothPath(previousValues.map((value, i) => [toX(i), toY(value)]))
   const area = `${line}L100,${toY(bottom)}L0,${toY(bottom)}Z`

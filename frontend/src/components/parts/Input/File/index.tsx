@@ -22,7 +22,6 @@ export default function InputFile(props: Props): React.JSX.Element {
 
   const isMultiple = onMultiChange !== undefined
   const isError = !!error || (error === '' && required && fileNames.length === 0)
-
   const handleClick = () => inputEl.current?.click()
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {

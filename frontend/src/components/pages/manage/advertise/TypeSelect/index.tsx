@@ -20,7 +20,6 @@ export default function TypeSelect(props: Props): React.JSX.Element {
 
   const isOneDisable = isOneLimit || (!onChange && type !== AdType.One)
   const isAllDisable = !onChange && type !== AdType.All
-
   const handleAll = () => onChange?.(AdType.All)
 
   const handleOne = () => {

@@ -32,7 +32,6 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
   const handleUserpage = () => router.push({ pathname: `/userpage/${channel.owner.ulid}`, query: { channel: channel.ulid, tab: UserpageTab.Series } })
   const handleMedia = (mediaUlid: string) => router.push(`/media/${mediaPath}/${mediaUlid}`)
   const handleStop = (e: React.MouseEvent) => e.stopPropagation()
-
   const button = <Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserpage} />
 
   return (

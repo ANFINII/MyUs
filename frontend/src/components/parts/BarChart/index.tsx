@@ -25,8 +25,10 @@ export default function BarChart(props: Props): React.JSX.Element {
 
   const totals = labels.map((_, i) => series.reduce((sum, s) => sum + (s.values[i] ?? 0), 0))
   const max = Math.max(1, ...(type === 'stack' ? totals : series.flatMap((s) => s.values)))
+
   const percent = (value: number) => `${(value / max) * 100}%`
   const title = (index: number) => [labels[index], ...series.map((s) => `${s.label} ${formatValue(s.values[index] ?? 0)}`)].join('　')
+
   const previousPoints = previous.map((value, i) => `${((i + 0.5) / labels.length) * 100},${100 - (value / max) * 100}`).join(' ')
   const lastIndex = labels.length - 1
   const isEach = labels.length <= 7

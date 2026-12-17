@@ -30,7 +30,6 @@ export default function MembershipButton(props: Props): React.JSX.Element {
   if (isSelf || data?.price === undefined) return <></>
 
   const periodEnd = data.periodEndsAt ? toDate(data.periodEndsAt).toLocaleDateString(i18n.language) : ''
-
   const handleModal = () => setIsModal(!isModal)
 
   const handleCancel = async () => {
