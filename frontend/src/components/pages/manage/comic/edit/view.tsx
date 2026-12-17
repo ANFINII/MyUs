@@ -58,6 +58,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
   const [previewCover, setPreviewCover] = useState<string>('')
+  const [cover, setCover] = useState<string>(data.thumbnail)
   const [pages, setPages] = useState<ImageItem[]>(data.pages.map((page) => ({ key: page.path, src: page.url })))
   const [values, setValues] = useState<Omit<ComicUpdateIn, 'pages'>>({ title, content, price, saleStatus, isLimited, isPublished, publishedAt, freePages, categoryUlid })
 
@@ -72,7 +73,13 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleFile = (file: File) => setValues({ ...values, thumbnail: file })
+
+  const handleFile = (file: File) => {
+    if (values.thumbnail) URL.revokeObjectURL(cover)
+    setCover(previewUrl(file))
+    setValues({ ...values, thumbnail: file })
+  }
+
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
   const handleFreePages = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, freePages: Number(e.target.value) })
@@ -134,7 +141,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" maxHeight="m" value={values.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
-          <ImageListEditor label={t('manage.form.pages')} addLabel={t('manage.form.pageAdd')} hint={t('manage.form.pageHint')} items={pages} required error={error} onChange={setPages} />
+          <ImageListEditor label={t('manage.form.pages')} addLabel={t('manage.form.pageAdd')} hint={t('manage.form.pageHint')} cover={cover} items={pages} required error={error} onChange={setPages} />
           <SaleInput
             isSale={isSale}
             isStopped={values.saleStatus === SaleStatus.Stopped}

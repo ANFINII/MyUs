@@ -251,13 +251,11 @@ def save_quip_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
     return replace(data, image=path)
 
 
-def save_picture_thumbnail(path: str, ulid: str) -> str:
-    with picture_storage().open(path) as file, Image.open(file) as image:
-        image_format = image.format or ""
-        thumbnail = ImageOps.exif_transpose(image)
-        thumbnail.thumbnail((PICTURE_THUMBNAIL_MAX_SIDE, PICTURE_THUMBNAIL_MAX_SIDE))
-        content = ContentFile(encode_image(thumbnail, image_format))
-    return default_storage.save(thumbnail_path(ImageUpload.PICTURE, ulid, file_extension(path)), content)
+def save_picture_thumbnail(file: UploadedFile, ulid: str) -> str:
+    extension = file_extension(file.name or "upload")
+    stripped, stripped_data = strip_image_upload(file)
+    content, _ = resize_image_upload(stripped, stripped_data, PICTURE_THUMBNAIL_MAX_SIDE)
+    return default_storage.save(thumbnail_path(ImageUpload.PICTURE, ulid, extension), content)
 
 
 def encode_image(image: Image.Image, image_format: str) -> bytes:

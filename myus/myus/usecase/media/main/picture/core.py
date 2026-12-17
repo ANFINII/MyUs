@@ -37,12 +37,12 @@ from ....product.convert import get_product_data, get_purchase_ids_data, get_pro
 
 
 @Result.shield_exception()
-def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedFile]) -> Result[MediaCreateDTO, WriteError]:
+def create_picture(user_id: int, input: PictureCreateDTO, thumbnail: UploadedFile, images: list[UploadedFile]) -> Result[MediaCreateDTO, WriteError]:
     published_at_ret = validate_published_at(input.published_at, timezone.localtime())
     if published_at_ret.is_err:
         return Result.err(published_at_ret.err_value)
 
-    upload_ret = validate_uploads([(i, ImageUpload.PICTURE) for i in images])
+    upload_ret = validate_uploads([(thumbnail, ImageUpload.PICTURE), *[(i, ImageUpload.PICTURE) for i in images]])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -83,7 +83,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
         price = PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min, externals=[])
 
     picture_images = [convert_picture_upload(save_picture_upload(i, channel.ulid)) for i in images]
-    thumbnail = save_picture_thumbnail(picture_images[0].image, channel.ulid) if len(picture_images) > 0 else ""
+    thumbnail_path = save_picture_thumbnail(thumbnail, channel.ulid)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -95,7 +95,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
         ulid="",
         title=input.title,
         content=input.content,
-        thumbnail=thumbnail,
+        thumbnail=thumbnail_path,
         is_commercial=input.is_commercial,
         view_count=0,
         like_count=0,
@@ -344,8 +344,8 @@ def get_picture_me(user_id: int, ulid: str) -> Result[tuple[PictureData, Product
 
 
 @Result.shield_exception()
-def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images: list[UploadedFile]) -> Result[None, WriteError]:
-    upload_ret = validate_uploads([(i, ImageUpload.PICTURE) for i in new_images])
+def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, thumbnail: UploadedFile | None, new_images: list[UploadedFile]) -> Result[None, WriteError]:
+    upload_ret = validate_uploads([(thumbnail, ImageUpload.PICTURE), *[(i, ImageUpload.PICTURE) for i in new_images]])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -440,9 +440,8 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
     for path in input.images:
         images.append(current_images[path] if path != "" else uploaded_images.pop(0))
 
-    is_first_changed = len(obj.images) == 0 or images[0].image != obj.images[0].image
-    thumbnail = save_picture_thumbnail(images[0].image, obj.channel.ulid) if is_first_changed else obj.thumbnail
-    update_data = replace(obj, title=input.title, content=input.content, thumbnail=thumbnail, is_commercial=input.is_commercial, images=images, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
+    thumbnail_path = save_picture_thumbnail(thumbnail, obj.channel.ulid) if thumbnail is not None else obj.thumbnail
+    update_data = replace(obj, title=input.title, content=input.content, thumbnail=thumbnail_path, is_commercial=input.is_commercial, images=images, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -453,7 +452,7 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
-    if thumbnail != obj.thumbnail:
+    if thumbnail_path != obj.thumbnail:
         delete_stored_files([obj.thumbnail], public_storage())
 
     if not obj.is_published and input.is_published:

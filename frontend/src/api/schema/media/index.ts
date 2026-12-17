@@ -344,6 +344,7 @@ export interface PictureCreateIn {
   isLimited: boolean
   isPublished: boolean
   publishedAt: Date
+  thumbnail?: File
   images?: File[]
 }
 
@@ -358,6 +359,7 @@ export interface PictureUpdateIn {
   isPublished: boolean
   publishedAt: Date
   images: string[]
+  thumbnail?: File
   newImages?: File[]
 }
 

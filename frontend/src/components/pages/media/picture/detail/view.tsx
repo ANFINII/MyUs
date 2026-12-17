@@ -35,10 +35,10 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
 
-  const pages = images.length > 0 ? images.map((item) => item.url) : [thumbnail]
+  const pages = [thumbnail, ...images.map((item) => item.url)]
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
   const isDownload = !!product && (isOwner || isPurchased)
-  const labels = images.map((item) => (item.width > 0 ? pictureImageLabel(item) : ''))
+  const labels = ['', ...images.map((item) => (item.width > 0 ? pictureImageLabel(item) : ''))]
   const media = { mediaPath: MediaPath.Picture, ...other }
   const commercialLabel = isCommercial ? t('media.picture.commercialAllowed') : t('media.picture.commercialNotAllowed')
   const saleLabel = t('media.picture.saleLabel', { count: images.length, commercial: commercialLabel })

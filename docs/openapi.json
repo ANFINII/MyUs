@@ -8748,6 +8748,11 @@
                     "title": "Published At",
                     "type": "string"
                   },
+                  "thumbnail": {
+                    "format": "binary",
+                    "title": "Thumbnail",
+                    "type": "string"
+                  },
                   "images": {
                     "items": {
                       "format": "binary",
@@ -8767,6 +8772,7 @@
                   "is_limited",
                   "is_published",
                   "published_at",
+                  "thumbnail",
                   "images"
                 ]
               }
@@ -9244,6 +9250,18 @@
                     },
                     "title": "Images",
                     "type": "array"
+                  },
+                  "thumbnail": {
+                    "anyOf": [
+                      {
+                        "format": "binary",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Thumbnail"
                   },
                   "new_images": {
                     "anyOf": [

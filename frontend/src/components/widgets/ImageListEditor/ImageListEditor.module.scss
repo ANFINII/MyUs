@@ -40,6 +40,10 @@
     overflow: hidden;
     cursor: grab;
 
+    &.cover {
+      cursor: default;
+    }
+
     &.dragging {
       opacity: 0.4;
     }
