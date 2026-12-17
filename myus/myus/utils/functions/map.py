@@ -6,64 +6,6 @@ from ..enum.media import CommentType, CommentTypeNo, MediaType
 from ..enum.payment import CheckoutError, PlanChangeError, PriceCreateError, ProductItemType, ProductType
 
 
-def ai_model(provider: AiProvider) -> str:
-    match provider:
-        case AiProvider.GEMINI:
-            return "gemini-flash-lite-latest"
-        case AiProvider.OPENAI:
-            return "gpt-4o-mini"
-        case AiProvider.CLAUDE:
-            return "claude-opus-5-5"
-        case _:
-            assert_never(provider)
-
-
-def ai_design_mood(mood: AiBlogDesignMood) -> str:
-    match mood:
-        case AiBlogDesignMood.CALM:
-            return "落ち着いた雰囲気。線は実線を中心に、色は薄めにし、蛍光ペンは少なくする"
-        case AiBlogDesignMood.BOLD:
-            return "くっきりした雰囲気。二重線や accent を使い、基調の色を濃く使い、蛍光ペンも付ける"
-        case AiBlogDesignMood.SOFT:
-            return "やさしい雰囲気。点線や破線を使い、とても薄い色を中心にする"
-        case _:
-            assert_never(mood)
-
-
-def ai_design_kind(kind: AiBlogDesignKind) -> str:
-    match kind:
-        case AiBlogDesignKind.LEFT_LINE:
-            return "段落の左の線: p に data-line-place=\"left\" を付ける"
-        case AiBlogDesignKind.HEADING_LINE:
-            return "見出しの下の線: h1〜h5 に data-line-place=\"bottom\" を付ける"
-        case AiBlogDesignKind.MARKER:
-            return "大事な文の蛍光ペン: 段落ごとに大事な 1 文までを mark で囲む"
-        case AiBlogDesignKind.DIVIDER:
-            return "話題の切れ目の区切り線: 話題が変わる所に hr を入れる"
-        case AiBlogDesignKind.QUOTE:
-            return "引用の囲み: 引用に向く段落を blockquote で囲む"
-        case AiBlogDesignKind.TEXT_COLOR:
-            return "文字の色: 見出しなどの文字に span で色を付ける"
-        case _:
-            assert_never(kind)
-
-
-def analytics_compare_metrics(metric: AnalyticsCompareMetric) -> list[AnalyticsMetric]:
-    match metric:
-        case AnalyticsCompareMetric.VIEW:
-            return [AnalyticsMetric.VIEW]
-        case AnalyticsCompareMetric.LIKE:
-            return [AnalyticsMetric.LIKE, AnalyticsMetric.UNLIKE]
-        case AnalyticsCompareMetric.WATCH:
-            return [AnalyticsMetric.WATCH]
-        case _:
-            assert_never(metric)
-
-
-def comment_type_no_map(type_name: CommentType) -> CommentTypeNo:
-    return CommentTypeNo[type_name.name]
-
-
 def locale_path(locale: Locale) -> str:
     match locale:
         case Locale.JA | Locale.ZH | Locale.KO:
@@ -96,20 +38,31 @@ def country_currency(country: Country) -> Currency:
     return Currency.JPY
 
 
-def media_type_ogp(media_type: MediaType) -> str:
-    match media_type:
-        case MediaType.VIDEO:
-            return "video.other"
-        case MediaType.AUDIO:
-            return "music.song"
-        case MediaType.BLOG:
-            return "article"
-        case MediaType.COMIC:
-            return "book"
-        case MediaType.PICTURE | MediaType.CHAT:
-            return "website"
+def prefecture_region(country: Country, prefecture: str) -> Region | None:
+    if country != Country.JP:
+        return Region.OVERSEAS
+
+    match prefecture:
+        case "北海道" | "青森県" | "岩手県" | "宮城県" | "秋田県" | "山形県" | "福島県":
+            return Region.TOHOKU
+        case "茨城県" | "栃木県" | "群馬県" | "埼玉県" | "千葉県" | "東京都" | "神奈川県":
+            return Region.KANTO
+        case "新潟県" | "富山県" | "石川県" | "福井県" | "山梨県" | "長野県" | "岐阜県" | "静岡県" | "愛知県":
+            return Region.CHUBU
+        case "三重県" | "滋賀県" | "京都府" | "大阪府" | "兵庫県" | "奈良県" | "和歌山県":
+            return Region.KINKI
+        case "鳥取県" | "島根県" | "岡山県" | "広島県" | "山口県":
+            return Region.CHUGOKU
+        case "徳島県" | "香川県" | "愛媛県" | "高知県":
+            return Region.SHIKOKU
+        case "福岡県" | "佐賀県" | "長崎県" | "熊本県" | "大分県" | "宮崎県" | "鹿児島県" | "沖縄県":
+            return Region.KYUSHU
         case _:
-            assert_never(media_type)
+            return None
+
+
+def comment_type_no_map(type_name: CommentType) -> CommentTypeNo:
+    return CommentTypeNo[type_name.name]
 
 
 def media_type_schema(media_type: MediaType) -> str:
@@ -144,6 +97,22 @@ def path_media_type(path: str) -> MediaType | None:
             return MediaType.CHAT
         case _:
             return None
+
+
+def media_type_ogp(media_type: MediaType) -> str:
+    match media_type:
+        case MediaType.VIDEO:
+            return "video.other"
+        case MediaType.AUDIO:
+            return "music.song"
+        case MediaType.BLOG:
+            return "article"
+        case MediaType.COMIC:
+            return "book"
+        case MediaType.PICTURE | MediaType.CHAT:
+            return "website"
+        case _:
+            assert_never(media_type)
 
 
 def product_media_type(product_type: ProductType) -> MediaType | None:
@@ -206,24 +175,55 @@ def price_create_plan_change_error(error: PriceCreateError) -> PlanChangeError:
             assert_never(error)
 
 
-def prefecture_region(country: Country, prefecture: str) -> Region | None:
-    if country != Country.JP:
-        return Region.OVERSEAS
-
-    match prefecture:
-        case "北海道" | "青森県" | "岩手県" | "宮城県" | "秋田県" | "山形県" | "福島県":
-            return Region.TOHOKU
-        case "茨城県" | "栃木県" | "群馬県" | "埼玉県" | "千葉県" | "東京都" | "神奈川県":
-            return Region.KANTO
-        case "新潟県" | "富山県" | "石川県" | "福井県" | "山梨県" | "長野県" | "岐阜県" | "静岡県" | "愛知県":
-            return Region.CHUBU
-        case "三重県" | "滋賀県" | "京都府" | "大阪府" | "兵庫県" | "奈良県" | "和歌山県":
-            return Region.KINKI
-        case "鳥取県" | "島根県" | "岡山県" | "広島県" | "山口県":
-            return Region.CHUGOKU
-        case "徳島県" | "香川県" | "愛媛県" | "高知県":
-            return Region.SHIKOKU
-        case "福岡県" | "佐賀県" | "長崎県" | "熊本県" | "大分県" | "宮崎県" | "鹿児島県" | "沖縄県":
-            return Region.KYUSHU
+def ai_model(provider: AiProvider) -> str:
+    match provider:
+        case AiProvider.GEMINI:
+            return "gemini-flash-lite-latest"
+        case AiProvider.OPENAI:
+            return "gpt-4o-mini"
+        case AiProvider.CLAUDE:
+            return "claude-opus-5-5"
         case _:
-            return None
+            assert_never(provider)
+
+
+def ai_design_mood(mood: AiBlogDesignMood) -> str:
+    match mood:
+        case AiBlogDesignMood.CALM:
+            return "落ち着いた雰囲気。線は実線を中心に、色は薄めにし、蛍光ペンは少なくする"
+        case AiBlogDesignMood.BOLD:
+            return "くっきりした雰囲気。二重線や accent を使い、基調の色を濃く使い、蛍光ペンも付ける"
+        case AiBlogDesignMood.SOFT:
+            return "やさしい雰囲気。点線や破線を使い、とても薄い色を中心にする"
+        case _:
+            assert_never(mood)
+
+
+def ai_design_kind(kind: AiBlogDesignKind) -> str:
+    match kind:
+        case AiBlogDesignKind.LEFT_LINE:
+            return "段落の左の線: p に data-line-place=\"left\" を付ける"
+        case AiBlogDesignKind.HEADING_LINE:
+            return "見出しの下の線: h1〜h5 に data-line-place=\"bottom\" を付ける"
+        case AiBlogDesignKind.MARKER:
+            return "大事な文の蛍光ペン: 段落ごとに大事な 1 文までを mark で囲む"
+        case AiBlogDesignKind.DIVIDER:
+            return "話題の切れ目の区切り線: 話題が変わる所に hr を入れる"
+        case AiBlogDesignKind.QUOTE:
+            return "引用の囲み: 引用に向く段落を blockquote で囲む"
+        case AiBlogDesignKind.TEXT_COLOR:
+            return "文字の色: 見出しなどの文字に span で色を付ける"
+        case _:
+            assert_never(kind)
+
+
+def analytics_compare_metrics(metric: AnalyticsCompareMetric) -> list[AnalyticsMetric]:
+    match metric:
+        case AnalyticsCompareMetric.VIEW:
+            return [AnalyticsMetric.VIEW]
+        case AnalyticsCompareMetric.LIKE:
+            return [AnalyticsMetric.LIKE, AnalyticsMetric.UNLIKE]
+        case AnalyticsCompareMetric.WATCH:
+            return [AnalyticsMetric.WATCH]
+        case _:
+            assert_never(metric)
