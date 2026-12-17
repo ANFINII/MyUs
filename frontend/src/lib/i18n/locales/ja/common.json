@@ -488,10 +488,8 @@
       "deleteRow": "行を消す"
     },
     "hires": {
-      "title": "ハイレゾの販売",
       "file": "ハイレゾ音源（FLAC）",
-      "fileHint": "24bit・48kHz〜192kHz の FLAC を選べます",
-      "stop": "販売をやめる"
+      "fileHint": "24bit・48kHz〜192kHz の FLAC を選べます"
     },
     "header": {
       "selected": "{{count}}件選択",

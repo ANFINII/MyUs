@@ -160,8 +160,6 @@ BE の router と FE の `api/internal` の関数の対応。
 | `update` | PUT | `/api/media/audio/{ulid}` | `putAudio`（media/update.ts） |
 | `delete` | DELETE | `/api/media/audio` | `deleteAudios`（media/delete.ts） |
 | `get_hires` | GET | `/api/media/audio/{ulid}/hires` | `getHires`（media/common.ts） |
-| `update_hires` | PUT | `/api/media/audio/{ulid}/hires` | `putHires`（media/update.ts） |
-| `delete_hires` | DELETE | `/api/media/audio/{ulid}/hires` | `deleteHires`（media/delete.ts） |
 
 ## BlogAPI
 

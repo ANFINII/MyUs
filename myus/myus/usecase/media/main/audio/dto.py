@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from myus.domain.media.audio.data import HiresData
 from myus.domain.product.data import ProductData
+from myus.utils.enum.payment import SaleStatus
 from ...dto import MediaDetailDTO
 from ...interaction.comment.dto import CommentDTO
 
@@ -13,6 +14,7 @@ class AudioCreateDTO:
     title: str
     content: str
     lyric: str
+    price: int
     is_limited: bool
     is_published: bool
     published_at: datetime
@@ -24,6 +26,8 @@ class AudioUpdateDTO:
     title: str
     content: str
     lyric: str
+    price: int
+    sale_status: SaleStatus
     is_limited: bool
     is_published: bool
     published_at: datetime

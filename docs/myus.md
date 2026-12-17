@@ -221,7 +221,7 @@
 
 ##### ハイレゾ音源の販売
 
-- 再生用のオーディオとは別に、販売用の FLAC を編集画面で上げると、その楽曲が有料の販売データ `Hires` になる
+- 再生用のオーディオとは別に、販売用の FLAC を作成・編集画面で上げると、その楽曲が有料の販売データ `Hires` になる
 - 音質は 24bit で、サンプリングレートは 48kHz〜192kHz。アップロードのときに ffprobe で読んで保存し、決まりは `domain/media/audio/validation.py` の `validate_hires` が保存の前に確かめる
 - ハイレゾ音源はオーディオの集約の中に置く。`AudioData.hires: HiresData | None`。オーディオの Repository が一緒に取り、`bulk_save` でハイレゾ音源の作成・更新・削除まで行う。`hires` を `None` にして保存すると、ハイレゾ音源の行も消える
 - 長さが1時間以上のハイレゾ音源を投稿できるのは `Plan.is_long_hires` が真のプランだけ。アップロードのときに ffprobe で長さを読み、`HIRES_LONG_SECONDS` 以上でプランが足りなければ `error.hiresLongPlanRequired` にする。長さは保存しない。プランを下げても、上げてあるハイレゾ音源はそのまま売れる
@@ -229,7 +229,8 @@
 - ファイルは変換せずに、公開しない置き場 `STORAGES["private"]` に置く。開発は `myus/private`、本番は別の S3 のバケット
 - 詳細 `GET /media/audio/{ulid}` は、`hires` にサンプリングレートとビット深度を返し、売っていなければ null。ファイルの場所は返さない
 - ダウンロード `GET /media/audio/{ulid}/hires`・`get_hires_url`：投稿者と購入した人にだけ、5分 `PRIVATE_URL_EXPIRE` だけ使える URL を返す。購入していなければ `error.hiresNotPurchased`
-- 編集画面の「ハイレゾ音源の販売」`pages/manage/audio/HiresSale`：FLAC の先頭の STREAMINFO を読んで、24bit・48kHz〜192kHz かと値段の範囲を確かめてから送る。`utils/functions/media/audio.ts` の `flacHires`・`hiresError`。この送信だけタイムアウトを30分 `LARGE_UPLOAD_TIMEOUT_MS` にする。販売中は切り替えを入れたまま固定し、止めるのは「販売をやめる」のボタンにする。プランが足りないときや口座が無いときは切り替えを押せなくし、案内 `widgets/PlanHint` を出す
+- 作成・編集画面は、ほかの有料のメディアと同じ `widgets/SaleInput` の中に FLAC の入力 `pages/manage/audio/HiresFile` を置く。作成・更新の API `POST /media/audio`・`PUT /media/audio/{ulid}` に、`price` と `hires`（編集は `sale_status` も）を一緒に送る。作成は `price` が 1 以上のとき、`hires` が必須で `Product` を作る。編集で `sale_status` を `Free` にすると、ハイレゾ音源の行と `Product` を消す。購入した人がいるときは `error.saleStopPurchased`
+- FE は FLAC の先頭の STREAMINFO を読んで、24bit・48kHz〜192kHz かと値段の範囲を確かめてから送る。`utils/functions/media/audio.ts` の `flacHires`・`hiresError`。送信のタイムアウトは30分 `LARGE_UPLOAD_TIMEOUT_MS`。プランが足りないときや口座が無いときは切り替えを押せなくし、案内 `widgets/PlanHint` を出す
 - 詳細画面：投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。ブログの有料部分と同じ部品
 - 本番は S3 の署名付き URL。開発は `config/storages.py` の `SignedFileSystemStorage` が署名付きの URL `/private/{token}` を作り、DEBUG のときだけの `serve_private` が署名と期限を確かめて渡す
 

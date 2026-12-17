@@ -10,7 +10,7 @@ export const postVideo = async (request: VideoCreateIn): Promise<ApiOut<MediaCre
 }
 
 export const postAudio = async (request: AudioCreateIn): Promise<ApiOut<MediaCreateOut>> => {
-  return await apiOut(apiClient('form').post(apiAudios, camelSnake(request)))
+  return await apiOut(apiClient('form', LARGE_UPLOAD_TIMEOUT_MS).post(apiAudios, camelSnake(request)))
 }
 
 export const postBlog = async (request: BlogCreateIn): Promise<ApiOut<MediaCreateOut>> => {

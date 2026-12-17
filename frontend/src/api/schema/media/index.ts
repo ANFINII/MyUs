@@ -74,20 +74,19 @@ export interface VideoDetailsOut {
 
 export interface AudioCreateIn extends MediaCreateIn {
   lyric: string
+  price: number
+  hires?: File
   thumbnail?: File
   audio?: File
 }
 
 export interface AudioUpdateIn extends MediaUpdateIn {
   lyric: string
-  thumbnail?: File
-  audio?: File
-}
-
-export interface HiresIn {
   price: number
   saleStatus: SaleStatus
   hires?: File
+  thumbnail?: File
+  audio?: File
 }
 
 export interface HiresUrlOut {

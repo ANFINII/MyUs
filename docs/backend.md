@@ -40,7 +40,7 @@
 | 作る | `create` | POST | `create_view`・`create_poll_vote` |
 | 一覧を読む | `list` | GET | `list_me`・`list_child` |
 | 1件を読む | `get` | GET | `get_me`・`get_hires` |
-| 書き換える | `update` | PUT | `update_hires` |
+| 書き換える | `update` | PUT | `update_subscription` |
 | 消す | `delete` | DELETE | `delete_notification` |
 | 作る・書き換える・消すが今の状態で決まる | `save` | POST | `save_follow`・`save_reaction` |
 
@@ -322,8 +322,8 @@ if len(errors) > 0:
 
 | ルール | 境の値 | プランの項目 | 確かめる所 |
 |---|---|---|---|
-| 1時間以上のハイレゾ | `domain/media/audio/validation.py` の `HIRES_LONG_SECONDS` | `Plan.is_long_hires` | `usecase/media/main/audio/core.py` の `update_hires` |
-| `standard_price_max` より高い値段。ブログ・画像・有料チャット | `domain/product/validation.py` の `standard_price_max` | `Plan.is_high_price` | blog の `create_blog`・`update_blog`、picture の `update_picture`、chat の `update_chat` |
+| 1時間以上のハイレゾ | `domain/media/audio/validation.py` の `HIRES_LONG_SECONDS` | `Plan.is_long_hires` | `usecase/media/main/audio/convert.py` の `create_hires_data` |
+| `standard_price_max` より高い値段。ブログ・画像・有料チャット | `domain/product/validation.py` の `standard_price_max` | `Plan.is_high_price` | blog の `create_blog`・`update_blog`、picture の `create_picture`・`update_picture`、chat の `create_chat`・`update_chat` |
 
 ### テーブルの集約の見本
 

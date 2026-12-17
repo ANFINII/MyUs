@@ -14,6 +14,7 @@ class AudioCreateIn(BaseModel):
     title: Title
     content: str
     lyric: str
+    price: int
     is_limited: bool
     is_published: bool
     published_at: datetime
@@ -24,14 +25,11 @@ class AudioUpdateIn(BaseModel):
     title: Title
     content: str
     lyric: str
+    price: int
+    sale_status: SaleStatus
     is_limited: bool
     is_published: bool
     published_at: datetime
-
-
-class HiresIn(BaseModel):
-    price: int
-    sale_status: SaleStatus
 
 
 class HiresUrlOut(BaseModel):
