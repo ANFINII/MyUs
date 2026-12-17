@@ -1,4 +1,4 @@
-import { KeyboardEvent, SyntheticEvent, useCallback, useRef, useState } from 'react'
+import { KeyboardEvent, SyntheticEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   AirPlayButton,
@@ -84,18 +84,15 @@ export default function VideoSkin(props: Props): React.JSX.Element {
     onTheater?.()
   }
 
-  const handleContainer = useCallback(
-    (el: HTMLDivElement | null) => {
-      if (!el || isAdvertise) return
-      el.focus({ preventScroll: true })
-      return () => {
-        const media = mediaRef.current
-        if (!media || media.paused || media.ended) return close()
-        open({ ulid, src, time: media.currentTime })
-      }
-    },
-    [isAdvertise, ulid, src, open, close],
-  )
+  const handleContainer = (el: HTMLDivElement | null) => {
+    if (!el || isAdvertise) return
+    el.focus({ preventScroll: true })
+    return () => {
+      const media = mediaRef.current
+      if (!media || media.paused || media.ended) return close()
+      open({ ulid, src, time: media.currentTime })
+    }
+  }
 
   const handleLoadedMetadata = (e: SyntheticEvent<HTMLVideoElement>) => {
     const media = e.currentTarget

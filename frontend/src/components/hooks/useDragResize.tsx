@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, MouseEvent } from 'react'
+import { useEffect, useRef, MouseEvent } from 'react'
 
 interface OutProps {
   handleDrag: (e: MouseEvent, onMove: (clientX: number) => void) => void
@@ -11,7 +11,7 @@ export function useDragResize(): OutProps {
     return () => cleanupRef.current?.()
   }, [])
 
-  const handleDrag = useCallback((e: MouseEvent, onMove: (clientX: number) => void): void => {
+  const handleDrag = (e: MouseEvent, onMove: (clientX: number) => void): void => {
     e.preventDefault()
     cleanupRef.current?.()
     const cursorStyle = document.createElement('style')
@@ -36,7 +36,7 @@ export function useDragResize(): OutProps {
     document.addEventListener('mousemove', handleMouseMove)
     document.addEventListener('mouseup', handleMouseUp)
     cleanupRef.current = handleMouseUp
-  }, [])
+  }
 
   return { handleDrag }
 }

@@ -1,4 +1,4 @@
-import { useMemo, MouseEvent } from 'react'
+import { MouseEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getLocale } from 'lib/i18n'
 import { messageLinksQuery } from 'lib/query/options'
@@ -16,9 +16,9 @@ interface OutProps {
 
 export function useMessageLinks(html: string): OutProps {
   const router = useRouter()
-  const hrefs = useMemo(() => messageLinkHrefs(html), [html])
-  const mediaLinks = useMemo(() => mediaLinkItemsOf(html), [html])
-  const externalLinks = useMemo(() => externalLinkItemsOf(html), [html])
+  const hrefs = messageLinkHrefs(html)
+  const mediaLinks = mediaLinkItemsOf(html)
+  const externalLinks = externalLinkItemsOf(html)
   const linkQuery = useQuery(messageLinksQuery(hrefs.map(messageLinkUlid)))
 
   const links = hrefs.flatMap((href) => {

@@ -1,4 +1,4 @@
-import { ChangeEvent, KeyboardEvent, useCallback, useState } from 'react'
+import { ChangeEvent, KeyboardEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AiProvider } from 'utils/constants/enum'
 import { MESSAGE_LINK_MAX, messageLinkUlid } from 'utils/functions/media/chat'
@@ -33,7 +33,7 @@ export default function AiAsk(props: Props): React.JSX.Element {
   const isDisabled = isAsking || question.trim() === ''
   const handleLinkRemove = (href: string) => setHrefs(hrefs.filter((h) => h !== href))
 
-  const handleSpeechResult = useCallback((transcript: string) => setQuestion((q) => (q + transcript).slice(0, QUESTION_LIMIT)), [])
+  const handleSpeechResult = (transcript: string) => setQuestion((q) => (q + transcript).slice(0, QUESTION_LIMIT))
 
   const handleQuestion = (e: ChangeEvent<HTMLTextAreaElement>) => {
     const found = (e.target.value.match(URL_PATTERN) ?? []).filter((url) => messageLinkUlid(url))

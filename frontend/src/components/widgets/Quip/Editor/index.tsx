@@ -1,4 +1,3 @@
-import { useCallback } from 'react'
 import Placeholder from '@tiptap/extension-placeholder'
 import { EditorView } from '@tiptap/pm/view'
 import { Editor, EditorContent, useEditor } from '@tiptap/react'
@@ -68,33 +67,30 @@ interface Props {
 export default function QuipEditor(props: Props): React.JSX.Element {
   const { label, value, placeholder, className, onChange } = props
 
-  const handleUpdate = useCallback(
-    ({ editor }: { editor: Editor }) => {
-      const { state } = editor
-      const linkCard = state.schema.nodes.linkCard
-      if (!linkCard) return
-      const tr = state.tr
-      let count = 0
-      state.doc.descendants((node) => {
-        if (node.type.name === 'linkCard') count += 1
-      })
-      state.doc.descendants((node, pos) => {
-        if (!node.isText || !node.text) return
-        for (const m of node.text.matchAll(URL_PATTERN)) {
-          if (!isCardHref(m[0]) || count >= MEDIA_LINK_MAX) continue
-          if (linkKind(m[0]) === 'external' && !/\s/.test(node.text[m.index + m[0].length] ?? '')) continue
-          const from = tr.mapping.map(pos + m.index)
-          tr.replaceWith(from, from + m[0].length, linkCard.create({ href: m[0] }))
-          count += 1
-        }
-      })
-      if (tr.docChanged) editor.view.dispatch(tr)
-      onChange(editorText(editor))
-    },
-    [onChange],
-  )
+  const handleUpdate = ({ editor }: { editor: Editor }) => {
+    const { state } = editor
+    const linkCard = state.schema.nodes.linkCard
+    if (!linkCard) return
+    const tr = state.tr
+    let count = 0
+    state.doc.descendants((node) => {
+      if (node.type.name === 'linkCard') count += 1
+    })
+    state.doc.descendants((node, pos) => {
+      if (!node.isText || !node.text) return
+      for (const m of node.text.matchAll(URL_PATTERN)) {
+        if (!isCardHref(m[0]) || count >= MEDIA_LINK_MAX) continue
+        if (linkKind(m[0]) === 'external' && !/\s/.test(node.text[m.index + m[0].length] ?? '')) continue
+        const from = tr.mapping.map(pos + m.index)
+        tr.replaceWith(from, from + m[0].length, linkCard.create({ href: m[0] }))
+        count += 1
+      }
+    })
+    if (tr.docChanged) editor.view.dispatch(tr)
+    onChange(editorText(editor))
+  }
 
-  const handlePaste = useCallback((view: EditorView, event: ClipboardEvent) => {
+  const handlePaste = (view: EditorView, event: ClipboardEvent) => {
     const text = event.clipboardData?.getData('text/plain').trim() ?? ''
     const linkCard = view.state.schema.nodes.linkCard
     if (!isCardHref(text) || !linkCard) return false
@@ -105,7 +101,7 @@ export default function QuipEditor(props: Props): React.JSX.Element {
     if (count >= MEDIA_LINK_MAX) return false
     view.dispatch(view.state.tr.replaceSelectionWith(linkCard.create({ href: text })))
     return true
-  }, [])
+  }
 
   const editor = useEditor({
     extensions: [...baseExtensions, Placeholder.configure({ placeholder, showOnlyWhenEditable: false })],
