@@ -185,6 +185,52 @@ const [video, setVideo] = useState<File>()
 const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', content: '' })
 ```
 
+## ハンドラー
+
+- `useState` の下に、JSX で使う順に並べる。関連するもの（`handleEndsOn` と `handleEndsOnClear` など）は隣に置く
+- 1行のハンドラーを先に続けて並べ、複数行のハンドラーはその下に置く。複数行のものが1行のものの間に入らないようにする
+- `router.push` を呼ぶ1行のハンドラー（`handleBack`・`handleRouter` など）は、1行のハンドラーの一番上に置く
+
+```typescript
+const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
+const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
+
+const handleSale = () => {
+  const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0 } : { saleStatus: SaleStatus.OnSale }
+  setValues({ ...values, ...sale })
+  setIsSale(!isSale)
+}
+
+const handleForm = async () => {
+  ...
+}
+```
+
+## JSX を入れる変数
+
+- 複数の所で使うものと、複数行の大きなもので変数のほうが読みやすいものは、変数に入れてよい
+- 変数は最後の `return` の直前に置く。早い `return` でも使うものは、その `return` の前に置く
+- 1回しか使わない小さなものは、変数にせず JSX に直接入れてよい
+- 同じ props に渡すものは書き方をそろえる。`Main` の `button` は `const button` に入れ、`button={button}` で渡す。`AnalyticsSection` の `head` は直接入れる
+
+```typescript
+const button = <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+
+if (!isPlan || !data) {
+  return (
+    <Main title="Analytics" button={button}>
+      <PlanHint text={t('error.analyticsPlanRequired')} />
+    </Main>
+  )
+}
+
+return (
+  <Main title="Analytics" button={button}>
+    ...
+  </Main>
+)
+```
+
 ## 非同期処理
 
 - 結果は `const ret = await xxx()` で受け、`if (ret.isErr())` で失敗を先に扱う

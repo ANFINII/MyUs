@@ -56,24 +56,19 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const isPublishedAtEdit = toDate(publishedAt) > toDate()
 
   const handleBack = () => router.push('/manage/chat')
+  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
+  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleThumbnail = (file: File) => setValues({ ...values, thumbnail: file })
   const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
   const handleEndsOnClear = () => setValues({ ...values, endsOn: undefined })
-  const handleSale = () => {
-    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, saleEndsOn: undefined } : { saleStatus: SaleStatus.OnSale }
-    setValues({ ...values, ...sale })
-    setIsSale(!isSale)
-  }
-  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
+  const handleThumbnail = (file: File) => setValues({ ...values, thumbnail: file })
   const handlePrice = (price: number) => setValues({ ...values, price })
+  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
   const handleSaleEndsOn = (saleEndsOn: Date) => setValues({ ...values, saleEndsOn })
   const handleSaleEndsOnClear = () => setValues({ ...values, saleEndsOn: undefined })
-  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
-  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
 
   const handleForm = async () => {
     const { categoryUlid, title, content } = values
@@ -91,6 +86,12 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
       return
     }
     handleToast(Fetch.Save, false)
+  }
+
+  const handleSale = () => {
+    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, saleEndsOn: undefined } : { saleStatus: SaleStatus.OnSale }
+    setValues({ ...values, ...sale })
+    setIsSale(!isSale)
   }
 
   const button = (

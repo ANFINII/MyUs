@@ -45,16 +45,19 @@ export function useScrollbar(): void {
         const start = axis === 'y' ? e.clientY : e.clientX
         const length = axis === 'y' ? thumb.offsetHeight : thumb.offsetWidth
         const ratio = (size - view) / ((tracks.get(thumb) ?? view) - length)
+
         const handleMove = (ev: PointerEvent) => {
           const next = pos + ((axis === 'y' ? ev.clientY : ev.clientX) - start) * ratio
           if (axis === 'y') element.scrollTop = next
           else element.scrollLeft = next
         }
+
         const handleUp = () => {
           dragging.delete(element)
           thumb.removeEventListener('pointermove', handleMove)
           scheduleHide(element)
         }
+
         thumb.addEventListener('pointermove', handleMove)
         thumb.addEventListener('pointerup', handleUp, { once: true })
         thumb.addEventListener('pointercancel', handleUp, { once: true })

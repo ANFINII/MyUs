@@ -80,6 +80,7 @@ export default function Userpage(props: Props): React.JSX.Element {
   const formattedDate = toDate(joinedAt).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long', day: 'numeric' })
   const selectedChannel = userChannels.find((c) => c.ulid === channelUlid)
   const isSubscribe = !!selectedChannel && subscribeChannelUlids.includes(selectedChannel.ulid)
+
   const seriesGroups = Object.values(MediaType)
     .map((mediaType) => ({ mediaType, items: series.filter((s) => s.mediaType === mediaType) }))
     .filter((group) => group.items.length > 0)

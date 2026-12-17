@@ -48,15 +48,14 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
   const prefectureOptions = prefectures.map((p) => ({ label: t(`prefecture.${p.key}`), value: p.value }))
   const avatarUrl = avatarPreview ?? profile.avatar
   const handleBack = () => router.push('/setting/profile')
+  const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handleBirthday = (date: Date) => setValues({ ...values, ...birthdayParts(date) })
+  const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
 
   const handleAvatar = (file: File) => {
     setAvatarFile(file)
     setAvatarPreview(previewUrl(file, avatarPreview))
   }
-
-  const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleBirthday = (date: Date) => setValues({ ...values, ...birthdayParts(date) })
 
   const handleAutoAddress = async () => {
     const ret = await getAddress(values.postalCode)

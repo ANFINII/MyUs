@@ -11,6 +11,7 @@ export function useFullscreenLandscape(): void {
         orientation.unlock?.()
       }
     }
+
     document.addEventListener('fullscreenchange', handleChange)
     return () => document.removeEventListener('fullscreenchange', handleChange)
   }, [])

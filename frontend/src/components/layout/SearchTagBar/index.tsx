@@ -28,6 +28,7 @@ export default function SearchTagBar(): React.JSX.Element {
       const sortedData = data.sort((a: SearchTagOut, b: SearchTagOut) => a.sequence - b.sequence)
       setSearchTags(sortedData)
     }
+
     if (user.isActive) fetchSearchTag()
   }, [user])
 

@@ -46,6 +46,7 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push(`/manage/analytics?period=${period}`)
   const handlePeriod = (value: AnalyticsPeriod) => router.push({ pathname: router.pathname, query: { ...router.query, period: value } })
+
   const handleToc = (key: TocKey) => {
     setTocKey(key)
     document.getElementById(`analytics-${key}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -62,10 +63,12 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
   }
 
   const totals: Record<string, number> = { view: data.viewCount, like: data.likeCount }
+
   const [viewCard, ...reactionCards] = countCards(data.series).map((card) => {
     const total = totals[card.key]
     return total === undefined ? card : { ...card, sub: t('manage.analytics.total', { count: formatCount(total) }) }
   })
+
   const cards = [...reachCards(data.series, data.sources), viewCard!, ...(isWatch ? watchCards(data.series) : []), ...reactionCards]
 
   const tocItems: AnalyticsTocItem<TocKey>[] = [

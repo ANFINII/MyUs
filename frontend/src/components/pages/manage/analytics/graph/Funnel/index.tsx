@@ -19,12 +19,14 @@ export default function AnalyticsFunnel(props: Props): React.JSX.Element {
   const { formatCount } = useAnalytics()
 
   const total = (metric: AnalyticsMetric) => (series.find((s) => s.metric === metric)?.counts ?? []).reduce((sum, value) => sum + value, 0)
+
   const steps = [
     { label: t('manage.analytics.impression'), value: total(AnalyticsMetric.Impression) },
     { label: t('manage.table.view'), value: total(AnalyticsMetric.View) },
     { label: t('manage.table.like'), value: total(AnalyticsMetric.Like) },
     { label: t('manage.analytics.subscribed'), value: total(AnalyticsMetric.Subscribe) },
   ]
+
   const first = steps[0]?.value ?? 0
   const title = t('manage.analytics.funnel')
 

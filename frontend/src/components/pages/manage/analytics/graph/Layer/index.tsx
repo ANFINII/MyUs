@@ -27,6 +27,7 @@ export default function AnalyticsLayer(props: Props): React.JSX.Element {
   const { formatCount } = useAnalytics()
 
   const sum = (values: number[]) => values.reduce((a, b) => a + b, 0)
+
   const rows = [
     { label: t('manage.analytics.currentPeriod'), values: layers },
     { label: t('manage.analytics.previousPeriod'), values: previousLayers },

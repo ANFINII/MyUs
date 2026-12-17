@@ -31,6 +31,7 @@ export default function AnalyticsRange(props: Props): React.JSX.Element {
   const today = dateLocal(now)
   const days = Math.round((toDate(to).getTime() - toDate(from).getTime()) / DAY_MS) + 1
   const isValid = from !== '' && to !== '' && from <= to && to <= today && days <= RANGE_MAX_DAYS
+
   const presets = [
     { key: 'yesterday', label: t('manage.analytics.yesterday'), from: dateLocal(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)), to: dateLocal(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)) },
     { key: 'thisMonth', label: t('manage.analytics.thisMonth'), from: dateLocal(new Date(now.getFullYear(), now.getMonth(), 1)), to: today },
@@ -40,12 +41,13 @@ export default function AnalyticsRange(props: Props): React.JSX.Element {
   const handleOpen = () => setIsOpen(!isOpen)
   const handleFrom = (date: Date) => setFrom(dateLocal(date))
   const handleTo = (date: Date) => setTo(dateLocal(date))
+  const handleApply = () => onApply(from, to)
+
   const handlePreset = (presetFrom: string, presetTo: string) => () => {
     setFrom(presetFrom)
     setTo(presetTo)
     onApply(presetFrom, presetTo)
   }
-  const handleApply = () => onApply(from, to)
 
   return (
     <div className={style.range}>

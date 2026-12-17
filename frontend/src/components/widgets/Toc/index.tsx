@@ -20,10 +20,12 @@ export default function Toc(props: Props): React.JSX.Element {
   const scrollRef = useRef<HTMLDivElement>(null)
 
   const topLevel = Math.min(...headings.map((heading) => heading.level))
+
   const activeIndex = Math.max(
     headings.findIndex((heading) => heading.id === activeId),
     0,
   )
+
   const progress = ((activeIndex + 1) / headings.length) * 100
 
   const followActive = (id: string) => {

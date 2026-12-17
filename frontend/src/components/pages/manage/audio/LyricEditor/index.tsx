@@ -73,6 +73,7 @@ export default function LyricEditor(props: Props): React.JSX.Element {
     e.preventDefault()
     e.currentTarget.blur()
   }
+
   const handleText = (index: number, text: string) => setRows(rows.map((row, i) => (i === index ? { ...row, text } : row)))
 
   const handleAddRow = (index: number) => {

@@ -53,18 +53,14 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
 
   const handleBack = () => router.push('/manage/picture')
+  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
+  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleSale = () => {
-    if (isSale) setValues({ ...values, price: 0, isCommercial: false })
-    setIsSale(!isSale)
-  }
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
-  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
-  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
 
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content } = values
@@ -83,6 +79,11 @@ export default function PictureCreate(props: Props): React.JSX.Element {
       return
     }
     router.push({ pathname: '/manage/picture', query: { channel: channelUlid } })
+  }
+
+  const handleSale = () => {
+    if (isSale) setValues({ ...values, price: 0, isCommercial: false })
+    setIsSale(!isSale)
   }
 
   const button = (

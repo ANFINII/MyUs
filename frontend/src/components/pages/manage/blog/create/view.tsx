@@ -57,25 +57,16 @@ export default function BlogCreate(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/manage/blog')
   const handleModal = () => setIsModal(!isModal)
+  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
+  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
+  const handlePromotion = () => setValues({ ...values, isPromotion: !values.isPromotion })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleFile = (file: File) => setValues({ ...values, thumbnail: file })
-  const handlePromotion = () => setValues({ ...values, isPromotion: !values.isPromotion })
-  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
-  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
-  const handleSale = () => {
-    if (isSale) setValues({ ...values, paidText: '', price: 0 })
-    setIsSale(!isSale)
-  }
-  const handlePaidText = (html: string) => setValues({ ...values, paidText: normalizeRichtext(html) })
   const handlePrice = (price: number) => setValues({ ...values, price })
-
-  const handleRichtext = (html: string) => {
-    const richtext = normalizeRichtext(html)
-    setValues({ ...values, richtext })
-  }
+  const handlePaidText = (html: string) => setValues({ ...values, paidText: normalizeRichtext(html) })
 
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content, richtext, thumbnail } = values
@@ -93,6 +84,16 @@ export default function BlogCreate(props: Props): React.JSX.Element {
       return
     }
     router.push({ pathname: '/manage/blog', query: { channel: channelUlid } })
+  }
+
+  const handleRichtext = (html: string) => {
+    const richtext = normalizeRichtext(html)
+    setValues({ ...values, richtext })
+  }
+
+  const handleSale = () => {
+    if (isSale) setValues({ ...values, paidText: '', price: 0 })
+    setIsSale(!isSale)
   }
 
   const button = (

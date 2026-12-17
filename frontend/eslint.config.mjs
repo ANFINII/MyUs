@@ -87,6 +87,7 @@ export default [
       'object-curly-spacing': ['error', 'always'], // オブジェクトの中括弧内にスペースを強制
       'object-curly-newline': ['error', { 'consistent': true }], // オブジェクトの括弧内での改行を一貫性を持たせる
       'eol-last': ['error', 'always'], // ファイル末尾に空行を強制
+      'padding-line-between-statements': ['error', { blankLine: 'always', prev: '*', next: 'multiline-const' }, { blankLine: 'always', prev: 'multiline-const', next: '*' }], // 複数行の const の前後に空行を強制
       'react/jsx-uses-react': 'off', // Reactのimportが不要
       'react/no-multi-comp': ['error', { ignoreStateless: false }],
       'react/react-in-jsx-scope': 'off', // Reactのimportが不要

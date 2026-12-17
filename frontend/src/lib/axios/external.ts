@@ -7,6 +7,7 @@ const axiosInstance = (baseURL: string, contentType: string) => {
     headers: { 'Content-Type': contentType },
     timeout: 5000,
   })
+
   axiosInterceptor(client)
   return client
 }

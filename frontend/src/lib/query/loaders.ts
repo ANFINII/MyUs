@@ -177,19 +177,23 @@ export const userpageLoader = ({ queryClient, params, search }: PageLoad<{ ulid:
   const query = searchParams(search)
   postUserpageView(params.ulid)
   const userpage = queryClient.query(userpageQuery(params.ulid))
+
   const media = userpage
     .then((data) => {
       const channelUlid = selectChannelUlid(data.channels, search.channel)
       return channelUlid ? queryClient.query(userpageMediaQuery(params.ulid, channelUlid, query)) : undefined
     })
     .catch(noop)
+
   const quips = queryClient.query(userpageQuipsQuery(params.ulid)).catch(noop)
+
   const series = userpage
     .then((data) => {
       const channelUlid = selectChannelUlid(data.channels, search.channel)
       return channelUlid ? queryClient.query(userpageSeriesListQuery(params.ulid, channelUlid)) : undefined
     })
     .catch(noop)
+
   const playlists = queryClient.query(userpagePlaylistsQuery(params.ulid)).catch(noop)
   const advertises = queryClient.query(userpageAdvertisesQuery(params.ulid, query)).catch(noop)
   return Promise.all([userpage, media, quips, series, playlists, advertises])

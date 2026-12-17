@@ -6,6 +6,7 @@ const axiosInstance = () => {
     timeout: LARGE_UPLOAD_TIMEOUT_MS,
     headers: { 'Content-Type': 'application/octet-stream' },
   })
+
   return client
 }
 

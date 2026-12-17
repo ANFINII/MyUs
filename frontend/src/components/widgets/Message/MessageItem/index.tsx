@@ -85,33 +85,18 @@ export default function MessageItem(props: Props): React.JSX.Element {
     return bottom < POPUP_HEIGHT && topSpace(actionRef.current) > bottom
   }
 
-  const handleMenu = () => {
-    if (!isMenu) setIsMenuUp(isPopupUp())
-    setIsMenu(!isMenu)
-  }
-  const handlePicker = () => {
-    if (!isPicker) setIsPickerUp(isPopupUp())
-    setIsPicker(!isPicker)
-  }
   const handleModal = () => setIsModal(!isModal)
+  const handlePressCancel = () => window.clearTimeout(pressRef.current)
+  const handleEditCancel = () => setIsEdit(false)
+  const handleSheet = () => setIsSheet(!isSheet)
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(router.buildUrl(linkPath))
+  }
 
   const handleEditStart = () => {
     setEditText(message.text)
     setIsEdit(true)
-  }
-
-  const handleEditSubmit = () => {
-    if (isEmptyHtml(editText)) return
-    onEdit?.(message.ulid, editText)
-    setIsEdit(false)
-    setIsEdited(true)
-  }
-
-  const handleEditCancel = () => setIsEdit(false)
-
-  const handleDelete = () => {
-    setIsModal(false)
-    setIsDeleting(true)
   }
 
   const handleAnimationEnd = async (e: AnimationEvent<HTMLDivElement>) => {
@@ -122,13 +107,6 @@ export default function MessageItem(props: Props): React.JSX.Element {
     setIsDeleting(false)
   }
 
-  const handleReaction = (emoji: ReactionEmoji) => {
-    onReaction?.(message.ulid, emoji)
-    setIsPicker(false)
-  }
-
-  const handleSheet = () => setIsSheet(!isSheet)
-
   const handlePressStart = () => {
     if (isEdit) return
     pressRef.current = window.setTimeout(() => {
@@ -137,8 +115,6 @@ export default function MessageItem(props: Props): React.JSX.Element {
     }, LONG_PRESS_MS)
   }
 
-  const handlePressCancel = () => window.clearTimeout(pressRef.current)
-
   const handlePressEnd = (e: TouchEvent<HTMLDivElement>) => {
     window.clearTimeout(pressRef.current)
     if (!isPressRef.current) return
@@ -146,13 +122,36 @@ export default function MessageItem(props: Props): React.JSX.Element {
     e.preventDefault()
   }
 
+  const handleEditSubmit = () => {
+    if (isEmptyHtml(editText)) return
+    onEdit?.(message.ulid, editText)
+    setIsEdit(false)
+    setIsEdited(true)
+  }
+
+  const handleReaction = (emoji: ReactionEmoji) => {
+    onReaction?.(message.ulid, emoji)
+    setIsPicker(false)
+  }
+
+  const handlePicker = () => {
+    if (!isPicker) setIsPickerUp(isPopupUp())
+    setIsPicker(!isPicker)
+  }
+
+  const handleMenu = () => {
+    if (!isMenu) setIsMenuUp(isPopupUp())
+    setIsMenu(!isMenu)
+  }
+
   const handleSheetReaction = (emoji: ReactionEmoji) => {
     handleReaction(emoji)
     setIsSheet(false)
   }
 
-  const handleCopyLink = () => {
-    navigator.clipboard.writeText(router.buildUrl(linkPath))
+  const handleDelete = () => {
+    setIsModal(false)
+    setIsDeleting(true)
   }
 
   const actionItems = [

@@ -50,19 +50,20 @@ export default function Header(props: Props): React.JSX.Element {
 
   const handleRouter = (url: string) => router.push(url)
   const handleSideMenu = () => setIsSideMenu(!isSideMenu)
-  const handleCloud = () => setIsCloud(!isCloud)
-  const handleNotice = () => {
-    if (!isNotice && user.isActive) notificationQuery.refetch()
-    setIsNotice(!isNotice)
-  }
-  const handleProfile = () => setIsProfile(!isProfile)
-  const handleSearchBar = () => setIsSearchBar(!isSearchBar)
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
+  const handleSearchBar = () => setIsSearchBar(!isSearchBar)
+  const handleCloud = () => setIsCloud(!isCloud)
+  const handleProfile = () => setIsProfile(!isProfile)
 
   const handleCoverClose = () => {
     setIsCloud(false)
     setIsNotice(false)
     setIsProfile(false)
+  }
+
+  const handleNotice = () => {
+    if (!isNotice && user.isActive) notificationQuery.refetch()
+    setIsNotice(!isNotice)
   }
 
   const isQuip = router.pathname === '/quip'

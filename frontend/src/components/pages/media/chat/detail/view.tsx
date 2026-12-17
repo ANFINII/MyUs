@@ -120,6 +120,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     if (!target) return
 
     threadUlidRef.current = threadUlid
+
     const fetchReplies = async () => {
       const ret = await getMessageReplies(target.ulid)
       if (ret.isErr()) return
@@ -130,6 +131,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
         replies: { ...prev.replies, [target.ulid]: replyData },
       }))
     }
+
     fetchReplies()
   }, [threadUlid, messages])
 
@@ -155,9 +157,11 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     const emojis = Object.values(ReactionEmoji)
     const current = message.reactions.find((r) => r.emoji === reaction.emoji)
     const next = { ...reaction, isReacted: userUlid === user.ulid ? reaction.isReacted : (current?.isReacted ?? false) }
+
     const reactions = [...message.reactions.filter((r) => r.emoji !== reaction.emoji), next]
       .filter((r) => r.reactionCount > 0)
       .sort((a, b) => emojis.indexOf(a.emoji) - emojis.indexOf(b.emoji))
+
     return { ...message, reactions }
   }
 
@@ -236,6 +240,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
       const options = poll.options.map((o) => ({ ...o, isVoted: userUlid === user.ulid ? votedOptionUlids.includes(o.ulid) : !!prevOptions.find((p) => p.ulid === o.ulid)?.isVoted }))
       return { ...m, poll: { ...poll, options } }
     }
+
     setFormState((prev) => ({
       ...prev,
       messages: prev.messages.map(updatePoll),
@@ -262,18 +267,19 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     scrollToBottom,
   })
 
-  const handleContent = () => setIsContent(!isContent)
   const handleDrawer = () => setIsDrawer(!isDrawer)
+  const handleContent = () => setIsContent(!isContent)
+  const handleMessage = (value: string) => setFormState((prev) => ({ ...prev, message: value }))
+  const handleReply = (value: string) => setFormState((prev) => ({ ...prev, reply: value }))
+  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
+  const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
+  const handleContentExpand = () => setIsContentExpand(!isContentExpand)
+
   const handleSound = (next: ChatSound) => {
     if (next !== ChatSound.Off) playChatSound()
     saveChatSound(next)
     setSound(next)
   }
-  const handleContentExpand = () => setIsContentExpand(!isContentExpand)
-  const handleMessage = (value: string) => setFormState((prev) => ({ ...prev, message: value }))
-  const handleReply = (value: string) => setFormState((prev) => ({ ...prev, reply: value }))
-  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
-  const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
 
   const handleThread = async (message: MessageOut | null = null) => {
     const chatUlid = String(router.query.ulid ?? '')
@@ -294,6 +300,17 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     threadUlidRef.current = ''
     setFormState((prev) => ({ ...prev, selectedUlid: message !== null && message.ulid !== prev.selectedUlid ? message.ulid : '' }))
     router.replace(`/media/chat/${chatUlid}`)
+  }
+
+  const handleMessageSubmit = async (e: FormEvent) => {
+    e.preventDefault()
+    if (loading || isEmptyHtml(message)) return
+    handleLoading(true)
+    const request: MessageCreateIn = { chatUlid: detail.ulid, parentUlid: '', text: normalizeAiBlocks(message, t('message.ai.postedLabel')) }
+    const ret = await postMessage(request)
+    handleLoading(false)
+    if (ret.isErr()) return handleToast(FetchError.Post, true)
+    setFormState((prev) => ({ ...prev, message: '' }))
   }
 
   const handleEditMessage = async (ulid: string, text: string) => {
@@ -333,24 +350,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     if (ret.isErr()) return handleToast(FetchError.Post, true)
   }
 
-  const handleReplyPollCreate = async (question: string, poll: MessagePollCreateIn) => {
-    if (!selectedMessage) return
-    const request: MessageCreateIn = { chatUlid: detail.ulid, parentUlid: selectedMessage.ulid, text: textHtml(question), poll }
-    const ret = await postMessage(request)
-    if (ret.isErr()) return handleToast(FetchError.Post, true)
-  }
-
-  const handleMessageSubmit = async (e: FormEvent) => {
-    e.preventDefault()
-    if (loading || isEmptyHtml(message)) return
-    handleLoading(true)
-    const request: MessageCreateIn = { chatUlid: detail.ulid, parentUlid: '', text: normalizeAiBlocks(message, t('message.ai.postedLabel')) }
-    const ret = await postMessage(request)
-    handleLoading(false)
-    if (ret.isErr()) return handleToast(FetchError.Post, true)
-    setFormState((prev) => ({ ...prev, message: '' }))
-  }
-
   const handleReplySubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (loading || !selectedMessage || isEmptyHtml(reply)) return
@@ -360,6 +359,13 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     handleLoading(false)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
     setFormState((prev) => ({ ...prev, reply: '' }))
+  }
+
+  const handleReplyPollCreate = async (question: string, poll: MessagePollCreateIn) => {
+    if (!selectedMessage) return
+    const request: MessageCreateIn = { chatUlid: detail.ulid, parentUlid: selectedMessage.ulid, text: textHtml(question), poll }
+    const ret = await postMessage(request)
+    if (ret.isErr()) return handleToast(FetchError.Post, true)
   }
 
   const handleLike = async () => {

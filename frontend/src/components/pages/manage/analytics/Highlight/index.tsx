@@ -31,6 +31,7 @@ export default function AnalyticsHighlight(props: Props): React.JSX.Element {
     if (previousViewTotal === 0 || viewRate === 0) return t('manage.analytics.highlightView', { count: formatCount(viewTotal) })
     return t(viewRate > 0 ? 'manage.analytics.highlightViewUp' : 'manage.analytics.highlightViewDown', { count: formatCount(viewTotal), rate: Math.abs(viewRate) })
   }
+
   const lines = [
     viewTotal > 0 ? viewText() : '',
     topWork ? t('manage.analytics.highlightWork', { title: topWork.title, count: formatCount(topWork.periodViewCount) }) : '',

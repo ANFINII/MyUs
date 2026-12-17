@@ -12,6 +12,7 @@ const CURVE_RATE = 0.2
 export const smoothPath = (points: [number, number][]): string => {
   const [first, ...rest] = points
   if (!first) return ''
+
   const curves = rest.map(([x, y], i) => {
     const prev = points[i - 1] ?? first
     const [x1, y1] = points[i]!
@@ -23,5 +24,6 @@ export const smoothPath = (points: [number, number][]): string => {
     const c2 = `${x - (next[0] - x1) * CURVE_RATE},${clamp(y - (next[1] - y1) * CURVE_RATE)}`
     return `C${c1} ${c2} ${x},${y}`
   })
+
   return `M${first[0]},${first[1]}${curves.join('')}`
 }

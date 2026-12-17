@@ -47,6 +47,7 @@ export default function Quips(props: Props): React.JSX.Element {
   ]
 
   const handleTab = (key: QuipTab) => router.push({ pathname: '/quip', query: { tab: key } })
+
   const handleModal = async () => {
     if (!isModal && channels.length === 0) {
       const ret = await getChannels()

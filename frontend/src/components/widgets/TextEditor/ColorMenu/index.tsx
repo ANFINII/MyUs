@@ -32,13 +32,12 @@ export default function ColorMenu(props: Props): React.JSX.Element {
   const isCustom = !COLORS.some((color) => color.value === value)
 
   const handleMenu = () => setIsMenu((prev) => !prev)
+  const handleCustomColor = (e: ChangeEvent<HTMLInputElement>) => onChange(e.target.value)
 
   const handleColor = (color: string) => {
     onChange(color)
     setIsMenu(false)
   }
-
-  const handleCustomColor = (e: ChangeEvent<HTMLInputElement>) => onChange(e.target.value)
 
   return (
     <div className={style.color_menu}>

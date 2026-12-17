@@ -34,8 +34,10 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
   const tabItems = (['reach', 'watch', 'growth', 'earning'] as const)
     .filter((key) => cards.some((c) => analyticsCardTabMap[c.key] === key))
     .map((key) => ({ key, label: t(`manage.analytics.cardTab.${key}`) }))
+
   const currentTab = tabItems.some((item) => item.key === tabKey) ? tabKey : (tabItems[0]?.key ?? 'reach')
   const tabCards = cards.filter((c) => analyticsCardTabMap[c.key] === currentTab)
+
   const handleTab = (key: string) => {
     setTabKey(key)
     setCardKey(cards.find((c) => analyticsCardTabMap[c.key] === key)?.key ?? '')
