@@ -3686,7 +3686,6 @@
                   "type",
                   "weeks",
                   "is_published",
-                  "ends_on",
                   "image"
                 ]
               }
@@ -4121,8 +4120,7 @@
                   "title",
                   "url",
                   "content",
-                  "is_published",
-                  "ends_on"
+                  "is_published"
                 ]
               }
             }
@@ -9536,8 +9534,6 @@
                   "title",
                   "content",
                   "price",
-                  "ends_on",
-                  "sale_ends_on",
                   "is_limited",
                   "is_published",
                   "published_at"
@@ -10050,8 +10046,6 @@
                   "content",
                   "price",
                   "sale_status",
-                  "ends_on",
-                  "sale_ends_on",
                   "is_limited",
                   "is_published",
                   "published_at"
@@ -15594,8 +15588,7 @@
           "content",
           "type",
           "weeks",
-          "is_published",
-          "ends_on"
+          "is_published"
         ],
         "title": "AdvertiseCreateIn",
         "type": "object"
@@ -15672,8 +15665,7 @@
           "title",
           "url",
           "content",
-          "is_published",
-          "ends_on"
+          "is_published"
         ],
         "title": "AdvertiseUpdateIn",
         "type": "object"
@@ -19244,8 +19236,6 @@
           "title",
           "content",
           "price",
-          "ends_on",
-          "sale_ends_on",
           "is_limited",
           "is_published",
           "published_at"
@@ -19729,8 +19719,6 @@
           "content",
           "price",
           "sale_status",
-          "ends_on",
-          "sale_ends_on",
           "is_limited",
           "is_published",
           "published_at"
