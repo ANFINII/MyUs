@@ -227,7 +227,7 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentDat
             return Result.err(expires_at_ret.err_value)
 
         expires_at = expires_at_ret.ok_value
-        purchase_data = PurchaseData(id=0, user_id=user.user.id, product_id=products[0].id, price_id=price.id, transaction_id=payment_transaction.id, expires_at=expires_at)
+        purchase_data = PurchaseData(id=0, user_id=user.user.id, product_id=products[0].id, price_id=price.id, transaction_id=payment_transaction.id, expires_at=expires_at, created_at=datetime.min)
         purchase_save_ret = repo.bulk_save([purchase_data])
         if purchase_save_ret.is_err:
             return Result.err(purchase_save_ret.err_value)

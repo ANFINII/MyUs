@@ -8,6 +8,7 @@ import IconChannel from 'components/parts/Icon/Channel'
 import IconChart from 'components/parts/Icon/Chart'
 import IconChat from 'components/parts/Icon/Chat'
 import IconComic from 'components/parts/Icon/Comic'
+import IconCredit from 'components/parts/Icon/Credit'
 import IconLayers from 'components/parts/Icon/Layers'
 import IconPicture from 'components/parts/Icon/Picture'
 import IconPlaylist from 'components/parts/Icon/Playlist'
@@ -29,6 +30,7 @@ export default function Manage(): React.JSX.Element {
     { label: 'Series', icon: <IconLayers size="2em" />, path: 'series', description: t('manage.menu.series') },
     { label: 'Playlist', icon: <IconPlaylist size="2em" />, path: 'playlist', description: t('manage.menu.playlist') },
     { label: 'Advertise', icon: <IconAdvertise size="2em" />, path: 'advertise', description: t('manage.menu.advertise') },
+    { label: 'Purchase', icon: <IconCredit size="2em" />, path: 'purchase', description: t('manage.menu.purchase') },
     { label: 'Analytics', icon: <IconChart size="2em" />, path: 'analytics', description: t('manage.menu.analytics') },
   ]
 

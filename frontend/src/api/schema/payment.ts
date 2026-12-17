@@ -1,4 +1,4 @@
-import { Currency, Locale, ProductStatus } from 'utils/constants/enum'
+import { Currency, Locale, MediaType, ProductStatus } from 'utils/constants/enum'
 
 export interface MoneyOut {
   amount: number
@@ -107,6 +107,18 @@ export interface PaymentSaleOut {
   fee: number
   earning: number
   occurredAt: Date
+}
+
+export interface PaymentPurchaseOut {
+  mediaType: MediaType
+  ulid: string
+  title: string
+  thumbnail: string
+  channelName: string
+  currency: Currency
+  amount: number
+  expiresAt?: Date
+  createdAt: Date
 }
 
 export interface PaymentSellerOnboardOut {

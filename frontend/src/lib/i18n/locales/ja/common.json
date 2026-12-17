@@ -468,6 +468,7 @@
       "series": "投稿をまとめる",
       "playlist": "オーディオをまとめる",
       "advertise": "広告の投稿管理",
+      "purchase": "買った作品を見る",
       "analytics": "閲覧数・登録者・売上の推移"
     },
     "series": {
@@ -510,6 +511,7 @@
       "image": "画像",
       "thumbnail": "サムネイル",
       "title": "タイトル",
+      "channel": "チャンネル",
       "detail": "詳細",
       "content": "内容",
       "encodeStatus": "変換状態",
@@ -523,6 +525,7 @@
       "deadline": "期限",
       "displayPeriod": "表示期限",
       "publishedAt": "公開日時",
+      "purchasedAt": "購入日時",
       "createdAt": "作成日時",
       "updatedAt": "更新日時",
       "audioCount": "曲数",

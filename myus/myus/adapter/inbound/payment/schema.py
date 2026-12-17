@@ -1,6 +1,7 @@
 from datetime import datetime
 from pydantic import BaseModel
 from myus.utils.enum.i18n import Currency, Locale
+from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType, PaymentType, ProductStatus
 
 
@@ -113,6 +114,18 @@ class PaymentSaleOut(BaseModel):
     fee: int
     earning: int
     occurred_at: datetime
+
+
+class PaymentPurchaseOut(BaseModel):
+    media_type: MediaType
+    ulid: str
+    title: str
+    thumbnail: str
+    channel_name: str
+    currency: Currency
+    amount: int
+    expires_at: datetime | None
+    created_at: datetime
 
 
 class PaymentSellerOnboardOut(BaseModel):

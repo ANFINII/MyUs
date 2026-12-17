@@ -38,6 +38,7 @@ import {
   paymentAdPriceQuery,
   paymentMembershipQuery,
   paymentPlansQuery,
+  paymentPurchaseQuery,
   paymentSellerQuery,
   paymentSubscriptionQuery,
   pictureQuery,
@@ -166,6 +167,8 @@ export const chatThreadLoader = ({ queryClient, params }: PageLoad<{ ulid: strin
 }
 
 export const seriesLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(seriesQuery(params.ulid))
+
+export const paymentPurchaseLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(paymentPurchaseQuery())
 
 export const playlistsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(playlistsQuery())
 export const playlistLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(playlistQuery(params.ulid))
