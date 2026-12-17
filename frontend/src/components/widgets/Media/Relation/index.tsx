@@ -31,9 +31,9 @@ export default function MediaRelation(props: Props): React.JSX.Element {
   const { data } = useQuery(relationQuery(mediaType, mediaUlid))
 
   const parents = data?.parents ?? []
-  const handleEdit = () => setIsEdit(true)
   const handleCancel = () => setIsEdit(false)
   const handleOpen = () => setIsOpen(!isOpen)
+  const handleEdit = () => setIsEdit(true)
 
   const handleSave = (saved: RelationItemOut[]) => {
     queryClient.setQueryData<RelationOut>(queryKeys.mediaRelation(mediaType, mediaUlid), (prev) => prev && { ...prev, parents: saved })

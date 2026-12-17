@@ -37,9 +37,9 @@ export default function Advertise(props: Props): React.JSX.Element {
   const isFoldable = personalItems.length > FOLD_COUNT
   const visibleItems = isFoldable && !isMore ? personalItems.slice(0, FOLD_COUNT) : personalItems
 
-  const handleMore = () => setIsMore(!isMore)
   const handleGlobal = () => setIsGlobal(!isOpen)
   const handlePersonal = (ulid: string) => setPersonalUlids(personalUlids.includes(ulid) ? personalUlids.filter((v) => v !== ulid) : [...personalUlids, ulid])
+  const handleMore = () => setIsMore(!isMore)
 
   if (personalItems.length === 0 && globalItems.length === 0) return <></>
 

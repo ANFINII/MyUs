@@ -40,9 +40,9 @@ export default function MediaRelationEdit(props: Props): React.JSX.Element {
   const editUlids = new Set(editParents.map((p) => p.ulid))
   const filteredCandidates = candidates.filter((c) => c.ulid !== mediaUlid && !editUlids.has(c.ulid) && toDate(c.createdAt) < toDate(createdAt))
 
-  const handleInput = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
   const handleAdd = (item: RelationItemOut) => setEditParents([...editParents, item])
   const handleDelete = (ulid: string) => setEditParents(editParents.filter((p) => p.ulid !== ulid))
+  const handleInput = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
 
   const handleSearch = async () => {
     setIsSearching(true)

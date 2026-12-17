@@ -54,8 +54,8 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
   const handleImage = (file: File) => setValues({ ...values, image: file })
+  const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
 
   const handlePrice = async (weeks: number, format: AdFormat, regions: Region[]) => {
     const ret = await getPaymentAdPrice({ weeks, format, regions })

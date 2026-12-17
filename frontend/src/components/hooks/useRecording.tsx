@@ -51,17 +51,17 @@ export function useRecording(props: Props): OutProps {
   const [isRecording, setIsRecording] = useState<boolean>(false)
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false)
 
-  const clearSpeakingTimer = (): void => {
-    if (speakingTimerRef.current) clearTimeout(speakingTimerRef.current)
-    speakingTimerRef.current = null
-  }
-
   useEffect(() => {
     return () => {
       recognitionRef.current?.stop()
       if (speakingTimerRef.current) clearTimeout(speakingTimerRef.current)
     }
   }, [])
+
+  const clearSpeakingTimer = (): void => {
+    if (speakingTimerRef.current) clearTimeout(speakingTimerRef.current)
+    speakingTimerRef.current = null
+  }
 
   const handleToggle = useCallback((): void => {
     if (isRecording) {

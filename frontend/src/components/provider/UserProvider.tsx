@@ -24,11 +24,6 @@ export function UserProvider(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const [user, setUser] = useState<UserOut>(initUser)
 
-  const resetUser = () => {
-    queryClient.clear()
-    setUser(initUser)
-  }
-
   const updateUser = useCallback(async () => {
     const ret = await getUserMe()
     if (ret.isErr()) return setUser(initUser)
@@ -42,6 +37,11 @@ export function UserProvider(props: Props): React.JSX.Element {
 
     fetchUser()
   }, [updateUser])
+
+  const resetUser = () => {
+    queryClient.clear()
+    setUser(initUser)
+  }
 
   const value = { user, resetUser, updateUser }
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>

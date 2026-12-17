@@ -44,10 +44,10 @@ export default function CommentItem(props: Props): React.JSX.Element {
   const [commentText, setCommentText] = useState<string>('')
 
   const disabled = author.ulid !== user.ulid
-  const handleMenu = () => setIsMenu(!isMenu)
   const handleModal = () => setIsModal(!isModal)
-  const handleEditToggle = () => setIsEdit(!isEdit)
   const handleComment = (e: ChangeEvent<HTMLTextAreaElement>) => setCommentText(e.target.value)
+  const handleEditToggle = () => setIsEdit(!isEdit)
+  const handleMenu = () => setIsMenu(!isMenu)
 
   const handleLike = async () => {
     const request: LikeCommentIn = { ulid }

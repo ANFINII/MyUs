@@ -114,7 +114,6 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
   const prev = () => setIndex((i) => (i > 0 ? i - 1 : i))
   const select = (i: number) => setIndex(i)
   const toggleRepeat = () => setRepeat(NEXT_REPEAT[repeat])
-
   const value = { current, queue, index, playlistUlid, audioRef, isShuffle, repeat, play, playShuffle, toggle, next, prev, select, toggleShuffle, toggleRepeat, close }
   return <AudioPlayerContext.Provider value={value}>{children}</AudioPlayerContext.Provider>
 }

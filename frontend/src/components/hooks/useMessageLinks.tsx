@@ -16,10 +16,13 @@ interface OutProps {
 
 export function useMessageLinks(html: string): OutProps {
   const router = useRouter()
+
   const hrefs = useMemo(() => messageLinkHrefs(html), [html])
+
+  const linkQuery = useQuery(messageLinksQuery(hrefs.map(messageLinkUlid)))
+
   const mediaLinks = useMemo(() => mediaLinkItemsOf(html), [html])
   const externalLinks = useMemo(() => externalLinkItemsOf(html), [html])
-  const linkQuery = useQuery(messageLinksQuery(hrefs.map(messageLinkUlid)))
 
   const links = hrefs.flatMap((href) => {
     const link = linkQuery.data?.find((l) => l.ulid === messageLinkUlid(href))

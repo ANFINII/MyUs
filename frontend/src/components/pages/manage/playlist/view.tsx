@@ -47,8 +47,8 @@ export default function Playlists(props: Props): React.JSX.Element {
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const handleModal = () => setIsModal(!isModal)
-  const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setIsPublished(e.target.checked)
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)
+  const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setIsPublished(e.target.checked)
 
   const handleCreate = async () => {
     handleLoading(true)

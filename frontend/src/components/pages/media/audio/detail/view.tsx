@@ -38,9 +38,9 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   const media = { mediaPath: MediaPath.Audio, ...other }
   const isLocked = isMemberLocked(media)
 
+  const handleRepeat = () => setRepeat(repeat === 'off' ? 'one' : 'off')
   const handleSpeed = (e: ChangeEvent<HTMLInputElement>) => setSpeed(Number(e.target.value))
   const handleLyricView = () => setIsLyricView(!isLyricView)
-  const handleRepeat = () => setRepeat(repeat === 'off' ? 'one' : 'off')
 
   const handleSeek = (time: number) => {
     const element = audioRef.current
