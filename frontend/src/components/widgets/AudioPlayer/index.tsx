@@ -5,7 +5,8 @@ import { MediaType, PlayerColor } from 'utils/constants/enum'
 import { playerColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
-import { SKIP_SECONDS, gainVolume, getVolume, saveVolume } from 'utils/functions/media/common'
+import { SKIP_SECONDS, gainVolume, getVolume, parseStartTime, saveVolume } from 'utils/functions/media/common'
+import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import { useWatch } from 'components/hooks/useWatch'
 import IconRepeat from 'components/parts/Icon/Repeat'
@@ -23,6 +24,7 @@ interface Props {
   isVolumeInline?: boolean
   repeat?: RepeatMode
   audioRef?: React.RefObject<HTMLAudioElement | null>
+  isMain?: boolean
   className?: string
   onEnded?: () => void
   onRepeat?: () => void
@@ -30,8 +32,9 @@ interface Props {
 }
 
 export default function AudioPlayer(props: Props): React.JSX.Element {
-  const { src, ulid = '', gain = 0, playbackRate = 1, autoPlay = false, isVolumeInline = false, repeat = 'off', audioRef: sharedAudioRef, className, onEnded, onRepeat, onTimeUpdate } = props
+  const { src, ulid = '', gain = 0, playbackRate = 1, autoPlay = false, isVolumeInline = false, repeat = 'off', audioRef: sharedAudioRef, isMain = false, className, onEnded, onRepeat, onTimeUpdate } = props
 
+  const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
   const { handleWatchPlay, handleWatchPause, handleWatchTimeUpdate } = useWatch(MediaType.Audio, ulid)
@@ -147,6 +150,8 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
     if (!audio) return
     audio.volume = gainVolume(volume, gain)
     setDuration(audio.duration)
+    const startTime = parseStartTime(String(router.query.t ?? ''))
+    if (isMain && startTime > 0 && startTime < audio.duration) audio.currentTime = startTime
   }
 
   const handleProgress = () => {
@@ -234,6 +239,7 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
       </div>
       <audio
         ref={handleAudioRef}
+        data-player={isMain ? '' : undefined}
         src={src}
         preload="auto"
         autoPlay={autoPlay}

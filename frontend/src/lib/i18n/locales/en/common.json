@@ -1095,8 +1095,10 @@
   "share": {
     "button": "Share",
     "titleLink": "Title and link",
+    "timeLink": "Link at this time",
     "copied": "Link copied",
     "titleLinkCopied": "Title and link copied",
+    "timeLinkCopied": "Link at this time copied",
     "failed": "Failed to copy the link"
   },
   "playlist": {

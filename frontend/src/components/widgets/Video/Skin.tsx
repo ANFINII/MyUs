@@ -27,9 +27,10 @@ import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
 import { MediaType } from 'utils/constants/enum'
 import { barColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
-import { SKIP_SECONDS, getVolume, saveVolume } from 'utils/functions/media/common'
+import { SKIP_SECONDS, getVolume, parseStartTime, saveVolume } from 'utils/functions/media/common'
 import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
 import { useFullscreenLandscape } from 'components/hooks/useFullscreenLandscape'
+import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import { useVideoPip } from 'components/hooks/useVideoPip'
 import { useWatch } from 'components/hooks/useWatch'
@@ -62,6 +63,7 @@ interface Props {
 export default function VideoSkin(props: Props): React.JSX.Element {
   const { src, poster, ulid, scene, autoPlay, isAdvertise, isTheater, renderBreak, onTheater } = props
 
+  const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
   useFullscreenLandscape()
@@ -99,8 +101,10 @@ export default function VideoSkin(props: Props): React.JSX.Element {
     const media = e.currentTarget
     media.volume = getVolume()
     if (isAdvertise) return
-    const time = getResumeTime(ulid)
-    if (time < RESUME_MIN_SECONDS || time > media.duration - RESUME_MIN_SECONDS) return
+    const startTime = parseStartTime(String(router.query.t ?? ''))
+    const isStart = startTime > 0 && startTime < media.duration
+    const time = isStart ? startTime : getResumeTime(ulid)
+    if (!isStart && (time < RESUME_MIN_SECONDS || time > media.duration - RESUME_MIN_SECONDS)) return
     media.currentTime = time
     nextBreakRef.current = (Math.floor(time / AD_BREAK_SECONDS) + 1) * AD_BREAK_SECONDS
   }
@@ -144,6 +148,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
     >
       <HlsJsVideo
         ref={mediaRef}
+        data-player={isAdvertise ? undefined : ''}
         src={src}
         poster={poster}
         autoPlay={autoPlay}
