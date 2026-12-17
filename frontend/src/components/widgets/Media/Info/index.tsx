@@ -85,7 +85,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
           <CountView size={iconSize} viewCount={viewCount} />
           <CountLike isLike={isLike} disable={!user.isActive} size={iconSize} count={likeCount} onClick={onLike} />
           <div className={cx(style.share, style[size])}>
-            <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} />
+            <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />
           </div>
         </div>
         <HStack gap="4" justify="between" className={style.profile}>
