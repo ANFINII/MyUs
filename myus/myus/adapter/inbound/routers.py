@@ -21,6 +21,7 @@ from .media.metadata.category.router import CategoryAPI
 from .media.metadata.hashtag.router import HashtagAPI
 from .media.metadata.relation.router import RelationAPI
 from .media.router import HomeAPI, MediaLinkAPI, MediaViewAPI
+from .ogp.router import OgpAPI
 from .payment.router import PaymentAPI
 from .quip.router import QuipAPI
 from .setting.router import SettingProfileAPI, SettingMypageAPI, SettingCustomAPI, SettingNotificationAPI
@@ -30,11 +31,11 @@ from .userpage.router import UserpageAPI
 
 api = NinjaAPI(title="MyUs API")
 
-api.add_router("/health", HealthAPI().router, tags=["Health"])
 api.add_router("/auth", AuthAPI().router, tags=["auth"])
 api.add_router("/user", UserAPI().router, tags=["user"])
 api.add_router("/user", UserpageAPI().router, tags=["user"])
 api.add_router("/channel", ChannelAPI().router, tags=["Channel"])
+api.add_router("/quip", QuipAPI().router, tags=["Quip"])
 api.add_router("/payment", PaymentAPI().router, tags=["Payment"])
 api.add_router("/advertise", AdvertiseAPI().router, tags=["Advertise"])
 api.add_router("/analytics", AnalyticsAPI().router, tags=["Analytics"])
@@ -68,4 +69,5 @@ api.add_router("/media/interaction/like", LikeAPI().router, tags=["Media Interac
 api.add_router("/media/interaction/comment", CommentAPI().router, tags=["Media Interaction Comment"])
 api.add_router("/media/interaction/message", MessageAPI().router, tags=["Media Interaction Message"])
 
-api.add_router("/quip", QuipAPI().router, tags=["Quip"])
+api.add_router("/health", HealthAPI().router, tags=["Health"])
+api.add_router("/ogp", OgpAPI().router, tags=["Ogp"])

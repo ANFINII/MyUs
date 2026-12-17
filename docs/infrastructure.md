@@ -61,6 +61,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 #### フロント配信
 
 - SPA なので、`/` と S3 に無いパスには `index.html` を返す
+- 作品の詳細 `/media/{種類}/{ulid}` へ X・LINE・Google などのクローラーが来たら、CloudFront Functions（`frontend/ogp.js`）が `api.myus.media` の `/api/ogp/media/{種類}/{ulid}` に向け直し、OGP の meta タグだけの HTML を返す。ふつうのブラウザは今までどおり `index.html`
 
 #### API の入口
 

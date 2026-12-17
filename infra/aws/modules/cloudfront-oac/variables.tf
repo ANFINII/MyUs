@@ -40,6 +40,12 @@ variable "is_spa" {
   default     = false
 }
 
+variable "viewer_request_function_arn" {
+  description = "デフォルトの動作の viewer-request に付ける CloudFront Functions の ARN。null のときは付けない"
+  type        = string
+  default     = null
+}
+
 variable "cors_allowed_origins" {
   description = "ブラウザから署名付き URL で S3 に PUT してよいオリジン。空のときは CORS を付けない"
   type        = list(string)
