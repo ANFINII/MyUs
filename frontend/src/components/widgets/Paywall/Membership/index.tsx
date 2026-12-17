@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import { MediaPath } from 'utils/constants/enum'
 import { formatPrice } from 'utils/functions/price'
 import { useMembership } from 'components/hooks/useMembership'
 import { useUser } from 'components/hooks/useUser'
@@ -8,12 +7,11 @@ import LoginRequired from 'components/widgets/Status/LoginRequired'
 import style from '../Paywall.module.scss'
 
 interface Props {
-  mediaPath: MediaPath
   channelUlid: string
 }
 
 export default function PaywallMembership(props: Props): React.JSX.Element {
-  const { mediaPath, channelUlid } = props
+  const { channelUlid } = props
 
   const { t, i18n } = useTranslation()
   const { user } = useUser()
@@ -21,11 +19,10 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
 
   const price = data?.price
   const isOpen = price !== undefined && !data?.isClosed
-  const title = mediaPath === MediaPath.Chat ? t('membership.chatWallTitle') : t('membership.wallTitle')
 
   return (
     <section className={style.paywall}>
-      <p className={style.paywall_title}>{title}</p>
+      <p className={style.paywall_title}>{t('membership.wallTitle')}</p>
       {price && (
         <p className={style.paywall_price}>
           {formatPrice(price.amount, price.currency, i18n.language)}
