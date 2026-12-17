@@ -10,9 +10,10 @@ import { ChatDetailsOut } from 'api/schema/media'
 import { LikeMediaIn } from 'api/schema/media/interaction/like'
 import { MessageOut, MessageCreateIn, MessageUpdateIn, MessageReactionOut, MessageReactionIn, MessagePollOut, MessagePollCreateIn } from 'api/schema/media/interaction/message'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
-import { ChatSound, FetchError, MediaType, ReactionEmoji } from 'utils/constants/enum'
+import { ChatSound, FetchError, MediaPath, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
 import { getChatSound, hasSelfMention, messageElementId, normalizeAiBlocks, playChatSound, saveChatSound, textHtml, isEmptyHtml } from 'utils/functions/media/chat'
+import { isMemberLocked } from 'utils/functions/media/common'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -23,13 +24,13 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import MediaDetail from 'components/widgets/Media/Detail'
+import MemberGate from 'components/widgets/MemberGate'
 import SectionContent from 'components/widgets/Message/SectionContent'
 import SectionHeader from 'components/widgets/Message/SectionHeader'
 import SectionMain from 'components/widgets/Message/SectionMain'
 import SectionNav from 'components/widgets/Message/SectionNav'
 import SectionThread from 'components/widgets/Message/SectionThread'
 import Paywall from 'components/widgets/Paywall'
-import PaywallMembership from 'components/widgets/Paywall/Membership'
 import style from './Detail.module.scss'
 
 interface ChatDetailState {
@@ -136,8 +137,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const isPeriod = !!detail.endsOn && dateLocal(detail.endsOn) < dateLocal()
   const isDisabled = isPeriod || !user.isActive
   const isOwner = user.isActive && user.ulid === detail.channel.owner.ulid
-  const isMemberLocked = detail.isLimited && !detail.mediaUser.isMember
-  const isLocked = isMemberLocked || (!!product && !isOwner && !isPurchased)
+  const media = { mediaPath: MediaPath.Chat, ...detail }
+  const isLocked = isMemberLocked(media) || (!!product && !isOwner && !isPurchased)
   const isSaleClosed = !!saleEndsOn && dateLocal(saleEndsOn) < dateLocal()
   const isSubscribeDisabled = !user.isActive || user.ulid === detail.channel.owner.ulid
   const headerDetail = { ...detail, likeCount, joinedCount, threadCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
@@ -380,39 +381,37 @@ export default function ChatDetail(props: Props): React.JSX.Element {
               <div className={style.main_column}>
                 <SectionHeader detail={headerDetail} sound={sound} onDrawer={handleDrawer} onContent={handleContent} onSound={handleSound} />
                 <div className={style.main_body}>
-                  {isMemberLocked ? (
-                    <div className={style.paywall_area}>
-                      <PaywallMembership title={t('membership.chatWallTitle')} channelUlid={detail.channel.ulid} />
-                    </div>
-                  ) : isLocked && product ? (
-                    <div className={style.paywall_area}>
-                      <Paywall
-                        title={t('media.chat.paywallTitle')}
-                        label={saleEndsOn && t('media.chat.salePeriod', { date: formatNumericDate(saleEndsOn) })}
-                        notice={t('media.chat.paywallNotice')}
-                        product={product}
-                        isSaleClosed={isSaleClosed}
+                  <MemberGate media={media} className={style.paywall_area}>
+                    {isLocked && product ? (
+                      <div className={style.paywall_area}>
+                        <Paywall
+                          title={t('media.chat.paywallTitle')}
+                          label={saleEndsOn && t('media.chat.salePeriod', { date: formatNumericDate(saleEndsOn) })}
+                          notice={t('media.chat.paywallNotice')}
+                          product={product}
+                          isSaleClosed={isSaleClosed}
+                        />
+                      </div>
+                    ) : (
+                      <SectionMain
+                        messageAreaRef={messageAreaRef}
+                        messages={messages}
+                        focusUlid={focusUlid}
+                        message={message}
+                        mentionUsers={mentionUsers}
+                        isDisabled={isDisabled}
+                        onThread={handleThread}
+                        onChange={handleMessage}
+                        onSubmit={handleMessageSubmit}
+                        onEdit={handleEditMessage}
+                        onDelete={handleDeleteMessage}
+                        onReaction={handleReaction}
+                        onVote={handleVote}
+                        onPollClose={handlePollClose}
+                        onPollCreate={handlePollCreate}
                       />
-                    </div>
-                  ) : (
-                    <SectionMain
-                      messageAreaRef={messageAreaRef}
-                      messages={messages}
-                      focusUlid={focusUlid}
-                      message={message}
-                      mentionUsers={mentionUsers}
-                      isDisabled={isDisabled}
-                      onThread={handleThread}
-                      onChange={handleMessage}
-                      onSubmit={handleMessageSubmit}
-                      onEdit={handleEditMessage}
-                      onDelete={handleDeleteMessage}
-                      onReaction={handleReaction}
-                      onVote={handleVote}
-                      onPollClose={handlePollClose}
-                      onPollCreate={handlePollCreate}
-                    />
-                  )}
+                    )}
+                  </MemberGate>
                 </div>
               </div>
               <SectionThread

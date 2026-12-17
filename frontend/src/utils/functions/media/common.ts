@@ -10,6 +10,8 @@ import { toDate } from 'utils/functions/datetime'
 
 export const SKIP_SECONDS = 10
 
+export const isMemberLocked = (media: { isLimited: boolean; mediaUser: { isMember: boolean } }): boolean => media.isLimited && !media.mediaUser.isMember
+
 export const formatCount = (count: number): string => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(count)
 
 const VOLUME_KEY = 'media_volume'
