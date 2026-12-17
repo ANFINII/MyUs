@@ -32,13 +32,13 @@ export default function ChannelForm(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const [avatarPreview, setAvatarPreview] = useState<string>()
 
+  const handleInput = (e: ChangeEvent<HTMLInputElement>) => onChange({ ...values, [e.target.name]: e.target.value })
+  const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => onChange({ ...values, [e.target.name]: e.target.value })
+
   const handleAvatar = (file: File) => {
     onChange({ ...values, avatarFile: file })
     setAvatarPreview(previewUrl(file, avatarPreview))
   }
-
-  const handleInput = (e: ChangeEvent<HTMLInputElement>) => onChange({ ...values, [e.target.name]: e.target.value })
-  const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => onChange({ ...values, [e.target.name]: e.target.value })
 
   return (
     <form method="POST" action="">

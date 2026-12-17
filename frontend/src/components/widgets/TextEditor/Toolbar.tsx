@@ -115,6 +115,9 @@ export default function Toolbar(props: Props): React.JSX.Element {
 
   const btnClass = (isActive: boolean) => cx(style.button, isActive && style.button_active)
 
+  const handleLine = () => setIsLineInput((prev) => !prev)
+  const handleImageClick = () => fileRef.current?.click()
+
   const handleHeading = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const value = e.target.value
     setHeading(value)
@@ -172,8 +175,6 @@ export default function Toolbar(props: Props): React.JSX.Element {
     editor.commands.focus()
   }
 
-  const handleLine = () => setIsLineInput((prev) => !prev)
-
   const handleLineSubmit = (values: LineValues) => {
     const { linePlace, ...attrs } = values
     const chain = editor.chain().focus()
@@ -211,8 +212,6 @@ export default function Toolbar(props: Props): React.JSX.Element {
     setIsLinkInput(false)
     editor.commands.focus()
   }
-
-  const handleImageClick = () => fileRef.current?.click()
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]

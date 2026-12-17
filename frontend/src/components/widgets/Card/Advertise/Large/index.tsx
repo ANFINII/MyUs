@@ -33,7 +33,6 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
   const { t } = useTranslation()
 
   const href = isHttpsUrl(url) ? url : undefined
-
   const handleView = () => postAdvertiseView(ulid)
 
   const handleDetail = () => {

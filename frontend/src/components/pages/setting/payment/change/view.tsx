@@ -44,6 +44,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
   const priceMap = new Map(planPrices.map((p) => [p.name, p.price]))
 
   const handleBack = () => router.push('/setting/payment')
+  const handleCancelModal = () => setIsCancelModal(!isCancelModal)
 
   const handleCheckout = async () => {
     handleLoading(true)
@@ -68,8 +69,6 @@ export default function PaymentChange(props: Props): React.JSX.Element {
     handleToast(t('setting.payment.changed'), false)
     await queryClient.invalidateQueries({ queryKey: queryKeys.settingMypage })
   }
-
-  const handleCancelModal = () => setIsCancelModal(!isCancelModal)
 
   const handleCancelSubmit = async () => {
     setIsCancelLoading(true)

@@ -51,12 +51,11 @@ export default function AiSelect(props: Props): React.JSX.Element {
   })
 
   const isSending = instruction.trim() === '' || isAsking
+  const handleInstruction = (e: ChangeEvent<HTMLTextAreaElement>) => setInstruction(e.target.value)
 
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!(e.target instanceof HTMLTextAreaElement)) e.preventDefault()
   }
-
-  const handleInstruction = (e: ChangeEvent<HTMLTextAreaElement>) => setInstruction(e.target.value)
 
   const handleOpen = () => {
     if (!selected) return

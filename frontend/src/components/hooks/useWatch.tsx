@@ -27,12 +27,12 @@ export function useWatch(mediaType: MediaType, ulid: string): OutProps {
     postAnalyticsWatch({ ulid, mediaType, seconds, positions })
   }
 
+  const handleWatchPause = () => send(false)
+
   const handleWatchPlay = () => {
     if (ulid === '') return
     startedAtRef.current = Date.now()
   }
-
-  const handleWatchPause = () => send(false)
 
   const handleWatchTimeUpdate = (currentTime: number, duration: number) => {
     const startedAt = startedAtRef.current

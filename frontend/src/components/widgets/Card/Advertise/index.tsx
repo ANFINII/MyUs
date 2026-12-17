@@ -25,7 +25,6 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
 
   const isAll = type === AdType.All
   const href = isHttpsUrl(url) ? url : undefined
-
   const handleView = () => postAdvertiseView(ulid)
 
   return (

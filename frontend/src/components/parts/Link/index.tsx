@@ -12,6 +12,7 @@ export default function Link(props: Props): React.JSX.Element {
   const { href, className, isNewTab = false, children } = props
 
   const router = useRouter()
+
   const fullHref = router.locale && href.startsWith('/') ? `/${router.locale}${href}` : href
 
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {

@@ -36,7 +36,6 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
   const [mypageValues, setMypageValues] = useState<UserMypageOut>(mypage)
 
   const bannerUrl = bannerPreview ?? mypage.banner
-
   const handleBack = () => router.push('/setting/mypage')
   const handleMypageInput = (e: ChangeEvent<HTMLInputElement>) => setMypageValues({ ...mypageValues, [e.target.name]: e.target.value })
   const handleMypageText = (e: ChangeEvent<HTMLTextAreaElement>) => setMypageValues({ ...mypageValues, [e.target.name]: e.target.value })

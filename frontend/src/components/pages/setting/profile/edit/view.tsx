@@ -47,6 +47,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
   const countryOptions = Object.entries(t('country', { returnObjects: true })).map(([value, label]) => ({ label, value }))
   const prefectureOptions = prefectures.map((p) => ({ label: t(`prefecture.${p.key}`), value: p.value }))
   const avatarUrl = avatarPreview ?? profile.avatar
+
   const handleBack = () => router.push('/setting/profile')
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleBirthday = (date: Date) => setValues({ ...values, ...birthdayParts(date) })

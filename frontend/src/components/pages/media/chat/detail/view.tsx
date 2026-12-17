@@ -171,6 +171,14 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     return sound === ChatSound.All
   }
 
+  const handleDrawer = () => setIsDrawer(!isDrawer)
+  const handleContent = () => setIsContent(!isContent)
+  const handleMessage = (value: string) => setFormState((prev) => ({ ...prev, message: value }))
+  const handleReply = (value: string) => setFormState((prev) => ({ ...prev, reply: value }))
+  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
+  const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
+  const handleContentExpand = () => setIsContentExpand(!isContentExpand)
+
   const handleWsCreateMessage = (message: MessageOut) => {
     if (isSoundPlay(message.author.ulid, message.text)) playChatSound()
     setFormState((prev) => {
@@ -266,14 +274,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     onUpdatePoll: handleWsUpdatePoll,
     scrollToBottom,
   })
-
-  const handleDrawer = () => setIsDrawer(!isDrawer)
-  const handleContent = () => setIsContent(!isContent)
-  const handleMessage = (value: string) => setFormState((prev) => ({ ...prev, message: value }))
-  const handleReply = (value: string) => setFormState((prev) => ({ ...prev, reply: value }))
-  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
-  const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
-  const handleContentExpand = () => setIsContentExpand(!isContentExpand)
 
   const handleSound = (next: ChatSound) => {
     if (next !== ChatSound.Off) playChatSound()

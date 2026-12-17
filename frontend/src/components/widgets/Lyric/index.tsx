@@ -27,6 +27,7 @@ export default function Lyric(props: Props): React.JSX.Element {
   const boxRef = useRef<HTMLDivElement>(null)
   const frameRef = useRef<number>(0)
   const userScrollRef = useRef<number>(0)
+
   const { isSynced, lines } = parseLyric(lyric)
   const activeIndex = isSynced ? activeLyricIndex(lines, currentTime + LOOKAHEAD_SECONDS) : -1
 

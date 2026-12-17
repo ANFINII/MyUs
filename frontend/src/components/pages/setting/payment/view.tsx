@@ -58,6 +58,7 @@ export default function Payment(props: Props): React.JSX.Element {
   const yearOptions = Array.from({ length: nowDate.year - SALES_START_YEAR + 1 }, (_, i) => String(nowDate.year - i)).map((y) => ({ label: t('setting.payment.sales.year', { year: y }), value: y }))
 
   const handleChange = () => router.push('/setting/payment/change')
+  const handleYear = (e: ChangeEvent<HTMLSelectElement>) => setYear(e.target.value)
 
   const handleMethod = async () => {
     setIsMethodLoading(true)
@@ -82,8 +83,6 @@ export default function Payment(props: Props): React.JSX.Element {
     }
     router.push(ret.value.url)
   }
-
-  const handleYear = (e: ChangeEvent<HTMLSelectElement>) => setYear(e.target.value)
 
   const handleSales = async () => {
     setIsSalesLoading(true)

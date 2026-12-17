@@ -75,6 +75,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const [isBreak, setIsBreak] = useState<boolean>(false)
 
   const thumbnails = sceneThumbnails(scene, duration)
+  const handleVolumeChange = (e: SyntheticEvent<HTMLVideoElement>) => saveVolume(e.currentTarget.volume)
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 't' || e.metaKey || e.ctrlKey || e.altKey) return
@@ -103,8 +104,6 @@ export default function VideoSkin(props: Props): React.JSX.Element {
     media.currentTime = time
     nextBreakRef.current = (Math.floor(time / AD_BREAK_SECONDS) + 1) * AD_BREAK_SECONDS
   }
-
-  const handleVolumeChange = (e: SyntheticEvent<HTMLVideoElement>) => saveVolume(e.currentTarget.volume)
 
   const handleTimeUpdate = (e: SyntheticEvent<HTMLVideoElement>) => {
     const media = e.currentTarget

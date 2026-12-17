@@ -30,7 +30,6 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
   const { dragIndex, dragOverIndex, dragItem } = useDragSort(items, onChange)
 
   const isError = error === '' && required && items.length === 0
-
   const handleAddClick = () => inputEl.current?.click()
 
   const handleAdd = (e: ChangeEvent<HTMLInputElement>) => {

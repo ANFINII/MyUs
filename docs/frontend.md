@@ -190,6 +190,7 @@ const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', co
 - `useState` の下に、JSX で使う順に並べる。関連するもの（`handleEndsOn` と `handleEndsOnClear` など）は隣に置く
 - 1行のハンドラーを先に続けて並べ、複数行のハンドラーはその下に置く。複数行のものが1行のものの間に入らないようにする
 - `router.push` を呼ぶ1行のハンドラー（`handleBack`・`handleRouter` など）は、1行のハンドラーの一番上に置く
+- 1行のハンドラーが別のハンドラーを呼ぶときは、呼ばれる側の下に置く。使う側が下
 
 ```typescript
 const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
@@ -234,6 +235,8 @@ return (
 ## const の並び
 
 - 1行の `const` は続けて置く。複数行の `const` が間に入るときは、前後の変数に依存しないなら、1行のまとまりの上に出す
+- 値と関数（ハンドラーなど）の間は、どちらも2つ以上あるときだけ空行で分ける。どちらかが1つなら空行を入れない
+- hooks のまとまりと、値・関数・ハンドラーの間は、空行で分ける。`useSuspenseQuery` で取るページの入口の `index.tsx` は、「データ取得」の節に従う
 
 ```typescript
 const labels = WEEK_DAYS.map((_, i) => {

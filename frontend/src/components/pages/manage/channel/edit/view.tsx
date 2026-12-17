@@ -37,7 +37,6 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
   const [isMembershipModal, setIsMembershipModal] = useState<boolean>(false)
 
   const price = membership.price
-
   const handleBack = () => router.push('/manage/channel')
   const handleMembershipModal = () => setIsMembershipModal(!isMembershipModal)
 

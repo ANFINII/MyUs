@@ -28,6 +28,7 @@ export default function Pagination(props: Props): React.JSX.Element {
   const { currentPage, totalPages, margin = 'mv_20', onChange } = props
 
   const pages = calcPages(currentPage, totalPages)
+
   const handlePrev = () => onChange(currentPage - 1)
   const handleNext = () => onChange(currentPage + 1)
   const handlePage = (page: number) => () => onChange(page)

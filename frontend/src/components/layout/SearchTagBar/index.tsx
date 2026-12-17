@@ -33,7 +33,6 @@ export default function SearchTagBar(): React.JSX.Element {
   }, [user])
 
   const visibleTags = user.isActive ? searchTags : []
-
   const handleModal = () => setIsModal(!isModal)
 
   const handleUpdate = (tags: SearchTagOut[]) => {

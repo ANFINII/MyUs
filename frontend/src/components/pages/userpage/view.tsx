@@ -106,6 +106,7 @@ export default function Userpage(props: Props): React.JSX.Element {
   const handleBioView = () => setIsBioView(!isBioView)
 
   const handleDescriptionView = () => setIsDescriptionView(!isDescriptionView)
+  const handleQuipDelete = (quipUlid: string) => setDeletedQuipUlids([...deletedQuipUlids, quipUlid])
 
   const handleFollow = (data: FollowOut) => {
     setIsFollow(data.isFollow)
@@ -124,8 +125,6 @@ export default function Userpage(props: Props): React.JSX.Element {
 
   const quipItems = [...quips, ...moreQuips].filter((q) => !deletedQuipUlids.includes(q.ulid))
   const isQuipMore = !isQuipEnd && quips.length >= QUIP_PAGE_SIZE
-
-  const handleQuipDelete = (quipUlid: string) => setDeletedQuipUlids([...deletedQuipUlids, quipUlid])
 
   const handleQuipMore = async () => {
     handleLoading(true)

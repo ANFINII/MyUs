@@ -33,6 +33,15 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
   const voteLimitOptions = Array.from({ length: voteLimitMax - 1 }, (_, i) => ({ label: t('message.poll.voteLimitItem', { count: i + 2 }), value: String(i + 2) }))
   const isCreateDisabled = question.trim() === '' || filledOptions.length < POLL_OPTION_MIN
 
+  const handleQuestion = (e: ChangeEvent<HTMLInputElement>) => setQuestion(e.target.value)
+  const handleOption = (index: number) => (e: ChangeEvent<HTMLInputElement>) => setOptions(options.map((o, i) => (i === index ? e.target.value : o)))
+  const handleOptionAdd = () => setOptions([...options, ''])
+  const handleOptionRemove = (index: number) => () => setOptions(options.filter((_, i) => i !== index))
+  const handleMultiple = () => setIsMultiple(!isMultiple)
+  const handleVoteLimit = (e: ChangeEvent<HTMLSelectElement>) => setVoteLimit(Number(e.target.value))
+  const handleEndsAt = (value: Date) => setEndsAt(value)
+  const handleEndsAtClear = () => setEndsAt(undefined)
+
   const handleReset = () => {
     setIsMultiple(false)
     setVoteLimit(undefined)
@@ -50,15 +59,6 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
     onCreate(question.trim(), { voteLimit: isMultiple ? Math.min(voteLimit ?? filledOptions.length, filledOptions.length) : 1, endsAt, options: filledOptions })
     handleReset()
   }
-
-  const handleQuestion = (e: ChangeEvent<HTMLInputElement>) => setQuestion(e.target.value)
-  const handleOption = (index: number) => (e: ChangeEvent<HTMLInputElement>) => setOptions(options.map((o, i) => (i === index ? e.target.value : o)))
-  const handleOptionAdd = () => setOptions([...options, ''])
-  const handleOptionRemove = (index: number) => () => setOptions(options.filter((_, i) => i !== index))
-  const handleMultiple = () => setIsMultiple(!isMultiple)
-  const handleVoteLimit = (e: ChangeEvent<HTMLSelectElement>) => setVoteLimit(Number(e.target.value))
-  const handleEndsAt = (value: Date) => setEndsAt(value)
-  const handleEndsAtClear = () => setEndsAt(undefined)
 
   return (
     <Modal

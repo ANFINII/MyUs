@@ -9,6 +9,7 @@ interface OutProps {
 
 export function usePagination(total: number, page: number): OutProps {
   const router = useRouter()
+
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE))
   const currentPage = Math.min(page, totalPages)
 

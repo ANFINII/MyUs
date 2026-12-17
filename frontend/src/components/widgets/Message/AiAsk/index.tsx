@@ -31,6 +31,9 @@ export default function AiAsk(props: Props): React.JSX.Element {
   const { links } = useMessageLinks(hrefs.map((href) => `<a href="${href}"></a>`).join(''))
 
   const isDisabled = isAsking || question.trim() === ''
+  const handleLinkRemove = (href: string) => setHrefs(hrefs.filter((h) => h !== href))
+
+  const handleSpeechResult = useCallback((transcript: string) => setQuestion((q) => (q + transcript).slice(0, QUESTION_LIMIT)), [])
 
   const handleQuestion = (e: ChangeEvent<HTMLTextAreaElement>) => {
     const found = (e.target.value.match(URL_PATTERN) ?? []).filter((url) => messageLinkUlid(url))
@@ -38,10 +41,6 @@ export default function AiAsk(props: Props): React.JSX.Element {
     setHrefs([...new Set([...hrefs, ...found])].slice(0, MESSAGE_LINK_MAX))
     setQuestion(found.reduce((text, url) => text.replace(url, ''), e.target.value))
   }
-
-  const handleLinkRemove = (href: string) => setHrefs(hrefs.filter((h) => h !== href))
-
-  const handleSpeechResult = useCallback((transcript: string) => setQuestion((q) => (q + transcript).slice(0, QUESTION_LIMIT)), [])
 
   const handleAsk = () => {
     if (isDisabled) return

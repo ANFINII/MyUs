@@ -11,7 +11,9 @@ export function I18nProvider(props: Props): React.JSX.Element {
   const { children } = props
 
   const router = useRouter()
+
   const locale = router.locale ?? DEFAULT_LOCALE
+
   const i18n = useMemo(() => createI18n(locale), [locale])
 
   return <I18nextProvider i18n={i18n}>{children}</I18nextProvider>

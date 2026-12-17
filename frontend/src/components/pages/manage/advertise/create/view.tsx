@@ -50,6 +50,13 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const isVideoLong = values.video !== undefined && isAdVideoLong(duration)
   const weekOptions = AD_WEEKS.map((weeks) => ({ label: t('manage.advertise.weeksOption', { count: weeks }), value: String(weeks) }))
 
+  const handleBack = () => router.push('/manage/advertise')
+  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
+  const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
+  const handleImage = (file: File) => setValues({ ...values, image: file })
+
   const handlePrice = async (weeks: number, format: AdFormat, regions: Region[]) => {
     const ret = await getPaymentAdPrice({ weeks, format, regions })
     if (ret.isErr()) {
@@ -58,13 +65,6 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
     }
     setEstimate(ret.value)
   }
-
-  const handleBack = () => router.push('/manage/advertise')
-  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
-  const handleImage = (file: File) => setValues({ ...values, image: file })
 
   const handleType = async (type: AdType) => {
     setValues({ ...values, type, endsOn: type === AdType.All ? undefined : values.endsOn })

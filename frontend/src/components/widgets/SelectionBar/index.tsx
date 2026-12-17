@@ -20,7 +20,6 @@ export default function SelectionBar(props: Props): React.JSX.Element {
   const [isModal, setIsModal] = useState<boolean>(false)
 
   const name = deleteName ?? t('manage.header.delete')
-
   const handleModal = () => setIsModal(!isModal)
 
   const handleDelete = async () => {

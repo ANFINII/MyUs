@@ -29,19 +29,20 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const { thumbnail, video, isPublished, ...other } = detail
 
   const globalAdvertises = useQuery(globalAdvertisesQuery(true))
+
   const videoAd = detail.isAdShown && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
+
   const [isAutoplay, setIsAutoplay] = useState<boolean>(false)
   const [isTheater, setIsTheater] = useState<boolean>(false)
   const [advertise, setAdvertise] = useState<AdvertiseOut | null>(videoAd)
 
   const media = { mediaPath: MediaPath.Video, ...other }
+  const handleTheater = () => setIsTheater(!isTheater)
 
   const handleAdEnd = () => {
     setAdvertise(null)
     setIsAutoplay(true)
   }
-
-  const handleTheater = () => setIsTheater(!isTheater)
 
   const renderVideo = (content: React.ReactNode) => (
     <div className={cx(style.media_detail_video, isTheater && style.theater)}>

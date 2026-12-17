@@ -8,6 +8,7 @@ import style from '../../Account.module.scss'
 export default function ResetDone(): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
+
   const handleBack = () => router.push('/account/login')
 
   return (

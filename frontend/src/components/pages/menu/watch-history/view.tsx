@@ -40,6 +40,7 @@ export default function WatchHistory(props: Props): React.JSX.Element {
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const mediaTypeOptions = [{ label: t('manage.analytics.all'), value: '' }, ...Object.values(MediaType).map((type) => ({ label: type, value: type }))]
+  const handleClear = () => setSelectedKeys(new Set())
 
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => {
     setSelectedKeys(new Set())
@@ -50,8 +51,6 @@ export default function WatchHistory(props: Props): React.JSX.Element {
     setSelectedKeys(new Set())
     handlePage(page)
   }
-
-  const handleClear = () => setSelectedKeys(new Set())
 
   const handleDelete = async () => {
     const ids = Array.from(selectedKeys).map(Number)
