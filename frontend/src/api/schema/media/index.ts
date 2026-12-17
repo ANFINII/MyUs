@@ -284,6 +284,8 @@ export interface ComicDetailsOut {
 }
 
 export interface PictureCreateIn extends MediaCreateIn {
+  price: number
+  isCommercial: boolean
   images?: File[]
 }
 

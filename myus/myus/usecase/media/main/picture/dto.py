@@ -13,6 +13,8 @@ class PictureCreateDTO:
     category_ulid: str
     title: str
     content: str
+    price: int
+    is_commercial: bool
     is_limited: bool
     is_published: bool
     published_at: datetime

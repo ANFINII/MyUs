@@ -280,7 +280,7 @@
 ##### 原寸の販売
 
 - 値段を付けると `Product` を作り、買った人は投稿の全部の画像をダウンロードできる。見せる画像とダウンロードする画像は同じファイルで、見るのは誰でも全部できる
-- 値段は作成のあと、編集画面で付ける。範囲の外は `error.picturePriceRange`
+- 値段は作成と編集のどちらでも付ける。作成は `price` が 1 以上のときに `Product` を作る。範囲の外は `error.picturePriceRange`
 - 買った人が商用で使ってよいかを、投稿者が `is_commercial` で決める。著作権の扱いは投稿者に任せる
 - 販売の入力は漫画と同じ `widgets/SaleInput` に、商用の可否の切り替えを入れる
 - 詳細 `GET /media/picture/{ulid}` は、`images`・`is_commercial` も返す

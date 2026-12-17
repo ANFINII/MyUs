@@ -63,6 +63,25 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
         if limited_ret.is_err:
             return Result.err(limited_ret.err_value)
 
+    price: PriceData | None = None
+    if input.price > 0:
+        if input.price > standard_price_max(ProductType.PICTURE):
+            high_price_ret = get_high_price_data(user_id)
+            if high_price_ret.is_err:
+                return Result.err(high_price_ret.err_value)
+
+            is_high_price = high_price_ret.ok_value
+            if not is_high_price:
+                log.info("plan required", user_id=user_id, price=input.price)
+                return Result.err(ForbiddenError("error.highPricePlanRequired"))
+
+        currency_ret = get_seller_currency_data(user_id)
+        if currency_ret.is_err:
+            return Result.err(currency_ret.err_value)
+
+        currency = currency_ret.ok_value
+        price = PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min, externals=[])
+
     picture_images = [convert_picture_upload(save_picture_upload(i, channel.ulid)) for i in images]
     thumbnail = save_picture_thumbnail(picture_images[0].image, channel.ulid) if len(picture_images) > 0 else ""
     category_data_ret = get_category_data(input.category_ulid)
@@ -77,7 +96,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
         title=input.title,
         content=input.content,
         thumbnail=thumbnail,
-        is_commercial=False,
+        is_commercial=input.is_commercial,
         view_count=0,
         like_count=0,
         is_limited=input.is_limited,
@@ -92,7 +111,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
     )
 
     repo = injector.get(PictureInterface)
-    create_ret = atomic_result(lambda: create_picture_data(new_data))
+    create_ret = atomic_result(lambda: create_picture_data(new_data, price))
     if create_ret.is_err:
         return Result.err(create_ret.err_value)
 
