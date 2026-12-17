@@ -52,7 +52,6 @@ export default function AiSelect(props: Props): React.JSX.Element {
 
   const isSending = instruction.trim() === '' || isAsking
   const handleInstruction = (e: ChangeEvent<HTMLTextAreaElement>) => setInstruction(e.target.value)
-  const handleChip = async (chip: (typeof CHIPS)[number]) => await handleSend(t(`textEditor.ai.fixInstruction.${chip}`))
 
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!(e.target instanceof HTMLTextAreaElement)) e.preventDefault()
@@ -78,6 +77,8 @@ export default function AiSelect(props: Props): React.JSX.Element {
     if (text.trim() === '' || isAsking) return
     await handleAiBlogFix(html, text.trim())
   }
+
+  const handleChip = async (chip: (typeof CHIPS)[number]) => await handleSend(t(`textEditor.ai.fixInstruction.${chip}`))
 
   const handleKeyDown = async (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !e.nativeEvent.isComposing) {

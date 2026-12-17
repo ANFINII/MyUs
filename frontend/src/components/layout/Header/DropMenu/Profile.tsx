@@ -26,12 +26,12 @@ export default function DropMenuProfile(props: Props): React.JSX.Element {
   const { resetUser } = useUser()
   const { handleToast } = useToast()
 
-  const handleLogin = () => handleRouter('/account/login')
-
   const handleRouter = (url: string) => {
     router.push(url)
     onClose()
   }
+
+  const handleLogin = () => handleRouter('/account/login')
 
   const handleLogout = async () => {
     const ret = await postLogout()

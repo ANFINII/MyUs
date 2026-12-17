@@ -10,9 +10,6 @@ export function useShare(): OutProps {
   const router = useRouter()
   const { handleToast } = useToast()
 
-  const handleCopyLink = async (path: string) => handleCopy(router.buildUrl(path), 'share.copied')
-  const handleCopyTitleLink = async (path: string, title: string) => handleCopy(`${title} | MyUs\n${router.buildUrl(path)}`, 'share.titleLinkCopied')
-
   const handleCopy = async (text: string, message: string) => {
     try {
       await navigator.clipboard.writeText(text)
@@ -21,6 +18,9 @@ export function useShare(): OutProps {
       handleToast('share.failed', true)
     }
   }
+
+  const handleCopyLink = async (path: string) => handleCopy(router.buildUrl(path), 'share.copied')
+  const handleCopyTitleLink = async (path: string, title: string) => handleCopy(`${title} | MyUs\n${router.buildUrl(path)}`, 'share.titleLinkCopied')
 
   return { handleCopyLink, handleCopyTitleLink }
 }
