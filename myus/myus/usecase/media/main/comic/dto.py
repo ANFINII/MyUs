@@ -12,6 +12,8 @@ class ComicCreateDTO:
     category_ulid: str
     title: str
     content: str
+    price: int
+    free_pages: int
     is_limited: bool
     is_published: bool
     published_at: datetime
