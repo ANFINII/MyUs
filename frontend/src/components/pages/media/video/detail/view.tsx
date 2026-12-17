@@ -31,13 +31,14 @@ export default function VideoDetail(props: Props): React.JSX.Element {
 
   const globalAdvertises = useQuery(globalAdvertisesQuery(true))
 
-  const media = { mediaPath: MediaPath.Video, ...other }
-  const videoAd = detail.isAdShown && !isMemberLocked(media) && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
+  const videoAd = detail.isAdShown && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
 
   const [isAutoplay, setIsAutoplay] = useState<boolean>(false)
   const [isTheater, setIsTheater] = useState<boolean>(false)
   const [advertise, setAdvertise] = useState<AdvertiseOut | null>(videoAd)
 
+  const media = { mediaPath: MediaPath.Video, ...other }
+  const isLocked = isMemberLocked(media)
   const handleTheater = () => setIsTheater(!isTheater)
 
   const handleAdEnd = () => {
@@ -58,7 +59,9 @@ export default function VideoDetail(props: Props): React.JSX.Element {
       <MediaDetail isPublished={isPublished}>
         <MemberGate media={media}>
           {renderVideo(
-            advertise !== null ? (
+            isLocked ? (
+              <ExImage src={thumbnail} />
+            ) : advertise !== null ? (
               <AdvertiseVideo item={advertise} onEnd={handleAdEnd} />
             ) : (
               <Suspense fallback={<ExImage src={thumbnail} />}>
