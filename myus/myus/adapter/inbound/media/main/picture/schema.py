@@ -12,6 +12,8 @@ class PictureCreateIn(BaseModel):
     category_ulid: str
     title: Title
     content: str
+    price: int
+    is_commercial: bool
     is_limited: bool
     is_published: bool
     published_at: datetime

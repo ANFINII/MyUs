@@ -8817,6 +8817,14 @@
                     "title": "Content",
                     "type": "string"
                   },
+                  "price": {
+                    "title": "Price",
+                    "type": "integer"
+                  },
+                  "is_commercial": {
+                    "title": "Is Commercial",
+                    "type": "boolean"
+                  },
                   "is_limited": {
                     "title": "Is Limited",
                     "type": "boolean"
@@ -8844,6 +8852,8 @@
                   "category_ulid",
                   "title",
                   "content",
+                  "price",
+                  "is_commercial",
                   "is_limited",
                   "is_published",
                   "published_at",
@@ -18865,6 +18875,14 @@
             "title": "Content",
             "type": "string"
           },
+          "price": {
+            "title": "Price",
+            "type": "integer"
+          },
+          "is_commercial": {
+            "title": "Is Commercial",
+            "type": "boolean"
+          },
           "is_limited": {
             "title": "Is Limited",
             "type": "boolean"
@@ -18884,6 +18902,8 @@
           "category_ulid",
           "title",
           "content",
+          "price",
+          "is_commercial",
           "is_limited",
           "is_published",
           "published_at"

@@ -6,10 +6,12 @@ import { postPicture } from 'api/internal/media/create'
 import { ChannelOut } from 'api/schema/channel'
 import { PictureCreateIn } from 'api/schema/media'
 import { CategoryOut } from 'api/schema/media/metadata/category'
+import { PaymentSellerOut } from 'api/schema/payment'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour } from 'utils/functions/datetime'
 import { PICTURE_IMAGE_MAX } from 'utils/functions/media/picture'
+import { picturePriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -25,14 +27,16 @@ import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import ImageListEditor from 'components/widgets/ImageListEditor'
 import LimitedToggle from 'components/widgets/LimitedToggle'
+import SaleInput from 'components/widgets/SaleInput'
 
 interface Props {
   channels: ChannelOut[]
   categories: CategoryOut[]
+  seller: PaymentSellerOut
 }
 
 export default function PictureCreate(props: Props): React.JSX.Element {
-  const { channels, categories } = props
+  const { channels, categories, seller } = props
 
   const channelUlid = channels.find((c) => c.isDefault)!.ulid
 
@@ -41,8 +45,9 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
+  const [isSale, setIsSale] = useState<boolean>(false)
   const [images, setImages] = useState<ImageItem[]>([])
-  const [values, setValues] = useState<PictureCreateIn>({ channelUlid, categoryUlid: '', title: '', content: '', isLimited: false, isPublished: true, publishedAt: datetimeHour() })
+  const [values, setValues] = useState<PictureCreateIn>({ channelUlid, categoryUlid: '', title: '', content: '', price: 0, isCommercial: false, isLimited: false, isPublished: true, publishedAt: datetimeHour() })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -51,6 +56,9 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handleSale = () => setIsSale(!isSale)
+  const handlePrice = (price: number) => setValues({ ...values, price })
+  const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
@@ -59,8 +67,14 @@ export default function PictureCreate(props: Props): React.JSX.Element {
     const { channelUlid, categoryUlid, title, content } = values
     const files = images.flatMap((image) => (image.file ? [image.file] : []))
     if (!validate({ channelUlid, categoryUlid, title, content, images: files })) return
+    const priceError = isSale ? picturePriceError(values.price) : ''
+    if (priceError !== '') {
+      handleToast(priceError, true)
+      return
+    }
+    const sale = isSale ? values : { ...values, price: 0, isCommercial: false }
     handleLoading(true)
-    const ret = await postPicture({ ...values, images: files })
+    const ret = await postPicture({ ...sale, images: files })
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -88,6 +102,9 @@ export default function PictureCreate(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" maxHeight="m" required error={error} onChange={handleText} />
           <ImageListEditor label={t('manage.form.image')} addLabel={t('manage.form.imageAdd')} hint={t('manage.form.imageHint')} items={images} max={PICTURE_IMAGE_MAX} required error={error} onChange={setImages} />
+          <SaleInput isSale={isSale} price={values.price} currency={seller.currency} isAvailable={seller.isAvailable} isEnabled={seller.isEnabled} onSale={handleSale} onPrice={handlePrice}>
+            <ToggleField label={t('manage.form.commercial')} isActive={values.isCommercial} onClick={handleCommercial} />
+          </SaleInput>
         </VStack>
       </form>
     </Main>
