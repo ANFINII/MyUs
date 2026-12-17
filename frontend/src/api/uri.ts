@@ -22,10 +22,10 @@ export const apiFollowees = base + '/user/followees'
 export const apiNotifications = base + '/user/notification'
 
 // Userpage
-export const apiUserpage = (ulid: string) => base + `/user/userpage/${ulid}`
-export const apiUserpageView = (ulid: string) => base + `/user/userpage/${ulid}/view`
-export const apiUserpageMedia = (ulid: string) => base + `/user/userpage/${ulid}/media`
-export const apiUserpageAdvertises = (ulid: string) => base + `/user/userpage/${ulid}/advertise`
+export const apiUserpage = (ulid: string) => base + `/userpage/${ulid}`
+export const apiUserpageView = (ulid: string) => base + `/userpage/${ulid}/view`
+export const apiUserpageMedia = (ulid: string) => base + `/userpage/${ulid}/media`
+export const apiUserpageAdvertises = (ulid: string) => base + `/userpage/${ulid}/advertise`
 
 // Channel
 export const apiChannels = base + '/channel'

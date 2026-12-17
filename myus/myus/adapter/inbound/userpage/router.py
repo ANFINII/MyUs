@@ -29,7 +29,7 @@ class UserpageAPI:
     router = Router()
 
     @staticmethod
-    @router.get("/userpage/{ulid}", response={200: UserpageOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("/{ulid}", response={200: UserpageOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
@@ -96,7 +96,7 @@ class UserpageAPI:
         return 200, data
 
     @staticmethod
-    @router.get("/userpage/{ulid}/media", response={200: UserpageMediaOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("/{ulid}/media", response={200: UserpageMediaOut, 400: ErrorOut, 500: ErrorOut})
     def list_media(request: HttpRequest, ulid: str, input: Query[SearchIn]):
         log.info("request", ulid=ulid, input=input)
 
@@ -136,7 +136,7 @@ class UserpageAPI:
         return 200, data
 
     @staticmethod
-    @router.get("/userpage/{ulid}/advertise", response={200: AdvertiseListOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("/{ulid}/advertise", response={200: AdvertiseListOut, 400: ErrorOut, 500: ErrorOut})
     def list_advertise(request: HttpRequest, ulid: str, input: Query[SearchIn]):
         log.info("request", ulid=ulid, input=input)
 
@@ -156,7 +156,7 @@ class UserpageAPI:
         return 200, AdvertiseListOut(total=len(advertises), is_advertise=True, items=convert_advertises(advertises, author_map))
 
     @staticmethod
-    @router.post("/userpage/{ulid}/view", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    @router.post("/{ulid}/view", response={200: None, 400: ErrorOut, 500: ErrorOut})
     def create_view(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 

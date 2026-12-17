@@ -467,7 +467,7 @@
 - 日付は日本時間で区切る
 - プランに関わらず全員の数を残す。見られるのを `Plan.is_analytics` で決めるのは、読む側
 - 閲覧は `view_count` を足したときだけ数える。フォローと登録は、状態が変わったときだけ数える
-- ユーザーページの閲覧は、対象をユーザーにして閲覧として数える。FE がユーザーページを開くたびに `POST /user/userpage/{ulid}/view`・`increment_userpage_view` を送り、同じ IP アドレスからは `AccessLog` で間を空けたものしか数えない
+- ユーザーページの閲覧は、対象をユーザーにして閲覧として数える。FE がユーザーページを開くたびに `POST /userpage/{ulid}/view`・`increment_userpage_view` を送り、同じ IP アドレスからは `AccessLog` で間を空けたものしか数えない
 - 数を足すときは `AnalyticsMetric` に値を足す。テーブルは変えない
 
 ##### 視聴時間と視聴者維持率
