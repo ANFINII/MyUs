@@ -58,8 +58,8 @@ export default function ComicCreate(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/manage/comic')
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
