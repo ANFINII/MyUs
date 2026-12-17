@@ -51,8 +51,6 @@ export function useRecording(props: Props): OutProps {
   const [isRecording, setIsRecording] = useState<boolean>(false)
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false)
 
-  const isSupported = getRecognitionClass() !== undefined
-
   const clearSpeakingTimer = (): void => {
     if (speakingTimerRef.current) clearTimeout(speakingTimerRef.current)
     speakingTimerRef.current = null
@@ -107,6 +105,8 @@ export function useRecording(props: Props): OutProps {
     recognition.start()
     setIsRecording(true)
   }, [isRecording, lang, onResult])
+
+  const isSupported = getRecognitionClass() !== undefined
 
   return { isRecording, isSpeaking, isSupported, handleToggle }
 }

@@ -44,8 +44,6 @@ export default function DateSelect(props: Props): React.JSX.Element {
 
   const { t, i18n } = useTranslation()
 
-  const locale = i18n.language
-
   const fieldRef = useRef<HTMLDivElement>(null)
   const popupRef = useRef<HTMLDivElement>(null)
   const [isOpen, setIsOpen] = useState<boolean>(false)
@@ -54,6 +52,7 @@ export default function DateSelect(props: Props): React.JSX.Element {
 
   useClickOutside({ actionRef: popupRef, triggerRef: fieldRef, isActive: isOpen, onClick: () => setIsOpen(false) })
 
+  const locale = i18n.language
   const bounds = dateBounds(mode, isTime, maxDate)
   const selected = partsDate(parts)
   const isError = !!error || (error === '' && required && !value)

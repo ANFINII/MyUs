@@ -19,14 +19,6 @@ export default function Toc(props: Props): React.JSX.Element {
   const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? '')
   const scrollRef = useRef<HTMLDivElement>(null)
 
-  const activeIndex = Math.max(
-    headings.findIndex((heading) => heading.id === activeId),
-    0,
-  )
-
-  const topLevel = Math.min(...headings.map((heading) => heading.level))
-  const progress = ((activeIndex + 1) / headings.length) * 100
-
   const followActive = (id: string) => {
     const container = scrollRef.current
     const button = container?.querySelector<HTMLElement>(`[data-toc-id="${id}"]`)
@@ -60,6 +52,14 @@ export default function Toc(props: Props): React.JSX.Element {
     document.addEventListener('scroll', handleScroll, true)
     return () => document.removeEventListener('scroll', handleScroll, true)
   }, [headings])
+
+  const activeIndex = Math.max(
+    headings.findIndex((heading) => heading.id === activeId),
+    0,
+  )
+
+  const topLevel = Math.min(...headings.map((heading) => heading.level))
+  const progress = ((activeIndex + 1) / headings.length) * 100
 
   const handleHeading = (id: string) => {
     setActiveId(id)

@@ -25,8 +25,6 @@ export default function Textarea(props: Props): React.JSX.Element {
   const ref = useRef<HTMLTextAreaElement>(null)
   const [isValue, setIsValue] = useState<boolean>(false)
 
-  const isError = !!error || (error === '' && required && !isValue && isEmpty(value))
-
   const adjustHeight = (height?: number) => {
     if (ref.current) {
       ref.current.style.height = height ? `${height}px` : '36px'
@@ -35,6 +33,8 @@ export default function Textarea(props: Props): React.JSX.Element {
   }
 
   useEffect(() => adjustHeight(height), [value, height])
+
+  const isError = !!error || (error === '' && required && !isValue && isEmpty(value))
 
   const handleChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     adjustHeight()
