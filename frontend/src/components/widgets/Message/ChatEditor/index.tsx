@@ -258,10 +258,9 @@ export default function ChatEditor(props: Props): React.JSX.Element {
 
   const { links, mediaLinks, externalLinks } = useMessageLinks(value)
 
-  const handleLinkRemove = (href: string) => onChange?.(removeMessageLinks(value, [href]))
-
   const handleModal = () => setIsModal(!isModal)
   const handleAi = () => setIsAi(!isAi)
+  const handleLinkRemove = (href: string) => onChange?.(removeMessageLinks(value, [href]))
 
   const handleAiAsk = async (question: string, messageUlids: string[]) => {
     const ai = await askAi(String(router.query.ulid ?? ''), question, messageUlids)

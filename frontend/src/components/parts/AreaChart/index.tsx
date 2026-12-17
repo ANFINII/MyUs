@@ -28,7 +28,6 @@ export default function AreaChart(props: Props): React.JSX.Element {
 
   const lastIndex = labels.length - 1
   const axisLabels = [labels[0], labels[Math.floor(lastIndex / 2)], labels[lastIndex]]
-
   const bases = labels.map(() => 0)
 
   const areas = series.map((s) => {

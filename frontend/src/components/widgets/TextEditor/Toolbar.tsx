@@ -114,7 +114,6 @@ export default function Toolbar(props: Props): React.JSX.Element {
   ]
 
   const btnClass = (isActive: boolean) => cx(style.button, isActive && style.button_active)
-
   const handleLine = () => setIsLineInput((prev) => !prev)
   const handleImageClick = () => fileRef.current?.click()
 

@@ -39,7 +39,6 @@ export default function Guide(): React.JSX.Element {
   const { t } = useTranslation()
 
   const comparePlans = [...plans.filter((plan) => plan.name === 'Free'), ...plans.filter((plan) => plan.name !== 'Free')]
-
   const headings = NAV_KEYS.map((key) => ({ id: key, level: 1, text: t(`menu.guide.${key}.nav`) }))
 
   return (

@@ -32,7 +32,6 @@ export default function AiAsk(props: Props): React.JSX.Element {
 
   const isDisabled = isAsking || question.trim() === ''
   const handleLinkRemove = (href: string) => setHrefs(hrefs.filter((h) => h !== href))
-
   const handleSpeechResult = (transcript: string) => setQuestion((q) => (q + transcript).slice(0, QUESTION_LIMIT))
 
   const handleQuestion = (e: ChangeEvent<HTMLTextAreaElement>) => {
