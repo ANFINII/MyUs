@@ -31,7 +31,6 @@ export default function SectionHeader(props: Props): React.JSX.Element {
   const periodRef = useRef<HTMLDivElement>(null)
   const [isMenu, setIsMenu] = useState<boolean>(false)
   const [isPeriod, setIsPeriod] = useState<boolean>(false)
-
   useClickOutside({ actionRef: periodRef, triggerRef: clockRef, isActive: isPeriod, onClick: () => setIsPeriod(false) })
 
   const { endsOn, expiresAt } = detail

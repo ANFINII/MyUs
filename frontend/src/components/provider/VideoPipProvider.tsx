@@ -22,9 +22,7 @@ export function VideoPipProvider(props: Props): React.JSX.Element {
   const { children } = props
 
   const [pip, setPip] = useState<VideoPip>()
-
   const open = useCallback((next: VideoPip) => setPip(next), [])
-
   const close = useCallback(() => setPip(undefined), [])
 
   const value = { pip, open, close }

@@ -33,7 +33,6 @@ export default function MediaDetailSeries(props: Props): React.JSX.Element {
   const { ulid: seriesUlid, title, items } = series
 
   const { t } = useTranslation()
-
   const [isOpen, setIsOpen] = useState<boolean>(false)
 
   const handleOpen = () => setIsOpen(!isOpen)

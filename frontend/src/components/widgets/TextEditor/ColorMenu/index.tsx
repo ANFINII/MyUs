@@ -26,7 +26,6 @@ export default function ColorMenu(props: Props): React.JSX.Element {
   const { value, title, onChange } = props
 
   const { t } = useTranslation()
-
   const [isMenu, setIsMenu] = useState<boolean>(false)
 
   const isCustom = !COLORS.some((color) => color.value === value)

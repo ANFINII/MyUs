@@ -20,7 +20,6 @@ export default function UnderlineInput(props: Props): React.JSX.Element {
   const { onSubmit, onCancel } = props
 
   const { t } = useTranslation()
-
   const [lineStyle, setLineStyle] = useState<string>('solid')
   const [lineColor, setLineColor] = useState<string>(COLORS[0].value)
 

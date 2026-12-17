@@ -16,7 +16,6 @@ interface OutProps {
 
 export function useMessageLinks(html: string): OutProps {
   const router = useRouter()
-
   const hrefs = useMemo(() => messageLinkHrefs(html), [html])
   const mediaLinks = useMemo(() => mediaLinkItemsOf(html), [html])
   const externalLinks = useMemo(() => externalLinkItemsOf(html), [html])

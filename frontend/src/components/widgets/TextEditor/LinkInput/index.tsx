@@ -13,7 +13,6 @@ export default function LinkInput(props: Props): React.JSX.Element {
   const { onSubmit, onCancel } = props
 
   const { t } = useTranslation()
-
   const inputRef = useRef<HTMLInputElement>(null)
 
   const handleSubmit = () => {
