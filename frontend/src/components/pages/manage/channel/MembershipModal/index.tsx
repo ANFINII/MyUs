@@ -15,6 +15,7 @@ import ToggleField from 'components/parts/Input/ToggleField'
 import Modal from 'components/parts/Modal'
 import VStack from 'components/parts/Stack/Vertical'
 import PlanHint from 'components/widgets/PlanHint'
+import TextLink from 'components/widgets/TextLink'
 
 const MEMBERSHIP_SUBSCRIBER_MIN = 10000
 
@@ -85,6 +86,9 @@ export default function MembershipModal(props: Props): React.JSX.Element {
         {!isOpenable && <PlanHint text={membershipHint()} />}
         <Input label={t('setting.mypage.membershipPriceLabel', { currency })} type="number" name="price" value={text} disabled={!isOpen} onChange={handlePrice} />
         <span>{t('setting.mypage.membershipHint')}</span>
+        <TextLink href="/menu/guide#support" isNewTab>
+          {t('setting.mypage.membershipRule')}
+        </TextLink>
       </VStack>
     </Modal>
   )
