@@ -21,13 +21,12 @@ export default function AnalyticsSourceTrend(props: Props): React.JSX.Element {
   const length = sources[0]?.counts.length ?? 0
   const step = length > 90 ? 7 : 1
   const rest = sources.slice(SOURCE_COUNT)
+  const title = t('manage.analytics.sourceTrend')
 
   const series = [
     ...sources.slice(0, SOURCE_COUNT).map((s) => ({ label: t(`manage.analytics.source.${s.source}`), values: sumEvery(s.counts, step) })),
     ...(rest.length > 0 ? [{ label: t('manage.analytics.sourceRest'), values: sumEvery(Array.from({ length }, (_, i) => rest.reduce((sum, s) => sum + (s.counts[i] ?? 0), 0)), step) }] : []),
   ]
-
-  const title = t('manage.analytics.sourceTrend')
 
   return (
     <AnalyticsSection title={title}>

@@ -32,7 +32,6 @@ export default function AnalyticsWeekday(props: Props): React.JSX.Element {
       total.days += 1
     }
   })
-  const averages = totals.map((total) => Math.round(total.sum / (total.days || 1)))
 
   const labels = WEEK_DAYS.map((_, i) => {
     const date = toDate(MONDAY)
@@ -40,6 +39,7 @@ export default function AnalyticsWeekday(props: Props): React.JSX.Element {
     return date.toLocaleDateString(i18n.language, { weekday: 'short' })
   })
 
+  const averages = totals.map((total) => Math.round(total.sum / (total.days || 1)))
   const best = averages.indexOf(Math.max(...averages))
   const title = t('manage.analytics.weekday')
 

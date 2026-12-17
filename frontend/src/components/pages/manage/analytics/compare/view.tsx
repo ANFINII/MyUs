@@ -50,16 +50,15 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
     )
   }
 
-  const works = data.works.map((work) => ({ ...work, totals: cumulativeSum(work.counts) }))
-  const length = Math.max(0, ...works.map((work) => work.totals.length))
-  const labels = Array.from({ length }, (_, i) => t('manage.analytics.days', { count: i + 1 }))
-
   const metricItems = [
     { key: AnalyticsCompareMetric.View, label: t('manage.table.view') },
     { key: AnalyticsCompareMetric.Like, label: t('manage.table.like') },
     { key: AnalyticsCompareMetric.Watch, label: t('manage.analytics.watch') },
   ]
 
+  const works = data.works.map((work) => ({ ...work, totals: cumulativeSum(work.counts) }))
+  const length = Math.max(0, ...works.map((work) => work.totals.length))
+  const labels = Array.from({ length }, (_, i) => t('manage.analytics.days', { count: i + 1 }))
   const formatValue = params.metric === AnalyticsCompareMetric.Watch ? formatHours : formatCount
   const title = t('manage.analytics.compareTrend', { name: metricItems.find((item) => item.key === params.metric)?.label })
 
