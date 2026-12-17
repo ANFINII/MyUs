@@ -199,7 +199,7 @@ const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', co
 - URL とページの対応は `src/lib/routes.tsx` の1ファイルにまとめ、ページを足すときは `page()` を1行足す
 - ルートは `components/pages/` の `index.tsx` を `lazyRouteComponent` で読み込むだけにする
 - 動的なパスパラメータは `$ulid` のように `$` で始める
-- 新しい一覧の画面を足したら `frontend/public/sitemap.xml` にも足す
+- 新しい一覧の画面を足したら、BE の `adapter/inbound/sitemap/convert.py` の `STATIC_PATHS` にも足す
 - 画面遷移では言語を付けずにパスを書く。表示中の言語が付く
 
 ```typescript

@@ -11,7 +11,7 @@ import { removeMediaLinks } from 'utils/functions/media/common'
 import { cardHrefs } from 'utils/functions/media/link'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
-import { useRouter } from 'components/hooks/useRouter'
+import { useShare } from 'components/hooks/useShare'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ActionButton from 'components/parts/Action/Button'
@@ -43,10 +43,10 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const { quip, onDelete } = props
   const { ulid, createdAt, author, images, channel, reposter } = quip
 
-  const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
   const { formatDatetime, formatTimeAgo } = useDatetime()
+  const { handleCopyLink } = useShare()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [isMenu, setIsMenu] = useState<boolean>(false)
@@ -124,15 +124,6 @@ export default function QuipItem(props: Props): React.JSX.Element {
     setDeleteNote(undefined)
   }
 
-  const handleCopyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(router.buildUrl(`/quip/${ulid}`))
-      handleToast('share.copied', false)
-    } catch {
-      handleToast('share.failed', true)
-    }
-  }
-
   const handleDelete = async () => {
     handleLoading(true)
     const ret = await deleteQuip(ulid)
@@ -143,7 +134,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   }
 
   const actionItems = [
-    { icon: <IconCopy size="16" />, label: t('action.copyLink'), onClick: handleCopyLink },
+    { icon: <IconCopy size="16" />, label: t('action.copyLink'), onClick: () => handleCopyLink(`/quip/${ulid}`) },
     ...(isAuthor
       ? [
           { icon: <IconPlus size="16" />, label: t('quip.note.add'), onClick: handleNoteModal },

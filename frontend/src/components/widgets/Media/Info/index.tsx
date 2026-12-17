@@ -10,6 +10,7 @@ import CountLike from 'components/parts/Count/Like'
 import CountView from 'components/parts/Count/View'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
+import ShareButton from 'components/widgets/Button/Share'
 import SubscribeButton from 'components/widgets/Button/Subscribe'
 import MediaChildren from 'components/widgets/Media/Children'
 import MediaDescription from 'components/widgets/Media/Description'
@@ -83,6 +84,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
         <div className={cx(style.counts, style[size])}>
           <CountView size={iconSize} viewCount={viewCount} />
           <CountLike isLike={isLike} disable={!user.isActive} size={iconSize} count={likeCount} onClick={onLike} />
+          <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} />
         </div>
         <HStack gap="4" justify="between" className={style.profile}>
           <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />

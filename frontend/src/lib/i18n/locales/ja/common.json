@@ -1082,7 +1082,9 @@
   },
   "share": {
     "button": "共有",
+    "titleLink": "タイトルとリンク",
     "copied": "リンクをコピーしました",
+    "titleLinkCopied": "タイトルとリンクをコピーしました",
     "failed": "リンクのコピーに失敗しました"
   },
   "playlist": {

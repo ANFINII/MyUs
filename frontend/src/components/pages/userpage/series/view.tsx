@@ -52,7 +52,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
             <h2 className={style.title}>{title}</h2>
           </div>
           <div className={style.actions}>
-            <ShareButton path={`/userpage/series/${ulid}`} />
+            <ShareButton path={`/userpage/series/${ulid}`} title={title} />
           </div>
         </div>
       </section>

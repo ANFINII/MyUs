@@ -1,28 +1,39 @@
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useRouter } from 'components/hooks/useRouter'
-import { useToast } from 'components/hooks/useToast'
+import { useShare } from 'components/hooks/useShare'
+import ActionList from 'components/parts/Action/List'
 import Button from 'components/parts/Button'
+import IconCardText from 'components/parts/Icon/CardText'
+import IconCopy from 'components/parts/Icon/Copy'
 import IconShare from 'components/parts/Icon/Share'
+import style from './Share.module.scss'
 
 interface Props {
   path: string
+  title: string
 }
 
 export default function ShareButton(props: Props): React.JSX.Element {
-  const { path } = props
+  const { path, title } = props
 
-  const router = useRouter()
   const { t } = useTranslation()
-  const { handleToast } = useToast()
+  const { handleCopyLink, handleCopyTitleLink } = useShare()
+  const [isMenu, setIsMenu] = useState<boolean>(false)
+  const triggerRef = useRef<HTMLDivElement>(null)
 
-  const handleShare = async () => {
-    try {
-      await navigator.clipboard.writeText(router.buildUrl(path))
-      handleToast('share.copied', false)
-    } catch {
-      handleToast('share.failed', true)
-    }
-  }
+  const handleMenu = () => setIsMenu(!isMenu)
 
-  return <Button name={t('share.button')} size="s" icon={<IconShare size="1em" />} onClick={handleShare} />
+  const actionItems = [
+    { icon: <IconCopy size="16" />, label: t('action.copyLink'), onClick: () => handleCopyLink(path) },
+    { icon: <IconCardText size="16" />, label: t('share.titleLink'), onClick: () => handleCopyTitleLink(path, title) },
+  ]
+
+  return (
+    <div ref={triggerRef} className={style.share}>
+      <Button name={t('share.button')} size="s" icon={<IconShare size="1em" />} onClick={handleMenu} />
+      <div className={style.share_list}>
+        <ActionList open={isMenu} onClose={handleMenu} size="m" triggerRef={triggerRef} items={actionItems} />
+      </div>
+    </div>
+  )
 }
