@@ -30,27 +30,26 @@ export default function Design(props: Props): React.JSX.Element {
   const [before, setBefore] = useState<string>('')
   const [kinds, setKinds] = useState<AiBlogDesignKind[]>([AiBlogDesignKind.LeftLine, AiBlogDesignKind.HeadingLine, AiBlogDesignKind.Marker, AiBlogDesignKind.Divider])
 
+  const handleRun = async () => await handleAiBlogDesign(before, color, mood, kinds)
   const handleCustom = (e: ChangeEvent<HTMLInputElement>) => setColor(e.target.value)
   const handleKind = (kind: AiBlogDesignKind) => setKinds(kinds.includes(kind) ? kinds.filter((k) => k !== kind) : [...kinds, kind])
+
+  const handleApply = () => {
+    if (!aiBlogDesign) return
+    editor.chain().focus().setContent(aiBlogDesign.html, { emitUpdate: true }).run()
+    handleClose()
+  }
 
   const handleClose = () => {
     setIsModal(false)
     handleAiBlogDesignClear()
   }
 
-  const handleRun = async () => await handleAiBlogDesign(before, color, mood, kinds)
-
   const handleOpen = async () => {
     const html = editor.getHTML()
     setBefore(html)
     setIsModal(true)
     await handleAiBlogDesign(html, color, mood, kinds)
-  }
-
-  const handleApply = () => {
-    if (!aiBlogDesign) return
-    editor.chain().focus().setContent(aiBlogDesign.html, { emitUpdate: true }).run()
-    handleClose()
   }
 
   const actions = [

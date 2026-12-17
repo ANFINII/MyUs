@@ -188,6 +188,7 @@ const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', co
 ## ハンドラー
 
 - `useState` の下に、JSX で使う順に並べる。関連するもの（`handleEndsOn` と `handleEndsOnClear` など）は隣に置く
+- 1行のハンドラーを先に続けて並べ、複数行のハンドラーはその下に置く。複数行のものが1行のものの間に入らないようにする
 
 ```typescript
 const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })

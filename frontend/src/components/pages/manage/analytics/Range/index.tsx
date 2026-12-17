@@ -41,14 +41,13 @@ export default function AnalyticsRange(props: Props): React.JSX.Element {
   const handleOpen = () => setIsOpen(!isOpen)
   const handleFrom = (date: Date) => setFrom(dateLocal(date))
   const handleTo = (date: Date) => setTo(dateLocal(date))
+  const handleApply = () => onApply(from, to)
 
   const handlePreset = (presetFrom: string, presetTo: string) => () => {
     setFrom(presetFrom)
     setTo(presetTo)
     onApply(presetFrom, presetTo)
   }
-
-  const handleApply = () => onApply(from, to)
 
   return (
     <div className={style.range}>

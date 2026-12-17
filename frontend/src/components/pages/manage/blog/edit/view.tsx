@@ -59,31 +59,19 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
   const isPublishedAtEdit = toDate(publishedAt) > toDate()
 
-  const handleBack = () => router.push('/manage/blog')
   const handleModal = () => setIsModal(!isModal)
+  const handleBack = () => router.push('/manage/blog')
+  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
+  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
+  const handlePromotion = () => setValues({ ...values, isPromotion: !values.isPromotion })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleFile = (file: File) => setValues({ ...values, thumbnail: file })
-  const handlePromotion = () => setValues({ ...values, isPromotion: !values.isPromotion })
-  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
-  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
-
-  const handleSale = () => {
-    const sale = isSale ? { saleStatus: SaleStatus.Free, paidText: '', price: 0 } : { saleStatus: SaleStatus.OnSale }
-    setValues({ ...values, ...sale })
-    setIsSale(!isSale)
-  }
-
+  const handlePrice = (price: number) => setValues({ ...values, price })
   const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
   const handlePaidText = (html: string) => setValues({ ...values, paidText: normalizeRichtext(html) })
-  const handlePrice = (price: number) => setValues({ ...values, price })
-
-  const handleRichtext = (html: string) => {
-    const richtext = normalizeRichtext(html)
-    setValues({ ...values, richtext })
-  }
 
   const handleForm = async () => {
     const { categoryUlid, title, content, richtext } = values
@@ -101,6 +89,17 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
       return
     }
     handleToast(Fetch.Save, false)
+  }
+
+  const handleRichtext = (html: string) => {
+    const richtext = normalizeRichtext(html)
+    setValues({ ...values, richtext })
+  }
+
+  const handleSale = () => {
+    const sale = isSale ? { saleStatus: SaleStatus.Free, paidText: '', price: 0 } : { saleStatus: SaleStatus.OnSale }
+    setValues({ ...values, ...sale })
+    setIsSale(!isSale)
   }
 
   const button = (
