@@ -8,9 +8,9 @@ import ActionList from 'components/parts/Action/List'
 import Button from 'components/parts/Button'
 import IconCardText from 'components/parts/Icon/CardText'
 import IconCopy from 'components/parts/Icon/Copy'
-import IconPlay from 'components/parts/Icon/Play'
 import IconQuip from 'components/parts/Icon/Quip'
 import IconShare from 'components/parts/Icon/Share'
+import IconStopwatch from 'components/parts/Icon/Stopwatch'
 import QuipCreateModal from 'components/widgets/Modal/QuipCreate'
 import style from './Share.module.scss'
 
@@ -43,7 +43,7 @@ export default function ShareButton(props: Props): React.JSX.Element {
   const actionItems = [
     { icon: <IconCopy size="16" />, label: t('action.copyLink'), onClick: () => handleCopyLink(path) },
     { icon: <IconCardText size="16" />, label: t('share.titleLink'), onClick: () => handleCopyTitleLink(path, title) },
-    ...(isTime ? [{ icon: <IconPlay size="16" type="play" />, label: t('share.timeLink'), onClick: () => handleCopyTimeLink(path) }] : []),
+    ...(isTime ? [{ icon: <IconStopwatch size="16" />, label: t('share.timeLink'), onClick: () => handleCopyTimeLink(path) }] : []),
     ...(user.isActive ? [{ icon: <IconQuip size="16" />, label: t('share.quip'), onClick: handleModal }] : []),
   ]
 
