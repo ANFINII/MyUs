@@ -10,7 +10,7 @@ import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
 import ButtonTrash from 'components/parts/Button/Trash'
-import IconChevron from 'components/parts/Icon/Chevron'
+import IconArrow from 'components/parts/Icon/Arrow'
 import IconGrip from 'components/parts/Icon/Grip'
 import Input from 'components/parts/Input'
 import Modal from 'components/parts/Modal'
@@ -92,10 +92,10 @@ export default function SearchTagModal(props: Props): React.JSX.Element {
               </span>
               <span className={style.name}>{tag.name}</span>
               <button type="button" title={t('searchTag.up')} className={style.move} disabled={index === 0} onClick={() => handleMove(index, -1)}>
-                <IconChevron size="14" type="up" />
+                <IconArrow size="14" type="up" />
               </button>
               <button type="button" title={t('searchTag.down')} className={style.move} disabled={index === editTags.length - 1} onClick={() => handleMove(index, 1)}>
-                <IconChevron size="14" type="down" />
+                <IconArrow size="14" type="down" />
               </button>
               <ButtonTrash size="m" background="gray" onClick={() => handleDelete(index)} />
             </div>
