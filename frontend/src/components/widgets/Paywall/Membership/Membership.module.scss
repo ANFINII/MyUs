@@ -74,8 +74,14 @@
       position: relative;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 16px;
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .price {
@@ -90,7 +96,7 @@
       font-weight: normal;
     }
 
-    .closed {
+    .note {
       margin: 0;
       font-size: 14px;
     }
@@ -103,8 +109,17 @@
     }
 
     .skeleton_price {
+      display: block;
       width: 120px;
       height: 32px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .skeleton_note {
+      display: block;
+      width: 200px;
+      height: 16px;
       border-radius: 4px;
       background: rgba(255, 255, 255, 0.5);
     }
