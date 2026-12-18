@@ -1,4 +1,6 @@
+import { PaymentSellerPurchaseOut } from 'api/schema/payment'
 import { Currency } from 'utils/constants/enum'
+import { toDate } from 'utils/functions/datetime'
 
 const priceDigits = (currency: Currency): number => new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions().maximumFractionDigits ?? 0
 
@@ -49,4 +51,33 @@ export const chatPriceError = (price: number, endsOn?: Date, saleEndsOn?: Date):
   if (endsOn && !saleEndsOn) return 'error.salePeriodRequired'
   if (endsOn && saleEndsOn && saleEndsOn.getTime() >= endsOn.getTime()) return 'error.salePeriodAfterPeriod'
   return ''
+}
+
+export interface SaleWorkItem extends Omit<PaymentSellerPurchaseOut, 'amount'> {
+  unitPrice: number
+  count: number
+  amount: number
+}
+
+export const saleWorkItems = (sales: PaymentSellerPurchaseOut[]): SaleWorkItem[] => {
+  const works = new Map<string, SaleWorkItem>()
+  for (const sale of sales) {
+    const key = `${sale.mediaType}-${sale.ulid}`
+    const work = works.get(key)
+    if (!work) {
+      works.set(key, { ...sale, unitPrice: sale.amount, count: 1 })
+      continue
+    }
+    const isLatest = toDate(sale.createdAt).getTime() > toDate(work.createdAt).getTime()
+    works.set(key, {
+      ...work,
+      unitPrice: isLatest ? sale.amount : work.unitPrice,
+      count: work.count + 1,
+      amount: work.amount + sale.amount,
+      fee: work.fee + sale.fee,
+      earning: work.earning + sale.earning,
+      createdAt: isLatest ? sale.createdAt : work.createdAt,
+    })
+  }
+  return [...works.values()].sort((a, b) => b.count - a.count)
 }
