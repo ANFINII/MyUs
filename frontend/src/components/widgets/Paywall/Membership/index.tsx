@@ -6,6 +6,7 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
+import Link from 'components/parts/Link'
 import MembershipIntro from 'components/widgets/MembershipIntro'
 import style from './Membership.module.scss'
 
@@ -13,11 +14,12 @@ interface Props {
   channelUlid: string
   channelName: string
   channelAvatar: string
+  ownerUlid: string
   className?: string
 }
 
 export default function PaywallMembership(props: Props): React.JSX.Element {
-  const { channelUlid, channelName, channelAvatar, className } = props
+  const { channelUlid, channelName, channelAvatar, ownerUlid, className } = props
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
@@ -34,7 +36,9 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
     <section className={cx(style.wall, className)}>
       <div className={style.banner}>{!isLoading && <ExImage src={data?.banner} title={channelName} />}</div>
       <div className={style.head}>
-        <ExImage src={channelAvatar} title={channelName} className={style.avatar} />
+        <Link href={`/userpage/${ownerUlid}`} className={style.avatar_link}>
+          <ExImage src={channelAvatar} title={channelName} className={style.avatar} />
+        </Link>
         <h3 className={style.title}>{t('membership.bannerTitle', { name: channelName })}</h3>
       </div>
       <div className={style.intro}>{!isLoading && !!data?.description && <MembershipIntro text={data.description} isFull />}</div>

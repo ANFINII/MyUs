@@ -14,7 +14,7 @@ import VStack from 'components/parts/Stack/Vertical'
 import PaywallMembership from 'components/widgets/Paywall/Membership'
 
 interface Props {
-  channel: { ulid: string; name: string; avatar: string }
+  channel: { ulid: string; name: string; avatar: string; owner: { ulid: string } }
   isSelf: boolean
 }
 
@@ -51,7 +51,7 @@ export default function MembershipButton(props: Props): React.JSX.Element {
       <>
         <Button color="gold" size="s" name={t(data.isClosed ? 'membership.closed' : 'membership.join')} disabled={isSelf || data.isClosed} onClick={handleModal} />
         <Modal open={isModal} onClose={handleModal} title={t('membership.join')} size="l">
-          <PaywallMembership channelUlid={channelUlid} channelName={channel.name} channelAvatar={channel.avatar} />
+          <PaywallMembership channelUlid={channelUlid} channelName={channel.name} channelAvatar={channel.avatar} ownerUlid={channel.owner.ulid} />
         </Modal>
       </>
     )

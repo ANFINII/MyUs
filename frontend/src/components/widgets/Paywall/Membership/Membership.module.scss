@@ -22,8 +22,12 @@
     padding: 0 32px;
     margin-top: -44px;
 
-    .avatar {
+    .avatar_link {
+      display: flex;
       flex-shrink: 0;
+    }
+
+    .avatar {
       width: 88px;
       height: 88px;
       object-fit: cover;
