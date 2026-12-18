@@ -52,7 +52,7 @@ export default function MembershipModal(props: Props): React.JSX.Element {
 
   const handleOpen = () => setIsOpen(!isOpen)
   const handlePrice = (e: ChangeEvent<HTMLInputElement>) => setText(e.target.value)
-  const handleDescription = (e: ChangeEvent<HTMLTextAreaElement>) => setDescription(e.target.value.slice(0, MEMBERSHIP_DESCRIPTION_MAX))
+  const handleDescription = (e: ChangeEvent<HTMLTextAreaElement>) => setDescription(e.target.value)
 
   const handleClose = () => {
     setIsOpen(price !== undefined)
@@ -98,6 +98,7 @@ export default function MembershipModal(props: Props): React.JSX.Element {
           placeholder={t('setting.mypage.membershipDescriptionPlaceholder')}
           height={160}
           maxHeight="l"
+          maxLength={MEMBERSHIP_DESCRIPTION_MAX}
           disabled={!isOpen}
           onChange={handleDescription}
         />

@@ -13,6 +13,7 @@ interface Props {
   className?: string
   height?: number
   maxHeight?: 's' | 'm' | 'l'
+  maxLength?: number
   required?: boolean
   disabled?: boolean
   autoFocus?: boolean
@@ -20,7 +21,7 @@ interface Props {
 }
 
 export default function Textarea(props: Props): React.JSX.Element {
-  const { label, value, error, className, height, maxHeight, required = false, onChange, ...rest } = props
+  const { label, value, error, className, height, maxHeight, maxLength, required = false, onChange, ...rest } = props
 
   const ref = useRef<HTMLTextAreaElement>(null)
   const [isValue, setIsValue] = useState<boolean>(false)
@@ -50,7 +51,12 @@ export default function Textarea(props: Props): React.JSX.Element {
           {required && <span className={style.required}>*</span>}
         </label>
       )}
-      <textarea {...rest} id={label} ref={ref} value={value} required={required} onChange={handleChange} className={cx(style.textarea, maxHeight && style[maxHeight], isError && style.error)} />
+      <textarea {...rest} id={label} ref={ref} value={value} maxLength={maxLength} required={required} onChange={handleChange} className={cx(style.textarea, maxHeight && style[maxHeight], isError && style.error)} />
+      {maxLength !== undefined && (
+        <span className={style.counter}>
+          {(value ?? '').length}/{maxLength}
+        </span>
+      )}
       {error && <p className={style.error_text}>{error}</p>}
     </div>
   )

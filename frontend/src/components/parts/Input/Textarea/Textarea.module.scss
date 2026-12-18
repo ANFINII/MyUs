@@ -26,4 +26,11 @@
       overflow-y: auto;
     }
   }
+
+  .counter {
+    display: block;
+    font-size: 12px;
+    text-align: right;
+    color: rgb(120, 120, 120);
+  }
 }
