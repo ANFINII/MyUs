@@ -13,7 +13,7 @@ import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { ChatSound, FetchError, MediaPath, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
 import { getChatSound, hasSelfMention, messageElementId, normalizeAiBlocks, playChatSound, saveChatSound, textHtml, isEmptyHtml } from 'utils/functions/media/chat'
-import { isMemberLocked } from 'utils/functions/media/common'
+import { isMemberLocked, mediaMetaTitle } from 'utils/functions/media/common'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -378,7 +378,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle="Chat">
+    <Main metaTitle={mediaMetaTitle(detail)}>
       <MediaDetail isPublished={detail.isPublished}>
         <div className={style.chat_section}>
           <div className={style.body_row}>

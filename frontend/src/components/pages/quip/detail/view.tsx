@@ -18,7 +18,7 @@ export default function QuipDetail(props: Props): React.JSX.Element {
   const handleBack = () => router.push('/quip')
 
   return (
-    <Main title="Quip" size="m" isHeader={false}>
+    <Main title="Quip" metaTitle={`${data.author.nickname} | Quip`} size="m" isHeader={false}>
       <div className={style.page}>
         <div className={style.main}>
           <div className={style.quip}>

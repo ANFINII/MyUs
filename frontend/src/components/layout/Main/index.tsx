@@ -28,7 +28,7 @@ export default function Main(props: Props): React.JSX.Element {
 
   return (
     <main className={style.main}>
-      <Meta title={title || metaTitle} />
+      <Meta title={metaTitle || title} />
       {type === 'defalt' && (
         <>
           <div className={cx(style.header, !isHeader && style.pc_only)}>

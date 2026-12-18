@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { BlogDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
 import { buildToc } from 'utils/functions/media/blog'
-import { isMemberLocked } from 'utils/functions/media/common'
+import { isMemberLocked, mediaMetaTitle } from 'utils/functions/media/common'
 import Main from 'components/layout/Main'
 import BlogArticle from 'components/widgets/BlogArticle'
 import MediaDetail from 'components/widgets/Media/Detail'
@@ -30,7 +30,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   const article = buildToc(richtext, paidText)
 
   return (
-    <Main metaTitle="Blog">
+    <Main metaTitle={mediaMetaTitle(detail)}>
       <MediaDetail isPublished={isPublished}>
         <MemberGate media={media}>
           <div className={style.media_detail}>

@@ -162,7 +162,7 @@ export default function Userpage(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle={`${nickname} - MyUs`} search={tabSearch[selectedTab]}>
+    <Main metaTitle={nickname} search={tabSearch[selectedTab]}>
       <div className={style.userpage}>
         <figure className={style.banner}>
           <ExImage src={banner} title={nickname} />
