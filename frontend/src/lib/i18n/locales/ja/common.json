@@ -56,6 +56,7 @@
     "channelNotFound": "チャンネルが見つかりません",
     "channelArchiveDefault": "最初のチャンネルはアーカイブできません",
     "channelArchiveMembership": "メンバーシップを開いているチャンネルはアーカイブできません。先にメンバーシップを閉じてください",
+    "subscribeOwner": "自分のチャンネルは登録できません",
     "seriesNotFound": "シリーズが見つかりません",
     "seriesPlanRequired": "シリーズは有料プランで作成できます",
     "playlistNotFound": "プレイリストが見つかりません",
