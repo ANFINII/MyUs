@@ -10,7 +10,7 @@ interface Props {
 export default function Meta(props: Props): React.JSX.Element {
   const { title, description, url, locale, siteName, canonical } = props
 
-  const pageTitle = title ? `MyUs | ${title}` : 'MyUs'
+  const pageTitle = title ? `${title} | MyUs` : 'MyUs'
 
   return (
     <>

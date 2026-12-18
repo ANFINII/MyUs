@@ -48,7 +48,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle="Audio">
+    <Main metaTitle={`${detail.title} | ${detail.channel.name}`}>
       <MediaDetail isPublished={isPublished}>
         <MemberGate media={media}>
           <div className={style.media_detail_audio}>

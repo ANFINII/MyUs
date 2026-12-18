@@ -30,7 +30,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   const article = buildToc(richtext, paidText)
 
   return (
-    <Main metaTitle="Blog">
+    <Main metaTitle={`${detail.title} | ${detail.channel.name}`}>
       <MediaDetail isPublished={isPublished}>
         <MemberGate media={media}>
           <div className={style.media_detail}>

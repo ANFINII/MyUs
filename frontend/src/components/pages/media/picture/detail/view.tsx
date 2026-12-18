@@ -56,7 +56,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle="Picture">
+    <Main metaTitle={`${detail.title} | ${detail.channel.name}`}>
       <MediaDetail isPublished={isPublished}>
         <MemberGate media={media}>
           <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>

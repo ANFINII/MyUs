@@ -55,7 +55,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const renderBreak = videoAd ? (onEnd: () => void) => <AdvertiseVideo item={videoAd} onEnd={onEnd} /> : undefined
 
   return (
-    <Main metaTitle="Video">
+    <Main metaTitle={`${detail.title} | ${detail.channel.name}`}>
       <MediaDetail isPublished={isPublished}>
         <MemberGate media={media}>
           {renderVideo(
