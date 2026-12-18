@@ -2,7 +2,7 @@ from myus.domain.channel.data import ChannelData
 from myus.domain.channel.interface import ChannelInterface
 from myus.domain.subscribe.interface import FilterOption, PageOption, SortOption, SubscribeInterface
 from myus.injectors.container import injector
-from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
+from myus.utils.common.result import FatalError, NotFoundError, Result, ValidationError
 from myus.utils.functions.transaction import atomic_result
 from .convert import save_subscribe_data
 from .dto import SubscribeDTO
@@ -36,7 +36,7 @@ def get_subscribe_channels(user_id: int) -> Result[list[ChannelData], FatalError
 
 
 @Result.shield_exception()
-def upsert_subscribe(user_id: int, channel_ulid: str, is_subscribe: bool) -> Result[SubscribeDTO, FindError]:
+def upsert_subscribe(user_id: int, channel_ulid: str, is_subscribe: bool) -> Result[SubscribeDTO, NotFoundError | ValidationError | FatalError]:
     repo = injector.get(SubscribeInterface)
     channel_ret = get_channel_data(channel_ulid)
     if channel_ret.is_err:
@@ -45,6 +45,9 @@ def upsert_subscribe(user_id: int, channel_ulid: str, is_subscribe: bool) -> Res
     channel = channel_ret.ok_value
     if channel is None:
         return Result.err(NotFoundError("error.channelNotFound"))
+
+    if is_subscribe and channel.owner.id == user_id:
+        return Result.err(ValidationError("error.subscribeOwner"))
 
     ids_ret = repo.get_ids(FilterOption(user_id=user_id, channel_id=channel.id), SortOption(), PageOption())
     if ids_ret.is_err:

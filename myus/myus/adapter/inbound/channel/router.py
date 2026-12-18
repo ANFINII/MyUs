@@ -159,6 +159,8 @@ class ChannelAPI:
         if subscribe_ret.is_err:
             message = subscribe_ret.err_value.message
             match subscribe_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
