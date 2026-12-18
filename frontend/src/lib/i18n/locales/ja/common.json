@@ -1078,7 +1078,7 @@
   "membership": {
     "limited": "メンバー限定",
     "join": "メンバーになる",
-    "member": "メンバー",
+    "member": "メンバー加入中",
     "closed": "メンバーの受付を止めています",
     "stopped": "受付停止中",
     "closedNotice": "いまは、新しいメンバーを受け付けていません",

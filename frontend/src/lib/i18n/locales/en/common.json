@@ -1090,7 +1090,7 @@
   "membership": {
     "limited": "Members only",
     "join": "Become a member",
-    "member": "Member",
+    "member": "Joined",
     "closed": "Not accepting new members",
     "stopped": "Closed",
     "closedNotice": "Not accepting new members right now",

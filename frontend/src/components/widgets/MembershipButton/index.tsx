@@ -62,7 +62,7 @@ export default function MembershipButton(props: Props): React.JSX.Element {
 
   return (
     <>
-      <Button color="gold" size="s" name={t('membership.member')} onClick={handleModal} />
+      <Button color="white" size="s" name={t('membership.member')} onClick={handleModal} />
       <Modal open={isModal} onClose={handleModal} title={t('membership.member')} size="s" actions={actions}>
         <p>{data.isCanceled ? t('membership.canceledNotice', { periodEnd }) : t('membership.nextPayment', { periodEnd })}</p>
       </Modal>
