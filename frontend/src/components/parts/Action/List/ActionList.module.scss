@@ -38,12 +38,17 @@
     background: none;
     cursor: pointer;
 
-    &.item:hover {
-      background: rgb(235, 245, 255);
-    }
-
     .icon {
       color: rgb(110, 110, 110);
+    }
+
+    &:hover {
+      color: rgb(30, 130, 230);
+      background: rgb(235, 245, 255);
+
+      .icon {
+        color: rgb(30, 130, 230);
+      }
     }
 
     &.active {
@@ -74,5 +79,9 @@
     align-items: center;
     width: 20px;
     height: 20px;
+  }
+
+  .label {
+    transform: translateY(-1px);
   }
 }

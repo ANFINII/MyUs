@@ -37,7 +37,7 @@ export default function ActionList(props: Props): React.JSX.Element {
           {items.map((item, index) => (
             <button key={index} className={cx(style.item, item.isActive && style.active, item.danger && style.danger)} onClick={handleItemClick(item)}>
               <span className={style.icon}>{item.icon}</span>
-              <span>{item.label}</span>
+              <span className={style.label}>{item.label}</span>
             </button>
           ))}
         </div>
