@@ -4,6 +4,7 @@ import { SubscribeOut } from 'api/schema/channel/subscribe'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
+import { mediaMetaTitle } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useUser } from 'components/hooks/useUser'
 import CountLike from 'components/parts/Count/Like'
@@ -85,7 +86,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
           <CountView size={iconSize} viewCount={viewCount} />
           <CountLike isLike={isLike} disable={!user.isActive} size={iconSize} count={likeCount} onClick={onLike} />
           <div className={cx(style.share, style[size])}>
-            <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />
+            <ShareButton path={`/media/${mediaPath}/${ulid}`} title={mediaMetaTitle({ title, channel })} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />
           </div>
         </div>
         <HStack gap="4" justify="between" className={style.profile}>
