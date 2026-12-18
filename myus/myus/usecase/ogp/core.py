@@ -43,6 +43,7 @@ def get_media_ogp(media_type: MediaType, ulid: str) -> Result[OgpDTO, FindError]
     is_free = len(obj.paid_text) == 0 if isinstance(obj, BlogData) else True
     data = OgpDTO(
         title=obj.title,
+        name=obj.channel.name,
         description=description,
         image=image,
         url=f"{settings.FRONTEND_URL}/media/{path}/{obj.ulid}",
@@ -98,6 +99,7 @@ def get_userpage_ogp(ulid: str) -> Result[OgpDTO, FindError]:
     banner = create_url(user.mypage.banner)
     data = OgpDTO(
         title=nickname,
+        name="",
         description=bio[:OGP_DESCRIPTION_MAX] if len(bio) > 0 else f"{nickname}のページ",
         image=banner if len(banner) > 0 else create_url(user.user.avatar),
         url=f"{settings.FRONTEND_URL}/userpage/{user.user.ulid}",
@@ -122,6 +124,7 @@ def get_series_ogp(ulid: str) -> Result[OgpDTO, FindError]:
     items = series.items
     data = OgpDTO(
         title=series.title,
+        name=series.channel.name,
         description=f"{series.channel.name}のシリーズ。全 {len(items)} 作品",
         image=items[0].thumbnail if len(items) > 0 else "",
         url=f"{settings.FRONTEND_URL}/userpage/series/{series.ulid}",
@@ -158,7 +161,8 @@ def get_quip_ogp(ulid: str) -> Result[OgpDTO, FindError]:
     has_image = len(quip.images) > 0
     quip_title = " ".join(quip.text.split())[:OGP_QUIP_TITLE_MAX]
     data = OgpDTO(
-        title=f"{quip_title} | {author.user.nickname}" if len(quip_title) > 0 else author.user.nickname,
+        title=quip_title if len(quip_title) > 0 else author.user.nickname,
+        name=author.user.nickname if len(quip_title) > 0 else "",
         description=quip.text[:OGP_QUIP_MAX],
         image=create_url(quip.images[0].image) if has_image else create_url(author.user.avatar),
         url=f"{settings.FRONTEND_URL}/quip/{quip.ulid}",

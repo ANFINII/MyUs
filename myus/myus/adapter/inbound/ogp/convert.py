@@ -21,7 +21,7 @@ def ogp_json_ld(data: OgpDTO, image: str) -> str:
 
 
 def ogp_html(data: OgpDTO) -> str:
-    page_title = escape(f"{data.title} | MyUs")
+    page_title = escape(" | ".join(part for part in (data.title, data.name, "MyUs") if len(part) > 0))
     desc = escape(data.description)
     page_url = escape(data.url)
     image = data.image if len(data.image) > 0 else f"{settings.FRONTEND_URL}/image/ogp.png"

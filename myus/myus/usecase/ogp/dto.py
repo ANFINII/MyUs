@@ -5,6 +5,7 @@ from datetime import datetime
 @dataclass(frozen=True, slots=True)
 class OgpDTO:
     title: str
+    name: str
     description: str
     image: str
     url: str
