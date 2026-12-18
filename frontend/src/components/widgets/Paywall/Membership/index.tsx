@@ -63,8 +63,10 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
             </>
           )}
         </div>
-        {isLoading ? <span className={style.skeleton_note} /> : <p className={style.note}>{note}</p>}
-        <p className={style.notice}>{t('membership.notice', { name: channelName })}</p>
+        <div className={style.texts}>
+          {isLoading ? <span className={style.skeleton_note} /> : <p className={style.note}>{note}</p>}
+          <p className={style.notice}>{t('membership.notice', { name: channelName })}</p>
+        </div>
       </div>
     </section>
   )
