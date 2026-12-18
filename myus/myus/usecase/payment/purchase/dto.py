@@ -29,3 +29,4 @@ class PaymentSellerPurchaseDTO:
     fee: int
     earning: int
     created_at: datetime
+    channel: ChannelData

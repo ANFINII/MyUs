@@ -85,6 +85,6 @@ def get_seller_purchases(user_id: int) -> Result[list[PaymentSellerPurchaseDTO],
             continue
 
         earning = earning_map.get(obj.transaction_id, 0)
-        sales.append(PaymentSellerPurchaseDTO(media_type=dto.media_type, ulid=dto.ulid, title=dto.title, thumbnail=dto.thumbnail, currency=dto.currency, amount=amount, fee=amount - earning, earning=earning, created_at=dto.created_at))
+        sales.append(PaymentSellerPurchaseDTO(media_type=dto.media_type, ulid=dto.ulid, title=dto.title, thumbnail=dto.thumbnail, currency=dto.currency, amount=amount, fee=amount - earning, earning=earning, created_at=dto.created_at, channel=dto.channel))
 
     return Result.ok(sales)

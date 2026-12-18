@@ -653,7 +653,7 @@ class PaymentAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         purchases = ret.ok_value
-        return 200, [PaymentSellerPurchaseOut(media_type=p.media_type, ulid=p.ulid, title=p.title, thumbnail=p.thumbnail, currency=p.currency, amount=p.amount, fee=p.fee, earning=p.earning, created_at=p.created_at) for p in purchases]
+        return 200, [PaymentSellerPurchaseOut(media_type=p.media_type, ulid=p.ulid, title=p.title, thumbnail=p.thumbnail, currency=p.currency, amount=p.amount, fee=p.fee, earning=p.earning, created_at=p.created_at, channel=convert_channel(p.channel)) for p in purchases]
 
     @staticmethod
     @router.get("/purchase", response={200: list[PaymentPurchaseOut], 400: ErrorOut, 500: ErrorOut})

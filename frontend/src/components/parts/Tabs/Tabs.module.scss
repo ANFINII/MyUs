@@ -50,8 +50,18 @@
       &.active {
         color: rgb(255, 255, 255);
         border-bottom: none;
-        background: rgb(30, 120, 200);
+        background: rgb(40, 130, 255);
       }
+    }
+  }
+
+  &.pill.s {
+    padding: 2px;
+
+    a {
+      height: 22px;
+      padding: 0 12px;
+      font-size: 12px;
     }
   }
 

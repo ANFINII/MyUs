@@ -144,6 +144,7 @@ export interface PaymentSellerPurchaseOut {
   fee: number
   earning: number
   createdAt: Date
+  channel: ChannelOut
 }
 
 export interface PaymentSellerOnboardOut {
