@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { metaTitle } from 'utils/functions/common'
 import { useRouter } from 'components/hooks/useRouter'
 import { useShare } from 'components/hooks/useShare'
 import { useToast } from 'components/hooks/useToast'
@@ -17,11 +18,12 @@ import style from './Share.module.scss'
 interface Props {
   path: string
   title: string
+  name: string
   isTime?: boolean
 }
 
 export default function ShareButton(props: Props): React.JSX.Element {
-  const { path, title, isTime = false } = props
+  const { path, title, name, isTime = false } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -42,7 +44,7 @@ export default function ShareButton(props: Props): React.JSX.Element {
 
   const actionItems = [
     { icon: <IconCopy size="16" />, label: t('action.copyLink'), onClick: () => handleCopyLink(path) },
-    { icon: <IconCardText size="16" />, label: t('share.titleLink'), onClick: () => handleCopyTitleLink(path, title) },
+    { icon: <IconCardText size="16" />, label: t('share.titleLink'), onClick: () => handleCopyTitleLink(path, metaTitle({ title, name })) },
     ...(isTime ? [{ icon: <IconStopwatch size="16" />, label: t('share.timeLink'), onClick: () => handleCopyTimeLink(path) }] : []),
     ...(user.isActive ? [{ icon: <IconQuip size="16" type="line" />, label: t('share.quip'), onClick: handleModal }] : []),
   ]
@@ -53,7 +55,7 @@ export default function ShareButton(props: Props): React.JSX.Element {
       <div className={style.share_list}>
         <ActionList open={isMenu} onClose={handleMenu} size="m" triggerRef={triggerRef} items={actionItems} />
       </div>
-      <QuipCreateModal open={isModal} text={`${title} | MyUs\n${router.buildUrl(path)}`} onClose={handleModal} onCreate={handleCreate} />
+      <QuipCreateModal open={isModal} text={`${title}\n${router.buildUrl(path)}`} onClose={handleModal} onCreate={handleCreate} />
     </div>
   )
 }

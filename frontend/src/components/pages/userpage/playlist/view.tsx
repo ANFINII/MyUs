@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PlaylistDetailOut } from 'api/schema/media/collection/playlist'
 import { UserpageTab } from 'utils/constants/enum'
-import { metaTitle } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { formatCount } from 'utils/functions/media/common'
@@ -63,7 +62,7 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
           <div className={style.actions}>
             <Button name={t('playlist.playAll')} color="blue" size="s" disabled={audios.length === 0} onClick={() => handlePlay(0)} />
             <Button name={t('playlist.playShuffle')} color="purple" size="s" disabled={audios.length === 0} onClick={handlePlayShuffle} />
-            {isPublished && <ShareButton path={`/userpage/playlist/${ulid}`} title={metaTitle({ title, name: author.nickname })} />}
+            {isPublished && <ShareButton path={`/userpage/playlist/${ulid}`} title={title} name={author.nickname} />}
           </div>
         </div>
       </section>
