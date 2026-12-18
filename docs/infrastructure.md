@@ -120,6 +120,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 - `django-ses` は使わない
 - 今はサンドボックスで、一般の宛先に送るには本番利用の申請が要る
+- バウンスと苦情は、Configuration Set `myus-prod` が SNS のトピック `myus-prod-mail-event` に送り、運営のメールに届く。Configuration Set は `myus.media` の identity の既定にしてあり、送る側のコードは変えない
 - SPF・DKIM・DMARC・MAIL FROM は `mail` のスタックが Route 53 に作る
 - Search Console の所有権の確認は、ドメインのプロパティの TXT レコードで行う。同じ名前の TXT は1つのレコードにまとめるので、SPF の `receive_spf` の値に足している
 - SES は送るだけなので、`myus.media` に届くメールは転送サービスの ImprovMX で運営用の Gmail に転送する。MX も `mail` のスタックが作る
@@ -337,7 +338,7 @@ flowchart LR
         database[10. database<br/>RDS MySQL]
         compute[11. compute<br/>ECS・ALB・CloudFront・VPC オリジン・IAM<br/>api.myus.media]
         dns[12. dns<br/>Route 53 のレコード<br/>フロント・api・media]
-        mail[13. mail<br/>SES・DKIM・MAIL FROM・DMARC]
+        mail[13. mail<br/>SES・DKIM・MAIL FROM・DMARC<br/>バウンス・苦情の SNS]
         monitoring[14. monitoring<br/>CloudWatch Alarms・SNS]
     end
 
