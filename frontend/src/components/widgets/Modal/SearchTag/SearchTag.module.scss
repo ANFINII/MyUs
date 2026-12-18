@@ -58,3 +58,27 @@
 .name {
   flex: 1;
 }
+
+.move {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: rgb(130, 135, 145);
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    color: rgb(40, 130, 250);
+    background: rgb(235, 240, 250);
+  }
+
+  &:disabled {
+    color: rgb(210, 215, 225);
+  }
+}

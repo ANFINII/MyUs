@@ -10,6 +10,7 @@ import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
 import ButtonTrash from 'components/parts/Button/Trash'
+import IconChevron from 'components/parts/Icon/Chevron'
 import IconGrip from 'components/parts/Icon/Grip'
 import Input from 'components/parts/Input'
 import Modal from 'components/parts/Modal'
@@ -40,6 +41,13 @@ export default function SearchTagModal(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setInput(e.target.value)
   const handleDelete = (index: number) => setEditTags(editTags.filter((_, i) => i !== index))
 
+  const handleMove = (index: number, diff: number) => {
+    const target = editTags[index]
+    const other = editTags[index + diff]
+    if (!target || !other) return
+    setEditTags(editTags.map((tag, i) => (i === index ? other : i === index + diff ? target : tag)))
+  }
+
   const handleAdd = () => {
     const name = input.trim()
     if (name === '') return
@@ -64,7 +72,7 @@ export default function SearchTagModal(props: Props): React.JSX.Element {
       onClose={onClose}
       title={t('searchTag.title')}
       actions={[
-        { name: t('action.save'), color: 'blue', loading, disabled: !isChanged, onClick: handleSave },
+        { name: t('action.save'), color: 'green', loading, disabled: !isChanged, onClick: handleSave },
         { name: t('action.cancel'), color: 'white', onClick: onClose },
       ]}
     >
@@ -83,6 +91,12 @@ export default function SearchTagModal(props: Props): React.JSX.Element {
                 <IconGrip size="12" />
               </span>
               <span className={style.name}>{tag.name}</span>
+              <button type="button" title={t('searchTag.up')} className={style.move} disabled={index === 0} onClick={() => handleMove(index, -1)}>
+                <IconChevron size="14" type="up" />
+              </button>
+              <button type="button" title={t('searchTag.down')} className={style.move} disabled={index === editTags.length - 1} onClick={() => handleMove(index, 1)}>
+                <IconChevron size="14" type="down" />
+              </button>
               <ButtonTrash size="m" background="gray" onClick={() => handleDelete(index)} />
             </div>
           ))

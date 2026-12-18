@@ -6,7 +6,7 @@ import style from './Modal.module.scss'
 
 interface Action {
   name: string
-  color?: 'blue' | 'purple' | 'white' | 'red'
+  color?: 'blue' | 'purple' | 'white' | 'red' | 'green'
   loading?: boolean
   disabled?: boolean
   onClick: () => void

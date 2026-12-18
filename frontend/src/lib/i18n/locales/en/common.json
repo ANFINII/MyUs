@@ -452,7 +452,9 @@
     "title": "Edit search tags",
     "name": "Tag name",
     "count": "{{count}} / {{total}}",
-    "empty": "No matching tags. Press Add to create one"
+    "empty": "No matching tags. Press Add to create one",
+    "up": "Move up",
+    "down": "Move down"
   },
   "manage": {
     "title": "Manage posts",

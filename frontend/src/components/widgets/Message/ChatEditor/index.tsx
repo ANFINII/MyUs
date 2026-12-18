@@ -312,7 +312,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
           {onCancel && onSave ? (
             <HStack gap="2" className={style.edit_actions}>
               <Button name={t('action.cancel')} color="white" size="s" onClick={onCancel} />
-              <Button name={t('action.save')} color="blue" size="s" onClick={onSave} disabled={isEmpty} />
+              <Button name={t('action.save')} color="green" size="s" onClick={onSave} disabled={isEmpty} />
             </HStack>
           ) : (
             <SendButton disabled={disabled || isEmpty} />
