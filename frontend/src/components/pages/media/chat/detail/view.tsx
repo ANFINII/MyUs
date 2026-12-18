@@ -379,7 +379,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle={metaTitle(`/media/chat/${detail.ulid}`, { title: detail.title, owner: detail.channel.name })}>
+    <Main metaTitle={metaTitle({ title: detail.title, owner: detail.channel.name })}>
       <MediaDetail isPublished={detail.isPublished}>
         <div className={style.chat_section}>
           <div className={style.body_row}>

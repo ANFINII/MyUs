@@ -57,7 +57,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle={metaTitle(`/media/picture/${detail.ulid}`, { title: detail.title, owner: detail.channel.name })}>
+    <Main metaTitle={metaTitle({ title: detail.title, owner: detail.channel.name })}>
       <MediaDetail isPublished={isPublished}>
         <MemberGate media={media}>
           <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>

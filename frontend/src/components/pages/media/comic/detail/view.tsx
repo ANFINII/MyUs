@@ -25,7 +25,7 @@ export default function ComicDetail(props: Props): React.JSX.Element {
   const isLocked = !isMemberLocked(media) && !!product && pages.length < pageCount && !isPurchased
 
   return (
-    <Main metaTitle={metaTitle(`/media/comic/${detail.ulid}`, { title: detail.title, owner: detail.channel.name })}>
+    <Main metaTitle={metaTitle({ title: detail.title, owner: detail.channel.name })}>
       <MediaDetail isPublished={isPublished}>
         <MemberGate media={media}>
           <ImageViewer pages={[thumbnail, ...pages]} isRtl />

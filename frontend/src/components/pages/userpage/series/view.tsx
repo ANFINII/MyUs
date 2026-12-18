@@ -52,7 +52,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
             <h2 className={style.title}>{title}</h2>
           </div>
           <div className={style.actions}>
-            <ShareButton path={`/userpage/series/${ulid}`} title={metaTitle(`/userpage/series/${ulid}`, { title, owner: channel.name })} />
+            <ShareButton path={`/userpage/series/${ulid}`} title={metaTitle({ title, owner: channel.name })} />
           </div>
         </div>
       </section>
