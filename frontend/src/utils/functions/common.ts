@@ -16,6 +16,13 @@ export const MEDIA_TITLE_MAX = 100
 export const MEDIA_SORTS = [MediaSort.Latest, MediaSort.Recommend]
 export const WATCH_MEDIA_TYPES = [MediaType.Video, MediaType.Audio]
 
+export const metaTitle = (path: string, data: { title?: string; owner?: string }): string => {
+  const { title, owner } = data
+  if (path.startsWith('/quip/') && owner) return `${owner} | Quip`
+  if (title && owner) return `${title} | ${owner}`
+  return title ?? ''
+}
+
 export const searchPathname = (pathname: string): string => pathname.match(/^\/media\/[^/]+/)?.[0] ?? pathname
 
 export const searchParams = (query: ParsedUrlQuery): { search?: string } => ({

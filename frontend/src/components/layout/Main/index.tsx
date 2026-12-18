@@ -9,6 +9,7 @@ import style from './Main.module.scss'
 interface Props {
   title?: string
   metaTitle?: string
+  metaOwner?: string
   type?: 'defalt' | 'table'
   size?: 's' | 'm' | 'l'
   search?: Search
@@ -19,7 +20,7 @@ interface Props {
 }
 
 export default function Main(props: Props): React.JSX.Element {
-  const { title, metaTitle, type = 'defalt', size, search, isHeader = true, isFooter = type === 'table', button, children } = props
+  const { title, metaTitle, metaOwner, type = 'defalt', size, search, isHeader = true, isFooter = type === 'table', button, children } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -28,7 +29,7 @@ export default function Main(props: Props): React.JSX.Element {
 
   return (
     <main className={style.main}>
-      <Meta title={metaTitle || title} />
+      <Meta title={metaTitle || title} owner={metaOwner} />
       {type === 'defalt' && (
         <>
           <div className={cx(style.header, !isHeader && style.pc_only)}>

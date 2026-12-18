@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { SeriesDetailOut } from 'api/schema/media/collection/series'
 import { UserpageTab } from 'utils/constants/enum'
+import { metaTitle } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
-import { formatCount, mediaMetaTitle } from 'utils/functions/media/common'
+import { formatCount } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
@@ -51,7 +52,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
             <h2 className={style.title}>{title}</h2>
           </div>
           <div className={style.actions}>
-            <ShareButton path={`/userpage/series/${ulid}`} title={mediaMetaTitle({ title, channel })} />
+            <ShareButton path={`/userpage/series/${ulid}`} title={metaTitle(`/userpage/series/${ulid}`, { title, owner: channel.name })} />
           </div>
         </div>
       </section>
