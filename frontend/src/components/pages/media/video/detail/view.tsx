@@ -4,6 +4,7 @@ import { globalAdvertisesQuery } from 'lib/query/options'
 import { AdvertiseOut } from 'api/schema/advertise'
 import { VideoDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
+import { metaTitle } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { isMemberLocked } from 'utils/functions/media/common'
 import { sceneUrl } from 'utils/functions/media/video'
@@ -55,7 +56,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const renderBreak = videoAd ? (onEnd: () => void) => <AdvertiseVideo item={videoAd} onEnd={onEnd} /> : undefined
 
   return (
-    <Main metaTitle={detail.title} metaOwner={detail.channel.name}>
+    <Main metaTitle={metaTitle(`/media/video/${detail.ulid}`, { title: detail.title, owner: detail.channel.name })}>
       <MediaDetail isPublished={isPublished}>
         <MemberGate media={media}>
           {renderVideo(

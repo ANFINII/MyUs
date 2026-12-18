@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { ComicDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
+import { metaTitle } from 'utils/functions/common'
 import { isMemberLocked } from 'utils/functions/media/common'
 import Main from 'components/layout/Main'
 import ImageViewer from 'components/widgets/ImageViewer'
@@ -24,7 +25,7 @@ export default function ComicDetail(props: Props): React.JSX.Element {
   const isLocked = !isMemberLocked(media) && !!product && pages.length < pageCount && !isPurchased
 
   return (
-    <Main metaTitle={detail.title} metaOwner={detail.channel.name}>
+    <Main metaTitle={metaTitle(`/media/comic/${detail.ulid}`, { title: detail.title, owner: detail.channel.name })}>
       <MediaDetail isPublished={isPublished}>
         <MemberGate media={media}>
           <ImageViewer pages={[thumbnail, ...pages]} isRtl />

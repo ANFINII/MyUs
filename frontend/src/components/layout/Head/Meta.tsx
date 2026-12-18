@@ -1,9 +1,5 @@
-import { metaTitle } from 'utils/functions/common'
-import { useRouter } from 'components/hooks/useRouter'
-
 interface Props {
   title?: string
-  owner?: string
   description?: string
   url?: string
   locale?: string
@@ -12,12 +8,9 @@ interface Props {
 }
 
 export default function Meta(props: Props): React.JSX.Element {
-  const { title, owner, description, url, locale, siteName, canonical } = props
+  const { title, description, url, locale, siteName, canonical } = props
 
-  const router = useRouter()
-
-  const text = metaTitle(router.pathname, { title, owner })
-  const pageTitle = text ? `${text} | MyUs` : 'MyUs'
+  const pageTitle = title ? `${title} | MyUs` : 'MyUs'
 
   return (
     <>

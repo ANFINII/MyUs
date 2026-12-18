@@ -11,6 +11,7 @@ import { LikeMediaIn } from 'api/schema/media/interaction/like'
 import { MessageOut, MessageCreateIn, MessageUpdateIn, MessageReactionOut, MessageReactionIn, MessagePollOut, MessagePollCreateIn } from 'api/schema/media/interaction/message'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { ChatSound, FetchError, MediaPath, MediaType, ReactionEmoji } from 'utils/constants/enum'
+import { metaTitle } from 'utils/functions/common'
 import { dateLocal } from 'utils/functions/datetime'
 import { getChatSound, hasSelfMention, messageElementId, normalizeAiBlocks, playChatSound, saveChatSound, textHtml, isEmptyHtml } from 'utils/functions/media/chat'
 import { isMemberLocked } from 'utils/functions/media/common'
@@ -378,7 +379,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle={detail.title} metaOwner={detail.channel.name}>
+    <Main metaTitle={metaTitle(`/media/chat/${detail.ulid}`, { title: detail.title, owner: detail.channel.name })}>
       <MediaDetail isPublished={detail.isPublished}>
         <div className={style.chat_section}>
           <div className={style.body_row}>

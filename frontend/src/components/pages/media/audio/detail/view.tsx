@@ -2,6 +2,7 @@ import { ChangeEvent, useRef, useState } from 'react'
 import { RepeatMode } from 'types/internal/media/common'
 import { AudioDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
+import { metaTitle } from 'utils/functions/common'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import ExImage from 'components/parts/ExImage'
@@ -48,7 +49,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle={detail.title} metaOwner={detail.channel.name}>
+    <Main metaTitle={metaTitle(`/media/audio/${detail.ulid}`, { title: detail.title, owner: detail.channel.name })}>
       <MediaDetail isPublished={isPublished}>
         <MemberGate media={media}>
           <div className={style.media_detail_audio}>

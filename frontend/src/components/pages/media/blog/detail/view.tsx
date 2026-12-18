@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { BlogDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
+import { metaTitle } from 'utils/functions/common'
 import { buildToc } from 'utils/functions/media/blog'
 import { isMemberLocked } from 'utils/functions/media/common'
 import Main from 'components/layout/Main'
@@ -30,7 +31,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   const article = buildToc(richtext, paidText)
 
   return (
-    <Main metaTitle={detail.title} metaOwner={detail.channel.name}>
+    <Main metaTitle={metaTitle(`/media/blog/${detail.ulid}`, { title: detail.title, owner: detail.channel.name })}>
       <MediaDetail isPublished={isPublished}>
         <MemberGate media={media}>
           <div className={style.media_detail}>
