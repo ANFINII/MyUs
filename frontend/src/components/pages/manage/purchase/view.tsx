@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { PaymentMembershipJoinOut, PaymentPurchaseOut, PaymentSellerPurchaseOut } from 'api/schema/payment'
 import { mediaPathMap } from 'utils/constants/map'
 import { toDate } from 'utils/functions/datetime'
-import { formatPrice } from 'utils/functions/price'
+import { formatPrice, SaleWorkItem, saleWorkItems } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
 import Main from 'components/layout/Main'
 import Badge from 'components/parts/Badge'
@@ -100,11 +100,31 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
     detailColumn<PaymentPurchaseOut>(),
   ]
 
-  const saleColumns: Column<PaymentSellerPurchaseOut>[] = [
-    ...mediaColumns<PaymentSellerPurchaseOut>(),
+  const saleColumns: Column<SaleWorkItem>[] = [
+    ...mediaColumns<SaleWorkItem>(),
+    {
+      key: 'unitPrice',
+      header: t('manage.table.unitPrice'),
+      align: 'right',
+      sortable: true,
+      sortValue: (p) => p.unitPrice,
+      className: table.normal,
+      cellClass: table.number,
+      cell: (p) => formatPrice(p.unitPrice, p.currency, i18n.language),
+    },
+    {
+      key: 'count',
+      header: t('manage.table.saleCount'),
+      align: 'right',
+      sortable: true,
+      sortValue: (p) => p.count,
+      className: table.normal,
+      cellClass: table.number,
+      cell: (p) => p.count,
+    },
     {
       key: 'amount',
-      header: t('manage.table.price'),
+      header: t('manage.table.totalPrice'),
       align: 'right',
       sortable: true,
       sortValue: (p) => p.amount,
@@ -134,13 +154,13 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
     },
     {
       key: 'createdAt',
-      header: t('manage.table.purchasedAt'),
+      header: t('manage.table.lastSoldAt'),
       sortable: true,
       sortValue: (p) => toDate(p.createdAt).getTime(),
       className: table.datetime,
       cell: (p) => formatDatetime(p.createdAt),
     },
-    detailColumn<PaymentSellerPurchaseOut>(),
+    detailColumn<SaleWorkItem>(),
   ]
 
   const joinColumns: Column<PaymentMembershipJoinOut>[] = [
@@ -201,7 +221,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       {tab === 'purchase' && (
         <DataListTable table={{ datas: purchases, columns: purchaseColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} />
       )}
-      {tab === 'sale' && <DataListTable table={{ datas: sales, columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} />}
+      {tab === 'sale' && <DataListTable table={{ datas: saleWorkItems(sales), columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}` }} />}
       {tab === 'membership' && <DataListTable table={{ datas: joins, columns: joinColumns, rowKey: (p) => `${p.channel.ulid}-${toDate(p.startedAt).getTime()}` }} />}
     </Main>
   )
