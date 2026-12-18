@@ -27,7 +27,7 @@ export default function MembershipButton(props: Props): React.JSX.Element {
   const { data, loading, handleLoading } = useMembership(channelUlid)
   const [isModal, setIsModal] = useState<boolean>(false)
 
-  if (isSelf || data?.price === undefined) return <></>
+  if (data?.price === undefined) return <></>
 
   const periodEnd = data.periodEndsAt ? toDate(data.periodEndsAt).toLocaleDateString(i18n.language) : ''
   const handleModal = () => setIsModal(!isModal)
@@ -48,7 +48,7 @@ export default function MembershipButton(props: Props): React.JSX.Element {
   if (!data.isMember) {
     return (
       <>
-        <Button color="gold" size="s" name={t(data.isClosed ? 'membership.closed' : 'membership.join')} disabled={data.isClosed} onClick={handleModal} />
+        <Button color="gold" size="s" name={t(data.isClosed ? 'membership.closed' : 'membership.join')} disabled={isSelf || data.isClosed} onClick={handleModal} />
         <Modal open={isModal} onClose={handleModal} title={t('membership.join')} size="l">
           <PaywallMembership channelUlid={channelUlid} channelName={channel.name} channelAvatar={channel.avatar} />
         </Modal>
