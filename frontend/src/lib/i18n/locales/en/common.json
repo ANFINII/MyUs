@@ -890,7 +890,7 @@
       "membershipOpen": "Open a membership",
       "membershipPriceLabel": "Monthly price {{currency}}",
       "membershipDescription": "Introduction",
-      "membershipDescriptionPlaceholder": "Write who you want to join and what members get (perks), up to 500 characters.",
+      "membershipDescriptionPlaceholder": "Describe what members get (up to 500 characters)",
       "membershipHint": "Set the monthly price between 300 and 10,000.",
       "membershipRule": "See the details",
       "membershipPlanHint": "You need the Premium plan or higher to open a membership.",

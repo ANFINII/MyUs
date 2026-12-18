@@ -879,7 +879,7 @@
       "membershipOpen": "メンバーシップを開く",
       "membershipPriceLabel": "月額 {{currency}}",
       "membershipDescription": "紹介の文",
-      "membershipDescriptionPlaceholder": "どんな人に入ってほしいか、入ると何を受け取れるか（特典）を書きます。500 文字までです。",
+      "membershipDescriptionPlaceholder": "メンバーが受け取れるものを書きます（500 文字まで）",
       "membershipHint": "月額は 300〜10,000 の間で決めます。",
       "membershipRule": "詳しくはこちら",
       "membershipPlanHint": "メンバーシップは Premium 以上のプランで開けます。",
