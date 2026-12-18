@@ -156,7 +156,7 @@ def get_quip_ogp(ulid: str) -> Result[OgpDTO, FindError]:
 
     has_image = len(quip.images) > 0
     data = OgpDTO(
-        title=f"{author.user.nickname} さんの Quip",
+        title=f"{author.user.nickname} | Quip",
         description=quip.text[:OGP_QUIP_MAX],
         image=create_url(quip.images[0].image) if has_image else create_url(author.user.avatar),
         url=f"{settings.FRONTEND_URL}/quip/{quip.ulid}",
