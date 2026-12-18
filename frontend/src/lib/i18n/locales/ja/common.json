@@ -1088,7 +1088,8 @@
     "wallTitle": "メンバー限定の投稿です",
     "bannerTitle": "{{name}}のメンバーシップ",
     "notice": "メンバーになると、{{name}}のメンバー限定の投稿をすべて見られます。",
-    "nextPayment": "次の支払は {{periodEnd}} です。",
+    "memberNotice": "{{name}}のメンバーです。メンバー限定の投稿を、すべて見られます。",
+    "nextPayment": "次の支払は {{periodEnd}} です。解約しても、その日まで見られます。",
     "cancel": "解約する",
     "canceled": "解約しました。{{periodEnd}} まで見られます",
     "canceledNotice": "解約しました。{{periodEnd}} まで見られます。"

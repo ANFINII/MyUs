@@ -1100,7 +1100,8 @@
     "wallTitle": "This post is for members only",
     "bannerTitle": "{{name}} membership",
     "notice": "Members can see all members-only posts on {{name}}.",
-    "nextPayment": "Your next payment is on {{periodEnd}}.",
+    "memberNotice": "You are a member of {{name}}. You can see all members-only posts.",
+    "nextPayment": "Your next payment is on {{periodEnd}}. If you cancel, you can still see them until then.",
     "cancel": "Cancel membership",
     "canceled": "Membership canceled. You can still see members-only posts until {{periodEnd}}",
     "canceledNotice": "Membership canceled. You can still see members-only posts until {{periodEnd}}."

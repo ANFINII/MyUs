@@ -10,6 +10,7 @@ import { useMembership } from 'components/hooks/useMembership'
 import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
 import Modal from 'components/parts/Modal'
+import VStack from 'components/parts/Stack/Vertical'
 import PaywallMembership from 'components/widgets/Paywall/Membership'
 
 interface Props {
@@ -64,7 +65,10 @@ export default function MembershipButton(props: Props): React.JSX.Element {
     <>
       <Button color="white" size="s" name={t('membership.member')} onClick={handleModal} />
       <Modal open={isModal} onClose={handleModal} title={t('membership.member')} size="s" actions={actions}>
-        <p>{data.isCanceled ? t('membership.canceledNotice', { periodEnd }) : t('membership.nextPayment', { periodEnd })}</p>
+        <VStack gap="8">
+          {!data.isCanceled && <p>{t('membership.memberNotice', { name: channel.name })}</p>}
+          <p>{data.isCanceled ? t('membership.canceledNotice', { periodEnd }) : t('membership.nextPayment', { periodEnd })}</p>
+        </VStack>
       </Modal>
     </>
   )
