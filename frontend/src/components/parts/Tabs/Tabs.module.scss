@@ -55,6 +55,16 @@
     }
   }
 
+  &.pill.s {
+    padding: 2px;
+
+    a {
+      height: 22px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+  }
+
   &.icon {
     a {
       height: auto;

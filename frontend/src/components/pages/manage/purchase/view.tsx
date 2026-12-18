@@ -222,7 +222,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
   return (
     <Main title="Purchase" type="table" isFooter={false} button={<ManageHeader ulid={channel} options={tab === 'sale' && channels.length > 1 ? channelOptions : undefined} onChange={handleChannel} />}>
       <div className={style.bar}>
-        <Tabs items={tabItems} selected={tab} type="pill" onSelect={setTab} />
+        <Tabs items={tabItems} selected={tab} type="pill" size="s" onSelect={setTab} />
         {tab === 'sale' && <SalesCsv />}
       </div>
       {tab === 'purchase' && (
