@@ -2,7 +2,7 @@ import cf from 'cloudfront'
 
 const BOT = /Twitterbot|facebookexternalhit|Facebot|Discordbot|Slackbot|WhatsApp|TelegramBot|Applebot|Googlebot|bingbot|Pinterest|Hatena/i
 const IMAGE = /^\/ogp\/(audio|comic)\/([0-9A-Za-z]+)\.jpg$/
-const PAGE = /^\/(userpage\/series|userpage|quip)\/([0-9A-Za-z]+)$/
+const PAGE = /^\/(userpage\/series|userpage\/playlist|userpage|quip)\/([0-9A-Za-z]+)$/
 const MEDIA = /^\/media\/(video|audio|blog|comic|picture|chat)\/([0-9A-Za-z]+)$/
 
 function toApi(request, uri) {

@@ -12600,6 +12600,31 @@
         ]
       }
     },
+    "/api/ogp/playlist/{ulid}": {
+      "get": {
+        "operationId": "myus_adapter_inbound_ogp_router_get_playlist",
+        "summary": "Get Playlist",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Ogp"
+        ]
+      }
+    },
     "/api/ogp/quip/{ulid}": {
       "get": {
         "operationId": "myus_adapter_inbound_ogp_router_get_quip",
