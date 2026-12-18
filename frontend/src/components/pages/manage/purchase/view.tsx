@@ -232,7 +232,6 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       {tab === 'sale' && <DataListTable table={{ datas: sales, columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} />}
       {tab === 'membership' && (
         <>
-          <h2 className={style.heading}>{t('manage.membership.join')}</h2>
           <DataListTable table={{ datas: joins, columns: joinColumns, rowKey: (p) => `${p.channel.ulid}-${toDate(p.startedAt).getTime()}` }} />
           {members.length > 0 && (
             <>
