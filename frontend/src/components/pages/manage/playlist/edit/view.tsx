@@ -14,6 +14,7 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
+import ButtonMove from 'components/parts/Button/Move'
 import ButtonTrash from 'components/parts/Button/Trash'
 import ExImage from 'components/parts/ExImage'
 import IconGrip from 'components/parts/Icon/Grip'
@@ -57,6 +58,13 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
   const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setEditIsPublished(e.target.checked)
   const handleRemove = (index: number) => setEditAudios(editAudios.filter((_, i) => i !== index))
 
+  const handleMove = (index: number, diff: number) => {
+    const target = editAudios[index]
+    const other = editAudios[index + diff]
+    if (!target || !other) return
+    setEditAudios(editAudios.map((audio, i) => (i === index ? other : i === index + diff ? target : audio)))
+  }
+
   const handleSave = async () => {
     handleLoading(true)
     const thumbnail = editAudios.some((m) => m.ulid === editThumbnail) ? editThumbnail : ''
@@ -97,6 +105,8 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
                 <div className={style.item_title}>{audio.title}</div>
                 <div className={style.item_channel}>{audio.channel.name}</div>
               </div>
+              <ButtonMove type="up" title={t('action.up')} size="l" background="blue" disabled={index === 0} onClick={() => handleMove(index, -1)} />
+              <ButtonMove type="down" title={t('action.down')} size="l" background="blue" disabled={index === editAudios.length - 1} onClick={() => handleMove(index, 1)} />
               <ButtonTrash title={t('action.delete')} size="l" background="blue" onClick={() => handleRemove(index)} />
             </li>
           ))}

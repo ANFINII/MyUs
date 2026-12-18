@@ -452,9 +452,7 @@
     "title": "Edit search tags",
     "name": "Tag name",
     "count": "{{count}} / {{total}}",
-    "empty": "No matching tags. Press Add to create one",
-    "up": "Move up",
-    "down": "Move down"
+    "empty": "No matching tags. Press Add to create one"
   },
   "manage": {
     "title": "Manage posts",
@@ -1066,6 +1064,8 @@
     "update": "Update",
     "add": "Add",
     "remove": "Remove",
+    "up": "Move up",
+    "down": "Move down",
     "copy": "Copy",
     "copyLink": "Copy link",
     "download": "Download",
