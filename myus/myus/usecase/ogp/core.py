@@ -9,6 +9,7 @@ from myus.utils.functions.map import media_type_ogp, media_type_schema
 from myus.utils.functions.ogp import OGP_FIT_TYPES, ogp_fit_image, ogp_text
 from .dto import OgpDTO
 from ..media.collection.series.core import get_series
+from ..media.collection.playlist.core import get_playlist
 from ..media.common import get_media_repository
 from ..quip.convert import get_quip_data
 from ..user.core import get_user_data
@@ -132,6 +133,31 @@ def get_series_ogp(ulid: str) -> Result[OgpDTO, FindError]:
         card="summary_large_image",
         schema="CreativeWorkSeries",
         author=series.channel.owner.nickname,
+        published_at=None,
+        body="",
+        is_free=True,
+    )
+    return Result.ok(data)
+
+
+@Result.shield_exception()
+def get_playlist_ogp(ulid: str) -> Result[OgpDTO, FindError]:
+    playlist_ret = get_playlist(None, ulid)
+    if playlist_ret.is_err:
+        return Result.err(playlist_ret.err_value)
+
+    playlist = playlist_ret.ok_value
+    nickname = playlist.author.nickname
+    data = OgpDTO(
+        title=playlist.title,
+        name=nickname,
+        description=playlist.description[:OGP_DESCRIPTION_MAX] if len(playlist.description) > 0 else f"{nickname}のプレイリスト。全 {len(playlist.audios)} 作品",
+        image=playlist.thumbnail,
+        url=f"{settings.FRONTEND_URL}/userpage/playlist/{playlist.ulid}",
+        type="website",
+        card="summary_large_image",
+        schema="ItemList",
+        author=nickname,
         published_at=None,
         body="",
         is_free=True,

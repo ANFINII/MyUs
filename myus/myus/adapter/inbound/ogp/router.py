@@ -1,6 +1,6 @@
 from ninja import Router
 from django.http import HttpRequest, HttpResponse
-from myus.usecase.ogp.core import get_media_ogp, get_media_ogp_image, get_quip_ogp, get_series_ogp, get_userpage_ogp
+from myus.usecase.ogp.core import get_media_ogp, get_media_ogp_image, get_playlist_ogp, get_quip_ogp, get_series_ogp, get_userpage_ogp
 from myus.usecase.ogp.dto import OgpDTO
 from myus.utils.common.result import FindError, Result
 from myus.utils.functions.map import path_media_type
@@ -31,6 +31,11 @@ class OgpAPI:
     @router.get("/series/{ulid}")
     def get_series(request: HttpRequest, ulid: str):
         return ogp_response(get_series_ogp(ulid))
+
+    @staticmethod
+    @router.get("/playlist/{ulid}")
+    def get_playlist(request: HttpRequest, ulid: str):
+        return ogp_response(get_playlist_ogp(ulid))
 
     @staticmethod
     @router.get("/quip/{ulid}")

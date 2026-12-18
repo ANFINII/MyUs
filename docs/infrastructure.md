@@ -61,7 +61,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 #### フロント配信
 
 - SPA なので、`/` と S3 に無いパスには `index.html` を返す
-- 作品の詳細 `/media/{種類}/{ulid}`・ユーザーページ `/userpage/{ulid}`・シリーズ `/userpage/series/{ulid}`・Quip `/quip/{ulid}` へ X・LINE・Google などのクローラーが来たら、CloudFront Functions（`frontend/ogp.js`）が `api.myus.media` の `/api/ogp/` 以下に向け直し、OGP の meta タグ・JSON-LD と、ブログの無料の本文だけの HTML を返す。ふつうのブラウザは今までどおり `index.html`
+- 作品の詳細 `/media/{種類}/{ulid}`・ユーザーページ `/userpage/{ulid}`・シリーズ `/userpage/series/{ulid}`・プレイリスト `/userpage/playlist/{ulid}`・Quip `/quip/{ulid}` へ X・LINE・Google などのクローラーが来たら、CloudFront Functions（`frontend/ogp.js`）が `api.myus.media` の `/api/ogp/` 以下に向け直し、OGP の meta タグ・JSON-LD と、ブログの無料の本文だけの HTML を返す。ふつうのブラウザは今までどおり `index.html`
 - オーディオと漫画の OGP の画像は、サムネイルを 1200×630 の背景に縮めて置いた画像にする。`/ogp/{種類}/{ulid}.jpg` を同じ Function が `/api/ogp/image/{種類}/{ulid}` に向け直す。CloudFront に 1 日残る
 - `/sitemap.xml` は同じ Function が `/api/sitemap` に向け直し、公開中の作品・シリーズ・Quip・ユーザーページの URL を動的に返す。CloudFront に 1 日残る
 
