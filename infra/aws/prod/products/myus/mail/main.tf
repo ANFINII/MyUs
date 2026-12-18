@@ -42,7 +42,8 @@ data "aws_route53_zone" "main" {
 }
 
 resource "aws_sesv2_email_identity" "main" {
-  email_identity = local.p.domain
+  email_identity         = local.p.domain
+  configuration_set_name = aws_sesv2_configuration_set.main.configuration_set_name
 }
 
 resource "aws_route53_record" "dkim" {
