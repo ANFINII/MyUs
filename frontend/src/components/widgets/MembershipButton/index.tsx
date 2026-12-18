@@ -8,23 +8,23 @@ import { FetchError } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
 import { useMembership } from 'components/hooks/useMembership'
 import { useToast } from 'components/hooks/useToast'
-import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
 import Modal from 'components/parts/Modal'
+import PaywallMembership from 'components/widgets/Paywall/Membership'
 
 interface Props {
-  channelUlid: string
+  channel: { ulid: string; name: string; avatar: string }
   isSelf: boolean
 }
 
 export default function MembershipButton(props: Props): React.JSX.Element {
-  const { channelUlid, isSelf } = props
+  const { channel, isSelf } = props
+  const channelUlid = channel.ulid
 
   const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
-  const { user } = useUser()
   const { handleToast } = useToast()
-  const { data, loading, handleLoading, handleJoin } = useMembership(channelUlid)
+  const { data, loading, handleLoading } = useMembership(channelUlid)
   const [isModal, setIsModal] = useState<boolean>(false)
 
   if (isSelf || data?.price === undefined) return <></>
@@ -46,8 +46,14 @@ export default function MembershipButton(props: Props): React.JSX.Element {
   }
 
   if (!data.isMember) {
-    const isOpen = !data.isClosed && user.isActive
-    return <Button color="gold" size="s" name={t(data.isClosed ? 'membership.closed' : 'membership.join')} disabled={!isOpen} loading={loading} onClick={handleJoin} />
+    return (
+      <>
+        <Button color="gold" size="s" name={t(data.isClosed ? 'membership.closed' : 'membership.join')} disabled={data.isClosed} onClick={handleModal} />
+        <Modal open={isModal} onClose={handleModal} title={t('membership.join')} size="l">
+          <PaywallMembership channelUlid={channelUlid} channelName={channel.name} channelAvatar={channel.avatar} />
+        </Modal>
+      </>
+    )
   }
 
   const close = { name: t('action.cancel'), color: 'white' as const, onClick: handleModal }

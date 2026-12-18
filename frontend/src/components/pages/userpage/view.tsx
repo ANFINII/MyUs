@@ -40,7 +40,7 @@ import PlaylistCard from 'components/widgets/Card/Playlist'
 import SeriesCard from 'components/widgets/Card/Series'
 import LimitedMark from 'components/widgets/LimitedMark'
 import MediaDescription from 'components/widgets/Media/Description'
-import MembershipBanner from 'components/widgets/MembershipBanner'
+import MembershipButton from 'components/widgets/MembershipButton'
 import QuipItem from 'components/widgets/Quip/Item'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Userpage.module.scss'
@@ -255,10 +255,10 @@ export default function Userpage(props: Props): React.JSX.Element {
                       channel={selectedChannel}
                       onSubscribe={handleSubscribe}
                     />
+                    <MembershipButton channel={selectedChannel} isSelf={isSelf} />
                   </span>
                 </div>
               )}
-              {selectedChannel && <MembershipBanner channel={selectedChannel} isSelf={isSelf} />}
               <div className={style.info_description}>
                 <MediaDescription
                   content={selectedChannel?.description ?? ''}
