@@ -96,7 +96,8 @@ export default function MembershipModal(props: Props): React.JSX.Element {
           name="description"
           value={description}
           placeholder={t('setting.mypage.membershipDescriptionPlaceholder')}
-          maxHeight="m"
+          height={160}
+          maxHeight="l"
           disabled={!isOpen}
           onChange={handleDescription}
         />
