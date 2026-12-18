@@ -1,6 +1,7 @@
 .gate {
   position: relative;
   min-height: 224px;
+  isolation: isolate;
 
   .body {
     display: contents;
@@ -14,7 +15,7 @@
     align-items: flex-start;
     padding: 16px;
     background: rgba(0, 0, 0, 0.3);
-    z-index: 1;
+    z-index: 60;
 
     .card {
       position: sticky;
