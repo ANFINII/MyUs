@@ -72,6 +72,7 @@ export interface PaymentMembershipCheckoutIn {
 export interface PaymentMembershipOut {
   price?: MoneyOut
   description: string
+  memberCount: number
   banner: string
   isClosed: boolean
   isMember: boolean

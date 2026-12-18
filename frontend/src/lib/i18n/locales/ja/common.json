@@ -892,6 +892,7 @@
       "membershipNone": "未開設",
       "membershipCreate": "開設",
       "membershipPrice": "月 {{price}}",
+      "membershipMemberCount": "メンバー数",
       "membershipOpen": "メンバーシップを開く",
       "membershipPriceLabel": "月額 {{currency}}",
       "membershipDescription": "紹介の文",
