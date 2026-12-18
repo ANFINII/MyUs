@@ -2,11 +2,11 @@ import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import { formatPrice } from 'utils/functions/price'
 import { useMembership } from 'components/hooks/useMembership'
+import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
 import MembershipIntro from 'components/widgets/MembershipIntro'
-import LoginRequired from 'components/widgets/Status/LoginRequired'
 import style from './Membership.module.scss'
 
 interface Props {
@@ -19,12 +19,16 @@ interface Props {
 export default function PaywallMembership(props: Props): React.JSX.Element {
   const { channelUlid, channelName, channelAvatar, className } = props
 
+  const router = useRouter()
   const { t, i18n } = useTranslation()
   const { user } = useUser()
   const { data, isLoading, loading, handleJoin } = useMembership(channelUlid)
 
   const price = data?.price
   const isOpen = price !== undefined && !data?.isClosed
+  const note = !isOpen ? t('membership.closedNotice') : user.isActive ? t('membership.cancelAnytime') : t('membership.loginToJoin')
+
+  const handleLogin = () => router.push('/account/login')
 
   return (
     <section className={cx(style.wall, className)}>
@@ -38,21 +42,25 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
         <div className={style.row}>
           {isLoading ? (
             <>
-              <span className={style.skeleton_price} />
+              <div className={style.main}>
+                <span className={style.skeleton_price} />
+                <span className={style.skeleton_note} />
+              </div>
               <span className={style.skeleton_button} />
             </>
           ) : (
             <>
-              <p className={style.price}>
-                {price && formatPrice(price.amount, price.currency, i18n.language)}
-                {price && <span className={style.unit}>{t('membership.perMonth')}</span>}
-              </p>
-              {!isOpen ? (
-                <p className={style.closed}>{t('membership.closed')}</p>
-              ) : user.isActive ? (
-                <Button color="white" name={t('membership.join')} loading={loading} onClick={handleJoin} />
+              <div className={style.main}>
+                <p className={style.price}>
+                  {isOpen ? formatPrice(price.amount, price.currency, i18n.language) : t('membership.stopped')}
+                  {isOpen && <span className={style.unit}>{t('membership.perMonth')}</span>}
+                </p>
+                <p className={style.note}>{note}</p>
+              </div>
+              {isOpen && !user.isActive ? (
+                <Button color="blue" name={t('status.login')} onClick={handleLogin} />
               ) : (
-                <LoginRequired />
+                <Button color="gold" name={t('membership.join')} loading={loading} disabled={!isOpen} onClick={handleJoin} />
               )}
             </>
           )}
