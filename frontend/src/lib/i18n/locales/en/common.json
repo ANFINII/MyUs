@@ -504,7 +504,6 @@
       "oneTime": "Paid content"
     },
     "membership": {
-      "member": "Members of your channels",
       "active": "Active",
       "canceled": "Canceled",
       "endsOn": "Ends on {{date}}"
@@ -575,8 +574,7 @@
       "earning": "Earning",
       "monthly": "Monthly",
       "joinedAt": "Joined",
-      "renewalAt": "Next renewal",
-      "months": "Months joined"
+      "renewalAt": "Next renewal"
     },
     "encode": {
       "encoding": "Converting",

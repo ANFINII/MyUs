@@ -87,12 +87,6 @@ export interface PaymentMembershipJoinOut {
   isCanceled: boolean
 }
 
-export interface PaymentMembershipMemberOut {
-  startedAt: Date
-  months: number
-  isCanceled: boolean
-}
-
 export interface PaymentAdvertiseCheckoutIn {
   advertiseUlid: string
   locale: Locale

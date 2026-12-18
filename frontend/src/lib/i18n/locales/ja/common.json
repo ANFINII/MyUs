@@ -495,7 +495,6 @@
       "oneTime": "有料コンテンツ"
     },
     "membership": {
-      "member": "自分のチャンネルのメンバー",
       "active": "加入中",
       "canceled": "解約済み",
       "endsOn": "{{date}} で終了"
@@ -565,8 +564,7 @@
       "earning": "売上",
       "monthly": "月額",
       "joinedAt": "加入日時",
-      "renewalAt": "次の更新日",
-      "months": "加入の月数"
+      "renewalAt": "次の更新日"
     },
     "encode": {
       "encoding": "変換中",
