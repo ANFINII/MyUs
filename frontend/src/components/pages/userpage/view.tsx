@@ -239,7 +239,10 @@ export default function Userpage(props: Props): React.JSX.Element {
             </section>
 
             <section className={style.info_card}>
-              <h2>{t('media.userpage.channelInfo')}</h2>
+              <div className={style.info_head}>
+                <h2>{t('media.userpage.channelInfo')}</h2>
+                {selectedChannel && <MembershipButton channel={selectedChannel} isSelf={isSelf} />}
+              </div>
               {selectedChannel && (
                 <div className={style.channel_info}>
                   <ExImage src={selectedChannel.avatar} title={selectedChannel.name} className={style.channel_info_avatar} />
@@ -255,7 +258,6 @@ export default function Userpage(props: Props): React.JSX.Element {
                       channel={selectedChannel}
                       onSubscribe={handleSubscribe}
                     />
-                    <MembershipButton channel={selectedChannel} isSelf={isSelf} />
                   </span>
                 </div>
               )}
