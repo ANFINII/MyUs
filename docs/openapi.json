@@ -15747,6 +15747,9 @@
             "format": "date-time",
             "title": "Created At",
             "type": "string"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/ChannelOut"
           }
         },
         "required": [
@@ -15758,7 +15761,8 @@
           "amount",
           "fee",
           "earning",
-          "created_at"
+          "created_at",
+          "channel"
         ],
         "title": "PaymentSellerPurchaseOut",
         "type": "object"

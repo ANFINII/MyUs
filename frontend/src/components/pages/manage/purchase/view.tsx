@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ChannelOut } from 'api/schema/channel'
 import { PaymentMembershipJoinOut, PaymentPurchaseOut, PaymentSellerPurchaseOut } from 'api/schema/payment'
 import { mediaPathMap } from 'utils/constants/map'
 import { toDate } from 'utils/functions/datetime'
@@ -16,6 +17,7 @@ import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import TextLink from 'components/widgets/TextLink'
 import SalesCsv from './SalesCsv'
 import style from './Purchase.module.scss'
+import ManageHeader from '../_container/Header'
 
 type TabKey = 'purchase' | 'sale' | 'membership'
 
@@ -25,21 +27,26 @@ interface Props {
   purchases: PaymentPurchaseOut[]
   sales: PaymentSellerPurchaseOut[]
   joins: PaymentMembershipJoinOut[]
+  channels: ChannelOut[]
   isSale: boolean
 }
 
 export default function ManagePurchase(props: Props): React.JSX.Element {
-  const { purchases, sales, joins, isSale } = props
+  const { purchases, sales, joins, channels, isSale } = props
 
   const { t, i18n } = useTranslation()
   const { formatDatetime, formatNumericDate } = useDatetime()
   const [tab, setTab] = useState<TabKey>('purchase')
+  const [channel, setChannel] = useState<string>('')
 
   const tabItems = [
     { key: 'purchase' as const, label: t('manage.purchaseTab.purchase') },
     ...(isSale ? [{ key: 'sale' as const, label: t('manage.purchaseTab.sale') }] : []),
     { key: 'membership' as const, label: t('manage.purchaseTab.membership') },
   ]
+
+  const channelOptions = [{ label: t('manage.analytics.all'), value: '' }, ...channels.map((c) => ({ label: c.name, value: c.ulid }))]
+  const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannel(e.target.value)
 
   const mediaColumns = <T extends Media>(): Column<T>[] => [
     { key: 'thumbnail', header: t('manage.table.thumbnail'), className: table.thumbnail, cell: (p) => <ExImage src={p.thumbnail} width="96" height="54" /> },
@@ -213,7 +220,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
   ]
 
   return (
-    <Main title="Purchase" type="table" isFooter={false}>
+    <Main title="Purchase" type="table" isFooter={false} button={<ManageHeader ulid={channel} options={tab === 'sale' && channels.length > 1 ? channelOptions : undefined} onChange={handleChannel} />}>
       <div className={style.bar}>
         <Tabs items={tabItems} selected={tab} type="pill" onSelect={setTab} />
         {tab === 'sale' && <SalesCsv />}
@@ -221,7 +228,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       {tab === 'purchase' && (
         <DataListTable table={{ datas: purchases, columns: purchaseColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} />
       )}
-      {tab === 'sale' && <DataListTable table={{ datas: saleWorkItems(sales), columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}` }} />}
+      {tab === 'sale' && <DataListTable table={{ datas: saleWorkItems(channel === '' ? sales : sales.filter((p) => p.channel.ulid === channel)), columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}` }} />}
       {tab === 'membership' && <DataListTable table={{ datas: joins, columns: joinColumns, rowKey: (p) => `${p.channel.ulid}-${toDate(p.startedAt).getTime()}` }} />}
     </Main>
   )

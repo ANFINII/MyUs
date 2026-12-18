@@ -155,6 +155,7 @@ class PaymentSellerPurchaseOut(BaseModel):
     fee: int
     earning: int
     created_at: datetime
+    channel: ChannelOut
 
 
 class PaymentSellerOnboardOut(BaseModel):

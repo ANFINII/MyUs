@@ -176,6 +176,7 @@ export const paymentPurchaseLoader = ({ queryClient }: PageLoad<object>) =>
     queryClient.query(paymentSellerQuery()),
     queryClient.query(paymentSellerPurchaseQuery()),
     queryClient.query(paymentMembershipJoinQuery()),
+    queryClient.query(channelsQuery()),
   ])
 
 export const playlistsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(playlistsQuery())
