@@ -9,8 +9,8 @@ import { useDragSort } from 'components/hooks/useDragSort'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
+import ButtonMove from 'components/parts/Button/Move'
 import ButtonTrash from 'components/parts/Button/Trash'
-import IconArrow from 'components/parts/Icon/Arrow'
 import IconGrip from 'components/parts/Icon/Grip'
 import Input from 'components/parts/Input'
 import Modal from 'components/parts/Modal'
@@ -92,12 +92,8 @@ export default function SearchTagModal(props: Props): React.JSX.Element {
               </span>
               <span className={style.name}>{tag.name}</span>
               <div className={style.actions}>
-                <button type="button" title={t('searchTag.up')} className={style.move} disabled={index === 0} onClick={() => handleMove(index, -1)}>
-                  <IconArrow size="14" type="up" />
-                </button>
-                <button type="button" title={t('searchTag.down')} className={style.move} disabled={index === editTags.length - 1} onClick={() => handleMove(index, 1)}>
-                  <IconArrow size="14" type="down" />
-                </button>
+                <ButtonMove type="up" title={t('action.up')} background="gray" disabled={index === 0} onClick={() => handleMove(index, -1)} />
+                <ButtonMove type="down" title={t('action.down')} background="gray" disabled={index === editTags.length - 1} onClick={() => handleMove(index, 1)} />
                 <ButtonTrash size="m" background="gray" onClick={() => handleDelete(index)} />
               </div>
             </div>

@@ -15,6 +15,7 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Badge from 'components/parts/Badge'
 import Button from 'components/parts/Button'
+import ButtonMove from 'components/parts/Button/Move'
 import ButtonTrash from 'components/parts/Button/Trash'
 import ExImage from 'components/parts/ExImage'
 import IconGrip from 'components/parts/Icon/Grip'
@@ -61,6 +62,13 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
     setItems([...items, selected])
     setCandidates(candidates.filter((c) => c.ulid !== selected.ulid))
     setSelectedUlid('')
+  }
+
+  const handleMove = (index: number, diff: number) => {
+    const target = items[index]
+    const other = items[index + diff]
+    if (!target || !other) return
+    setItems(items.map((item, i) => (i === index ? other : i === index + diff ? target : item)))
   }
 
   const handleRemove = (index: number) => {
@@ -113,6 +121,8 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
                 <div className={style.item_date}>{formatNumericDate(item.publishedAt)}</div>
               </div>
               {!item.isPublished && <Badge label={t('manage.series.private')} color="gray" />}
+              <ButtonMove type="up" title={t('action.up')} size="l" background="blue" disabled={index === 0} onClick={() => handleMove(index, -1)} />
+              <ButtonMove type="down" title={t('action.down')} size="l" background="blue" disabled={index === items.length - 1} onClick={() => handleMove(index, 1)} />
               <ButtonTrash title={t('action.delete')} size="l" background="blue" onClick={() => handleRemove(index)} />
             </li>
           ))}
