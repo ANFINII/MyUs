@@ -98,6 +98,9 @@ export default function SettingMypage(props: Props): React.JSX.Element {
             <TableRow isIndent label={t('setting.mypage.channelName')}>
               {channel.name}
             </TableRow>
+            <TableRow isIndent label={t('setting.mypage.description')}>
+              <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{channel.description}</div>
+            </TableRow>
             <TableRow isIndent label={t('setting.mypage.membership')}>
               {price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')}
             </TableRow>
@@ -111,9 +114,6 @@ export default function SettingMypage(props: Props): React.JSX.Element {
                 </TableRow>
               </>
             )}
-            <TableRow isIndent label={t('setting.mypage.description')}>
-              <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{channel.description}</div>
-            </TableRow>
           </>
         )}
       </Table>
