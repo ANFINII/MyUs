@@ -495,7 +495,6 @@
       "oneTime": "有料コンテンツ"
     },
     "membership": {
-      "join": "入っているチャンネル",
       "member": "自分のチャンネルのメンバー",
       "active": "加入中",
       "canceled": "解約済み",

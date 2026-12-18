@@ -504,7 +504,6 @@
       "oneTime": "Paid content"
     },
     "membership": {
-      "join": "Channels you joined",
       "member": "Members of your channels",
       "active": "Active",
       "canceled": "Canceled",
