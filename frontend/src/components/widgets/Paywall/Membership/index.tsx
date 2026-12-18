@@ -46,21 +46,15 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
         <div className={style.row}>
           {isLoading ? (
             <>
-              <div className={style.main}>
-                <span className={style.skeleton_price} />
-                <span className={style.skeleton_note} />
-              </div>
+              <span className={style.skeleton_price} />
               <span className={style.skeleton_button} />
             </>
           ) : (
             <>
-              <div className={style.main}>
-                <p className={style.price}>
-                  {isOpen ? formatPrice(price.amount, price.currency, i18n.language) : t('membership.stopped')}
-                  {isOpen && <span className={style.unit}>{t('membership.perMonth')}</span>}
-                </p>
-                <p className={style.note}>{note}</p>
-              </div>
+              <p className={style.price}>
+                {isOpen ? formatPrice(price.amount, price.currency, i18n.language) : t('membership.stopped')}
+                {isOpen && <span className={style.unit}>{t('membership.perMonth')}</span>}
+              </p>
               {isOpen && !user.isActive ? (
                 <Button color="blue" name={t('status.login')} onClick={handleLogin} />
               ) : (
@@ -69,6 +63,7 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
             </>
           )}
         </div>
+        {isLoading ? <span className={style.skeleton_note} /> : <p className={style.note}>{note}</p>}
         <p className={style.notice}>{t('membership.notice', { name: channelName })}</p>
       </div>
     </section>

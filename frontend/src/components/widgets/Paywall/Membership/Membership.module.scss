@@ -78,14 +78,8 @@
       position: relative;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 16px;
-    }
-
-    .main {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
     }
 
     .price {
@@ -102,6 +96,7 @@
     }
 
     .note {
+      position: relative;
       margin: 0;
       font-size: 14px;
     }
