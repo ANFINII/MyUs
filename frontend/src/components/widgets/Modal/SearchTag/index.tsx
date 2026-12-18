@@ -91,13 +91,15 @@ export default function SearchTagModal(props: Props): React.JSX.Element {
                 <IconGrip size="12" />
               </span>
               <span className={style.name}>{tag.name}</span>
-              <button type="button" title={t('searchTag.up')} className={style.move} disabled={index === 0} onClick={() => handleMove(index, -1)}>
-                <IconArrow size="14" type="up" />
-              </button>
-              <button type="button" title={t('searchTag.down')} className={style.move} disabled={index === editTags.length - 1} onClick={() => handleMove(index, 1)}>
-                <IconArrow size="14" type="down" />
-              </button>
-              <ButtonTrash size="m" background="gray" onClick={() => handleDelete(index)} />
+              <div className={style.actions}>
+                <button type="button" title={t('searchTag.up')} className={style.move} disabled={index === 0} onClick={() => handleMove(index, -1)}>
+                  <IconArrow size="14" type="up" />
+                </button>
+                <button type="button" title={t('searchTag.down')} className={style.move} disabled={index === editTags.length - 1} onClick={() => handleMove(index, 1)}>
+                  <IconArrow size="14" type="down" />
+                </button>
+                <ButtonTrash size="m" background="gray" onClick={() => handleDelete(index)} />
+              </div>
             </div>
           ))
         )}
