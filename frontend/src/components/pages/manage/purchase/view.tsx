@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { PaymentMembershipJoinOut, PaymentMembershipMemberOut, PaymentPurchaseOut, PaymentSellerPurchaseOut } from 'api/schema/payment'
+import { PaymentMembershipJoinOut, PaymentPurchaseOut, PaymentSellerPurchaseOut } from 'api/schema/payment'
 import { mediaPathMap } from 'utils/constants/map'
 import { toDate } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
@@ -25,12 +25,11 @@ interface Props {
   purchases: PaymentPurchaseOut[]
   sales: PaymentSellerPurchaseOut[]
   joins: PaymentMembershipJoinOut[]
-  members: PaymentMembershipMemberOut[]
   isSale: boolean
 }
 
 export default function ManagePurchase(props: Props): React.JSX.Element {
-  const { purchases, sales, joins, members, isSale } = props
+  const { purchases, sales, joins, isSale } = props
 
   const { t, i18n } = useTranslation()
   const { formatDatetime, formatNumericDate } = useDatetime()
@@ -193,33 +192,6 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
     },
   ]
 
-  const memberColumns: Column<PaymentMembershipMemberOut>[] = [
-    {
-      key: 'startedAt',
-      header: t('manage.table.joinedAt'),
-      sortable: true,
-      sortValue: (p) => toDate(p.startedAt).getTime(),
-      className: table.datetime,
-      cell: (p) => formatDatetime(p.startedAt),
-    },
-    {
-      key: 'months',
-      header: t('manage.table.months'),
-      align: 'right',
-      sortable: true,
-      sortValue: (p) => p.months,
-      className: table.normal,
-      cellClass: table.number,
-      cell: (p) => p.months,
-    },
-    {
-      key: 'status',
-      header: t('manage.table.status'),
-      className: table.narrow,
-      cell: (p) => <Badge label={p.isCanceled ? t('manage.membership.canceled') : t('manage.membership.active')} color={p.isCanceled ? 'gray' : 'green'} />,
-    },
-  ]
-
   return (
     <Main title="Purchase" type="table" isFooter={false}>
       <div className={style.bar}>
@@ -230,17 +202,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
         <DataListTable table={{ datas: purchases, columns: purchaseColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} />
       )}
       {tab === 'sale' && <DataListTable table={{ datas: sales, columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} />}
-      {tab === 'membership' && (
-        <>
-          <DataListTable table={{ datas: joins, columns: joinColumns, rowKey: (p) => `${p.channel.ulid}-${toDate(p.startedAt).getTime()}` }} />
-          {members.length > 0 && (
-            <>
-              <h2 className={style.heading}>{t('manage.membership.member')}</h2>
-              <DataListTable table={{ datas: members, columns: memberColumns, rowKey: (p) => `${toDate(p.startedAt).getTime()}-${p.months}` }} />
-            </>
-          )}
-        </>
-      )}
+      {tab === 'membership' && <DataListTable table={{ datas: joins, columns: joinColumns, rowKey: (p) => `${p.channel.ulid}-${toDate(p.startedAt).getTime()}` }} />}
     </Main>
   )
 }
