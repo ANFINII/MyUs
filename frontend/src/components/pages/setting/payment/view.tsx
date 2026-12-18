@@ -1,29 +1,24 @@
-import { ChangeEvent, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { getPaymentSellerSales, deletePaymentSubscriptionCancel, postPaymentMethod, postPaymentSellerOnboard } from 'api/internal/payment'
+import { deletePaymentSubscriptionCancel, postPaymentMethod, postPaymentSellerOnboard } from 'api/internal/payment'
 import { PaymentPlanOut, PaymentSellerOut, PaymentSubscriptionOut } from 'api/schema/payment'
 import { UserMypageOut } from 'api/schema/user/setting'
 import { FetchError } from 'utils/constants/enum'
 import { plans } from 'utils/constants/plan'
 import { toLocale } from 'utils/functions/convert'
-import { datetimeLocal, nowDate, toDate } from 'utils/functions/datetime'
-import { downloadCsv } from 'utils/functions/file'
-import { amountText } from 'utils/functions/price'
+import { toDate } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import Select from 'components/parts/Input/Select'
 import TextLink from 'components/widgets/TextLink'
 import CurrentBanner from './CurrentBanner'
 import PlanCard from './PlanCard'
 import style from './Payment.module.scss'
-
-const SALES_START_YEAR = 2026
 
 interface Props {
   mypage: UserMypageOut
@@ -42,8 +37,6 @@ export default function Payment(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const [isMethodLoading, setIsMethodLoading] = useState<boolean>(false)
   const [isSellerLoading, setIsSellerLoading] = useState<boolean>(false)
-  const [isSalesLoading, setIsSalesLoading] = useState<boolean>(false)
-  const [year, setYear] = useState<string>(String(nowDate.year))
 
   const currentPlan = mypage.plan
   const purchasable = plans.filter((plan) => plan.name !== 'Free')
@@ -55,10 +48,8 @@ export default function Payment(props: Props): React.JSX.Element {
   const notice = isPastDue ? t('setting.payment.pastDue') : cancelNotice
   const sellerPending = seller.isRegistered ? t('setting.payment.seller.pending') : t('setting.payment.seller.description')
   const sellerNotice = seller.isEnabled ? t('setting.payment.seller.enabled') : sellerPending
-  const yearOptions = Array.from({ length: nowDate.year - SALES_START_YEAR + 1 }, (_, i) => String(nowDate.year - i)).map((y) => ({ label: t('setting.payment.sales.year', { year: y }), value: y }))
 
   const handleChange = () => router.push('/setting/payment/change')
-  const handleYear = (e: ChangeEvent<HTMLSelectElement>) => setYear(e.target.value)
 
   const handleMethod = async () => {
     setIsMethodLoading(true)
@@ -82,43 +73,6 @@ export default function Payment(props: Props): React.JSX.Element {
       return
     }
     router.push(ret.value.url)
-  }
-
-  const handleSales = async () => {
-    setIsSalesLoading(true)
-    const ret = await getPaymentSellerSales(Number(year))
-    setIsSalesLoading(false)
-    if (ret.isErr()) {
-      handleToast(errorMessage(ret.error, FetchError.Get), true)
-      return
-    }
-    const sales = ret.value
-    if (sales.length === 0) {
-      handleToast('setting.payment.sales.empty', false)
-      return
-    }
-
-    const header = [
-      t('setting.payment.sales.occurredAt'),
-      t('setting.payment.sales.entryType'),
-      t('setting.payment.sales.paymentType'),
-      t('setting.payment.sales.amount'),
-      t('setting.payment.sales.fee'),
-      t('setting.payment.sales.earning'),
-      t('setting.payment.sales.currency'),
-    ]
-
-    const rows = sales.map((s) => [
-      datetimeLocal(s.occurredAt).replace('T', ' '),
-      t(s.entryType === 'Sale' ? 'setting.payment.sales.sale' : 'setting.payment.sales.refund'),
-      t(s.paymentType === 'Subscription' ? 'setting.payment.sales.subscription' : 'setting.payment.sales.oneTime'),
-      amountText(s.amount, s.currency),
-      amountText(s.fee, s.currency),
-      amountText(s.earning, s.currency),
-      s.currency,
-    ])
-
-    downloadCsv(`myus-sales-${year}.csv`, [header, ...rows])
   }
 
   const handleRevoke = async () => {
@@ -182,19 +136,6 @@ export default function Payment(props: Props): React.JSX.Element {
                 onClick={handleSellerOnboard}
               />
             )}
-          </section>
-        )}
-
-        {seller.isRegistered && (
-          <section className={style.seller}>
-            <div className={style.seller_text}>
-              <h2 className={style.seller_title}>{t('setting.payment.sales.title')}</h2>
-              <p className={style.seller_notice}>{t('setting.payment.sales.description')}</p>
-            </div>
-            <div className={style.sales_actions}>
-              <Select value={year} options={yearOptions} size="s" onChange={handleYear} />
-              <Button color="blue" name={t('action.download')} loading={isSalesLoading} onClick={handleSales} />
-            </div>
           </section>
         )}
 

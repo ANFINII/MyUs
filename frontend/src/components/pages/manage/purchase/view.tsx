@@ -14,6 +14,7 @@ import Tabs from 'components/parts/Tabs'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import TextLink from 'components/widgets/TextLink'
+import SalesCsv from './SalesCsv'
 import style from './Purchase.module.scss'
 
 type TabKey = 'purchase' | 'sale' | 'membership'
@@ -221,7 +222,10 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
 
   return (
     <Main title="Purchase" type="table" isFooter={false}>
-      <Tabs items={tabItems} selected={tab} type="pill" className={style.tabs} onSelect={setTab} />
+      <div className={style.bar}>
+        <Tabs items={tabItems} selected={tab} type="pill" onSelect={setTab} />
+        {tab === 'sale' && <SalesCsv />}
+      </div>
       {tab === 'purchase' && (
         <DataListTable table={{ datas: purchases, columns: purchaseColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} />
       )}
