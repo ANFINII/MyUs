@@ -1,4 +1,5 @@
 import { QuipOut } from 'api/schema/quip'
+import { metaTitle } from 'utils/functions/common'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
 import QuipHeader from 'components/widgets/Quip/Header'
@@ -18,7 +19,7 @@ export default function QuipDetail(props: Props): React.JSX.Element {
   const handleBack = () => router.push('/quip')
 
   return (
-    <Main title="Quip" metaTitle={`${data.author.nickname} | Quip`} size="m" isHeader={false}>
+    <Main title="Quip" metaTitle={metaTitle({ title: data.text.replace(/\s+/g, ' ').slice(0, 30), name: data.author.nickname })} size="m" isHeader={false}>
       <div className={style.page}>
         <div className={style.main}>
           <div className={style.quip}>

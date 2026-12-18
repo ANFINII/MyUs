@@ -15,6 +15,7 @@ from ..user.core import get_user_data
 
 OGP_DESCRIPTION_MAX = 100
 OGP_QUIP_MAX = 140
+OGP_QUIP_TITLE_MAX = 30
 
 
 @Result.shield_exception()
@@ -155,8 +156,9 @@ def get_quip_ogp(ulid: str) -> Result[OgpDTO, FindError]:
         return Result.err(NotFoundError("error.userNotFound"))
 
     has_image = len(quip.images) > 0
+    quip_title = " ".join(quip.text.split())[:OGP_QUIP_TITLE_MAX]
     data = OgpDTO(
-        title=f"{author.user.nickname} | Quip",
+        title=f"{quip_title} | {author.user.nickname}" if len(quip_title) > 0 else author.user.nickname,
         description=quip.text[:OGP_QUIP_MAX],
         image=create_url(quip.images[0].image) if has_image else create_url(author.user.avatar),
         url=f"{settings.FRONTEND_URL}/quip/{quip.ulid}",

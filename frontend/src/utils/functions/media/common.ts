@@ -21,8 +21,6 @@ export const isMemberLocked = (media: { isLimited: boolean; mediaUser: { isMembe
 
 export const formatCount = (count: number): string => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(count)
 
-export const mediaMetaTitle = (detail: { title: string; channel: { name: string } }): string => `${detail.title} | ${detail.channel.name}`
-
 const VOLUME_KEY = 'media_volume'
 const DEFAULT_VOLUME = 0.5
 

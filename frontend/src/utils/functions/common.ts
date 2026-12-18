@@ -16,6 +16,8 @@ export const MEDIA_TITLE_MAX = 100
 export const MEDIA_SORTS = [MediaSort.Latest, MediaSort.Recommend]
 export const WATCH_MEDIA_TYPES = [MediaType.Video, MediaType.Audio]
 
+export const metaTitle = (data: { title?: string; name?: string }): string => [data.title, data.name].filter(Boolean).join(' | ')
+
 export const searchPathname = (pathname: string): string => pathname.match(/^\/media\/[^/]+/)?.[0] ?? pathname
 
 export const searchParams = (query: ParsedUrlQuery): { search?: string } => ({

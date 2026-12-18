@@ -4,8 +4,9 @@ import { errorMessage } from 'lib/error'
 import { getPictureUrl } from 'api/internal/media/common'
 import { PictureDetailsOut } from 'api/schema/media'
 import { FetchError, MediaPath } from 'utils/constants/enum'
+import { metaTitle } from 'utils/functions/common'
 import { downloadUrl } from 'utils/functions/file'
-import { isMemberLocked, mediaMetaTitle } from 'utils/functions/media/common'
+import { isMemberLocked } from 'utils/functions/media/common'
 import { pictureImageLabel } from 'utils/functions/media/picture'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
@@ -56,7 +57,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle={mediaMetaTitle(detail)}>
+    <Main metaTitle={metaTitle({ title: detail.title, name: detail.channel.name })}>
       <MediaDetail isPublished={isPublished}>
         <MemberGate media={media}>
           <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>

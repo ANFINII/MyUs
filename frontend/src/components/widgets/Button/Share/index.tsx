@@ -53,7 +53,7 @@ export default function ShareButton(props: Props): React.JSX.Element {
       <div className={style.share_list}>
         <ActionList open={isMenu} onClose={handleMenu} size="m" triggerRef={triggerRef} items={actionItems} />
       </div>
-      <QuipCreateModal open={isModal} text={`${title}\n${router.buildUrl(path)}`} onClose={handleModal} onCreate={handleCreate} />
+      <QuipCreateModal open={isModal} text={`${title} | MyUs\n${router.buildUrl(path)}`} onClose={handleModal} onCreate={handleCreate} />
     </div>
   )
 }
