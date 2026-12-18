@@ -1099,7 +1099,7 @@
     "perMonth": "/ month",
     "wallTitle": "This post is for members only",
     "bannerTitle": "{{name}} membership",
-    "notice": "Members can see all members-only posts on {{name}}.",
+    "notice": "Members can see all members-only posts on {{name}}. Perks may change.",
     "memberNotice": "You are a member of {{name}}. You can see all members-only posts.",
     "nextPayment": "Your next payment is on {{periodEnd}}. If you cancel, you can still see them until then.",
     "cancel": "Cancel membership",
