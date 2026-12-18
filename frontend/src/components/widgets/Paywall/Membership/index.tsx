@@ -33,7 +33,7 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
         <ExImage src={channelAvatar} title={channelName} className={style.avatar} />
         <h3 className={style.title}>{t('membership.bannerTitle', { name: channelName })}</h3>
       </div>
-      {!isLoading && !!data?.description && <MembershipIntro text={data.description} isFull className={style.intro} />}
+      <div className={style.intro}>{!isLoading && !!data?.description && <MembershipIntro text={data.description} isFull />}</div>
       <div className={style.gold}>
         <div className={style.row}>
           {isLoading ? (
