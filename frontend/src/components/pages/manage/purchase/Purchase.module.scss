@@ -1,8 +1,10 @@
-.tabs {
-  width: fit-content;
-  margin-right: auto;
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 16px;
-  margin-left: auto;
 }
 
 .heading {

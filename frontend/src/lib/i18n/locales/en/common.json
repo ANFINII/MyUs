@@ -487,6 +487,22 @@
       "sale": "Sales",
       "membership": "Memberships"
     },
+    "salesCsv": {
+      "download": "Download statement",
+      "year": "{{year}}",
+      "empty": "There are no sales for this year",
+      "occurredAt": "Date and time",
+      "entryType": "Type",
+      "paymentType": "Item",
+      "amount": "Amount",
+      "fee": "Fee",
+      "earning": "Earnings",
+      "currency": "Currency",
+      "sale": "Sale",
+      "refund": "Refund",
+      "subscription": "Membership",
+      "oneTime": "Paid content"
+    },
     "membership": {
       "join": "Channels you joined",
       "member": "Members of your channels",
@@ -999,23 +1015,6 @@
         "enabled": "Your account is registered. You can sell your content.",
         "register": "Register account",
         "continue": "Continue registration"
-      },
-      "sales": {
-        "title": "Sales statement",
-        "description": "Download your sales and refunds for each year as a CSV file.",
-        "year": "{{year}}",
-        "empty": "There are no sales for this year",
-        "occurredAt": "Date and time",
-        "entryType": "Type",
-        "paymentType": "Item",
-        "amount": "Amount",
-        "fee": "Fee",
-        "earning": "Earnings",
-        "currency": "Currency",
-        "sale": "Sale",
-        "refund": "Refund",
-        "subscription": "Membership",
-        "oneTime": "Paid content"
       },
       "features": {
         "individualAds": "Channel ads",
