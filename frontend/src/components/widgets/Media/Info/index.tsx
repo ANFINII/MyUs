@@ -16,6 +16,7 @@ import MediaChildren from 'components/widgets/Media/Children'
 import MediaDescription from 'components/widgets/Media/Description'
 import Hashtags from 'components/widgets/Media/Hashtags'
 import MediaRelation from 'components/widgets/Media/Relation'
+import MembershipButton from 'components/widgets/MembershipButton'
 import ProfileInfo from 'components/widgets/ProfileInfo'
 import style from './Info.module.scss'
 
@@ -85,6 +86,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
           <CountView size={iconSize} viewCount={viewCount} />
           <CountLike isLike={isLike} disable={!user.isActive} size={iconSize} count={likeCount} onClick={onLike} />
           <div className={cx(style.share, style[size])}>
+            <MembershipButton channel={channel} isSelf={isOwner} />
             <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} name={channel.name} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />
           </div>
         </div>
