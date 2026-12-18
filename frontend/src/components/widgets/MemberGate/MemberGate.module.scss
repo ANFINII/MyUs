@@ -18,12 +18,12 @@
 
     .card {
       position: sticky;
-      top: 96px;
+      top: 40%;
       width: 100%;
-      max-width: 640px;
-      margin-top: 40px;
+      max-width: 720px;
       box-shadow: 0 4px 12px rgba(20, 30, 60, 0.10);
       background: rgb(255, 255, 255);
+      transform: translateY(-50%);
     }
   }
 }
