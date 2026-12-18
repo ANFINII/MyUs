@@ -8,6 +8,7 @@ from myus.domain.payment.data import MoneyData
 class PaymentMembershipDTO:
     price: MoneyData | None
     description: str
+    member_count: int
     banner: str
     is_closed: bool
     is_member: bool

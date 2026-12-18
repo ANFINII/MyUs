@@ -35,7 +35,8 @@ export default function SettingMypage(props: Props): React.JSX.Element {
   const handleSelectChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannelUlid(e.target.value)
 
   const channel = channels.find((c) => c.ulid === channelUlid)
-  const price = memberships[channels.findIndex((c) => c.ulid === channelUlid)]?.price
+  const membership = memberships[channels.findIndex((c) => c.ulid === channelUlid)]
+  const price = membership?.price
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
 
   const button = (
@@ -97,12 +98,22 @@ export default function SettingMypage(props: Props): React.JSX.Element {
             <TableRow isIndent label={t('setting.mypage.channelName')}>
               {channel.name}
             </TableRow>
-            <TableRow isIndent label={t('setting.mypage.membership')}>
-              {price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')}
-            </TableRow>
             <TableRow isIndent label={t('setting.mypage.description')}>
               <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{channel.description}</div>
             </TableRow>
+            <TableRow isIndent label={t('setting.mypage.membership')}>
+              {price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')}
+            </TableRow>
+            {price && (
+              <>
+                <TableRow isIndent label={t('setting.mypage.membershipMemberCount')}>
+                  {membership.memberCount}
+                </TableRow>
+                <TableRow isIndent label={t('setting.mypage.membershipDescription')}>
+                  <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{membership.description}</div>
+                </TableRow>
+              </>
+            )}
           </>
         )}
       </Table>

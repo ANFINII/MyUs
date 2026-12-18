@@ -901,6 +901,7 @@
       "membershipNone": "Not open",
       "membershipCreate": "Open",
       "membershipPrice": "{{price}} / month",
+      "membershipMemberCount": "Members",
       "membershipOpen": "Open a membership",
       "membershipPriceLabel": "Monthly price {{currency}}",
       "membershipDescription": "Introduction",

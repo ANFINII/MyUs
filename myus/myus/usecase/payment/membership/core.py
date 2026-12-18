@@ -49,8 +49,14 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[PaymentMemb
 
     product = product_ret.ok_value
     if product is None:
-        return Result.ok(PaymentMembershipDTO(price=None, description="", banner=banner, is_closed=False, is_member=False, is_canceled=False, period_ends_at=None))
+        return Result.ok(PaymentMembershipDTO(price=None, description="", member_count=0, banner=banner, is_closed=False, is_member=False, is_canceled=False, period_ends_at=None))
 
+    members_ret = get_membership_subscriptions_data(SubscriptionFilterOption(product_ids=[product.id]))
+    if members_ret.is_err:
+        return Result.err(members_ret.err_value)
+
+    members = members_ret.ok_value
+    member_count = len(members)
     subscription: SubscriptionData | None = None
     if user_id is not None:
         subscription_ret = get_membership_subscription_data(user_id, product.id)
@@ -60,15 +66,15 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[PaymentMemb
         subscription = subscription_ret.ok_value
 
     if product.status != ProductStatus.ON_SALE and subscription is None:
-        return Result.ok(PaymentMembershipDTO(price=None, description="", banner=banner, is_closed=False, is_member=False, is_canceled=False, period_ends_at=None))
+        return Result.ok(PaymentMembershipDTO(price=None, description="", member_count=0, banner=banner, is_closed=False, is_member=False, is_canceled=False, period_ends_at=None))
 
     owner_plan = get_plan(owner.user_plan.plan) if owner is not None else None
     is_closed = owner_plan is None or not owner_plan.is_membership or product.status != ProductStatus.ON_SALE
     if subscription is None:
-        return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), description=product.description, banner=banner, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
+        return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), description=product.description, member_count=member_count, banner=banner, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
 
     is_canceled = subscription.canceled_at != datetime.min.replace(tzinfo=timezone.utc)
-    return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), description=product.description, banner=banner, is_closed=is_closed, is_member=True, is_canceled=is_canceled, period_ends_at=subscription.period_ends_at))
+    return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), description=product.description, member_count=member_count, banner=banner, is_closed=is_closed, is_member=True, is_canceled=is_canceled, period_ends_at=subscription.period_ends_at))
 
 
 @Result.shield_exception()

@@ -15344,6 +15344,10 @@
             "title": "Description",
             "type": "string"
           },
+          "member_count": {
+            "title": "Member Count",
+            "type": "integer"
+          },
           "banner": {
             "title": "Banner",
             "type": "string"
@@ -15376,6 +15380,7 @@
         "required": [
           "price",
           "description",
+          "member_count",
           "banner",
           "is_closed",
           "is_member",
