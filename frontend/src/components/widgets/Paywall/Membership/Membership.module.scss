@@ -22,8 +22,12 @@
     padding: 0 32px;
     margin-top: -44px;
 
-    .avatar {
+    .avatar_link {
+      display: flex;
       flex-shrink: 0;
+    }
+
+    .avatar {
       width: 88px;
       height: 88px;
       object-fit: cover;
@@ -33,7 +37,7 @@
     }
 
     .title {
-      margin: 0 0 6px 0;
+      margin: 0 0 16px 0;
       font-size: 20px;
       font-weight: bold;
     }
@@ -53,7 +57,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 20px;
     padding: 24px 32px;
     color: rgb(50, 50, 50);
     background: linear-gradient(135deg, rgb(255, 245, 200), rgb(255, 230, 200) 55%, rgb(255, 160, 65));
@@ -74,20 +78,15 @@
       position: relative;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 16px;
-    }
-
-    .main {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
     }
 
     .price {
       margin: 0;
       font-size: 30px;
       font-weight: bold;
+      line-height: 1.2;
     }
 
     .unit {
@@ -96,13 +95,19 @@
       font-weight: normal;
     }
 
+    .texts {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .note {
       margin: 0;
       font-size: 14px;
     }
 
     .notice {
-      position: relative;
       margin: 0;
       font-size: 12px;
       color: rgb(70, 70, 70);

@@ -10,10 +10,11 @@ import { useMembership } from 'components/hooks/useMembership'
 import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
 import Modal from 'components/parts/Modal'
+import VStack from 'components/parts/Stack/Vertical'
 import PaywallMembership from 'components/widgets/Paywall/Membership'
 
 interface Props {
-  channel: { ulid: string; name: string; avatar: string }
+  channel: { ulid: string; name: string; avatar: string; owner: { ulid: string } }
   isSelf: boolean
 }
 
@@ -50,7 +51,7 @@ export default function MembershipButton(props: Props): React.JSX.Element {
       <>
         <Button color="gold" size="s" name={t(data.isClosed ? 'membership.closed' : 'membership.join')} disabled={isSelf || data.isClosed} onClick={handleModal} />
         <Modal open={isModal} onClose={handleModal} title={t('membership.join')} size="l">
-          <PaywallMembership channelUlid={channelUlid} channelName={channel.name} channelAvatar={channel.avatar} />
+          <PaywallMembership channelUlid={channelUlid} channelName={channel.name} channelAvatar={channel.avatar} ownerUlid={channel.owner.ulid} />
         </Modal>
       </>
     )
@@ -62,9 +63,12 @@ export default function MembershipButton(props: Props): React.JSX.Element {
 
   return (
     <>
-      <Button color="gold" size="s" name={t('membership.member')} onClick={handleModal} />
-      <Modal open={isModal} onClose={handleModal} title={t('membership.member')} size="s" actions={actions}>
-        <p>{data.isCanceled ? t('membership.canceledNotice', { periodEnd }) : t('membership.nextPayment', { periodEnd })}</p>
+      <Button color="white" size="s" name={t('membership.member')} onClick={handleModal} />
+      <Modal open={isModal} onClose={handleModal} title={t('membership.member')} size="m" actions={actions}>
+        <VStack gap="8">
+          {!data.isCanceled && <p>{t('membership.memberNotice', { name: channel.name })}</p>}
+          <p>{data.isCanceled ? t('membership.canceledNotice', { periodEnd }) : t('membership.nextPayment', { periodEnd })}</p>
+        </VStack>
       </Modal>
     </>
   )
