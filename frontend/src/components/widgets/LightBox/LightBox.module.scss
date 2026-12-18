@@ -4,7 +4,8 @@
   left: 0;
   width: 100vw;
   height: 100dvh;
-  background: rgb(20, 20, 20);
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(12px);
   z-index: 100;
   cursor: pointer;
 
