@@ -45,9 +45,10 @@
 
   .intro {
     min-height: 192px;
-    max-height: 248px;
-    padding: 16px 32px 24px 32px;
+    max-height: 256px;
+    padding: 16px 32px 32px 32px;
     overflow-y: auto;
+    mask-image: linear-gradient(to bottom, rgb(0, 0, 0) calc(100% - 32px), transparent);
 
     p {
       font-size: 15px;
