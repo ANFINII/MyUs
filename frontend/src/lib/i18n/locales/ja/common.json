@@ -2171,7 +2171,8 @@
         "groups": {
           "post": "投稿",
           "advertise": "広告",
-          "sale": "販売"
+          "sale": "販売",
+          "analytics": "分析"
         },
         "link": "料金プランの画面で月額を見る",
         "groupDetail": "{{group}}の機能の説明"

@@ -2188,7 +2188,8 @@
         "groups": {
           "post": "Posting",
           "advertise": "Ads",
-          "sale": "Selling"
+          "sale": "Selling",
+          "analytics": "Analytics"
         },
         "link": "See monthly prices on the plans page",
         "groupDetail": "About {{group}} features"
