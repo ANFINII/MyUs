@@ -1043,7 +1043,7 @@
           "videoUpload": "The maximum file size you can upload for one video.",
           "series": "Group posts of the same type in a channel into a series, so viewers can watch them in your order.",
           "playlist": "Collect your favorite audio into playlists and play them in a row. The Free plan allows up to 3 playlists, and Basic and above have no limit.",
-          "aiChat": "Add your own AI API key to use AI in chat, blog, and analytics. See each media section for how to use it.",
+          "aiChat": "Add your own AI API key to use AI. In chat, the AI answer goes into the input box and you can edit it before posting. In the blog editor, you can proofread the text, tidy the format, design it, and rewrite selected text. In analytics, you can have the AI analyze the numbers for a period. Payments to the AI provider are paid by the person who added the API key.",
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "Site-wide ads and the ads played before videos are no longer shown.",
           "videoAdsOff": "On the Standard plan or higher, you can turn off the ads that play on each of your videos. On the Basic plan and below, this setting is not available, and ads play before the video and every 10 minutes.",
