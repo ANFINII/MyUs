@@ -660,6 +660,21 @@
     border: 1px solid rgb(230, 235, 245);
     border-radius: 8px;
 
+    &.wide {
+      display: grid;
+      align-items: center;
+      gap: 16px;
+      grid-template-columns: 1fr 2fr;
+      grid-column: 1 / -1;
+    }
+
+    .connect_shot {
+      width: 100%;
+      height: auto;
+      border: 1px solid rgb(230, 235, 245);
+      border-radius: 8px;
+    }
+
     h3 {
       font-size: 15px;
     }
@@ -859,6 +874,10 @@
 @media screen and (max-width: 760px) {
   .steps,
   .connect {
+    grid-template-columns: 1fr;
+  }
+
+  .connect .connect_item.wide {
     grid-template-columns: 1fr;
   }
 

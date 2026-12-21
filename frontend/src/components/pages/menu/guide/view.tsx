@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { plans } from 'utils/constants/plan'
+import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
 import Link from 'components/parts/Link'
@@ -148,9 +149,12 @@ export default function Guide(): React.JSX.Element {
           <GuideSection id="connect" eyebrow={t('menu.guide.connect.eyebrow')} title={t('menu.guide.connect.title')} lead={t('menu.guide.connect.lead')}>
             <div className={style.connect}>
               {CONNECT_KEYS.map((key) => (
-                <div key={key} className={style.connect_item}>
-                  <h3>{t(`menu.guide.connect.items.${key}.title`)}</h3>
-                  <p>{t(`menu.guide.connect.items.${key}.text`)}</p>
+                <div key={key} className={cx(style.connect_item, key === 'quip' && style.wide)}>
+                  <div>
+                    <h3>{t(`menu.guide.connect.items.${key}.title`)}</h3>
+                    <p>{t(`menu.guide.connect.items.${key}.text`)}</p>
+                  </div>
+                  {key === 'quip' && <img src="/image/guide/quip_list.jpg" alt={t('menu.guide.connect.items.quip.title')} width="1208" height="680" className={style.connect_shot} />}
                 </div>
               ))}
             </div>
