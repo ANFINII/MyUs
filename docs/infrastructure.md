@@ -119,7 +119,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 #### メール
 
 - `django-ses` は使わない
-- 今はサンドボックスで、一般の宛先に送るには本番利用の申請が要る
+- 本番利用は 2026-12-22 に通った。1日 50,000 通・毎秒 14 通まで送れる
 - バウンスと苦情は、Configuration Set `myus-prod` が SNS のトピック `myus-prod-mail-event` に送り、運営のメールに届く。Configuration Set は `myus.media` の identity の既定にしてあり、送る側のコードは変えない
 - SPF・DKIM・DMARC・MAIL FROM は `mail` のスタックが Route 53 に作る
 - Search Console の所有権の確認は、ドメインのプロパティの TXT レコードで行う。同じ名前の TXT は1つのレコードにまとめるので、SPF の `receive_spf` の値に足している

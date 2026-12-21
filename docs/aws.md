@@ -139,7 +139,7 @@
 | `media.myus.media` | メディアの CloudFront |
 
 - 証明書は ACM の `us-east-1` で作り、DNS で確かめる
-- メールは SES で `noreply@myus.media` から送る。SPF・DKIM・DMARC・MAIL FROM を Route 53 に置く。バウンスと苦情は SNS からメールで通知する。今はサンドボックス
+- メールは SES で `noreply@myus.media` から送る。SPF・DKIM・DMARC・MAIL FROM を Route 53 に置く。バウンスと苦情は SNS からメールで通知する。本番利用は 2026-12-22 に通り、1日 50,000 通・毎秒 14 通まで送れる
 - 届くメールは ImprovMX で運営の Gmail に転送する。転送するのは `support@` だけ
 
 ## 監視と通知 `products/myus/monitoring`・`general/cost`・`common/chatbot`
