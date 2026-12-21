@@ -121,7 +121,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="green" size="s" name={isAll ? t('manage.advertise.pay') : t('action.create')} loading={loading} onClick={handleForm} />
+      <Button color={isAll ? 'purple' : 'green'} size="s" name={isAll ? t('manage.advertise.pay') : t('action.create')} loading={loading} onClick={handleForm} />
       <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
     </HStack>
   )
