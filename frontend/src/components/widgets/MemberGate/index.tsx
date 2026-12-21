@@ -20,7 +20,9 @@ export default function MemberGate(props: Props): React.JSX.Element {
         {children}
       </div>
       <div className={style.cover}>
-        <PaywallMembership channelUlid={media.channel.ulid} channelName={media.channel.name} channelAvatar={media.channel.avatar} ownerUlid={media.channel.owner.ulid} className={style.card} />
+        <div className={style.center}>
+          <PaywallMembership channelUlid={media.channel.ulid} channelName={media.channel.name} channelAvatar={media.channel.avatar} ownerUlid={media.channel.owner.ulid} className={style.card} />
+        </div>
       </div>
     </div>
   )

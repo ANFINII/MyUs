@@ -10,21 +10,26 @@
   .cover {
     position: absolute;
     inset: calc(var(--gate-bleed, 1) * -20px);
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
     padding: 16px;
     background: rgba(0, 0, 0, 0.3);
     z-index: 60;
 
-    .card {
+    .center {
       position: sticky;
-      top: 40%;
+      top: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: safe center;
+      height: calc(100vh - 96px);
+      max-height: 100%;
+      padding-bottom: 140px;
+    }
+
+    .card {
       width: 100%;
       max-width: 720px;
       box-shadow: 0 4px 12px rgba(20, 30, 60, 0.10);
       background: rgb(255, 255, 255);
-      transform: translateY(-50%);
     }
   }
 }
