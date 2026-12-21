@@ -415,8 +415,7 @@ Xのように短く発信する機能。名前は `Quip`。画面の呼び名も
 
 ### メールと問い合わせ
 
-- 返信は、Gmail の「他のメールアドレスを追加」で `support@myus.media` を足し、SES の SMTP で送る。接続先は `email-smtp.ap-northeast-1.amazonaws.com`・587・TLS。ユーザー名とパスワードは SSM の `EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD` と同じ。一般の宛先に届くのは、SES の本番利用が通ってから
-- SES の本番利用の申請は 2026-12-17 に出し、追加の情報を求められた。バウンス・苦情の SNS を足したので、AWS のケース `179751136300223` に返信する。結果は `aws sesv2 get-account --profile myus-prod` の `ProductionAccessEnabled` で見る。通ったらこの項目を消す
+- 返信は、Gmail の「他のメールアドレスを追加」で `support@myus.media` を足し、SES の SMTP で送る。接続先は `email-smtp.ap-northeast-1.amazonaws.com`・587・TLS。ユーザー名とパスワードは SSM の `EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD` と同じ
 - DMARC は `p=none` で始めている。問い合わせを受けるアドレスを決めたら、報告の宛先 `rua` を足し、届いた報告を見て `p=quarantine` に上げる
 - 問い合わせの窓口をサイトのどこに出すかを決める
 
