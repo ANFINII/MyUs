@@ -79,8 +79,8 @@ locals {
       ports   = []
     }
     encoder = {
-      cpu     = 1024
-      memory  = 2048
+      cpu     = 4096
+      memory  = 8192
       storage = 100
       command = ["python", "manage.py", "encode_videos", "--exit-idle"]
       ports   = []

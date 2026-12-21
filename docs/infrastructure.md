@@ -91,7 +91,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - `backend`・`worker`・`redis` の 3 つのサービスが常に動く。それぞれのすることは [architecture.md](architecture.md) の「worker による非同期の処理」
 - `encoder` は常には動かさず、動画かオーディオを作ったときに `backend` が `RunTask` でタスクを起動する。動いているタスクがあれば起動しない
 - `notifier` は常には動かさず、EventBridge Scheduler の `myus-notifier-prod` が毎日 9 時と 21 時にタスクを起動する
-- タスクの大きさ：`backend` は 0.5 vCPU・1GB、`worker`・`redis`・`notifier` は 0.25 vCPU・0.5GB、`encoder` は 1 vCPU・2GB と作業用のディスク 100GB
+- タスクの大きさ：`backend` は 0.5 vCPU・1GB、`worker`・`redis`・`notifier` は 0.25 vCPU・0.5GB、`encoder` は 4 vCPU・8GB と作業用のディスク 100GB
 - ログは CloudWatch Logs の `/ecs/myus-prod` に30日残す
 - `backend` だけ ECS Exec を有効にし、タスクに入るときと DB へのポート転送の踏み台に使う
 
@@ -177,7 +177,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 |---|---|
 | ECS Fargate の `backend`（0.5 vCPU・1GB） | $18 |
 | ECS Fargate の `worker`・`redis`（0.25 vCPU・0.5GB を2つ） | $18 |
-| ECS Fargate の `encoder`（1 vCPU・2GB）。変換する間だけ | 使った分 |
+| ECS Fargate の `encoder`（4 vCPU・8GB）。変換する間だけ | 使った分 |
 | 内部の ALB | $20 |
 | NAT インスタンス t4g.nano + EBS 4GB | $4 |
 | パブリック IPv4（1 個・NAT インスタンス） | $4 |
