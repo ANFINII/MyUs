@@ -1029,7 +1029,7 @@
         "analytics": "Analytics",
         "playlist": "Create playlists",
         "series": "Create series",
-        "aiChat": "AI in chat and blog",
+        "aiChat": "AI integration",
         "basic": "Basic features",
         "mediaPost": "Post all media",
         "withAds": "Includes ads",
@@ -1043,7 +1043,7 @@
           "videoUpload": "The maximum file size you can upload for one video.",
           "series": "Group posts of the same type in a channel into a series, so viewers can watch them in your order.",
           "playlist": "Collect your favorite audio into playlists and play them in a row. The Free plan allows up to 3 playlists, and Basic and above have no limit.",
-          "aiChat": "Add your own AI API key to draft chat messages from AI answers. In the blog editor, you can proofread the text, tidy the format, and rewrite selected text.",
+          "aiChat": "Add your own AI API key to use AI. In chat, the AI answer goes into the input box and you can edit it before posting. In the blog editor, you can proofread the text, tidy the format, design it, and rewrite selected text. In analytics, you can have the AI analyze the numbers for a period. Payments to the AI provider are paid by the person who added the API key.",
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "Site-wide ads and the ads played before videos are no longer shown.",
           "videoAdsOff": "On the Standard plan or higher, you can turn off the ads that play on each of your videos. On the Basic plan and below, this setting is not available, and ads play before the video and every 10 minutes.",
@@ -1955,7 +1955,7 @@
             }
           },
           "howto": {
-            "h1": "In Manage, open Picture and choose up to 5 images.",
+            "h1": "In Manage, open Picture, choose up to 5 images and the thumbnail shown in lists.",
             "h2": "Set a price on the edit page to offer the originals.",
             "h3": "Use the switch to choose whether commercial use is allowed."
           },
@@ -1984,7 +1984,7 @@
             }
           },
           "howto": {
-            "h1": "In Manage, open Chat and write a topic and description to open a room.",
+            "h1": "In Manage, open Chat and choose a topic, description, and thumbnail to open a room.",
             "h2": "You can set a deadline for posting. Without one, there is no deadline.",
             "h3": "Reply to a message to start a thread.",
             "h4": "To make it paid, set a price on the edit page. If the chat has a deadline, also set when sales close."
@@ -1996,7 +1996,7 @@
             "s4": "Only buyers and the creator can join a paid chat. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase.",
             "s5": "Paste a link to a message and the original message appears as a card. People who are not in the chat cannot see its contents.",
             "s6": "With voice input, what you say turns into text in the input box.",
-            "s7": "Ask AI and the reply goes into the input box. You can edit it before posting, and the posted message gets an \"AI reply\" mark. You need to set up AI first."
+            "s7": "Ask AI and the reply goes into the input box. If you paste a chat message URL into your question, the text of that message is read too. You can edit it before posting, and the posted message gets an \"AI reply\" mark. You need to set up AI first."
           }
         }
       },
@@ -2097,7 +2097,8 @@
           "title": "How to start",
           "items": {
             "i1": "Register an account to receive payouts from Selling content on the plans page.",
-            "i2": "Set a price on the create or edit page of a post."
+            "i2": "Set a price on the create or edit page of a post.",
+            "i3": "In Manage, the Purchase tab lists what you bought, the Sale tab lists what was bought from you, and the Membership tab lists the channels you joined. You can download the sales statement from the Sale tab."
           }
         },
         "currency": {
@@ -2117,6 +2118,7 @@
         "membership": {
           "title": "Membership price and closing",
           "items": {
+            "i0": "Write an intro of up to 500 characters, and put the perks in it. It is shown on the wall that people see before they join.",
             "i1": "Set the monthly price between 300 and 10,000.",
             "i2": "If you raise it, current members are notified by email and pay the new price from their first bill 30 days later. A lower price applies from the next bill.",
             "i3": "After closing, current members keep access until the end of their period.",
@@ -2156,6 +2158,10 @@
             "title": "Search tags",
             "text": "Save up to 20 words you search often. Search in one click from the tag bar, and reorder them as you like."
           },
+          "share": {
+            "title": "Sharing",
+            "text": "Copy a link from Share on a work's detail page. For videos and audio, you can also copy a link that starts at the current position. Quip share posts the work's title and URL to Quip."
+          },
           "advertise": {
             "title": "Ads",
             "text": "Show your other works or announcements as ads beside your own detail pages. You can make up to 5, and the number shown depends on your plan. One is shown first and the rest open with \"Show more\"."
@@ -2182,7 +2188,8 @@
         "groups": {
           "post": "Posting",
           "advertise": "Ads",
-          "sale": "Selling"
+          "sale": "Selling",
+          "analytics": "Analytics"
         },
         "link": "See monthly prices on the plans page",
         "groupDetail": "About {{group}} features"
