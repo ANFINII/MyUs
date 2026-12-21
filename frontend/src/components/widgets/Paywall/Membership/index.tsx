@@ -54,6 +54,7 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
               <p className={style.price}>
                 {isOpen ? formatPrice(price.amount, price.currency, i18n.language) : t('membership.stopped')}
                 {isOpen && <span className={style.unit}>{t('membership.perMonth')}</span>}
+                {isOpen && <span className={style.tax}>{t('membership.tax')}</span>}
               </p>
               {isOpen && !user.isActive ? (
                 <Button color="blue" name={t('status.login')} onClick={handleLogin} />
@@ -66,6 +67,14 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
         <div className={style.texts}>
           {isLoading ? <span className={style.skeleton_note} /> : <p className={style.note}>{note}</p>}
           <p className={style.notice}>{t('membership.notice', { name: channelName })}</p>
+          {!isLoading && (
+            <div className={style.terms}>
+              {isOpen && <p>{t('membership.terms')}</p>}
+              <Link href="/menu/commerce" isNewTab>
+                {t('menu.commerce.title')}
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </section>

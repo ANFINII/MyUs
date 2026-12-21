@@ -98,6 +98,12 @@
       font-weight: normal;
     }
 
+    .tax {
+      margin-left: 4px;
+      font-size: 12px;
+      font-weight: normal;
+    }
+
     .texts {
       position: relative;
       display: flex;
@@ -114,6 +120,26 @@
       margin: 0;
       font-size: 12px;
       color: rgb(70, 70, 70);
+    }
+
+    .terms {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-top: 8px;
+      margin: 4px 0 0 0;
+      font-size: 12px;
+      line-height: 18px;
+      color: rgb(70, 70, 70);
+      border-top: 1px solid rgba(70, 70, 70, 0.2);
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: rgb(20, 80, 180);
+      }
     }
 
     .skeleton_price {
