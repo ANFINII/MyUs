@@ -1101,6 +1101,8 @@
     "cancelAnytime": "Cancel anytime",
     "loginToJoin": "Log in to become a member",
     "perMonth": "/ month",
+    "tax": "tax included",
+    "terms": "Renews automatically every month. If you cancel, you can still see them until the end of the period. No prorated refund is given. See the <a>Specified Commercial Transactions Act</a> page for details.",
     "wallTitle": "This post is for members only",
     "bannerTitle": "{{name}} membership",
     "notice": "Members can see all members-only posts on {{name}}. Perks may change.",
@@ -1687,7 +1689,7 @@
       },
       "price": {
         "label": "Price",
-        "content": "Prices of paid plans are shown on the plans page, prices of paid content and paid chats are shown on each page, monthly membership prices are shown on the user page and on members-only posts, and prices of site-wide ads are shown on the application page. Prices are shown in yen and include tax."
+        "content": "Prices of paid plans are shown on the plans page, prices of paid content and paid chats are shown on each page, monthly membership prices are shown on the user page and on members-only posts, and prices of site-wide ads are shown on the application page. Prices are shown in yen and include tax. A membership includes members-only posts and chats, and the creator decides what is in it and writes it in the intro."
       },
       "extraFee": {
         "label": "Additional fees",
@@ -1699,7 +1701,7 @@
       },
       "paymentTiming": {
         "label": "Payment timing",
-        "content": "For paid plans and memberships, the first payment is made when you apply, and the subscription then renews and is paid automatically every month. When you change your paid plan, the difference is prorated by day and settled on the next bill. Paid content and paid chats are paid for at purchase. Site-wide ads are paid for when you apply."
+        "content": "For paid plans and memberships, the first payment is made when you apply, and the subscription then renews and is paid automatically every month until you cancel. When a creator raises a membership price, it applies from the first bill after 30 days from the notice, and when it is lowered, from the next bill. When you change your paid plan, the difference is prorated by day and settled on the next bill. Paid content and paid chats are paid for at purchase. Site-wide ads are paid for when you apply."
       },
       "delivery": {
         "label": "Delivery",
@@ -1707,7 +1709,7 @@
       },
       "cancel": {
         "label": "Cancellation and refunds",
-        "content": "Paid plans and memberships can be canceled at any time and used until the end of the period you have paid for. No prorated refund is given. Due to the nature of digital content, paid content and paid chats cannot be returned or refunded after purchase. However, if they cannot be used because of a defect, we will refund them after you contact us. Site-wide ads can be stopped within 3 days after they start running, and we refund the amount paid minus the days already used. No refund is given after 3 days or when the ad is stopped for violating the Terms."
+        "content": "Paid plans and memberships can be canceled at any time and used until the end of the period you have paid for. No prorated refund is given. Even if a creator stops accepting members, current members can keep watching until the end of the period they have paid for. Due to the nature of digital content, paid content and paid chats cannot be returned or refunded after purchase. However, if they cannot be used because of a defect, we will refund them after you contact us. Site-wide ads can be stopped within 3 days after they start running, and we refund the amount paid minus the days already used. No refund is given after 3 days or when the ad is stopped for violating the Terms."
       },
       "environment": {
         "label": "System requirements",

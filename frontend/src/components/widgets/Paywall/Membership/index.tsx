@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import { formatPrice } from 'utils/functions/price'
 import { useMembership } from 'components/hooks/useMembership'
@@ -54,6 +54,7 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
               <p className={style.price}>
                 {isOpen ? formatPrice(price.amount, price.currency, i18n.language) : t('membership.stopped')}
                 {isOpen && <span className={style.unit}>{t('membership.perMonth')}</span>}
+                {isOpen && <span className={style.tax}>{t('membership.tax')}</span>}
               </p>
               {isOpen && !user.isActive ? (
                 <Button color="blue" name={t('status.login')} onClick={handleLogin} />
@@ -66,6 +67,15 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
         <div className={style.texts}>
           {isLoading ? <span className={style.skeleton_note} /> : <p className={style.note}>{note}</p>}
           <p className={style.notice}>{t('membership.notice', { name: channelName })}</p>
+          {!isLoading && (
+            <p className={style.terms}>
+              {isOpen ? (
+                <Trans i18nKey="membership.terms" components={{ a: <Link href="/menu/commerce" isNewTab>{null}</Link> }} />
+              ) : (
+                <Link href="/menu/commerce" isNewTab>{t('menu.commerce.title')}</Link>
+              )}
+            </p>
+          )}
         </div>
       </div>
     </section>
