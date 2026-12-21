@@ -2118,11 +2118,12 @@
         "membership": {
           "title": "Membership price and closing",
           "items": {
-            "i0": "Write an intro of up to 500 characters, and put the perks in it. It is shown on the wall that people see before they join.",
-            "i1": "Set the monthly price between 300 and 10,000.",
-            "i2": "If you raise it, current members are notified by email and pay the new price from their first bill 30 days later. A lower price applies from the next bill.",
-            "i3": "After closing, current members keep access until the end of their period.",
-            "i4": "To stop only new joins, change your plan to one below Premium."
+            "i1": "You can open it on a channel with 10,000 or more subscribers. If the count drops later, you can still change the monthly price.",
+            "i2": "Write an intro of up to 500 characters, and put the perks in it. It is shown on the wall that people see before they join.",
+            "i3": "Set the monthly price between 300 and 10,000.",
+            "i4": "If you raise it, current members are notified by email and pay the new price from their first bill 30 days later. A lower price applies from the next bill.",
+            "i5": "After closing, current members keep access until the end of their period.",
+            "i6": "To stop only new joins, change your plan to one below Premium."
           }
         },
         "advertise": {
