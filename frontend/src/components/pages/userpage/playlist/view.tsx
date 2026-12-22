@@ -43,7 +43,7 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
     setDurations((prev) => ({ ...prev, [audioUlid]: formatTime(duration) }))
   }
 
-  const button = <Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserpage} />
+  const button = <Button name={t('setting.mypage.userpage')} color="purple" size="s" onClick={handleUserpage} />
 
   return (
     <Main title="Playlist" type="table" isFooter={false} button={button}>

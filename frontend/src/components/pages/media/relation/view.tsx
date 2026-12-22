@@ -61,7 +61,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
   const button =
     items.length > 0 ? (
       <HStack gap="4">
-        {isOwner && <Button color="white" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} />}
+        {isOwner && <Button name={isRemove ? t('status.back') : t('media.relation.removeList')} color="white" onClick={handleRemove} />}
         <SortSelect value={sort} sorts={MEDIA_SORTS} />
       </HStack>
     ) : undefined
@@ -73,7 +73,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
         <span className={style.parent_text}>
           <Badge label={t('media.relation.parents')} color="yellow" icon={<IconBadge size="12" />} />
           <span className={style.parent_info}>
-            <Avatar src={parent.channelAvatar} size="32" title={parent.channelName} />
+            <Avatar src={parent.channelAvatar} title={parent.channelName} size="32" />
             <span className={style.parent_lines}>
               <span className={style.title}>{parent.title}</span>
               <span className={style.meta}>
@@ -98,7 +98,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
                 <span className={style.remove_title}>{item.title}</span>
                 <span className={style.remove_channel}>{item.channelName}</span>
               </div>
-              <Button color="white" size="s" name={t('action.remove')} onClick={handleDelete(item)} />
+              <Button name={t('action.remove')} color="white" size="s" onClick={handleDelete(item)} />
             </li>
           ))}
         </ul>

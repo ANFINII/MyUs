@@ -90,11 +90,11 @@ export default function MembershipModal(props: Props): React.JSX.Element {
       <VStack gap="8">
         <ToggleField label={t('setting.mypage.membershipOpen')} isActive={isOpen} disable={!isOpenable} onClick={isOpenable ? handleOpen : undefined} />
         {!isOpenable && <PlanHint text={membershipHint()} />}
-        <Input label={t('setting.mypage.membershipPriceLabel', { currency })} type="number" name="price" value={text} disabled={!isOpen} onChange={handlePrice} />
+        <Input label={t('setting.mypage.membershipPriceLabel', { currency })} value={text} type="number" name="price" disabled={!isOpen} onChange={handlePrice} />
         <Textarea
           label={t('setting.mypage.membershipDescription')}
-          name="description"
           value={description}
+          name="description"
           placeholder={t('setting.mypage.membershipDescriptionPlaceholder')}
           height={160}
           maxHeight="l"

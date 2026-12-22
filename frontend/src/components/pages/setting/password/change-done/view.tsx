@@ -18,7 +18,7 @@ export default function PasswordChangeDone(): React.JSX.Element {
         <div className={cx(style.form_account, style.password_done)}>
           <p className="fs_14">{t('setting.password.done')}</p>
           <VStack className="mv_24">
-            <Button color="blue" size="l" name={t('status.back')} onClick={handleBack} />
+            <Button name={t('status.back')} color="blue" size="l" onClick={handleBack} />
           </VStack>
         </div>
       </article>

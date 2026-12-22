@@ -63,7 +63,7 @@ export default function Login(): React.JSX.Element {
           </div>
 
           <VStack gap="8">
-            <Input type="text" name="username" placeholder={t('account.login.username')} required error={error} onChange={handleInput} />
+            <Input type="text" name="username" placeholder={t('account.login.username')} error={error} required onChange={handleInput} />
             <Password name="password" placeholder={t('account.form.password')} error={error} onChange={handleInput} />
             <p className={style.password_reset} onClick={handleReset}>
               {t('account.reset.title')}
@@ -71,8 +71,8 @@ export default function Login(): React.JSX.Element {
           </VStack>
 
           <VStack gap="12" className="mv_40">
-            <Button color="blue" size="l" name={t('status.login')} type="submit" loading={loading} />
-            <Button color="green" size="l" name={t('account.signup.title')} onClick={handleSignup} />
+            <Button name={t('status.login')} color="blue" size="l" type="submit" loading={loading} />
+            <Button name={t('account.signup.title')} color="green" size="l" onClick={handleSignup} />
           </VStack>
         </form>
       </article>

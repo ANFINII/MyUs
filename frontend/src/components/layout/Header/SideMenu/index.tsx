@@ -38,18 +38,18 @@ export default function SideMenu(props: Props): React.JSX.Element {
         </NavItem>
 
         <ul>
-          <NavItem label={t('sideMenu.home')} icon={<IconHouse size="1.5em" />} className={style.item} onClick={handleClick('/')} />
-          <NavItem label={t('follow.followee')} icon={<IconPerson size="1.5em" type="check" />} className={style.item} onClick={handleClick('/menu/followee')} />
-          <NavItem label={t('sideMenu.channel')} icon={<IconGrid size="1.5em" />} className={style.item} onClick={handleClick('/menu/channel')} />
-          <NavItem label={t('sideMenu.watchLater')} icon={<IconClock size="1.5em" />} className={style.item} onClick={handleClick('/menu/watch-later')} />
-          <NavItem label={t('sideMenu.watchHistory')} icon={<IconHistory size="1.5em" />} className={style.item} onClick={handleClick('/menu/watch-history')} />
+          <NavItem className={style.item} label={t('sideMenu.home')} icon={<IconHouse size="1.5em" />} onClick={handleClick('/')} />
+          <NavItem className={style.item} label={t('follow.followee')} icon={<IconPerson size="1.5em" type="check" />} onClick={handleClick('/menu/followee')} />
+          <NavItem className={style.item} label={t('sideMenu.channel')} icon={<IconGrid size="1.5em" />} onClick={handleClick('/menu/channel')} />
+          <NavItem className={style.item} label={t('sideMenu.watchLater')} icon={<IconClock size="1.5em" />} onClick={handleClick('/menu/watch-later')} />
+          <NavItem className={style.item} label={t('sideMenu.watchHistory')} icon={<IconHistory size="1.5em" />} onClick={handleClick('/menu/watch-history')} />
         </ul>
 
         <ul className={style.footer}>
-          <NavItem label={t('sideMenu.overview')} icon={<IconGlobe size="1.5em" />} className={style.item} onClick={handleClick('/menu/overview')} />
-          <NavItem label={t('sideMenu.guide')} icon={<IconInfo size="1.5em" />} className={style.item} onClick={handleClick('/menu/guide')} />
-          <NavItem label={t('sideMenu.userpolicy')} icon={<IconDocument size="1.5em" type="earmark" />} className={style.item} onClick={handleClick('/menu/userpolicy')} />
-          <NavItem label={t('sideMenu.privacy')} icon={<IconDocument size="1.5em" type="base" />} className={style.item} onClick={handleClick('/menu/privacy')} />
+          <NavItem className={style.item} label={t('sideMenu.overview')} icon={<IconGlobe size="1.5em" />} onClick={handleClick('/menu/overview')} />
+          <NavItem className={style.item} label={t('sideMenu.guide')} icon={<IconInfo size="1.5em" />} onClick={handleClick('/menu/guide')} />
+          <NavItem className={style.item} label={t('sideMenu.userpolicy')} icon={<IconDocument size="1.5em" type="earmark" />} onClick={handleClick('/menu/userpolicy')} />
+          <NavItem className={style.item} label={t('sideMenu.privacy')} icon={<IconDocument size="1.5em" type="base" />} onClick={handleClick('/menu/privacy')} />
         </ul>
       </nav>
     </aside>

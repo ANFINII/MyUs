@@ -77,7 +77,7 @@ export default function SearchTagModal(props: Props): React.JSX.Element {
       ]}
     >
       <HStack gap="4">
-        <Input placeholder={t('searchTag.name')} maxLength={30} value={input} className={style.input} onChange={handleInput} />
+        <Input value={input} placeholder={t('searchTag.name')} className={style.input} maxLength={30} onChange={handleInput} />
         <Button name={t('action.add')} color="blue" onClick={handleAdd} />
       </HStack>
       <div className={style.count}>{t('searchTag.count', { count: items.length, total: editTags.length })}</div>
@@ -92,8 +92,8 @@ export default function SearchTagModal(props: Props): React.JSX.Element {
               </span>
               <span className={style.name}>{tag.name}</span>
               <div className={style.actions}>
-                <ButtonMove type="up" title={t('action.up')} background="gray" disabled={index === 0} onClick={() => handleMove(index, -1)} />
-                <ButtonMove type="down" title={t('action.down')} background="gray" disabled={index === editTags.length - 1} onClick={() => handleMove(index, 1)} />
+                <ButtonMove title={t('action.up')} type="up" background="gray" disabled={index === 0} onClick={() => handleMove(index, -1)} />
+                <ButtonMove title={t('action.down')} type="down" background="gray" disabled={index === editTags.length - 1} onClick={() => handleMove(index, 1)} />
                 <ButtonTrash size="m" background="gray" onClick={() => handleDelete(index)} />
               </div>
             </div>

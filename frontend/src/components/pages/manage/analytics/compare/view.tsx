@@ -39,7 +39,7 @@ export default function AnalyticsCompare(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/manage/analytics')
   const handleMetric = (metric: AnalyticsCompareMetric) => router.push({ pathname: router.pathname, query: { ...router.query, metric } })
-  const button = <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+  const button = <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
 
   if (!isPlan || !data) {
     return (

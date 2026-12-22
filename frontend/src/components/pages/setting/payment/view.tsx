@@ -110,15 +110,15 @@ export default function Payment(props: Props): React.JSX.Element {
 
         {isCanceled && (
           <div className={style.actions}>
-            <Button color="green" name={t('setting.payment.revoke')} loading={loading} onClick={handleRevoke} />
-            <Button color="blue" name={t('setting.payment.method')} loading={isMethodLoading} onClick={handleMethod} />
+            <Button name={t('setting.payment.revoke')} color="green" loading={loading} onClick={handleRevoke} />
+            <Button name={t('setting.payment.method')} color="blue" loading={isMethodLoading} onClick={handleMethod} />
           </div>
         )}
 
         {!isCanceled && (
           <div className={style.actions}>
-            <Button color="green" name={t('setting.payment.change')} onClick={handleChange} />
-            {isPaid && <Button color="blue" name={t('setting.payment.method')} loading={isMethodLoading} onClick={handleMethod} />}
+            <Button name={t('setting.payment.change')} color="green" onClick={handleChange} />
+            {isPaid && <Button name={t('setting.payment.method')} color="blue" loading={isMethodLoading} onClick={handleMethod} />}
           </div>
         )}
 
@@ -130,8 +130,8 @@ export default function Payment(props: Props): React.JSX.Element {
             </div>
             {!seller.isEnabled && (
               <Button
-                color="blue"
                 name={seller.isRegistered ? t('setting.payment.seller.continue') : t('setting.payment.seller.register')}
+                color="blue"
                 loading={isSellerLoading}
                 onClick={handleSellerOnboard}
               />

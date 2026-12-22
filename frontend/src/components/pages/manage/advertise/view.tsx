@@ -60,7 +60,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
 
   const statusCell = (advertise: AdvertiseOut): React.ReactNode => {
     if (advertise.status === AdStatus.Pending) {
-      return <Button color="purple" size="s" name={t('manage.advertise.payShort')} loading={loading} onClick={() => handlePay(advertise)} />
+      return <Button name={t('manage.advertise.payShort')} color="purple" size="s" loading={loading} onClick={() => handlePay(advertise)} />
     }
     if (advertise.status === AdStatus.Canceled) return t('manage.advertise.statusCanceled')
     return isAdRunning(advertise) ? t('manage.advertise.statusActive') : t('manage.advertise.statusEnded')
@@ -183,7 +183,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
 
   const button = (
     <ManageHeader>
-      <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
+      <Button name={t('manage.button.new')} color="green" size="s" onClick={handleCreate} />
     </ManageHeader>
   )
 

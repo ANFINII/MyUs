@@ -68,7 +68,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
               <CardTitle title={title} />
               <div className={style.bottom}>
                 {meta}
-                <Button color="blue" name={t('advertise.detail')} disabled={!href} className={style.detail} onClick={handleDetail} />
+                <Button name={t('advertise.detail')} color="blue" className={style.detail} disabled={!href} onClick={handleDetail} />
               </div>
             </div>
           </div>

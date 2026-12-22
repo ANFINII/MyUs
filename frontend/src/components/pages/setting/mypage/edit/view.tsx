@@ -60,8 +60,8 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="green" size="s" name={t('action.save')} loading={loading} onClick={handleSubmit} />
-      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+      <Button name={t('action.save')} color="green" size="s" loading={loading} onClick={handleSubmit} />
+      <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
 
@@ -93,15 +93,15 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
           />
         </TableRow>
         <TableRow label={t('setting.mypage.email')}>
-          <Input name="email" value={mypageValues.email} maxLength={120} onChange={handleMypageInput} />
+          <Input value={mypageValues.email} name="email" maxLength={120} onChange={handleMypageInput} />
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.followees')}>
+        <TableRow label={t('setting.mypage.followees')} isIndent>
           {mypageValues.followeeCount}
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.followers')}>
+        <TableRow label={t('setting.mypage.followers')} isIndent>
           {mypageValues.followerCount}
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.plan')}>
+        <TableRow label={t('setting.mypage.plan')} isIndent>
           {mypageValues.plan}
         </TableRow>
         <TableRow label={t('setting.mypage.bio')}>

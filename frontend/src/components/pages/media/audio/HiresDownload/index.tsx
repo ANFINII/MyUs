@@ -71,7 +71,7 @@ export default function HiresDownload(props: Props): React.JSX.Element {
     <>
       <ButtonCircle title={t('media.audio.hiresTitle')} icon={<IconNote size="1.25em" />} background="dark" className={className} onClick={handleModal} />
 
-      <Modal open={isModal} onClose={handleModal} title={t('media.audio.hiresTitle')} size="s" actions={actions}>
+      <Modal open={isModal} onClose={handleModal} title={t('media.audio.hiresTitle')} actions={actions} size="s">
         <div className={style.content}>
           <p className={style.label}>{hiresLabel(hires)}</p>
           {!isPurchased && (

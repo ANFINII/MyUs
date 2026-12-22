@@ -41,8 +41,8 @@ export default function SubscribeButton(props: Props): React.JSX.Element {
 
   return (
     <>
-      {isSubscribe && <Button color="white" className={style.button} name={t('subscribe.subscribed')} onClick={handleModal} />}
-      {!isSubscribe && <Button color="green" className={style.button} name={t('subscribe.subscribe')} disabled={disabled} onClick={handleSubscribe} />}
+      {isSubscribe && <Button name={t('subscribe.subscribed')} color="white" className={style.button} onClick={handleModal} />}
+      {!isSubscribe && <Button name={t('subscribe.subscribe')} color="green" className={style.button} disabled={disabled} onClick={handleSubscribe} />}
       <RemoveModal open={isModal} type="subscribe" avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} count={count} onClose={handleModal} onAction={handleSubscribe} />
     </>
   )

@@ -18,7 +18,7 @@ export default function Followees(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const search = useSearch(data.length)
 
-  const button = <Button color="blue" size="s" name={t('menu.followee.follower')} className="w_80" onClick={() => router.push('/menu/follower')} />
+  const button = <Button name={t('menu.followee.follower')} color="blue" size="s" className="w_80" onClick={() => router.push('/menu/follower')} />
 
   return (
     <Main title="Followee" search={search} button={button}>

@@ -64,14 +64,14 @@ export default function ResetConfirm(props: Props): React.JSX.Element {
             )}
           </div>
           <VStack gap="8">
-            <Input type="email" name="email" value={email} disabled maxLength={255} />
+            <Input value={email} type="email" name="email" maxLength={255} disabled />
             <Password value={values.password1} name="password1" placeholder={t('account.form.passwordNew')} error={error} onChange={handleInput} />
             <Password value={values.password2} name="password2" placeholder={t('account.form.passwordConfirm')} error={error} onChange={handleInput} />
           </VStack>
 
           <VStack gap="12" className="mv_40">
-            <Button color="green" size="l" name={t('account.reset.submit')} type="submit" loading={loading} />
-            <Button color="blue" size="l" name={t('status.back')} onClick={handleBack} />
+            <Button name={t('account.reset.submit')} color="green" size="l" type="submit" loading={loading} />
+            <Button name={t('status.back')} color="blue" size="l" onClick={handleBack} />
           </VStack>
         </form>
       </article>

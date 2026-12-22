@@ -90,7 +90,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
             <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} name={channel.name} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />
           </div>
         </div>
-        <HStack gap="4" justify="between" className={style.profile}>
+        <HStack justify="between" gap="4" className={style.profile}>
           <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
           <div className={cx(style.subscribe, style[size])}>
             <SubscribeButton isSubscribe={isSubscribe} disabled={isSubscribeDisabled} count={subscriberCount} channel={channel} onSubscribe={onSubscribe} />

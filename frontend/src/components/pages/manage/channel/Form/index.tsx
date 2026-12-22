@@ -50,8 +50,8 @@ export default function ChannelForm(props: Props): React.JSX.Element {
             <InputFile accept="image/*" className={style.file} onChange={handleAvatar} />
           </HStack>
         </div>
-        <Input label={t('setting.channelCreate.name')} name="name" value={values.name} maxLength={50} required error={error} onChange={handleInput} />
-        <Textarea label={t('setting.channelCreate.description')} name="description" maxHeight="m" defaultValue={values.description} onChange={handleText} />
+        <Input label={t('setting.channelCreate.name')} value={values.name} name="name" error={error} maxLength={50} required onChange={handleInput} />
+        <Textarea label={t('setting.channelCreate.description')} name="description" defaultValue={values.description} maxHeight="m" onChange={handleText} />
         {membership && (
           <InputMembership label={t('setting.mypage.membership')} price={membership.price} action={membership.action} isActive={membership.isActive} onClick={membership.onClick} />
         )}

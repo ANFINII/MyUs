@@ -61,7 +61,7 @@ export default function Format(props: Props): React.JSX.Element {
   return (
     <div className={style.format}>
       <p className={style.note}>{t('textEditor.ai.formatGuide')}</p>
-      <Button size="s" color="purple" name={t('textEditor.ai.formatTitle')} className={style.open} onClick={handleModal} />
+      <Button name={t('textEditor.ai.formatTitle')} color="purple" size="s" className={style.open} onClick={handleModal} />
       <Compare
         open={isModal}
         title={t('textEditor.ai.formatTitle')}

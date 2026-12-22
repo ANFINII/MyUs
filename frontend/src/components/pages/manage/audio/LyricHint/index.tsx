@@ -17,7 +17,7 @@ export default function LyricHint(props: Props): React.JSX.Element {
     <div className={style.lyric_hint}>
       <IconAlert size="14" type="info" className={style.icon} />
       <span>{t('manage.form.lyricHint')}</span>
-      <Button color="purple" size="s" name={t('manage.lyric.open')} disabled={disabled} className={style.button} onClick={onClick} />
+      <Button name={t('manage.lyric.open')} color="purple" size="s" className={style.button} disabled={disabled} onClick={onClick} />
     </div>
   )
 }

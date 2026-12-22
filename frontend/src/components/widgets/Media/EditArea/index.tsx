@@ -53,9 +53,9 @@ export default function MediaEditArea(props: Props): React.JSX.Element {
           </HStack>
         ) : candidates.length > 0 ? (
           candidates.map((c) => (
-            <HStack key={c.key} gap="2" justify="between" className={style.row}>
+            <HStack key={c.key} justify="between" gap="2" className={style.row}>
               <span className={style.name}>{c.label}</span>
-              <Button size="s" color="blue" name={t('action.add')} onClick={c.onAdd} />
+              <Button name={t('action.add')} color="blue" size="s" onClick={c.onAdd} />
             </HStack>
           ))
         ) : (
@@ -76,8 +76,8 @@ export default function MediaEditArea(props: Props): React.JSX.Element {
         ))}
       </HStack>
       <HStack gap="2" className={style.actions}>
-        <Button size="s" name={t('action.cancel')} disabled={isSaving} onClick={onCancel} />
-        <Button size="s" color="green" name={t('action.save')} loading={isSaving} onClick={onSave} />
+        <Button name={t('action.cancel')} size="s" disabled={isSaving} onClick={onCancel} />
+        <Button name={t('action.save')} color="green" size="s" loading={isSaving} onClick={onSave} />
       </HStack>
     </VStack>
   )

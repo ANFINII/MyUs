@@ -162,11 +162,11 @@ export default function ManagePlaylists(props: Props): React.JSX.Element {
         open={isModal}
         onClose={handleModal}
         title={t('manage.button.new')}
-        size="s"
         actions={[
           { name: t('action.create'), color: 'blue', loading, disabled: title.trim() === '', onClick: handleCreate },
           { name: t('action.cancel'), color: 'white', disabled: loading, onClick: handleModal },
         ]}
+        size="s"
       >
         <VStack gap="6">
           <Input label={t('playlist.newTitle')} value={title} maxLength={100} onChange={handleTitle} />

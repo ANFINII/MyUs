@@ -108,9 +108,9 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="purple" size="s" name={t('manage.button.preview')} onClick={handleModal} />
-      <Button color="green" size="s" name={t('action.save')} loading={loading} onClick={handleForm} />
-      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+      <Button name={t('manage.button.preview')} color="purple" size="s" onClick={handleModal} />
+      <Button name={t('action.save')} color="green" size="s" loading={loading} onClick={handleForm} />
+      <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
 
@@ -122,12 +122,12 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
           <LimitedToggle channelUlid={data.channel.ulid} isActive={values.isLimited} onClick={handleLimited} />
           <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" disabled={!isPublishedAtEdit} isTime onChange={handlePublishedAt} />
           <ToggleField label={t('manage.form.promotion')} isActive={values.isPromotion} onClick={handlePromotion} />
-          <Select label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} full disabled />
-          <Select label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} full required error={error} onChange={handleSelect} />
-          <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
-          <Textarea label={t('manage.form.content')} name="content" maxHeight="m" value={values.content} required error={error} onChange={handleText} />
+          <Select label={t('manage.form.channel')} value={data.channel.ulid} name="channelUlid" options={channelOptions} full disabled />
+          <Select label={t('manage.form.category')} value={values.categoryUlid} name="categoryUlid" error={error} options={categoryOptions} full required onChange={handleSelect} />
+          <Input label={t('manage.form.title')} value={values.title} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
+          <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleFile} />
-          <TextEditor label={t('manage.form.richtext')} value={values.richtext} required isAi error={error} onChange={handleRichtext} />
+          <TextEditor label={t('manage.form.richtext')} value={values.richtext} error={error} required isAi onChange={handleRichtext} />
           <SaleInput
             isSale={isSale}
             isStopped={values.saleStatus === SaleStatus.Stopped}

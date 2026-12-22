@@ -95,7 +95,7 @@ export default function HashtagsEdit(props: Props): React.JSX.Element {
 
   return (
     <MediaEditArea
-      input={<Input placeholder={t('hashtag.placeholder')} maxLength={HASHTAG_MAX_LENGTH} value={inputTag} onChange={handleInput} />}
+      input={<Input value={inputTag} placeholder={t('hashtag.placeholder')} maxLength={HASHTAG_MAX_LENGTH} onChange={handleInput} />}
       candidates={candidates}
       chips={chips}
       limitText={t('hashtag.limit')}

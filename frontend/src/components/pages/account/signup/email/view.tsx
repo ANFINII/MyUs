@@ -54,7 +54,7 @@ export default function SignupEmail(): React.JSX.Element {
             )}
           </div>
           <VStack gap="8">
-            <Input type="email" name="email" placeholder={t('account.form.email')} maxLength={255} required error={error} onChange={handleInput} />
+            <Input type="email" name="email" placeholder={t('account.form.email')} error={error} maxLength={255} required onChange={handleInput} />
             <Alert type="info">
               {t('account.signup.emailNotice')}
               <br />
@@ -75,8 +75,8 @@ export default function SignupEmail(): React.JSX.Element {
           </div>
 
           <VStack gap="12" className="mv_40">
-            <Button color="green" size="l" name={t('account.form.send')} type="submit" loading={loading} />
-            <Button color="blue" size="l" name={t('status.back')} onClick={handleBack} />
+            <Button name={t('account.form.send')} color="green" size="l" type="submit" loading={loading} />
+            <Button name={t('status.back')} color="blue" size="l" onClick={handleBack} />
           </VStack>
         </form>
       </article>

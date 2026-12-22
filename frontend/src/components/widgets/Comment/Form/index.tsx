@@ -27,10 +27,10 @@ export default function CommentForm(props: Props): React.JSX.Element {
 
   return (
     <VStack gap="4" className="w_full">
-      <TextareaLine name="text" placeholder={t('comment.placeholder')} autoFocus value={value} onChange={onChange} onSubmit={handleSubmit} />
-      <HStack gap="4" justify="end">
-        <Button size="s" name={t('action.cancel')} onClick={onCancel} />
-        <Button size="s" color={color} name={name} disabled={value.trim() === ''} loading={loading} onClick={onSubmit} />
+      <TextareaLine name="text" value={value} placeholder={t('comment.placeholder')} autoFocus onChange={onChange} onSubmit={handleSubmit} />
+      <HStack justify="end" gap="4">
+        <Button name={t('action.cancel')} size="s" onClick={onCancel} />
+        <Button name={name} color={color} size="s" disabled={value.trim() === ''} loading={loading} onClick={onSubmit} />
       </HStack>
     </VStack>
   )

@@ -57,9 +57,9 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
                 {isOpen && <span className={style.tax}>{t('membership.tax')}</span>}
               </p>
               {isOpen && !user.isActive ? (
-                <Button color="blue" name={t('status.login')} onClick={handleLogin} />
+                <Button name={t('status.login')} color="blue" onClick={handleLogin} />
               ) : (
-                <Button color="gold" name={t('membership.join')} loading={loading} disabled={!isOpen} onClick={handleJoin} />
+                <Button name={t('membership.join')} color="gold" disabled={!isOpen} loading={loading} onClick={handleJoin} />
               )}
             </>
           )}

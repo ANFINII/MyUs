@@ -54,8 +54,8 @@ export default function PasswordChange(): React.JSX.Element {
           </VStack>
 
           <VStack gap="12" className="mv_40">
-            <Button color="green" size="l" name={t('action.save')} loading={loading} onClick={handleSubmit} />
-            <Button color="blue" size="l" name={t('status.back')} onClick={handleBack} />
+            <Button name={t('action.save')} color="green" size="l" loading={loading} onClick={handleSubmit} />
+            <Button name={t('status.back')} color="blue" size="l" onClick={handleBack} />
           </VStack>
         </form>
       </article>

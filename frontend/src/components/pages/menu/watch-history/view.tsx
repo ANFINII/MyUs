@@ -89,7 +89,7 @@ export default function WatchHistory(props: Props): React.JSX.Element {
 
   const button = (
     <div className={style.header}>
-      <Select value={params.mediaType ?? ''} options={mediaTypeOptions} className={style.select_box} size="s" onChange={handleMediaType} />
+      <Select value={params.mediaType ?? ''} className={style.select_box} size="s" options={mediaTypeOptions} onChange={handleMediaType} />
     </div>
   )
 

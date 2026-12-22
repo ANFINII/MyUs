@@ -139,27 +139,27 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   return (
     <Container
       ref={handleContainer}
+      onKeyDown={onTheater && handleKeyDown}
       className={cx(style.player, isTheater && style.theater)}
       style={{ '--bar-color': barColorMap[user.barColor] } as React.CSSProperties}
-      onKeyDown={onTheater && handleKeyDown}
     >
       <HlsJsVideo
-        ref={mediaRef}
-        data-player={isAdvertise ? undefined : ''}
         src={src}
-        poster={poster}
-        autoPlay={autoPlay}
-        muted={isAdvertise}
+        data-player={isAdvertise ? undefined : ''}
         preload="auto"
-        playsInline
-        crossOrigin="anonymous"
-        className={style.media}
+        ref={mediaRef}
+        onEnded={isAdvertise ? undefined : handleEnded}
         onLoadedMetadata={handleLoadedMetadata}
-        onVolumeChange={handleVolumeChange}
+        onPause={isAdvertise ? undefined : handlePause}
         onPlay={isAdvertise ? undefined : handleWatchPlay}
         onTimeUpdate={isAdvertise ? undefined : handleTimeUpdate}
-        onPause={isAdvertise ? undefined : handlePause}
-        onEnded={isAdvertise ? undefined : handleEnded}
+        onVolumeChange={handleVolumeChange}
+        className={style.media}
+        autoPlay={autoPlay}
+        crossOrigin="anonymous"
+        muted={isAdvertise}
+        playsInline
+        poster={poster}
       />
 
       <BufferingIndicator className={style.buffering} />

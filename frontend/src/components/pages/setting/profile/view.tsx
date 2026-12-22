@@ -26,8 +26,8 @@ export default function SettingProfile(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="blue" size="s" name={t('action.edit')} onClick={handleEdit} />
-      <Button color="blue" size="s" name={t('setting.password.title')} onClick={handlePassword} />
+      <Button name={t('action.edit')} color="blue" size="s" onClick={handleEdit} />
+      <Button name={t('setting.password.title')} color="blue" size="s" onClick={handlePassword} />
     </HStack>
   )
 
@@ -45,37 +45,37 @@ export default function SettingProfile(props: Props): React.JSX.Element {
             </label>
           )}
         </TableRow>
-        <TableRow isIndent label={t('setting.profile.email')}>
+        <TableRow label={t('setting.profile.email')} isIndent>
           {profile.email}
         </TableRow>
-        <TableRow isIndent label={t('setting.profile.username')}>
+        <TableRow label={t('setting.profile.username')} isIndent>
           {profile.username}
         </TableRow>
-        <TableRow isIndent label={t('setting.profile.nickname')}>
+        <TableRow label={t('setting.profile.nickname')} isIndent>
           {profile.nickname}
         </TableRow>
-        <TableRow isIndent label={t('setting.profile.name')}>
+        <TableRow label={t('setting.profile.name')} isIndent>
           {getFullName(profile.lastName, profile.firstName)}
         </TableRow>
-        <TableRow isIndent label={t('setting.profile.birthday')}>
+        <TableRow label={t('setting.profile.birthday')} isIndent>
           {t('setting.profile.birthdayValue', { year: profile.year, month: profile.month, day: profile.day })}
         </TableRow>
-        <TableRow isIndent label={t('setting.profile.age')}>
+        <TableRow label={t('setting.profile.age')} isIndent>
           {t('setting.profile.ageValue', { count: getAge(profile.year, profile.month, profile.day) })}
         </TableRow>
-        <TableRow isIndent label={t('setting.profile.gender')}>
+        <TableRow label={t('setting.profile.gender')} isIndent>
           {t(`gender.${profile.gender}`)}
         </TableRow>
-        <TableRow isIndent label={t('setting.profile.phone')}>
+        <TableRow label={t('setting.profile.phone')} isIndent>
           {profile.phone}
         </TableRow>
-        <TableRow isIndent label={t('setting.profile.country')}>
+        <TableRow label={t('setting.profile.country')} isIndent>
           {t(`country.${profile.country}`)}
         </TableRow>
-        <TableRow isIndent label={t('setting.profile.postalCode')}>
+        <TableRow label={t('setting.profile.postalCode')} isIndent>
           {profile.postalCode}
         </TableRow>
-        <TableRow isIndent label={t('setting.profile.address')}>
+        <TableRow label={t('setting.profile.address')} isIndent>
           {profile.prefecture}
           {profile.city}
           {profile.street}

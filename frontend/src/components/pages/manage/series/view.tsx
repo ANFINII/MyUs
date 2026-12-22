@@ -134,7 +134,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
 
   const button = (
     <ManageHeader ulid={channel} options={channelOptions} onChange={handleChannel}>
-      <Button color="green" size="s" name={t('manage.button.new')} onClick={handleModal} />
+      <Button name={t('manage.button.new')} color="green" size="s" onClick={handleModal} />
     </ManageHeader>
   )
 
@@ -149,11 +149,11 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
         open={isModal}
         onClose={handleModal}
         title={t('manage.button.new')}
-        size="s"
         actions={[
           { name: t('action.create'), color: 'blue', loading, disabled: title.trim() === '', onClick: handleCreate },
           { name: t('action.cancel'), color: 'white', disabled: loading, onClick: handleModal },
         ]}
+        size="s"
       >
         <VStack gap="6">
           <Select label={t('manage.series.mediaType')} value={mediaType} options={mediaTypeOptions} full onChange={handleMediaType} />

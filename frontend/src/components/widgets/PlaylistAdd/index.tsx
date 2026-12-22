@@ -98,9 +98,9 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
               <div className={style.select}>
                 <Select label={t('playlist.select')} value={selectedUlid} options={options} full onChange={handleSelect} />
                 {isAdded ? (
-                  <Button name={t('action.delete')} color="red" size="s" loading={isSaving} className={style.add} onClick={handleRemove} />
+                  <Button name={t('action.delete')} color="red" size="s" className={style.add} loading={isSaving} onClick={handleRemove} />
                 ) : (
-                  <Button name={t('action.add')} color="blue" size="s" loading={isSaving} className={style.add} onClick={handleAdd} />
+                  <Button name={t('action.add')} color="blue" size="s" className={style.add} loading={isSaving} onClick={handleAdd} />
                 )}
               </div>
             ) : (
@@ -110,7 +110,7 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
               <Input label={t('playlist.newTitle')} value={title} maxLength={100} onChange={handleTitle} />
               <div className={style.create_actions}>
                 <CheckBox label={t('playlist.publish')} id={`playlist_publish_${audioUlid}`} checked={isPublished} onChange={handlePublish} />
-                <Button name={t('playlist.create')} color="green" size="s" loading={loading} disabled={title.trim() === ''} onClick={handleCreate} />
+                <Button name={t('playlist.create')} color="green" size="s" disabled={title.trim() === ''} loading={loading} onClick={handleCreate} />
               </div>
             </div>
             {error && <p className={style.error}>{error}</p>}

@@ -91,7 +91,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
   return (
     <nav className={cx(style.drop_menu, style.drop_menu_notice, open && style.active)}>
       <ul>
-        <NavItem label={t('setting.notification.title')} icon={<IconBell size="1.5em" />} className={style.item} onClick={() => handleRouter('/setting/notification')} />
+        <NavItem className={style.item} label={t('setting.notification.title')} icon={<IconBell size="1.5em" />} onClick={() => handleRouter('/setting/notification')} />
         {notifications?.items?.map((notification) => {
           const { ulid, typeName, isConfirmed, sender, contentObject } = notification
           const { avatar, nickname } = sender
@@ -101,7 +101,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
             <NavItem key={ulid}>
               <div className={style.notice_item}>
                 <div className={style.avatar}>
-                  <AvatarLink src={avatar} ulid={sender.ulid} title={nickname} size="s" />
+                  <AvatarLink size="s" src={avatar} ulid={sender.ulid} title={nickname} />
                   <IconCircle size="6" className={isConfirmed ? style.hidden : style.circle} />
                 </div>
                 <div className={style.anker} onClick={handleClick(notification)}>

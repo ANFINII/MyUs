@@ -34,11 +34,11 @@ export default function AiItem(props: Props): React.JSX.Element {
       {isDefault && <Badge label={t('setting.custom.aiDefault')} color="blue" />}
       <span className={style.space} />
       {ai ? (
-        <Button color="white" size="s" name={t('setting.custom.aiDisconnect')} loading={isLoading} onClick={onDisconnect} />
+        <Button name={t('setting.custom.aiDisconnect')} color="white" size="s" loading={isLoading} onClick={onDisconnect} />
       ) : (
         <>
-          <Input type="password" value={value} placeholder={t('setting.custom.aiKey')} disabled={isDisabled} className={style.key} onChange={onKey} />
-          <Button color="purple" size="s" name={t('setting.custom.aiConnect')} loading={isLoading} disabled={isDisabled || value.trim() === ''} onClick={onConnect} />
+          <Input value={value} type="password" placeholder={t('setting.custom.aiKey')} className={style.key} disabled={isDisabled} onChange={onKey} />
+          <Button name={t('setting.custom.aiConnect')} color="purple" size="s" disabled={isDisabled || value.trim() === ''} loading={isLoading} onClick={onConnect} />
         </>
       )}
     </div>

@@ -30,7 +30,7 @@ export default function AnalyticsMediaInfo(props: Props): React.JSX.Element {
             {data.mediaType}・{t('manage.table.publishedAt')} {formatDatetime(data.publishedAt)}
           </span>
           <h2 className={style.media_title}>{data.title}</h2>
-          <Button color="white" size="s" name={t('manage.analytics.viewMedia')} onClick={handleMedia} />
+          <Button name={t('manage.analytics.viewMedia')} color="white" size="s" onClick={handleMedia} />
         </div>
       </div>
     </AnalyticsSection>

@@ -123,10 +123,10 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
         ]}
       >
         <VStack gap="4">
-          {channels.length > 0 && <Select label={t('quip.channel.label')} name="channelUlid" value={channelUlid} options={channelOptions} full onChange={handleChannel} />}
-          <QuipEditor key={`${open}-${editorKey}`} label={t('quip.content')} placeholder={t('quip.placeholder')} value={text} onChange={setText} />
+          {channels.length > 0 && <Select label={t('quip.channel.label')} value={channelUlid} name="channelUlid" options={channelOptions} full onChange={handleChannel} />}
+          <QuipEditor key={`${open}-${editorKey}`} label={t('quip.content')} value={text} placeholder={t('quip.placeholder')} onChange={setText} />
           <div className={style.attach}>
-            <Button color="white" size="s" name={t('quip.media.title')} disabled={attachedUlids.length >= MEDIA_LINK_MAX} onClick={handleMediaModal} />
+            <Button name={t('quip.media.title')} color="white" size="s" disabled={attachedUlids.length >= MEDIA_LINK_MAX} onClick={handleMediaModal} />
             <span className={style.attach_count}>{t('quip.media.count', { count: attachedUlids.length, max: MEDIA_LINK_MAX })}</span>
           </div>
           <ImageListEditor label={t('quip.image.label')} addLabel={t('quip.image.add')} hint={t('quip.image.hint', { count: QUIP_IMAGE_MAX })} items={images} max={QUIP_IMAGE_MAX} onChange={setImages} />

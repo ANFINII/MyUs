@@ -93,7 +93,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
     <div className={style.content}>
       <CommentItem comment={comment} actions={actions} onUpdate={handleUpdate} onDelete={handleDelete}>
         {isReplyView && (
-          <HStack gap="4" align="start">
+          <HStack align="start" gap="4">
             <AvatarLink size="s" src={user.avatar} ulid={user.ulid} title={user.nickname} className="m_2" />
             {user.isActive ? (
               <CommentForm value={replyText} name={t('action.reply')} color="blue" loading={loading} onChange={handleReply} onSubmit={handleMediaReply} onCancel={handleReplyCancel} />

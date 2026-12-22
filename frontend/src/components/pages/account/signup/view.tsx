@@ -86,14 +86,14 @@ export default function Signup(props: Props): React.JSX.Element {
             <VStack gap="4">
               <p>{t('account.signup.name')}</p>
               <div className={style.name_group}>
-                <Input name="lastName" placeholder={t('account.signup.lastName')} maxLength={30} required error={error} onChange={handleInput} />
-                <Input name="firstName" placeholder={t('account.signup.firstName')} maxLength={30} required error={error} onChange={handleInput} />
+                <Input name="lastName" placeholder={t('account.signup.lastName')} error={error} maxLength={30} required onChange={handleInput} />
+                <Input name="firstName" placeholder={t('account.signup.firstName')} error={error} maxLength={30} required onChange={handleInput} />
               </div>
             </VStack>
 
-            <Input name="username" placeholder={t('account.signup.username')} maxLength={20} required error={error} onChange={handleInput} />
-            <Input name="nickname" placeholder={t('account.signup.nickname')} maxLength={80} required error={error} onChange={handleInput} />
-            <Input type="email" name="email" value={values.email} disabled maxLength={255} />
+            <Input name="username" placeholder={t('account.signup.username')} error={error} maxLength={20} required onChange={handleInput} />
+            <Input name="nickname" placeholder={t('account.signup.nickname')} error={error} maxLength={80} required onChange={handleInput} />
+            <Input value={values.email} type="email" name="email" maxLength={255} disabled />
             <Password name="password1" placeholder={t('account.form.passwordNew')} error={error} onChange={handleInput} />
             <Password name="password2" placeholder={t('account.form.passwordConfirm')} error={error} onChange={handleInput} />
 
@@ -106,20 +106,20 @@ export default function Signup(props: Props): React.JSX.Element {
               <p>{t('account.signup.gender')}</p>
               <HStack gap="6">
                 {Object.entries(GenderType).map(([key, value]) => (
-                  <Radio key={key} name="gender" label={t(`gender.${value}`)} value={value} checked={value === values.gender} onChange={handleInput} />
+                  <Radio key={key} label={t(`gender.${value}`)} name="gender" value={value} checked={value === values.gender} onChange={handleInput} />
                 ))}
               </HStack>
             </VStack>
 
             <VStack gap="4">
               <p>{t('account.signup.country')}</p>
-              <Select name="country" value={values.country} options={countryOptions} full onChange={handleSelect} />
+              <Select value={values.country} name="country" options={countryOptions} full onChange={handleSelect} />
             </VStack>
           </VStack>
 
           <VStack gap="12" className="mv_40">
-            <Button color="green" size="l" name={t('account.signup.title')} type="submit" loading={loading} />
-            <Button color="blue" size="l" name={t('status.back')} onClick={handleBack} />
+            <Button name={t('account.signup.title')} color="green" size="l" type="submit" loading={loading} />
+            <Button name={t('status.back')} color="blue" size="l" onClick={handleBack} />
           </VStack>
         </form>
       </article>

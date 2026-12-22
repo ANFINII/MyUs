@@ -41,8 +41,8 @@ export default function SettingMypage(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="blue" size="s" name={t('action.edit')} onClick={handleEdit} />
-      <Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserpage} />
+      <Button name={t('action.edit')} color="blue" size="s" onClick={handleEdit} />
+      <Button name={t('setting.mypage.userpage')} color="purple" size="s" onClick={handleUserpage} />
     </HStack>
   )
 
@@ -60,25 +60,25 @@ export default function SettingMypage(props: Props): React.JSX.Element {
             </label>
           )}
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.email')}>
+        <TableRow label={t('setting.mypage.email')} isIndent>
           {mypage.email}
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.followees')}>
+        <TableRow label={t('setting.mypage.followees')} isIndent>
           {mypage.followeeCount}
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.followers')}>
+        <TableRow label={t('setting.mypage.followers')} isIndent>
           {mypage.followerCount}
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.plan')}>
+        <TableRow label={t('setting.mypage.plan')} isIndent>
           {mypage.plan}
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.bio')}>
+        <TableRow label={t('setting.mypage.bio')} isIndent>
           <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{mypage.bio}</div>
         </TableRow>
       </Table>
 
-      <HStack gap="8" justify="between">
-        <Select value={channelUlid} options={channelOptions} className={style.channel} size="s" onChange={handleSelectChannel} />
+      <HStack justify="between" gap="8">
+        <Select value={channelUlid} className={style.channel} size="s" options={channelOptions} onChange={handleSelectChannel} />
       </HStack>
 
       <Table>
@@ -95,21 +95,21 @@ export default function SettingMypage(props: Props): React.JSX.Element {
                 </label>
               )}
             </TableRow>
-            <TableRow isIndent label={t('setting.mypage.channelName')}>
+            <TableRow label={t('setting.mypage.channelName')} isIndent>
               {channel.name}
             </TableRow>
-            <TableRow isIndent label={t('setting.mypage.description')}>
+            <TableRow label={t('setting.mypage.description')} isIndent>
               <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{channel.description}</div>
             </TableRow>
-            <TableRow isIndent label={t('setting.mypage.membership')}>
+            <TableRow label={t('setting.mypage.membership')} isIndent>
               {price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')}
             </TableRow>
             {price && (
               <>
-                <TableRow isIndent label={t('setting.mypage.membershipMemberCount')}>
+                <TableRow label={t('setting.mypage.membershipMemberCount')} isIndent>
                   {membership.memberCount}
                 </TableRow>
-                <TableRow isIndent label={t('setting.mypage.membershipDescription')}>
+                <TableRow label={t('setting.mypage.membershipDescription')} isIndent>
                   <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{membership.description}</div>
                 </TableRow>
               </>

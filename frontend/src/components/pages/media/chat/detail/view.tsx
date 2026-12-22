@@ -422,13 +422,13 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                 </div>
               </div>
               <SectionThread
-                threadRef={threadRef}
                 selectedMessage={selectedMessage}
                 replies={selectedMessage ? (replies[selectedMessage.ulid] ?? []) : []}
                 focusUlid={focusUlid}
                 reply={reply}
                 mentionUsers={mentionUsers}
                 isDisabled={isDisabled}
+                threadRef={threadRef}
                 onClose={() => handleThread()}
                 onResize={handleThreadResize}
                 onChange={handleReply}

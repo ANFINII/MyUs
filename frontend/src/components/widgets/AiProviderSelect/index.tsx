@@ -18,5 +18,5 @@ export default function AiProviderSelect(props: Props): React.JSX.Element {
 
   if (providers.length === 0) return <></>
 
-  return <Select value={value ?? ''} options={options} size="s" color={color} className={className} onChange={handleChange} />
+  return <Select value={value ?? ''} className={className} size="s" color={color} options={options} onChange={handleChange} />
 }

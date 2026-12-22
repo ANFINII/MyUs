@@ -19,7 +19,7 @@ export default function PaymentSuccess(): React.JSX.Element {
           <br />
           {t('setting.payment.reflect')}
         </p>
-        <Button color="blue" name={t('setting.payment.backToPlans')} onClick={handleBack} />
+        <Button name={t('setting.payment.backToPlans')} color="blue" onClick={handleBack} />
       </div>
     </Main>
   )
