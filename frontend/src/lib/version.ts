@@ -20,6 +20,7 @@ export const isOutdated = (): boolean => !isLatest
 
 export const watchVersion = (): void => {
   if (!import.meta.env.PROD) return
+  checkVersion()
   window.setInterval(checkVersion, CHECK_INTERVAL_MS)
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') checkVersion()
