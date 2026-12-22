@@ -1,3 +1,9 @@
+module "params" {
+  source = "../../params"
+}
+
+data "aws_caller_identity" "current" {}
+
 locals {
   # params module variables
   p = module.params.params

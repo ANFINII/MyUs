@@ -1,11 +1,11 @@
 ###
-### IAM Role
+### frontend
 ###
 
 terraform {
   backend "s3" {
     bucket       = "terraform-myus-prod"
-    key          = "general/iam-role/terraform.tfstate"
+    key          = "products/myus/frontend/terraform.tfstate"
     region       = "ap-northeast-1"
     use_lockfile = true
     profile      = "myus-prod"
@@ -27,14 +27,8 @@ provider "aws" {
   default_tags {
     tags = {
       Env       = local.p.env
-      Product   = "common"
+      Product   = "myus"
       ManagedBy = "terraform"
     }
   }
 }
-
-module "params" {
-  source = "../.."
-}
-
-data "aws_caller_identity" "current" {}

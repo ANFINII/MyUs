@@ -1,11 +1,11 @@
 ###
-### 監査と検知
+### acm
 ###
 
 terraform {
   backend "s3" {
     bucket       = "terraform-myus-prod"
-    key          = "general/audit/terraform.tfstate"
+    key          = "common/acm/terraform.tfstate"
     region       = "ap-northeast-1"
     use_lockfile = true
     profile      = "myus-prod"
@@ -33,6 +33,16 @@ provider "aws" {
   }
 }
 
-module "params" {
-  source = "../.."
+provider "aws" {
+  alias   = "nvirginia"
+  region  = "us-east-1"
+  profile = local.p.profile
+
+  default_tags {
+    tags = {
+      Env       = local.p.env
+      Product   = "common"
+      ManagedBy = "terraform"
+    }
+  }
 }

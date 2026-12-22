@@ -70,11 +70,11 @@ jobs:
         run: terraform fmt -check -recursive -diff infra
 
       - name: stacks.txt
-        run: diff <(find "$STACKS_ROOT" -name main.tf -not -path '*/.terraform/*' -exec dirname {} \; | sed "s|^$STACKS_ROOT/||" | sort) <(sort "$STACKS_ROOT/stacks.txt")
+        run: diff <(find "$STACKS_ROOT" -name terraform.tf -not -path '*/.terraform/*' -exec dirname {} \; | sed "s|^$STACKS_ROOT/||" | sort) <(sort "$STACKS_ROOT/stacks.txt")
 
       - name: validate
         run: |
-          for stack in $(find "$STACKS_ROOT" -name main.tf -not -path '*/.terraform/*' -exec dirname {} \; | sort); do
+          for stack in $(find "$STACKS_ROOT" -name terraform.tf -not -path '*/.terraform/*' -exec dirname {} \; | sort); do
             echo "::group::$stack"
             terraform -chdir="$stack" init -backend=false -input=false
             terraform -chdir="$stack" validate

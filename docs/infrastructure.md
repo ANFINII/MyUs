@@ -266,10 +266,9 @@ rcmr-studio の `infra/aws` と同じ形にする。ディレクトリ 1 つが 
 infra/
 ├── .gitignore
 └── aws/
-    ├── modules/              # 使い回すモジュール。vpc・ecr・cloudfront-oac・s3-private・sns-email・ssm-secrets-parameters・cost・github-actions
+    ├── modules/              # 使い回すモジュール。vpc・ecr・cloudfront-oac・s3-private・sns-email・remote-state・ssm-secrets-parameters・cost・github-actions
     └── prod/
-        ├── variables.tf      # 環境の共通パラメータの params
-        ├── outputs.tf
+        ├── params/           # 環境の共通パラメータ
         ├── stacks.txt        # plan・apply するスタックの順
         ├── common/           # 環境の共通基盤。network・parameters・ecr・acm・chatbot
         ├── general/          # アカウント全体にかかるもの。cost・iam-role・audit
@@ -278,8 +277,19 @@ infra/
 ```
 
 - 環境は `prod` の 1 つで始める。`stg` は必要になってから `prod` と同じ形で足す
-- 各スタックは `module "params" { source = "../../" }` で params を読み、`local.p = module.params.params` として使う。`source` はスタックの深さに合わせる
-- ほかのスタックの値は `terraform_remote_state` で outputs から読む
+- 各スタックは `module "params"` で `prod/params` を読み、`local.p = module.params.params` として使う。`source` はスタックの深さに合わせる
+- ほかのスタックの値は `modules/remote-state` にスタックのパスを渡し、`module.<スタック>.outputs` から読む
+
+スタックの中のファイルは次のように分ける。
+
+| ファイル | 書くもの |
+|---|---|
+| `terraform.tf` | backend・provider。このファイルがあるディレクトリをスタックとみなす |
+| `locals.tf` | params・ほかのスタックから読む値・`locals` |
+| `variables.tf` | 外から渡す変数だけ。無ければ作らない |
+| `main.tf` | リソース。種類が増えたら `alb.tf`・`iam.tf` のように分け、`main.tf` は作らなくてよい |
+| `outputs.tf` | ほかのスタックが読む値 |
+| `moved.tf` | state の中の場所を移す `moved`。apply したら消してよい |
 
 ### 運用ルール
 
