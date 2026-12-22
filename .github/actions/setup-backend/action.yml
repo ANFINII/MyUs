@@ -1,0 +1,33 @@
+name: setup-backend
+description: Python・ライブラリ・env を用意し、myus のコマンドを流せるようにする
+
+runs:
+  using: composite
+  steps:
+    - name: Install MySQL client library
+      shell: bash
+      working-directory: myus
+      run: |
+        sudo apt-get install -y --no-install-recommends default-libmysqlclient-dev pkg-config || {
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends default-libmysqlclient-dev pkg-config
+        }
+
+    - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      with:
+        version: "0.13.9"
+        python-version: "3.15"
+        enable-cache: true
+        cache-dependency-glob: myus/uv.lock
+
+    - name: Install dependencies
+      shell: bash
+      working-directory: myus
+      run: uv sync --frozen
+
+    - name: Prepare env
+      shell: bash
+      working-directory: myus
+      run: |
+        mkdir -p envs
+        cp ../envs/sample.env envs/django.env
