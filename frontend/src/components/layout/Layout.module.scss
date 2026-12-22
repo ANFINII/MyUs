@@ -1,5 +1,10 @@
 .layout {
+  --search-tag-height: 26px;
   width: 100vw;
   height: 100dvh;
   overflow: hidden;
+
+  &.no_search_tag {
+    --search-tag-height: 0%;
+  }
 }

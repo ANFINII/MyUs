@@ -14,6 +14,7 @@ class UserOut(BaseModel):
     audio_bar_color: BarColor
     player_color: PlayerColor
     ai_provider: AiProvider | None
+    is_search_tag_shown: bool
     is_active: bool
     is_staff: bool
     is_video_ad_off: bool

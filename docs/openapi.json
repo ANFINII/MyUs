@@ -13163,6 +13163,10 @@
               }
             ]
           },
+          "is_search_tag_shown": {
+            "title": "Is Search Tag Shown",
+            "type": "boolean"
+          },
           "is_active": {
             "title": "Is Active",
             "type": "boolean"
@@ -13195,6 +13199,7 @@
           "audio_bar_color",
           "player_color",
           "ai_provider",
+          "is_search_tag_shown",
           "is_active",
           "is_staff",
           "is_video_ad_off",
@@ -17105,6 +17110,10 @@
             "title": "Is History Saved",
             "type": "boolean"
           },
+          "is_search_tag_shown": {
+            "title": "Is Search Tag Shown",
+            "type": "boolean"
+          },
           "ais": {
             "items": {
               "$ref": "#/components/schemas/UserCustomAiOut"
@@ -17121,6 +17130,7 @@
           "ai_provider",
           "is_ad_shown",
           "is_history_saved",
+          "is_search_tag_shown",
           "ais"
         ],
         "title": "UserCustomOut",
@@ -17154,6 +17164,10 @@
           "is_history_saved": {
             "title": "Is History Saved",
             "type": "boolean"
+          },
+          "is_search_tag_shown": {
+            "title": "Is Search Tag Shown",
+            "type": "boolean"
           }
         },
         "required": [
@@ -17162,7 +17176,8 @@
           "player_color",
           "ai_provider",
           "is_ad_shown",
-          "is_history_saved"
+          "is_history_saved",
+          "is_search_tag_shown"
         ],
         "title": "UserCustomIn",
         "type": "object"

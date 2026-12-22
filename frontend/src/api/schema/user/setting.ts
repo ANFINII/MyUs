@@ -63,6 +63,7 @@ export interface UserCustomIn {
   aiProvider?: AiProvider
   isAdShown: boolean
   isHistorySaved: boolean
+  isSearchTagShown: boolean
 }
 
 export interface UserCustomAiIn {
@@ -87,6 +88,7 @@ export interface UserCustomOut {
   aiProvider?: AiProvider
   isAdShown: boolean
   isHistorySaved: boolean
+  isSearchTagShown: boolean
   ais: UserCustomAiOut[]
 }
 

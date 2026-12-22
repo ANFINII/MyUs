@@ -207,6 +207,7 @@ class SettingCustomAPI:
             ai_provider=custom.ai_provider,
             is_ad_shown=custom.is_ad_shown,
             is_history_saved=custom.is_history_saved,
+            is_search_tag_shown=custom.is_search_tag_shown,
             ais=[UserCustomAiOut(provider=a.provider, key_suffix=a.key_suffix) for a in custom.ais],
         )
 

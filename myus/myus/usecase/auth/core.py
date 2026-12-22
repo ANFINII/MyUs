@@ -264,6 +264,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             ai_provider=None,
             is_ad_shown=False,
             is_history_saved=True,
+            is_search_tag_shown=True,
             ais=[],
         ),
         notification=UserNotificationData(
