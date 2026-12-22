@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { postChannel } from 'api/internal/channel'
 import { ChannelIn } from 'api/schema/channel'
-import { FetchError } from 'utils/constants/enum'
+import { Fetch, FetchError } from 'utils/constants/enum'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -39,7 +39,8 @@ export default function ChannelCreate(): React.JSX.Element {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
-    handleBack()
+    handleToast(Fetch.Save, false)
+    router.push(`/manage/channel/${ret.value.ulid}`)
   }
 
   const button = (
