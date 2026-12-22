@@ -416,7 +416,7 @@ Xのように短く発信する機能。名前は `Quip`。画面の呼び名も
 ### メールと問い合わせ
 
 - 返信は、Gmail の「他のメールアドレスを追加」で `support@myus.media` を足し、SES の SMTP で送る。接続先は `email-smtp.ap-northeast-1.amazonaws.com`・587・TLS。ユーザー名とパスワードは SSM の `EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD` と同じ
-- DMARC は `p=none` で始めている。問い合わせを受けるアドレスを決めたら、報告の宛先 `rua` を足し、届いた報告を見て `p=quarantine` に上げる
+- DMARC は `p=none` で、報告を `dmarc@myus.media` に送らせている。ImprovMX で `dmarc@myus.media` の転送先を作り、届いた報告を見て `p=quarantine` に上げる
 - 問い合わせの窓口をサイトのどこに出すかを決める
 
 ### アカウントと鍵の管理
