@@ -1,9 +1,9 @@
 Thank you for signing up for MyUs.
 
-Open the URL below to complete your registration.
+Open the URL below to continue your sign-up.
 This link is valid for 12 hours.
 
-> Complete registration
+> Continue sign-up
 {{ action_url }}
 
 If you did not sign up, you can safely delete this email.
