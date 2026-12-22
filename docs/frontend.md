@@ -41,15 +41,15 @@
 | FE だけの型 | `Item`・`Type`・`Values`・`Value`・`OutProps` か名詞だけ | `TabItem`・`AlertType`・`Option` |
 
 - API の型は `api/schema` に置き、`adapter/inbound/<ドメイン>/schema.py` の型と同じ名前にする。`In`・`Out` を省かない
-- `api/schema` のファイルはドメインごとに分け、名前は camelCase にする: `api/schema/user/follow.ts`・`api/schema/media/collection/watchLater.ts`。作品の種類ごとの型は `api/schema/media/index.ts` に、全部の種類が `extends` する `MediaCreateIn`・`MediaOut` などの共通の型は `api/schema/media/common.ts` に置く。外の API の型も置く: `api/schema/address.ts`
+- `api/schema` のファイルはドメインごとに分け、名前は camelCase にする: `api/schema/user/follow.ts`・`api/schema/media/collection/watchLater.ts`。作品の種類ごとの型は `api/schema/media/index.ts` に、全部の種類が `extends` する `MediaOut` などの共通の型は `api/schema/media/common.ts` に置く。外の API の型も置く: `api/schema/address.ts`
 - `api/schema` は、BE の `adapter/inbound` に合わせて、ファイルが 2 つ以上になるときだけディレクトリに分ける: `user/`・`channel/`・`media/`・`media/metadata/`・`media/collection/`・`media/interaction/`。1 つだけのファイルは `api/schema` の直下に置く: `auth.ts`・`advertise.ts`・`payment.ts`・`analytics.ts`・`quip.ts`・`common.ts`。ディレクトリと同じ名前のファイルは `index.ts` にする: `api/schema/user/index.ts`・`api/schema/channel/index.ts`・`api/schema/media/index.ts`。読むときは `'api/schema/user'` と書く
 - `api/internal` も、`api/schema` と同じ分け方にする: `api/internal/user/`・`api/internal/media/metadata/`・`api/internal/media/collection/`・`api/internal/media/interaction/`。1 つだけのファイルは直下に置く: `advertise.ts`・`analytics.ts`・`auth.ts`・`channel.ts`・`payment.ts`・`quip.ts`
 - ファイルの中は BE の `schema.py` の定義の順にする。作品の型は次の順にし、それぞれの中は BE の定義の順にする
-  - `MediaCreateIn`・`MediaUpdateIn` → `media/main/schema.py` → 動画 → オーディオ → ブログ → 漫画 → 画像 → チャット → `media/schema.py`
+  - `media/main/schema.py` → 動画 → オーディオ → ブログ → 漫画 → 画像 → チャット → `media/schema.py`
 - 型の項目の並びは [order.md](order.md) の「型の項目」に従う。作品の入力は、共通の項目 → 作品ごとの項目の順。共通の項目は ID → タイトル・説明 → 限定・公開の状態・公開日時
 - 値を組み立てるときは BE の並びにする: `{ categoryUlid, title, content, lyric, isLimited, isPublished, publishedAt }`
 - `Data`・`DTO` は FE で使わない
-- `In`・`Out` は API の型だけに付ける。API の型を元に作る FE の型には付けない: `MessageReply extends MessageOut`。例外は土台の `MediaCreateIn`・`MediaUpdateIn`
+- `In`・`Out` は API の型だけに付ける。API の型を元に作る FE の型には付けない: `MessageReply extends MessageOut`
 - `State` は、いくつかの値を1つの `useState` にまとめる型だけに付け、`<コンポーネント>State` にする: `ChatDetailState`。値が1つなら型を作らない。BE に送るフォームの値は API の型を使う: `useState<VideoCreateIn>`
 - FE だけの型は次の語で終える。どれにも当てはまらなければ名詞だけにする
 
@@ -84,6 +84,11 @@ export const getMessageReplies = ...  // GET apiMessage
 - 1ページを1フォルダにし、`components/pages/` の下に URL と同じ階層で置く
 - `index.tsx` はデータの取得と `view.tsx` の呼び出しだけにする。ルートが読み込む入口になる
 - `view.tsx` にページの表示と状態を置く。データは props で受け取る
+- 作品の作成と編集は `view.tsx` を作らず、`Form/index.tsx` の1つにまとめる: `manage/video/Form` の `ManageVideoForm`
+  - `data?: VideoOut` があれば編集、無ければ作成にする
+  - 最初の値は `initData(channels, data)` で作り、項目ごとに `data?.title ?? ''` と書く
+  - 保存は `handleCreate` と `handleUpdate` に分け、入力の確認をする `handleForm` から呼ぶ
+  - 保存に成功したら `Fetch.Save` のトーストを出し、編集の画面に残る。作成は、作った作品の編集の画面へ移る
 - `components/pages/manage/` の下の一覧ページは、`index.tsx` と `view.tsx` のコンポーネント名を `Manage` で始める: `ManagePicturesPage`・`ManagePictures`。管理ではない Analytics は付けない
 - そのページだけで使う scss・部品は同じフォルダに置く。近いページで共有するものは共通の親フォルダに置く
 
