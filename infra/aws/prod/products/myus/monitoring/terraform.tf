@@ -46,7 +46,3 @@ provider "aws" {
     }
   }
 }
-
-module "params" {
-  source = "../../.."
-}

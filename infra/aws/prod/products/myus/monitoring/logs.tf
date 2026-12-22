@@ -21,8 +21,8 @@ resource "aws_cloudwatch_metric_alarm" "error" {
   comparison_operator = "GreaterThanOrEqualToThreshold"
   threshold           = 1
   treat_missing_data  = "notBreaching"
-  alarm_actions       = [aws_sns_topic.alarm.arn]
-  ok_actions          = [aws_sns_topic.alarm.arn]
+  alarm_actions       = [module.alarm.arn]
+  ok_actions          = [module.alarm.arn]
 
   depends_on = [aws_cloudwatch_log_metric_filter.error]
 }
@@ -50,8 +50,8 @@ resource "aws_cloudwatch_metric_alarm" "worker_alive" {
   comparison_operator = "LessThanThreshold"
   threshold           = 1
   treat_missing_data  = "breaching"
-  alarm_actions       = [aws_sns_topic.alarm.arn]
-  ok_actions          = [aws_sns_topic.alarm.arn]
+  alarm_actions       = [module.alarm.arn]
+  ok_actions          = [module.alarm.arn]
 
   depends_on = [aws_cloudwatch_log_metric_filter.worker_alive]
 }
@@ -79,8 +79,8 @@ resource "aws_cloudwatch_metric_alarm" "payment_event_pending" {
   comparison_operator = "GreaterThanOrEqualToThreshold"
   threshold           = 100
   treat_missing_data  = "notBreaching"
-  alarm_actions       = [aws_sns_topic.alarm.arn]
-  ok_actions          = [aws_sns_topic.alarm.arn]
+  alarm_actions       = [module.alarm.arn]
+  ok_actions          = [module.alarm.arn]
 
   depends_on = [aws_cloudwatch_log_metric_filter.payment_event_pending]
 }

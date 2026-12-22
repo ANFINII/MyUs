@@ -1,13 +1,13 @@
-resource "aws_s3_bucket" "picture" {
-  bucket = "${local.p.base_name}-picture"
+resource "aws_s3_bucket" "main" {
+  bucket = var.bucket_name
 
   tags = {
-    Name = "${local.p.base_name}-picture"
+    Name = var.bucket_name
   }
 }
 
-resource "aws_s3_bucket_public_access_block" "picture" {
-  bucket = aws_s3_bucket.picture.id
+resource "aws_s3_bucket_public_access_block" "main" {
+  bucket = aws_s3_bucket.main.id
 
   block_public_acls       = true
   ignore_public_acls      = true
@@ -15,26 +15,26 @@ resource "aws_s3_bucket_public_access_block" "picture" {
   restrict_public_buckets = true
 }
 
-resource "aws_s3_bucket_ownership_controls" "picture" {
-  bucket = aws_s3_bucket.picture.id
+resource "aws_s3_bucket_ownership_controls" "main" {
+  bucket = aws_s3_bucket.main.id
 
   rule {
     object_ownership = "BucketOwnerEnforced"
   }
 
-  depends_on = [aws_s3_bucket_public_access_block.picture]
+  depends_on = [aws_s3_bucket_public_access_block.main]
 }
 
-resource "aws_s3_bucket_versioning" "picture" {
-  bucket = aws_s3_bucket.picture.id
+resource "aws_s3_bucket_versioning" "main" {
+  bucket = aws_s3_bucket.main.id
 
   versioning_configuration {
     status = "Enabled"
   }
 }
 
-resource "aws_s3_bucket_lifecycle_configuration" "picture" {
-  bucket = aws_s3_bucket.picture.id
+resource "aws_s3_bucket_lifecycle_configuration" "main" {
+  bucket = aws_s3_bucket.main.id
 
   rule {
     id     = "abort-incomplete-multipart-upload"
@@ -58,17 +58,17 @@ resource "aws_s3_bucket_lifecycle_configuration" "picture" {
     }
   }
 
-  depends_on = [aws_s3_bucket_versioning.picture]
+  depends_on = [aws_s3_bucket_versioning.main]
 }
 
-resource "aws_s3_bucket_policy" "picture" {
-  bucket = aws_s3_bucket.picture.id
-  policy = data.aws_iam_policy_document.picture.json
+resource "aws_s3_bucket_policy" "main" {
+  bucket = aws_s3_bucket.main.id
+  policy = data.aws_iam_policy_document.main.json
 
-  depends_on = [aws_s3_bucket_public_access_block.picture]
+  depends_on = [aws_s3_bucket_public_access_block.main]
 }
 
-data "aws_iam_policy_document" "picture" {
+data "aws_iam_policy_document" "main" {
   statement {
     sid     = "TLSOnly"
     effect  = "Deny"
@@ -80,8 +80,8 @@ data "aws_iam_policy_document" "picture" {
     }
 
     resources = [
-      aws_s3_bucket.picture.arn,
-      "${aws_s3_bucket.picture.arn}/*",
+      aws_s3_bucket.main.arn,
+      "${aws_s3_bucket.main.arn}/*",
     ]
 
     condition {

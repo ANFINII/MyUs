@@ -3,8 +3,3 @@ variable "emails_for_cost" {
   type        = list(string)
   sensitive   = true
 }
-
-locals {
-  # params module variables
-  p = module.params.params
-}

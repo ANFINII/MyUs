@@ -1,11 +1,11 @@
 ###
-### Amazon Q Developer in chat applications（旧 AWS Chatbot）
+### parameters
 ###
 
 terraform {
   backend "s3" {
     bucket       = "terraform-myus-prod"
-    key          = "common/chatbot/terraform.tfstate"
+    key          = "common/parameters/terraform.tfstate"
     region       = "ap-northeast-1"
     use_lockfile = true
     profile      = "myus-prod"
@@ -17,10 +17,6 @@ terraform {
       source  = "hashicorp/aws"
       version = "6.73.0"
     }
-    awscc = {
-      source  = "hashicorp/awscc"
-      version = "1.111.0"
-    }
   }
 }
 
@@ -31,17 +27,8 @@ provider "aws" {
   default_tags {
     tags = {
       Env       = local.p.env
-      Product   = "common"
+      Product   = "myus"
       ManagedBy = "terraform"
     }
   }
-}
-
-provider "awscc" {
-  region  = local.p.region
-  profile = local.p.profile
-}
-
-module "params" {
-  source = "../.."
 }

@@ -14,5 +14,5 @@ resource "aws_cloudwatch_event_rule" "guardduty" {
 
 resource "aws_cloudwatch_event_target" "guardduty" {
   rule = aws_cloudwatch_event_rule.guardduty.name
-  arn  = aws_sns_topic.security.arn
+  arn  = module.security.arn
 }

@@ -9,8 +9,8 @@ resource "aws_cloudwatch_metric_alarm" "rds_free_storage" {
   comparison_operator = "LessThanOrEqualToThreshold"
   threshold           = 2 * 1024 * 1024 * 1024
   treat_missing_data  = "breaching"
-  alarm_actions       = [aws_sns_topic.alarm.arn]
-  ok_actions          = [aws_sns_topic.alarm.arn]
+  alarm_actions       = [module.alarm.arn]
+  ok_actions          = [module.alarm.arn]
 
   dimensions = {
     DBInstanceIdentifier = local.mysql.identifier
@@ -28,8 +28,8 @@ resource "aws_cloudwatch_metric_alarm" "rds_cpu" {
   comparison_operator = "GreaterThanOrEqualToThreshold"
   threshold           = 80
   treat_missing_data  = "notBreaching"
-  alarm_actions       = [aws_sns_topic.alarm.arn]
-  ok_actions          = [aws_sns_topic.alarm.arn]
+  alarm_actions       = [module.alarm.arn]
+  ok_actions          = [module.alarm.arn]
 
   dimensions = {
     DBInstanceIdentifier = local.mysql.identifier

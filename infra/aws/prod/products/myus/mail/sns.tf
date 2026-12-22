@@ -1,13 +1,8 @@
-resource "aws_sns_topic" "mail_event" {
-  name = "${local.name}-mail-event"
-}
+module "mail_event" {
+  source = "../../../../modules/sns-email"
 
-resource "aws_sns_topic_subscription" "mail_event" {
-  count = nonsensitive(length(var.emails_for_alarm))
-
-  topic_arn = aws_sns_topic.mail_event.arn
-  protocol  = "email"
-  endpoint  = var.emails_for_alarm[count.index]
+  name   = "${local.name}-mail-event"
+  emails = var.emails_for_alarm
 }
 
 data "aws_caller_identity" "current" {}
@@ -16,7 +11,7 @@ data "aws_iam_policy_document" "mail_event" {
   statement {
     sid       = "SesEvents"
     actions   = ["SNS:Publish"]
-    resources = [aws_sns_topic.mail_event.arn]
+    resources = [module.mail_event.arn]
 
     principals {
       type        = "Service"
@@ -32,7 +27,7 @@ data "aws_iam_policy_document" "mail_event" {
 }
 
 resource "aws_sns_topic_policy" "mail_event" {
-  arn    = aws_sns_topic.mail_event.arn
+  arn    = module.mail_event.arn
   policy = data.aws_iam_policy_document.mail_event.json
 }
 
@@ -49,7 +44,7 @@ resource "aws_sesv2_configuration_set_event_destination" "mail_event" {
     matching_event_types = ["BOUNCE", "COMPLAINT"]
 
     sns_destination {
-      topic_arn = aws_sns_topic.mail_event.arn
+      topic_arn = module.mail_event.arn
     }
   }
 }

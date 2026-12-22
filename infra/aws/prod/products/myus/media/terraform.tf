@@ -1,11 +1,11 @@
 ###
-### database
+### media
 ###
 
 terraform {
   backend "s3" {
     bucket       = "terraform-myus-prod"
-    key          = "products/myus/database/terraform.tfstate"
+    key          = "products/myus/media/terraform.tfstate"
     region       = "ap-northeast-1"
     use_lockfile = true
     profile      = "myus-prod"
@@ -16,10 +16,6 @@ terraform {
     aws = {
       source  = "hashicorp/aws"
       version = "6.73.0"
-    }
-    random = {
-      source  = "hashicorp/random"
-      version = "3.9.1"
     }
   }
 }
@@ -35,8 +31,4 @@ provider "aws" {
       ManagedBy = "terraform"
     }
   }
-}
-
-module "params" {
-  source = "../../.."
 }
