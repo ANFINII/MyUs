@@ -43,6 +43,7 @@ export const plans: Plan[] = [
       { key: 'videoAdsOff' },
       { key: 'paidContent' },
       { key: 'paidChat', isDetailOnly: true },
+      { key: 'highPriced', isDetailOnly: true },
       { key: 'longHires', isDetailOnly: true },
       { key: 'membership' },
       { key: 'analytics' },
