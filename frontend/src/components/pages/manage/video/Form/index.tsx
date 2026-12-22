@@ -29,7 +29,7 @@ import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
 import PlanHint from 'components/widgets/PlanHint'
 
-const initVideo = (channels: ChannelOut[], data?: VideoOut): VideoCreateIn => {
+const initData = (channels: ChannelOut[], data?: VideoOut): VideoCreateIn => {
   if (data) {
     const { title, content, isAdShown, isLimited, isPublished, publishedAt, channel, category } = data
     return { channelUlid: channel.ulid, categoryUlid: category.ulid, title, content, videoUpload: '', isAdShown, isLimited, isPublished, publishedAt }
@@ -55,7 +55,7 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [video, setVideo] = useState<File>()
-  const [values, setValues] = useState<VideoCreateIn>(initVideo(channels, data))
+  const [values, setValues] = useState<VideoCreateIn>(initData(channels, data))
 
   const isEdit = !!data
   const isEncodeFailed = data?.encodeStatus === EncodeStatus.Failed
