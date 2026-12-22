@@ -86,7 +86,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
     setIsSale(!isSale)
   }
 
-  const save = async (): Promise<boolean> => {
+  const handleForm = async (): Promise<boolean> => {
     const { categoryUlid, title, content, richtext } = values
     if (!validate({ categoryUlid, title, content, richtext })) return false
     const paidError = isSale ? paidTextError(values.paidText, values.price) : ''
@@ -106,12 +106,8 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
     return true
   }
 
-  const handleForm = async () => {
-    await save()
-  }
-
   const handleAiPage = async (field: 'richtext' | 'paidText') => {
-    if (!(await save())) return
+    if (!(await handleForm())) return
     await router.push({ pathname: `/manage/blog/${data.ulid}/ai`, query: { field } })
   }
 
