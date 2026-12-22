@@ -38,9 +38,7 @@ export default function PurchaseWall(props: Props): React.JSX.Element {
           </div>
         )}
         <h3 className={style.title}>{title}</h3>
-        {labels.map((label) => (
-          <p key={label} className={style.label}>{label}</p>
-        ))}
+        {!isClosed && labels.map((label) => <p key={label} className={style.label}>{label}</p>)}
       </div>
       <div className={style.band}>
         {isClosed ? (
