@@ -920,7 +920,7 @@
       "advertise": "全体広告",
       "advertiseDescription": "オンにすると、全体広告が表示されます",
       "searchTag": "検索タグを表示",
-      "searchTagDescription": "オンにすると、ヘッダーの下に検索タグバーが表示されます",
+      "searchTagDescription": "オンにすると、検索タグバーが表示されます",
       "historyRecord": "視聴履歴を記録",
       "historyRecordDescription": "オンにすると、閲覧した作品が視聴履歴に残ります",
       "barColor": "動画の再生バーの色",
