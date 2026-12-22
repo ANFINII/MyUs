@@ -50,7 +50,7 @@ export default function Format(props: Props): React.JSX.Element {
     { name: t('textEditor.ai.formatApply'), color: 'blue' as const, disabled: !aiBlogFormat, onClick: handleApply },
     {
       name: t(aiBlogFormat ? 'textEditor.ai.formatRetry' : 'textEditor.ai.format'),
-      color: 'white' as const,
+      color: 'purple' as const,
       loading: isAsking,
       disabled: kinds.length === 0,
       onClick: handleFormat,
