@@ -18,7 +18,11 @@ from myus.db.models.user import User, UserPlan
 from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData, PaymentEventContent, PaymentEventData, PaymentFailedContentData, PaymentPaidContentData, PayoutContentData, PurchasePaidContentData, RefundContentData
 from myus.usecase.payment.event.convert import PAYMENT_EVENT_MAX_ATTEMPTS
 from myus.usecase.payment.advertise.core import cancel_ad
-from myus.usecase.payment.event.core import process_payment_events, receive_payment_event, replay_payment_events, requeue_payment_events
+from myus.usecase.payment.ledger.core import reproject_ledgers
+from myus.usecase.payment.payout.core import reproject_payouts
+from myus.usecase.payment.subscription.core import reproject_subscriptions
+from myus.usecase.payment.transaction.core import reproject_transactions
+from myus.usecase.payment.event.core import process_payment_events, receive_payment_event, requeue_payment_events
 from myus.usecase.payment.ledger.core import export_ledger
 from myus.utils.common.result import FatalError, Result, ValidationError
 from myus.utils.enum.advertise import AdType, AdStatus, AdFormat
@@ -447,15 +451,14 @@ def ledger_snapshot() -> list[tuple[str, str, int, int, str | None]]:
 
 
 @pytest.mark.django_db
-def test_replay_rebuilds_same_ledger(make_user: Callable[[str], User]) -> None:
+def test_reproject_rebuilds_same_ledger(make_user: Callable[[str], User]) -> None:
     user = make_user("alice")
     record_all(user)
     before = ledger_snapshot()
 
-    ret = replay_payment_events()
+    for ret in [reproject_subscriptions(), reproject_transactions(), reproject_payouts(), reproject_ledgers()]:
+        assert ret.is_ok, ret
 
-    assert ret.is_ok, ret
-    assert ret.ok_value == 4
     assert ledger_snapshot() == before
     assert transaction_status("pi_1") == PaymentStatus.REFUNDED
     assert Subscription.objects.get(external_id="sub_1").status == SubscriptionStatus.ACTIVE
@@ -580,6 +583,25 @@ def test_refund_deletes_purchase(make_user: Callable[[str], User]) -> None:
 
 
 @pytest.mark.django_db
+def test_reproject_keeps_purchase_and_refund(make_user: Callable[[str], User]) -> None:
+    seller = make_user("bob")
+    buyer = make_user("alice")
+    chat = make_product(seller, ProductType.CHAT)
+    blog = make_product(seller, ProductType.BLOG)
+    send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_p1", "evt_1", purchase_paid(buyer, chat.ulid))
+    send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_p2", "evt_2", purchase_paid(buyer, blog.ulid))
+    send(WebhookEventType.REFUND_ISSUED, "pi_p2", "evt_3", RefundContentData(balances=[balance("txn_r1", -500, 0)]))
+    before = list(Purchase.objects.values_list("product_id", "price_id", "expires_at"))
+    Purchase.objects.all().delete()
+
+    ret = reproject_transactions()
+
+    assert ret.is_ok, ret
+    assert list(Purchase.objects.values_list("product_id", "price_id", "expires_at")) == before
+    assert len(before) == 1
+
+
+@pytest.mark.django_db
 def test_ad_payment_starts_period(make_user: Callable[[str], User]) -> None:
     user = make_user("alice")
     advertise = make_ad(user)
@@ -591,20 +613,6 @@ def test_ad_payment_starts_period(make_user: Callable[[str], User]) -> None:
     assert advertise.ends_on == date(2026, 10, 14)
     assert ledger(LedgerEntryType.SALE) == [("txn_a1", 600, 54)]
     assert transaction_status("pi_a1") == PaymentStatus.CAPTURED
-
-
-@pytest.mark.django_db
-def test_ad_replay_keeps_period(make_user: Callable[[str], User]) -> None:
-    user = make_user("alice")
-    advertise = make_ad(user)
-    send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", ad_paid(user, advertise.ulid))
-
-    ret = replay_payment_events()
-
-    assert ret.is_ok, ret
-    advertise.refresh_from_db()
-    assert advertise.ends_on == date(2026, 10, 14)
-    assert ledger(LedgerEntryType.SALE) == [("txn_a1", 600, 54)]
 
 
 @pytest.mark.django_db

@@ -2,7 +2,6 @@ from datetime import datetime
 from myus.domain.es.interface import EventStoreInterface
 from myus.domain.es.projection.data import ProjectionProgressData
 from myus.domain.es.projection.interface import FilterOption as ProjectionProgressFilterOption, PageOption as ProjectionProgressPageOption, ProjectionProgressInterface, SortOption as ProjectionProgressSortOption
-from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.domain.payment.transaction.apply import replay
 from myus.domain.payment.transaction.data import TransactionData
@@ -16,6 +15,7 @@ from myus.utils.common.result import CommandError, FatalError, HistoryError, Res
 from myus.utils.enum.es import ProjectorName
 from myus.utils.enum.payment import PaymentProvider
 from ..common import TAX_RATE, save_payment_customer_data
+from ..purchase.convert import save_purchase_state_data
 from ..seller.convert import get_product_seller_id_data
 from ...es.convert import handle_command
 from ...product.convert import get_price_data
@@ -208,21 +208,6 @@ def save_transaction_data(state: TransactionState) -> Result[None, FatalError]:
         return Result.err(obj_ret.err_value)
 
     obj = obj_ret.ok_value
-    if price_id == 0 and obj is not None:
-        purchase_repo = injector.get(PurchaseInterface)
-        purchase_ids_ret = purchase_repo.get_ids(PurchaseFilterOption(transaction_id=obj.id), PurchaseSortOption(), PurchasePageOption(limit=1))
-        if purchase_ids_ret.is_err:
-            return Result.err(purchase_ids_ret.err_value)
-
-        purchase_ids = purchase_ids_ret.ok_value
-        purchases_ret = purchase_repo.bulk_get(purchase_ids)
-        if purchases_ret.is_err:
-            return Result.err(purchases_ret.err_value)
-
-        purchases = purchases_ret.ok_value
-        if len(purchases) > 0:
-            price_id = purchases[0].price_id
-
     status = convert_status(state)
     data = TransactionData(
         id=obj.id if obj is not None else 0,
@@ -242,6 +227,18 @@ def save_transaction_data(state: TransactionState) -> Result[None, FatalError]:
     save_ret = repo.bulk_save([data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
+
+    saved_ret = get_transaction_data(detail.provider, detail.external_id)
+    if saved_ret.is_err:
+        return Result.err(saved_ret.err_value)
+
+    saved = saved_ret.ok_value
+    if saved is None:
+        return Result.err(FatalError(f"Transaction projection not found external_id={detail.external_id}"))
+
+    purchase_ret = save_purchase_state_data(state, saved.id, user.user.id)
+    if purchase_ret.is_err:
+        return Result.err(purchase_ret.err_value)
 
     log.info("projected", external_id=detail.external_id, status=status.value)
     return Result.ok(None)
@@ -271,25 +268,6 @@ def save_transaction_projection_data() -> Result[int, CommandError]:
 
     log.info("reprojected", projector=ProjectorName.TRANSACTION.value, count=len(aggregate_ids))
     return Result.ok(len(aggregate_ids))
-
-
-@Result.shield_exception()
-def delete_transaction_projection_data() -> Result[None, FatalError]:
-    repo = injector.get(TransactionInterface)
-    ids_ret = repo.get_ids(TransactionFilterOption(), TransactionSortOption(), TransactionPageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    delete_ret = repo.bulk_delete(ids)
-    if delete_ret.is_err:
-        return Result.err(delete_ret.err_value)
-
-    progress_ret = delete_transaction_progress_data()
-    if progress_ret.is_err:
-        return Result.err(progress_ret.err_value)
-
-    return Result.ok(None)
 
 
 @Result.shield_exception()

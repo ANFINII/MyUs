@@ -173,25 +173,6 @@ def save_payout_projection_data() -> Result[int, CommandError]:
 
 
 @Result.shield_exception()
-def delete_payout_projection_data() -> Result[None, FatalError]:
-    repo = injector.get(PayoutInterface)
-    ids_ret = repo.get_ids(PayoutFilterOption(), PayoutSortOption(), PayoutPageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    delete_ret = repo.bulk_delete(ids)
-    if delete_ret.is_err:
-        return Result.err(delete_ret.err_value)
-
-    progress_ret = delete_payout_progress_data()
-    if progress_ret.is_err:
-        return Result.err(progress_ret.err_value)
-
-    return Result.ok(None)
-
-
-@Result.shield_exception()
 def delete_payout_progress_data() -> Result[None, FatalError]:
     repo = injector.get(ProjectionProgressInterface)
     ids_ret = repo.get_ids(ProjectionProgressFilterOption(projector=ProjectorName.PAYOUT), ProjectionProgressSortOption(), ProjectionProgressPageOption())

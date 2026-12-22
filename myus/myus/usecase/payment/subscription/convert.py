@@ -295,7 +295,7 @@ def project_subscription_data(state: SubscriptionState) -> Result[None, FatalErr
 
 @Result.shield_exception()
 def save_subscription_projection_data() -> Result[int, CommandError]:
-    delete_ret = delete_subscription_projection_data()
+    delete_ret = delete_subscription_progress_data()
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
@@ -320,17 +320,7 @@ def save_subscription_projection_data() -> Result[int, CommandError]:
 
 
 @Result.shield_exception()
-def delete_subscription_projection_data() -> Result[None, FatalError]:
-    subscription_repo = injector.get(SubscriptionInterface)
-    subscription_ids_ret = subscription_repo.get_ids(SubscriptionFilterOption(), SubscriptionSortOption(), SubscriptionPageOption())
-    if subscription_ids_ret.is_err:
-        return Result.err(subscription_ids_ret.err_value)
-
-    subscription_ids = subscription_ids_ret.ok_value
-    obj_ret = subscription_repo.bulk_delete(subscription_ids)
-    if obj_ret.is_err:
-        return Result.err(obj_ret.err_value)
-
+def delete_subscription_progress_data() -> Result[None, FatalError]:
     progress_repo = injector.get(ProjectionProgressInterface)
     progress_ids_ret = progress_repo.get_ids(ProjectionProgressFilterOption(projector=ProjectorName.SUBSCRIPTION), ProjectionProgressSortOption(), ProjectionProgressPageOption())
     if progress_ids_ret.is_err:
