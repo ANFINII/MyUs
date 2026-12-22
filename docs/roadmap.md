@@ -365,12 +365,6 @@ Xのように短く発信する機能。名前は `Quip`。画面の呼び名も
 - 足す所は、サーバーの会社の一覧とモデル名、`adapter/outbound/ai/` の呼び出し、設定の「AI 連携」、エディタのパネルの会社の選択
 - API は OpenAI の SDK と互換なので、呼び出しは OpenAI のものを土台にできる
 
-## 画面の追加
-
-- Blog の AI 編集の画面を足す。AI 連携は [ubiquitous.md](ubiquitous.md) の「AI 連携」にある
-
----
-
 ## 本番を始める前の整備（コード以外）
 
 コードの外で、本番を始めるまでに済ませること。上から順に進める。AWS の手作業は [infrastructure.md](infrastructure.md) の「コード化しないもの（手作業）」にある。
