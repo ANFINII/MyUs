@@ -37,11 +37,11 @@ export const audioBarColorMap: Record<AudioBarColor, string> = barColorMap
 
 export const playerColorMap: Record<PlayerColor, string> = {
   [PlayerColor.Default]: 'rgb(20, 150, 195)',
+  [PlayerColor.Blue]: 'rgb(30, 90, 200)',
   [PlayerColor.Red]: 'rgb(200, 40, 60)',
   [PlayerColor.Orange]: 'rgb(230, 110, 20)',
   [PlayerColor.Yellow]: 'rgb(245, 200, 30)',
   [PlayerColor.Green]: 'rgb(30, 150, 90)',
-  [PlayerColor.Blue]: 'rgb(30, 90, 200)',
   [PlayerColor.Purple]: 'rgb(130, 55, 175)',
   [PlayerColor.Pink]: 'rgb(235, 140, 170)',
   [PlayerColor.Gold]: 'rgb(190, 145, 40)',

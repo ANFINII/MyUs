@@ -45,11 +45,11 @@ class AudioBarColor(str, Enum):
 
 class PlayerColor(str, Enum):
     DEFAULT = "Default"
+    BLUE = "Blue"
     RED = "Red"
     ORANGE = "Orange"
     YELLOW = "Yellow"
     GREEN = "Green"
-    BLUE = "Blue"
     PURPLE = "Purple"
     PINK = "Pink"
     GOLD = "Gold"

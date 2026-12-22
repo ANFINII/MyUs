@@ -91,11 +91,11 @@ export enum AudioBarColor {
 
 export enum PlayerColor {
   Default = 'Default',
+  Blue = 'Blue',
   Red = 'Red',
   Orange = 'Orange',
   Yellow = 'Yellow',
   Green = 'Green',
-  Blue = 'Blue',
   Purple = 'Purple',
   Pink = 'Pink',
   Gold = 'Gold',

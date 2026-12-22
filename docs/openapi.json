@@ -13132,11 +13132,11 @@
       "PlayerColor": {
         "enum": [
           "Default",
+          "Blue",
           "Red",
           "Orange",
           "Yellow",
           "Green",
-          "Blue",
           "Purple",
           "Pink",
           "Gold",
