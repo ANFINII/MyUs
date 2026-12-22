@@ -156,7 +156,7 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
 
   const button = (
     <ManageHeader>
-      <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
+      <Button name={t('manage.button.new')} color="green" size="s" onClick={handleCreate} />
     </ManageHeader>
   )
 
@@ -170,7 +170,7 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
         onClear={() => setSelectedKeys(new Set())}
         onDelete={hasPublic ? handleDeleteSubmit : undefined}
       >
-        {hasArchived && <Button color="white" size="s" name={t('manage.channel.unarchive')} loading={loading} onClick={handleUnarchive} />}
+        {hasArchived && <Button name={t('manage.channel.unarchive')} color="white" size="s" loading={loading} onClick={handleUnarchive} />}
       </SelectionBar>
     </Main>
   )

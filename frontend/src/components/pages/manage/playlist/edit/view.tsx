@@ -77,8 +77,8 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="green" size="s" name={t('action.save')} loading={loading} disabled={editTitle.trim() === ''} onClick={handleSave} />
-      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+      <Button name={t('action.save')} color="green" size="s" disabled={editTitle.trim() === ''} loading={loading} onClick={handleSave} />
+      <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
 
@@ -105,8 +105,8 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
                 <div className={style.item_title}>{audio.title}</div>
                 <div className={style.item_channel}>{audio.channel.name}</div>
               </div>
-              <ButtonMove type="up" title={t('action.up')} size="l" background="blue" disabled={index === 0} onClick={() => handleMove(index, -1)} />
-              <ButtonMove type="down" title={t('action.down')} size="l" background="blue" disabled={index === editAudios.length - 1} onClick={() => handleMove(index, 1)} />
+              <ButtonMove title={t('action.up')} type="up" size="l" background="blue" disabled={index === 0} onClick={() => handleMove(index, -1)} />
+              <ButtonMove title={t('action.down')} type="down" size="l" background="blue" disabled={index === editAudios.length - 1} onClick={() => handleMove(index, 1)} />
               <ButtonTrash title={t('action.delete')} size="l" background="blue" onClick={() => handleRemove(index)} />
             </li>
           ))}

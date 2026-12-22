@@ -99,9 +99,9 @@ export default function ComicCreate(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="purple" size="s" name={t('manage.button.preview')} onClick={handleModal} />
-      <Button color="green" size="s" name={t('action.create')} loading={loading} onClick={handleForm} />
-      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+      <Button name={t('manage.button.preview')} color="purple" size="s" onClick={handleModal} />
+      <Button name={t('action.create')} color="green" size="s" loading={loading} onClick={handleForm} />
+      <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
 
@@ -112,14 +112,14 @@ export default function ComicCreate(props: Props): React.JSX.Element {
           <ToggleField label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
           <LimitedToggle channelUlid={values.channelUlid} isActive={values.isLimited} onClick={handleLimited} />
           <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" isTime onChange={handlePublishedAt} />
-          <Select label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} full onChange={handleSelect} />
-          <Select label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} full required error={error} onChange={handleSelect} />
-          <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
-          <Textarea label={t('manage.form.content')} name="content" maxHeight="m" required error={error} onChange={handleText} />
-          <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
-          <ImageListEditor label={t('manage.form.pages')} addLabel={t('manage.form.pageAdd')} hint={t('manage.form.pageHint')} thumbnail={thumbnailSrc} items={pages} required error={error} onChange={setPages} />
+          <Select label={t('manage.form.channel')} value={values.channelUlid} name="channelUlid" options={channelOptions} full onChange={handleSelect} />
+          <Select label={t('manage.form.category')} value={values.categoryUlid} name="categoryUlid" error={error} options={categoryOptions} full required onChange={handleSelect} />
+          <Input label={t('manage.form.title')} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
+          <Textarea label={t('manage.form.content')} name="content" error={error} maxHeight="m" required onChange={handleText} />
+          <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required onChange={handleFile} />
+          <ImageListEditor label={t('manage.form.pages')} addLabel={t('manage.form.pageAdd')} hint={t('manage.form.pageHint')} thumbnail={thumbnailSrc} items={pages} error={error} required onChange={setPages} />
           <SaleInput isSale={isSale} price={values.price} currency={seller.currency} isAvailable={seller.isAvailable} isEnabled={seller.isEnabled} onSale={handleSale} onPrice={handlePrice}>
-            <Input label={t('manage.form.freePages')} type="number" name="freePages" value={String(values.freePages)} onChange={handleFreePages} />
+            <Input label={t('manage.form.freePages')} value={String(values.freePages)} type="number" name="freePages" onChange={handleFreePages} />
           </SaleInput>
         </VStack>
       </form>

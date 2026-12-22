@@ -29,16 +29,16 @@ export default function CommentInput(props: Props): React.JSX.Element {
   return (
     <form method="POST" action="" className={style.form}>
       <VStack gap="4">
-        <HStack gap="4" align="start">
+        <HStack align="start" gap="4">
           <AvatarLink src={user.avatar} ulid={user.ulid} title={user.nickname} />
           {user.isActive ? (
-            <TextareaLine name="text" placeholder={t('comment.placeholder')} value={value} onChange={onChange} onSubmit={handleSubmit} />
+            <TextareaLine name="text" value={value} placeholder={t('comment.placeholder')} onChange={onChange} onSubmit={handleSubmit} />
           ) : (
             <TextareaLine name="text" placeholder={t('comment.loginRequired')} disabled />
           )}
         </HStack>
         <HStack justify="end">
-          <Button color="blue" size="s" name={t('comment.submit')} disabled={!value?.trim()} loading={loading} onClick={onClick} />
+          <Button name={t('comment.submit')} color="blue" size="s" disabled={!value?.trim()} loading={loading} onClick={onClick} />
         </HStack>
       </VStack>
     </form>

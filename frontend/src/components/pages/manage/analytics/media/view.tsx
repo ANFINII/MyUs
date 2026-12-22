@@ -52,7 +52,7 @@ export default function AnalyticsMedia(props: Props): React.JSX.Element {
     document.getElementById(`analytics-${key}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const button = <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+  const button = <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
 
   if (!isPlan || !data) {
     return (

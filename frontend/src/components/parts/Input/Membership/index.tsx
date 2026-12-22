@@ -18,7 +18,7 @@ export default function InputMembership(props: Props): React.JSX.Element {
       <label className={style.label}>{label}</label>
       <div className={cx(style.member, isActive && style.active)} onClick={onClick}>
         <span>{price}</span>
-        <Button color="gold" size="s" name={action} />
+        <Button name={action} color="gold" size="s" />
       </div>
     </div>
   )

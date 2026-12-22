@@ -23,7 +23,7 @@ export default function LinkCard(props: Props): React.JSX.Element {
 
   return (
     <div className={style.wrap}>
-      <Link href={href} isNewTab={isExternal} className={cx(style.card, isMessage && style.message, isDisabled && style.disabled, onRemove && style.removable)}>
+      <Link href={href} className={cx(style.card, isMessage && style.message, isDisabled && style.disabled, onRemove && style.removable)} isNewTab={isExternal}>
         {!isMessage && (
           <span className={cx(style.thumb, !thumbnail && style.none, isExternal && style.external)}>
             {thumbnail ? (

@@ -38,7 +38,7 @@ export default function SaleInput(props: Props): React.JSX.Element {
       {!isSellable && <PlanHint text={isAvailable ? t('manage.form.saleSellerHint') : t('manage.form.salePlanHint')} />}
       {isSale && (
         <>
-          <Input label={t('manage.form.price', { currency })} type="number" name="price" value={text} onChange={handlePrice} />
+          <Input label={t('manage.form.price', { currency })} value={text} type="number" name="price" onChange={handlePrice} />
           {onStop && <ToggleField label={t('manage.form.saleStop')} isActive={isStopped} onClick={onStop} />}
           {onStop && <span>{t('manage.form.saleStopHint')}</span>}
           {children}

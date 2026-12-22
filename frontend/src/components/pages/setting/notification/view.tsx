@@ -48,19 +48,19 @@ export default function SettingNotification(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="green" size="s" name={t('action.save')} loading={loading} onClick={handleSubmit} />
-      <Button color="blue" size="s" name={t('setting.button.reset')} onClick={handleReset} />
+      <Button name={t('action.save')} color="green" size="s" loading={loading} onClick={handleSubmit} />
+      <Button name={t('setting.button.reset')} color="blue" size="s" onClick={handleReset} />
     </HStack>
   )
 
   return (
     <Main title={t('setting.notification.title')} type="table" size="l" button={button}>
       <Table>
-        <TableRow isIndent label={t('setting.notification.title')}>
+        <TableRow label={t('setting.notification.title')} isIndent>
           {t('setting.notification.description')}
         </TableRow>
         {notificationKeys.map((key) => (
-          <TableRow key={key} isIndent label={t('setting.notification.item', { name: key.slice(2) })}>
+          <TableRow key={key} label={t('setting.notification.item', { name: key.slice(2) })} isIndent>
             <HStack gap="6">
               <Toggle isActive={values[key]} onClick={() => handleToggle(key)} />
               <span>{t(`setting.notification.itemDescription.${key}`)}</span>

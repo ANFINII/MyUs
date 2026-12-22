@@ -96,8 +96,8 @@ export default function PaymentChange(props: Props): React.JSX.Element {
               plan={plan}
               price={priceMap.get(plan.name)}
               active={activeName === plan.name}
-              onClick={() => setActiveName(plan.name)}
               current={plan.name === currentPlanName}
+              onClick={() => setActiveName(plan.name)}
             />
           ))}
         </div>
@@ -107,13 +107,13 @@ export default function PaymentChange(props: Props): React.JSX.Element {
         </TextLink>
 
         <div className={style.actions}>
-          <Button color="white" name={t('action.cancel')} onClick={handleBack} />
+          <Button name={t('action.cancel')} color="white" onClick={handleBack} />
           {isPaid ? (
-            <Button color="green" name={t('action.save')} disabled={!isChanged} loading={loading} onClick={handleSubmit} />
+            <Button name={t('action.save')} color="green" disabled={!isChanged} loading={loading} onClick={handleSubmit} />
           ) : (
-            <Button color="purple" name={t('action.purchase')} disabled={!isChanged} loading={loading} onClick={handleCheckout} />
+            <Button name={t('action.purchase')} color="purple" disabled={!isChanged} loading={loading} onClick={handleCheckout} />
           )}
-          {isPaid && <Button color="red" name={t('setting.payment.cancel')} onClick={handleCancelModal} />}
+          {isPaid && <Button name={t('setting.payment.cancel')} color="red" onClick={handleCancelModal} />}
         </div>
       </div>
 

@@ -92,8 +92,8 @@ export default function MediaRelationEdit(props: Props): React.JSX.Element {
 
   const input = (
     <HStack gap="2">
-      <Input placeholder={t('media.relation.placeholder')} value={search} onChange={handleInput} className={style.input} />
-      <Button size="s" color="blue" name={t('media.relation.search')} loading={isSearching} onClick={handleSearch} />
+      <Input value={search} placeholder={t('media.relation.placeholder')} className={style.input} onChange={handleInput} />
+      <Button name={t('media.relation.search')} color="blue" size="s" loading={isSearching} onClick={handleSearch} />
     </HStack>
   )
 

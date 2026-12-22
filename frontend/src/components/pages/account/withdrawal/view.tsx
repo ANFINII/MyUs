@@ -28,8 +28,8 @@ export default function Withdrawal(): React.JSX.Element {
           </VStack>
 
           <VStack gap="12" className="mv_40">
-            <Button color="red" size="l" name={t('account.withdrawal.next')} onClick={handleNext} />
-            <Button color="blue" size="l" name={t('sideMenu.home')} onClick={handleBack} />
+            <Button name={t('account.withdrawal.next')} color="red" size="l" onClick={handleNext} />
+            <Button name={t('sideMenu.home')} color="blue" size="l" onClick={handleBack} />
           </VStack>
         </div>
       </article>

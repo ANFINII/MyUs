@@ -153,7 +153,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
             {t('comment.title')}
             <span>{t('comment.count', { count: comments.length })}</span>
           </h3>
-          <Select value={commentSort} aria-label={t('comment.sort')} options={sortOptions} className={style.sort} onChange={handleCommentSort} />
+          <Select value={commentSort} aria-label={t('comment.sort')} className={style.sort} options={sortOptions} onChange={handleCommentSort} />
         </div>
         <CommentInput value={text} loading={loading} onChange={handleComment} onClick={handleMediaComment} />
         {sortComments(comments, commentSort)

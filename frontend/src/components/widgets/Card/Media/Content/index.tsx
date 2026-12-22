@@ -21,7 +21,7 @@ export default function CardMediaContent(props: Props): React.JSX.Element {
   const impressionRef = useImpression(mediaType, ulid)
 
   return (
-    <HStack gap="6" align="start" ref={impressionRef} className={style.content}>
+    <HStack align="start" gap="6" ref={impressionRef} className={style.content}>
       <AvatarLink src={avatar} ulid={owner.ulid} title={name} className={style.avatar} />
       <Link href={href} className={style.main}>
         <CardMediaContentBase media={media} />

@@ -62,8 +62,8 @@ export default function SalesCsv(): React.JSX.Element {
 
   return (
     <div className={style.sales}>
-      <Select value={year} options={yearOptions} size="s" onChange={handleYear} />
-      <Button color="blue" size="s" name={t('manage.salesCsv.download')} loading={isLoading} onClick={handleDownload} />
+      <Select value={year} size="s" options={yearOptions} onChange={handleYear} />
+      <Button name={t('manage.salesCsv.download')} color="blue" size="s" loading={isLoading} onClick={handleDownload} />
     </div>
   )
 }

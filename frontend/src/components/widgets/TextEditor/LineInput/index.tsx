@@ -52,9 +52,9 @@ export default function LineInput(props: Props): React.JSX.Element {
   return (
     <div className={style.popup}>
       <span className={style.unit}>{t('textEditor.linePlace')}</span>
-      <Select value={linePlace} options={linePlaceOptions} size="s" onChange={handleLinePlace} />
+      <Select value={linePlace} size="s" options={linePlaceOptions} onChange={handleLinePlace} />
       <span className={style.unit}>{t('textEditor.lineStyle')}</span>
-      <Select value={lineStyle} options={lineStyleOptions} size="s" onChange={handleLineStyle} />
+      <Select value={lineStyle} size="s" options={lineStyleOptions} onChange={handleLineStyle} />
       <span className={style.unit}>{t('textEditor.lineColor')}</span>
       <ColorMenu value={lineColor} title={t('textEditor.lineColor')} onChange={setLineColor} />
       <Button name={t('textEditor.apply')} color="blue" size="s" onClick={handleSubmit} />

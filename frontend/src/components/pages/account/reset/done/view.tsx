@@ -18,7 +18,7 @@ export default function ResetDone(): React.JSX.Element {
           <h1 className={style.title}>{t('account.reset.confirmTitle')}</h1>
           <p className="fs_14">{t('account.reset.done')}</p>
           <VStack gap="12" className="mv_40">
-            <Button color="blue" size="l" name={t('status.login')} onClick={handleBack} />
+            <Button name={t('status.login')} color="blue" size="l" onClick={handleBack} />
           </VStack>
         </div>
       </article>

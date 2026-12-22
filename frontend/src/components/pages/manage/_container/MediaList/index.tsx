@@ -180,7 +180,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
 
   const button = (
     <ManageHeader ulid={channelUlid} options={channelOptions} onChange={handleChannel}>
-      <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
+      <Button name={t('manage.button.new')} color="green" size="s" onClick={handleCreate} />
     </ManageHeader>
   )
 

@@ -26,7 +26,7 @@ export default function Compare(props: Props): React.JSX.Element {
   const { t } = useTranslation()
 
   return (
-    <Modal open={open} title={title} size="xl" actions={actions} onClose={onClose}>
+    <Modal open={open} onClose={onClose} title={title} actions={actions} size="xl">
       <div className={style.compare}>
         <div className={style.columns}>
           <div className={style.column}>

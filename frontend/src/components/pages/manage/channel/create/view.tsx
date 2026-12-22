@@ -44,8 +44,8 @@ export default function ChannelCreate(): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="green" size="s" name={t('action.create')} loading={loading} onClick={handleForm} />
-      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+      <Button name={t('action.create')} color="green" size="s" loading={loading} onClick={handleForm} />
+      <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
 

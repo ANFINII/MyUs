@@ -96,7 +96,7 @@ export default function CommentItem(props: Props): React.JSX.Element {
   ]
 
   return (
-    <HStack gap="4" align="start">
+    <HStack align="start" gap="4">
       <AvatarLink size={size} src={author.avatar} ulid={author.ulid} title={author.nickname} />
       <VStack gap="4" className="w_full">
         {!isEdit ? <CommentInfo comment={comment} /> : <CommentForm value={commentText} name={t('action.update')} color="green" loading={loading} onChange={handleComment} onSubmit={handleUpdate} onCancel={handleEditToggle} />}

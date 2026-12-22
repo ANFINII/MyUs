@@ -49,7 +49,7 @@ export default function MembershipButton(props: Props): React.JSX.Element {
   if (!data.isMember) {
     return (
       <>
-        <Button color="gold" size="s" name={t(data.isClosed ? 'membership.closed' : 'membership.join')} disabled={isSelf || data.isClosed} onClick={handleModal} />
+        <Button name={t(data.isClosed ? 'membership.closed' : 'membership.join')} color="gold" size="s" disabled={isSelf || data.isClosed} onClick={handleModal} />
         <Modal open={isModal} onClose={handleModal} title={t('membership.join')} size="l">
           <PaywallMembership channelUlid={channelUlid} channelName={channel.name} channelAvatar={channel.avatar} ownerUlid={channel.owner.ulid} />
         </Modal>
@@ -63,8 +63,8 @@ export default function MembershipButton(props: Props): React.JSX.Element {
 
   return (
     <>
-      <Button color="white" size="s" name={t('membership.member')} onClick={handleModal} />
-      <Modal open={isModal} onClose={handleModal} title={t('membership.member')} size="m" actions={actions}>
+      <Button name={t('membership.member')} color="white" size="s" onClick={handleModal} />
+      <Modal open={isModal} onClose={handleModal} title={t('membership.member')} actions={actions} size="m">
         <VStack gap="8">
           {!data.isCanceled && <p>{t('membership.memberNotice', { name: channel.name })}</p>}
           <p>{data.isCanceled ? t('membership.canceledNotice', { periodEnd }) : t('membership.nextPayment', { periodEnd })}</p>

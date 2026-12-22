@@ -47,7 +47,7 @@ export default function VideoPip(): React.JSX.Element {
 
   return (
     <Player>
-      <HlsJsVideo key={pip.ulid} ref={handleMedia} src={pip.src} preload="auto" playsInline crossOrigin="anonymous" className={style.video} onLoadedMetadata={handleLoadedMetadata} onEnded={handleEnded} />
+      <HlsJsVideo src={pip.src} preload="auto" key={pip.ulid} ref={handleMedia} onEnded={handleEnded} onLoadedMetadata={handleLoadedMetadata} className={style.video} crossOrigin="anonymous" playsInline />
     </Player>
   )
 }

@@ -102,11 +102,11 @@ export default function LyricEditor(props: Props): React.JSX.Element {
       open
       onClose={onClose}
       title={t('manage.lyric.open')}
-      size="l"
       actions={[
         { name: t('manage.lyric.apply'), color: 'blue', onClick: handleApply },
         { name: t('action.cancel'), color: 'white', onClick: onClose },
       ]}
+      size="l"
     >
       <div className={style.editor}>
         <p className={style.hint}>{t('manage.lyric.hint')}</p>
@@ -153,7 +153,7 @@ export default function LyricEditor(props: Props): React.JSX.Element {
               </li>
             ))}
           </ol>
-          <Button color="purple" name={t('manage.lyric.record')} className={style.record} onClick={handleRecord} />
+          <Button name={t('manage.lyric.record')} color="purple" className={style.record} onClick={handleRecord} />
         </div>
         <div className={style.preview}>
           <Lyric lyric={lyric} currentTime={currentTime} isExpand={false} className={style.preview_lyric} onSeek={handleSeek} />

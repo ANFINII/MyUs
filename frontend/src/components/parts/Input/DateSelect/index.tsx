@@ -132,10 +132,10 @@ export default function DateSelect(props: Props): React.JSX.Element {
   const renderSelect = ([key, options, unit]: [PartKey, number[], string]) => (
     <div key={key} className={style.select_item}>
       <Select
-        aria-label={key}
         value={String(parts[key])}
-        options={options.map((o) => ({ label: key === 'year' ? String(o) : pad(o), value: String(o), disabled: !isAllowed(parts, key, o, bounds, isTime) }))}
+        aria-label={key}
         className={style.select}
+        options={options.map((o) => ({ label: key === 'year' ? String(o) : pad(o), value: String(o), disabled: !isAllowed(parts, key, o, bounds, isTime) }))}
         onChange={handlePart(key)}
       />
       {unit && <span className={style.unit}>{unit}</span>}
@@ -172,8 +172,8 @@ export default function DateSelect(props: Props): React.JSX.Element {
                 )}
               </div>
               <div className={style.actions}>
-                {onClear && value && <Button color="white" size="s" name={t('input.clear')} onClick={handleClear} />}
-                <Button color="blue" size="s" name={t('input.decide')} disabled={!selected} onClick={handleDecide} />
+                {onClear && value && <Button name={t('input.clear')} color="white" size="s" onClick={handleClear} />}
+                <Button name={t('input.decide')} color="blue" size="s" disabled={!selected} onClick={handleDecide} />
               </div>
             </div>
           </div>

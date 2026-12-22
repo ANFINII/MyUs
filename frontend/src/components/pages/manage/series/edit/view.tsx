@@ -89,8 +89,8 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="green" size="s" name={t('action.save')} loading={loading} disabled={title.trim() === ''} onClick={handleSave} />
-      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+      <Button name={t('action.save')} color="green" size="s" disabled={title.trim() === ''} loading={loading} onClick={handleSave} />
+      <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
 
@@ -104,7 +104,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
           <div className={style.add}>
             <Input label={t('manage.series.candidate')} value={search} placeholder={t('manage.series.search')} className={style.add_select} onChange={handleSearch} />
             <Select value={selected?.ulid ?? ''} options={candidateOptions} full onChange={handleSelect} />
-            <Button color="blue" size="s" name={t('action.add')} disabled={!selected} onClick={handleAdd} />
+            <Button name={t('action.add')} color="blue" size="s" disabled={!selected} onClick={handleAdd} />
           </div>
         </form>
       </section>
@@ -121,8 +121,8 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
                 <div className={style.item_date}>{formatNumericDate(item.publishedAt)}</div>
               </div>
               {!item.isPublished && <Badge label={t('manage.series.private')} color="gray" />}
-              <ButtonMove type="up" title={t('action.up')} size="l" background="blue" disabled={index === 0} onClick={() => handleMove(index, -1)} />
-              <ButtonMove type="down" title={t('action.down')} size="l" background="blue" disabled={index === items.length - 1} onClick={() => handleMove(index, 1)} />
+              <ButtonMove title={t('action.up')} type="up" size="l" background="blue" disabled={index === 0} onClick={() => handleMove(index, -1)} />
+              <ButtonMove title={t('action.down')} type="down" size="l" background="blue" disabled={index === items.length - 1} onClick={() => handleMove(index, 1)} />
               <ButtonTrash title={t('action.delete')} size="l" background="blue" onClick={() => handleRemove(index)} />
             </li>
           ))}

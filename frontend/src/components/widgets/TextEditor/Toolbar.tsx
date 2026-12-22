@@ -260,13 +260,13 @@ export default function Toolbar(props: Props): React.JSX.Element {
       <div className={style.toolbar}>
         {config.heading && (
           <div className={style.group}>
-            <Select value={heading} options={headingOptions} onChange={handleHeading} size="s" />
+            <Select value={heading} size="s" options={headingOptions} onChange={handleHeading} />
           </div>
         )}
 
         {config.align && (
           <div className={style.group}>
-            <Select value={align} options={alignOptions} onChange={handleAlign} size="s" />
+            <Select value={align} size="s" options={alignOptions} onChange={handleAlign} />
           </div>
         )}
 
@@ -294,7 +294,7 @@ export default function Toolbar(props: Props): React.JSX.Element {
             )}
             {config.color && (
               <button type="button" className={btnClass(isColor || isColorInput)} title={t('textEditor.color')} onClick={handleColor}>
-                <IconColor className={style.icon} color={color} />
+                <IconColor color={color} className={style.icon} />
               </button>
             )}
             {config.superscript && (

@@ -67,7 +67,7 @@ export default function ImageInput(props: Props): React.JSX.Element {
       />
       <span className={style.unit}>px</span>
       <span className={style.unit}>{t('textEditor.rounded')}</span>
-      <Select value={rounded} options={roundedOptions} size="s" onChange={handleRounded} />
+      <Select value={rounded} size="s" options={roundedOptions} onChange={handleRounded} />
       <Button name={isEdit ? t('action.update') : t('textEditor.insert')} color="blue" size="s" onClick={handleSubmit} />
       <ButtonClose title={t('action.close')} size="l" className={style.cancel} onClick={onCancel} />
     </div>

@@ -121,8 +121,8 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color={isAll ? 'purple' : 'green'} size="s" name={isAll ? t('manage.advertise.pay') : t('action.create')} loading={loading} onClick={handleForm} />
-      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+      <Button name={isAll ? t('manage.advertise.pay') : t('action.create')} color={isAll ? 'purple' : 'green'} size="s" loading={loading} onClick={handleForm} />
+      <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
 
@@ -132,15 +132,15 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
         <VStack gap="8">
           <TypeSelect type={values.type} weekly={price.weekly} isOneLimit={isOneLimit} onChange={handleType} />
           <ToggleField label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <Input label={t('manage.form.title')} name="title" maxLength={100} required error={error} onChange={handleInput} />
-          <Input label={t('manage.form.url')} name="url" type="url" maxLength={500} required error={error} onChange={handleInput} />
-          <Textarea label={t('manage.form.content')} name="content" required error={error} onChange={handleText} />
-          <InputFile label={t('manage.form.image')} accept="image/*" required error={error} onChange={handleImage} />
+          <Input label={t('manage.form.title')} name="title" error={error} maxLength={100} required onChange={handleInput} />
+          <Input label={t('manage.form.url')} type="url" name="url" error={error} maxLength={500} required onChange={handleInput} />
+          <Textarea label={t('manage.form.content')} name="content" error={error} required onChange={handleText} />
+          <InputFile label={t('manage.form.image')} accept="image/*" error={error} required onChange={handleImage} />
           <InputFile label={t('manage.advertise.video')} accept="video/*" error={isVideoLong ? t('error.adVideoTooLong') : undefined} onChange={handleVideo} />
           {isAll ? (
             <>
               <RegionSelect regions={values.regions} onChange={handleRegions} />
-              <Select label={t('manage.advertise.weeks')} name="weeks" value={String(values.weeks)} options={weekOptions} full onChange={handleWeeks} />
+              <Select label={t('manage.advertise.weeks')} value={String(values.weeks)} name="weeks" options={weekOptions} full onChange={handleWeeks} />
               <PriceSummary
                 weeks={values.weeks}
                 format={format}

@@ -40,7 +40,7 @@ export default function SelectionBar(props: Props): React.JSX.Element {
           </div>
           <div className={style.right}>
             {children}
-            {onDelete && <Button color="red" size="s" name={name} onClick={handleModal} />}
+            {onDelete && <Button name={name} color="red" size="s" onClick={handleModal} />}
           </div>
         </div>
       )}

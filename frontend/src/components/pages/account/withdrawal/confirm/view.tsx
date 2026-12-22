@@ -61,8 +61,8 @@ export default function WithdrawalConfirm(): React.JSX.Element {
           </VStack>
 
           <VStack gap="12" className="mv_40">
-            <Button color="red" size="l" name={t('account.withdrawal.submit')} type="submit" loading={loading} />
-            <Button color="blue" size="l" name={t('status.back')} onClick={handleBack} />
+            <Button name={t('account.withdrawal.submit')} color="red" size="l" type="submit" loading={loading} />
+            <Button name={t('status.back')} color="blue" size="l" onClick={handleBack} />
           </VStack>
         </form>
       </article>

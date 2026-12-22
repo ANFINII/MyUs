@@ -26,42 +26,42 @@ export default function SettingCustom(props: Props): React.JSX.Element {
   const audioBarColorOptions = Object.values(AudioBarColor).map((color) => ({ value: color, label: t(`setting.custom.audioBarColors.${color}`), color: audioBarColorMap[color] }))
   const playerColorOptions = Object.values(PlayerColor).map((color) => ({ value: color, label: t(`setting.custom.playerColors.${color}`), color: playerColorMap[color] }))
   const handleEdit = () => router.push('/setting/custom/edit')
-  const button = <Button color="blue" size="s" name={t('action.edit')} onClick={handleEdit} />
+  const button = <Button name={t('action.edit')} color="blue" size="s" onClick={handleEdit} />
 
   return (
     <Main title={t('setting.custom.title')} type="table" size="l" button={button}>
       <Table>
-        <TableRow isIndent label={t('setting.custom.title')}>
+        <TableRow label={t('setting.custom.title')} isIndent>
           {t('setting.custom.description')}
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.advertise')}>
+        <TableRow label={t('setting.custom.advertise')} isIndent>
           <HStack gap="6">
             <Toggle isActive={userCustom.isAdShown} disable />
             <span>{t('setting.custom.advertiseDescription')}</span>
           </HStack>
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.searchTag')}>
+        <TableRow label={t('setting.custom.searchTag')} isIndent>
           <HStack gap="6">
             <Toggle isActive={userCustom.isSearchTagShown} disable />
             <span>{t('setting.custom.searchTagDescription')}</span>
           </HStack>
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.historyRecord')}>
+        <TableRow label={t('setting.custom.historyRecord')} isIndent>
           <HStack gap="6">
             <Toggle isActive={userCustom.isHistorySaved} disable />
             <span>{t('setting.custom.historyRecordDescription')}</span>
           </HStack>
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.barColor')}>
+        <TableRow label={t('setting.custom.barColor')} isIndent>
           <ColorSelect options={barColorOptions} value={userCustom.barColor} disable className={style.color_select} />
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.audioBarColor')}>
+        <TableRow label={t('setting.custom.audioBarColor')} isIndent>
           <ColorSelect options={audioBarColorOptions} value={userCustom.audioBarColor} disable className={style.color_select} />
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.playerColor')}>
+        <TableRow label={t('setting.custom.playerColor')} isIndent>
           <ColorSelect options={playerColorOptions} value={userCustom.playerColor} disable className={style.color_select} />
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.ai')}>
+        <TableRow label={t('setting.custom.ai')} isIndent>
           {userCustom.ais.length > 0
             ? userCustom.ais.map((ai) => `${ai.provider}・${t('setting.custom.aiSuffix', { suffix: ai.keySuffix })}`).join(' / ')
             : t('setting.custom.aiNotConnected')}

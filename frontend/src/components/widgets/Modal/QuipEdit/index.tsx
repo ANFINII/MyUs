@@ -61,7 +61,7 @@ export default function QuipEditModal(props: Props): React.JSX.Element {
       ]}
     >
       <VStack gap="2">
-        <QuipEditor key={String(open)} label={t('quip.content')} placeholder={t('quip.placeholder')} value={text} onChange={setText} />
+        <QuipEditor key={String(open)} label={t('quip.content')} value={text} placeholder={t('quip.placeholder')} onChange={setText} />
         <span className={cx(style.count, isOver && style.over)}>
           {textLength} / {QUIP_TEXT_MAX}
         </span>

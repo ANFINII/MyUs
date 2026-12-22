@@ -85,7 +85,7 @@ export default function MiniPlayer(): React.JSX.Element {
       <MiniPlayerButton className={style.prev} onClick={prev}>
         <IconChevron size="16" type="left" />
       </MiniPlayerButton>
-      <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} autoPlay isVolumeInline audioRef={audioRef} repeat={repeat} onEnded={next} onRepeat={toggleRepeat} className={style.player} />
+      <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} autoPlay isVolumeInline repeat={repeat} audioRef={audioRef} className={style.player} onEnded={next} onRepeat={toggleRepeat} />
       <MiniPlayerButton className={style.next} onClick={next}>
         <IconChevron size="16" type="right" />
       </MiniPlayerButton>

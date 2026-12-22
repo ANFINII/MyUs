@@ -13,7 +13,7 @@ export default function AiBlockView(props: NodeViewProps): React.JSX.Element {
         <span data-ai-label="">{node.attrs.label}</span>
         <span data-ai-model="">{node.attrs.model}</span>
         <span data-ai-provider="">{node.attrs.provider}</span>
-        <ButtonClose size="s" title={t('action.delete')} onClick={deleteNode} />
+        <ButtonClose title={t('action.delete')} size="s" onClick={deleteNode} />
       </div>
       <NodeViewContent data-ai-content="" />
     </NodeViewWrapper>

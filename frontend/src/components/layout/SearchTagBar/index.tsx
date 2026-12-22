@@ -50,7 +50,7 @@ export default function SearchTagBar(): React.JSX.Element {
     <nav className={styles.searchtag}>
       <HStack justify="between">
         <HStack gap="4">
-          <ButtonSquare color="emerald" name={t('searchTag.tag')} onClick={handleModal} />
+          <ButtonSquare name={t('searchTag.tag')} color="emerald" onClick={handleModal} />
           <div ref={scrollRef} className={styles.tags}>
             <HStack gap="4">
               {visibleTags.map((tag) => (

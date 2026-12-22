@@ -51,7 +51,7 @@ export default function ShareButton(props: Props): React.JSX.Element {
 
   return (
     <div ref={triggerRef} className={style.share}>
-      <Button name={t('share.button')} size="s" icon={<IconShare size="1em" />} onClick={handleMenu} />
+      <Button name={t('share.button')} size="s" onClick={handleMenu} icon={<IconShare size="1em" />} />
       <div className={style.share_list}>
         <ActionList open={isMenu} onClose={handleMenu} size="m" triggerRef={triggerRef} items={actionItems} />
       </div>

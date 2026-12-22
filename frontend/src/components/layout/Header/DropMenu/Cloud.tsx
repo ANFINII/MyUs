@@ -35,13 +35,13 @@ export default function DropMenuCloud(props: Props): React.JSX.Element {
   return (
     <nav className={cx(style.drop_menu, open && style.active)}>
       <ul>
-        <NavItem label={t('cloudMenu.manage')} icon={<IconGrid size="1.5em" />} className={style.item} onClick={() => handleManage()} />
-        <NavItem label={t('cloudMenu.upload', { media: 'Video' })} icon={<IconVideo size="1.5em" />} className={style.item} onClick={() => handleRouter('video')} />
-        <NavItem label={t('cloudMenu.upload', { media: 'Audio' })} icon={<IconAudio size="1.5em" />} className={style.item} onClick={() => handleRouter('audio')} />
-        <NavItem label={t('cloudMenu.upload', { media: 'Blog' })} icon={<IconBlog size="1.5em" />} className={style.item} onClick={() => handleRouter('blog')} />
-        <NavItem label={t('cloudMenu.upload', { media: 'Comic' })} icon={<IconComic size="1.5em" />} className={style.item} onClick={() => handleRouter('comic')} />
-        <NavItem label={t('cloudMenu.upload', { media: 'Picture' })} icon={<IconPicture size="1.5em" />} className={style.item} onClick={() => handleRouter('picture')} />
-        <NavItem label={t('cloudMenu.upload', { media: 'Chat' })} icon={<IconChat size="1.5em" />} className={style.item} onClick={() => handleRouter('chat')} />
+        <NavItem className={style.item} label={t('cloudMenu.manage')} icon={<IconGrid size="1.5em" />} onClick={() => handleManage()} />
+        <NavItem className={style.item} label={t('cloudMenu.upload', { media: 'Video' })} icon={<IconVideo size="1.5em" />} onClick={() => handleRouter('video')} />
+        <NavItem className={style.item} label={t('cloudMenu.upload', { media: 'Audio' })} icon={<IconAudio size="1.5em" />} onClick={() => handleRouter('audio')} />
+        <NavItem className={style.item} label={t('cloudMenu.upload', { media: 'Blog' })} icon={<IconBlog size="1.5em" />} onClick={() => handleRouter('blog')} />
+        <NavItem className={style.item} label={t('cloudMenu.upload', { media: 'Comic' })} icon={<IconComic size="1.5em" />} onClick={() => handleRouter('comic')} />
+        <NavItem className={style.item} label={t('cloudMenu.upload', { media: 'Picture' })} icon={<IconPicture size="1.5em" />} onClick={() => handleRouter('picture')} />
+        <NavItem className={style.item} label={t('cloudMenu.upload', { media: 'Chat' })} icon={<IconChat size="1.5em" />} onClick={() => handleRouter('chat')} />
       </ul>
     </nav>
   )

@@ -69,45 +69,45 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="green" size="s" name={t('action.save')} loading={loading} onClick={handleSubmit} />
-      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+      <Button name={t('action.save')} color="green" size="s" loading={loading} onClick={handleSubmit} />
+      <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
 
   return (
     <Main title={t('setting.custom.title')} type="table" size="l" button={button}>
       <Table>
-        <TableRow isIndent label={t('setting.custom.title')}>
+        <TableRow label={t('setting.custom.title')} isIndent>
           {t('setting.custom.description')}
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.advertise')}>
+        <TableRow label={t('setting.custom.advertise')} isIndent>
           <HStack gap="6">
             {isAdHideable ? <Toggle isActive={values.isAdShown} onClick={handleAdShown} /> : <Toggle isActive={values.isAdShown} disable />}
             <span>{t('setting.custom.advertiseDescription')}</span>
           </HStack>
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.searchTag')}>
+        <TableRow label={t('setting.custom.searchTag')} isIndent>
           <HStack gap="6">
             <Toggle isActive={values.isSearchTagShown} onClick={handleSearchTagShown} />
             <span>{t('setting.custom.searchTagDescription')}</span>
           </HStack>
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.historyRecord')}>
+        <TableRow label={t('setting.custom.historyRecord')} isIndent>
           <HStack gap="6">
             <Toggle isActive={values.isHistorySaved} onClick={handleHistorySaved} />
             <span>{t('setting.custom.historyRecordDescription')}</span>
           </HStack>
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.barColor')}>
+        <TableRow label={t('setting.custom.barColor')} isIndent>
           <ColorSelect options={barColorOptions} value={values.barColor} className={style.color_select} onChange={handleBarColor} />
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.audioBarColor')}>
+        <TableRow label={t('setting.custom.audioBarColor')} isIndent>
           <ColorSelect options={audioBarColorOptions} value={values.audioBarColor} className={style.color_select} onChange={handleAudioBarColor} />
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.playerColor')}>
+        <TableRow label={t('setting.custom.playerColor')} isIndent>
           <ColorSelect options={playerColorOptions} value={values.playerColor} className={style.color_select} onChange={handlePlayerColor} />
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.ai')}>
+        <TableRow label={t('setting.custom.ai')} isIndent>
           <div className={style.ai}>
             {Object.values(AiProvider).map((provider) => (
               <AiItem

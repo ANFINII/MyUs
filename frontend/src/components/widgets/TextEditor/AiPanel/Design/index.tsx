@@ -100,7 +100,7 @@ export default function Design(props: Props): React.JSX.Element {
           ))}
         </div>
       </div>
-      <Button size="s" color="purple" name={t('textEditor.ai.design')} disabled={kinds.length === 0} className={style.open} onClick={handleOpen} />
+      <Button name={t('textEditor.ai.design')} color="purple" size="s" className={style.open} disabled={kinds.length === 0} onClick={handleOpen} />
       <Compare
         open={isModal}
         title={t('textEditor.ai.designTitle')}

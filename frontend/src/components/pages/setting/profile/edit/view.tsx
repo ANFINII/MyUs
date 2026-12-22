@@ -89,8 +89,8 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="green" size="s" name={t('action.save')} loading={loading} onClick={handlSubmit} />
-      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+      <Button name={t('action.save')} color="green" size="s" loading={loading} onClick={handlSubmit} />
+      <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
 
@@ -105,50 +105,50 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
           <AvatarInput src={avatarUrl} onChange={handleAvatar} />
         </TableRow>
         <TableRow label={t('setting.profile.email')}>
-          <Input name="email" value={values.email} maxLength={120} required error={error} onChange={handleInput} />
+          <Input value={values.email} name="email" error={error} maxLength={120} required onChange={handleInput} />
         </TableRow>
         <TableRow label={t('setting.profile.username')}>
-          <Input name="username" value={values.username} maxLength={20} placeholder={t('setting.profile.usernamePlaceholder')} required error={error} onChange={handleInput} />
+          <Input value={values.username} name="username" placeholder={t('setting.profile.usernamePlaceholder')} error={error} maxLength={20} required onChange={handleInput} />
         </TableRow>
         <TableRow label={t('setting.profile.nickname')}>
-          <Input name="nickname" value={values.nickname} maxLength={60} required error={error} onChange={handleInput} />
+          <Input value={values.nickname} name="nickname" error={error} maxLength={60} required onChange={handleInput} />
         </TableRow>
         <TableRow label={t('setting.profile.name')}>
           <HStack gap="1" full>
-            <Input name="lastName" value={values.lastName} placeholder={t('setting.profile.lastName')} maxLength={30} required error={error} onChange={handleInput} />
-            <Input name="firstName" value={values.firstName} placeholder={t('setting.profile.firstName')} maxLength={30} required error={error} onChange={handleInput} />
+            <Input value={values.lastName} name="lastName" placeholder={t('setting.profile.lastName')} error={error} maxLength={30} required onChange={handleInput} />
+            <Input value={values.firstName} name="firstName" placeholder={t('setting.profile.firstName')} error={error} maxLength={30} required onChange={handleInput} />
           </HStack>
         </TableRow>
         <TableRow label={t('setting.profile.birthday')}>
           <DateSelect value={birthdayDate(values.year, values.month, values.day)} mode="past" onChange={handleBirthday} />
         </TableRow>
-        <TableRow isIndent label={t('setting.profile.age')}>
+        <TableRow label={t('setting.profile.age')} isIndent>
           {t('setting.profile.ageValue', { count: getAge(values.year, values.month, values.day) })}
         </TableRow>
         <TableRow label={t('setting.profile.gender')}>
           <HStack gap="6" className="pl_4">
             {Object.entries(GenderType).map(([key, value]) => (
-              <Radio key={key} name="gender" label={t(`gender.${value}`)} value={value} checked={value === values.gender} onChange={handleInput} />
+              <Radio key={key} label={t(`gender.${value}`)} name="gender" value={value} checked={value === values.gender} onChange={handleInput} />
             ))}
           </HStack>
         </TableRow>
         <TableRow label={t('setting.profile.phone')}>
-          <Input type="tel" name="phone" value={values.phone} maxLength={15} onChange={handleInput} />
+          <Input value={values.phone} type="tel" name="phone" maxLength={15} onChange={handleInput} />
         </TableRow>
         <TableRow label={t('setting.profile.country')}>
-          <Select name="country" value={values.country} options={countryOptions} full onChange={handleSelect} />
+          <Select value={values.country} name="country" options={countryOptions} full onChange={handleSelect} />
         </TableRow>
         <TableRow label={t('setting.profile.postalCode')}>
           <div className="d_flex">
-            <Input type="tel" name="postalCode" value={values.postalCode} maxLength={8} className="mr_2" onChange={handleInput} />
+            <Input value={values.postalCode} type="tel" name="postalCode" className="mr_2" maxLength={8} onChange={handleInput} />
             <Button name={t('setting.profile.autoAddress')} onClick={handleAutoAddress} />
           </div>
         </TableRow>
         <TableRow label={t('setting.profile.address')}>
           <HStack gap="1" full>
-            <Select name="prefecture" value={values.prefecture} options={prefectureOptions} full placeholder={t('input.prefecture')} onChange={handleSelect} />
-            <Input name="city" value={values.city} placeholder={t('setting.profile.city')} maxLength={255} onChange={handleInput} />
-            <Input name="street" value={values.street} placeholder={t('setting.profile.street')} maxLength={255} onChange={handleInput} />
+            <Select value={values.prefecture} name="prefecture" placeholder={t('input.prefecture')} options={prefectureOptions} full onChange={handleSelect} />
+            <Input value={values.city} name="city" placeholder={t('setting.profile.city')} maxLength={255} onChange={handleInput} />
+            <Input value={values.street} name="street" placeholder={t('setting.profile.street')} maxLength={255} onChange={handleInput} />
           </HStack>
         </TableRow>
       </Table>

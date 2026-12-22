@@ -33,7 +33,7 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
         <ExImage src={image} width="312" height="176" className={style.thumbnail} />
         <Label label={isAll ? t('advertise.globalLabel') : t('advertise.channelLabel')} color={isAll ? 'orange' : 'green'} className={style.label} />
       </div>
-      <HStack gap="6" align="start" className={style.content}>
+      <HStack align="start" gap="6" className={style.content}>
         {author && <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} className={style.avatar} />}
         <a href={href} target="_blank" rel="noopener noreferrer" className={style.main} onClick={handleView}>
           <div className={style.info}>

@@ -75,7 +75,7 @@ export default function QuipMediaModal(props: Props): React.JSX.Element {
             </ul>
             {isMore && (
               <div className={style.more}>
-                <Button color="white" size="s" name={t('quip.more')} loading={loading} onClick={onMore} />
+                <Button name={t('quip.more')} color="white" size="s" loading={loading} onClick={onMore} />
               </div>
             )}
           </>

@@ -140,10 +140,10 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      {isPending && <Button color="purple" size="s" name={t('manage.advertise.payShort')} loading={loading} onClick={handlePay} />}
-      {refund && <Button color="red" size="s" name={t('manage.advertise.cancel')} loading={loading} onClick={handleModal} />}
-      <Button color="green" size="s" name={t('action.save')} loading={loading} onClick={handleForm} />
-      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+      {isPending && <Button name={t('manage.advertise.payShort')} color="purple" size="s" loading={loading} onClick={handlePay} />}
+      {refund && <Button name={t('manage.advertise.cancel')} color="red" size="s" loading={loading} onClick={handleModal} />}
+      <Button name={t('action.save')} color="green" size="s" loading={loading} onClick={handleForm} />
+      <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
 
@@ -153,9 +153,9 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
         <VStack gap="8">
           <TypeSelect type={type} />
           <ToggleField label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <Input label={t('manage.form.title')} name="title" maxLength={100} value={values.title} required error={error} onChange={handleInput} />
-          <Input label={t('manage.form.url')} name="url" type="url" maxLength={500} value={values.url} required error={error} onChange={handleInput} />
-          <Textarea label={t('manage.form.content')} name="content" value={values.content} required error={error} onChange={handleText} />
+          <Input label={t('manage.form.title')} value={values.title} name="title" error={error} maxLength={100} required onChange={handleInput} />
+          <Input label={t('manage.form.url')} value={values.url} type="url" name="url" error={error} maxLength={500} required onChange={handleInput} />
+          <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} required onChange={handleText} />
           <InputFile label={t('manage.form.image')} accept="image/*" onChange={handleImage} />
           <InputFile label={t('manage.advertise.video')} accept="video/*" error={isVideoLong ? t('error.adVideoTooLong') : undefined} onChange={handleVideo} />
           {isAll ? (

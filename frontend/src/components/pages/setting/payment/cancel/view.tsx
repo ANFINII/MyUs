@@ -15,7 +15,7 @@ export default function PaymentCancel(): React.JSX.Element {
       <div className={style.result}>
         <h1 className={style.title}>{t('setting.payment.checkoutCancelHeading')}</h1>
         <p className={style.message}>{t('setting.payment.checkoutCancelMessage')}</p>
-        <Button color="blue" name={t('setting.payment.backToPlans')} onClick={handleBack} />
+        <Button name={t('setting.payment.backToPlans')} color="blue" onClick={handleBack} />
       </div>
     </Main>
   )
