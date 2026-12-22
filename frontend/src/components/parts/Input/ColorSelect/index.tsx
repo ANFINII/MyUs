@@ -12,11 +12,9 @@ const ITEM_HEIGHT = 40
 const LIST_PADDING = 18
 const LIST_MAX_HEIGHT = 300
 const LIST_GAP = 4
-const FOOTER_HEIGHT = 32
 
 interface Position {
-  top?: number
-  bottom?: number
+  top: number
   left: number
   width: number
   maxHeight: number
@@ -42,12 +40,8 @@ export default function ColorSelect<T extends string>(props: Props<T>): React.JS
     if (position) return setPosition(null)
     const rect = e.currentTarget.getBoundingClientRect()
     const height = Math.min(options.length * ITEM_HEIGHT + LIST_PADDING, LIST_MAX_HEIGHT)
-    const below = window.innerHeight - rect.bottom - FOOTER_HEIGHT - LIST_GAP
-    const above = rect.top - LIST_GAP
-    const isAbove = height > below && above > below
-    const maxHeight = Math.min(isAbove ? above : below, LIST_MAX_HEIGHT)
-    const place = isAbove ? { bottom: window.innerHeight - rect.top + LIST_GAP } : { top: rect.bottom + LIST_GAP }
-    setPosition({ ...place, left: rect.left, width: rect.width, maxHeight })
+    const below = window.innerHeight - rect.bottom - LIST_GAP
+    setPosition({ top: rect.bottom + LIST_GAP, left: rect.left, width: rect.width, maxHeight: Math.min(height, below) })
   }
 
   const handleSelect = (next: T) => () => {
