@@ -1,0 +1,13 @@
+We could not take the monthly payment for {{ name }}.
+Please check your card expiry date and balance, and update your payment method.
+If you leave it, your subscription may stop.
+
+> Update payment method
+{{ action_url }}
+
+If you have already updated it, please delete this email.
+
+--
+MyUs
+https://myus.media
+This is a send-only address. For questions, contact support@myus.media.

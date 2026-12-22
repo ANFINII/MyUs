@@ -514,6 +514,56 @@ def notify_price_change_data(subscription: SubscriptionData) -> Result[bool, Fat
 
 
 @Result.shield_exception()
+def notify_payment_failed_data(provider: PaymentProvider, user_ulid: str, external_id: str) -> Result[bool, FatalError]:
+    user_ret = get_user_data(ulid=user_ulid)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    if user is None:
+        log.error("not found", external_id=external_id, user_ulid=user_ulid)
+        return Result.ok(False)
+
+    repo = injector.get(SubscriptionInterface)
+    ids_ret = repo.get_ids(SubscriptionFilterOption(provider=provider.value, external_id=external_id), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    if len(objs) == 0:
+        log.error("not found", external_id=external_id)
+        return Result.ok(False)
+
+    product_ret = get_price_product_data(objs[0].price_id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None:
+        log.error("not found", external_id=external_id)
+        return Result.ok(False)
+
+    name_ret = get_product_name_data(product)
+    if name_ret.is_err:
+        return Result.err(name_ret.err_value)
+
+    name, _ = name_ret.ok_value
+    locale = country_locale(user.profile.country)
+    context = {"name": name, "action_url": f"{create_frontend_url(locale)}/setting/payment"}
+    if not send_template_mail(f"registration/email/{mail_locale(locale).value}/failed", context, user.user.email):
+        log.error("payment failed notice not sent", external_id=external_id)
+        return Result.ok(False)
+
+    log.info("payment failed notice sent", external_id=external_id)
+    return Result.ok(True)
+
+
+@Result.shield_exception()
 def apply_price_change_data(subscription: SubscriptionData) -> Result[bool, FatalError]:
     product_ret = get_price_product_data(subscription.price_id)
     if product_ret.is_err:

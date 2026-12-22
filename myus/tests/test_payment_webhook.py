@@ -5,6 +5,7 @@ from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from io import StringIO
+from django.core import mail
 from django.core.management import call_command
 from django.db import connection
 from myus.db.models.channel import Channel
@@ -410,13 +411,27 @@ def test_late_failed_does_not_overwrite_captured(make_user: Callable[[str], User
     send_subscription(WebhookEventType.SUBSCRIPTION_CREATED, user, "sub_1", SubscriptionStatus.ACTIVE, "evt_1")
 
     assert send(WebhookEventType.PAYMENT_SUCCEEDED, "pi_1", "evt_2", paid(user))
-    assert send(WebhookEventType.PAYMENT_FAILED, "pi_1", "evt_3", PaymentFailedContentData())
+    assert send(WebhookEventType.PAYMENT_FAILED, "pi_1", "evt_3", PaymentFailedContentData(user_ulid="", subscription_external_id="", attempt_count=2))
     assert transaction_status("pi_1") == PaymentStatus.CAPTURED
 
     assert send(WebhookEventType.REFUND_ISSUED, "pi_1", "evt_4", RefundContentData(balances=[balance("txn_r1", -1100, 0)]))
     assert send(WebhookEventType.PAYMENT_SUCCEEDED, "pi_1", "evt_5", paid(user))
     assert transaction_status("pi_1") == PaymentStatus.REFUNDED
     assert ledger(LedgerEntryType.SALE) == [("txn_1", 1100, 100)]
+
+
+@pytest.mark.django_db
+def test_failed_mail_only_for_first_attempt(make_user: Callable[[str], User]) -> None:
+    user = make_user("alice")
+    send_subscription(WebhookEventType.SUBSCRIPTION_CREATED, user, "sub_1", SubscriptionStatus.ACTIVE, "evt_1")
+
+    assert send(WebhookEventType.PAYMENT_FAILED, "pi_1", "evt_2", PaymentFailedContentData(user_ulid=user.ulid, subscription_external_id="sub_1", attempt_count=2))
+    assert len(mail.outbox) == 0
+
+    assert send(WebhookEventType.PAYMENT_FAILED, "pi_2", "evt_3", PaymentFailedContentData(user_ulid=user.ulid, subscription_external_id="sub_1", attempt_count=1))
+    assert len(mail.outbox) == 1
+    assert mail.outbox[0].to == [user.email]
+    assert "お支払いに失敗しました" in mail.outbox[0].subject or "payment failed" in mail.outbox[0].subject
 
 
 def record_all(user: User) -> None:

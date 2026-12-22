@@ -22,7 +22,7 @@ from myus.utils.functions.payment import included_tax
 from ..common import TAX_RATE
 from ..ledger.convert import save_recorded_ledger_data, save_linked_ledger_data, save_ledger_projection_data, delete_ledger_projection_data
 from ..payout.convert import save_provider_payout_data, save_payout_projection_data, delete_payout_projection_data
-from ..subscription.convert import save_provider_subscription_data, save_subscription_projection_data, delete_subscription_projection_data
+from ..subscription.convert import notify_payment_failed_data, save_provider_subscription_data, save_subscription_projection_data, delete_subscription_projection_data
 from ..transaction.convert import save_captured_transaction_data, save_refunded_transaction_data, save_transaction_projection_data, delete_transaction_projection_data
 from ...product.convert import find_price, get_price_product_data, get_purchase_expires_at_data, product_code, purchase_price
 from ...user.core import get_user_data
@@ -73,8 +73,13 @@ def apply_payment_event(event: PaymentEventData) -> Result[None, CommandError]:
             return Result.ok(None)
         case PaymentPaidContentData() as paid:
             ret = save_payment_data(event, paid)
-        case PaymentFailedContentData():
+        case PaymentFailedContentData() as failed:
             log.info("payment failed", external_id=event.external_id)
+            if failed.attempt_count == 1 and len(failed.user_ulid) > 0 and len(failed.subscription_external_id) > 0:
+                notify_ret = notify_payment_failed_data(event.provider, failed.user_ulid, failed.subscription_external_id)
+                if notify_ret.is_err:
+                    log.error("payment failed notice error", external_id=event.external_id, error=str(notify_ret.err_value))
+
             return Result.ok(None)
         case RefundContentData() as refund:
             ret = record_refund(event, refund)
