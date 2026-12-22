@@ -46,6 +46,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const handleBack = () => router.push('/setting/custom')
   const handleAdShown = () => setValues((prev) => ({ ...prev, isAdShown: !prev.isAdShown }))
   const handleHistorySaved = () => setValues((prev) => ({ ...prev, isHistorySaved: !prev.isHistorySaved }))
+  const handleSearchTagShown = () => setValues((prev) => ({ ...prev, isSearchTagShown: !prev.isSearchTagShown }))
   const handleBarColor = (barColor: BarColor) => setValues((prev) => ({ ...prev, barColor }))
   const handleAudioBarColor = (audioBarColor: BarColor) => setValues((prev) => ({ ...prev, audioBarColor }))
   const handlePlayerColor = (playerColor: PlayerColor) => setValues((prev) => ({ ...prev, playerColor }))
@@ -88,6 +89,12 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
           <HStack gap="6">
             <Toggle isActive={values.isHistorySaved} onClick={handleHistorySaved} />
             <span>{t('setting.custom.historyRecordDescription')}</span>
+          </HStack>
+        </TableRow>
+        <TableRow isIndent label={t('setting.custom.searchTag')}>
+          <HStack gap="6">
+            <Toggle isActive={values.isSearchTagShown} onClick={handleSearchTagShown} />
+            <span>{t('setting.custom.searchTagDescription')}</span>
           </HStack>
         </TableRow>
         <TableRow isIndent label={t('setting.custom.barColor')}>

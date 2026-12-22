@@ -8,6 +8,7 @@ export interface UserOut {
   audioBarColor: BarColor
   playerColor: PlayerColor
   aiProvider?: AiProvider
+  isSearchTagShown: boolean
   isActive: boolean
   isStaff: boolean
   isVideoAdOff: boolean

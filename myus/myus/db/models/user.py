@@ -113,6 +113,7 @@ class UserCustom(models.Model):
     ai_provider      = models.CharField(max_length=20, choices=AI_PROVIDER_CHOICES, blank=True, default="")
     is_ad_shown      = models.BooleanField()
     is_history_saved = models.BooleanField(default=True)
+    is_search_tag_shown = models.BooleanField(default=True)
 
     class Meta:
         db_table = "user_custom"

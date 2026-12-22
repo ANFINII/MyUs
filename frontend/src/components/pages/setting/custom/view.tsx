@@ -45,6 +45,12 @@ export default function SettingCustom(props: Props): React.JSX.Element {
             <span>{t('setting.custom.historyRecordDescription')}</span>
           </HStack>
         </TableRow>
+        <TableRow isIndent label={t('setting.custom.searchTag')}>
+          <HStack gap="6">
+            <Toggle isActive={userCustom.isSearchTagShown} disable />
+            <span>{t('setting.custom.searchTagDescription')}</span>
+          </HStack>
+        </TableRow>
         <TableRow isIndent label={t('setting.custom.barColor')}>
           <ColorSelect options={barColorOptions} value={userCustom.barColor} disable className={style.color_select} />
         </TableRow>

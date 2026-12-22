@@ -67,6 +67,7 @@ class UserCustomIn(BaseModel):
     ai_provider: AiProvider | None
     is_ad_shown: bool
     is_history_saved: bool
+    is_search_tag_shown: bool
 
 
 class UserCustomAiIn(BaseModel):
@@ -91,6 +92,7 @@ class UserCustomOut(BaseModel):
     ai_provider: AiProvider | None
     is_ad_shown: bool
     is_history_saved: bool
+    is_search_tag_shown: bool
     ais: list[UserCustomAiOut]
 
 

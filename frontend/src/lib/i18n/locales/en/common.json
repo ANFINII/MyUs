@@ -932,6 +932,8 @@
       "advertiseDescription": "When on, site-wide ads are shown",
       "historyRecord": "Record watch history",
       "historyRecordDescription": "When on, the works you view are saved to your watch history",
+      "searchTag": "Show search tags",
+      "searchTagDescription": "When on, your search tags are shown below the header",
       "barColor": "Video progress bar color",
       "audioBarColor": "Audio progress bar color",
       "playerColor": "Audio player color",
