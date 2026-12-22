@@ -8,7 +8,6 @@ import { ComicCreateIn } from 'api/schema/media'
 import { CategoryOut } from 'api/schema/media/metadata/category'
 import { PaymentSellerOut } from 'api/schema/payment'
 import { FetchError } from 'utils/constants/enum'
-import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour } from 'utils/functions/datetime'
 import { previewUrl } from 'utils/functions/file'
 import { paidPagesError } from 'utils/functions/price'
@@ -19,17 +18,13 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
-import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
-import Select from 'components/parts/Input/Select'
-import Textarea from 'components/parts/Input/Textarea'
-import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import ImageListEditor from 'components/widgets/ImageListEditor'
-import LimitedToggle from 'components/widgets/LimitedToggle'
 import ComicModal from 'components/widgets/Modal/Comic'
 import SaleInput from 'components/widgets/SaleInput'
+import ManageMediaForm, { MediaFormValues } from '../../_container/MediaForm'
 
 interface Props {
   channels: ChannelOut[]
@@ -53,17 +48,10 @@ export default function ComicCreate(props: Props): React.JSX.Element {
   const [pages, setPages] = useState<ImageItem[]>([])
   const [values, setValues] = useState<ComicCreateIn>({ channelUlid, categoryUlid: '', title: '', content: '', price: 0, freePages: 0, isLimited: false, isPublished: true, publishedAt: datetimeHour() })
 
-  const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
-
   const handleBack = () => router.push('/manage/comic')
   const handleModal = () => setIsModal(!isModal)
-  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
-  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
-  const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handleChannel = (channelUlid: string) => setValues({ ...values, channelUlid })
+  const handleFields = (fields: Partial<MediaFormValues>) => setValues({ ...values, ...fields })
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleFreePages = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, freePages: Number(e.target.value) })
 
@@ -109,13 +97,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
     <Main title="Comic" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
-          <ToggleField label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <LimitedToggle channelUlid={values.channelUlid} isActive={values.isLimited} onClick={handleLimited} />
-          <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" isTime onChange={handlePublishedAt} />
-          <Select label={t('manage.form.channel')} value={values.channelUlid} name="channelUlid" options={channelOptions} full onChange={handleSelect} />
-          <Select label={t('manage.form.category')} value={values.categoryUlid} name="categoryUlid" error={error} options={categoryOptions} full required onChange={handleSelect} />
-          <Input label={t('manage.form.title')} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
-          <Textarea label={t('manage.form.content')} name="content" error={error} maxHeight="m" required onChange={handleText} />
+          <ManageMediaForm channels={channels} categories={categories} channelUlid={values.channelUlid} values={values} error={error} onChannel={handleChannel} onChange={handleFields} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required onChange={handleFile} />
           <ImageListEditor label={t('manage.form.pages')} addLabel={t('manage.form.pageAdd')} hint={t('manage.form.pageHint')} thumbnail={thumbnailSrc} items={pages} error={error} required onChange={setPages} />
           <SaleInput isSale={isSale} price={values.price} currency={seller.currency} isAvailable={seller.isAvailable} isEnabled={seller.isEnabled} onSale={handleSale} onPrice={handlePrice}>

@@ -1,4 +1,4 @@
-import { useState, ChangeEvent } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { postVideo } from 'api/internal/media/create'
@@ -6,7 +6,6 @@ import { ChannelOut } from 'api/schema/channel'
 import { VideoCreateIn } from 'api/schema/media'
 import { CategoryOut } from 'api/schema/media/metadata/category'
 import { FetchError } from 'utils/constants/enum'
-import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -16,16 +15,12 @@ import { useUser } from 'components/hooks/useUser'
 import { useVideoUpload } from 'components/hooks/useVideoUpload'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import Input from 'components/parts/Input'
-import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
-import Select from 'components/parts/Input/Select'
-import Textarea from 'components/parts/Input/Textarea'
 import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
-import LimitedToggle from 'components/widgets/LimitedToggle'
 import PlanHint from 'components/widgets/PlanHint'
+import ManageMediaForm, { MediaFormValues } from '../../_container/MediaForm'
 
 interface Props {
   channels: ChannelOut[]
@@ -47,17 +42,10 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const [video, setVideo] = useState<File>()
   const [values, setValues] = useState<VideoCreateIn>({ channelUlid, categoryUlid: '', title: '', content: '', videoUpload: '', isAdShown: true, isLimited: false, isPublished: true, publishedAt: datetimeHour() })
 
-  const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
-
   const handleBack = () => router.push('/manage/video')
   const handleAdShown = () => setValues({ ...values, isAdShown: !values.isAdShown })
-  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
-  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
-  const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handleChannel = (channelUlid: string) => setValues({ ...values, channelUlid })
+  const handleFields = (fields: Partial<MediaFormValues>) => setValues({ ...values, ...fields })
   const handleFile = (file: File) => setValues({ ...values, thumbnail: file })
   const handleMovie = (file: File) => setVideo(file)
 
@@ -90,13 +78,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
     <Main title="Video" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
-          <ToggleField label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <LimitedToggle channelUlid={values.channelUlid} isActive={values.isLimited} onClick={handleLimited} />
-          <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" isTime onChange={handlePublishedAt} />
-          <Select label={t('manage.form.channel')} value={values.channelUlid} name="channelUlid" options={channelOptions} full onChange={handleSelect} />
-          <Select label={t('manage.form.category')} value={values.categoryUlid} name="categoryUlid" error={error} options={categoryOptions} full required onChange={handleSelect} />
-          <Input label={t('manage.form.title')} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
-          <Textarea label={t('manage.form.content')} name="content" error={error} maxHeight="m" required onChange={handleText} />
+          <ManageMediaForm channels={channels} categories={categories} channelUlid={values.channelUlid} values={values} error={error} onChannel={handleChannel} onChange={handleFields} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required onChange={handleFile} />
           <InputFile label={t('manage.form.video')} accept="video/*" error={error} required onChange={handleMovie} />
           <ToggleField label={t('manage.form.advertise')} isActive={values.isAdShown || !user.isVideoAdOff} disable={!user.isVideoAdOff} onClick={user.isVideoAdOff ? handleAdShown : undefined} />
