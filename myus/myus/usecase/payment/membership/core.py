@@ -9,6 +9,7 @@ from myus.domain.product.validation import validate_membership_open
 from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PriceCreateFailedData, RedirectUrlsData
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption
+from myus.domain.payment.subscription.validation import is_subscription_canceled
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidationError, InputError, WriteError
@@ -73,7 +74,7 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[PaymentMemb
     if subscription is None:
         return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), description=product.description, member_count=member_count, banner=banner, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
 
-    is_canceled = subscription.canceled_at != datetime.min.replace(tzinfo=timezone.utc)
+    is_canceled = is_subscription_canceled(subscription)
     return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), description=product.description, member_count=member_count, banner=banner, is_closed=is_closed, is_member=True, is_canceled=is_canceled, period_ends_at=subscription.period_ends_at))
 
 
@@ -105,7 +106,6 @@ def get_membership_joins(user_id: int) -> Result[list[PaymentMembershipJoinDTO],
 
     channels = channels_ret.ok_value
     channel_map = {c.id: c for c in channels}
-    not_canceled_at = datetime.min.replace(tzinfo=timezone.utc)
     joins: list[PaymentMembershipJoinDTO] = []
     for subscription in subscriptions:
         product = next((p for p in products if find_price(p, subscription.price_id) is not None), None)
@@ -115,7 +115,7 @@ def get_membership_joins(user_id: int) -> Result[list[PaymentMembershipJoinDTO],
             log.error("not found", subscription_id=subscription.id)
             continue
 
-        joins.append(PaymentMembershipJoinDTO(channel=channel, price=MoneyData(amount=price.amount, currency=price.currency), started_at=subscription.started_at, period_ends_at=subscription.period_ends_at, is_canceled=subscription.canceled_at != not_canceled_at))
+        joins.append(PaymentMembershipJoinDTO(channel=channel, price=MoneyData(amount=price.amount, currency=price.currency), started_at=subscription.started_at, period_ends_at=subscription.period_ends_at, is_canceled=is_subscription_canceled(subscription)))
 
     return Result.ok(joins)
 
@@ -137,10 +137,9 @@ def get_membership_members(user_id: int) -> Result[list[PaymentMembershipMemberD
 
     subscriptions = subscriptions_ret.ok_value
     now = datetime.now(timezone.utc)
-    not_canceled_at = datetime.min.replace(tzinfo=timezone.utc)
     members: list[PaymentMembershipMemberDTO] = []
     for subscription in subscriptions:
-        is_canceled = subscription.canceled_at != not_canceled_at
+        is_canceled = is_subscription_canceled(subscription)
         ended_at = min(now, subscription.period_ends_at) if is_canceled else now
         months = (ended_at.year - subscription.started_at.year) * 12 + ended_at.month - subscription.started_at.month + 1
         members.append(PaymentMembershipMemberDTO(started_at=subscription.started_at, months=months, is_canceled=is_canceled))
@@ -368,7 +367,7 @@ def cancel_membership(user_id: int, channel_ulid: str) -> Result[CancelResult, F
         return Result.err(subscription_ret.err_value)
 
     subscription = subscription_ret.ok_value
-    if subscription is None or subscription.canceled_at != datetime.min.replace(tzinfo=timezone.utc):
+    if subscription is None or is_subscription_canceled(subscription):
         return Result.err(NotFoundError("error.membershipNotFound"))
 
     cancel_ret = cancel_subscription_data(user_id, subscription)

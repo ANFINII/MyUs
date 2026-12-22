@@ -32,7 +32,7 @@ from ..like.convert import is_media_liked_data
 from ..notification.convert import create_notification_data, delete_notification_data
 from ..payment.membership.convert import get_channel_member_data
 from ..payment.seller.convert import get_seller_currency_data
-from ..payment.subscription.convert import get_high_price_data
+from ..payment.subscription.convert import get_plan_data
 from ..user.dto import MediaUserDTO
 
 
@@ -180,12 +180,12 @@ def check_high_price_data(user_id: int, product_type: ProductType, price: int) -
     if price <= standard_price_max(product_type):
         return Result.ok(None)
 
-    high_price_ret = get_high_price_data(user_id)
-    if high_price_ret.is_err:
-        return Result.err(high_price_ret.err_value)
+    plan_ret = get_plan_data(user_id)
+    if plan_ret.is_err:
+        return Result.err(plan_ret.err_value)
 
-    is_high_price = high_price_ret.ok_value
-    if not is_high_price:
+    plan = plan_ret.ok_value
+    if plan is None or not plan.is_high_price:
         log.info("plan required", user_id=user_id, price=price)
         return Result.err(ForbiddenError("error.highPricePlanRequired"))
 

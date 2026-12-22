@@ -4,10 +4,11 @@ from myus.domain.payment.plan import get_plan, PLANS
 from myus.domain.payment.provider.data import CancelResult, CancelSuccessData, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PaymentMethodSessionResult, PlanChangeFailedData, PlanChangeResult, PlanChangeSuccessData, PriceCreateFailedData, RedirectUrlsData, RevokeResult, RevokeSuccessData
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
+from myus.domain.payment.subscription.validation import is_subscription_active, is_subscription_canceled
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import CommandError, FatalError, FindError, NotFoundError, Result, ValidationError, InputError
-from myus.utils.enum.payment import ProductType, SubscriptionStatus, PaymentType
+from myus.utils.enum.payment import ProductType, PaymentType
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.map import price_create_checkout_error, price_create_plan_change_error
 from myus.utils.functions.transaction import atomic_result
@@ -51,7 +52,7 @@ def create_checkout(user_id: int, plan_name: str, locale: Locale) -> Result[Chec
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    if any(s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) for s in objs):
+    if any(is_subscription_active(s) for s in objs):
         log.warning("already subscribed", user_id=user_id, plan=plan_name)
         return Result.err(ValidationError("error.subscribed"))
 
@@ -111,7 +112,7 @@ def get_subscription(user_id: int) -> Result[SubscriptionData | None, FatalError
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    current_subscriptions = [s for s in objs if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE)]
+    current_subscriptions = [s for s in objs if is_subscription_active(s)]
     if len(current_subscriptions) == 0:
         return Result.ok(None)
 
@@ -162,7 +163,7 @@ def revoke_cancellation(user_id: int) -> Result[RevokeResult, InputError]:
     if obj is None:
         return Result.err(NotFoundError("error.subscriptionNotFound"))
 
-    if obj.canceled_at == datetime.min.replace(tzinfo=timezone.utc):
+    if not is_subscription_canceled(obj):
         return Result.err(ValidationError("error.cancelNotScheduled"))
 
     customer_repo = injector.get(PaymentCustomerInterface)

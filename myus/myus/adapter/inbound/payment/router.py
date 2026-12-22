@@ -3,6 +3,7 @@ from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
 from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData, CheckoutCreatedData, CheckoutFailedData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PlanChangeFailedData, PlanChangeSuccessData, RefundFailedData, RefundSuccessData, RevokeFailedData, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardFailedData, WebhookVerifiedData, WebhookVerifyFailedData
+from myus.domain.payment.subscription.validation import is_subscription_canceled
 from myus.usecase.advertise.core import get_ad_price
 from myus.usecase.payment.advertise.core import create_ad_checkout, cancel_ad
 from myus.usecase.payment.event.core import verify_webhook, receive_payment_event
@@ -99,7 +100,7 @@ class PaymentAPI:
         if subscription is None:
             return 200, PaymentSubscriptionOut(is_canceled=False, is_past_due=False, period_ends_at=datetime.min.replace(tzinfo=timezone.utc))
 
-        is_canceled = subscription.canceled_at != datetime.min.replace(tzinfo=timezone.utc)
+        is_canceled = is_subscription_canceled(subscription)
         is_past_due = subscription.status == SubscriptionStatus.PAST_DUE
         return 200, PaymentSubscriptionOut(is_canceled=is_canceled, is_past_due=is_past_due, period_ends_at=subscription.period_ends_at)
 
