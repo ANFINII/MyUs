@@ -1,0 +1,10 @@
+{{ name }} の解約を受け付けました。
+期間の終わりまで、今のプランを使えます。
+使える期間は、{{ ends }} までです。
+
+▼ 契約を確認する
+{{ action_url }}
+
+心当たりがない場合は、support@myus.media までお知らせください。
+
+{% include "registration/email/ja/signature.txt" %}

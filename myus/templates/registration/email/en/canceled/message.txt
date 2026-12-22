@@ -1,0 +1,10 @@
+We received your cancellation of {{ name }}.
+You can use your current plan until the end of the period.
+Available until: {{ ends }}
+
+> View subscription
+{{ action_url }}
+
+If you do not recognize this, please contact support@myus.media.
+
+{% include "registration/email/en/signature.txt" %}

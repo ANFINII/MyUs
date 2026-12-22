@@ -1,0 +1,9 @@
+{% extends "registration/email/en/base.html" %}
+{% block title %}Your cancellation was received{% endblock %}
+{% block preheader %}We received your cancellation of {{ name }}.{% endblock %}
+{% block heading %}Your cancellation was received{% endblock %}
+{% block lead %}We received your cancellation of {{ name }}. You can use your current plan until the end of the period.{% endblock %}
+{% block button %}View subscription{% endblock %}
+{% block limit_label %}Available until{% endblock %}
+{% block limit %}{{ ends }}{% endblock %}
+{% block ignore %}If you do not recognize this, please contact support@myus.media.{% endblock %}

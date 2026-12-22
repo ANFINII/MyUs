@@ -1,0 +1,9 @@
+{% extends "registration/email/en/base.html" %}
+{% block title %}You joined the membership{% endblock %}
+{% block preheader %}You joined the membership of {{ name }}.{% endblock %}
+{% block heading %}You joined the membership{% endblock %}
+{% block lead %}You joined the membership of {{ name }}. The monthly price is {{ price }}, and it renews automatically every month.{% endblock %}
+{% block button %}View channel{% endblock %}
+{% block limit_label %}Next renewal{% endblock %}
+{% block limit %}{{ renews }}{% endblock %}
+{% block ignore %}If you do not recognize this, please contact support@myus.media.{% endblock %}

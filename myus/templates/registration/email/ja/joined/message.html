@@ -1,0 +1,9 @@
+{% extends "registration/email/ja/base.html" %}
+{% block title %}メンバーシップに入りました{% endblock %}
+{% block preheader %}{{ name }} のメンバーシップに入りました。{% endblock %}
+{% block heading %}メンバーシップに入りました{% endblock %}
+{% block lead %}{{ name }} のメンバーシップに入りました。月額は {{ price }} で、毎月自動で更新されます。{% endblock %}
+{% block button %}チャンネルを見る{% endblock %}
+{% block limit_label %}次の更新日{% endblock %}
+{% block limit %}{{ renews }}{% endblock %}
+{% block ignore %}心当たりがない場合は、support@myus.media までお知らせください。{% endblock %}

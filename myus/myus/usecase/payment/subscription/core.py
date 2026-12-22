@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
 from myus.domain.payment.plan import get_plan, PLANS
-from myus.domain.payment.provider.data import CancelResult, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PaymentMethodSessionResult, PlanChangeFailedData, PlanChangeResult, PlanChangeSuccessData, PriceCreateFailedData, RedirectUrlsData, RevokeResult, RevokeSuccessData
+from myus.domain.payment.provider.data import CancelResult, CancelSuccessData, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PaymentMethodSessionResult, PlanChangeFailedData, PlanChangeResult, PlanChangeSuccessData, PriceCreateFailedData, RedirectUrlsData, RevokeResult, RevokeSuccessData
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.injectors.container import injector
@@ -14,7 +14,7 @@ from myus.utils.functions.transaction import atomic_result
 from myus.domain.payment.data import MoneyData
 from myus.utils.enum.i18n import Currency, Locale
 from myus.utils.functions.common import create_frontend_url
-from .convert import apply_price_change_data, get_live_subscriptions_data, get_active_subscription_data, notify_price_change_data, cancel_subscription_data, save_provider_subscription_data, save_subscription_projection_data
+from .convert import apply_price_change_data, get_live_subscriptions_data, get_active_subscription_data, notify_price_change_data, cancel_subscription_data, notify_canceled_data, save_provider_subscription_data, save_subscription_projection_data
 from .dto import PaymentPlanDTO
 from ..common import get_payment_repository, CHECKOUT_PROVIDER
 from ...product.convert import get_plan_product_data, get_plan_products_data, get_price_external_id_data
@@ -130,7 +130,7 @@ def get_plan_prices() -> Result[list[PaymentPlanDTO], FatalError]:
 
 
 @Result.shield_exception()
-def cancel_subscription(user_id: int) -> Result[CancelResult, FindError]:
+def cancel_subscription(user_id: int, is_notified: bool = True) -> Result[CancelResult, FindError]:
     obj_ret = get_active_subscription_data(user_id)
     if obj_ret.is_err:
         return Result.err(obj_ret.err_value)
@@ -144,6 +144,11 @@ def cancel_subscription(user_id: int) -> Result[CancelResult, FindError]:
         return Result.err(cancel_ret.err_value)
 
     cancellation = cancel_ret.ok_value
+    if is_notified and isinstance(cancellation, CancelSuccessData):
+        notify_ret = notify_canceled_data(user_id, obj, cancellation.period_ends_at)
+        if notify_ret.is_err:
+            log.error("canceled notice error", user_id=user_id, error=str(notify_ret.err_value))
+
     return Result.ok(cancellation)
 
 

@@ -1,0 +1,10 @@
+You joined the membership of {{ name }}.
+The monthly price is {{ price }}, and it renews automatically every month.
+Next renewal: {{ renews }}
+
+> View channel
+{{ action_url }}
+
+If you do not recognize this, please contact support@myus.media.
+
+{% include "registration/email/en/signature.txt" %}

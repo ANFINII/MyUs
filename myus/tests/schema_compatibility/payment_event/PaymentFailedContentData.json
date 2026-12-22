@@ -1,5 +1,21 @@
 {
-  "properties": {},
+  "properties": {
+    "attempt_count": {
+      "default": 0,
+      "title": "Attempt Count",
+      "type": "integer"
+    },
+    "subscription_external_id": {
+      "default": "",
+      "title": "Subscription External Id",
+      "type": "string"
+    },
+    "user_ulid": {
+      "default": "",
+      "title": "User Ulid",
+      "type": "string"
+    }
+  },
   "title": "PaymentFailedContentData",
   "type": "object"
 }

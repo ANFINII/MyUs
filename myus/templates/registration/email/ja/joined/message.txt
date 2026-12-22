@@ -1,0 +1,10 @@
+{{ name }} のメンバーシップに入りました。
+月額は {{ price }} で、毎月自動で更新されます。
+次の更新日は、{{ renews }} です。
+
+▼ チャンネルを見る
+{{ action_url }}
+
+心当たりがない場合は、support@myus.media までお知らせください。
+
+{% include "registration/email/ja/signature.txt" %}

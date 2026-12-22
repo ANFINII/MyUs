@@ -479,7 +479,7 @@ def withdraw_user(user_id: int, password: str) -> Result[str, FatalError]:
     if not check_password(password, user_data.user.password):
         return Result.ok("error.passwordWrong")
 
-    cancel_ret = cancel_subscription(user_id)
+    cancel_ret = cancel_subscription(user_id, is_notified=False)
     if cancel_ret.is_err:
         match cancel_ret.err_value:
             case NotFoundError():
