@@ -17,7 +17,7 @@ from myus.utils.enum.user import PlanName, BarColor, PlayerColor
 from myus.utils.functions.auth import add_failure, clear_failures, get_failure_count
 from myus.utils.functions.common import create_frontend_url
 from myus.utils.functions.mail import send_template_mail
-from myus.utils.functions.map import mail_locale
+from myus.utils.functions.map import country_locale, mail_locale
 from myus.utils.functions.token import access_token, decode_token, is_revoked, password_reset_token, refresh_token, revoke, signup_token
 from myus.utils.functions.transaction import atomic_result
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_password, has_username, has_weak_password
@@ -512,5 +512,10 @@ def withdraw_user(user_id: int, password: str) -> Result[str, FatalError]:
     save_ret = repo.bulk_save([new_data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
+
+    locale = country_locale(user_data.profile.country)
+    mail = mail_locale(locale).value
+    if not send_template_mail(f"registration/email/{mail}/withdrawn", {}, user_data.user.email):
+        log.error("withdraw notice not sent", user_id=user_id)
 
     return Result.ok("")
