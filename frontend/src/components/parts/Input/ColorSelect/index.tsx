@@ -40,8 +40,7 @@ export default function ColorSelect<T extends string>(props: Props<T>): React.JS
     if (position) return setPosition(null)
     const rect = e.currentTarget.getBoundingClientRect()
     const height = Math.min(options.length * ITEM_HEIGHT + LIST_PADDING, LIST_MAX_HEIGHT)
-    const miniPlayer = parseFloat(getComputedStyle(e.currentTarget).getPropertyValue('--mini-player-height')) || 0
-    const below = window.innerHeight - rect.bottom - LIST_GAP - miniPlayer
+    const below = window.innerHeight - rect.bottom - LIST_GAP
     setPosition({ top: rect.bottom + LIST_GAP, left: rect.left, width: rect.width, maxHeight: Math.min(height, below) - ITEM_HEIGHT })
   }
 
