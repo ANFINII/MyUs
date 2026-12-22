@@ -116,7 +116,7 @@ export const paymentPurchaseQuery = () => queryOptions({ queryKey: queryKeys.pay
 export const paymentSellerPurchaseQuery = () =>
   queryOptions({ queryKey: queryKeys.paymentSellerPurchase, queryFn: () => toQuery(getPaymentSellerPurchases()), refetchOnMount: false })
 export const paymentMembershipQuery = (channelUlid: string) =>
-  queryOptions({ queryKey: queryKeys.paymentMembership(channelUlid), queryFn: () => toQuery(getPaymentMembership(channelUlid)), refetchOnMount: false })
+  queryOptions({ queryKey: queryKeys.paymentMembership(channelUlid), queryFn: () => toQuery(getPaymentMembership(channelUlid)) })
 export const paymentMembershipJoinQuery = () =>
   queryOptions({ queryKey: queryKeys.paymentMembershipJoin, queryFn: () => toQuery(getPaymentMembershipJoins()), refetchOnMount: false })
 export const paymentAdPriceQuery = (params: AdvertisePriceIn) =>
