@@ -23,7 +23,7 @@ class Command(BaseCommand):
             else:
                 video_count = video_ret.ok_value
                 if video_count > 0:
-                    log.info("encoded", media_type="video", count=video_count)
+                    log.info("processed", media_type="video", count=video_count)
 
             audio_count = 0
             audio_ret = encode_audios(options["limit"])
@@ -32,7 +32,7 @@ class Command(BaseCommand):
             else:
                 audio_count = audio_ret.ok_value
                 if audio_count > 0:
-                    log.info("encoded", media_type="audio", count=audio_count)
+                    log.info("processed", media_type="audio", count=audio_count)
 
             upgrade_count = 0
             if video_count == 0:
