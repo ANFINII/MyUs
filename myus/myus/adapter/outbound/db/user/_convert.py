@@ -71,8 +71,8 @@ def user_custom_data(user_custom: UserCustom, user_ais: list[UserAi]) -> UserCus
         player_color=PlayerColor(user_custom.player_color),
         ai_provider=AiProvider(user_custom.ai_provider) if user_custom.ai_provider else None,
         is_ad_shown=user_custom.is_ad_shown,
-        is_history_saved=user_custom.is_history_saved,
         is_search_tag_shown=user_custom.is_search_tag_shown,
+        is_history_saved=user_custom.is_history_saved,
         ais=[user_custom_ai_data(ai) for ai in user_ais],
     )
 
@@ -162,8 +162,8 @@ def marshal_user_custom_data(user: User, data: UserAllData) -> UserCustom:
         player_color=custom.player_color,
         ai_provider=custom.ai_provider.value if custom.ai_provider else "",
         is_ad_shown=custom.is_ad_shown,
-        is_history_saved=custom.is_history_saved,
         is_search_tag_shown=custom.is_search_tag_shown,
+        is_history_saved=custom.is_history_saved,
     )
 
 

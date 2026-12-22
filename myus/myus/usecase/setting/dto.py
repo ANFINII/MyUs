@@ -36,8 +36,8 @@ class UserCustomDTO:
     player_color: PlayerColor
     ai_provider: AiProvider | None
     is_ad_shown: bool
-    is_history_saved: bool
     is_search_tag_shown: bool
+    is_history_saved: bool
 
 
 @dataclass(frozen=True, slots=True)

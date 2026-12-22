@@ -263,8 +263,8 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             player_color=PlayerColor.DEFAULT,
             ai_provider=None,
             is_ad_shown=False,
-            is_history_saved=True,
             is_search_tag_shown=True,
+            is_history_saved=True,
             ais=[],
         ),
         notification=UserNotificationData(

@@ -62,8 +62,8 @@ export interface UserCustomIn {
   playerColor: PlayerColor
   aiProvider?: AiProvider
   isAdShown: boolean
-  isHistorySaved: boolean
   isSearchTagShown: boolean
+  isHistorySaved: boolean
 }
 
 export interface UserCustomAiIn {
@@ -87,8 +87,8 @@ export interface UserCustomOut {
   playerColor: PlayerColor
   aiProvider?: AiProvider
   isAdShown: boolean
-  isHistorySaved: boolean
   isSearchTagShown: boolean
+  isHistorySaved: boolean
   ais: UserCustomAiOut[]
 }
 
