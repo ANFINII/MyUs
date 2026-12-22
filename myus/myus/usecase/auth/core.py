@@ -262,7 +262,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             audio_bar_color=BarColor.DEFAULT,
             player_color=PlayerColor.DEFAULT,
             ai_provider=None,
-            is_ad_shown=False,
+            is_ad_shown=True,
             is_search_tag_shown=True,
             is_history_saved=True,
             ais=[],

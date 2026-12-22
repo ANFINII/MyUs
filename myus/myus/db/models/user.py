@@ -111,7 +111,7 @@ class UserCustom(models.Model):
     audio_bar_color     = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
     player_color        = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
     ai_provider         = models.CharField(max_length=20, choices=AI_PROVIDER_CHOICES, blank=True, default="")
-    is_ad_shown         = models.BooleanField()
+    is_ad_shown         = models.BooleanField(default=True)
     is_search_tag_shown = models.BooleanField(default=True)
     is_history_saved    = models.BooleanField(default=True)
 
