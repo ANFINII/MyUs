@@ -13,4 +13,3 @@ class SubscriptionData:
     started_at: datetime
     period_ends_at: datetime
     canceled_at: datetime
-    last_event_at: datetime

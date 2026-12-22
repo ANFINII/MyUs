@@ -221,7 +221,6 @@ def save_transaction_data(state: TransactionState) -> Result[None, FatalError]:
         currency=detail.currency,
         tax_rate=TAX_RATE,
         paid_at=detail.paid_at,
-        last_event_at=state.last_occurred_at,
     )
     repo = injector.get(TransactionInterface)
     save_ret = repo.bulk_save([data])

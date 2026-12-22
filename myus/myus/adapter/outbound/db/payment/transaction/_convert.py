@@ -17,7 +17,6 @@ def convert_data(obj: PaymentTransaction) -> TransactionData:
         currency=Currency(obj.currency),
         tax_rate=obj.tax_rate,
         paid_at=obj.paid_at,
-        last_event_at=obj.last_event_at,
     )
 
 
@@ -34,5 +33,4 @@ def marshal_data(data: TransactionData) -> PaymentTransaction:
         currency=data.currency,
         tax_rate=data.tax_rate,
         paid_at=data.paid_at,
-        last_event_at=data.last_event_at,
     )

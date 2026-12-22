@@ -145,6 +145,11 @@ flowchart LR
 - 投影を追記と別に作りたくなったら、`es_outbox` を読む worker を作る。通知は「どの集約に新しいイベントがあるか」だけに使い、イベントはイベントストアから取り直す
 - 動かしたまま作り直したくなったら、query model と進捗に世代 `generation` を持たせ、新しい世代を並行して作ってから切り替える
 
+### Phase 7・8 の残り
+
+- 広告の掲載の開始は、worker が `Advertise` に直接書いている。広告主のキャンセルでも状態が変わるので、投影にするか、今のまま worker の書き込みにするかを決める。投影にするなら、取引の確定のイベントに広告の ulid を持たせる
+- `apply_payment_event` は、worker が `PaymentEvent` を各集約に振り分ける入口として残す。置き場は `usecase/receiver/` に移すか、今の `usecase/payment/event/` のままにするかを決める
+
 ---
 
 ### リスクと対策

@@ -214,7 +214,6 @@ def test_older_subscription_event_is_not_applied(make_user: Callable[[str], User
 
     subscription = Subscription.objects.get(external_id="sub_1")
     assert subscription.status == SubscriptionStatus.ACTIVE
-    assert subscription.last_event_at == datetime(2026, 11, 2, tzinfo=timezone.utc)
     assert PaymentEvent.objects.count() == 2
 
 

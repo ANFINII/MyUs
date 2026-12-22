@@ -13,7 +13,6 @@ def convert_data(obj: Subscription) -> SubscriptionData:
         started_at=obj.started_at,
         period_ends_at=obj.period_ends_at,
         canceled_at=obj.canceled_at,
-        last_event_at=obj.last_event_at,
     )
 
 
@@ -27,5 +26,4 @@ def marshal_data(data: SubscriptionData) -> Subscription:
         started_at=data.started_at,
         period_ends_at=data.period_ends_at,
         canceled_at=data.canceled_at,
-        last_event_at=data.last_event_at,
     )

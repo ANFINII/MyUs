@@ -376,7 +376,6 @@ def save_subscription_data(state: SubscriptionState) -> Result[None, FatalError]
         started_at=detail.started_at,
         period_ends_at=detail.period_ends_at,
         canceled_at=detail.canceled_at,
-        last_event_at=state.last_occurred_at,
     )
     obj_ret = repo.bulk_save([obj])
     if obj_ret.is_err:
