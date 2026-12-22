@@ -5,7 +5,7 @@ import { getPictureUrl } from 'api/internal/media/common'
 import { PictureDetailsOut } from 'api/schema/media'
 import { FetchError, MediaPath } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
-import { downloadUrl } from 'utils/functions/file'
+import { downloadUrls } from 'utils/functions/file'
 import { isMemberLocked } from 'utils/functions/media/common'
 import { pictureImageLabel } from 'utils/functions/media/picture'
 import { useLoading } from 'components/hooks/useLoading'
@@ -18,8 +18,6 @@ import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import Paywall from 'components/widgets/Paywall'
 import style from './Detail.module.scss'
-
-const DOWNLOAD_INTERVAL_MS = 500
 
 interface Props {
   data: PictureDetailsOut
@@ -52,7 +50,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
       handleToast(errorMessage(ret.error, FetchError.Get), true)
       return
     }
-    ret.value.urls.forEach((url, i) => setTimeout(() => downloadUrl(url), i * DOWNLOAD_INTERVAL_MS))
+    downloadUrls(ret.value.urls)
   }
 
   return (

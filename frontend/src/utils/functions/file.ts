@@ -9,6 +9,12 @@ export const downloadUrl = (url: string): void => {
   link.click()
 }
 
+const DOWNLOAD_INTERVAL_MS = 500
+
+export const downloadUrls = (urls: string[]): void => {
+  urls.forEach((url, i) => setTimeout(() => downloadUrl(url), i * DOWNLOAD_INTERVAL_MS))
+}
+
 export const downloadCsv = (filename: string, rows: string[][]): void => {
   const text = rows.map((row) => row.map((cell) => `"${cell.replaceAll('"', '""')}"`).join(',')).join('\r\n')
   const url = URL.createObjectURL(new Blob(['\uFEFF' + text], { type: 'text/csv' }))

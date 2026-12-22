@@ -1,16 +1,24 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { errorMessage } from 'lib/error'
+import { getHires, getPictureUrl } from 'api/internal/media/common'
 import { ChannelOut } from 'api/schema/channel'
 import { PaymentMembershipJoinOut, PaymentPurchaseOut, PaymentSellerPurchaseOut } from 'api/schema/payment'
+import { FetchError, MediaType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { toDate } from 'utils/functions/datetime'
+import { downloadUrls } from 'utils/functions/file'
 import { formatPrice, SaleWorkItem, saleWorkItems } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
+import { useRouter } from 'components/hooks/useRouter'
+import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Badge from 'components/parts/Badge'
+import ButtonCircle from 'components/parts/Button/Circle'
 import ButtonLink from 'components/parts/Button/Link'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
+import IconDownload from 'components/parts/Icon/Download'
 import Tabs from 'components/parts/Tabs'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
@@ -34,7 +42,9 @@ interface Props {
 export default function ManagePurchase(props: Props): React.JSX.Element {
   const { purchases, sales, joins, channels, isSale } = props
 
+  const router = useRouter()
   const { t, i18n } = useTranslation()
+  const { handleToast } = useToast()
   const { formatDatetime, formatNumericDate } = useDatetime()
   const [tab, setTab] = useState<TabKey>('purchase')
   const [channel, setChannel] = useState<string>('')
@@ -47,6 +57,24 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
 
   const channelOptions = [{ label: t('manage.analytics.all'), value: '' }, ...channels.map((c) => ({ label: c.name, value: c.ulid }))]
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannel(e.target.value)
+
+  const handleDownload = async (p: PaymentPurchaseOut) => {
+    if (p.mediaType === MediaType.Audio) {
+      const ret = await getHires(p.ulid)
+      if (ret.isErr()) {
+        handleToast(errorMessage(ret.error, FetchError.Get), true)
+        return
+      }
+      router.push(ret.value.url)
+      return
+    }
+    const ret = await getPictureUrl(p.ulid)
+    if (ret.isErr()) {
+      handleToast(errorMessage(ret.error, FetchError.Get), true)
+      return
+    }
+    downloadUrls(ret.value.urls)
+  }
 
   const mediaColumns = <T extends Media>(): Column<T>[] => [
     { key: 'thumbnail', header: t('manage.table.thumbnail'), className: table.thumbnail, cell: (p) => <ExImage src={p.thumbnail} width="96" height="54" /> },
@@ -103,6 +131,19 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       sortValue: (p) => (p.expiresAt ? toDate(p.expiresAt).getTime() : 0),
       className: table.datetime,
       cell: (p) => (p.expiresAt ? formatDatetime(p.expiresAt) : '-'),
+    },
+    {
+      key: 'download',
+      header: t('manage.table.download'),
+      align: 'center',
+      className: table.narrow,
+      cellClass: table.detail,
+      cell: (p) =>
+        p.mediaType === MediaType.Audio || p.mediaType === MediaType.Picture ? (
+          <ButtonCircle title={t('action.download')} icon={<IconDownload size="20" />} background="row_gray" className={style.download} onClick={() => handleDownload(p)} />
+        ) : (
+          '-'
+        ),
     },
     detailColumn<PaymentPurchaseOut>(),
   ]
