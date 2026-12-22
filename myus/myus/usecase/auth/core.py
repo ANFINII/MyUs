@@ -136,12 +136,16 @@ def signup_send_email(email: str, locale: Locale) -> Result[str, FatalError]:
         return Result.err(ret.err_value)
 
     user_ids = ret.ok_value
+    mail = mail_locale(locale).value
     if len(user_ids) > 0:
-        return Result.ok("error.emailTaken")
+        url = f"{create_frontend_url(locale)}/account/login"
+        if not send_template_mail(f"registration/email/{mail}/registered", {"action_url": url}, email):
+            return Result.ok("error.mailSendFailed")
+
+        return Result.ok("")
 
     token = signup_token(email)
     url = f"{create_frontend_url(locale)}/account/signup?token={token}"
-    mail = mail_locale(locale).value
     if not send_template_mail(f"registration/email/{mail}/account", {"action_url": url}, email):
         return Result.ok("error.mailSendFailed")
 

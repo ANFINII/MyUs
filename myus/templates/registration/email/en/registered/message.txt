@@ -1,0 +1,13 @@
+We received a sign-up request, but this email address is already registered.
+Log in from the URL below.
+If you have forgotten your password, you can reset it from the login page.
+
+> Log in
+{{ action_url }}
+
+If you did not sign up, you can safely delete this email.
+
+--
+MyUs
+https://myus.media
+This is a send-only address. For questions, contact support@myus.media.
