@@ -6,6 +6,7 @@ from django.contrib.auth.models import Group
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db.models import Count, QuerySet
+from django.forms import ModelForm
 from django.http import HttpRequest
 from .models import Notification, AccessLog, Comment, Message, Quip, Follow, Advertise, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Hashtag, Category, NgWord, Video, Audio, Blog, Comic, Picture, Chat
 
@@ -125,10 +126,15 @@ class UserAdmin(ImportExportModelAdmin):
     readonly_fields = ("joined_at",)
     inlines = [UserProfileInline, UserMypageInline, UserCustomInline, UserNotificationInline, SearchTagInline]
 
+    def save_model(self, request: HttpRequest, obj: User, form: ModelForm, change: bool) -> None:
+        if obj.banned_at is not None:
+            obj.is_active = False
+        super().save_model(request, obj, form, change)
+
     # 詳細画面
     fieldsets = [
         ("アカウント情報", {"fields": ("avatar", "email", "username", "nickname")}),
-        ("権限情報", {"fields": ("is_active", "is_staff", "joined_at")}),
+        ("権限情報", {"fields": ("is_active", "is_staff", "joined_at", "banned_at")}),
     ]
 
 

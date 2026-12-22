@@ -95,12 +95,20 @@ def login_user(username: str, password: str) -> Result[int | None, ValidateError
         add_failure(username)
         return Result.ok(None)
 
-    user_ret = get_active_user_data(user_id)
-    if user_ret.is_err:
-        return Result.err(user_ret.err_value)
+    users_ret = repo.bulk_get([user_id])
+    if users_ret.is_err:
+        return Result.err(users_ret.err_value)
 
-    user = user_ret.ok_value
-    if user is None:
+    users = users_ret.ok_value
+    if len(users) == 0:
+        add_failure(username)
+        return Result.ok(None)
+
+    user = users[0].user
+    if user.banned_at is not None:
+        return Result.err(ValidationError("error.userBanned"))
+
+    if not user.is_active:
         add_failure(username)
         return Result.ok(None)
 
@@ -237,6 +245,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             is_active=True,
             is_staff=False,
             joined_at=datetime.now(),
+            banned_at=None,
         ),
         profile=UserProfileData(
             last_name=input.last_name,

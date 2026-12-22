@@ -23,6 +23,7 @@
     "userNotFound": "User not found",
     "loginFailed": "The login information is incorrect",
     "loginLocked": "Too many failed login attempts. Please try again in 15 minutes",
+    "userBanned": "This account has been suspended",
     "tokenCreateFailed": "Failed to create the login token",
     "logoutFailed": "Failed to log out",
     "signupFailed": "Failed to create the account",

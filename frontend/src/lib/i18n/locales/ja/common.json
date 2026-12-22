@@ -23,6 +23,7 @@
     "userNotFound": "ユーザーが見つかりません",
     "loginFailed": "ログイン情報が違います",
     "loginLocked": "ログインの失敗が続いたため、しばらくログインできません。15分後にお試しください",
+    "userBanned": "このアカウントは停止されています",
     "tokenCreateFailed": "認証トークンの生成に失敗しました",
     "logoutFailed": "ログアウトに失敗しました",
     "signupFailed": "アカウント登録に失敗しました",

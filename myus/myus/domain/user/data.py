@@ -27,6 +27,7 @@ class UserData:
     is_active: bool
     is_staff: bool
     joined_at: datetime
+    banned_at: datetime | None
 
 
 @dataclass(frozen=True, slots=True)

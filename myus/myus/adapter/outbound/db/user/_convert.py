@@ -36,6 +36,7 @@ def user_data(user: User) -> UserData:
         is_active=user.is_active,
         is_staff=user.is_staff,
         joined_at=user.joined_at,
+        banned_at=user.banned_at,
     )
 
 

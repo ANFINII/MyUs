@@ -42,6 +42,7 @@ class User(AbstractBaseUser):
     is_active = models.BooleanField(default=True)
     is_staff  = models.BooleanField(default=False)
     joined_at = models.DateTimeField(default=timezone.now)
+    banned_at = models.DateTimeField(blank=True, null=True)
 
     last_login = None
 
