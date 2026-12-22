@@ -7,14 +7,13 @@ from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at, update_published_at
 from myus.domain.message.interface import FilterOption as MessageFilterOption, MessageInterface, PageOption as MessagePageOption, SortOption as MessageSortOption
-from myus.domain.product.data import PriceData, ProductData, ProductItemData
-from myus.domain.product.validation import standard_price_max
+from myus.domain.product.data import PriceData, ProductData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidationError, WriteError, InputError
 from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
-from myus.utils.enum.payment import PriceType, ProductItemType, ProductType, ProductStatus, SaleStatus
+from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import delete_stored_files, public_storage
@@ -23,7 +22,7 @@ from myus.utils.functions.transaction import atomic_result
 from .convert import create_chat_data, save_chat_data, delete_chat_data
 from .dto import ChatCreateDTO, ChatDetailDTO, ChatUpdateDTO
 from ...collection.series.convert import get_media_series_data
-from ...common import media_sort_type, get_media_user_data
+from ...common import media_sort_type, get_media_user_data, check_high_price_data, create_price_data, media_product_data
 from ...dto import MediaCreateDTO
 from ...interaction.message.convert import get_messages_data
 from ...metadata.category.convert import get_category_data
@@ -31,8 +30,6 @@ from ....channel.core import get_channel_data
 from ....like.convert import is_media_liked_data
 from ....notification.convert import create_notification_data, create_publish_notification_data
 from ....payment.membership.convert import get_channel_member_data, check_limited_data, get_chat_joinable_data
-from ....payment.seller.convert import get_seller_currency_data
-from ....payment.subscription.convert import get_high_price_data
 from ....product.convert import get_active_purchase_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data
 
 
@@ -72,22 +69,15 @@ def create_chat(user_id: int, input: ChatCreateDTO, thumbnail: UploadedFile) -> 
 
     price: PriceData | None = None
     if is_sale:
-        currency_ret = get_seller_currency_data(user_id)
-        if currency_ret.is_err:
-            return Result.err(currency_ret.err_value)
+        price_ret = create_price_data(user_id, input.price)
+        if price_ret.is_err:
+            return Result.err(price_ret.err_value)
 
-        currency = currency_ret.ok_value
-        if input.price > standard_price_max(ProductType.CHAT):
-            high_price_ret = get_high_price_data(user_id)
-            if high_price_ret.is_err:
-                return Result.err(high_price_ret.err_value)
+        high_price_ret = check_high_price_data(user_id, ProductType.CHAT, input.price)
+        if high_price_ret.is_err:
+            return Result.err(high_price_ret.err_value)
 
-            is_high_price = high_price_ret.ok_value
-            if not is_high_price:
-                log.info("plan required", user_id=user_id, price=input.price)
-                return Result.err(ForbiddenError("error.highPricePlanRequired"))
-
-        price = PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min, externals=[])
+        price = price_ret.ok_value
 
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
@@ -413,33 +403,16 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO, thumbnail: Upload
     save_product = replace(product, status=status) if is_sale and product is not None else None
     is_price_changed = product is None or input.price != product.price.amount
     if is_sale and is_price_changed:
-        currency_ret = get_seller_currency_data(user_id)
-        if currency_ret.is_err:
-            return Result.err(currency_ret.err_value)
+        price_ret = create_price_data(user_id, input.price)
+        if price_ret.is_err:
+            return Result.err(price_ret.err_value)
 
-        currency = currency_ret.ok_value
-        if input.price > standard_price_max(ProductType.CHAT):
-            high_price_ret = get_high_price_data(user_id)
-            if high_price_ret.is_err:
-                return Result.err(high_price_ret.err_value)
+        high_price_ret = check_high_price_data(user_id, ProductType.CHAT, input.price)
+        if high_price_ret.is_err:
+            return Result.err(high_price_ret.err_value)
 
-            is_high_price = high_price_ret.ok_value
-            if not is_high_price:
-                log.info("plan required", user_id=user_id, price=input.price)
-                return Result.err(ForbiddenError("error.highPricePlanRequired"))
-
-        save_product = ProductData(
-            id=product.id if product is not None else 0,
-            ulid=product.ulid if product is not None else "",
-            owner_id=user_id,
-            type=ProductType.CHAT,
-            name="",
-            description="",
-            status=status,
-            items=[ProductItemData(object_type=ProductItemType.CHAT, object_id=obj.id)],
-            price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min, externals=[]),
-            past_prices=[],
-        )
+        price = price_ret.ok_value
+        save_product = media_product_data(product, user_id, ProductType.CHAT, obj.id, status, price)
 
     update_data = replace(obj, title=input.title, content=input.content, ends_on=input.ends_on, sale_ends_on=sale_ends_on, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
     if thumbnail is not None:

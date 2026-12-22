@@ -6,14 +6,13 @@ from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, 
 from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.validation import validate_published_at, update_published_at
-from myus.domain.product.data import PriceData, ProductData, ProductItemData
-from myus.domain.product.validation import standard_price_max
+from myus.domain.product.data import PriceData, ProductData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError
 from myus.utils.enum.media import CommentType, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
-from myus.utils.enum.payment import PriceType, ProductItemType, ProductType, ProductStatus, SaleStatus
+from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import create_download_url, picture_storage, delete_stored_files, public_storage
@@ -23,7 +22,7 @@ from myus.utils.functions.transaction import atomic_result
 from .convert import create_picture_data, convert_picture_upload, save_picture_data, delete_picture_data
 from .dto import PictureCreateDTO, PictureDetailDTO, PictureUpdateDTO
 from ...collection.series.convert import get_media_series_data
-from ...common import media_sort_type, get_media_user_data
+from ...common import media_sort_type, get_media_user_data, check_high_price_data, create_price_data, media_product_data
 from ...dto import MediaCreateDTO
 from ...interaction.comment.convert import get_comments_data
 from ....like.convert import is_media_liked_data
@@ -31,8 +30,6 @@ from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
 from ....notification.convert import create_notification_data, create_publish_notification_data
 from ....payment.membership.convert import get_channel_member_data, check_limited_data
-from ....payment.seller.convert import get_seller_currency_data
-from ....payment.subscription.convert import get_high_price_data
 from ....product.convert import get_product_data, get_purchase_ids_data, get_product_purchase_ids_data
 
 
@@ -65,22 +62,15 @@ def create_picture(user_id: int, input: PictureCreateDTO, thumbnail: UploadedFil
 
     price: PriceData | None = None
     if input.price > 0:
-        if input.price > standard_price_max(ProductType.PICTURE):
-            high_price_ret = get_high_price_data(user_id)
-            if high_price_ret.is_err:
-                return Result.err(high_price_ret.err_value)
+        high_price_ret = check_high_price_data(user_id, ProductType.PICTURE, input.price)
+        if high_price_ret.is_err:
+            return Result.err(high_price_ret.err_value)
 
-            is_high_price = high_price_ret.ok_value
-            if not is_high_price:
-                log.info("plan required", user_id=user_id, price=input.price)
-                return Result.err(ForbiddenError("error.highPricePlanRequired"))
+        price_ret = create_price_data(user_id, input.price)
+        if price_ret.is_err:
+            return Result.err(price_ret.err_value)
 
-        currency_ret = get_seller_currency_data(user_id)
-        if currency_ret.is_err:
-            return Result.err(currency_ret.err_value)
-
-        currency = currency_ret.ok_value
-        price = PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min, externals=[])
+        price = price_ret.ok_value
 
     picture_images = [convert_picture_upload(save_picture_upload(i, channel.ulid)) for i in images]
     thumbnail_path = save_picture_thumbnail(thumbnail, channel.ulid)
@@ -408,33 +398,16 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, thumbnail: 
     save_product = replace(product, status=status) if is_sale and product is not None else None
     is_price_changed = product is None or input.price != product.price.amount
     if is_sale and is_price_changed:
-        if input.price > standard_price_max(ProductType.PICTURE):
-            high_price_ret = get_high_price_data(user_id)
-            if high_price_ret.is_err:
-                return Result.err(high_price_ret.err_value)
+        high_price_ret = check_high_price_data(user_id, ProductType.PICTURE, input.price)
+        if high_price_ret.is_err:
+            return Result.err(high_price_ret.err_value)
 
-            is_high_price = high_price_ret.ok_value
-            if not is_high_price:
-                log.info("plan required", user_id=user_id, price=input.price)
-                return Result.err(ForbiddenError("error.highPricePlanRequired"))
+        price_ret = create_price_data(user_id, input.price)
+        if price_ret.is_err:
+            return Result.err(price_ret.err_value)
 
-        currency_ret = get_seller_currency_data(user_id)
-        if currency_ret.is_err:
-            return Result.err(currency_ret.err_value)
-
-        currency = currency_ret.ok_value
-        save_product = ProductData(
-            id=product.id if product is not None else 0,
-            ulid=product.ulid if product is not None else "",
-            owner_id=user_id,
-            type=ProductType.PICTURE,
-            name="",
-            description="",
-            status=status,
-            items=[ProductItemData(object_type=ProductItemType.PICTURE, object_id=obj.id)],
-            price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min, externals=[]),
-            past_prices=[],
-        )
+        price = price_ret.ok_value
+        save_product = media_product_data(product, user_id, ProductType.PICTURE, obj.id, status, price)
 
     uploaded_images = [convert_picture_upload(save_picture_upload(i, obj.channel.ulid)) for i in new_images]
     images: list[PictureImageData] = []

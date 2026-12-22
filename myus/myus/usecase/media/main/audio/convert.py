@@ -3,19 +3,19 @@ from myus.domain.media.audio.data import AudioData, HiresData
 from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.media.audio.validation import HIRES_LONG_SECONDS
 from myus.domain.payment.plan import get_plan
-from myus.domain.product.data import PriceData, ProductData, ProductItemData
-from myus.domain.product.interface import ProductInterface
+from myus.domain.product.data import PriceData, ProductData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, Result, WriteError
 from myus.utils.enum.analytics import AnalyticsObjectType
 from myus.utils.enum.media import CommentTypeNo, MediaType
 from myus.utils.enum.notification import NotificationObjectType
-from myus.utils.enum.payment import ProductItemType, ProductType, ProductStatus
+from myus.utils.enum.payment import ProductType, ProductStatus
 from myus.utils.enum.upload import MediaUpload
 from myus.utils.functions.convert.audio_converter import probe_audio
 from myus.utils.functions.media import probe_upload, save_upload
 from ...collection.series.convert import delete_series_media_data
+from ...common import media_product_data
 from ...interaction.comment.convert import delete_comments_data
 from ...metadata.relation.convert import delete_media_relation_data
 from ....analytics.convert import delete_analytics_data, save_analytics_data
@@ -35,9 +35,7 @@ def create_audio_data(data: AudioData, price: PriceData | None) -> Result[int, F
     assert len(new_ids) == 1, "作成に失敗しました"
 
     if price is not None:
-        product_repo = injector.get(ProductInterface)
-        product = ProductData(id=0, ulid="", owner_id=data.channel.owner.id, type=ProductType.HIRES, name="", description="", status=ProductStatus.ON_SALE, items=[ProductItemData(object_type=ProductItemType.AUDIO, object_id=new_ids[0])], price=price, past_prices=[])
-        product_ret = product_repo.bulk_save([product])
+        product_ret = save_product_data(media_product_data(None, data.channel.owner.id, ProductType.HIRES, new_ids[0], ProductStatus.ON_SALE, price))
         if product_ret.is_err:
             return Result.err(product_ret.err_value)
 
