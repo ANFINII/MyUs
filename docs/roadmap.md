@@ -286,7 +286,11 @@ flowchart LR
 本番にバグを入れないための設定。上から順に進める。
 
 - GitHub の Rules で main の ruleset を作る。手順は [infrastructure.md](infrastructure.md) の「コード化しないもの（手作業）」にある。作ったらこの項目を消す
-- 本番の DB のスキーマが、`0001_initial` と `0002_user_ai` と同じかを読んで確かめる。手順は [infrastructure.md](infrastructure.md) の「本番の DB を読む」
+- 本番の DB を、マイグレーションで作った DB にそろえる。2026-12-23 に比べ、列の型と NULL・外部キーとインデックスの対象の列は同じだった。違いは次のとおりで、今の動作には影響しない
+  - 外部キー 40 個と、インデックス 24 個の名前
+  - `price_notice.subscription_id` の `ON DELETE CASCADE` と、`view_log.category_id` の `ON DELETE SET NULL` が本番だけにある
+  - 0 以上を確かめる `CHECK` が、`like`・`media_hashtag`・`message_poll`・`message_poll_option`・`watch_history` に無い
+  - `advertise`・`message_poll`・`user_custom`・`user_notification` の 7 列に、初期値が残っている
 
 ### あとで足すこと（本番を始めたあと）
 
