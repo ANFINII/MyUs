@@ -138,7 +138,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - サービスを更新する前に、新しいイメージの使い捨てのタスクで `check_schema` を流し、本番の DB がモデルと合わなければ止める
 - 新しいタスクが ALB のヘルスチェックを通ってから古いタスクを止めるので、デプロイで API は止まらない。新しいタスクが起動できなければ前のタスク定義に戻る
 - 更新のあとに、新しい版が動いていることと、`/api/health` と動画の一覧の応答を確かめる。だめなら `backend`・`worker` を前の版に戻し、`deploy` を失敗にする。`encoder`・`notifier` は、確かめたあとに登録する
-- タスク定義とサービスは Terraform が作るが、サービスのタスク定義は `ignore_changes` にしてデプロイに任せる。タスク定義は `track_latest` で最新の版と比べるので、デプロイが登録した版が plan の差分にならない
+- タスク定義とサービスは Terraform が作るが、サービスのタスク定義は `ignore_changes` にしてデプロイに任せる。タスク定義は `track_latest` で最新の版と比べるので、デプロイが登録した版が plan の差分にならない。イメージが変わると `apply` が作り直すので、`skip_destroy` で古い版を有効なまま残し、デプロイ中の版を無効にしない
 - フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す
 
 #### 監視
@@ -560,6 +560,31 @@ flowchart LR
 ```bash
 aws ecs execute-command --profile myus-prod --cluster myus-prod --container backend --interactive --command sh \
   --task "$(aws ecs list-tasks --profile myus-prod --cluster myus-prod --service-name backend --query 'taskArns[0]' --output text)"
+```
+
+### 前の版に戻す
+
+デプロイが確認で失敗したときは、自動で前の版に戻るか、更新せずに止まる。デプロイが成功したあとに不具合が見つかったら、次の順で戻す。
+
+1. 動いていた版のデプロイをやり直す。BE は `deploy.yml`、フロントは `frontend.yml`
+
+```bash
+gh run list --workflow deploy.yml --branch main --status success --limit 10
+gh run rerun <戻したい版の ID>
+```
+
+2. 不具合の PR を revert する PR を出し、マージする。しないと、次のマージで不具合の版がまた出る
+
+- BE の戻す版のイメージが ECR に残っていれば、ビルドはしない
+- DB は戻らない。前の版が使う列を消していたら、やり直しは `check_schema` で止まる。列を消すのは、前の版に戻さないと決めてからにする
+- `deploy` が `TaskDefinition is inactive` で失敗したら、`infra` の `apply` が終わってからやり直す
+- インフラの変更は、revert する PR をマージして `apply` で戻す
+
+今の版を見る。
+
+```bash
+aws ecs describe-services --cluster myus-prod --services backend worker --query 'services[].[serviceName,taskDefinition]' --output text --profile myus-prod --region ap-northeast-1
+aws ecs describe-task-definition --task-definition <上のタスク定義> --query 'taskDefinition.containerDefinitions[0].image' --output text --profile myus-prod --region ap-northeast-1
 ```
 
 ### DB のバックアップと戻し方
