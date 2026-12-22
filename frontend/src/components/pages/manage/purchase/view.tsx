@@ -131,20 +131,20 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
     },
     detailColumn<PaymentPurchaseOut>(),
     {
-      key: 'createdAt',
-      header: t('manage.table.purchasedAt'),
-      sortable: true,
-      sortValue: (p) => toDate(p.createdAt).getTime(),
-      className: table.datetime,
-      cell: (p) => formatDatetime(p.createdAt),
-    },
-    {
       key: 'expiresAt',
       header: t('manage.table.deadline'),
       sortable: true,
       sortValue: (p) => (p.expiresAt ? toDate(p.expiresAt).getTime() : 0),
       className: table.datetime,
       cell: (p) => (p.expiresAt ? formatDatetime(p.expiresAt) : '-'),
+    },
+    {
+      key: 'createdAt',
+      header: t('manage.table.purchasedAt'),
+      sortable: true,
+      sortValue: (p) => toDate(p.createdAt).getTime(),
+      className: table.datetime,
+      cell: (p) => formatDatetime(p.createdAt),
     },
   ]
 
