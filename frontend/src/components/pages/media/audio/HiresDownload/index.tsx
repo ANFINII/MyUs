@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { getHires } from 'api/internal/media/common'
 import { postPaymentProductCheckout } from 'api/internal/payment'
+import { ChannelOut } from 'api/schema/channel'
 import { HiresOut } from 'api/schema/media'
 import { ProductOut } from 'api/schema/payment'
 import { FetchError, ProductStatus } from 'utils/constants/enum'
 import { hiresLabel } from 'utils/functions/media/audio'
-import { formatPrice } from 'utils/functions/price'
 import { usePayment } from 'components/hooks/usePayment'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
@@ -15,27 +15,30 @@ import { useUser } from 'components/hooks/useUser'
 import ButtonCircle from 'components/parts/Button/Circle'
 import IconNote from 'components/parts/Icon/Note'
 import Modal from 'components/parts/Modal'
-import LoginRequired from 'components/widgets/Status/LoginRequired'
-import style from './HiresDownload.module.scss'
+import PurchaseWall from 'components/widgets/PurchaseWall'
 
 interface Props {
   audioUlid: string
   hires: HiresOut
+  channel: ChannelOut
   product: ProductOut
   isPurchased: boolean
   className?: string
 }
 
 export default function HiresDownload(props: Props): React.JSX.Element {
-  const { audioUlid, hires, product, isPurchased, className } = props
+  const { audioUlid, hires, channel, product, isPurchased, className } = props
 
   const router = useRouter()
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { user } = useUser()
   const { loading, handleLoading, handlePayment } = usePayment()
   const { handleToast } = useToast()
   const [isModal, setIsModal] = useState<boolean>(false)
 
+  const isClosed = product.status === ProductStatus.Stopped
+
+  const handleLogin = () => router.push('/account/login')
   const handleModal = () => setIsModal(!isModal)
   const handlePurchase = () => handlePayment((locale) => postPaymentProductCheckout({ productUlid: product.ulid, locale }))
 
@@ -53,24 +56,21 @@ export default function HiresDownload(props: Props): React.JSX.Element {
   const cancel = { name: t('action.cancel'), color: 'white' as const, onClick: handleModal }
   const download = { name: t('action.download'), color: 'blue' as const, loading, onClick: handleDownload }
   const purchase = { name: t('action.purchase'), color: 'purple' as const, loading, onClick: handlePurchase }
-  const actions = isPurchased ? [download, cancel] : user.isActive && product.status === ProductStatus.OnSale ? [purchase, cancel] : [cancel]
+  const login = { name: t('status.login'), color: 'blue' as const, onClick: handleLogin }
+  const buy = user.isActive ? purchase : login
+  const action = isPurchased ? download : buy
+  const actions = !isPurchased && isClosed ? [cancel] : [action, cancel]
 
   return (
     <>
       <ButtonCircle title={t('media.audio.hiresTitle')} icon={<IconNote size="1.25em" />} background="dark" className={className} onClick={handleModal} />
 
       <Modal open={isModal} onClose={handleModal} title={t('media.audio.hiresTitle')} actions={actions} size="s">
-        <div className={style.content}>
-          <p className={style.label}>{hiresLabel(hires)}</p>
-          {!isPurchased && (
-            <>
-              <p className={style.price}>{formatPrice(product.price.amount, product.price.currency, i18n.language)}</p>
-              {product.status === ProductStatus.Stopped && <p className={style.notice}>{t('media.saleClosed')}</p>}
-              {product.status === ProductStatus.OnSale && !user.isActive && <LoginRequired />}
-              <p className={style.notice}>{t('media.audio.hiresNotice')}</p>
-            </>
-          )}
-        </div>
+        {isPurchased ? (
+          <p className="fs_14">{hiresLabel(hires)}</p>
+        ) : (
+          <PurchaseWall kind="download" title={hiresLabel(hires)} channel={channel} price={product.price} isClosed={isClosed} isCompact />
+        )}
       </Modal>
     </>
   )

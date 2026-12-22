@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { MoneyOut } from 'api/schema/payment'
 import { AdFormat } from 'utils/constants/enum'
 import { formatPrice } from 'utils/functions/price'
+import TextLink from 'components/widgets/TextLink'
 import style from './PriceSummary.module.scss'
 
 const formatKeys = {
@@ -49,13 +50,19 @@ export default function PriceSummary(props: Props): React.JSX.Element {
         </dl>
         <div className={style.total}>
           <span>{totalLabel}</span>
-          <span className={style.total_price}>{formatPrice(total.amount, total.currency, i18n.language)}</span>
+          <span className={style.total_price}>
+            {formatPrice(total.amount, total.currency, i18n.language)}
+            <span className={style.tax}>{t('membership.tax')}</span>
+          </span>
         </div>
         <ul className={style.notes}>
           {notes.map((note) => (
             <li key={note}>{note}</li>
           ))}
         </ul>
+        <TextLink href="/menu/commerce" className={style.terms} isNewTab>
+          {t('menu.commerce.title')}
+        </TextLink>
       </div>
     </div>
   )

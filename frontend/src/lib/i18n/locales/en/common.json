@@ -664,17 +664,16 @@
       "total": "Total",
       "paid": "Amount paid",
       "tierNote": "The weekly price goes up as more people use the site.",
-      "payNote": "After you create the ad, you'll go to the payment page. The ad starts running on the day you pay.",
+      "payNote": "After you select Buy, you'll go to the payment page. The ad starts running on the day you pay.",
+      "onceNote": "You pay once for the whole period when you buy. It doesn't renew automatically.",
       "pendingNote": "Payment isn't complete yet. The ad starts running on the day you pay.",
-      "pay": "Continue to payment",
-      "payShort": "Pay",
       "statusPending": "Awaiting payment",
       "statusActive": "Running",
       "statusEnded": "Ended",
       "statusCanceled": "Canceled",
       "cancel": "Stop the ad",
       "cancelConfirm": "The ad will stop and {{price}} will be refunded. This is the amount paid minus the days already used.",
-      "cancelNote": "Within 3 days after the ad starts running, you can stop it and get a refund for the remaining days."
+      "cancelNote": "Within 3 days after the ad starts running, you can stop it and get a refund for the remaining days. No refunds after 3 days."
     },
     "analytics": {
       "media": "Media",
@@ -1015,6 +1014,7 @@
       "currentPlan": "Current plan",
       "current": "Current",
       "perMonth": "/ month",
+      "planName": "{{name}} plan",
       "change": "Change plan",
       "cancel": "Cancel subscription",
       "cancelTitle": "Cancel subscription",
@@ -1100,6 +1100,7 @@
     "copyLink": "Copy link",
     "download": "Download",
     "purchase": "Buy",
+    "apply": "Buy",
     "reply": "Reply",
     "close": "Close",
     "more": "Show more",
@@ -1140,6 +1141,29 @@
     "cancel": "Cancel membership",
     "canceled": "Membership canceled. You can still see members-only posts until {{periodEnd}}",
     "canceledNotice": "Membership canceled. You can still see members-only posts until {{periodEnd}}."
+  },
+  "purchase": {
+    "login": "Log in to buy.",
+    "read": {
+      "note": "You can read it as soon as you buy it. It may take a moment to update.",
+      "notice": "You pay once, when you buy. No returns or refunds after purchase. If a problem on our side keeps you from reading it, we'll refund you."
+    },
+    "download": {
+      "note": "You can download it after you buy it. It may take a moment to update.",
+      "notice": "You pay once, when you buy. No returns or refunds after purchase. If a problem on our side keeps you from downloading it, we'll refund you."
+    },
+    "chat": {
+      "note": "You can join as soon as you buy it. It may take a moment to update.",
+      "notice": "You pay once, when you buy. It doesn't renew automatically. No returns or refunds after purchase. If a problem on our side keeps you from joining, we'll refund you."
+    },
+    "plan": {
+      "note": "You can use it as soon as you pay. It renews and is charged automatically every month.",
+      "notice": "The first payment is made when you subscribe. You can cancel at any time and keep using your plan until the end of the period you paid for. No prorated refunds."
+    },
+    "planChange": {
+      "note": "Your plan changes as soon as you save. It renews and is charged automatically every month.",
+      "notice": "The difference from your previous plan is prorated and settled on your next bill. You can cancel at any time and keep using your plan until the end of the period you paid for."
+    }
   },
   "watchLater": {
     "add": "Watch later",
@@ -2288,25 +2312,21 @@
       "removeList": "Remove relations"
     },
     "audio": {
-      "hiresTitle": "Hi-Res audio",
-      "hiresNotice": "It may take a moment before you can download it after purchase."
+      "hiresTitle": "Hi-Res audio"
     },
     "blog": {
       "promotion": "This post contains promotions",
       "promotionBadge": "PR",
       "paidLine": "The rest of this article is paid",
       "paywallTitle": "Read the rest of this article",
-      "paywallNotice": "It may take a moment before you can read it after purchase.",
       "prevArticle": "Previous article",
       "nextArticle": "Next article"
     },
     "comic": {
-      "paywallTitle": "Read the rest of this comic",
-      "paywallNotice": "It may take a moment before you can read it after purchase."
+      "paywallTitle": "Read the rest of this comic"
     },
     "picture": {
       "originalTitle": "Original images",
-      "originalNotice": "It may take a moment before you can download them after purchase.",
       "saleLabel_one": "{{count}} image / {{commercial}}",
       "saleLabel_other": "{{count}} images / {{commercial}}",
       "commercialAllowed": "Commercial use is allowed",
@@ -2314,7 +2334,8 @@
     },
     "chat": {
       "paywallTitle": "Join this chat",
-      "paywallNotice": "It may take a moment before you can join after purchase.",
+      "joinPeriod": "You can join until {{date}}",
+      "joinDays": "You can join for 30 days after purchase",
       "salePeriod": "Sales close {{date}}"
     },
     "userpage": {

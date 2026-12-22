@@ -14,6 +14,8 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Modal from 'components/parts/Modal'
+import HStack from 'components/parts/Stack/Horizontal'
+import PurchaseWall from 'components/widgets/PurchaseWall'
 import TextLink from 'components/widgets/TextLink'
 import CurrentBanner from '../CurrentBanner'
 import PlanCard from '../PlanCard'
@@ -41,6 +43,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
   const changeable = plans.filter((plan) => plan.name !== 'Free')
   const isChanged = activeName !== '' && activeName !== currentPlanName
   const priceMap = new Map(planPrices.map((p) => [p.name, p.price]))
+  const activePrice = isChanged ? priceMap.get(activeName) : undefined
 
   const handleBack = () => router.push('/setting/payment')
   const handleCancelModal = () => setIsCancelModal(!isCancelModal)
@@ -73,6 +76,17 @@ export default function PaymentChange(props: Props): React.JSX.Element {
     router.push('/setting/payment')
   }
 
+  const button = (
+    <HStack gap="4">
+      <Button name={t('action.cancel')} color="white" onClick={handleBack} />
+      {isPaid ? (
+        <Button name={t('action.save')} color="green" loading={loading} onClick={handleSubmit} />
+      ) : (
+        <Button name={t('action.apply')} color="purple" loading={loading} onClick={handleCheckout} />
+      )}
+    </HStack>
+  )
+
   return (
     <Main metaTitle={t('setting.payment.changeTitle')} size="m">
       <div className={style.payment}>
@@ -95,13 +109,12 @@ export default function PaymentChange(props: Props): React.JSX.Element {
           {t('setting.payment.detail.open')}
         </TextLink>
 
+        {activePrice && (
+          <PurchaseWall kind={isPaid ? 'planChange' : 'plan'} title={t('setting.payment.planName', { name: activeName })} price={activePrice} button={button} />
+        )}
+
         <div className={style.actions}>
-          <Button name={t('action.cancel')} color="white" onClick={handleBack} />
-          {isPaid ? (
-            <Button name={t('action.save')} color="green" disabled={!isChanged} loading={loading} onClick={handleSubmit} />
-          ) : (
-            <Button name={t('action.purchase')} color="purple" disabled={!isChanged} loading={loading} onClick={handleCheckout} />
-          )}
+          {!activePrice && <Button name={t('action.cancel')} color="white" onClick={handleBack} />}
           {isPaid && <Button name={t('setting.payment.cancel')} color="red" onClick={handleCancelModal} />}
         </div>
       </div>

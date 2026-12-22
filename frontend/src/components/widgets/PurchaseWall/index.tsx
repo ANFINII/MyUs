@@ -1,0 +1,72 @@
+import { useTranslation } from 'react-i18next'
+import { PurchaseKind } from 'types/internal/payment'
+import { ChannelOut } from 'api/schema/channel'
+import { MoneyOut } from 'api/schema/payment'
+import cx from 'utils/functions/cx'
+import { formatPrice } from 'utils/functions/price'
+import { useUser } from 'components/hooks/useUser'
+import Avatar from 'components/parts/Avatar'
+import Link from 'components/parts/Link'
+import style from './PurchaseWall.module.scss'
+
+interface Props {
+  kind: PurchaseKind
+  title: string
+  labels?: string[]
+  channel?: ChannelOut
+  price: MoneyOut
+  isClosed?: boolean
+  isCompact?: boolean
+  button?: React.ReactNode
+}
+
+export default function PurchaseWall(props: Props): React.JSX.Element {
+  const { kind, title, labels = [], channel, price, isClosed, isCompact, button } = props
+
+  const { t, i18n } = useTranslation()
+  const { user } = useUser()
+
+  const isMonthly = kind === 'plan' || kind === 'planChange'
+
+  return (
+    <section className={cx(style.wall, isCompact && style.compact)}>
+      <div className={style.head}>
+        {channel && (
+          <div className={style.channel}>
+            <Avatar src={channel.avatar} title={channel.name} size="40" color="grey" />
+            <span>{channel.name}</span>
+          </div>
+        )}
+        <h3 className={style.title}>{title}</h3>
+        {labels.map((label) => (
+          <p key={label} className={style.label}>{label}</p>
+        ))}
+      </div>
+      <div className={style.band}>
+        {isClosed ? (
+          <p className={style.closed}>{t('media.saleClosed')}</p>
+        ) : (
+          <>
+            <div className={style.row}>
+              <p className={style.price}>
+                {formatPrice(price.amount, price.currency, i18n.language)}
+                {isMonthly && <span className={style.unit}>{t('membership.perMonth')}</span>}
+                <span className={style.tax}>{t('membership.tax')}</span>
+              </p>
+              {button}
+            </div>
+            <div className={style.texts}>
+              <p className={style.note}>{user.isActive ? t(`purchase.${kind}.note`) : t('purchase.login')}</p>
+              <p className={style.notice}>{t(`purchase.${kind}.notice`)}</p>
+              <div className={style.terms}>
+                <Link href="/menu/commerce" isNewTab>
+                  {t('menu.commerce.title')}
+                </Link>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  )
+}

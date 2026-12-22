@@ -121,7 +121,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button name={isAll ? t('manage.advertise.pay') : t('action.create')} color={isAll ? 'purple' : 'green'} size="s" loading={loading} onClick={handleForm} />
+      <Button name={isAll ? t('action.apply') : t('action.create')} color={isAll ? 'purple' : 'green'} size="s" loading={loading} onClick={handleForm} />
       <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
@@ -148,7 +148,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
                 total={estimate.price}
                 weekly={estimate.weekly}
                 rate={estimate.rate}
-                notes={[t('manage.advertise.videoHint'), t('manage.advertise.tierNote'), t('manage.advertise.payNote')]}
+                notes={[t('manage.advertise.videoHint'), t('manage.advertise.tierNote'), t('manage.advertise.payNote'), t('manage.advertise.onceNote'), t('manage.advertise.cancelNote')]}
               />
             </>
           ) : (
