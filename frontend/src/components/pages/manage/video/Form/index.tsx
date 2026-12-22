@@ -29,14 +29,17 @@ import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
 import PlanHint from 'components/widgets/PlanHint'
 
-const initData = (channels: ChannelOut[], data?: VideoOut): VideoCreateIn => {
-  if (data) {
-    const { title, content, isAdShown, isLimited, isPublished, publishedAt, channel, category } = data
-    return { channelUlid: channel.ulid, categoryUlid: category.ulid, title, content, videoUpload: '', isAdShown, isLimited, isPublished, publishedAt }
-  }
-  const channelUlid = channels.find((c) => c.isDefault)!.ulid
-  return { channelUlid, categoryUlid: '', title: '', content: '', videoUpload: '', isAdShown: true, isLimited: false, isPublished: true, publishedAt: datetimeHour() }
-}
+const initData = (channels: ChannelOut[], data?: VideoOut): VideoCreateIn => ({
+  channelUlid: data?.channel.ulid ?? channels.find((c) => c.isDefault)!.ulid,
+  categoryUlid: data?.category.ulid ?? '',
+  title: data?.title ?? '',
+  content: data?.content ?? '',
+  videoUpload: '',
+  isAdShown: data?.isAdShown ?? true,
+  isLimited: data?.isLimited ?? false,
+  isPublished: data?.isPublished ?? true,
+  publishedAt: data?.publishedAt ?? datetimeHour(),
+})
 
 interface Props {
   channels: ChannelOut[]
