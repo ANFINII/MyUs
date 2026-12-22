@@ -17,4 +17,3 @@ class TransactionData:
     currency: Currency
     tax_rate: int
     paid_at: datetime
-    last_event_at: datetime

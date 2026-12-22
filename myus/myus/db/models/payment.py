@@ -89,7 +89,6 @@ class Subscription(models.Model):
     started_at       = models.DateTimeField()
     period_ends_at   = models.DateTimeField()
     canceled_at      = models.DateTimeField(default=DATETIME_MIN)
-    last_event_at    = models.DateTimeField(default=DATETIME_MIN)
 
     def __str__(self) -> str:
         return f"{self.payment_customer_id}:{self.external_id}:{self.status}"
@@ -157,7 +156,6 @@ class PaymentTransaction(models.Model):
     currency         = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
     tax_rate         = models.IntegerField()
     paid_at          = models.DateTimeField(default=DATETIME_MIN)
-    last_event_at    = models.DateTimeField(default=DATETIME_MIN)
 
     def __str__(self) -> str:
         return f"{self.payment_customer_id}:{self.external_id}:{self.status}"
@@ -176,14 +174,13 @@ class PaymentTransaction(models.Model):
 
 class PaymentPayout(models.Model):
     """PaymentPayout"""
-    id            = models.BigAutoField(primary_key=True)
-    external_id   = models.CharField(max_length=255)
-    provider      = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
-    status        = models.CharField(max_length=20, choices=PAYOUT_STATUS_CHOICES, default=PayoutStatus.PENDING)
-    currency      = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
-    amount        = models.IntegerField()
-    arrives_at    = models.DateTimeField()
-    last_event_at = models.DateTimeField(default=DATETIME_MIN)
+    id          = models.BigAutoField(primary_key=True)
+    external_id = models.CharField(max_length=255)
+    provider    = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
+    status      = models.CharField(max_length=20, choices=PAYOUT_STATUS_CHOICES, default=PayoutStatus.PENDING)
+    currency    = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
+    amount      = models.IntegerField()
+    arrives_at  = models.DateTimeField()
 
     def __str__(self) -> str:
         return f"{self.provider}:{self.external_id}:{self.status}"

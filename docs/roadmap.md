@@ -148,7 +148,6 @@ flowchart LR
 ### Phase 7・8 の残り
 
 - 広告の掲載の開始は、worker が `Advertise` に直接書いている。広告主のキャンセルでも状態が変わるので、投影にするか、今のまま worker の書き込みにするかを決める。投影にするなら、取引の確定のイベントに広告の ulid を持たせる
-- `Subscription`・`PaymentTransaction`・`PaymentPayout` の `last_event_at` は、書くだけで、どこでも読んでいない。古いイベントを比べて捨てていた前の作りの名残なので、列ごと消す。本番は SQL を `run_sql` で流す
 - `apply_payment_event` は、worker が `PaymentEvent` を各集約に振り分ける入口として残す。置き場は `usecase/receiver/` に移すか、今の `usecase/payment/event/` のままにするかを決める
 
 ---

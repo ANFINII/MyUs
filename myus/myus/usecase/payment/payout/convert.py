@@ -135,7 +135,6 @@ def save_payout_data(state: PayoutState) -> Result[None, FatalError]:
         currency=detail.currency,
         amount=detail.amount,
         arrives_at=detail.arrives_at,
-        last_event_at=state.last_occurred_at,
     )
     repo = injector.get(PayoutInterface)
     save_ret = repo.bulk_save([data])

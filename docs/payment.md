@@ -216,7 +216,7 @@ flowchart TB
 - サブスクリプションのイベントは、まず Subscription 集約に通す。集約は `myus/domain/payment/subscription/` の `state.py`・`event.py`・`decide.py`・`apply.py`、入口は `myus/usecase/payment/subscription/convert.py` の `save_subscription_event_data`
 - 集約は決済会社の状態と今の状態を比べて、必要なイベントだけを `es_event` に追記し、追記後の状態を返す
 - `Subscription`・`UserPlan` は、この集約の状態から Projector の `project_subscription_data` が同じトランザクションで作る。どの seq まで反映したかを `es_projection_progress` に Projector・集約ごとに1行で保存し、反映済みより進んでいない状態では書かない
-- 届く順番の判断は集約だけが行い、`Subscription` は `last_event_at` を比べない。`last_event_at` には集約が最後に受け入れた日時を入れる。画面は今まで通り `Subscription`・`UserPlan` を読む
+- 届く順番の判断は集約だけが行う。画面は今まで通り `Subscription`・`UserPlan` を読む
 - 集約の ID は決済会社のサブスクリプションの ID から `stripe:sub_xxx` の形で決めるので、ID を引くためのテーブルは持たない。同じサブスクリプションの最初のイベントが同時に届いても、`es_event` の一意制約でぶつかり、コマンドの再試行で片方にまとまる
 
 ## メンバーシップ
@@ -246,7 +246,7 @@ flowchart TB
 - 支払・購入・広告の支払・返金のイベントは、まず Transaction 集約に通す。集約は `myus/domain/payment/transaction/`、入口は `myus/usecase/payment/transaction/convert.py` の `save_captured_transaction_data`・`save_refunded_transaction_data`
 - イベントは確定 `Transaction.Captured.V1` と返金 `Transaction.Refunded.V1` の2つ。確定は最初の1回だけ、返金は確定のあとに1回だけ記録する。確定の前に返金が届いたらエラーにし、worker の再試行で確定を待つ
 - 確定のイベントには、決済会社の顧客の ID・ユーザーの ulid・サブスクリプションの ID・商品のコード・請求書番号・通貨・支払日時を入れる。購入の確定には、買った値段の ulid と、使える期限 `expires_at` も入れる。値段と期限は webhook を受けたときに決め、作り直しても同じ購入になる。サブスクリプションの支払では、そのときの `Subscription` の値段の商品から `product_code` を作り、値段の ulid `price_ulid` も入れる
-- `PaymentTransaction` は、集約の状態から Projector の `project_transaction_data` が同じトランザクションで作る。顧客・サブスクリプション・売り手の ID はここで引く。`last_event_at` には集約が最後に受け入れた日時を入れ、比べない
+- `PaymentTransaction` は、集約の状態から Projector の `project_transaction_data` が同じトランザクションで作る。顧客・サブスクリプション・売り手の ID はここで引く。
 - 支払の失敗の webhook は、取引を変えないのでイベントにしない。ログだけ残す。ただし、サブスクリプションの1回目の失敗（`attempt_count` が 1）だけ、ユーザーに「お支払いに失敗しました」のメールを送る。再試行の2回目以降は送らない。ボタンは `/setting/payment` を開く。メールが送れなくても、反映は成功にする。古いイベントを流し直したときに、メールが重ならないよう、発生から1日以内のイベントだけ送る。メンバーシップに入ったとき（初めて有効になったとき）の「メンバーシップに入りました」と、自分で解約したときの「解約を受け付けました」も、同じ形で送る。退会のときの解約には送らない
 - 集約の ID は決済会社の PaymentIntent の ID から `stripe:pi_xxx` の形で決める
 
@@ -283,7 +283,7 @@ flowchart TB
 - 入金のイベントは、まず Payout 集約に通す。集約は `myus/domain/payment/payout/`、入口は `myus/usecase/payment/payout/convert.py` の `save_provider_payout_data`
 - イベントは、入金が届いた `Payout.Opened.V1` と、状態・着金日・明細の ID が変わった `Payout.Updated.V1` の2つ。古い事実と、何も変わっていない事実ではイベントを生まない
 - 状態は、送金前・送金中の `OpenPayout` と、着金・失敗・取り消しの `ClosedPayout`。Stripe では着金のあとに失敗になることがあるので、`ClosedPayout` からの変化も受け付ける
-- `PaymentPayout` は、集約の状態から Projector の `project_payout_data` が同じトランザクションで作る。`last_event_at` には集約が最後に受け入れた日時を入れ、比べない
+- `PaymentPayout` は、集約の状態から Projector の `project_payout_data` が同じトランザクションで作る。
 - 明細を入金に紐付けるのは、Ledger 集約が行う。集約の ID は `stripe:po_xxx`
 
 ## 投稿者への支払
