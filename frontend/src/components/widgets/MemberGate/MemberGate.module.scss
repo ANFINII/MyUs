@@ -11,7 +11,7 @@
     position: absolute;
     inset: calc(var(--gate-bleed, 1) * -20px);
     padding: 16px;
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.15);
     z-index: 60;
 
     .center {
