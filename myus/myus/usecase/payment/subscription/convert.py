@@ -3,8 +3,6 @@ from datetime import date, datetime, timedelta, timezone
 from typing import assert_never
 from myus.domain.channel.interface import ChannelInterface
 from myus.domain.es.interface import EventStoreInterface
-from myus.domain.es.projection.data import ProjectionProgressData
-from myus.domain.es.projection.interface import FilterOption as ProjectionProgressFilterOption, PageOption as ProjectionProgressPageOption, ProjectionProgressInterface, SortOption as ProjectionProgressSortOption
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
 from myus.domain.payment.event.data import ProviderSubscriptionData
 from myus.domain.payment.plan import PLAN_MAP, get_plan
@@ -33,7 +31,7 @@ from myus.utils.functions.map import country_locale, mail_locale
 from myus.utils.functions.payment import price_text
 from myus.utils.functions.transaction import atomic_result
 from ..common import get_payment_repository, save_payment_customer_data
-from ...es.convert import handle_command
+from ...es.convert import handle_command, get_progress_data, save_progress_data, save_projection_data
 from ...notification.convert import create_notification_data
 from ...product.convert import find_price, get_price_data, get_price_external_id_data, get_price_product_data, get_subscription_price_data
 from ...user.convert import save_user_data
@@ -259,19 +257,11 @@ def save_provider_subscription_data(provider_subscription: ProviderSubscriptionD
 @Result.shield_exception()
 def project_subscription_data(state: SubscriptionState) -> Result[None, FatalError]:
     aggregate_id = subscription_aggregate_id(state.detail.provider, state.detail.external_id)
-    repo = injector.get(ProjectionProgressInterface)
-    filter = ProjectionProgressFilterOption(projector=ProjectorName.SUBSCRIPTION, aggregate_type=SUBSCRIPTION_AGGREGATE_TYPE, aggregate_id=aggregate_id)
-    ids_ret = repo.get_ids(filter, ProjectionProgressSortOption(), ProjectionProgressPageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+    progress_ret = get_progress_data(ProjectorName.SUBSCRIPTION, SUBSCRIPTION_AGGREGATE_TYPE, aggregate_id)
+    if progress_ret.is_err:
+        return Result.err(progress_ret.err_value)
 
-    ids = ids_ret.ok_value
-    progresses_ret = repo.bulk_get(ids)
-    if progresses_ret.is_err:
-        return Result.err(progresses_ret.err_value)
-
-    progresses = progresses_ret.ok_value
-    progress = progresses[0] if len(progresses) > 0 else None
+    progress = progress_ret.ok_value
     if progress is not None and state.seq <= progress.last_applied_seq:
         return Result.ok(None)
 
@@ -279,57 +269,28 @@ def project_subscription_data(state: SubscriptionState) -> Result[None, FatalErr
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
-    new_progress = ProjectionProgressData(
-        id=progress.id if progress is not None else 0,
-        aggregate_type=SUBSCRIPTION_AGGREGATE_TYPE,
-        aggregate_id=aggregate_id,
-        projector=ProjectorName.SUBSCRIPTION,
-        last_applied_seq=state.seq,
-    )
-    progress_ret = repo.bulk_save([new_progress])
-    if progress_ret.is_err:
-        return Result.err(progress_ret.err_value)
+    save_progress_ret = save_progress_data(progress, ProjectorName.SUBSCRIPTION, SUBSCRIPTION_AGGREGATE_TYPE, aggregate_id, state.seq)
+    if save_progress_ret.is_err:
+        return Result.err(save_progress_ret.err_value)
 
     return Result.ok(None)
 
 
 @Result.shield_exception()
 def save_subscription_projection_data() -> Result[int, CommandError]:
-    delete_ret = delete_subscription_progress_data()
-    if delete_ret.is_err:
-        return Result.err(delete_ret.err_value)
-
-    repo = injector.get(EventStoreInterface)
-    aggregate_ids_ret = repo.get_aggregate_ids(SUBSCRIPTION_AGGREGATE_TYPE)
-    if aggregate_ids_ret.is_err:
-        return Result.err(aggregate_ids_ret.err_value)
-
-    aggregate_ids = aggregate_ids_ret.ok_value
-    for aggregate_id in aggregate_ids:
-        state_ret = get_subscription_state_data(aggregate_id)
-        if state_ret.is_err:
-            return Result.err(state_ret.err_value)
-
-        state = state_ret.ok_value
-        project_ret = project_subscription_data(state)
-        if project_ret.is_err:
-            return Result.err(project_ret.err_value)
-
-    log.info("reprojected", projector=ProjectorName.SUBSCRIPTION.value, count=len(aggregate_ids))
-    return Result.ok(len(aggregate_ids))
+    return save_projection_data(ProjectorName.SUBSCRIPTION, SUBSCRIPTION_AGGREGATE_TYPE, reproject_subscription_data)
 
 
 @Result.shield_exception()
-def delete_subscription_progress_data() -> Result[None, FatalError]:
-    progress_repo = injector.get(ProjectionProgressInterface)
-    progress_ids_ret = progress_repo.get_ids(ProjectionProgressFilterOption(projector=ProjectorName.SUBSCRIPTION), ProjectionProgressSortOption(), ProjectionProgressPageOption())
-    if progress_ids_ret.is_err:
-        return Result.err(progress_ids_ret.err_value)
+def reproject_subscription_data(aggregate_id: str) -> Result[None, HistoryError]:
+    state_ret = get_subscription_state_data(aggregate_id)
+    if state_ret.is_err:
+        return Result.err(state_ret.err_value)
 
-    progress_ids = progress_ids_ret.ok_value
-    progress_ret = progress_repo.bulk_delete(progress_ids)
-    if progress_ret.is_err:
-        return Result.err(progress_ret.err_value)
+    state = state_ret.ok_value
+    project_ret = project_subscription_data(state)
+    if project_ret.is_err:
+        return Result.err(project_ret.err_value)
 
     return Result.ok(None)
 

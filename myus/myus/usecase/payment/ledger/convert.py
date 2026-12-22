@@ -5,8 +5,6 @@ from django.utils.timezone import localdate
 from myus.domain.es.interface import EventStoreInterface
 from myus.domain.es.ledger_index.data import LedgerEntryIndexData
 from myus.domain.es.ledger_index.interface import FilterOption as LedgerEntryIndexFilterOption, LedgerEntryIndexInterface, PageOption as LedgerEntryIndexPageOption, SortOption as LedgerEntryIndexSortOption
-from myus.domain.es.projection.data import ProjectionProgressData
-from myus.domain.es.projection.interface import FilterOption as ProjectionProgressFilterOption, PageOption as ProjectionProgressPageOption, ProjectionProgressInterface, SortOption as ProjectionProgressSortOption
 from myus.domain.payment.event.interface import FilterOption as PaymentEventFilterOption, PageOption as PaymentEventPageOption, SortOption as PaymentEventSortOption, PaymentEventInterface
 from myus.domain.payment.ledger.apply import replay
 from myus.domain.payment.ledger.data import LedgerEntryData
@@ -20,7 +18,7 @@ from myus.utils.enum.es import ProjectorName
 from myus.utils.enum.payment import LedgerEntryType, PaymentProvider
 from ..payout.convert import get_payout_data
 from ..transaction.convert import get_transaction_data
-from ...es.convert import handle_command
+from ...es.convert import handle_command, get_progress_data, save_progress_data, save_projection_data
 
 
 @Result.shield_exception()
@@ -95,19 +93,11 @@ def save_closed_ledger_data(provider: PaymentProvider, fiscal_year: int, occurre
 
 @Result.shield_exception()
 def project_ledger_data(provider: PaymentProvider, aggregate_id: str) -> Result[None, HistoryError]:
-    repo = injector.get(ProjectionProgressInterface)
-    filter = ProjectionProgressFilterOption(projector=ProjectorName.LEDGER, aggregate_type=LEDGER_AGGREGATE_TYPE, aggregate_id=aggregate_id)
-    ids_ret = repo.get_ids(filter, ProjectionProgressSortOption(), ProjectionProgressPageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+    progress_ret = get_progress_data(ProjectorName.LEDGER, LEDGER_AGGREGATE_TYPE, aggregate_id)
+    if progress_ret.is_err:
+        return Result.err(progress_ret.err_value)
 
-    ids = ids_ret.ok_value
-    progresses_ret = repo.bulk_get(ids)
-    if progresses_ret.is_err:
-        return Result.err(progresses_ret.err_value)
-
-    progresses = progresses_ret.ok_value
-    progress = progresses[0] if len(progresses) > 0 else None
+    progress = progress_ret.ok_value
     event_repo = injector.get(EventStoreInterface)
     load_ret = event_repo.load(LEDGER_AGGREGATE_TYPE, aggregate_id, progress.last_applied_seq if progress is not None else 0)
     if load_ret.is_err:
@@ -131,16 +121,9 @@ def project_ledger_data(provider: PaymentProvider, aggregate_id: str) -> Result[
         if save_ret.is_err:
             return Result.err(save_ret.err_value)
 
-    new_progress = ProjectionProgressData(
-        id=progress.id if progress is not None else 0,
-        aggregate_type=LEDGER_AGGREGATE_TYPE,
-        aggregate_id=aggregate_id,
-        projector=ProjectorName.LEDGER,
-        last_applied_seq=envelopes[-1].seq,
-    )
-    progress_ret = repo.bulk_save([new_progress])
-    if progress_ret.is_err:
-        return Result.err(progress_ret.err_value)
+    save_progress_ret = save_progress_data(progress, ProjectorName.LEDGER, LEDGER_AGGREGATE_TYPE, aggregate_id, envelopes[-1].seq)
+    if save_progress_ret.is_err:
+        return Result.err(save_progress_ret.err_value)
 
     log.info("projected", aggregate_id=aggregate_id, count=len(envelopes))
     return Result.ok(None)
@@ -214,28 +197,15 @@ def save_ledger_payout_data(provider: PaymentProvider, linked: LedgerPayoutLinke
 
 @Result.shield_exception()
 def save_ledger_projection_data() -> Result[int, CommandError]:
-    delete_ret = delete_ledger_projection_data()
+    delete_ret = delete_ledger_entries_data()
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    repo = injector.get(EventStoreInterface)
-    aggregate_ids_ret = repo.get_aggregate_ids(LEDGER_AGGREGATE_TYPE)
-    if aggregate_ids_ret.is_err:
-        return Result.err(aggregate_ids_ret.err_value)
-
-    aggregate_ids = aggregate_ids_ret.ok_value
-    for aggregate_id in aggregate_ids:
-        provider = PaymentProvider(aggregate_id.split(":")[0])
-        project_ret = project_ledger_data(provider, aggregate_id)
-        if project_ret.is_err:
-            return Result.err(project_ret.err_value)
-
-    log.info("reprojected", projector=ProjectorName.LEDGER.value, count=len(aggregate_ids))
-    return Result.ok(len(aggregate_ids))
+    return save_projection_data(ProjectorName.LEDGER, LEDGER_AGGREGATE_TYPE, lambda aggregate_id: project_ledger_data(PaymentProvider(aggregate_id.split(":")[0]), aggregate_id))
 
 
 @Result.shield_exception()
-def delete_ledger_projection_data() -> Result[None, FatalError]:
+def delete_ledger_entries_data() -> Result[None, FatalError]:
     repo = injector.get(LedgerEntryInterface)
     ids_ret = repo.get_ids(LedgerEntryFilterOption(), LedgerEntrySortOption(), LedgerEntryPageOption())
     if ids_ret.is_err:
@@ -245,15 +215,5 @@ def delete_ledger_projection_data() -> Result[None, FatalError]:
     delete_ret = repo.bulk_delete(ids)
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
-
-    progress_repo = injector.get(ProjectionProgressInterface)
-    progress_ids_ret = progress_repo.get_ids(ProjectionProgressFilterOption(projector=ProjectorName.LEDGER), ProjectionProgressSortOption(), ProjectionProgressPageOption())
-    if progress_ids_ret.is_err:
-        return Result.err(progress_ids_ret.err_value)
-
-    progress_ids = progress_ids_ret.ok_value
-    progress_ret = progress_repo.bulk_delete(progress_ids)
-    if progress_ret.is_err:
-        return Result.err(progress_ret.err_value)
 
     return Result.ok(None)

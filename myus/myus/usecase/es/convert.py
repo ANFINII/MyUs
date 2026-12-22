@@ -2,7 +2,12 @@ from collections.abc import Callable
 from datetime import datetime
 from myus.domain.es.data import EventEnvelopeData
 from myus.domain.es.interface import EventStoreInterface
-from myus.utils.common.result import CommandError, ConflictError, FatalError, HistoryCorruptedError, Result, ValidateError
+from myus.domain.es.projection.data import ProjectionProgressData
+from myus.domain.es.projection.interface import FilterOption, PageOption, ProjectionProgressInterface, SortOption
+from myus.injectors.container import injector
+from myus.utils.common.logger import log
+from myus.utils.common.result import CommandError, ConflictError, FatalError, HistoryCorruptedError, HistoryError, Result, ValidateError
+from myus.utils.enum.es import ProjectorName
 from myus.utils.functions.es import new_event_id
 
 
@@ -60,3 +65,72 @@ def handle_command[S, E](
                 return Result.err(error)
 
     return Result.err(ConflictError(f"retry exhausted aggregate={aggregate_type}:{aggregate_id}"))
+
+
+@Result.shield_exception()
+def get_progress_data(projector: ProjectorName, aggregate_type: str, aggregate_id: str) -> Result[ProjectionProgressData | None, FatalError]:
+    repo = injector.get(ProjectionProgressInterface)
+    ids_ret = repo.get_ids(FilterOption(projector=projector, aggregate_type=aggregate_type, aggregate_id=aggregate_id), SortOption(), PageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0] if len(objs) > 0 else None)
+
+
+@Result.shield_exception()
+def save_progress_data(progress: ProjectionProgressData | None, projector: ProjectorName, aggregate_type: str, aggregate_id: str, seq: int) -> Result[None, FatalError]:
+    repo = injector.get(ProjectionProgressInterface)
+    new_progress = ProjectionProgressData(
+        id=progress.id if progress is not None else 0,
+        aggregate_type=aggregate_type,
+        aggregate_id=aggregate_id,
+        projector=projector,
+        last_applied_seq=seq,
+    )
+    save_ret = repo.bulk_save([new_progress])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def delete_progress_data(projector: ProjectorName) -> Result[None, FatalError]:
+    repo = injector.get(ProjectionProgressInterface)
+    ids_ret = repo.get_ids(FilterOption(projector=projector), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    delete_ret = repo.bulk_delete(ids)
+    if delete_ret.is_err:
+        return Result.err(delete_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def save_projection_data(projector: ProjectorName, aggregate_type: str, project: Callable[[str], Result[None, HistoryError]]) -> Result[int, CommandError]:
+    delete_ret = delete_progress_data(projector)
+    if delete_ret.is_err:
+        return Result.err(delete_ret.err_value)
+
+    repo = injector.get(EventStoreInterface)
+    aggregate_ids_ret = repo.get_aggregate_ids(aggregate_type)
+    if aggregate_ids_ret.is_err:
+        return Result.err(aggregate_ids_ret.err_value)
+
+    aggregate_ids = aggregate_ids_ret.ok_value
+    for aggregate_id in aggregate_ids:
+        project_ret = project(aggregate_id)
+        if project_ret.is_err:
+            return Result.err(project_ret.err_value)
+
+    log.info("reprojected", projector=projector.value, count=len(aggregate_ids))
+    return Result.ok(len(aggregate_ids))

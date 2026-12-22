@@ -1,7 +1,5 @@
 from datetime import datetime
 from myus.domain.es.interface import EventStoreInterface
-from myus.domain.es.projection.data import ProjectionProgressData
-from myus.domain.es.projection.interface import FilterOption as ProjectionProgressFilterOption, PageOption as ProjectionProgressPageOption, ProjectionProgressInterface, SortOption as ProjectionProgressSortOption
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.domain.payment.transaction.apply import replay
 from myus.domain.payment.transaction.data import TransactionData
@@ -17,7 +15,7 @@ from myus.utils.enum.payment import PaymentProvider
 from ..common import TAX_RATE, save_payment_customer_data
 from ..purchase.convert import save_purchase_state_data
 from ..seller.convert import get_product_seller_id_data
-from ...es.convert import handle_command
+from ...es.convert import handle_command, get_progress_data, save_progress_data, save_projection_data
 from ...product.convert import get_price_data
 from ...user.core import get_user_data
 
@@ -117,19 +115,11 @@ def save_transaction_state_data(aggregate_id: str) -> Result[TransactionData, Hi
 @Result.shield_exception()
 def project_transaction_data(state: TransactionState) -> Result[None, FatalError]:
     aggregate_id = transaction_aggregate_id(state.detail.provider, state.detail.external_id)
-    repo = injector.get(ProjectionProgressInterface)
-    filter = ProjectionProgressFilterOption(projector=ProjectorName.TRANSACTION, aggregate_type=TRANSACTION_AGGREGATE_TYPE, aggregate_id=aggregate_id)
-    ids_ret = repo.get_ids(filter, ProjectionProgressSortOption(), ProjectionProgressPageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+    progress_ret = get_progress_data(ProjectorName.TRANSACTION, TRANSACTION_AGGREGATE_TYPE, aggregate_id)
+    if progress_ret.is_err:
+        return Result.err(progress_ret.err_value)
 
-    ids = ids_ret.ok_value
-    progresses_ret = repo.bulk_get(ids)
-    if progresses_ret.is_err:
-        return Result.err(progresses_ret.err_value)
-
-    progresses = progresses_ret.ok_value
-    progress = progresses[0] if len(progresses) > 0 else None
+    progress = progress_ret.ok_value
     if progress is not None and state.seq <= progress.last_applied_seq:
         return Result.ok(None)
 
@@ -137,16 +127,9 @@ def project_transaction_data(state: TransactionState) -> Result[None, FatalError
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
-    new_progress = ProjectionProgressData(
-        id=progress.id if progress is not None else 0,
-        aggregate_type=TRANSACTION_AGGREGATE_TYPE,
-        aggregate_id=aggregate_id,
-        projector=ProjectorName.TRANSACTION,
-        last_applied_seq=state.seq,
-    )
-    progress_ret = repo.bulk_save([new_progress])
-    if progress_ret.is_err:
-        return Result.err(progress_ret.err_value)
+    save_progress_ret = save_progress_data(progress, ProjectorName.TRANSACTION, TRANSACTION_AGGREGATE_TYPE, aggregate_id, state.seq)
+    if save_progress_ret.is_err:
+        return Result.err(save_progress_ret.err_value)
 
     return Result.ok(None)
 
@@ -245,40 +228,18 @@ def save_transaction_data(state: TransactionState) -> Result[None, FatalError]:
 
 @Result.shield_exception()
 def save_transaction_projection_data() -> Result[int, CommandError]:
-    delete_ret = delete_transaction_progress_data()
-    if delete_ret.is_err:
-        return Result.err(delete_ret.err_value)
-
-    repo = injector.get(EventStoreInterface)
-    aggregate_ids_ret = repo.get_aggregate_ids(TRANSACTION_AGGREGATE_TYPE)
-    if aggregate_ids_ret.is_err:
-        return Result.err(aggregate_ids_ret.err_value)
-
-    aggregate_ids = aggregate_ids_ret.ok_value
-    for aggregate_id in aggregate_ids:
-        state_ret = get_transaction_state_data(aggregate_id)
-        if state_ret.is_err:
-            return Result.err(state_ret.err_value)
-
-        state = state_ret.ok_value
-        project_ret = project_transaction_data(state)
-        if project_ret.is_err:
-            return Result.err(project_ret.err_value)
-
-    log.info("reprojected", projector=ProjectorName.TRANSACTION.value, count=len(aggregate_ids))
-    return Result.ok(len(aggregate_ids))
+    return save_projection_data(ProjectorName.TRANSACTION, TRANSACTION_AGGREGATE_TYPE, reproject_transaction_data)
 
 
 @Result.shield_exception()
-def delete_transaction_progress_data() -> Result[None, FatalError]:
-    repo = injector.get(ProjectionProgressInterface)
-    ids_ret = repo.get_ids(ProjectionProgressFilterOption(projector=ProjectorName.TRANSACTION), ProjectionProgressSortOption(), ProjectionProgressPageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+def reproject_transaction_data(aggregate_id: str) -> Result[None, HistoryError]:
+    state_ret = get_transaction_state_data(aggregate_id)
+    if state_ret.is_err:
+        return Result.err(state_ret.err_value)
 
-    ids = ids_ret.ok_value
-    delete_ret = repo.bulk_delete(ids)
-    if delete_ret.is_err:
-        return Result.err(delete_ret.err_value)
+    state = state_ret.ok_value
+    project_ret = project_transaction_data(state)
+    if project_ret.is_err:
+        return Result.err(project_ret.err_value)
 
     return Result.ok(None)
