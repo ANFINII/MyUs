@@ -117,6 +117,20 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       cell: (p) => formatPrice(p.amount, p.currency, i18n.language),
     },
     {
+      key: 'download',
+      header: t('manage.table.download'),
+      align: 'center',
+      className: table.narrow,
+      cellClass: table.detail,
+      cell: (p) =>
+        p.mediaType === MediaType.Audio || p.mediaType === MediaType.Picture ? (
+          <ButtonCircle title={t('action.download')} icon={<IconDownload size="20" />} background="row_gray" className={style.download} onClick={() => handleDownload(p)} />
+        ) : (
+          '-'
+        ),
+    },
+    detailColumn<PaymentPurchaseOut>(),
+    {
       key: 'createdAt',
       header: t('manage.table.purchasedAt'),
       sortable: true,
@@ -132,20 +146,6 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       className: table.datetime,
       cell: (p) => (p.expiresAt ? formatDatetime(p.expiresAt) : '-'),
     },
-    {
-      key: 'download',
-      header: t('manage.table.download'),
-      align: 'center',
-      className: table.narrow,
-      cellClass: table.detail,
-      cell: (p) =>
-        p.mediaType === MediaType.Audio || p.mediaType === MediaType.Picture ? (
-          <ButtonCircle title={t('action.download')} icon={<IconDownload size="20" />} background="row_gray" className={style.download} onClick={() => handleDownload(p)} />
-        ) : (
-          '-'
-        ),
-    },
-    detailColumn<PaymentPurchaseOut>(),
   ]
 
   const saleColumns: Column<SaleWorkItem>[] = [
