@@ -65,6 +65,7 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
   const isVideo = !isEdit || isEncodeFailed
   const isPublishedAtEdit = !data || toDate(data.publishedAt) > toDate()
   const submitName = isEdit ? t('action.save') : t('action.create')
+  const fetchError = isEdit ? FetchError.Put : FetchError.Post
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
 
@@ -79,22 +80,9 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
   const handleFile = (file: File) => setValues({ ...values, thumbnail: file })
   const handleMovie = (file: File) => setVideo(file)
 
-  const handleCreate = async (request: VideoCreateIn) => {
-    const ret = await postVideo(request)
-    if (ret.isErr()) {
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
-      return
-    }
-    router.push({ pathname: '/manage/video', query: { channel: request.channelUlid } })
-  }
-
-  const handleUpdate = async (ulid: string, request: VideoUpdateIn) => {
-    const ret = await putVideo(ulid, request)
-    if (ret.isErr()) {
-      handleToast(errorMessage(ret.error, FetchError.Put), true)
-      return
-    }
-    handleToast(Fetch.Save, false)
+  const handleSave = (channelUlid: string, request: VideoUpdateIn) => {
+    if (data) return putVideo(data.ulid, request)
+    return postVideo({ channelUlid, ...request })
   }
 
   const handleForm = async () => {
@@ -105,18 +93,20 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
     if (isVideo && video) {
       const uploadRet = await handleUpload(video, channelUlid)
       if (uploadRet.isErr()) {
-        handleToast(errorMessage(uploadRet.error, isEdit ? FetchError.Put : FetchError.Post), true)
+        handleToast(errorMessage(uploadRet.error, fetchError), true)
         return
       }
       videoUpload = uploadRet.value
     }
     handleLoading(true)
-    if (data) {
-      await handleUpdate(data.ulid, { ...request, videoUpload })
-    } else {
-      await handleCreate({ ...values, videoUpload })
-    }
+    const ret = await handleSave(channelUlid, { ...request, videoUpload })
     handleLoading(false)
+    if (ret.isErr()) {
+      handleToast(errorMessage(ret.error, fetchError), true)
+      return
+    }
+    handleToast(Fetch.Save, false)
+    router.push({ pathname: '/manage/video', query: { channel: channelUlid } })
   }
 
   const button = (
