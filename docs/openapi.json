@@ -13097,6 +13097,8 @@
       },
       "BarColor": {
         "enum": [
+          "Aurora",
+          "Midnight",
           "Default",
           "Cyan",
           "Red",
@@ -13105,9 +13107,7 @@
           "Green",
           "Purple",
           "Pink",
-          "White",
-          "Aurora",
-          "Midnight"
+          "White"
         ],
         "title": "BarColor",
         "type": "string"

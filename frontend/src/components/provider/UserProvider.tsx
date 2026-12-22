@@ -12,7 +12,7 @@ export interface UserContextValue {
 
 export const UserContext = createContext<UserContextValue | undefined>(undefined)
 
-const initUser = { avatar: '', ulid: '', nickname: '', barColor: BarColor.Default, audioBarColor: BarColor.Default, playerColor: PlayerColor.Default, isSearchTagShown: true, isActive: false, isStaff: false, isVideoAdOff: false, isAiConnected: false, aiProviders: [] }
+const initUser = { avatar: '', ulid: '', nickname: '', barColor: BarColor.Default, audioBarColor: BarColor.Aurora, playerColor: PlayerColor.Default, isSearchTagShown: true, isActive: false, isStaff: false, isVideoAdOff: false, isAiConnected: false, aiProviders: [] }
 
 interface Props {
   children: React.ReactNode

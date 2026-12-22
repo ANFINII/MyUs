@@ -938,17 +938,17 @@
       "audioBarColor": "Audio progress bar color",
       "playerColor": "Audio player color",
       "barColors": {
+        "Aurora": "MyUs gradient",
+        "Midnight": "MyUs Midnight",
         "Default": "Default",
-        "Cyan": "Bright teal",
+        "Cyan": "Teal",
         "Red": "Red",
         "Orange": "Orange",
         "Yellow": "Yellow",
         "Green": "Green",
         "Purple": "Purple",
         "Pink": "Pink",
-        "White": "White",
-        "Aurora": "MyUs gradient",
-        "Midnight": "MyUs Midnight"
+        "White": "White"
       },
       "playerColors": {
         "Default": "Default",

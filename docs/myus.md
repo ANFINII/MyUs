@@ -53,7 +53,7 @@
 #### UserCustom
 - 見る人ごとの見え方の好み。設定の画面は `/setting/custom`
 - 動画の再生バーの色 `bar_color`
-- オーディオの再生バーの色 `audio_bar_color`
+- オーディオの再生バーの色 `audio_bar_color`。初めは MyUs グラデーション
 - オーディオのプレーヤーの色 `player_color`
 - 全体広告を出すか `is_ad_shown`。初めは出す。出さないにできるのは `Plan.is_hide_global_ad` が真のプランだけ
 - 検索タグを表示するか `is_search_tag_shown`。初めは表示する。止めると、ヘッダーの下の検索タグの帯を出さず、画面の中身がその分広がる
