@@ -203,6 +203,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       cellClass: table.number,
       cell: (p) => formatPrice(p.earning, p.currency, i18n.language),
     },
+    detailColumn<SaleWorkItem>(),
     {
       key: 'createdAt',
       header: t('manage.table.lastSoldAt'),
@@ -211,7 +212,6 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       className: table.datetime,
       cell: (p) => formatDatetime(p.createdAt),
     },
-    detailColumn<SaleWorkItem>(),
   ]
 
   const joinColumns: Column<PaymentMembershipJoinOut>[] = [
@@ -232,22 +232,6 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       cell: (p) => formatPrice(p.price.amount, p.price.currency, i18n.language),
     },
     {
-      key: 'startedAt',
-      header: t('manage.table.joinedAt'),
-      sortable: true,
-      sortValue: (p) => toDate(p.startedAt).getTime(),
-      className: table.datetime,
-      cell: (p) => formatDatetime(p.startedAt),
-    },
-    {
-      key: 'periodEndsAt',
-      header: t('manage.table.renewalAt'),
-      sortable: true,
-      sortValue: (p) => toDate(p.periodEndsAt).getTime(),
-      className: table.datetime,
-      cell: (p) => (p.isCanceled ? t('manage.membership.endsOn', { date: formatNumericDate(p.periodEndsAt) }) : formatNumericDate(p.periodEndsAt)),
-    },
-    {
       key: 'status',
       header: t('manage.table.status'),
       className: table.narrow,
@@ -260,6 +244,22 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       className: table.narrow,
       cellClass: table.detail,
       cell: (p) => <ButtonLink href={`/userpage/${p.channel.owner.ulid}?channel=${p.channel.ulid}`} background="row_gray" />,
+    },
+    {
+      key: 'periodEndsAt',
+      header: t('manage.table.renewalAt'),
+      sortable: true,
+      sortValue: (p) => toDate(p.periodEndsAt).getTime(),
+      className: table.datetime,
+      cell: (p) => (p.isCanceled ? t('manage.membership.endsOn', { date: formatNumericDate(p.periodEndsAt) }) : formatNumericDate(p.periodEndsAt)),
+    },
+    {
+      key: 'startedAt',
+      header: t('manage.table.joinedAt'),
+      sortable: true,
+      sortValue: (p) => toDate(p.startedAt).getTime(),
+      className: table.datetime,
+      cell: (p) => formatDatetime(p.startedAt),
     },
   ]
 
