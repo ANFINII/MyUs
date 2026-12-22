@@ -398,7 +398,7 @@ def update_comic(user_id: int, ulid: str, input: ComicUpdateDTO, thumbnail: Uplo
     if not obj.is_published and input.is_published:
         notification_ret = create_publish_notification_data(user_id, NotificationTypeNo.COMIC, obj.id, NotificationObjectType.COMIC)
         if notification_ret.is_err:
-            return Result.err(notification_ret.err_value)
+            log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.COMIC.value, object_id=obj.id)
 
     return Result.ok(None)
 

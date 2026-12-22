@@ -456,10 +456,17 @@ def update_audio(user_id: int, ulid: str, input: AudioUpdateDTO, thumbnail: Uplo
     if thumbnail is not None:
         delete_stored_files([obj.thumbnail], public_storage())
 
+    if audio is not None:
+        delete_stored_files([obj.audio], public_storage())
+        start_encoder()
+
+    if obj.hires is not None and hires_data is not None and hires_data.file != obj.hires.file:
+        delete_stored_files([obj.hires.file], private_storage())
+
     if not obj.is_published and input.is_published and obj.encode_status == EncodeStatus.DONE:
         notification_ret = create_publish_notification_data(user_id, NotificationTypeNo.AUDIO, obj.id, NotificationObjectType.AUDIO)
         if notification_ret.is_err:
-            return Result.err(notification_ret.err_value)
+            log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.AUDIO.value, object_id=obj.id)
 
     return Result.ok(None)
 

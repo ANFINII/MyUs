@@ -409,11 +409,12 @@ def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, thumbnail: Uplo
 
     if update_data.video != obj.video:
         delete_video_files(obj.video)
+        start_encoder()
 
     if not obj.is_published and input.is_published and obj.convert != "":
         notification_ret = create_publish_notification_data(user_id, NotificationTypeNo.VIDEO, obj.id, NotificationObjectType.VIDEO)
         if notification_ret.is_err:
-            return Result.err(notification_ret.err_value)
+            log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.VIDEO.value, object_id=obj.id)
 
     return Result.ok(None)
 
