@@ -1,11 +1,11 @@
-We received a sign-up request, but this email address is already registered.
+We got a sign-up request, but this email address is already registered.
 Log in from the URL below.
-If you have forgotten your password, you can reset it from the login page.
+If you forgot your password, you can reset it on the login page.
 
 > Log in
 {{ action_url }}
 
-If you did not sign up, you can safely delete this email.
+If you did not sign up, please delete this email.
 
 --
 MyUs

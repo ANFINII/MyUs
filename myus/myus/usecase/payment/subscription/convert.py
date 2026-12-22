@@ -489,7 +489,6 @@ def notify_price_change_data(subscription: SubscriptionData) -> Result[bool, Fat
     is_raised = new_price.amount > old_price.amount
     applies_on = (datetime.now(timezone.utc) + timedelta(days=PRICE_NOTICE_DAYS)).date()
     context = {
-        "nickname": user.user.nickname,
         "name": name,
         "old_price": price_text(old_price.amount, old_price.currency, locale),
         "new_price": price_text(new_price.amount, new_price.currency, locale),
