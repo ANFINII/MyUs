@@ -1,11 +1,9 @@
-Hi {{ nickname }},
-
 The monthly price of {{ name }} is changing from {{ old_price }} to {{ new_price }}.
 {{ applies }}
 
-If you do not want to continue at the new price, please cancel before then.
+If you do not want to continue, please cancel before the change.
 
-▼ Check your subscription
+▼ View subscription
 {{ action_url }}
 
 --

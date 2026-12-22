@@ -1,10 +1,10 @@
 {% extends "registration/email/base.html" %}
-{% block title %}このメールアドレスは登録済みです{% endblock %}
-{% block preheader %}アカウント登録の申し込みを受け付けましたが、このメールアドレスは、すでに登録されています。ログインするか、パスワードを忘れたときは再設定してください。{% endblock %}
-{% block heading %}このメールアドレスは登録済みです{% endblock %}
-{% block lead %}アカウント登録の申し込みを受け付けましたが、このメールアドレスは、すでに登録されています。ログインするか、パスワードを忘れたときは再設定してください。{% endblock %}
+{% block title %}すでに登録されています{% endblock %}
+{% block preheader %}登録の申し込みがありましたが、このメールアドレスは、すでに登録されています。パスワードを忘れた場合は、ログインの画面から再設定できます。{% endblock %}
+{% block heading %}すでに登録されています{% endblock %}
+{% block lead %}登録の申し込みがありましたが、このメールアドレスは、すでに登録されています。パスワードを忘れた場合は、ログインの画面から再設定できます。{% endblock %}
 {% block button %}ログインする{% endblock %}
 {% block limit_row %}{% endblock %}
-{% block fallback %}ボタンが押せないときは、次の URL をブラウザに貼りつけてください。{% endblock %}
-{% block ignore %}申し込んでいない場合は、何もせずに削除してください。{% endblock %}
+{% block fallback %}ボタンが押せない場合は、下記の URL をブラウザに貼りつけてください。{% endblock %}
+{% block ignore %}申し込んでいない場合は、このメールは削除してください。{% endblock %}
 {% block footer %}このメールは送信専用です。お問い合わせは support@myus.media まで。{% endblock %}

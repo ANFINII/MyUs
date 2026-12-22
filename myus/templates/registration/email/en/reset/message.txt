@@ -1,13 +1,11 @@
-Dear {{ nickname }},
-
-We received a request to reset your password.
+We got your request to reset your password.
 Open the URL below to set a new password.
 This link is valid for 1 hour.
 
 > Reset password
 {{ action_url }}
 
-If you did not request this, delete this email. Your password will not change.
+If you did not request this, please delete this email. Your password will not change.
 
 --
 MyUs
