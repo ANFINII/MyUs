@@ -5,7 +5,7 @@ import { MessageOut, MessagePollCreateIn } from 'api/schema/media/interaction/me
 import { ReactionEmoji } from 'utils/constants/enum'
 import { reactionEmojiMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
-import { bottomSpace, markSelfMentions, messageElementId, messageText, removeMessageLinks, topSpace, isEmptyHtml } from 'utils/functions/media/chat'
+import { markSelfMentions, messageElementId, messageText, removeMessageLinks, isEmptyHtml } from 'utils/functions/media/chat'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -30,7 +30,6 @@ import MessagePoll from '../MessagePoll'
 import MessageSheet from '../MessageSheet'
 
 const REPLY_AUTHOR_MAX = 3
-const POPUP_HEIGHT = 120
 const LONG_PRESS_MS = 500
 
 interface Props {
@@ -61,9 +60,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const pickerRef = useRef<HTMLDivElement>(null)
   const pickerTriggerRef = useRef<HTMLButtonElement>(null)
   const [isMenu, setIsMenu] = useState<boolean>(false)
-  const [isMenuUp, setIsMenuUp] = useState<boolean>(false)
   const [isPicker, setIsPicker] = useState<boolean>(false)
-  const [isPickerUp, setIsPickerUp] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isEdited, setIsEdited] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
@@ -77,12 +74,6 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const linkPath = 'parentUlid' in message ? `/media/chat/${chatUlid}/thread/${message.parentUlid}/${message.ulid}` : `/media/chat/${chatUlid}/message/${message.ulid}`
   const isOwner = message.author.ulid === user.ulid
   const text = removeMessageLinks(message.text, [...links.map((l) => l.href), ...mediaLinks.map((item) => item.href), ...externalLinks.map((item) => item.href)])
-
-  const isPopupUp = (): boolean => {
-    if (!actionRef.current) return false
-    const bottom = bottomSpace(actionRef.current)
-    return bottom < POPUP_HEIGHT && topSpace(actionRef.current) > bottom
-  }
 
   const handleModal = () => setIsModal(!isModal)
   const handleSheet = () => setIsSheet(!isSheet)
@@ -134,12 +125,10 @@ export default function MessageItem(props: Props): React.JSX.Element {
   }
 
   const handlePicker = () => {
-    if (!isPicker) setIsPickerUp(isPopupUp())
     setIsPicker(!isPicker)
   }
 
   const handleMenu = () => {
-    if (!isMenu) setIsMenuUp(isPopupUp())
     setIsMenu(!isMenu)
   }
 
@@ -243,9 +232,9 @@ export default function MessageItem(props: Props): React.JSX.Element {
               <IconSmile size="16" />
             </button>
           )}
-          <ActionButton open={isMenu} onMenu={handleMenu} listClassName={cx(style.message_menu, isMenuUp && style.up)} actionItems={actionItems} />
+          <ActionButton open={isMenu} onMenu={handleMenu} listClassName={style.message_menu} actionItems={actionItems} />
           {isPicker && (
-            <div ref={pickerRef} className={cx(style.message_reaction_picker, isPickerUp && style.up)}>
+            <div ref={pickerRef} className={style.message_reaction_picker}>
               {Object.values(ReactionEmoji).map((emoji) => (
                 <button key={emoji} type="button" onClick={() => handleReaction(emoji)}>
                   {reactionEmojiMap[emoji]}
