@@ -59,8 +59,8 @@
     background:
       linear-gradient(rgb(255, 255, 255) 30%, rgba(255, 255, 255, 0)) top / 100% 24px no-repeat local,
       linear-gradient(rgba(255, 255, 255, 0), rgb(255, 255, 255) 70%) bottom / 100% 24px no-repeat local,
-      linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0)) top / 100% 24px no-repeat scroll,
-      linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.1)) bottom / 100% 24px no-repeat scroll,
+      linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.02) 40%, rgba(0, 0, 0, 0)) top / 100% 24px no-repeat scroll,
+      linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.02) 60%, rgba(0, 0, 0, 0.05)) bottom / 100% 24px no-repeat scroll,
       rgb(255, 255, 255);
     overflow-y: auto;
     z-index: 90;
