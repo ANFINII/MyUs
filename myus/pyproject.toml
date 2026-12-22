@@ -16,7 +16,6 @@ dependencies = [
     "django-cleanup>=9.0.0",
     "django-cors-headers>=4.9.0",
     "django-environ>=0.14.0",
-    "django-import-export>=4.4.7",
     "django-js-asset>=5.0.0",
     "django-ninja>=1.8.0",
     "django-storages[s3]>=1.14.6",
@@ -26,8 +25,6 @@ dependencies = [
     "pillow>=13.0.0",
     "psutil>=7.2.2",
     "pyjwt>=2.15.1",
-    "python-dateutil>=4.0.0",
-    "python-ffmpeg-video-streaming>=0.1.17",
     "requests>=2.34.2",
     "sentry-sdk>=3.1.0",
     "stripe>=17.1.0",
@@ -79,11 +76,6 @@ ignore_missing_imports = true  # 外部ライブラリの型情報が見つか�
 [[tool.mypy.overrides]]
 module = ["myus.adapter.inbound.websocket.consumer"]
 disallow_subclassing_any = false  # channels の WebsocketConsumer は型情報が無いため継承を許可
-disallow_any_unimported = false   # 同上
-
-[[tool.mypy.overrides]]
-module = ["myus.db.admin"]
-disallow_subclassing_any = false  # import_export の ImportExportModelAdmin は型情報が無いため継承を許可
 disallow_any_unimported = false   # 同上
 
 [[tool.mypy.overrides]]

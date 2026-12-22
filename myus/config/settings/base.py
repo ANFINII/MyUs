@@ -65,7 +65,6 @@ INSTALLED_APPS += [
     "corsheaders",
     "channels",
     "django_cleanup",
-    "import_export",
 ]
 
 MIDDLEWARE = [

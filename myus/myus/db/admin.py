@@ -1,5 +1,4 @@
 from typing import Any
-from import_export.admin import ImportExportModelAdmin
 from django.contrib import admin
 from django.contrib.admin.forms import AdminAuthenticationForm
 from django.contrib.auth.models import Group
@@ -119,7 +118,7 @@ class ComicPageInlineAdmin(admin.StackedInline):
 
 
 @admin.register(User)
-class UserAdmin(ImportExportModelAdmin):
+class UserAdmin(admin.ModelAdmin):
     list_display = ("id", "email", "username", "nickname")
     search_fields = ("email", "username", "nickname")
     ordering = ("id",)
@@ -139,7 +138,7 @@ class UserAdmin(ImportExportModelAdmin):
 
 
 @admin.register(AccessLog)
-class AccessLogAdmin(ImportExportModelAdmin):
+class AccessLogAdmin(admin.ModelAdmin):
     list_display = ("id", "ip_address", "type", "type_id", "updated_at")
     search_fields = ("ip_address", "type", "type_id")
     ordering = ("id", "type", "type_id")
@@ -152,7 +151,7 @@ class AccessLogAdmin(ImportExportModelAdmin):
 
 
 @admin.register(SearchTag)
-class SearchTagAdmin(ImportExportModelAdmin):
+class SearchTagAdmin(admin.ModelAdmin):
     list_display = ("id", "author", "sequence", "name")
     list_select_related = ("author",)
     list_per_page = 20
@@ -172,7 +171,7 @@ class SearchTagAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Hashtag)
-class HashtagAdmin(ImportExportModelAdmin):
+class HashtagAdmin(admin.ModelAdmin):
     list_display = ("id", "ulid", "name")
     list_editable = ("name",)
     search_fields = ("ulid", "name")
@@ -187,7 +186,7 @@ class HashtagAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Category)
-class CategoryAdmin(ImportExportModelAdmin):
+class CategoryAdmin(admin.ModelAdmin):
     list_display = ("id", "ulid", "jp_name", "en_name")
     list_editable = ("jp_name", "en_name")
     search_fields = ("ulid", "jp_name", "en_name")
@@ -202,7 +201,7 @@ class CategoryAdmin(ImportExportModelAdmin):
 
 
 @admin.register(NgWord)
-class NgWordAdmin(ImportExportModelAdmin):
+class NgWordAdmin(admin.ModelAdmin):
     list_display = ("id", "word")
     list_editable = ("word",)
     search_fields = ("word",)
@@ -215,7 +214,7 @@ class NgWordAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Video)
-class VideoAdmin(ImportExportModelAdmin):
+class VideoAdmin(admin.ModelAdmin):
     list_display = ("id", "channel", "title", "view_count", "total_like", "comment_count", "score", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
@@ -231,7 +230,7 @@ class VideoAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Audio)
-class AudioAdmin(ImportExportModelAdmin):
+class AudioAdmin(admin.ModelAdmin):
     list_display = ("id", "channel", "title", "view_count", "total_like", "comment_count", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
@@ -247,7 +246,7 @@ class AudioAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Comic)
-class ComicAdmin(ImportExportModelAdmin):
+class ComicAdmin(admin.ModelAdmin):
     list_display = ("id", "channel", "title", "view_count", "total_like", "comment_count", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
@@ -263,7 +262,7 @@ class ComicAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Picture)
-class PictureAdmin(ImportExportModelAdmin):
+class PictureAdmin(admin.ModelAdmin):
     list_display = ("id", "channel", "title", "view_count", "total_like", "comment_count", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
@@ -279,7 +278,7 @@ class PictureAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Blog)
-class BlogAdmin(ImportExportModelAdmin):
+class BlogAdmin(admin.ModelAdmin):
     list_display = ("id", "channel", "title", "view_count", "total_like", "comment_count", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
@@ -295,7 +294,7 @@ class BlogAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Chat)
-class ChatAdmin(ImportExportModelAdmin):
+class ChatAdmin(admin.ModelAdmin):
     list_display = ("id", "channel", "title", "view_count", "total_like", "thread_count", "joined_count", "ends_on", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
@@ -311,7 +310,7 @@ class ChatAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Follow)
-class FollowAdmin(ImportExportModelAdmin):
+class FollowAdmin(admin.ModelAdmin):
     list_display = ("id", "follower", "followee", "created_at")
     list_select_related = ("follower", "followee")
     search_fields = ("follower__nickname", "followee__nickname", "created_at")
@@ -326,7 +325,7 @@ class FollowAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Notification)
-class NotificationAdmin(ImportExportModelAdmin):
+class NotificationAdmin(admin.ModelAdmin):
     list_display = ("id", "sender", "receiver", "type_no", "type_name", "object_id", "title", "confirmed_count", "deleted_count", "created_at")
     list_select_related = ("sender", "receiver")
     search_fields = ("type_name", "created_at")
@@ -346,7 +345,7 @@ class NotificationAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Advertise)
-class AdvertiseAdmin(ImportExportModelAdmin):
+class AdvertiseAdmin(admin.ModelAdmin):
     list_display = ("id", "author", "title", "url", "view_count", "impression", "type", "status", "ends_on", "is_published", "created_at", "updated_at")
     list_select_related = ("author",)
     search_fields = ("title", "author__nickname", "created_at")
@@ -361,7 +360,7 @@ class AdvertiseAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Comment)
-class CommentAdmin(ImportExportModelAdmin):
+class CommentAdmin(admin.ModelAdmin):
     list_display = ("id", "type_no", "type_name", "object_id", "author", "parent", "text", "total_like", "reply_count", "created_at", "updated_at")
     list_select_related = ("author", "parent")
     search_fields = ("text", "author__nickname", "created_at", "updated_at")
@@ -379,7 +378,7 @@ class CommentAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Message)
-class MessageAdmin(ImportExportModelAdmin):
+class MessageAdmin(admin.ModelAdmin):
     list_display = ("id", "author", "chat", "parent", "text", "reply_count", "created_at", "updated_at")
     list_select_related = ("author", "chat", "parent")
     search_fields = ("text", "author__nickname", "created_at", "updated_at")
@@ -397,7 +396,7 @@ class MessageAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Quip)
-class QuipAdmin(ImportExportModelAdmin):
+class QuipAdmin(admin.ModelAdmin):
     list_display = ("id", "author", "channel", "parent", "text", "reply_count", "created_at", "updated_at")
     list_select_related = ("author", "channel", "parent")
     search_fields = ("text", "author__nickname", "created_at", "updated_at")

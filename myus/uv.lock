@@ -450,15 +450,6 @@ wheels = [
 ]
 
 [[package]]
-name = "diff-match-patch"
-version = "20241021"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/0e/ad/32e1777dd57d8e85fa31e3a243af66c538245b8d64b7265bec9a61f2ca33/diff_match_patch-20241021.tar.gz", hash = "sha256:beae57a99fa48084532935ee2968b8661db861862ec82c6f21f4acdd6d835073", size = 39962, upload-time = "2024-10-21T19:41:21.094Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/f7/bb/2aa9b46a01197398b901e458974c20ed107935c26e44e37ad5b0e5511e44/diff_match_patch-20241021-py3-none-any.whl", hash = "sha256:93cea333fb8b2bc0d181b0de5e16df50dd344ce64828226bda07728818936782", size = 43252, upload-time = "2024-10-21T19:41:19.914Z" },
-]
-
-[[package]]
 name = "django"
 version = "6.1.4"
 source = { registry = "https://pypi.org/simple" }
@@ -514,20 +505,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/57/e1/4c4ddcf6e90f023e89edb1d92f9a7fffce61ad4b691df497f2f5c0be6e26/django_environ-0.14.0.tar.gz", hash = "sha256:b6c48d93b9d2ff8a3ea14099e90c35aa4f101c1b4d5f262dfee0d27b06742ed7", size = 60417, upload-time = "2026-06-18T22:49:55.847Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/1a/fe/67b423fc30f16d10259e901320fbc121746bf168aaaad9043e6ebb0110c1/django_environ-0.14.0-py3-none-any.whl", hash = "sha256:8dbe8a57f0a540ab8abd6f54f230de5e99e3a2c9d797cb9caecb037bca3d47d8", size = 20934, upload-time = "2026-06-18T22:49:54.355Z" },
-]
-
-[[package]]
-name = "django-import-export"
-version = "4.4.7"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "diff-match-patch" },
-    { name = "django" },
-    { name = "tablib" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/86/20/b0ac9b2bc6c694db888d4117c83c8a66873e154debd5183520618c914f3d/django_import_export-4.4.7.tar.gz", hash = "sha256:529c4d886c62946da2ff8a7cf5e925c05f91f5ea6b7b1b5a476f3cb0e359edcb", size = 2266517, upload-time = "2026-12-09T17:07:43.416Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/19/ee/b87ca09c859275996328e7bdcaab00a7ff8e672c3952063e34395d15a8c1/django_import_export-4.4.7-py3-none-any.whl", hash = "sha256:c034cb46086a1ae9446489d59c14d7fd92d24b7492e5ca81b39903e04fb09bc4", size = 163291, upload-time = "2026-12-09T17:07:41.714Z" },
 ]
 
 [[package]]
@@ -949,7 +926,6 @@ dependencies = [
     { name = "django-cleanup" },
     { name = "django-cors-headers" },
     { name = "django-environ" },
-    { name = "django-import-export" },
     { name = "django-js-asset" },
     { name = "django-ninja" },
     { name = "django-storages", extra = ["s3"] },
@@ -959,8 +935,6 @@ dependencies = [
     { name = "pillow" },
     { name = "psutil" },
     { name = "pyjwt" },
-    { name = "python-dateutil" },
-    { name = "python-ffmpeg-video-streaming" },
     { name = "requests" },
     { name = "sentry-sdk" },
     { name = "stripe" },
@@ -990,7 +964,6 @@ requires-dist = [
     { name = "django-cleanup", specifier = ">=9.0.0" },
     { name = "django-cors-headers", specifier = ">=4.9.0" },
     { name = "django-environ", specifier = ">=0.14.0" },
-    { name = "django-import-export", specifier = ">=4.4.7" },
     { name = "django-js-asset", specifier = ">=5.0.0" },
     { name = "django-ninja", specifier = ">=1.8.0" },
     { name = "django-storages", extras = ["s3"], specifier = ">=1.14.6" },
@@ -1000,8 +973,6 @@ requires-dist = [
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "psutil", specifier = ">=7.2.2" },
     { name = "pyjwt", specifier = ">=2.15.1" },
-    { name = "python-dateutil", specifier = ">=4.0.0" },
-    { name = "python-ffmpeg-video-streaming", specifier = ">=0.1.17" },
     { name = "requests", specifier = ">=2.34.2" },
     { name = "sentry-sdk", specifier = ">=3.1.0" },
     { name = "stripe", specifier = ">=17.1.0" },
@@ -1256,15 +1227,6 @@ wheels = [
 ]
 
 [[package]]
-name = "python-ffmpeg-video-streaming"
-version = "0.1.17"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/67/b5/7ed38fc1996542193c3de658a99ed0f64bce5a3e70a891ff348f8d90c70f/python_ffmpeg_video_streaming-0.1.17.tar.gz", hash = "sha256:03faa72aa34b4e3dd5de4f702043117c87ed8d9ce8f71a790dbdbc3a9be05ee3", size = 20080, upload-time = "2026-11-24T23:22:05.863Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d8/bc/2c956a2f98738cd1d8bf801e0343b745a6940871a1f0af28bb0e81fde9b9/python_ffmpeg_video_streaming-0.1.17-py3-none-any.whl", hash = "sha256:c052e36f79e160e5b30c20b8ed2d61a2785af78c6de59aca920cf083173b902a", size = 23918, upload-time = "2026-11-24T23:22:04.542Z" },
-]
-
-[[package]]
 name = "pyyaml"
 version = "6.0.5"
 source = { registry = "https://pypi.org/simple" }
@@ -1406,15 +1368,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/a8/ec/09fcf4d5a21aa23974470ab7a0f58e1011dec23effce4b6eaf3b103be1b3/stripe-17.1.0.tar.gz", hash = "sha256:767b8e0f350b2b00fae7f8fbe7e28d4c215aac23529c833f0e77ec20c5f3bb48", size = 1670474, upload-time = "2026-11-19T03:49:33.134Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/7d/96/ee86b1748e0ff130474ac042cbeb683ea15ef210948a86bdbd5e73dbf8df/stripe-17.1.0-py3-none-any.whl", hash = "sha256:c8089bacd9f7d95b62e3f4c0fc6cb5dc719eb09b9d09c6ff330800d36bf8b6eb", size = 2690745, upload-time = "2026-11-19T03:49:30.546Z" },
-]
-
-[[package]]
-name = "tablib"
-version = "3.10.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/96/b9/59d9c8b9c34642e7a718e8a1a7a91af3eb9b48f79bac794263702d41519c/tablib-3.10.0.tar.gz", hash = "sha256:781cfa9a42de8f33c52aff857fd0a04e483de4fd1c53eaaa9a6aeac62bad11de", size = 127128, upload-time = "2026-07-31T17:30:15.577Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fc/0f/3ae17545ff976687f679ed3a101df7017135ee04769e858a4ccea0cc3f3e/tablib-3.10.0-py3-none-any.whl", hash = "sha256:5721bf3a52d491f8f843628a3a3200db164f6ad9e92fb6eaa64dc3f945f30ad9", size = 50170, upload-time = "2026-07-31T17:30:04.925Z" },
 ]
 
 [[package]]
