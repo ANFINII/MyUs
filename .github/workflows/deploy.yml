@@ -8,6 +8,7 @@ on:
       - "myus/**"
       - "Dockerfile"
       - ".dockerignore"
+      - ".github/scripts/register-task-definition.sh"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
@@ -77,20 +78,38 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Deploy
+      - name: Register backend
+        id: backend
         run: |
-          for name in backend worker encoder notifier; do
-            aws ecs describe-task-definition --task-definition "myus-$name-prod" --query taskDefinition > current.json
-            jq --arg image "$IMAGE" '
-              .containerDefinitions[0].image = $image
-              | {family, taskRoleArn, executionRoleArn, networkMode, containerDefinitions, requiresCompatibilities, cpu, memory, runtimePlatform, ephemeralStorage}
-              | with_entries(select(.value != null))
-            ' current.json > next.json
-            arn=$(aws ecs register-task-definition --cli-input-json file://next.json --query taskDefinition.taskDefinitionArn --output text)
-            echo "$name: $arn"
-            if [ "$name" != notifier ] && [ "$name" != encoder ]; then
-              aws ecs update-service --cluster "$CLUSTER" --service "$name" --task-definition "$arn" > /dev/null
-            fi
-          done
+          arn=$(.github/scripts/register-task-definition.sh backend)
+          echo "arn=$arn" >> "$GITHUB_OUTPUT"
 
+      - name: Check schema
+        env:
+          TASK_DEFINITION: ${{ steps.backend.outputs.arn }}
+        run: |
+          network=$(aws ecs describe-services --cluster "$CLUSTER" --services backend --query 'services[0].networkConfiguration' --output json)
+          task=$(aws ecs run-task --cluster "$CLUSTER" --task-definition "$TASK_DEFINITION" --launch-type FARGATE \
+            --network-configuration "$network" \
+            --overrides '{"containerOverrides": [{"name": "backend", "command": ["python", "manage.py", "check_schema"]}]}' \
+            --query 'tasks[0].taskArn' --output text)
+          aws ecs wait tasks-stopped --cluster "$CLUSTER" --tasks "$task"
+          aws logs get-log-events --log-group-name "/ecs/$CLUSTER" --log-stream-name "backend/backend/${task##*/}" \
+            --query 'events[].[message]' --output text || true
+          code=$(aws ecs describe-tasks --cluster "$CLUSTER" --tasks "$task" --query 'tasks[0].containers[0].exitCode' --output text)
+          if [ "$code" != 0 ]; then
+            echo "::error::本番の DB がモデルと合っていないか、確認のタスクが失敗した。デプロイを止めた"
+            exit 1
+          fi
+
+      - name: Deploy
+        env:
+          BACKEND: ${{ steps.backend.outputs.arn }}
+        run: |
+          worker=$(.github/scripts/register-task-definition.sh worker)
+          .github/scripts/register-task-definition.sh encoder
+          .github/scripts/register-task-definition.sh notifier
+
+          aws ecs update-service --cluster "$CLUSTER" --service backend --task-definition "$BACKEND" > /dev/null
+          aws ecs update-service --cluster "$CLUSTER" --service worker --task-definition "$worker" > /dev/null
           aws ecs wait services-stable --cluster "$CLUSTER" --services backend worker

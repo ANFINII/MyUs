@@ -146,6 +146,9 @@ jobs:
       - name: Migrate
         run: uv run python manage.py migrate
 
+      - name: Schema
+        run: uv run python manage.py check_schema
+
       - name: pytest
         env:
           MYSQL_USER: root

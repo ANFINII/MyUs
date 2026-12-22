@@ -1,0 +1,31 @@
+name: setup-terraform
+description: Terraform を入れ、role があれば AWS に入って provider が使うプロファイルを作る
+
+inputs:
+  role:
+    description: 引き受ける IAM ロールの ARN。空なら AWS に入らない
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+      with:
+        terraform_version: "1.17.2"
+        terraform_wrapper: false
+
+    - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      if: inputs.role != ''
+      with:
+        role-to-assume: ${{ inputs.role }}
+        aws-region: ap-northeast-1
+
+    - name: Configure AWS profile
+      if: inputs.role != ''
+      shell: bash
+      env:
+        PROFILE: myus-prod
+      run: |
+        aws configure set aws_access_key_id "$AWS_ACCESS_KEY_ID" --profile "$PROFILE"
+        aws configure set aws_secret_access_key "$AWS_SECRET_ACCESS_KEY" --profile "$PROFILE"
+        aws configure set aws_session_token "$AWS_SESSION_TOKEN" --profile "$PROFILE"

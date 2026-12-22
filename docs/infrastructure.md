@@ -135,6 +135,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 - `.github/workflows/deploy.yml` が arm64 のイメージを buildx で作って ECR に push し、ライブラリの層は GitHub Actions のキャッシュで使い回す
 - `backend`・`worker`・`encoder`・`notifier` のタスク定義を新しいイメージで登録し直し、`backend`・`worker` のサービスを更新する。`encoder` は起動のたびに、`notifier` は定期実行のたびに最新のタスク定義を使う
+- サービスを更新する前に、新しいイメージの使い捨てのタスクで `check_schema` を流し、本番の DB がモデルと合わなければ止める
 - 新しいタスクが ALB のヘルスチェックを通ってから古いタスクを止めるので、デプロイで API は止まらない。新しいタスクが起動できなければ前のタスク定義に戻る
 - タスク定義とサービスは Terraform が作るが、サービスのタスク定義は `ignore_changes` にしてデプロイに任せる。タスク定義は `track_latest` で最新の版と比べるので、デプロイが登録した版が plan の差分にならない
 - フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す
@@ -593,14 +594,15 @@ aws rds restore-db-instance-from-db-snapshot --profile myus-prod --db-instance-i
 
 マイグレーションは `myus/myus/db/migrations/` で Git の管理にしているが、デプロイでは流さない。本番の DB は次の手順で手作業で変える。最初のマイグレーションは流してある。本番の DB は、運営者の指示があるまで空にしない。
 
-1. モデルを変えたら、PR に書いた `sqlmigrate` の SQL を、デプロイの前に `run_sql` で流す。テーブルを消す・列を消す変更は、新しいコードが使わなくなってから流す
+1. モデルを変えたら、PR に書いた `sqlmigrate` の SQL を、デプロイの前に `run_sql` で流す。列を消すときは、先に `ALTER TABLE <テーブル> MODIFY <列> <型> NULL` で NULL を許し、デプロイのあとに消す。値が必須のまま残すと、新しいコードの INSERT が失敗する。テーブルはデプロイのあとに消す
 2. `compute/run-task.sh` が、`backend` のタスク定義で使い捨てのタスクを起動し、終わるまで待ってログと終了コードを出す。SQL は環境変数 `SQL` で渡し、`run_sql` が1文ずつ流す。ECS の上書きは 8KB までなので、大きい SQL は分けて流す
 
    ```bash
    SQL="$(cat change.sql)" infra/aws/prod/products/myus/compute/run-task.sh 'printf "%s" "$SQL" | python manage.py run_sql'
    ```
 
-3. 流したら、その PR に「本番に流した」と日時をコメントで残す。どの SQL を流したかの記録は PR で持つ
+3. デプロイは、新しいイメージの `check_schema` で本番の DB とモデルを比べてから進む。テーブルや列が無い、消した列が値を必須にしているなど、読み書きが失敗するずれがあれば、サービスを更新せずに止まる。SQL を流してから、Actions の画面で `deploy` をやり直す
+4. 流したら、その PR に「本番に流した」と日時をコメントで残す。どの SQL を流したかの記録は PR で持つ
 
 ### 本番の DB を読む
 
