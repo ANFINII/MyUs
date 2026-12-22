@@ -1,17 +1,15 @@
-import { ChangeEvent, useState } from 'react'
+import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useQueryClient } from '@tanstack/react-query'
-import { ApiOut, errorMessage } from 'lib/error'
+import { ApiOut } from 'lib/error'
 import { ChannelOut } from 'api/schema/channel'
 import { BulkDeleteIn, SuccessOut } from 'api/schema/common'
 import { MediaOut } from 'api/schema/media/common'
-import { EncodeStatus, FetchError } from 'utils/constants/enum'
+import { EncodeStatus } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
-import { useLoading } from 'components/hooks/useLoading'
 import { usePagination } from 'components/hooks/usePagination'
 import { useRouter } from 'components/hooks/useRouter'
-import { useToast } from 'components/hooks/useToast'
+import { useSelectDelete } from 'components/hooks/useSelectDelete'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import ButtonLink from 'components/parts/Button/Link'
@@ -58,35 +56,15 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
   const { items, total } = data
 
   const router = useRouter()
-  const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
-  const { handleToast } = useToast()
-  const { loading, handleLoading } = useLoading()
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
-  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
+  const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKey, (ulids) => onDelete({ ulids }))
 
   const handleCreate = () => router.push(`/manage/${path}/create`)
 
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => {
     router.push({ pathname: router.pathname, query: { ...router.query, channel: e.target.value, page: 1 } })
-  }
-
-  const handleDeleteSubmit = async () => {
-    const ulids = Array.from(selectedKeys)
-    if (ulids.length === 0) return false
-
-    handleLoading(true)
-    const ret = await onDelete({ ulids })
-    if (ret.isErr()) {
-      handleLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Delete), true)
-      return false
-    }
-    await queryClient.invalidateQueries({ queryKey })
-    setSelectedKeys(new Set())
-    handleLoading(false)
-    return true
   }
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -188,10 +166,10 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
     <Main title={title} type="table" isFooter={false} button={button}>
       <DataListTable
         table={{ datas: items, columns: columns(base), rowKey: (m) => m.ulid }}
-        selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
+        selection={{ keys: selectedKeys, onChange: handleSelect }}
         pagination={{ current: currentPage, total: totalPages, onChange: handlePage }}
       />
-      <SelectionBar count={selectedKeys.size} loading={loading} onClear={() => setSelectedKeys(new Set())} onDelete={handleDeleteSubmit} />
+      <SelectionBar count={selectedKeys.size} loading={isDeleting} onClear={handleClear} onDelete={handleDelete} />
     </Main>
   )
 }

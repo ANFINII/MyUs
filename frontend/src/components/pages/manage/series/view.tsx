@@ -1,6 +1,6 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useQueryClient } from '@tanstack/react-query'
+import { Result } from 'neverthrow'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { Option } from 'types/internal/common'
@@ -12,6 +12,7 @@ import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
+import { useSelectDelete } from 'components/hooks/useSelectDelete'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
@@ -39,15 +40,14 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   const { channels, data, channel } = props
 
   const router = useRouter()
-  const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
+  const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageSeriesAll, async (ulids) => Result.combine(await Promise.all(ulids.map((ulid) => deleteSeries(ulid)))))
   const [isModal, setIsModal] = useState<boolean>(false)
   const [mediaType, setMediaType] = useState<MediaType>(MediaType.Video)
   const [title, setTitle] = useState<string>('')
-  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => router.push({ pathname: router.pathname, query: { channel: e.target.value } })
@@ -61,24 +61,6 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     router.push(`/manage/series/${ret.value.ulid}`)
-  }
-
-  const handleDeleteSubmit = async () => {
-    const ulids = Array.from(selectedKeys)
-    if (ulids.length === 0) return false
-
-    handleLoading(true)
-    const rets = await Promise.all(ulids.map((ulid) => deleteSeries(ulid)))
-    const ret = rets.find((r) => r.isErr())
-    if (ret?.isErr()) {
-      handleLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Delete), true)
-      return false
-    }
-    await queryClient.invalidateQueries({ queryKey: queryKeys.manageSeriesAll })
-    setSelectedKeys(new Set())
-    handleLoading(false)
-    return true
   }
 
   const columns: Column<SeriesOut>[] = [
@@ -142,9 +124,9 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
     <Main title="Series" type="table" isFooter={false} button={button}>
       <DataListTable
         table={{ datas: data.items, columns, rowKey: (s) => s.ulid }}
-        selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
+        selection={{ keys: selectedKeys, onChange: handleSelect }}
       />
-      <SelectionBar count={selectedKeys.size} loading={loading} onClear={() => setSelectedKeys(new Set())} onDelete={handleDeleteSubmit} />
+      <SelectionBar count={selectedKeys.size} loading={isDeleting} onClear={handleClear} onDelete={handleDelete} />
       <Modal
         open={isModal}
         onClose={handleModal}
