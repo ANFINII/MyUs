@@ -39,7 +39,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const { aiKeys, aiLoadingProviders, handleAiKey, handleAiConnect, handleAiDisconnect } = useAi({ onChange: (custom) => setValues((prev) => ({ ...prev, ...custom })) })
 
   const barColorOptions = Object.values(BarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: barColorMap[color] }))
-  const audioBarColorOptions = Object.values(AudioBarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: audioBarColorMap[color] }))
+  const audioBarColorOptions = Object.values(AudioBarColor).map((color) => ({ value: color, label: t(`setting.custom.audioBarColors.${color}`), color: audioBarColorMap[color] }))
   const playerColorOptions = Object.values(PlayerColor).map((color) => ({ value: color, label: t(`setting.custom.playerColors.${color}`), color: playerColorMap[color] }))
   const isAdHideable = hasPlanFeature(values.plan, 'hideGlobalAds')
   const isAiDisabled = values.plan === 'Free'

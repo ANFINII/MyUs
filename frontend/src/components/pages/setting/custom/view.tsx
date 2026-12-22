@@ -23,7 +23,7 @@ export default function SettingCustom(props: Props): React.JSX.Element {
   const { t } = useTranslation()
 
   const barColorOptions = Object.values(BarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: barColorMap[color] }))
-  const audioBarColorOptions = Object.values(AudioBarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: audioBarColorMap[color] }))
+  const audioBarColorOptions = Object.values(AudioBarColor).map((color) => ({ value: color, label: t(`setting.custom.audioBarColors.${color}`), color: audioBarColorMap[color] }))
   const playerColorOptions = Object.values(PlayerColor).map((color) => ({ value: color, label: t(`setting.custom.playerColors.${color}`), color: playerColorMap[color] }))
   const handleEdit = () => router.push('/setting/custom/edit')
   const button = <Button color="blue" size="s" name={t('action.edit')} onClick={handleEdit} />
