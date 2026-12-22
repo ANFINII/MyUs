@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.i18n import Country
-from myus.utils.enum.user import BarColor, PlayerColor
+from myus.utils.enum.user import BarColor, AudioBarColor, PlayerColor
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,7 +55,7 @@ class UserMypageData:
 @dataclass(frozen=True, slots=True)
 class UserCustomData:
     bar_color: BarColor
-    audio_bar_color: BarColor
+    audio_bar_color: AudioBarColor
     player_color: PlayerColor
     ai_provider: AiProvider | None
     is_ad_shown: bool

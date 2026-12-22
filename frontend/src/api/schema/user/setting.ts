@@ -1,4 +1,4 @@
-import { AiProvider, BarColor, Country, GenderType, PlayerColor } from 'utils/constants/enum'
+import { AiProvider, AudioBarColor, BarColor, Country, GenderType, PlayerColor } from 'utils/constants/enum'
 
 export interface UserProfileIn {
   email: string
@@ -58,7 +58,7 @@ export interface UserMypageOut {
 
 export interface UserCustomIn {
   barColor: BarColor
-  audioBarColor: BarColor
+  audioBarColor: AudioBarColor
   playerColor: PlayerColor
   aiProvider?: AiProvider
   isAdShown: boolean
@@ -83,7 +83,7 @@ export interface UserCustomAiOut {
 export interface UserCustomOut {
   plan: string
   barColor: BarColor
-  audioBarColor: BarColor
+  audioBarColor: AudioBarColor
   playerColor: PlayerColor
   aiProvider?: AiProvider
   isAdShown: boolean

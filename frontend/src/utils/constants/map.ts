@@ -1,5 +1,5 @@
 import { TFunction } from 'i18next'
-import { BarColor, MediaPath, MediaType, PlayerColor, ReactionEmoji } from 'utils/constants/enum'
+import { AudioBarColor, BarColor, MediaPath, MediaType, PlayerColor, ReactionEmoji } from 'utils/constants/enum'
 
 export const mediaTypeMap: Record<MediaPath, MediaType> = {
   [MediaPath.Video]: MediaType.Video,
@@ -20,9 +20,7 @@ export const mediaPathMap: Record<MediaType, MediaPath> = {
 }
 
 export const barColorMap: Record<BarColor, string> = {
-  [BarColor.Aurora]: 'linear-gradient(60deg, rgb(0, 0, 50) 0%, rgb(10, 115, 120) 60%, rgb(255, 0, 130) 100%)',
-  [BarColor.Midnight]: 'linear-gradient(60deg, rgb(25, 50, 120) 0%, rgb(130, 55, 175) 60%, rgb(235, 70, 90) 100%)',
-  [BarColor.Default]: 'rgb(50, 150, 255)',
+  [BarColor.Blue]: 'rgb(50, 150, 255)',
   [BarColor.Cyan]: 'rgb(20, 150, 195)',
   [BarColor.Red]: 'rgb(235, 70, 90)',
   [BarColor.Orange]: 'rgb(255, 140, 40)',
@@ -31,7 +29,11 @@ export const barColorMap: Record<BarColor, string> = {
   [BarColor.Purple]: 'rgb(160, 90, 220)',
   [BarColor.Pink]: 'rgb(255, 120, 170)',
   [BarColor.White]: 'rgb(245, 245, 245)',
+  [BarColor.Aurora]: 'linear-gradient(60deg, rgb(0, 0, 50) 0%, rgb(10, 115, 120) 60%, rgb(255, 0, 130) 100%)',
+  [BarColor.Midnight]: 'linear-gradient(60deg, rgb(25, 50, 120) 0%, rgb(130, 55, 175) 60%, rgb(235, 70, 90) 100%)',
 }
+
+export const audioBarColorMap: Record<AudioBarColor, string> = barColorMap
 
 export const playerColorMap: Record<PlayerColor, string> = {
   [PlayerColor.Default]: 'rgb(20, 150, 195)',

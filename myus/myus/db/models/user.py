@@ -4,7 +4,7 @@ from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.core.validators import RegexValidator, MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
-from myus.utils.constants.choice import AI_PROVIDER_CHOICES, COUNTRY_CHOICES, GENDER_CHOICES, PLAN_CHOICES, BAR_COLOR_CHOICES, PLAYER_COLOR_CHOICES
+from myus.utils.constants.choice import AI_PROVIDER_CHOICES, COUNTRY_CHOICES, GENDER_CHOICES, PLAN_CHOICES, BAR_COLOR_CHOICES, AUDIO_BAR_COLOR_CHOICES, PLAYER_COLOR_CHOICES
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.file import avatar_upload
 
@@ -108,7 +108,7 @@ class UserCustom(models.Model):
     id                  = models.BigAutoField(primary_key=True)
     user                = models.OneToOneField(User, on_delete=models.CASCADE, related_name="custom")
     bar_color           = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
-    audio_bar_color     = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
+    audio_bar_color     = models.CharField(max_length=20, choices=AUDIO_BAR_COLOR_CHOICES)
     player_color        = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
     ai_provider         = models.CharField(max_length=20, choices=AI_PROVIDER_CHOICES, blank=True, default="")
     is_ad_shown         = models.BooleanField(default=True)

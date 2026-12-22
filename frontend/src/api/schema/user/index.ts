@@ -1,11 +1,11 @@
-import { AiProvider, BarColor, PlayerColor } from 'utils/constants/enum'
+import { AiProvider, AudioBarColor, BarColor, PlayerColor } from 'utils/constants/enum'
 
 export interface UserOut {
   ulid: string
   avatar: string
   nickname: string
   barColor: BarColor
-  audioBarColor: BarColor
+  audioBarColor: AudioBarColor
   playerColor: PlayerColor
   aiProvider?: AiProvider
   isSearchTagShown: boolean

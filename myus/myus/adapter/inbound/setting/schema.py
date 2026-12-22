@@ -3,7 +3,7 @@ from typing import Annotated
 from pydantic import BaseModel, Field
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.i18n import Country
-from myus.utils.enum.user import GenderType, BarColor, PlayerColor
+from myus.utils.enum.user import GenderType, BarColor, AudioBarColor, PlayerColor
 
 
 class UserProfileIn(BaseModel):
@@ -62,7 +62,7 @@ class UserMypageOut(BaseModel):
 
 class UserCustomIn(BaseModel):
     bar_color: BarColor
-    audio_bar_color: BarColor
+    audio_bar_color: AudioBarColor
     player_color: PlayerColor
     ai_provider: AiProvider | None
     is_ad_shown: bool
@@ -87,7 +87,7 @@ class UserCustomAiOut(BaseModel):
 class UserCustomOut(BaseModel):
     plan: str
     bar_color: BarColor
-    audio_bar_color: BarColor
+    audio_bar_color: AudioBarColor
     player_color: PlayerColor
     ai_provider: AiProvider | None
     is_ad_shown: bool

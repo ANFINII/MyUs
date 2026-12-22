@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { UserCustomOut } from 'api/schema/user/setting'
-import { BarColor, PlayerColor } from 'utils/constants/enum'
-import { barColorMap, playerColorMap } from 'utils/constants/map'
+import { AudioBarColor, BarColor, PlayerColor } from 'utils/constants/enum'
+import { audioBarColorMap, barColorMap, playerColorMap } from 'utils/constants/map'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
@@ -23,6 +23,7 @@ export default function SettingCustom(props: Props): React.JSX.Element {
   const { t } = useTranslation()
 
   const barColorOptions = Object.values(BarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: barColorMap[color] }))
+  const audioBarColorOptions = Object.values(AudioBarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: audioBarColorMap[color] }))
   const playerColorOptions = Object.values(PlayerColor).map((color) => ({ value: color, label: t(`setting.custom.playerColors.${color}`), color: playerColorMap[color] }))
   const handleEdit = () => router.push('/setting/custom/edit')
   const button = <Button color="blue" size="s" name={t('action.edit')} onClick={handleEdit} />
@@ -55,7 +56,7 @@ export default function SettingCustom(props: Props): React.JSX.Element {
           <ColorSelect options={barColorOptions} value={userCustom.barColor} disable className={style.color_select} />
         </TableRow>
         <TableRow isIndent label={t('setting.custom.audioBarColor')}>
-          <ColorSelect options={barColorOptions} value={userCustom.audioBarColor} disable className={style.color_select} />
+          <ColorSelect options={audioBarColorOptions} value={userCustom.audioBarColor} disable className={style.color_select} />
         </TableRow>
         <TableRow isIndent label={t('setting.custom.playerColor')}>
           <ColorSelect options={playerColorOptions} value={userCustom.playerColor} disable className={style.color_select} />
