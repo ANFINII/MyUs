@@ -921,12 +921,21 @@
       "advertiseDescription": "オンにすると、全体広告が流れます",
       "historyRecord": "視聴履歴を記録",
       "historyRecordDescription": "オンにすると、閲覧した作品が視聴履歴に残ります",
-      "barColor": "再生バーの色",
-      "playerColor": "プレイヤーの色",
+      "barColor": "動画の再生バーの色",
+      "audioBarColor": "オーディオの再生バーの色",
+      "playerColor": "オーディオのプレイヤーの色",
       "barColors": {
         "Default": "デフォルト",
         "Cyan": "明るい青緑",
-        "Aurora": "MyUs グラデーション"
+        "Red": "赤",
+        "Orange": "オレンジ",
+        "Yellow": "黄色",
+        "Green": "緑",
+        "Purple": "紫",
+        "Pink": "ピンク",
+        "White": "白",
+        "Aurora": "MyUs グラデーション",
+        "Midnight": "MyUs ミッドナイト"
       },
       "playerColors": {
         "Default": "デフォルト",

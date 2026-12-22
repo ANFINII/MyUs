@@ -47,6 +47,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const handleAdShown = () => setValues((prev) => ({ ...prev, isAdShown: !prev.isAdShown }))
   const handleHistorySaved = () => setValues((prev) => ({ ...prev, isHistorySaved: !prev.isHistorySaved }))
   const handleBarColor = (barColor: BarColor) => setValues((prev) => ({ ...prev, barColor }))
+  const handleAudioBarColor = (audioBarColor: BarColor) => setValues((prev) => ({ ...prev, audioBarColor }))
   const handlePlayerColor = (playerColor: PlayerColor) => setValues((prev) => ({ ...prev, playerColor }))
   const handleAiProvider = (aiProvider: AiProvider) => setValues((prev) => ({ ...prev, aiProvider }))
 
@@ -91,6 +92,9 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
         </TableRow>
         <TableRow isIndent label={t('setting.custom.barColor')}>
           <ColorSelect options={barColorOptions} value={values.barColor} className={style.color_select} onChange={handleBarColor} />
+        </TableRow>
+        <TableRow isIndent label={t('setting.custom.audioBarColor')}>
+          <ColorSelect options={barColorOptions} value={values.audioBarColor} className={style.color_select} onChange={handleAudioBarColor} />
         </TableRow>
         <TableRow isIndent label={t('setting.custom.playerColor')}>
           <ColorSelect options={playerColorOptions} value={values.playerColor} className={style.color_select} onChange={handlePlayerColor} />

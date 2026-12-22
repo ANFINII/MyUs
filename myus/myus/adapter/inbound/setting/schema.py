@@ -62,6 +62,7 @@ class UserMypageOut(BaseModel):
 
 class UserCustomIn(BaseModel):
     bar_color: BarColor
+    audio_bar_color: BarColor
     player_color: PlayerColor
     ai_provider: AiProvider | None
     is_ad_shown: bool
@@ -85,6 +86,7 @@ class UserCustomAiOut(BaseModel):
 class UserCustomOut(BaseModel):
     plan: str
     bar_color: BarColor
+    audio_bar_color: BarColor
     player_color: PlayerColor
     ai_provider: AiProvider | None
     is_ad_shown: bool

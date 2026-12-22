@@ -108,6 +108,7 @@ class UserCustom(models.Model):
     id               = models.BigAutoField(primary_key=True)
     user             = models.OneToOneField(User, on_delete=models.CASCADE, related_name="custom")
     bar_color        = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
+    audio_bar_color  = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
     player_color     = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
     ai_provider      = models.CharField(max_length=20, choices=AI_PROVIDER_CHOICES, blank=True, default="")
     is_ad_shown      = models.BooleanField()

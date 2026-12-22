@@ -52,6 +52,7 @@ class UserAPI:
             avatar=create_url(str(obj.avatar)),
             nickname=obj.nickname,
             bar_color=custom.bar_color,
+            audio_bar_color=custom.audio_bar_color,
             player_color=custom.player_color,
             ai_provider=custom.ai_provider,
             is_active=obj.is_active,
