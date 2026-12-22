@@ -78,7 +78,6 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
 
   const mediaColumns = <T extends Media>(): Column<T>[] => [
     { key: 'thumbnail', header: t('manage.table.thumbnail'), className: table.thumbnail, cell: (p) => <ExImage src={p.thumbnail} width="96" height="54" /> },
-    { key: 'type', header: t('manage.table.type'), className: table.normal, cell: (p) => p.mediaType },
     {
       key: 'title',
       header: t('manage.table.title'),
@@ -88,6 +87,8 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       cell: (p) => <TextLink href={`/media/${mediaPathMap[p.mediaType]}/${p.ulid}`}>{p.title}</TextLink>,
     },
   ]
+
+  const typeColumn = <T extends Media>(): Column<T> => ({ key: 'type', header: t('manage.table.type'), className: table.normal, cell: (p) => p.mediaType })
 
   const detailColumn = <T extends Media>(): Column<T> => ({
     key: 'detail',
@@ -106,6 +107,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       className: table.normal,
       cell: (p) => <TextLink href={`/userpage/${p.channel.owner.ulid}?channel=${p.channel.ulid}`}>{p.channel.name}</TextLink>,
     },
+    typeColumn<PaymentPurchaseOut>(),
     {
       key: 'amount',
       header: t('manage.table.price'),
@@ -150,6 +152,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
 
   const saleColumns: Column<SaleWorkItem>[] = [
     ...mediaColumns<SaleWorkItem>(),
+    typeColumn<SaleWorkItem>(),
     {
       key: 'unitPrice',
       header: t('manage.table.unitPrice'),
