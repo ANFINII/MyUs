@@ -1,4 +1,5 @@
 import { MouseEvent, useState } from 'react'
+import { createPortal } from 'react-dom'
 import cx from 'utils/functions/cx'
 import style from './ColorSelect.module.scss'
 
@@ -55,19 +56,21 @@ export default function ColorSelect<T extends string>(props: Props<T>): React.JS
         <span className={style.swatch} style={{ background: selected?.color }} />
         <span className={style.label}>{selected?.label}</span>
       </button>
-      {position && (
-        <>
-          <div className={style.cover} onClick={handleClose} />
-          <ul role="listbox" className={style.list} style={position}>
-            {options.map((option) => (
-              <li key={option.value} role="option" aria-selected={option.value === value} className={cx(style.item, option.value === value && style.active)} onClick={handleSelect(option.value)}>
-                <span className={style.swatch} style={{ background: option.color }} />
-                <span className={style.label}>{option.label}</span>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      {position &&
+        createPortal(
+          <div className={style.color_select}>
+            <div className={style.cover} onClick={handleClose} />
+            <ul role="listbox" className={style.list} style={position}>
+              {options.map((option) => (
+                <li key={option.value} role="option" aria-selected={option.value === value} className={cx(style.item, option.value === value && style.active)} onClick={handleSelect(option.value)}>
+                  <span className={style.swatch} style={{ background: option.color }} />
+                  <span className={style.label}>{option.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>,
+          document.body,
+        )}
     </div>
   )
 }

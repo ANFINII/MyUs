@@ -202,7 +202,7 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
 
   return (
     <div
-      className={cx(style.player, isPlaying && style.playing, isMuted && style.muted, isVolumeInline && style.volume_inline, isVolumeOpen && style.volume_open, [PlayerColor.Yellow, PlayerColor.White].includes(user.playerColor) && style.light, className)}
+      className={cx(style.player, isPlaying && style.playing, isMuted && style.muted, isVolumeInline && style.volume_inline, isVolumeOpen && style.volume_open, [PlayerColor.Yellow, PlayerColor.Pink, PlayerColor.White].includes(user.playerColor) && style.light, className)}
       style={{ '--player-color': playerColorMap[user.playerColor], '--bar-color': audioBarColorMap[user.audioBarColor] } as React.CSSProperties}
     >
       <div className={style.playpause} onClick={handlePlayPause}>
