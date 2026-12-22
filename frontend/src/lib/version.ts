@@ -31,7 +31,7 @@ export const reloadOnPreloadError = (): void => {
     const key = `vite_preload_reload:${event.payload.message}`
     if (sessionStorage.getItem(key) !== null) return
     sessionStorage.setItem(key, '1')
-    event.preventDefault()
+    if (event.payload.message.startsWith('Unable to preload CSS')) event.preventDefault()
     window.location.reload()
   })
 }
