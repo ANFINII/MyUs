@@ -1,99 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { Color } from '@tiptap/extension-color'
-import Highlight from '@tiptap/extension-highlight'
-import Image from '@tiptap/extension-image'
-import Subscript from '@tiptap/extension-subscript'
-import Superscript from '@tiptap/extension-superscript'
-import TextAlign from '@tiptap/extension-text-align'
-import { TextStyle } from '@tiptap/extension-text-style'
-import Underline from '@tiptap/extension-underline'
-import { EditorView } from '@tiptap/pm/view'
-import { EditorContent, Extension, useEditor } from '@tiptap/react'
-import StarterKit from '@tiptap/starter-kit'
+import { EditorContent, useEditor } from '@tiptap/react'
 import cx from 'utils/functions/cx'
 import { useAi } from 'components/hooks/useAi'
 import { useUser } from 'components/hooks/useUser'
 import VStack from 'components/parts/Stack/Vertical'
-import LinkCardNode from 'components/widgets/Link/Node'
 import AiPanel from './AiPanel'
 import AiSelect from './AiSelect'
 import Toolbar from './Toolbar'
+import { extensions, handlePaste } from './extensions'
 import style from './TextEditor.module.scss'
-
-const RoundedImage = Image.extend({
-  addAttributes() {
-    return {
-      ...this.parent?.(),
-      rounded: {
-        default: '',
-        parseHTML: (element: HTMLElement) => element.getAttribute('data-rounded') ?? '',
-        renderHTML: (attributes: { rounded: string }) => (attributes.rounded ? { 'data-rounded': attributes.rounded } : {}),
-      },
-    }
-  },
-})
-
-const StyledUnderline = Underline.extend({
-  addAttributes() {
-    return {
-      lineStyle: {
-        default: '',
-        parseHTML: (element: HTMLElement) => element.style.textDecorationStyle,
-        renderHTML: (attributes: { lineStyle: string }) => (attributes.lineStyle ? { style: `text-decoration-style: ${attributes.lineStyle}` } : {}),
-      },
-      lineColor: {
-        default: '',
-        parseHTML: (element: HTMLElement) => element.style.textDecorationColor,
-        renderHTML: (attributes: { lineColor: string }) => (attributes.lineColor ? { style: `text-decoration-color: ${attributes.lineColor}` } : {}),
-      },
-    }
-  },
-})
-
-const BlockLine = Extension.create({
-  name: 'blockLine',
-  addGlobalAttributes() {
-    return [
-      {
-        types: ['heading', 'paragraph', 'horizontalRule'],
-        attributes: {
-          linePlace: {
-            default: '',
-            keepOnSplit: false,
-            parseHTML: (element: HTMLElement) => element.getAttribute('data-line-place') ?? '',
-            renderHTML: (attributes) => (attributes.linePlace ? { 'data-line-place': attributes.linePlace } : {}),
-          },
-          lineStyle: {
-            default: '',
-            keepOnSplit: false,
-            parseHTML: (element: HTMLElement) => element.getAttribute('data-line-style') ?? '',
-            renderHTML: (attributes) => (attributes.lineStyle ? { 'data-line-style': attributes.lineStyle } : {}),
-          },
-          lineColor: {
-            default: '',
-            keepOnSplit: false,
-            parseHTML: (element: HTMLElement) => element.style.getPropertyValue('--line-color'),
-            renderHTML: (attributes) => (attributes.lineColor ? { style: `--line-color: ${attributes.lineColor}` } : {}),
-          },
-        },
-      },
-    ]
-  },
-})
-
-const extensions = [
-  StarterKit.configure({ heading: { levels: [1, 2, 3, 4, 5] }, link: { openOnClick: false }, underline: false }),
-  StyledUnderline,
-  BlockLine,
-  TextStyle,
-  Color,
-  Highlight.configure({ multicolor: true }),
-  TextAlign.configure({ types: ['heading', 'paragraph'] }),
-  RoundedImage.configure({ allowBase64: true, resize: { enabled: true, minWidth: 50, alwaysPreserveAspectRatio: true } }),
-  Subscript,
-  Superscript,
-  LinkCardNode,
-]
 
 interface Props {
   label?: string
@@ -102,11 +17,13 @@ interface Props {
   className?: string
   required?: boolean
   isAi?: boolean
+  isAiPage?: boolean
+  onAiPage?: () => void
   onChange?: (html: string) => void
 }
 
 export default function TextEditor(props: Props): React.JSX.Element {
-  const { label, value, error, className, required = false, isAi = false, onChange } = props
+  const { label, value, error, className, required = false, isAi = false, isAiPage = false, onAiPage, onChange } = props
 
   const { user } = useUser()
   const { aiProvider, aiProviders, handleAiProvider } = useAi()
@@ -121,14 +38,6 @@ export default function TextEditor(props: Props): React.JSX.Element {
   const handleUpdate = ({ editor: e }: { editor: { getHTML: () => string } }) => {
     if (suppressRef.current) return
     onChangeRef.current?.(e.getHTML())
-  }
-
-  const handlePaste = (view: EditorView, event: ClipboardEvent) => {
-    const href = event.clipboardData?.getData('text/plain').trim() ?? ''
-    const linkCard = view.state.schema.nodes.linkCard
-    if (!linkCard || !/^https?:\/\/\S+$/.test(href)) return false
-    view.dispatch(view.state.tr.replaceSelectionWith(linkCard.create({ href })))
-    return true
   }
 
   const editor = useEditor({
@@ -150,8 +59,9 @@ export default function TextEditor(props: Props): React.JSX.Element {
     suppressRef.current = false
   }, [editor, value])
 
-  const handleAi = () => setIsAiOpen(!isAiOpen)
+  const handleAi = () => (onAiPage ? onAiPage() : setIsAiOpen(!isAiOpen))
   const handleLabel = () => editor?.commands.focus()
+  const isAiPanel = isAi && !onAiPage && (isAiPage || isAiOpen)
   const isError = !!error || (error === '' && required && !value)
 
   return (
@@ -164,12 +74,12 @@ export default function TextEditor(props: Props): React.JSX.Element {
       )}
       {editor && (
         <div className={style.row} data-editor-row="">
-          <div className={cx(style.editor, isError && style.error)}>
-            <Toolbar editor={editor} isAi={isAi} isAiOpen={isAiOpen} isAiDisabled={!user.isAiConnected} onAi={handleAi} />
+          <div className={cx(style.editor, isError && style.error, isAiPage && style.tall)}>
+            <Toolbar editor={editor} isAi={isAi && !isAiPage} isAiOpen={isAiOpen} isAiDisabled={!user.isAiConnected} onAi={handleAi} />
             <EditorContent editor={editor} />
           </div>
-          {isAi && isAiOpen && <AiPanel editor={editor} provider={aiProvider} providers={aiProviders} onProvider={handleAiProvider} />}
-          {isAi && isAiOpen && user.isAiConnected && <AiSelect editor={editor} provider={aiProvider} />}
+          {isAiPanel && <AiPanel editor={editor} provider={aiProvider} providers={aiProviders} onProvider={handleAiProvider} />}
+          {isAiPanel && user.isAiConnected && <AiSelect editor={editor} provider={aiProvider} />}
         </div>
       )}
       {error && <p className={style.error_text}>{error}</p>}

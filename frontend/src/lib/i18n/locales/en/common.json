@@ -538,6 +538,8 @@
     "button": {
       "new": "New",
       "preview": "Preview",
+      "aiProofread": "Proofread with AI",
+      "saveBack": "Save and go back",
       "uploading": "Uploading {{percent}}%"
     },
     "deleteModal": {

@@ -81,6 +81,35 @@
       transform: translate(50%, 50%);
       cursor: nwse-resize;
     }
+
+    [data-ai-kind='typo'] {
+      border-bottom: 2px solid rgb(150, 80, 0);
+      background: rgb(255, 240, 215);
+    }
+
+    [data-ai-kind='notation'] {
+      border-bottom: 2px solid rgb(20, 90, 200);
+      background: rgb(230, 240, 255);
+    }
+
+    [data-ai-kind='clarity'] {
+      border-bottom: 2px solid rgb(115, 40, 205);
+      background: rgb(245, 240, 255);
+    }
+
+    [data-ai-kind='structure'] {
+      border-bottom: 2px solid rgb(0, 110, 100);
+      background: rgb(225, 250, 245);
+    }
+
+    [data-ai-active='on'] {
+      outline: 2px solid rgb(115, 40, 205);
+    }
+  }
+
+  &.tall :global(.tiptap) {
+    min-height: 480px;
+    max-height: calc(100dvh - 240px);
   }
 }
 
