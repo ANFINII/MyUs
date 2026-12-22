@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { useRouter } from 'components/hooks/useRouter'
 
+const SIDEBAR_HEIGHT = 56
+
 export function useScrollDirection(): void {
   const router = useRouter()
 
@@ -11,7 +13,9 @@ export function useScrollDirection(): void {
     const handleScroll = (e: Event) => {
       if (!(e.target instanceof HTMLElement) || e.target.tagName !== 'MAIN') return
       const top = e.target.scrollTop
-      if (top <= 0 || top < last) delete document.documentElement.dataset.hideSidebar
+      const isHidden = 'hideSidebar' in document.documentElement.dataset
+      const range = e.target.scrollHeight - e.target.clientHeight + (isHidden ? SIDEBAR_HEIGHT : 0)
+      if (range <= SIDEBAR_HEIGHT * 2 || top <= 0 || top < last) delete document.documentElement.dataset.hideSidebar
       else if (top > last) document.documentElement.dataset.hideSidebar = ''
       last = top
     }
