@@ -1,13 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { errorMessage } from 'lib/error'
 import { postPaymentProductCheckout } from 'api/internal/payment'
 import { ProductOut } from 'api/schema/payment'
-import { FetchError, ProductStatus } from 'utils/constants/enum'
-import { toLocale } from 'utils/functions/convert'
+import { ProductStatus } from 'utils/constants/enum'
 import { formatPrice } from 'utils/functions/price'
-import { useLoading } from 'components/hooks/useLoading'
-import { useRouter } from 'components/hooks/useRouter'
-import { useToast } from 'components/hooks/useToast'
+import { usePayment } from 'components/hooks/usePayment'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
 import LoginRequired from 'components/widgets/Status/LoginRequired'
@@ -24,23 +20,11 @@ interface Props {
 export default function Paywall(props: Props): React.JSX.Element {
   const { title, label, notice, product, isSaleClosed = false } = props
 
-  const router = useRouter()
   const { t, i18n } = useTranslation()
   const { user } = useUser()
-  const { handleToast } = useToast()
-  const { loading, handleLoading } = useLoading()
+  const { loading, handlePayment } = usePayment()
 
-  const handlePurchase = async () => {
-    handleLoading(true)
-    const locale = toLocale(router.locale)
-    const ret = await postPaymentProductCheckout({ productUlid: product.ulid, locale })
-    if (ret.isErr()) {
-      handleLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
-      return
-    }
-    router.push(ret.value.url)
-  }
+  const handlePurchase = () => handlePayment((locale) => postPaymentProductCheckout({ productUlid: product.ulid, locale }))
 
   return (
     <section className={style.paywall}>

@@ -6,10 +6,9 @@ import { postPaymentProductCheckout } from 'api/internal/payment'
 import { HiresOut } from 'api/schema/media'
 import { ProductOut } from 'api/schema/payment'
 import { FetchError, ProductStatus } from 'utils/constants/enum'
-import { toLocale } from 'utils/functions/convert'
 import { hiresLabel } from 'utils/functions/media/audio'
 import { formatPrice } from 'utils/functions/price'
-import { useLoading } from 'components/hooks/useLoading'
+import { usePayment } from 'components/hooks/usePayment'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
@@ -33,11 +32,12 @@ export default function HiresDownload(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const { user } = useUser()
+  const { loading, handleLoading, handlePayment } = usePayment()
   const { handleToast } = useToast()
-  const { loading, handleLoading } = useLoading()
   const [isModal, setIsModal] = useState<boolean>(false)
 
   const handleModal = () => setIsModal(!isModal)
+  const handlePurchase = () => handlePayment((locale) => postPaymentProductCheckout({ productUlid: product.ulid, locale }))
 
   const handleDownload = async () => {
     handleLoading(true)
@@ -45,18 +45,6 @@ export default function HiresDownload(props: Props): React.JSX.Element {
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Get), true)
-      return
-    }
-    router.push(ret.value.url)
-  }
-
-  const handlePurchase = async () => {
-    handleLoading(true)
-    const locale = toLocale(router.locale)
-    const ret = await postPaymentProductCheckout({ productUlid: product.ulid, locale })
-    if (ret.isErr()) {
-      handleLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
     router.push(ret.value.url)

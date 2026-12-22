@@ -1,20 +1,17 @@
 import { useTranslation } from 'react-i18next'
-import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { deleteAdvertises } from 'api/internal/advertise'
 import { postPaymentAdCheckout } from 'api/internal/payment'
 import { AdvertiseOut, AdvertiseListOut } from 'api/schema/advertise'
-import { AdStatus, AdType, FetchError } from 'utils/constants/enum'
+import { AdStatus, AdType } from 'utils/constants/enum'
 import { isAdRunning } from 'utils/functions/advertise'
-import { toLocale } from 'utils/functions/convert'
 import { dateLocal, toDate } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
-import { useLoading } from 'components/hooks/useLoading'
 import { usePagination } from 'components/hooks/usePagination'
+import { usePayment } from 'components/hooks/usePayment'
 import { useRouter } from 'components/hooks/useRouter'
 import { useSelectDelete } from 'components/hooks/useSelectDelete'
-import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
@@ -38,23 +35,12 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const { formatDatetime } = useDatetime()
-  const { handleToast } = useToast()
-  const { loading, handleLoading } = useLoading()
+  const { loading, handlePayment } = usePayment()
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageAdvertiseAll, (ulids) => deleteAdvertises({ ulids }))
 
   const handleCreate = () => router.push('/manage/advertise/create')
-
-  const handlePay = async (advertise: AdvertiseOut) => {
-    handleLoading(true)
-    const ret = await postPaymentAdCheckout({ advertiseUlid: advertise.ulid, locale: toLocale(router.locale) })
-    if (ret.isErr()) {
-      handleLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
-      return
-    }
-    router.push(ret.value.url)
-  }
+  const handlePay = (advertise: AdvertiseOut) => handlePayment((locale) => postPaymentAdCheckout({ advertiseUlid: advertise.ulid, locale }))
 
   const statusCell = (advertise: AdvertiseOut): React.ReactNode => {
     if (advertise.status === AdStatus.Pending) {

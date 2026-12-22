@@ -9,10 +9,9 @@ import { AdvertiseOut, AdvertiseUpdateIn } from 'api/schema/advertise'
 import { MoneyOut } from 'api/schema/payment'
 import { AdFormat, AdStatus, AdType, Fetch, FetchError, Region } from 'utils/constants/enum'
 import { adFormat, adRefund, isAdVideoLong } from 'utils/functions/advertise'
-import { toLocale } from 'utils/functions/convert'
 import { videoDuration } from 'utils/functions/file'
 import { formatPrice } from 'utils/functions/price'
-import { useLoading } from 'components/hooks/useLoading'
+import { usePayment } from 'components/hooks/usePayment'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
@@ -41,8 +40,8 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
+  const { loading, handleLoading, handlePayment } = usePayment()
   const { handleToast } = useToast()
-  const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
@@ -109,13 +108,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
       handleLoading(false)
       return
     }
-    const ret = await postPaymentAdCheckout({ advertiseUlid: data.ulid, locale: toLocale(router.locale) })
-    if (ret.isErr()) {
-      handleLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
-      return
-    }
-    router.push(ret.value.url)
+    await handlePayment((locale) => postPaymentAdCheckout({ advertiseUlid: data.ulid, locale }))
   }
 
   const handleCancel = async () => {
