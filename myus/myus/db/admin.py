@@ -339,6 +339,9 @@ class NotificationAdmin(admin.ModelAdmin):
         ("確認項目", {"fields": ("title", "confirmed_count", "deleted_count", "created_at")})
     ]
 
+    def has_add_permission(self, request: HttpRequest) -> bool:
+        return False
+
     def get_queryset(self, request: HttpRequest) -> QuerySet[Any]:
         qs: QuerySet[Any] = super().get_queryset(request)
         return qs.prefetch_related("confirmed", "deleted")
@@ -387,7 +390,7 @@ class MessageAdmin(admin.ModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("author", "chat", "parent", "content")}),
+        ("編集項目", {"fields": ("author", "chat", "parent", "text")}),
         ("確認項目", {"fields": ("reply_count", "created_at", "updated_at")})
     ]
 
