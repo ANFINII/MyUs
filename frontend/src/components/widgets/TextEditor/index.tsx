@@ -15,6 +15,7 @@ import { useAi } from 'components/hooks/useAi'
 import { useUser } from 'components/hooks/useUser'
 import VStack from 'components/parts/Stack/Vertical'
 import LinkCardNode from 'components/widgets/Link/Node'
+import { AiHighlight } from './AiHighlight'
 import AiPanel from './AiPanel'
 import AiSelect from './AiSelect'
 import Toolbar from './Toolbar'
@@ -93,6 +94,7 @@ const extensions = [
   Subscript,
   Superscript,
   LinkCardNode,
+  AiHighlight,
 ]
 
 interface Props {

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Editor } from '@tiptap/react'
 import { BlogAiEditOut } from 'api/schema/media'
@@ -12,6 +12,7 @@ import AiProviderSelect from 'components/widgets/AiProviderSelect'
 import Design from './Design'
 import Format from './Format'
 import style from './AiPanel.module.scss'
+import { setAiHighlight } from '../AiHighlight'
 
 type TabType = 'proofread' | 'format' | 'design'
 type ScopeType = 'all' | 'selection'
@@ -39,6 +40,13 @@ export default function AiPanel(props: Props): React.JSX.Element {
 
   const applicableEdits = aiBlogEdits.filter((e) => e.kind !== AiBlogEditKind.Structure)
   const items = aiBlogEdits.map((edit, index) => ({ edit, index })).filter((item) => filter === 'all' || item.edit.kind === filter)
+
+  useEffect(() => {
+    setAiHighlight(
+      editor,
+      aiBlogEdits.map((edit, index) => ({ text: edit.before, kind: edit.kind, isActive: index === selected })),
+    )
+  }, [editor, aiBlogEdits, selected])
 
   const handleProofread = async () => {
     const html = scope === 'selection' ? selectionHtml(editor) : editor.getHTML()

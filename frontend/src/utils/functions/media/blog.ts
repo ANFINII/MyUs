@@ -62,7 +62,7 @@ export const addHeadingLinks = (html: string, linkLabel: string): string => {
 
 export const normalizeRichtext = (html: string): string => (html.trim() === '<p></p>' ? '' : html.trim())
 
-export const findTextRange = (editor: Editor, text: string): { from: number; to: number } | undefined => {
+export const findTextRange = (editor: Pick<Editor, 'state'>, text: string): { from: number; to: number } | undefined => {
   let range: { from: number; to: number } | undefined
   editor.state.doc.descendants((node, pos) => {
     if (range) return false
