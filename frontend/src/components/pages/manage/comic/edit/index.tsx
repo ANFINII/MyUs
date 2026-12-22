@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { categoriesQuery, channelsQuery, manageComicQuery, paymentSellerQuery } from 'lib/query/options'
 import { useRouter } from 'components/hooks/useRouter'
-import ManageComicEdit from './view'
+import ManageComicForm from '../Form'
 
 export default function ManageComicEditPage(): React.JSX.Element {
   const router = useRouter()
@@ -12,5 +12,5 @@ export default function ManageComicEditPage(): React.JSX.Element {
   const { data: seller } = useSuspenseQuery(paymentSellerQuery())
   const { data } = useSuspenseQuery(manageComicQuery(ulid))
 
-  return <ManageComicEdit channels={channels} categories={categories} seller={seller} data={data} />
+  return <ManageComicForm channels={channels} categories={categories} seller={seller} data={data} />
 }
