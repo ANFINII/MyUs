@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { categoriesQuery, channelsQuery, manageAudioQuery, paymentSellerQuery } from 'lib/query/options'
 import { useRouter } from 'components/hooks/useRouter'
-import ManageAudioEdit from './view'
+import ManageAudioForm from '../Form'
 
 export default function ManageAudioEditPage(): React.JSX.Element {
   const router = useRouter()
@@ -12,5 +12,5 @@ export default function ManageAudioEditPage(): React.JSX.Element {
   const { data: seller } = useSuspenseQuery(paymentSellerQuery())
   const { data } = useSuspenseQuery(manageAudioQuery(ulid))
 
-  return <ManageAudioEdit channels={channels} categories={categories} seller={seller} data={data} />
+  return <ManageAudioForm channels={channels} categories={categories} seller={seller} data={data} />
 }
