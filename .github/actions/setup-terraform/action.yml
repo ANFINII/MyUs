@@ -1,5 +1,5 @@
 name: setup-terraform
-description: Terraform を入れ、role があれば AWS に入って provider が使うプロファイルを作る
+description: Terraform を入れ、provider をスタックのあいだで使い回す。role があれば AWS に入って provider が使うプロファイルを作る
 
 inputs:
   role:
@@ -13,6 +13,12 @@ runs:
       with:
         terraform_version: "1.17.2"
         terraform_wrapper: false
+
+    - name: Share providers
+      shell: bash
+      run: |
+        mkdir -p "$HOME/.terraform.d/plugin-cache"
+        echo 'plugin_cache_dir = "$HOME/.terraform.d/plugin-cache"' >> "$HOME/.terraformrc"
 
     - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
       if: inputs.role != ''
