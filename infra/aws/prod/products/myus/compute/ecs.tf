@@ -100,6 +100,7 @@ resource "aws_ecs_task_definition" "app" {
 
   family                   = "myus-${each.key}-${local.p.env}"
   track_latest             = true
+  skip_destroy             = true
   requires_compatibilities = ["FARGATE"]
   network_mode             = "awsvpc"
   cpu                      = each.value.cpu
