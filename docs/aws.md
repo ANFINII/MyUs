@@ -20,7 +20,7 @@
 | AWS のリソース | Terraform。`infra/aws/prod` の 15 のスタックに分ける |
 | 変更を入れる | PR で `infra.yml` が fmt・validate・plan を流す。main に `infra/` の変更がマージされると、全スタックを `stacks.txt` の順に apply する |
 | ずれを見つける | `infra.yml` が毎週月曜 9:00 JST に全スタックの plan を流し、差があれば失敗する |
-| BE を出す | `deploy.yml` がイメージを作って ECR に push し、ECS のタスク定義を登録し直してサービスを更新する |
+| BE を出す | `deploy.yml` がイメージを作って ECR に push し、`check_schema` で本番の DB を確かめてから、ECS のタスク定義を登録し直してサービスを更新する |
 | FE を出す | `frontend.yml` がビルドして S3 に送り、CloudFront のキャッシュを消す |
 | GitHub Actions の権限 | OIDC でロールを借りる。鍵は持たない。plan は読むだけ、apply は管理者、デプロイは ECR・ECS・S3 だけ |
 | 手元から入る | IAM ユーザー `terraform` の鍵。プロファイルは `myus-prod` |
