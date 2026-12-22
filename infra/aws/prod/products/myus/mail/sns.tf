@@ -33,6 +33,10 @@ resource "aws_sns_topic_policy" "mail_event" {
 
 resource "aws_sesv2_configuration_set" "main" {
   configuration_set_name = local.name
+
+  lifecycle {
+    ignore_changes = [delivery_options]
+  }
 }
 
 resource "aws_sesv2_configuration_set_event_destination" "mail_event" {
