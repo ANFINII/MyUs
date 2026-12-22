@@ -40,6 +40,7 @@ class Migration(migrations.Migration):
                 ("is_active", models.BooleanField(default=True)),
                 ("is_staff", models.BooleanField(default=False)),
                 ("joined_at", models.DateTimeField(default=django.utils.timezone.now)),
+                ("banned_at", models.DateTimeField(blank=True, null=True)),
             ],
             options={
                 "verbose_name_plural": "01 User",
