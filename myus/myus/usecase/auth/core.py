@@ -359,7 +359,7 @@ def password_reset_send_email(email: str, locale: Locale) -> Result[str, FatalEr
     token = password_reset_token(user_data.user.id, email, user_data.user.password)
     url = f"{create_frontend_url(locale)}/account/reset/confirm?token={token}"
     mail = mail_locale(locale).value
-    if not send_template_mail(f"registration/email/{mail}/reset", {"action_url": url, "nickname": user_data.user.nickname}, email):
+    if not send_template_mail(f"registration/email/{mail}/reset", {"action_url": url}, email):
         return Result.ok("error.mailSendFailed")
 
     if settings.DEBUG:

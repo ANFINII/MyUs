@@ -1,5 +1,3 @@
-Dear {{ nickname }},
-
 We received a request to reset your password.
 Open the URL below to set a new password.
 This link is valid for 1 hour.
