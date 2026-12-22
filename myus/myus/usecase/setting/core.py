@@ -10,6 +10,8 @@ from myus.utils.common.result import FindError, ForbiddenError, InputError, NotF
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.crypto import encrypt_secret
+from myus.utils.functions.mail import send_template_mail
+from myus.utils.functions.map import country_locale, mail_locale
 from myus.utils.functions.media import save_upload, validate_uploads
 from .dto import UserProfileDTO, UserMypageDTO, UserCustomDTO, UserNotificationDTO
 from ..user.convert import get_ai_repository, save_user_data
@@ -79,6 +81,11 @@ def update_profile(user_id: int, input: UserProfileDTO, avatar_file: UploadedFil
     save_ret = save_user_data(save_data)
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
+
+    if input.email != base.email:
+        locale = country_locale(profile.country)
+        if not send_template_mail(f"registration/email/{mail_locale(locale).value}/moved", {}, base.email):
+            log.error("email changed notice not sent", user_id=user_id)
 
     return Result.ok(None)
 

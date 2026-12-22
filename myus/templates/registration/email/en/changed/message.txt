@@ -1,0 +1,12 @@
+Your password was changed.
+If you do not recognize this change, please reset your password right away.
+
+> Reset password
+{{ action_url }}
+
+If you made this change, please delete this email.
+
+--
+MyUs
+https://myus.media
+This is a send-only address. For questions, contact support@myus.media.

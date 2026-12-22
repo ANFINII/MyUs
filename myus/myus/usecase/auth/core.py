@@ -296,6 +296,14 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
     return Result.ok(None)
 
 
+def notify_password_changed(user_data: UserAllData) -> None:
+    locale = country_locale(user_data.profile.country)
+    mail = mail_locale(locale).value
+    url = f"{create_frontend_url(locale)}/account/reset"
+    if not send_template_mail(f"registration/email/{mail}/changed", {"action_url": url}, user_data.user.email):
+        log.error("password changed notice not sent", user_id=user_data.user.id)
+
+
 @Result.shield_exception()
 def change_password(user_id: int, input: PasswordChangeDTO) -> Result[str, FatalError]:
     old_password = input.old_password
@@ -331,6 +339,8 @@ def change_password(user_id: int, input: PasswordChangeDTO) -> Result[str, Fatal
     save_ret = repo.bulk_save([new_data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
+
+    notify_password_changed(user_data)
 
     return Result.ok("")
 
@@ -447,6 +457,8 @@ def reset_password(input: PasswordResetDTO) -> Result[str, FatalError]:
     save_ret = repo.bulk_save([new_data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
+
+    notify_password_changed(user_data)
 
     return Result.ok("")
 
