@@ -929,7 +929,7 @@
       "title": "Custom settings",
       "description": "Set how things look for you, such as site-wide ad autoplay, the progress bar color and the player color",
       "advertise": "Site-wide ads",
-      "advertiseDescription": "When on, site-wide ads are shown. When off, the ad before a video is skipped and site-wide ads are shown small",
+      "advertiseDescription": "When on, site-wide ads are shown",
       "searchTag": "Show search tags",
       "searchTagDescription": "When on, the search tag bar is shown below the header",
       "historyRecord": "Record watch history",
@@ -2190,7 +2190,7 @@
           },
           "advertise": {
             "title": "Ads",
-            "text": "Show your other works or announcements as ads beside your own detail pages. You can make up to 5, and the number shown depends on your plan. One is shown first and the rest open with \"Show more\"."
+            "text": "Show your other works or announcements as ads beside your own detail pages. You can make up to 5, and the number shown depends on your plan. One is shown first and the rest open with \"Show more\". When you turn site-wide ads off in Custom settings, the ad before a video is skipped and the others are shown small. On the chat detail page, site-wide ads start open when on and closed when off."
           },
           "quip": {
             "title": "Quip",
