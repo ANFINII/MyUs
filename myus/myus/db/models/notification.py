@@ -25,7 +25,7 @@ class Notification(models.Model):
     id          = models.BigAutoField(primary_key=True)
     ulid        = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     sender      = models.ForeignKey(User, related_name="sender", on_delete=models.CASCADE)
-    receiver    = models.ForeignKey(User, related_name="receiver", on_delete=models.CASCADE, null=True)
+    receiver    = models.ForeignKey(User, related_name="receiver", on_delete=models.CASCADE, blank=True, null=True)
     object_type = models.CharField(max_length=7)
     object_id   = models.PositiveBigIntegerField()
     type_no     = models.IntegerField()
