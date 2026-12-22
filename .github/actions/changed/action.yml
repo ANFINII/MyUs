@@ -1,0 +1,28 @@
+name: changed
+description: PR で変えたファイルに、対象のパスがあるかを見る。PR でなければいつも true。fetch-depth 2 の checkout のあとに使う
+
+inputs:
+  pattern:
+    description: 対象のパスの正規表現
+    required: true
+
+outputs:
+  run:
+    description: ジョブを流すなら true
+    value: ${{ steps.diff.outputs.run }}
+
+runs:
+  using: composite
+  steps:
+    - name: diff
+      id: diff
+      shell: bash
+      env:
+        EVENT: ${{ github.event_name }}
+        PATTERN: ${{ inputs.pattern }}
+      run: |
+        if [ "$EVENT" != pull_request ] || git diff --name-only HEAD^1 HEAD | grep -qE "$PATTERN"; then
+          echo "run=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "run=false" >> "$GITHUB_OUTPUT"
+        fi
