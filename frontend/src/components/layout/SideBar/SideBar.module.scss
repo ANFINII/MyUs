@@ -42,6 +42,7 @@
     bottom: 0;
     width: 100%;
     height: 56px;
+    transition: transform 0.2s;
 
     ul {
       display: flex;
@@ -52,5 +53,9 @@
         font-size: 11px;
       }
     }
+  }
+
+  :global([data-hide-sidebar]) .sidebar {
+    transform: translateY(100%);
   }
 }

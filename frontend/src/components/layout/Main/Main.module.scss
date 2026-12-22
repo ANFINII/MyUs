@@ -68,9 +68,14 @@
     width: 100%;
     height: calc(100% - 138px);
     padding: 12px;
+    transition: height 0.2s;
 
     .header.pc_only {
       display: none;
     }
+  }
+
+  :global([data-hide-sidebar]) .main {
+    height: calc(100% - 82px);
   }
 }
