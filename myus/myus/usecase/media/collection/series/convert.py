@@ -8,7 +8,6 @@ from myus.domain.media.comic.data import ComicData
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.media.picture.data import PictureData
 from myus.domain.media.video.data import VideoData
-from myus.domain.payment.plan import get_plan
 from myus.domain.series.data import SeriesData
 from myus.domain.series.interface import FilterOption, PageOption, SeriesInterface, SortOption
 from myus.injectors.container import injector
@@ -18,7 +17,7 @@ from myus.utils.enum.media import MediaType
 from myus.utils.functions.common import create_url
 from .dto import MediaSeriesDTO, SeriesItemDTO
 from ...common import get_media_repository
-from ....user.core import get_user_data
+from ....payment.subscription.convert import get_plan_data
 
 
 type MediaDataType = VideoData | AudioData | BlogData | ComicData | PictureData | ChatData
@@ -42,12 +41,11 @@ def get_series_list_data(filter: FilterOption) -> Result[list[SeriesData], Fatal
 
 @Result.shield_exception()
 def check_series_plan_data(user_id: int) -> Result[None, AccessError]:
-    user_ret = get_user_data(user_id=user_id)
-    if user_ret.is_err:
-        return Result.err(user_ret.err_value)
+    plan_ret = get_plan_data(user_id)
+    if plan_ret.is_err:
+        return Result.err(plan_ret.err_value)
 
-    user = user_ret.ok_value
-    plan = get_plan(user.user_plan.plan) if user is not None else None
+    plan = plan_ret.ok_value
     if plan is None or not plan.is_series:
         log.info("plan required", user_id=user_id)
         return Result.err(ForbiddenError("error.seriesPlanRequired"))
