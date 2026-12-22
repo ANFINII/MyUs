@@ -17106,12 +17106,12 @@
             "title": "Is Ad Shown",
             "type": "boolean"
           },
-          "is_history_saved": {
-            "title": "Is History Saved",
-            "type": "boolean"
-          },
           "is_search_tag_shown": {
             "title": "Is Search Tag Shown",
+            "type": "boolean"
+          },
+          "is_history_saved": {
+            "title": "Is History Saved",
             "type": "boolean"
           },
           "ais": {
@@ -17129,8 +17129,8 @@
           "player_color",
           "ai_provider",
           "is_ad_shown",
-          "is_history_saved",
           "is_search_tag_shown",
+          "is_history_saved",
           "ais"
         ],
         "title": "UserCustomOut",
@@ -17161,12 +17161,12 @@
             "title": "Is Ad Shown",
             "type": "boolean"
           },
-          "is_history_saved": {
-            "title": "Is History Saved",
-            "type": "boolean"
-          },
           "is_search_tag_shown": {
             "title": "Is Search Tag Shown",
+            "type": "boolean"
+          },
+          "is_history_saved": {
+            "title": "Is History Saved",
             "type": "boolean"
           }
         },
@@ -17176,8 +17176,8 @@
           "player_color",
           "ai_provider",
           "is_ad_shown",
-          "is_history_saved",
-          "is_search_tag_shown"
+          "is_search_tag_shown",
+          "is_history_saved"
         ],
         "title": "UserCustomIn",
         "type": "object"
