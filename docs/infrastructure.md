@@ -621,7 +621,7 @@ aws rds restore-db-instance-from-db-snapshot --profile myus-prod --db-instance-i
 
 マイグレーションは `myus/myus/db/migrations/` で Git の管理にしているが、デプロイでは流さない。本番の DB は次の手順で手作業で変える。最初のマイグレーションは流してある。本番の DB は、運営者の指示があるまで空にしない。
 
-1. モデルを変えたら、PR に書いた `sqlmigrate` の SQL を、デプロイの前に `run_sql` で流す。列を消すときは、先に `ALTER TABLE <テーブル> MODIFY <列> <型> NULL` で NULL を許し、デプロイのあとに消す。値が必須のまま残すと、新しいコードの INSERT が失敗する。テーブルはデプロイのあとに消す
+1. モデルを変えたら、PR に書いた `sqlmigrate` の SQL を、デプロイの前に `run_sql` で流す。列を消すときは、先に `ALTER TABLE <テーブル> MODIFY <列> <型> NULL` で NULL を許し、デプロイのあとに消す。値が必須のまま残すと、新しいコードの INSERT が失敗する。テーブルはデプロイのあとに消す。外部キーやインデックスを消す・変える SQL は、名前を本番に合わせてから流す。`sqlmigrate` は手元の DB の名前で SQL を作るが、本番には手で変えたときの名前が残っている。本番の名前は `SHOW CREATE TABLE <テーブル>` で見る
 2. `compute/run-task.sh` が、`backend` のタスク定義で使い捨てのタスクを起動し、終わるまで待ってログと終了コードを出す。SQL は環境変数 `SQL` で渡し、`run_sql` が1文ずつ流す。ECS の上書きは 8KB までなので、大きい SQL は分けて流す
 
    ```bash
