@@ -6,7 +6,7 @@ import { queryKeys } from 'lib/query/keys'
 import { putChannel } from 'api/internal/channel'
 import { ChannelIn, ChannelOut } from 'api/schema/channel'
 import { PaymentMembershipOut } from 'api/schema/payment'
-import { FetchError } from 'utils/constants/enum'
+import { Fetch, FetchError } from 'utils/constants/enum'
 import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -59,7 +59,7 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
       return
     }
     await queryClient.invalidateQueries({ queryKey: queryKeys.channels })
-    handleBack()
+    handleToast(Fetch.Save, false)
   }
 
   const button = (
