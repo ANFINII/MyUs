@@ -28,7 +28,7 @@ def encode_videos(limit: int) -> Result[int, FatalError]:
         return Result.err(videos_ret.err_value)
 
     videos = videos_ret.ok_value
-    encoded_count = 0
+    processed_count = 0
     for video in videos:
         result = VideoConvert(video="", convert="")
         for attempt in range(1, ENCODE_RETRY_COUNT + 1):
@@ -42,14 +42,16 @@ def encode_videos(limit: int) -> Result[int, FatalError]:
             failed_ret = save_encode_failed_data(video.id)
             if failed_ret.is_err:
                 return Result.err(failed_ret.err_value)
+
+            processed_count += 1
             continue
 
         save_ret = atomic_result(lambda: save_encoded_video_data(video.id, result))
         if save_ret.is_err:
             return Result.err(save_ret.err_value)
-        encoded_count += 1
+        processed_count += 1
 
-    return Result.ok(encoded_count)
+    return Result.ok(processed_count)
 
 
 @Result.shield_exception()
@@ -97,7 +99,7 @@ def encode_audios(limit: int) -> Result[int, FatalError]:
         return Result.err(audios_ret.err_value)
 
     audios = audios_ret.ok_value
-    encoded_count = 0
+    processed_count = 0
     for audio in audios:
         result = AudioConvert(audio="", gain=0.0, is_low_bit_rate=False)
         for attempt in range(1, ENCODE_RETRY_COUNT + 1):
@@ -107,24 +109,29 @@ def encode_audios(limit: int) -> Result[int, FatalError]:
             log.warning("encode failed", audio_id=audio.id, attempt=attempt)
 
         if result.is_low_bit_rate:
-            low_bit_rate_ret = save_audio_encode_failed_data(audio.id, EncodeStatus.LOW_BIT_RATE)
+            low_bit_rate_ret = save_audio_encode_failed_data(audio.id, audio.audio, EncodeStatus.LOW_BIT_RATE)
             if low_bit_rate_ret.is_err:
                 return Result.err(low_bit_rate_ret.err_value)
+
+            processed_count += 1
             continue
 
         if result.audio == "":
             log.error("gave up", audio_id=audio.id, attempts=ENCODE_RETRY_COUNT)
-            failed_ret = save_audio_encode_failed_data(audio.id, EncodeStatus.FAILED)
+            failed_ret = save_audio_encode_failed_data(audio.id, audio.audio, EncodeStatus.FAILED)
             if failed_ret.is_err:
                 return Result.err(failed_ret.err_value)
+
+            processed_count += 1
             continue
 
-        save_ret = atomic_result(lambda: save_encoded_audio_data(audio.id, result))
+        save_ret = atomic_result(lambda: save_encoded_audio_data(audio.id, audio.audio, result))
         if save_ret.is_err:
             return Result.err(save_ret.err_value)
 
+        is_saved = save_ret.ok_value
         if result.audio != audio.audio:
-            delete_audio(audio.audio)
-        encoded_count += 1
+            delete_audio(audio.audio if is_saved else result.audio)
+        processed_count += 1
 
-    return Result.ok(encoded_count)
+    return Result.ok(processed_count)
