@@ -11,7 +11,7 @@ from myus.utils.functions.common import create_url
 from myus.utils.functions.map import product_media_type
 from typing import assert_never
 from .dto import PaymentPurchaseDTO
-from ...analytics.core import get_analytics_media_map_data
+from ...analytics.common import get_analytics_media_map_data
 from ...product.convert import find_price, get_price_data, get_product_by_ulid_data
 
 
