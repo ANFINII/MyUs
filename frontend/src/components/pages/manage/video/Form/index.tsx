@@ -1,14 +1,14 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
+import { postVideo } from 'api/internal/media/create'
 import { putVideo } from 'api/internal/media/update'
 import { ChannelOut } from 'api/schema/channel'
-import { VideoUpdateIn } from 'api/schema/media'
-import { VideoOut } from 'api/schema/media'
+import { VideoCreateIn, VideoUpdateIn, VideoOut } from 'api/schema/media'
 import { CategoryOut } from 'api/schema/media/metadata/category'
 import { EncodeStatus, Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
-import { toDate } from 'utils/functions/datetime'
+import { datetimeHour, toDate } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -29,16 +29,26 @@ import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
 import PlanHint from 'components/widgets/PlanHint'
 
+const initData = (channels: ChannelOut[], data?: VideoOut): VideoCreateIn => ({
+  channelUlid: data?.channel.ulid ?? channels.find((c) => c.isDefault)!.ulid,
+  categoryUlid: data?.category.ulid ?? '',
+  title: data?.title ?? '',
+  content: data?.content ?? '',
+  videoUpload: '',
+  isAdShown: data?.isAdShown ?? true,
+  isLimited: data?.isLimited ?? false,
+  isPublished: data?.isPublished ?? true,
+  publishedAt: data?.publishedAt ?? datetimeHour(),
+})
+
 interface Props {
   channels: ChannelOut[]
   categories: CategoryOut[]
-  data: VideoOut
+  data?: VideoOut
 }
 
-export default function ManageVideoEdit(props: Props): React.JSX.Element {
+export default function ManageVideoForm(props: Props): React.JSX.Element {
   const { channels, categories, data } = props
-  const { title, content, isAdShown, isLimited, isPublished, publishedAt, category } = data
-  const categoryUlid = category.ulid
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -48,12 +58,15 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [video, setVideo] = useState<File>()
-  const [values, setValues] = useState<VideoUpdateIn>({ categoryUlid, title, content, videoUpload: '', isAdShown, isLimited, isPublished, publishedAt })
+  const [values, setValues] = useState<VideoCreateIn>(initData(channels, data))
 
-  const isEncodeFailed = data.encodeStatus === EncodeStatus.Failed
+  const isEdit = !!data
+  const isEncodeFailed = data?.encodeStatus === EncodeStatus.Failed
+  const isVideo = !isEdit || isEncodeFailed
+  const isPublishedAtEdit = !data || toDate(data.publishedAt) > toDate()
+  const submitName = isEdit ? t('action.save') : t('action.create')
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
-  const isPublishedAtEdit = toDate(publishedAt) > toDate()
 
   const handleBack = () => router.push('/manage/video')
   const handleAdShown = () => setValues({ ...values, isAdShown: !values.isAdShown })
@@ -66,21 +79,18 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const handleFile = (file: File) => setValues({ ...values, thumbnail: file })
   const handleMovie = (file: File) => setVideo(file)
 
-  const handleForm = async () => {
-    const { categoryUlid, title, content } = values
-    if (!validate(isEncodeFailed ? { categoryUlid, title, content, video } : { categoryUlid, title, content })) return
-    let videoUpload = ''
-    if (isEncodeFailed && video !== undefined) {
-      const uploadRet = await handleUpload(video, data.channel.ulid)
-      if (uploadRet.isErr()) {
-        handleToast(errorMessage(uploadRet.error, FetchError.Put), true)
-        return
-      }
-      videoUpload = uploadRet.value
+  const handleCreate = async (request: VideoCreateIn) => {
+    const ret = await postVideo(request)
+    if (ret.isErr()) {
+      handleToast(errorMessage(ret.error, FetchError.Post), true)
+      return
     }
-    handleLoading(true)
-    const ret = await putVideo(data.ulid, { ...values, videoUpload })
-    handleLoading(false)
+    handleToast(Fetch.Save, false)
+    router.push(`/manage/video/${ret.value.ulid}`)
+  }
+
+  const handleUpdate = async (ulid: string, request: VideoUpdateIn) => {
+    const ret = await putVideo(ulid, request)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)
       return
@@ -88,9 +98,31 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
     handleToast(Fetch.Save, false)
   }
 
+  const handleForm = async () => {
+    const { channelUlid, ...request } = values
+    const { categoryUlid, title, content, thumbnail } = request
+    if (!validate({ channelUlid, categoryUlid, title, content, ...(!isEdit && { thumbnail }), ...(isVideo && { video }) })) return
+    let videoUpload = ''
+    if (isVideo && video) {
+      const uploadRet = await handleUpload(video, channelUlid)
+      if (uploadRet.isErr()) {
+        handleToast(errorMessage(uploadRet.error, isEdit ? FetchError.Put : FetchError.Post), true)
+        return
+      }
+      videoUpload = uploadRet.value
+    }
+    handleLoading(true)
+    if (data) {
+      await handleUpdate(data.ulid, { ...request, videoUpload })
+    } else {
+      await handleCreate({ ...values, videoUpload })
+    }
+    handleLoading(false)
+  }
+
   const button = (
     <HStack gap="4">
-      <Button name={isUploading ? t('manage.button.uploading', { percent }) : t('action.save')} color="green" size="s" disabled={isUploading} loading={loading} onClick={handleForm} />
+      <Button name={isUploading ? t('manage.button.uploading', { percent }) : submitName} color="green" size="s" disabled={isUploading} loading={loading} onClick={handleForm} />
       <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
@@ -101,14 +133,14 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
         <VStack gap="8">
           {isEncodeFailed && <Alert type="error">{t('manage.video.encodeFailedNotice')}</Alert>}
           <ToggleField label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <LimitedToggle channelUlid={data.channel.ulid} isActive={values.isLimited} onClick={handleLimited} />
+          <LimitedToggle channelUlid={values.channelUlid} isActive={values.isLimited} onClick={handleLimited} />
           <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" disabled={!isPublishedAtEdit} isTime onChange={handlePublishedAt} />
-          <Select label={t('manage.form.channel')} value={data.channel.ulid} name="channelUlid" options={channelOptions} full disabled />
+          <Select label={t('manage.form.channel')} value={values.channelUlid} name="channelUlid" options={channelOptions} full disabled={isEdit} onChange={handleSelect} />
           <Select label={t('manage.form.category')} value={values.categoryUlid} name="categoryUlid" error={error} options={categoryOptions} full required onChange={handleSelect} />
           <Input label={t('manage.form.title')} value={values.title} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
           <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
-          <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleFile} />
-          {isEncodeFailed && <InputFile label={t('manage.form.video')} accept="video/*" error={error} required onChange={handleMovie} />}
+          <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required={!isEdit} onChange={handleFile} />
+          {isVideo && <InputFile label={t('manage.form.video')} accept="video/*" error={error} required onChange={handleMovie} />}
           <ToggleField label={t('manage.form.advertise')} isActive={values.isAdShown || !user.isVideoAdOff} disable={!user.isVideoAdOff} onClick={user.isVideoAdOff ? handleAdShown : undefined} />
           {!user.isVideoAdOff && <PlanHint text={t('manage.form.adPlanHint')} />}
         </VStack>
