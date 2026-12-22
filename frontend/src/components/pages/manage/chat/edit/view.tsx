@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
@@ -10,6 +10,7 @@ import { ChatOut } from 'api/schema/media'
 import { CategoryOut } from 'api/schema/media/metadata/category'
 import { PaymentSellerOut } from 'api/schema/payment'
 import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/enum'
+import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
 import { chatPriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
@@ -18,12 +19,16 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
+import Input from 'components/parts/Input'
 import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
+import Select from 'components/parts/Input/Select'
+import Textarea from 'components/parts/Input/Textarea'
+import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
+import LimitedToggle from 'components/widgets/LimitedToggle'
 import SaleInput from 'components/widgets/SaleInput'
-import ManageMediaForm, { MediaFormValues } from '../../_container/MediaForm'
 
 interface Props {
   channels: ChannelOut[]
@@ -49,10 +54,17 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
   const [values, setValues] = useState<ChatUpdateIn>({ categoryUlid, title, content, price, saleStatus, endsOn, saleEndsOn, isLimited, isPublished, publishedAt })
 
+  const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
+  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
   const isPublishedAtEdit = toDate(publishedAt) > toDate()
 
   const handleBack = () => router.push('/manage/chat')
-  const handleFields = (fields: Partial<MediaFormValues>) => setValues({ ...values, ...fields })
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
+  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
+  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
+  const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
   const handleEndsOnClear = () => setValues({ ...values, endsOn: undefined })
   const handleThumbnail = (file: File) => setValues({ ...values, thumbnail: file })
@@ -97,7 +109,13 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
     <Main title="Chat" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
-          <ManageMediaForm channels={channels} categories={categories} channelUlid={data.channel.ulid} values={values} error={error} isPublishedAtEdit={isPublishedAtEdit} onChange={handleFields} />
+          <ToggleField label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
+          <LimitedToggle channelUlid={data.channel.ulid} isActive={values.isLimited} onClick={handleLimited} />
+          <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" disabled={!isPublishedAtEdit} isTime onChange={handlePublishedAt} />
+          <Select label={t('manage.form.channel')} value={data.channel.ulid} name="channelUlid" options={channelOptions} full disabled />
+          <Select label={t('manage.form.category')} value={values.categoryUlid} name="categoryUlid" error={error} options={categoryOptions} full required onChange={handleSelect} />
+          <Input label={t('manage.form.title')} value={values.title} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
+          <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
           <DateSelect label={t('manage.form.period')} value={values.endsOn} mode="future" onChange={handleEndsOn} onClear={handleEndsOnClear} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleThumbnail} />
           <SaleInput
