@@ -1,0 +1,65 @@
+name: audit
+
+on:
+  pull_request:
+    paths:
+      - "myus/uv.lock"
+      - "frontend/pnpm-lock.yaml"
+      - ".github/workflows/audit.yml"
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: audit-backend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    defaults:
+      run:
+        working-directory: myus
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.9"
+          python-version: "3.15"
+          enable-cache: false
+
+      - name: pip-audit
+        env:
+          IGNORE: CVE-2026-137940
+        run: |
+          uv export --frozen --no-dev --no-emit-project --format requirements-txt --quiet --output-file "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit@2.10.1 --requirement "$RUNNER_TEMP/requirements.txt" --no-deps --disable-pip --ignore-vuln "$IGNORE"
+
+  frontend:
+    name: audit-frontend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-frontend
+
+      - name: pnpm audit
+        run: pnpm audit --prod

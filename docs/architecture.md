@@ -76,6 +76,7 @@ flowchart LR
 | バックエンド | mypy（strict）・ruff・`manage.py check --tag myus_db`・`makemigrations --check`・pytest（`.github/workflows/backend.yml`） |
 | フロントエンド | ESLint・Stylelint・tsc・Vitest・ビルド・main では S3 へのデプロイ（`.github/workflows/frontend.yml`） |
 | ワークフロー | actionlint・zizmor でワークフロー自体を検査する。`.github/workflows/github-actions.yml` |
+| 依存の脆弱性 | pip-audit・`pnpm audit` で本番の依存を調べる。毎週月曜 9:00 JST と、ロックファイルを変えた PR で動く。修正版の無いものは `IGNORE` に書き、直ったら消す。`.github/workflows/audit.yml` |
 
 本番へのデプロイの `deploy.yml` と Terraform の `infra.yml` は [infrastructure.md](infrastructure.md) にある。
 
