@@ -13,8 +13,7 @@
 - テスト環境で、楽曲に 24bit の FLAC のハイレゾ音源を付けて販売する → 別のユーザーで買う → 詳細画面からダウンロードできる → 返金する → ダウンロードできなくなる、を確かめる
 - 1GB に近い FLAC を本番の構成で上げ、API の CloudFront の待ち時間 120秒で足りるかを確かめる。#1641 の測り方では 1GB の保存は約16秒。足りなければ、ブラウザから S3 に直接上げる形に変える
 - Stripe のダッシュボードで Billing Portal の設定を保存し、支払方法の変更から決済の画面に戻ってくるかを確かめる。保存するまでは portal を開けない
-- 本物の Stripe のテスト環境で `invoice.paid`・`charge.refunded`・`payout.paid` を通し、取引・明細・入金が正しく作られるかを確かめる
-- Stripe CLI で `customer.subscription.*` を送り、`es_event` と `Subscription`・`UserPlan` が正しく作られるかを確かめる
+- Stripe のテスト環境の残高を入金し、`payout.paid` で入金と明細の紐づけが正しく作られるかを確かめる。Stripe CLI は `payout.paid` を送れないので、ダッシュボードで入金を作る
 
 ### 購入の前の表示と、特定商取引法に基づく表記
 
