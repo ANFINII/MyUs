@@ -5,7 +5,4 @@ MyUs をご利用いただき、ありがとうございました。
 
 退会していない場合は、support@myus.media までお知らせください。
 
---
-MyUs
-https://myus.media
-このメールは送信専用です。お問い合わせは support@myus.media まで。
+{% include "registration/email/ja/signature.txt" %}

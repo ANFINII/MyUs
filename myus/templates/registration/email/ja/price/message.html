@@ -1,4 +1,4 @@
-{% extends "registration/email/base.html" %}
+{% extends "registration/email/ja/base.html" %}
 {% block title %}月額の変更のお知らせ{% endblock %}
 {% block preheader %}{{ name }} の月額が {{ new_price }} に変わります。{% endblock %}
 {% block heading %}月額の変更のお知らせ{% endblock %}
@@ -6,6 +6,4 @@
 {% block button %}契約を確認する{% endblock %}
 {% block limit_label %}変わる時期{% endblock %}
 {% block limit %}{{ applies }}{% endblock %}
-{% block fallback %}ボタンが押せない場合は、下記の URL をブラウザに貼りつけてください。{% endblock %}
 {% block ignore %}このお知らせは、契約中の方にだけ送っています。{% endblock %}
-{% block footer %}このメールは送信専用です。お問い合わせは support@myus.media まで。{% endblock %}

@@ -6,7 +6,4 @@
 ▼ 契約を確認する
 {{ action_url }}
 
---
-MyUs
-https://myus.media
-このメールは送信専用です。お問い合わせは support@myus.media まで。
+{% include "registration/email/ja/signature.txt" %}

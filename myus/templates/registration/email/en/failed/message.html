@@ -1,11 +1,8 @@
-{% extends "registration/email/base.html" %}
-{% block lang %}en{% endblock %}
+{% extends "registration/email/en/base.html" %}
 {% block title %}Your payment failed{% endblock %}
 {% block preheader %}We could not take the monthly payment for {{ name }}.{% endblock %}
 {% block heading %}Your payment failed{% endblock %}
 {% block lead %}We could not take the monthly payment for {{ name }}. Please check your card expiry date and balance, and update your payment method. If you leave it, your subscription may stop.{% endblock %}
 {% block button %}Update payment method{% endblock %}
 {% block limit_row %}{% endblock %}
-{% block fallback %}If the button does not work, paste this URL into your browser.{% endblock %}
 {% block ignore %}If you have already updated it, please delete this email.{% endblock %}
-{% block footer %}This is a send-only address. For questions, contact support@myus.media.{% endblock %}

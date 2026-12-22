@@ -6,7 +6,4 @@ If you do not want to continue, please cancel before the change.
 ▼ View subscription
 {{ action_url }}
 
---
-MyUs
-https://myus.media
-This is a send-only address. For questions, contact support@myus.media.
+{% include "registration/email/en/signature.txt" %}

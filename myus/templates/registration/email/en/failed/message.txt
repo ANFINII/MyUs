@@ -7,7 +7,4 @@ If you leave it, your subscription may stop.
 
 If you have already updated it, please delete this email.
 
---
-MyUs
-https://myus.media
-This is a send-only address. For questions, contact support@myus.media.
+{% include "registration/email/en/signature.txt" %}

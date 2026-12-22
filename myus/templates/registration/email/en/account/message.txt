@@ -8,7 +8,4 @@ This link is valid for 12 hours.
 
 If you did not sign up, please delete this email.
 
---
-MyUs
-https://myus.media
-This is a send-only address. For questions, contact support@myus.media.
+{% include "registration/email/en/signature.txt" %}
