@@ -933,8 +933,8 @@
         "Purple": "紫",
         "Pink": "サクラ",
         "Orange": "オレンジ",
-        "Yellow": "黄",
         "Green": "緑",
+        "Yellow": "黄",
         "White": "白",
         "Aurora": "MyUs グラデーション",
         "Midnight": "MyUs ミッドナイト"
@@ -948,8 +948,8 @@
         "Purple": "紫",
         "Pink": "サクラ",
         "Orange": "オレンジ",
-        "Yellow": "黄",
         "Green": "緑",
+        "Yellow": "黄",
         "White": "白"
       },
       "playerColors": {
@@ -959,9 +959,9 @@
         "Purple": "紫",
         "Pink": "サクラ",
         "Orange": "オレンジ",
+        "Green": "緑",
         "Yellow": "黄",
         "Gold": "ゴールド",
-        "Green": "緑",
         "White": "白",
         "Gray": "灰色",
         "Black": "黒"

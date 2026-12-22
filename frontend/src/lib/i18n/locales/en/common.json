@@ -944,8 +944,8 @@
         "Purple": "Purple",
         "Pink": "Sakura",
         "Orange": "Orange",
-        "Yellow": "Yellow",
         "Green": "Green",
+        "Yellow": "Yellow",
         "White": "White",
         "Aurora": "MyUs gradient",
         "Midnight": "MyUs Midnight"
@@ -959,8 +959,8 @@
         "Purple": "Purple",
         "Pink": "Sakura",
         "Orange": "Orange",
-        "Yellow": "Yellow",
         "Green": "Green",
+        "Yellow": "Yellow",
         "White": "White"
       },
       "playerColors": {
@@ -970,9 +970,9 @@
         "Purple": "Purple",
         "Pink": "Sakura",
         "Orange": "Orange",
+        "Green": "Green",
         "Yellow": "Yellow",
         "Gold": "Gold",
-        "Green": "Green",
         "White": "White",
         "Gray": "Gray",
         "Black": "Black"
