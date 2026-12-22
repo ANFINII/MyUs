@@ -4,7 +4,7 @@ import style from './Circle.module.scss'
 interface Props {
   title: string
   icon: React.ReactNode
-  background?: 'white' | 'gray' | 'dark' | 'image'
+  background?: 'white' | 'gray' | 'row_gray' | 'dark' | 'image'
   className?: string
   onClick: () => void
 }
