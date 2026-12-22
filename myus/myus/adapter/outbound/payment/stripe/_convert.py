@@ -253,12 +253,13 @@ def convert_stripe_paid(invoice: stripe.Invoice, balance: stripe.BalanceTransact
 
 
 def convert_stripe_failed(invoice: stripe.Invoice) -> PaymentFailedContentData:
-    details = invoice.parent.subscription_details if invoice.parent is not None else None
+    parent = getattr(invoice, "parent", None)
+    details = parent.subscription_details if parent is not None else None
     metadata = details.metadata if details is not None else None
     return PaymentFailedContentData(
         user_ulid=str(metadata["user_ulid"]) if metadata is not None and "user_ulid" in metadata else "",
         subscription_external_id=stripe_id(details.subscription) if details is not None else "",
-        attempt_count=invoice.attempt_count,
+        attempt_count=getattr(invoice, "attempt_count", 0),
     )
 
 

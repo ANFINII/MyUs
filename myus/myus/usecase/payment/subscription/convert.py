@@ -41,6 +41,7 @@ from ...user.core import get_user_data
 
 
 PRICE_NOTICE_DAYS = 30
+NOTICE_RECENT = timedelta(days=1)
 
 
 @Result.shield_exception()
@@ -225,6 +226,19 @@ def cancel_subscription_data(user_id: int, subscription: SubscriptionData) -> Re
 
 @Result.shield_exception()
 def save_provider_subscription_data(provider_subscription: ProviderSubscriptionData, occurred_at: datetime) -> Result[None, CommandError]:
+    repo = injector.get(SubscriptionInterface)
+    before_ids_ret = repo.get_ids(SubscriptionFilterOption(provider=provider_subscription.provider.value, external_id=provider_subscription.external_id), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
+    if before_ids_ret.is_err:
+        return Result.err(before_ids_ret.err_value)
+
+    before_ids = before_ids_ret.ok_value
+    befores_ret = repo.bulk_get(before_ids)
+    if befores_ret.is_err:
+        return Result.err(befores_ret.err_value)
+
+    befores = befores_ret.ok_value
+    is_active_before = len(befores) > 0 and befores[0].status == SubscriptionStatus.ACTIVE
+
     command_ret = save_subscription_event_data(provider_subscription, occurred_at)
     if command_ret.is_err:
         return Result.err(command_ret.err_value)
@@ -233,6 +247,11 @@ def save_provider_subscription_data(provider_subscription: ProviderSubscriptionD
     project_ret = project_subscription_data(state)
     if project_ret.is_err:
         return Result.err(project_ret.err_value)
+
+    if isinstance(state, ActiveSubscription) and not is_active_before and datetime.now(timezone.utc) - occurred_at < NOTICE_RECENT:
+        notify_ret = notify_membership_joined_data(state)
+        if notify_ret.is_err:
+            log.error("membership joined notice error", external_id=state.detail.external_id, error=str(notify_ret.err_value))
 
     return Result.ok(None)
 
@@ -514,6 +533,100 @@ def notify_price_change_data(subscription: SubscriptionData) -> Result[bool, Fat
 
 
 @Result.shield_exception()
+def notify_membership_joined_data(state: ActiveSubscription) -> Result[bool, FatalError]:
+    detail = state.detail
+    user_ret = get_user_data(ulid=detail.user_ulid)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    if user is None:
+        log.error("not found", external_id=detail.external_id, user_ulid=detail.user_ulid)
+        return Result.ok(False)
+
+    repo = injector.get(SubscriptionInterface)
+    ids_ret = repo.get_ids(SubscriptionFilterOption(provider=detail.provider.value, external_id=detail.external_id), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    if len(objs) == 0:
+        log.error("not found", external_id=detail.external_id)
+        return Result.ok(False)
+
+    product_ret = get_price_product_data(objs[0].price_id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None or product.type != ProductType.MEMBERSHIP:
+        return Result.ok(False)
+
+    price = find_price(product, objs[0].price_id)
+    name_ret = get_product_name_data(product)
+    if name_ret.is_err:
+        return Result.err(name_ret.err_value)
+
+    if price is None:
+        log.error("not found", external_id=detail.external_id)
+        return Result.ok(False)
+
+    name, path = name_ret.ok_value
+    locale = country_locale(user.profile.country)
+    context = {
+        "name": name,
+        "price": price_text(price.amount, price.currency, locale),
+        "renews": date_text(detail.period_ends_at.date(), locale),
+        "action_url": f"{create_frontend_url(locale)}{path}",
+    }
+    if not send_template_mail(f"registration/email/{mail_locale(locale).value}/joined", context, user.user.email):
+        log.error("membership joined notice not sent", external_id=detail.external_id)
+        return Result.ok(False)
+
+    log.info("membership joined notice sent", external_id=detail.external_id)
+    return Result.ok(True)
+
+
+@Result.shield_exception()
+def notify_canceled_data(user_id: int, subscription: SubscriptionData, period_ends_at: datetime) -> Result[bool, FatalError]:
+    user_ret = get_user_data(user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    if user is None:
+        log.error("not found", user_id=user_id)
+        return Result.ok(False)
+
+    product_ret = get_price_product_data(subscription.price_id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None:
+        log.error("not found", external_id=subscription.external_id)
+        return Result.ok(False)
+
+    locale = country_locale(user.profile.country)
+    context = {
+        "name": product.name,
+        "ends": date_text(period_ends_at.date(), locale),
+        "action_url": f"{create_frontend_url(locale)}/setting/payment",
+    }
+    if not send_template_mail(f"registration/email/{mail_locale(locale).value}/canceled", context, user.user.email):
+        log.error("canceled notice not sent", external_id=subscription.external_id)
+        return Result.ok(False)
+
+    log.info("canceled notice sent", external_id=subscription.external_id)
+    return Result.ok(True)
+
+
+@Result.shield_exception()
 def notify_payment_failed_data(provider: PaymentProvider, user_ulid: str, external_id: str) -> Result[bool, FatalError]:
     user_ret = get_user_data(ulid=user_ulid)
     if user_ret.is_err:
@@ -656,6 +769,12 @@ def get_product_name_data(product: ProductData) -> Result[tuple[str, str], Fatal
 
     channel = channels[0]
     return Result.ok((channel.name, f"/userpage/{channel.owner.ulid}"))
+
+
+def date_text(day: date, locale: Locale) -> str:
+    if locale == Locale.JA:
+        return f"{day.year}年{day.month}月{day.day}日"
+    return day.isoformat()
 
 
 def price_applies_text(is_raised: bool, applies_on: date, locale: Locale) -> str:
