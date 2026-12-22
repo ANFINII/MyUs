@@ -1,7 +1,5 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useQueryClient } from '@tanstack/react-query'
-import { queryKeys } from 'lib/query/keys'
 import { getSettingNotification, putSettingNotification } from 'api/internal/user/setting'
 import { UserNotificationIn, UserNotificationOut } from 'api/schema/user/setting'
 import { Fetch, FetchError } from 'utils/constants/enum'
@@ -22,7 +20,6 @@ export default function SettingNotification(props: Props): React.JSX.Element {
   const { userNotification } = props
 
   const { t } = useTranslation()
-  const queryClient = useQueryClient()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [values, setValues] = useState<UserNotificationIn>(userNotification)
@@ -37,7 +34,6 @@ export default function SettingNotification(props: Props): React.JSX.Element {
       handleToast(FetchError.Put, true)
       return
     }
-    await queryClient.invalidateQueries({ queryKey: queryKeys.settingNotification })
     handleLoading(false)
     handleToast(Fetch.Save, false)
   }
