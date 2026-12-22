@@ -284,7 +284,7 @@ def stripe_event_content(event_type: WebhookEventType, obj: dict[str, Any]) -> t
             if not isinstance(charge, stripe.Charge) or not isinstance(charge.balance_transaction, stripe.BalanceTransaction):
                 raise ValueError(f"balance_transaction missing payment_intent={payment_intent.id}")
 
-            transfer = charge.transfer
+            transfer = getattr(charge, "transfer", None)
             if transfer is None:
                 return payment_intent.id, convert_stripe_paid(invoice, charge.balance_transaction, [])
 
@@ -325,7 +325,7 @@ def stripe_event_content(event_type: WebhookEventType, obj: dict[str, Any]) -> t
             if not isinstance(charge, stripe.Charge) or not isinstance(charge.balance_transaction, stripe.BalanceTransaction):
                 raise ValueError(f"balance_transaction missing payment_intent={payment_intent.id}")
 
-            transfer = charge.transfer
+            transfer = getattr(charge, "transfer", None)
             if transfer is None:
                 return payment_intent.id, convert_stripe_ad(session, payment_intent, charge, charge.balance_transaction)
 
