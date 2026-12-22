@@ -60,7 +60,7 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
       handleLoading(false)
       return
     }
-    await Promise.all([queryClient.invalidateQueries({ queryKey: queryKeys.settingMypage }), queryClient.invalidateQueries({ queryKey: queryKeys.userpage(user.ulid) })])
+    await Promise.all([queryClient.invalidateQueries({ queryKey: queryKeys.settingMypage }), queryClient.invalidateQueries({ queryKey: queryKeys.userpage(user.ulid) }), queryClient.invalidateQueries({ queryKey: queryKeys.paymentMembershipAll })])
     handleBack()
   }
 
