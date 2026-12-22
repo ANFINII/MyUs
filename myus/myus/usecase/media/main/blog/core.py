@@ -407,7 +407,7 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, thumbnail: Upload
     if not obj.is_published and input.is_published:
         notification_ret = create_publish_notification_data(user_id, NotificationTypeNo.BLOG, obj.id, NotificationObjectType.BLOG)
         if notification_ret.is_err:
-            return Result.err(notification_ret.err_value)
+            log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.BLOG.value, object_id=obj.id)
 
     return Result.ok(None)
 

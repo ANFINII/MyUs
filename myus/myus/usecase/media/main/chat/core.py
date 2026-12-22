@@ -338,6 +338,10 @@ def get_chat_me(user_id: int, ulid: str) -> Result[tuple[ChatData, ProductData |
 
 @Result.shield_exception()
 def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO, thumbnail: UploadedFile | None = None) -> Result[None, WriteError]:
+    upload_ret = validate_uploads([(thumbnail, ImageUpload.CHAT)])
+    if upload_ret.is_err:
+        return Result.err(upload_ret.err_value)
+
     repo = injector.get(ChatInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -459,12 +463,12 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO, thumbnail: Upload
     for extended_user_id in extended_user_ids:
         extend_notification_ret = create_notification_data(user_id, extended_user_id, NotificationTypeNo.EXTEND, obj.id, NotificationObjectType.CHAT)
         if extend_notification_ret.is_err:
-            return Result.err(extend_notification_ret.err_value)
+            log.error("create failed", error=extend_notification_ret.err_value.message, object_type=NotificationObjectType.CHAT.value, object_id=obj.id)
 
     if not obj.is_published and input.is_published:
         notification_ret = create_publish_notification_data(user_id, NotificationTypeNo.CHAT, obj.id, NotificationObjectType.CHAT)
         if notification_ret.is_err:
-            return Result.err(notification_ret.err_value)
+            log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.CHAT.value, object_id=obj.id)
 
     return Result.ok(None)
 
