@@ -140,6 +140,10 @@ resource "aws_ecs_task_definition" "app" {
   tags = {
     Name = "myus-${each.key}-${local.p.env}"
   }
+
+  lifecycle {
+    ignore_changes = [tags, tags_all]
+  }
 }
 
 resource "aws_ecs_task_definition" "redis" {
