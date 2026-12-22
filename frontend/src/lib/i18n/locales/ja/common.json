@@ -918,7 +918,7 @@
       "title": "カスタム設定",
       "description": "全体広告の自動再生、再生バーの色、プレイヤーの色など、自分の見え方を設定",
       "advertise": "全体広告",
-      "advertiseDescription": "オンにすると、全体広告が表示されます",
+      "advertiseDescription": "オンにすると、全体広告が表示されます。オフにすると、動画の前の広告を飛ばし、全体広告を小さく表示します",
       "searchTag": "検索タグを表示",
       "searchTagDescription": "オンにすると、ヘッダーの下に検索タグバーが表示されます",
       "historyRecord": "視聴履歴を記録",

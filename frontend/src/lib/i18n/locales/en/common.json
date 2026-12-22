@@ -929,7 +929,7 @@
       "title": "Custom settings",
       "description": "Set how things look for you, such as site-wide ad autoplay, the progress bar color and the player color",
       "advertise": "Site-wide ads",
-      "advertiseDescription": "When on, site-wide ads are shown",
+      "advertiseDescription": "When on, site-wide ads are shown. When off, the ad before a video is skipped and site-wide ads are shown small",
       "searchTag": "Show search tags",
       "searchTagDescription": "When on, the search tag bar is shown below the header",
       "historyRecord": "Record watch history",
