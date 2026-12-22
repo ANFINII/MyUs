@@ -1,6 +1,11 @@
-data "aws_ecr_image" "backend" {
-  repository_name = "myus-backend"
-  most_recent     = true
+data "aws_ecs_service" "backend" {
+  cluster_arn  = "myus-${local.p.env}"
+  service_name = "backend"
+}
+
+data "aws_ecs_container_definition" "backend" {
+  task_definition = data.aws_ecs_service.backend.task_definition
+  container_name  = "backend"
 }
 
 resource "aws_ecs_cluster" "main" {
@@ -45,7 +50,7 @@ locals {
   )
 
   app_container = {
-    image     = data.aws_ecr_image.backend.image_uri
+    image     = data.aws_ecs_container_definition.backend.image
     essential = true
 
     environment = [
