@@ -10,10 +10,14 @@ current() {
   aws ecs describe-services --cluster "$CLUSTER" --services "$1" --query 'services[0].taskDefinition' --output text
 }
 
+switch_to() {
+  [ "$(current "$1")" = "$2" ] || aws ecs update-service --cluster "$CLUSTER" --service "$1" --task-definition "$2" > /dev/null
+}
+
 update() {
-  aws ecs update-service --cluster "$CLUSTER" --service backend --task-definition "$1" > /dev/null
-  aws ecs update-service --cluster "$CLUSTER" --service worker --task-definition "$2" > /dev/null
-  aws ecs wait services-stable --cluster "$CLUSTER" --services backend worker
+  switch_to backend "$1" \
+    && switch_to worker "$2" \
+    && aws ecs wait services-stable --cluster "$CLUSTER" --services backend worker
 }
 
 verify() {
