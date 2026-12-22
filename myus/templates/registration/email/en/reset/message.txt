@@ -7,7 +7,4 @@ This link is valid for 1 hour.
 
 If you did not request this, please delete this email. Your password will not change.
 
---
-MyUs
-https://myus.media
-This is a send-only address. For questions, contact support@myus.media.
+{% include "registration/email/en/signature.txt" %}

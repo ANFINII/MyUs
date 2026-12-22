@@ -1,10 +1,8 @@
-{% extends "registration/email/base.html" %}
+{% extends "registration/email/ja/base.html" %}
 {% block title %}お支払いに失敗しました{% endblock %}
 {% block preheader %}{{ name }} の月額のお支払いができませんでした。{% endblock %}
 {% block heading %}お支払いに失敗しました{% endblock %}
 {% block lead %}{{ name }} の月額のお支払いができませんでした。カードの有効期限や残高を確認して、支払い方法を更新してください。そのままにすると、契約が止まる場合があります。{% endblock %}
 {% block button %}支払い方法を更新する{% endblock %}
 {% block limit_row %}{% endblock %}
-{% block fallback %}ボタンが押せない場合は、下記の URL をブラウザに貼りつけてください。{% endblock %}
 {% block ignore %}すでに更新した場合は、このメールは削除してください。{% endblock %}
-{% block footer %}このメールは送信専用です。お問い合わせは support@myus.media まで。{% endblock %}

@@ -1,4 +1,4 @@
-{% extends "registration/email/base.html" %}
+{% extends "registration/email/ja/base.html" %}
 {% block title %}MyUs へようこそ{% endblock %}
 {% block preheader %}下記のボタンから、アカウント登録を進めましょう。{% endblock %}
 {% block heading %}MyUs へようこそ{% endblock %}
@@ -6,6 +6,4 @@
 {% block button %}アカウント登録に進む{% endblock %}
 {% block limit_label %}有効期限{% endblock %}
 {% block limit %}12時間{% endblock %}
-{% block fallback %}ボタンが押せない場合は、下記の URL をブラウザに貼りつけてください。{% endblock %}
 {% block ignore %}心当たりがない場合は、このメールは削除してください。{% endblock %}
-{% block footer %}このメールは送信専用です。お問い合わせは support@myus.media まで。{% endblock %}

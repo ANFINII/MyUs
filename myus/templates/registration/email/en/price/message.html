@@ -1,5 +1,4 @@
-{% extends "registration/email/base.html" %}
-{% block lang %}en{% endblock %}
+{% extends "registration/email/en/base.html" %}
 {% block title %}Your monthly price is changing{% endblock %}
 {% block preheader %}The monthly price of {{ name }} is changing to {{ new_price }}.{% endblock %}
 {% block heading %}Your monthly price is changing{% endblock %}
@@ -7,6 +6,4 @@
 {% block button %}View subscription{% endblock %}
 {% block limit_label %}When{% endblock %}
 {% block limit %}{{ applies }}{% endblock %}
-{% block fallback %}If the button does not work, paste this URL into your browser.{% endblock %}
 {% block ignore %}We are sending this notice only to current subscribers.{% endblock %}
-{% block footer %}This is a send-only address. For questions, contact support@myus.media.{% endblock %}

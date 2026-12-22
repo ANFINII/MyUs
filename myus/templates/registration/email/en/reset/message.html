@@ -1,5 +1,4 @@
-{% extends "registration/email/base.html" %}
-{% block lang %}en{% endblock %}
+{% extends "registration/email/en/base.html" %}
 {% block title %}Let's reset your password{% endblock %}
 {% block preheader %}Set a new password from the button below.{% endblock %}
 {% block heading %}Let's reset your password{% endblock %}
@@ -7,6 +6,4 @@
 {% block button %}Reset password{% endblock %}
 {% block limit_label %}Valid for{% endblock %}
 {% block limit %}1 hour{% endblock %}
-{% block fallback %}If the button does not work, paste this URL into your browser.{% endblock %}
 {% block ignore %}If you did not request this, please delete this email. Your password will not change.{% endblock %}
-{% block footer %}This is a send-only address. For questions, contact support@myus.media.{% endblock %}
