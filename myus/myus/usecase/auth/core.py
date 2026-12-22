@@ -137,7 +137,7 @@ def signup_send_email(email: str, locale: Locale) -> Result[str, FatalError]:
 
     user_ids = ret.ok_value
     if len(user_ids) > 0:
-        return Result.ok("error.emailTaken")
+        return Result.ok("")
 
     token = signup_token(email)
     url = f"{create_frontend_url(locale)}/account/signup?token={token}"
