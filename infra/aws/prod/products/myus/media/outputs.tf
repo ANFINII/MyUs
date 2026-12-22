@@ -1,21 +1,21 @@
 output "hires" {
   value = {
-    bucket_name = aws_s3_bucket.hires.bucket
-    bucket_arn  = aws_s3_bucket.hires.arn
+    bucket_name = module.private["hires"].s3.bucket
+    bucket_arn  = module.private["hires"].s3.arn
   }
 }
 
 output "comic" {
   value = {
-    bucket_name = aws_s3_bucket.comic.bucket
-    bucket_arn  = aws_s3_bucket.comic.arn
+    bucket_name = module.private["comic"].s3.bucket
+    bucket_arn  = module.private["comic"].s3.arn
   }
 }
 
 output "picture" {
   value = {
-    bucket_name = aws_s3_bucket.picture.bucket
-    bucket_arn  = aws_s3_bucket.picture.arn
+    bucket_name = module.private["picture"].s3.bucket
+    bucket_arn  = module.private["picture"].s3.arn
   }
 }
 

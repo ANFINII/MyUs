@@ -76,4 +76,6 @@ locals {
   hires   = data.terraform_remote_state.media.outputs.hires
   picture = data.terraform_remote_state.media.outputs.picture
   comic   = data.terraform_remote_state.media.outputs.comic
+
+  bucket_arns = [for bucket in [local.media, local.hires, local.picture, local.comic] : bucket.bucket_arn]
 }

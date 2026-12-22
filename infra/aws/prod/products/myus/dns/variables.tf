@@ -43,4 +43,23 @@ locals {
 
   # compute variables
   api = data.terraform_remote_state.compute.outputs.api
+
+  # dns variables
+  cloudfront_domains = {
+    (local.api.domain_name)             = local.api
+    (local.media.domain_name)           = local.media
+    (local.frontend.domain_name)        = local.frontend
+    "www.${local.frontend.domain_name}" = local.frontend
+  }
+
+  cloudfront_records = merge([
+    for name, cloudfront in local.cloudfront_domains : {
+      for type in ["A", "AAAA"] : "${name}/${type}" => {
+        name                   = name
+        type                   = type
+        cloudfront_domain_name = cloudfront.cloudfront_domain_name
+        cloudfront_zone_id     = cloudfront.cloudfront_zone_id
+      }
+    }
+  ]...)
 }

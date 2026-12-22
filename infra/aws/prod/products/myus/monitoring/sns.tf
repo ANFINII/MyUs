@@ -1,47 +1,33 @@
-resource "aws_sns_topic" "alarm" {
-  name = "${local.name}-alarm"
+module "alarm" {
+  source = "../../../../modules/sns-email"
+
+  name   = "${local.name}-alarm"
+  emails = var.emails_for_alarm
 }
 
-resource "aws_sns_topic_subscription" "alarm" {
-  count = nonsensitive(length(var.emails_for_alarm))
+module "alarm_us_east_1" {
+  source = "../../../../modules/sns-email"
 
-  topic_arn = aws_sns_topic.alarm.arn
-  protocol  = "email"
-  endpoint  = var.emails_for_alarm[count.index]
+  providers = {
+    aws = aws.us_east_1
+  }
+
+  name   = "${local.name}-alarm"
+  emails = var.emails_for_alarm
 }
 
-resource "aws_sns_topic" "alarm_us_east_1" {
-  provider = aws.us_east_1
+module "security" {
+  source = "../../../../modules/sns-email"
 
-  name = "${local.name}-alarm"
-}
-
-resource "aws_sns_topic_subscription" "alarm_us_east_1" {
-  provider = aws.us_east_1
-  count    = nonsensitive(length(var.emails_for_alarm))
-
-  topic_arn = aws_sns_topic.alarm_us_east_1.arn
-  protocol  = "email"
-  endpoint  = var.emails_for_alarm[count.index]
-}
-
-resource "aws_sns_topic" "security" {
-  name = "${local.name}-security"
-}
-
-resource "aws_sns_topic_subscription" "security" {
-  count = nonsensitive(length(var.emails_for_alarm))
-
-  topic_arn = aws_sns_topic.security.arn
-  protocol  = "email"
-  endpoint  = var.emails_for_alarm[count.index]
+  name   = "${local.name}-security"
+  emails = var.emails_for_alarm
 }
 
 data "aws_iam_policy_document" "security" {
   statement {
     sid       = "GuardDutyFindings"
     actions   = ["SNS:Publish"]
-    resources = [aws_sns_topic.security.arn]
+    resources = [module.security.arn]
 
     principals {
       type        = "Service"
@@ -57,6 +43,6 @@ data "aws_iam_policy_document" "security" {
 }
 
 resource "aws_sns_topic_policy" "security" {
-  arn    = aws_sns_topic.security.arn
+  arn    = module.security.arn
   policy = data.aws_iam_policy_document.security.json
 }

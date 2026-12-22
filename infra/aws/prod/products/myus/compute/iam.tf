@@ -12,14 +12,8 @@ data "aws_iam_policy_document" "app" {
   }
 
   statement {
-    actions = ["s3:ListBucket"]
-
-    resources = [
-      local.media.bucket_arn,
-      local.hires.bucket_arn,
-      local.picture.bucket_arn,
-      local.comic.bucket_arn,
-    ]
+    actions   = ["s3:ListBucket"]
+    resources = local.bucket_arns
   }
 
   statement {
@@ -30,12 +24,7 @@ data "aws_iam_policy_document" "app" {
       "s3:AbortMultipartUpload",
     ]
 
-    resources = [
-      "${local.media.bucket_arn}/*",
-      "${local.hires.bucket_arn}/*",
-      "${local.picture.bucket_arn}/*",
-      "${local.comic.bucket_arn}/*",
-    ]
+    resources = [for arn in local.bucket_arns : "${arn}/*"]
   }
 }
 

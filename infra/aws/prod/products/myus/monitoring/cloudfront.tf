@@ -11,8 +11,8 @@ resource "aws_cloudwatch_metric_alarm" "api_5xx" {
   comparison_operator = "GreaterThanOrEqualToThreshold"
   threshold           = 5
   treat_missing_data  = "notBreaching"
-  alarm_actions       = [aws_sns_topic.alarm_us_east_1.arn]
-  ok_actions          = [aws_sns_topic.alarm_us_east_1.arn]
+  alarm_actions       = [module.alarm_us_east_1.arn]
+  ok_actions          = [module.alarm_us_east_1.arn]
 
   dimensions = {
     DistributionId = local.api.distribution_id

@@ -9,8 +9,8 @@ resource "aws_cloudwatch_metric_alarm" "alb_healthy_host" {
   comparison_operator = "LessThanThreshold"
   threshold           = 1
   treat_missing_data  = "breaching"
-  alarm_actions       = [aws_sns_topic.alarm.arn]
-  ok_actions          = [aws_sns_topic.alarm.arn]
+  alarm_actions       = [module.alarm.arn]
+  ok_actions          = [module.alarm.arn]
 
   dimensions = {
     LoadBalancer = local.ecs.alb_arn_suffix
@@ -31,8 +31,8 @@ resource "aws_cloudwatch_metric_alarm" "ecs_memory" {
   comparison_operator = "GreaterThanOrEqualToThreshold"
   threshold           = 90
   treat_missing_data  = "notBreaching"
-  alarm_actions       = [aws_sns_topic.alarm.arn]
-  ok_actions          = [aws_sns_topic.alarm.arn]
+  alarm_actions       = [module.alarm.arn]
+  ok_actions          = [module.alarm.arn]
 
   dimensions = {
     ClusterName = local.ecs.cluster_name

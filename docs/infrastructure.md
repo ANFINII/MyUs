@@ -266,7 +266,7 @@ rcmr-studio の `infra/aws` と同じ形にする。ディレクトリ 1 つが 
 infra/
 ├── .gitignore
 └── aws/
-    ├── modules/              # 使い回すモジュール。vpc・ecr・cloudfront-oac・ssm-secrets-parameters・cost・github-actions
+    ├── modules/              # 使い回すモジュール。vpc・ecr・cloudfront-oac・s3-private・sns-email・ssm-secrets-parameters・cost・github-actions
     └── prod/
         ├── variables.tf      # 環境の共通パラメータの params
         ├── outputs.tf
