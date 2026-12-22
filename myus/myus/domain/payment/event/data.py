@@ -56,7 +56,9 @@ class PaymentPaidContentData:
 
 @dataclass(frozen=True, slots=True)
 class PaymentFailedContentData:
-    pass
+    user_ulid: str
+    subscription_external_id: str
+    attempt_count: int
 
 
 @dataclass(frozen=True, slots=True)

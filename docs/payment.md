@@ -245,7 +245,7 @@ flowchart TB
 - イベントは確定 `Transaction.Captured.V1` と返金 `Transaction.Refunded.V1` の2つ。確定は最初の1回だけ、返金は確定のあとに1回だけ記録する。確定の前に返金が届いたらエラーにし、worker の再試行で確定を待つ
 - 確定のイベントには、決済会社の顧客の ID・ユーザーの ulid・サブスクリプションの ID・商品のコード・請求書番号・通貨・支払日時を入れる。サブスクリプションの支払では、そのときの `Subscription` の値段の商品から `product_code` を作り、値段の ulid `price_ulid` も入れる
 - `PaymentTransaction` は、集約の状態から Projector の `project_transaction_data` が同じトランザクションで作る。顧客・サブスクリプション・売り手の ID はここで引く。`last_event_at` には集約が最後に受け入れた日時を入れ、比べない
-- 支払の失敗の webhook は、取引を変えないのでイベントにしない。ログだけ残す
+- 支払の失敗の webhook は、取引を変えないのでイベントにしない。ログだけ残す。ただし、サブスクリプションの1回目の失敗（`attempt_count` が 1）だけ、ユーザーに「お支払いに失敗しました」のメールを送る。再試行の2回目以降は送らない。ボタンは `/setting/payment` を開く。メールが送れなくても、反映は成功にする
 - 集約の ID は決済会社の PaymentIntent の ID から `stripe:pi_xxx` の形で決める
 
 ## PaymentLedgerEntry

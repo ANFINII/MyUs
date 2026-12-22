@@ -12,7 +12,7 @@ from stripe.params.checkout import (
     SessionCreateParamsSubscriptionDataTransferData,
 )
 from myus.domain.payment.data import MoneyData
-from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData, PaymentEventContent, PaymentEventData, PaymentPaidContentData, PayoutContentData, ProviderSubscriptionData, PurchasePaidContentData
+from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData, PaymentEventContent, PaymentEventData, PaymentFailedContentData, PaymentPaidContentData, PayoutContentData, ProviderSubscriptionData, PurchasePaidContentData
 from myus.domain.payment.provider.data import CheckoutData, CheckoutFailedData
 from myus.utils.enum.i18n import Currency, Locale
 from myus.utils.enum.payment import CheckoutError, PaymentProvider, PaymentType, PriceInterval, PayoutStatus, SubscriptionStatus, WebhookEventType
@@ -249,6 +249,16 @@ def convert_stripe_paid(invoice: stripe.Invoice, balance: stripe.BalanceTransact
         receipt_number=invoice.number or "",
         balance=convert_stripe_balance(balance),
         transfer_balances=[convert_stripe_balance(b) for b in transfer_balances],
+    )
+
+
+def convert_stripe_failed(invoice: stripe.Invoice) -> PaymentFailedContentData:
+    details = invoice.parent.subscription_details if invoice.parent is not None else None
+    metadata = details.metadata if details is not None else None
+    return PaymentFailedContentData(
+        user_ulid=str(metadata["user_ulid"]) if metadata is not None and "user_ulid" in metadata else "",
+        subscription_external_id=stripe_id(details.subscription) if details is not None else "",
+        attempt_count=invoice.attempt_count,
     )
 
 
