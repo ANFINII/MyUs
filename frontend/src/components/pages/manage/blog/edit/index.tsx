@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { categoriesQuery, channelsQuery, manageBlogQuery, paymentSellerQuery } from 'lib/query/options'
 import { useRouter } from 'components/hooks/useRouter'
-import ManageBlogEdit from './view'
+import ManageBlogForm from '../Form'
 
 export default function ManageBlogEditPage(): React.JSX.Element {
   const router = useRouter()
@@ -12,5 +12,5 @@ export default function ManageBlogEditPage(): React.JSX.Element {
   const { data: seller } = useSuspenseQuery(paymentSellerQuery())
   const { data } = useSuspenseQuery(manageBlogQuery(ulid))
 
-  return <ManageBlogEdit channels={channels} categories={categories} seller={seller} data={data} />
+  return <ManageBlogForm channels={channels} categories={categories} seller={seller} data={data} />
 }
