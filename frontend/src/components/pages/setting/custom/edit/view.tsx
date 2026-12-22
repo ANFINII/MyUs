@@ -4,8 +4,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from 'lib/query/keys'
 import { putSettingCustom } from 'api/internal/user/setting'
 import { UserCustomOut } from 'api/schema/user/setting'
-import { AiProvider, BarColor, FetchError, PlayerColor } from 'utils/constants/enum'
-import { barColorMap, playerColorMap } from 'utils/constants/map'
+import { AiProvider, AudioBarColor, BarColor, FetchError, PlayerColor } from 'utils/constants/enum'
+import { audioBarColorMap, barColorMap, playerColorMap } from 'utils/constants/map'
 import { hasPlanFeature } from 'utils/functions/user'
 import { useAi } from 'components/hooks/useAi'
 import { useLoading } from 'components/hooks/useLoading'
@@ -39,6 +39,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const { aiKeys, aiLoadingProviders, handleAiKey, handleAiConnect, handleAiDisconnect } = useAi({ onChange: (custom) => setValues((prev) => ({ ...prev, ...custom })) })
 
   const barColorOptions = Object.values(BarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: barColorMap[color] }))
+  const audioBarColorOptions = Object.values(AudioBarColor).map((color) => ({ value: color, label: t(`setting.custom.audioBarColors.${color}`), color: audioBarColorMap[color] }))
   const playerColorOptions = Object.values(PlayerColor).map((color) => ({ value: color, label: t(`setting.custom.playerColors.${color}`), color: playerColorMap[color] }))
   const isAdHideable = hasPlanFeature(values.plan, 'hideGlobalAds')
   const isAiDisabled = values.plan === 'Free'
@@ -48,7 +49,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const handleSearchTagShown = () => setValues((prev) => ({ ...prev, isSearchTagShown: !prev.isSearchTagShown }))
   const handleHistorySaved = () => setValues((prev) => ({ ...prev, isHistorySaved: !prev.isHistorySaved }))
   const handleBarColor = (barColor: BarColor) => setValues((prev) => ({ ...prev, barColor }))
-  const handleAudioBarColor = (audioBarColor: BarColor) => setValues((prev) => ({ ...prev, audioBarColor }))
+  const handleAudioBarColor = (audioBarColor: AudioBarColor) => setValues((prev) => ({ ...prev, audioBarColor }))
   const handlePlayerColor = (playerColor: PlayerColor) => setValues((prev) => ({ ...prev, playerColor }))
   const handleAiProvider = (aiProvider: AiProvider) => setValues((prev) => ({ ...prev, aiProvider }))
 
@@ -101,7 +102,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
           <ColorSelect options={barColorOptions} value={values.barColor} className={style.color_select} onChange={handleBarColor} />
         </TableRow>
         <TableRow isIndent label={t('setting.custom.audioBarColor')}>
-          <ColorSelect options={barColorOptions} value={values.audioBarColor} className={style.color_select} onChange={handleAudioBarColor} />
+          <ColorSelect options={audioBarColorOptions} value={values.audioBarColor} className={style.color_select} onChange={handleAudioBarColor} />
         </TableRow>
         <TableRow isIndent label={t('setting.custom.playerColor')}>
           <ColorSelect options={playerColorOptions} value={values.playerColor} className={style.color_select} onChange={handlePlayerColor} />

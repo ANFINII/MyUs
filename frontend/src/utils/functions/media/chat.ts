@@ -72,29 +72,6 @@ export const playChatSound = (): void => {
   }
 }
 
-const scrollArea = (element: HTMLElement): HTMLElement | null => {
-  let parent = element.parentElement
-  while (parent) {
-    const { overflowY } = getComputedStyle(parent)
-    if (overflowY === 'auto' || overflowY === 'scroll') return parent
-    parent = parent.parentElement
-  }
-  return null
-}
-
-export const topSpace = (element: HTMLElement): number => {
-  const area = scrollArea(element)
-  const top = area?.getBoundingClientRect().top ?? 0
-  return element.getBoundingClientRect().top - top
-}
-
-export const bottomSpace = (element: HTMLElement): number => {
-  const area = scrollArea(element)
-  const footer = area?.querySelector(':scope > footer')
-  const bottom = footer ? footer.getBoundingClientRect().top : (area?.getBoundingClientRect().bottom ?? window.innerHeight)
-  return bottom - element.getBoundingClientRect().bottom
-}
-
 export const messageElementId = (ulid: string): string => `message_${ulid}`
 
 export const MESSAGE_LINK_MAX = 5

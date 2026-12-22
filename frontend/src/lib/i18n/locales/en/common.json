@@ -938,8 +938,8 @@
       "audioBarColor": "Audio progress bar color",
       "playerColor": "Audio player color",
       "barColors": {
-        "Default": "Default",
-        "Cyan": "Bright teal",
+        "Blue": "Default",
+        "Cyan": "Teal",
         "Red": "Red",
         "Orange": "Orange",
         "Yellow": "Yellow",
@@ -949,6 +949,19 @@
         "White": "White",
         "Aurora": "MyUs gradient",
         "Midnight": "MyUs Midnight"
+      },
+      "audioBarColors": {
+        "Aurora": "Default",
+        "Midnight": "MyUs Midnight",
+        "Blue": "Blue",
+        "Cyan": "Teal",
+        "Red": "Red",
+        "Orange": "Orange",
+        "Yellow": "Yellow",
+        "Green": "Green",
+        "Purple": "Purple",
+        "Pink": "Pink",
+        "White": "White"
       },
       "playerColors": {
         "Default": "Default",

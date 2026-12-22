@@ -13,7 +13,7 @@ from myus.utils.common.result import FatalError, NotFoundError, Result, Validate
 from myus.utils.constants.auth import LOGIN_FAILURE_LIMIT
 from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import CancelError, ProductType
-from myus.utils.enum.user import PlanName, BarColor, PlayerColor
+from myus.utils.enum.user import PlanName, BarColor, AudioBarColor, PlayerColor
 from myus.utils.functions.auth import add_failure, clear_failures, get_failure_count
 from myus.utils.functions.common import create_frontend_url
 from myus.utils.functions.mail import send_template_mail
@@ -258,8 +258,8 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             followee_count=0,
         ),
         custom=UserCustomData(
-            bar_color=BarColor.DEFAULT,
-            audio_bar_color=BarColor.DEFAULT,
+            bar_color=BarColor.BLUE,
+            audio_bar_color=AudioBarColor.AURORA,
             player_color=PlayerColor.DEFAULT,
             ai_provider=None,
             is_ad_shown=True,

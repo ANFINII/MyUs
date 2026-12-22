@@ -16,7 +16,7 @@ class PlanName(str, Enum):
 
 
 class BarColor(str, Enum):
-    DEFAULT = "Default"
+    BLUE = "Blue"
     CYAN = "Cyan"
     RED = "Red"
     ORANGE = "Orange"
@@ -27,6 +27,20 @@ class BarColor(str, Enum):
     WHITE = "White"
     AURORA = "Aurora"
     MIDNIGHT = "Midnight"
+
+
+class AudioBarColor(str, Enum):
+    AURORA = "Aurora"
+    MIDNIGHT = "Midnight"
+    BLUE = "Blue"
+    CYAN = "Cyan"
+    RED = "Red"
+    ORANGE = "Orange"
+    YELLOW = "Yellow"
+    GREEN = "Green"
+    PURPLE = "Purple"
+    PINK = "Pink"
+    WHITE = "White"
 
 
 class PlayerColor(str, Enum):

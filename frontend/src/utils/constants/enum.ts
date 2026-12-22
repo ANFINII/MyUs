@@ -62,7 +62,7 @@ export enum AiBlogDesignKind {
 }
 
 export enum BarColor {
-  Default = 'Default',
+  Blue = 'Blue',
   Cyan = 'Cyan',
   Red = 'Red',
   Orange = 'Orange',
@@ -73,6 +73,20 @@ export enum BarColor {
   White = 'White',
   Aurora = 'Aurora',
   Midnight = 'Midnight',
+}
+
+export enum AudioBarColor {
+  Aurora = 'Aurora',
+  Midnight = 'Midnight',
+  Blue = 'Blue',
+  Cyan = 'Cyan',
+  Red = 'Red',
+  Orange = 'Orange',
+  Yellow = 'Yellow',
+  Green = 'Green',
+  Purple = 'Purple',
+  Pink = 'Pink',
+  White = 'White',
 }
 
 export enum PlayerColor {

@@ -1,9 +1,11 @@
 .table {
+  position: relative;
   border: 1px solid rgb(0, 125, 0);
   border-radius: 8px;
   overflow-x: auto;
   overscroll-behavior-x: none;
   isolation: isolate;
+  z-index: 10;
 
   table {
     min-width: 100%;

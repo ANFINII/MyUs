@@ -8,10 +8,16 @@ interface Option<T extends string> {
   color: string
 }
 
+const ITEM_HEIGHT = 40
+const LIST_PADDING = 18
+const LIST_MAX_HEIGHT = 300
+const LIST_GAP = 4
+
 interface Position {
   top: number
   left: number
   width: number
+  maxHeight: number
 }
 
 interface Props<T extends string> {
@@ -33,7 +39,9 @@ export default function ColorSelect<T extends string>(props: Props<T>): React.JS
   const handleOpen = (e: MouseEvent<HTMLButtonElement>) => {
     if (position) return setPosition(null)
     const rect = e.currentTarget.getBoundingClientRect()
-    setPosition({ top: rect.bottom + 4, left: rect.left, width: rect.width })
+    const height = Math.min(options.length * ITEM_HEIGHT + LIST_PADDING, LIST_MAX_HEIGHT)
+    const below = window.innerHeight - rect.bottom - LIST_GAP
+    setPosition({ top: rect.bottom + LIST_GAP, left: rect.left, width: rect.width, maxHeight: Math.min(height, below) - ITEM_HEIGHT })
   }
 
   const handleSelect = (next: T) => () => {

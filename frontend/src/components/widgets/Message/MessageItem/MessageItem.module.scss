@@ -206,11 +206,6 @@
       top: 42px;
       right: -5px;
       margin-right: 0;
-
-      &.up {
-        top: auto;
-        bottom: 42px;
-      }
     }
 
     .message_reaction_picker {
@@ -244,15 +239,11 @@
           background: rgb(240, 240, 240);
         }
       }
-
-      &.up {
-        top: auto;
-        bottom: 45px;
-      }
     }
 
     &.visible {
       opacity: 1;
+      z-index: 60;
       pointer-events: auto;
     }
   }

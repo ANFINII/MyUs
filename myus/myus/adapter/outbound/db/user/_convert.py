@@ -4,7 +4,7 @@ from myus.db.models.user import User, UserProfile, UserMypage, UserCustom, UserA
 from myus.domain.user.data import UserMypageData, UserProfileData, UserAllData, UserCustomData, UserCustomAiData, UserData, UserNotificationData, UserPlanData
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.i18n import Country
-from myus.utils.enum.user import BarColor, PlayerColor
+from myus.utils.enum.user import BarColor, AudioBarColor, PlayerColor
 
 
 def convert_data(user: User) -> UserAllData:
@@ -67,7 +67,7 @@ def mypage_data(mypage: UserMypage) -> UserMypageData:
 def user_custom_data(user_custom: UserCustom, user_ais: list[UserAi]) -> UserCustomData:
     return UserCustomData(
         bar_color=BarColor(user_custom.bar_color),
-        audio_bar_color=BarColor(user_custom.audio_bar_color),
+        audio_bar_color=AudioBarColor(user_custom.audio_bar_color),
         player_color=PlayerColor(user_custom.player_color),
         ai_provider=AiProvider(user_custom.ai_provider) if user_custom.ai_provider else None,
         is_ad_shown=user_custom.is_ad_shown,

@@ -7,7 +7,7 @@ from ..enum.like import LikeObjectType
 from ..enum.media import EncodeStatus, MediaType
 from ..enum.message import ReactionEmoji
 from ..enum.payment import PaymentProvider, ProductType, ProductStatus, PriceType, PriceInterval, SubscriptionStatus, PaymentStatus, LedgerEntryType, PayoutStatus, WebhookEventType
-from ..enum.user import GenderType, PlanName, BarColor, PlayerColor
+from ..enum.user import GenderType, PlanName, BarColor, AudioBarColor, PlayerColor
 
 
 GENDER_CHOICES = ((GenderType.MALE, "男性"), (GenderType.FEMALE, "女性"), (GenderType.SECRET, "秘密"))
@@ -17,6 +17,7 @@ AD_STATUS_CHOICES = ((AdStatus.PENDING, "支払い待ち"), (AdStatus.ACTIVE, "�
 
 PLAN_CHOICES = [(p, p) for p in PlanName]
 BAR_COLOR_CHOICES = [(c, c) for c in BarColor]
+AUDIO_BAR_COLOR_CHOICES = [(c, c) for c in AudioBarColor]
 PLAYER_COLOR_CHOICES = [(c, c) for c in PlayerColor]
 AI_PROVIDER_CHOICES = [(p, p) for p in AiProvider]
 CURRENCY_CHOICES = [(c, c) for c in Currency]

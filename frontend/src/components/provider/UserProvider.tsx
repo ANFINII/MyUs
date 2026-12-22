@@ -2,7 +2,7 @@ import { useState, createContext, useEffect, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { getUserMe } from 'api/internal/user'
 import { UserOut } from 'api/schema/user'
-import { BarColor, PlayerColor } from 'utils/constants/enum'
+import { AudioBarColor, BarColor, PlayerColor } from 'utils/constants/enum'
 
 export interface UserContextValue {
   user: UserOut
@@ -12,7 +12,7 @@ export interface UserContextValue {
 
 export const UserContext = createContext<UserContextValue | undefined>(undefined)
 
-const initUser = { avatar: '', ulid: '', nickname: '', barColor: BarColor.Default, audioBarColor: BarColor.Default, playerColor: PlayerColor.Default, isSearchTagShown: true, isActive: false, isStaff: false, isVideoAdOff: false, isAiConnected: false, aiProviders: [] }
+const initUser = { avatar: '', ulid: '', nickname: '', barColor: BarColor.Blue, audioBarColor: AudioBarColor.Aurora, playerColor: PlayerColor.Default, isSearchTagShown: true, isActive: false, isStaff: false, isVideoAdOff: false, isAiConnected: false, aiProviders: [] }
 
 interface Props {
   children: React.ReactNode

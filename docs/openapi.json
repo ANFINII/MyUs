@@ -13095,9 +13095,26 @@
         "title": "AiProvider",
         "type": "string"
       },
+      "AudioBarColor": {
+        "enum": [
+          "Aurora",
+          "Midnight",
+          "Blue",
+          "Cyan",
+          "Red",
+          "Orange",
+          "Yellow",
+          "Green",
+          "Purple",
+          "Pink",
+          "White"
+        ],
+        "title": "AudioBarColor",
+        "type": "string"
+      },
       "BarColor": {
         "enum": [
-          "Default",
+          "Blue",
           "Cyan",
           "Red",
           "Orange",
@@ -13148,7 +13165,7 @@
             "$ref": "#/components/schemas/BarColor"
           },
           "audio_bar_color": {
-            "$ref": "#/components/schemas/BarColor"
+            "$ref": "#/components/schemas/AudioBarColor"
           },
           "player_color": {
             "$ref": "#/components/schemas/PlayerColor"
@@ -17087,7 +17104,7 @@
             "$ref": "#/components/schemas/BarColor"
           },
           "audio_bar_color": {
-            "$ref": "#/components/schemas/BarColor"
+            "$ref": "#/components/schemas/AudioBarColor"
           },
           "player_color": {
             "$ref": "#/components/schemas/PlayerColor"
@@ -17142,7 +17159,7 @@
             "$ref": "#/components/schemas/BarColor"
           },
           "audio_bar_color": {
-            "$ref": "#/components/schemas/BarColor"
+            "$ref": "#/components/schemas/AudioBarColor"
           },
           "player_color": {
             "$ref": "#/components/schemas/PlayerColor"

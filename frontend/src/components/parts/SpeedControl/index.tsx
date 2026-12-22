@@ -8,19 +8,20 @@ const MAX_SPEED = 2
 
 interface Props {
   value: number
+  color: string
   className?: string
   onChange: (e: ChangeEvent<HTMLInputElement>) => void
 }
 
 export default function SpeedControl(props: Props): React.JSX.Element {
-  const { value, className, onChange } = props
+  const { value, color, className, onChange } = props
 
   const { t } = useTranslation()
 
   const percent = ((value - MIN_SPEED) / (MAX_SPEED - MIN_SPEED)) * 100
 
   return (
-    <div className={cx(style.speed, className)}>
+    <div className={cx(style.speed, className)} style={{ '--bar-color': color } as React.CSSProperties}>
       <span className={style.label}>{t('player.speed')}</span>
       <div className={style.track}>
         <div className={style.rail}>

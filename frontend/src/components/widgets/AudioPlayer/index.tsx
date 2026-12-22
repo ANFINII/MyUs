@@ -2,7 +2,7 @@ import { useRef, useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RepeatMode } from 'types/internal/media/common'
 import { MediaType, PlayerColor } from 'utils/constants/enum'
-import { barColorMap, playerColorMap } from 'utils/constants/map'
+import { audioBarColorMap, playerColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { SKIP_SECONDS, gainVolume, getVolume, parseStartTime, saveVolume } from 'utils/functions/media/common'
@@ -203,7 +203,7 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
   return (
     <div
       className={cx(style.player, isPlaying && style.playing, isMuted && style.muted, isVolumeInline && style.volume_inline, isVolumeOpen && style.volume_open, [PlayerColor.Yellow, PlayerColor.White].includes(user.playerColor) && style.light, className)}
-      style={{ '--player-color': playerColorMap[user.playerColor], '--bar-color': barColorMap[user.audioBarColor] } as React.CSSProperties}
+      style={{ '--player-color': playerColorMap[user.playerColor], '--bar-color': audioBarColorMap[user.audioBarColor] } as React.CSSProperties}
     >
       <div className={style.playpause} onClick={handlePlayPause}>
         <span className={style.icon} />
