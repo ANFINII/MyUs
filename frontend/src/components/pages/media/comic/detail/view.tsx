@@ -7,7 +7,6 @@ import Main from 'components/layout/Main'
 import ImageViewer from 'components/widgets/ImageViewer'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
-import MemberGate from 'components/widgets/MemberGate'
 import Paywall from 'components/widgets/Paywall'
 
 interface Props {
@@ -26,12 +25,10 @@ export default function ComicDetail(props: Props): React.JSX.Element {
 
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
-      <MediaDetail isPublished={isPublished}>
-        <MemberGate media={media}>
-          <ImageViewer pages={[thumbnail, ...pages]} isRtl />
-          {isLocked && product && <Paywall title={t('media.comic.paywallTitle')} notice={t('media.comic.paywallNotice')} product={product} />}
-          <MediaDetailCommon media={media} list={list} series={series} />
-        </MemberGate>
+      <MediaDetail isPublished={isPublished} media={media}>
+        <ImageViewer pages={[thumbnail, ...pages]} isRtl />
+        {isLocked && product && <Paywall title={t('media.comic.paywallTitle')} notice={t('media.comic.paywallNotice')} product={product} />}
+        <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
   )

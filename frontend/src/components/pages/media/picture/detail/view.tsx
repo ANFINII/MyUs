@@ -16,7 +16,6 @@ import Button from 'components/parts/Button'
 import ImageViewer from 'components/widgets/ImageViewer'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
-import MemberGate from 'components/widgets/MemberGate'
 import Paywall from 'components/widgets/Paywall'
 import style from './Detail.module.scss'
 
@@ -58,23 +57,21 @@ export default function PictureDetail(props: Props): React.JSX.Element {
 
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
-      <MediaDetail isPublished={isPublished}>
-        <MemberGate media={media}>
-          <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
-            <ImageViewer pages={pages} labels={labels} isFillScreen />
-          </div>
-          {isDownload && (
-            <section className={style.original}>
-              <p className={style.original_title}>{t('media.picture.originalTitle')}</p>
-              <p className={style.original_label}>{saleLabel}</p>
-              <Button name={t('action.download')} color="green" size="s" loading={loading} onClick={handleDownload} />
-            </section>
-          )}
-          {product && !isOwner && !isPurchased && !isMemberLocked(media) && (
-            <Paywall title={t('media.picture.originalTitle')} label={saleLabel} notice={t('media.picture.originalNotice')} product={product} />
-          )}
-          <MediaDetailCommon media={media} list={list} series={series} />
-        </MemberGate>
+      <MediaDetail isPublished={isPublished} media={media}>
+        <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
+          <ImageViewer pages={pages} labels={labels} isFillScreen />
+        </div>
+        {isDownload && (
+          <section className={style.original}>
+            <p className={style.original_title}>{t('media.picture.originalTitle')}</p>
+            <p className={style.original_label}>{saleLabel}</p>
+            <Button name={t('action.download')} color="green" size="s" loading={loading} onClick={handleDownload} />
+          </section>
+        )}
+        {product && !isOwner && !isPurchased && !isMemberLocked(media) && (
+          <Paywall title={t('media.picture.originalTitle')} label={saleLabel} notice={t('media.picture.originalNotice')} product={product} />
+        )}
+        <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
   )
