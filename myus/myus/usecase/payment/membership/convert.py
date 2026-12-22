@@ -1,6 +1,5 @@
 from myus.domain.channel.data import ChannelData
 from myus.domain.media.chat.data import ChatData
-from myus.domain.payment.plan import get_plan
 from myus.domain.payment.provider.data import CancelResult
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
@@ -9,9 +8,8 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, Result
 from myus.utils.enum.payment import ProductStatus, ProductType
-from ..subscription.convert import cancel_subscription_data
+from ..subscription.convert import cancel_subscription_data, get_plan_data
 from ...product.convert import get_product_data, get_purchase_ids_data
-from ...user.core import get_user_data
 
 
 @Result.shield_exception()
@@ -116,12 +114,11 @@ def check_member_data(is_limited: bool, channel: ChannelData, user_id: int | Non
 
 @Result.shield_exception()
 def check_limited_data(user_id: int, channel: ChannelData) -> Result[None, AccessError]:
-    user_ret = get_user_data(user_id=user_id)
-    if user_ret.is_err:
-        return Result.err(user_ret.err_value)
+    plan_ret = get_plan_data(user_id)
+    if plan_ret.is_err:
+        return Result.err(plan_ret.err_value)
 
-    user = user_ret.ok_value
-    plan = get_plan(user.user_plan.plan) if user is not None else None
+    plan = plan_ret.ok_value
     if plan is None or not plan.is_membership:
         log.info("plan required", user_id=user_id)
         return Result.err(ForbiddenError("error.membershipPlanRequired"))

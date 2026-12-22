@@ -7,7 +7,6 @@ from myus.domain.analytics.interface import ANALYTICS_POST_LIMIT, ANALYTICS_VIEW
 from myus.domain.analytics.viewer.interface import AnalyticsViewerInterface, FilterOption as ViewerFilterOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
-from myus.domain.payment.plan import get_plan
 from myus.domain.payment.transaction.interface import TransactionInterface
 from myus.domain.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, ProductInterface, SortOption as ProductSortOption
 from myus.injectors.container import injector
@@ -22,17 +21,16 @@ from .convert import media_analytics_data, save_analytics_ids_data
 from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsSaleDTO, AnalyticsPostDTO, AnalyticsViewerLayerDTO
 from ..media.collection.series.convert import MediaDataType
 from ..media.common import get_media_repository
-from ..user.core import get_user_data
+from ..payment.subscription.convert import get_plan_data
 
 
 @Result.shield_exception()
 def check_analytics_plan_data(user_id: int) -> Result[None, AccessError]:
-    user_ret = get_user_data(user_id=user_id)
-    if user_ret.is_err:
-        return Result.err(user_ret.err_value)
+    plan_ret = get_plan_data(user_id)
+    if plan_ret.is_err:
+        return Result.err(plan_ret.err_value)
 
-    user = user_ret.ok_value
-    plan = get_plan(user.user_plan.plan) if user is not None else None
+    plan = plan_ret.ok_value
     if plan is None or not plan.is_analytics:
         log.info("plan required", user_id=user_id)
         return Result.err(ForbiddenError("error.analyticsPlanRequired"))

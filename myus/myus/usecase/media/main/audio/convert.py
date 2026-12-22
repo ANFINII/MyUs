@@ -2,7 +2,6 @@ from ninja import UploadedFile
 from myus.domain.media.audio.data import AudioData, HiresData
 from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.media.audio.validation import HIRES_LONG_SECONDS
-from myus.domain.payment.plan import get_plan
 from myus.domain.product.data import PriceData, ProductData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -20,8 +19,8 @@ from ...interaction.comment.convert import delete_comments_data
 from ...metadata.relation.convert import delete_media_relation_data
 from ....analytics.convert import delete_analytics_data, save_analytics_data
 from ....notification.convert import delete_notification_data
+from ....payment.subscription.convert import get_plan_data
 from ....product.convert import delete_products_data, save_product_data
-from ....user.core import get_user_data
 
 
 @Result.shield_exception()
@@ -46,12 +45,11 @@ def create_audio_data(data: AudioData, price: PriceData | None) -> Result[int, F
 def create_hires_data(user_id: int, channel_ulid: str, current: HiresData | None, hires: UploadedFile) -> Result[HiresData, WriteError]:
     audio = probe_upload(hires, probe_audio)
     if audio.duration >= HIRES_LONG_SECONDS:
-        user_ret = get_user_data(user_id=user_id)
-        if user_ret.is_err:
-            return Result.err(user_ret.err_value)
+        plan_ret = get_plan_data(user_id)
+        if plan_ret.is_err:
+            return Result.err(plan_ret.err_value)
 
-        user = user_ret.ok_value
-        plan = get_plan(user.user_plan.plan) if user is not None else None
+        plan = plan_ret.ok_value
         if plan is None or not plan.is_long_hires:
             log.info("plan required", user_id=user_id, duration=audio.duration)
             return Result.err(ForbiddenError("error.hiresLongPlanRequired"))

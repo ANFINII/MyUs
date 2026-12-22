@@ -22,7 +22,7 @@ from .convert import cancel_memberships_data, get_membership_subscription_data, 
 from .dto import PaymentMembershipDTO, PaymentMembershipJoinDTO, PaymentMembershipMemberDTO
 from ..common import PLATFORM_FEE_RATE, get_payment_repository
 from ..seller.convert import get_payment_seller_data, get_seller_currency_data
-from ..subscription.convert import cancel_subscription_data
+from ..subscription.convert import cancel_subscription_data, get_plan_data
 from ...channel.core import get_channel_data
 from ...product.convert import find_price, get_price_external_id_data, get_product_data
 from ...user.core import get_user_data
@@ -161,12 +161,11 @@ def save_membership(user_id: int, channel_ulid: str, price: int, description: st
         log.warning("owner mismatch", channel_ulid=channel_ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.forbidden"))
 
-    user_ret = get_user_data(user_id=user_id)
-    if user_ret.is_err:
-        return Result.err(user_ret.err_value)
+    plan_ret = get_plan_data(user_id)
+    if plan_ret.is_err:
+        return Result.err(plan_ret.err_value)
 
-    user = user_ret.ok_value
-    plan = get_plan(user.user_plan.plan) if user is not None else None
+    plan = plan_ret.ok_value
     if plan is None or not plan.is_membership:
         log.info("plan required", user_id=user_id)
         return Result.err(ForbiddenError("error.membershipPlanRequired"))
@@ -285,12 +284,11 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
     if product is None or product.status != ProductStatus.ON_SALE:
         return Result.err(NotFoundError("error.membershipNotFound"))
 
-    owner_ret = get_user_data(user_id=channel.owner.id)
-    if owner_ret.is_err:
-        return Result.err(owner_ret.err_value)
+    owner_plan_ret = get_plan_data(channel.owner.id)
+    if owner_plan_ret.is_err:
+        return Result.err(owner_plan_ret.err_value)
 
-    owner = owner_ret.ok_value
-    owner_plan = get_plan(owner.user_plan.plan) if owner is not None else None
+    owner_plan = owner_plan_ret.ok_value
     if owner_plan is None or not owner_plan.is_membership:
         log.info("owner plan not membership", channel_ulid=channel_ulid)
         return Result.err(ValidationError("error.membershipClosed"))
