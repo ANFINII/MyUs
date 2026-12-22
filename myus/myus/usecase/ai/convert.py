@@ -6,6 +6,7 @@ from myus.domain.user.data import UserCustomAiData
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.analytics import AnalyticsCompareMetric
+from myus.utils.functions.common import html_text
 from ..analytics.dto import AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..user.core import get_user_data
 
@@ -112,3 +113,43 @@ def convert_design_palette(color: str) -> list[str]:
         return f"rgb({round(r + (255 - r) * ratio)}, {round(g + (255 - g) * ratio)}, {round(b + (255 - b) * ratio)})"
 
     return [f"rgb({r}, {g}, {b})", mix(0.5), mix(0.85), "rgb(35, 40, 60)", "rgb(150, 155, 175)"]
+
+
+def convert_blog_text(html: str) -> str:
+    text = html_text(re.sub(r"</(?:h[1-5]|blockquote|pre)>|<hr\s*/?>", "\n", html))
+    return re.sub(r"\n{2,}", "\n", text).strip()
+
+
+def mask_blog_html(html: str) -> tuple[str, dict[str, str]]:
+    table: dict[str, str] = {}
+
+    def put(value: str, prefix: str) -> str:
+        for token, v in table.items():
+            if v == value and token.startswith(f"@{prefix}"):
+                return token
+
+        token = f"@{prefix}{len(table) + 1}"
+        table[token] = value
+        return token
+
+    def mask_url(m: re.Match[str]) -> str:
+        return m.group(0) if m.group(2) == "" else f'{m.group(1)}="{put(m.group(2), "url")}"'
+
+    def mask_code(m: re.Match[str]) -> str:
+        return m.group(0) if m.group(2) == "" else f"{m.group(1)}{put(m.group(2), 'code')}</pre>"
+
+    masked = re.sub(r'\b(src|href)="([^"]*)"', mask_url, html)
+    masked = re.sub(r"(<pre\b[^>]*>)(.*?)</pre>", mask_code, masked, flags=re.S)
+    return masked, table
+
+
+def unmask_blog_html(html: str, table: dict[str, str]) -> str | None:
+    if not set(table) <= set(re.findall(r"@(?:url|code)\d+", html)):
+        log.warning("mask lost")
+        return None
+
+    return re.sub(r"@(?:url|code)\d+", lambda m: table.get(m.group(0), m.group(0)), html)
+
+
+def cut_text(text: str, limit: int) -> str:
+    return text if len(text) <= limit else f"{text[:limit]}…"

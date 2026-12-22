@@ -23,10 +23,13 @@ from ..media.interaction.message.dto import MessageAiDTO
 from ..media.main.blog.dto import BlogAiDesignDTO, BlogAiEditDTO, BlogAiFixDTO, BlogAiFormatDTO, BlogAiProofreadDTO
 from ..payment.membership.convert import get_chat_joinable_data
 from ..user.convert import get_ai_repository, get_author_map_data
-from .convert import convert_ai_json, convert_design_palette, convert_analytics_prompt, convert_compare_prompt, convert_media_analytics_prompt, get_ai_data
+from .convert import convert_ai_json, convert_blog_text, convert_design_palette, convert_analytics_prompt, convert_compare_prompt, convert_media_analytics_prompt, cut_text, get_ai_data, mask_blog_html, unmask_blog_html
 
 
 AI_MESSAGE_LIMIT = 50
+AI_MESSAGE_CHARS = 300
+AI_MESSAGES_CHARS = 6000
+AI_CHAT_CONTENT_CHARS = 500
 
 AI_CHAT_SYSTEM = """あなたは MyUs というサービスのチャットで、ユーザーがメッセージを書くのを手伝います。
 ユーザーの質問に、チャットの内容と一般的な知識をもとに答え、そのままチャットに投稿できるメッセージの下書きを書いてください。
@@ -90,6 +93,8 @@ HTML のタグと属性は、元にあるものだけを使ってください。
 <instruction> が文章の直し方の指示ではないとき、たとえば MyUs の仕組みや仕様を聞く文のときは、直さずに {"html": ""} を返してください。"""
 
 BLOG_AI_EDIT_MAX = 10
+BLOG_AI_TEXT_MAX = 20000
+BLOG_AI_HTML_MAX = 15000
 BLOG_AI_COLOR_PATTERN = re.compile(r"rgb\(\d+, \d+, \d+\)")
 
 
@@ -146,12 +151,24 @@ def ask_chat_ai(user_id: int, chat_ulid: str, question: str, message_ulids: list
 
     links = links_ret.ok_value
     chat = chats[0]
-    lines = [f"{author_map[m.author_id].nickname}: {html_text(remove_ai_heads(m.text))}" for m in messages if m.author_id in author_map]
-    link_lines = [f"{m.chat_title} / {m.author.nickname}: {html_text(remove_ai_heads(m.text))}" for m in links if m.is_joinable]
+    lines: list[str] = []
+    total = 0
+    for m in reversed(messages):
+        if m.author_id not in author_map:
+            continue
+
+        line = f"{author_map[m.author_id].nickname}: {cut_text(html_text(remove_ai_heads(m.text)), AI_MESSAGE_CHARS)}"
+        total += len(line)
+        if total > AI_MESSAGES_CHARS:
+            break
+
+        lines.insert(0, line)
+
+    link_lines = [f"{m.chat_title} / {m.author.nickname}: {cut_text(html_text(remove_ai_heads(m.text)), AI_MESSAGE_CHARS)}" for m in links if m.is_joinable]
     prompt = "\n".join([
         "<chat>",
         f"タイトル: {chat.title}",
-        f"説明: {chat.content}",
+        f"説明: {cut_text(chat.content, AI_CHAT_CONTENT_CHARS)}",
         "",
         "メッセージ:",
         *lines,
@@ -251,7 +268,11 @@ def ask_blog_proofread_ai(user_id: int, html: str) -> Result[BlogAiProofreadDTO,
         return Result.err(ai_ret.err_value)
 
     ai = ai_ret.ok_value
-    prompt = "\n".join(["<blog>", html, "</blog>"])
+    text = convert_blog_text(html)
+    if len(text) > BLOG_AI_TEXT_MAX:
+        return Result.err(ValidationError("error.aiTooLong"))
+
+    prompt = "\n".join(["<blog>", text, "</blog>"])
     generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_BLOG_PROOFREAD_SYSTEM, prompt)
     if generate_ret.is_err:
         log.warning("generate failed", user_id=user_id, provider=ai.provider)
@@ -262,7 +283,6 @@ def ask_blog_proofread_ai(user_id: int, html: str) -> Result[BlogAiProofreadDTO,
     if obj is None or not isinstance(obj.get("edits"), list):
         return Result.err(ValidationError("error.aiFailed"))
 
-    text = html_text(html)
     kinds = {k.value for k in AiBlogEditKind}
     edits: list[BlogAiEditDTO] = []
     for item in obj["edits"][:BLOG_AI_EDIT_MAX]:
@@ -293,8 +313,12 @@ def ask_blog_format_ai(user_id: int, html: str, kinds: list[AiBlogFormatKind], i
         return Result.err(ai_ret.err_value)
 
     ai = ai_ret.ok_value
+    masked, table = mask_blog_html(html)
+    if len(masked) > BLOG_AI_HTML_MAX:
+        return Result.err(ValidationError("error.aiTooLong"))
+
     keep = "文章は一字も変えず、タグと並びだけを直してください。" if is_text_keep else "言い回しも自然に直してかまいません。"
-    prompt = "\n".join(["<blog>", html, "</blog>", "", f"<kinds>{', '.join(k.value for k in kinds)}</kinds>", keep])
+    prompt = "\n".join(["<blog>", masked, "</blog>", "", f"<kinds>{', '.join(k.value for k in kinds)}</kinds>", keep])
     generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_BLOG_FORMAT_SYSTEM, prompt)
     if generate_ret.is_err:
         log.warning("generate failed", user_id=user_id, provider=ai.provider)
@@ -305,12 +329,16 @@ def ask_blog_format_ai(user_id: int, html: str, kinds: list[AiBlogFormatKind], i
     if obj is None or not isinstance(obj.get("html"), str) or obj["html"] == "" or not isinstance(obj.get("changes"), list):
         return Result.err(ValidationError("error.aiFailed"))
 
-    if is_text_keep and _blog_text(obj["html"]) != _blog_text(html):
+    result_html = unmask_blog_html(obj["html"], table)
+    if result_html is None:
+        return Result.err(ValidationError("error.aiFailed"))
+
+    if is_text_keep and _blog_text(result_html) != _blog_text(html):
         log.warning("text changed", user_id=user_id, provider=ai.provider)
         return Result.err(ValidationError("error.aiFailed"))
 
     changes = [c for c in obj["changes"] if isinstance(c, str)]
-    data = BlogAiFormatDTO(provider=ai.provider, model=ai_model(ai.provider), html=obj["html"], changes=changes)
+    data = BlogAiFormatDTO(provider=ai.provider, model=ai_model(ai.provider), html=result_html, changes=changes)
     return Result.ok(data)
 
 
@@ -321,8 +349,12 @@ def ask_blog_design_ai(user_id: int, html: str, color: str, mood: AiBlogDesignMo
         return Result.err(ai_ret.err_value)
 
     ai = ai_ret.ok_value
+    masked, table = mask_blog_html(html)
+    if len(masked) > BLOG_AI_HTML_MAX:
+        return Result.err(ValidationError("error.aiTooLong"))
+
     palette = convert_design_palette(color)
-    prompt = "\n".join(["<blog>", html, "</blog>", "", "<palette>", *palette, "</palette>", "", f"<mood>{ai_design_mood(mood)}</mood>", "<kinds>", *[ai_design_kind(k) for k in kinds], "</kinds>"])
+    prompt = "\n".join(["<blog>", masked, "</blog>", "", "<palette>", *palette, "</palette>", "", f"<mood>{ai_design_mood(mood)}</mood>", "<kinds>", *[ai_design_kind(k) for k in kinds], "</kinds>"])
     generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_BLOG_DESIGN_SYSTEM, prompt)
     if generate_ret.is_err:
         log.warning("generate failed", user_id=user_id, provider=ai.provider)
@@ -333,17 +365,21 @@ def ask_blog_design_ai(user_id: int, html: str, color: str, mood: AiBlogDesignMo
     if obj is None or not isinstance(obj.get("html"), str) or obj["html"] == "" or not isinstance(obj.get("changes"), list):
         return Result.err(ValidationError("error.aiFailed"))
 
-    if _blog_text(obj["html"]) != _blog_text(html):
+    result_html = unmask_blog_html(obj["html"], table)
+    if result_html is None:
+        return Result.err(ValidationError("error.aiFailed"))
+
+    if _blog_text(result_html) != _blog_text(html):
         log.warning("text changed", user_id=user_id, provider=ai.provider)
         return Result.err(ValidationError("error.aiFailed"))
 
     allowed = set(palette) | set(BLOG_AI_COLOR_PATTERN.findall(html))
-    if not set(BLOG_AI_COLOR_PATTERN.findall(obj["html"])) <= allowed:
+    if not set(BLOG_AI_COLOR_PATTERN.findall(result_html)) <= allowed:
         log.warning("color changed", user_id=user_id, provider=ai.provider)
         return Result.err(ValidationError("error.aiFailed"))
 
     changes = [c for c in obj["changes"] if isinstance(c, str)]
-    data = BlogAiDesignDTO(provider=ai.provider, model=ai_model(ai.provider), html=obj["html"], changes=changes)
+    data = BlogAiDesignDTO(provider=ai.provider, model=ai_model(ai.provider), html=result_html, changes=changes)
     return Result.ok(data)
 
 
@@ -354,7 +390,11 @@ def ask_blog_fix_ai(user_id: int, html: str, instruction: str) -> Result[BlogAiF
         return Result.err(ai_ret.err_value)
 
     ai = ai_ret.ok_value
-    prompt = "\n".join(["<blog>", html, "</blog>", "", f"<instruction>{instruction}</instruction>"])
+    masked, table = mask_blog_html(html)
+    if len(masked) > BLOG_AI_HTML_MAX:
+        return Result.err(ValidationError("error.aiTooLong"))
+
+    prompt = "\n".join(["<blog>", masked, "</blog>", "", f"<instruction>{instruction}</instruction>"])
     generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_BLOG_FIX_SYSTEM, prompt)
     if generate_ret.is_err:
         log.warning("generate failed", user_id=user_id, provider=ai.provider)
@@ -369,7 +409,11 @@ def ask_blog_fix_ai(user_id: int, html: str, instruction: str) -> Result[BlogAiF
         log.warning("rejected", user_id=user_id, provider=ai.provider)
         return Result.err(ValidationError("error.aiRejected"))
 
-    data = BlogAiFixDTO(provider=ai.provider, model=ai_model(ai.provider), html=obj["html"])
+    result_html = unmask_blog_html(obj["html"], table)
+    if result_html is None:
+        return Result.err(ValidationError("error.aiFailed"))
+
+    data = BlogAiFixDTO(provider=ai.provider, model=ai_model(ai.provider), html=result_html)
     return Result.ok(data)
 
 

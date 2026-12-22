@@ -92,6 +92,7 @@
     "aiNotConnected": "Connect your AI in custom settings",
     "aiFailed": "Could not get an answer from the AI. Check your API key and your usage with the provider",
     "aiRejected": "I can only help with editing your text",
+    "aiTooLong": "The text is too long. Please use it on a selected part only",
     "aiHistoryNotFound": "Saved analysis not found",
     "searchTagLimit": "You can add up to 20 search tags",
     "relationLimit": "You can add up to 10 original works",
