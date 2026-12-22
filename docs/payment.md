@@ -55,8 +55,9 @@ flowchart TB
     LeCommand -->|記帳した明細| Index[(es_ledger_entry_index)]
     LeCommand -->|追記したイベント| LeProj["project_ledger_data"]
     LeProj --> LeTables[(PaymentLedgerEntry)]
-    Apply -->|購入・返金| PayProj["save_purchase_data・record_refund"]
-    PayProj --> PayTables[(Purchase)]
+    TxProj -->|購入の確定・返金| PayTables[(Purchase)]
+    Apply -->|広告の支払| AdProj["save_ad_paid_data"]
+    AdProj --> AdTables[(Advertise)]
 
     SubTables --> Screen[マイページ・料金プランの画面]
     TxTables --> Ledger[export_ledger<br/>帳簿の CSV]
@@ -64,7 +65,7 @@ flowchart TB
     LeTables --> Ledger
 ```
 
-- `PaymentEvent` の届いた事実と `es_event` の集約の履歴が正で、ほかのテーブルはそこから作る投影。`replay_payment_events` で作り直せる
+- `PaymentEvent` の届いた事実と `es_event` の集約の履歴が正で、ほかのテーブルはそこから作る投影。`reproject` で作り直せる。広告の掲載の開始だけは投影でなく、worker が `Advertise` に直接書く
 - worker の反映は1件ずつ1つのトランザクションで行い、集約への追記と投影の保存も同じトランザクションに入る。失敗したら全部戻り、次の回にもう一度反映する
 
 | 観点 | 仕組み |
@@ -179,10 +180,11 @@ flowchart TB
 - Stripe のスケジュール機能は使わない
 
 ## Purchase
-- 誰がどの `Product` を、どの `Price` で、どの取引で買ったか。`Product` と `Price` に FK を PROTECT で張る。買ったかの判定は `Product` で引く。取引で一意。`checkout.session.completed` の反映で作り、返金されたら消す
+- 誰がどの `Product` を、どの `Price` で、どの取引で買ったか。`Product` と `Price` に FK を PROTECT で張る。買ったかの判定は `Product` で引く。取引で一意。`checkout.session.completed` の取引の確定で、Transaction の投影が作り、返金されたら消す
 - どの値段で買ったかは、決済の metadata の `price_ulid` から、`ProductData` の値段の中を `purchase_price` で選ぶ。値段を変えた後に届いた webhook でも、払った値段が残る。`price_ulid` の無い前の webhook は、支払った日時より前に作られた一番新しい値段にする
+- 作るのは取引の投影で、`Purchase` の行は `reproject --projector Transaction` で作り直せる
 - 使える期限 `expires_at` が空なら、買ったものはずっと使える。期限を入れるのは、期限つきで売る物だけで、今は有料チャットだけ
-- 有料チャットの期限は、webhook で購入を作るときに `get_purchase_expires_at_data` で決める。チャットに期限 `ends_on` があれば、その日の終わり、つまり次の日の0時。期限が無ければ、支払った日時から30日 `CHAT_PURCHASE_DAYS`
+- 有料チャットの期限は、webhook で取引を確定するときに `get_purchase_expires_at_data` で決める。チャットに期限 `ends_on` があれば、その日の終わり、つまり次の日の0時。期限が無ければ、支払った日時から30日 `CHAT_PURCHASE_DAYS`
 - 同じ人が同じ商品を何度も買える。期限が切れたら買い直せる。webhook の二重の反映は、取引ごとに1つの購入で防ぐ
 - その人が今使えるかを確かめるとき、つまり `get_purchase_ids_data` に `user_id` を渡したときは、期限が切れていない購入だけを見る。販売をやめる・削除するときの「買った人がいるか」は、期限に関係なく、一度でも買われていれば止める
 
@@ -243,7 +245,7 @@ flowchart TB
 
 - 支払・購入・広告の支払・返金のイベントは、まず Transaction 集約に通す。集約は `myus/domain/payment/transaction/`、入口は `myus/usecase/payment/transaction/convert.py` の `save_captured_transaction_data`・`save_refunded_transaction_data`
 - イベントは確定 `Transaction.Captured.V1` と返金 `Transaction.Refunded.V1` の2つ。確定は最初の1回だけ、返金は確定のあとに1回だけ記録する。確定の前に返金が届いたらエラーにし、worker の再試行で確定を待つ
-- 確定のイベントには、決済会社の顧客の ID・ユーザーの ulid・サブスクリプションの ID・商品のコード・請求書番号・通貨・支払日時を入れる。サブスクリプションの支払では、そのときの `Subscription` の値段の商品から `product_code` を作り、値段の ulid `price_ulid` も入れる
+- 確定のイベントには、決済会社の顧客の ID・ユーザーの ulid・サブスクリプションの ID・商品のコード・請求書番号・通貨・支払日時を入れる。購入の確定には、買った値段の ulid と、使える期限 `expires_at` も入れる。値段と期限は webhook を受けたときに決め、作り直しても同じ購入になる。サブスクリプションの支払では、そのときの `Subscription` の値段の商品から `product_code` を作り、値段の ulid `price_ulid` も入れる
 - `PaymentTransaction` は、集約の状態から Projector の `project_transaction_data` が同じトランザクションで作る。顧客・サブスクリプション・売り手の ID はここで引く。`last_event_at` には集約が最後に受け入れた日時を入れ、比べない
 - 支払の失敗の webhook は、取引を変えないのでイベントにしない。ログだけ残す。ただし、サブスクリプションの1回目の失敗（`attempt_count` が 1）だけ、ユーザーに「お支払いに失敗しました」のメールを送る。再試行の2回目以降は送らない。ボタンは `/setting/payment` を開く。メールが送れなくても、反映は成功にする。古いイベントを流し直したときに、メールが重ならないよう、発生から1日以内のイベントだけ送る。メンバーシップに入ったとき（初めて有効になったとき）の「メンバーシップに入りました」と、自分で解約したときの「解約を受け付けました」も、同じ形で送る。退会のときの解約には送らない
 - 集約の ID は決済会社の PaymentIntent の ID から `stripe:pi_xxx` の形で決める
@@ -305,12 +307,11 @@ destination charge なので、全額がいったん MyUs に入る。
 ## 管理コマンド
 - `uv run python manage.py process_payment_events`：未反映のイベントを古い順に反映する worker。10秒ごとに繰り返し、`--once` で1回だけ。docker-compose の `myus_worker` で動かす。行をロックしていないので、同時に2つ動かさない
 - `uv run python manage.py requeue_payment_events`：反映を諦めたイベントの失敗回数を 0 に戻し、worker がもう一度反映するようにする
-- `uv run python manage.py reproject --projector Transaction --confirm`：Projector の進捗を消し、`es_event` にある Transaction の集約から `PaymentTransaction` を上書きする。行は消さない。worker を止めてから実行する
+- `uv run python manage.py reproject --projector Transaction --confirm`：Projector の進捗を消し、`es_event` にある Transaction の集約から `PaymentTransaction` と `Purchase` を上書きする。行は消さない。worker を止めてから実行する
 - `uv run python manage.py reproject --projector Payout --confirm`：Projector の進捗を消し、`es_event` にある Payout の集約から `PaymentPayout` を上書きする。行は消さない。worker を止めてから実行する
 - `uv run python manage.py reproject --projector Ledger --confirm`：`PaymentLedgerEntry` と Projector の進捗を消し、`es_event` にある Ledger の集約から作り直す。事実索引は消さない。worker を止めてから実行する
 - `uv run python manage.py close_ledger --provider stripe --year 2026 --confirm`：決済会社の会計年度の帳簿を閉じる。閉じた年度には記帳できない。`--confirm` が無いと何もしない
-- `uv run python manage.py reproject --projector Subscription --confirm`：`Subscription` と Projector の進捗を消し、`es_event` にある Subscription の集約を最初のイベントの古い順に作り直す。`UserPlan` は状態から上書きする。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
-- `uv run python manage.py replay_payment_events --confirm`：取引・明細・入金・サブスクリプションを消し、`es_event` から作り直してから、反映済みの `PaymentEvent` を古い順に流し直す。まだ集約の無い事実は、ここで集約が作られ、既にある集約はイベントを増やさずに同じ状態から作り直す。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
+- `uv run python manage.py reproject --projector Subscription --confirm`：Projector の進捗を消し、`es_event` にある Subscription の集約を最初のイベントの古い順に、`Subscription` へ上書きする。行は消さない。`UserPlan` は状態から上書きする。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
 - `uv run python manage.py export_ledger --from 2026-01-01 --to 2026-12-31`：期間の明細を日本時間の CSV で出す。`--to` の日も含む。列は日時・決済会社・種類・金額・消費税額・通貨・取引 ID・請求書番号・入金 ID・入金日
 - `uv run python manage.py export_event_schema`：`PaymentEvent` の `content` と集約のイベントの JSON スキーマを `tests/schema_compatibility/payment_event/`・`es_event/` に書き出す。過去のイベントを読めなくなる変更は書き出さない。どの変更が当たるかは [backend.md](backend.md) の「テスト」
 

@@ -17,6 +17,7 @@ class TransactionDetail:
     currency: Currency
     paid_at: datetime
     price_ulid: str = ""
+    expires_at: datetime | None = None
 
 
 @dataclass(frozen=True, slots=True)

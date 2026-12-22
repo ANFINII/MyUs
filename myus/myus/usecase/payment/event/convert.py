@@ -7,8 +7,6 @@ from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData
 from myus.domain.payment.event.interface import FilterOption as PaymentEventFilterOption, PageOption as PaymentEventPageOption, SortOption as PaymentEventSortOption, PaymentEventInterface
 from myus.domain.payment.ledger.event import LedgerEntryRecorded
 from myus.domain.payment.payout.state import PayoutDetail
-from myus.domain.payment.purchase.data import PurchaseData
-from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.domain.payment.transaction.state import TransactionDetail
 from myus.domain.product.data import PriceData
@@ -20,10 +18,10 @@ from myus.utils.enum.advertise import AdStatus
 from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.payment import included_tax
 from ..common import TAX_RATE
-from ..ledger.convert import save_recorded_ledger_data, save_linked_ledger_data, save_ledger_projection_data, delete_ledger_projection_data
-from ..payout.convert import save_provider_payout_data, save_payout_projection_data, delete_payout_projection_data
-from ..subscription.convert import NOTICE_RECENT, notify_payment_failed_data, save_provider_subscription_data, save_subscription_projection_data, delete_subscription_projection_data
-from ..transaction.convert import save_captured_transaction_data, save_refunded_transaction_data, save_transaction_projection_data, delete_transaction_projection_data
+from ..ledger.convert import save_recorded_ledger_data, save_linked_ledger_data
+from ..payout.convert import save_provider_payout_data
+from ..subscription.convert import NOTICE_RECENT, notify_payment_failed_data, save_provider_subscription_data
+from ..transaction.convert import save_captured_transaction_data, save_refunded_transaction_data
 from ...product.convert import find_price, get_price_product_data, get_purchase_expires_at_data, product_code, purchase_price
 from ...user.core import get_user_data
 
@@ -184,8 +182,15 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentDat
 
     products = products_ret.ok_value
     price: PriceData | None = None
+    expires_at: datetime | None = None
     if len(products) > 0:
         price = purchase_price(products[0], purchase.price_ulid, purchase.balance.occurred_at)
+        if price is not None:
+            expires_at_ret = get_purchase_expires_at_data(products[0], purchase.balance.occurred_at)
+            if expires_at_ret.is_err:
+                return Result.err(expires_at_ret.err_value)
+
+            expires_at = expires_at_ret.ok_value
 
     detail = TransactionDetail(
         external_id=event.external_id,
@@ -198,6 +203,7 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentDat
         currency=purchase.balance.currency,
         paid_at=purchase.balance.occurred_at,
         price_ulid=price.ulid if price is not None else "",
+        expires_at=expires_at,
     )
     transaction_ret = save_captured_transaction_data(detail, event.occurred_at)
     if transaction_ret.is_err:
@@ -211,31 +217,6 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentDat
     transfer_ret = save_ledger_entry_data(event, payment_transaction.external_id, LedgerEntryType.TRANSFER, [purchase.transfer_balance])
     if transfer_ret.is_err:
         return Result.err(transfer_ret.err_value)
-
-    if len(products) == 0:
-        log.error("not found", external_id=event.external_id, product_code=purchase.product_code)
-        return Result.ok(None)
-
-    repo = injector.get(PurchaseInterface)
-    purchase_ids_ret = repo.get_ids(PurchaseFilterOption(transaction_id=payment_transaction.id), PurchaseSortOption(), PurchasePageOption(limit=1))
-    if purchase_ids_ret.is_err:
-        return Result.err(purchase_ids_ret.err_value)
-
-    purchase_ids = purchase_ids_ret.ok_value
-    if len(purchase_ids) == 0:
-        if price is None:
-            log.error("not found", external_id=event.external_id, price_ulid=purchase.price_ulid)
-            return Result.ok(None)
-
-        expires_at_ret = get_purchase_expires_at_data(products[0], payment_transaction.paid_at)
-        if expires_at_ret.is_err:
-            return Result.err(expires_at_ret.err_value)
-
-        expires_at = expires_at_ret.ok_value
-        purchase_data = PurchaseData(id=0, user_id=user.user.id, product_id=products[0].id, price_id=price.id, transaction_id=payment_transaction.id, expires_at=expires_at, created_at=datetime.min)
-        purchase_save_ret = repo.bulk_save([purchase_data])
-        if purchase_save_ret.is_err:
-            return Result.err(purchase_save_ret.err_value)
 
     log.info("recorded", external_id=event.external_id, amount=purchase.balance.amount, product_code=purchase.product_code)
     return Result.ok(None)
@@ -314,16 +295,6 @@ def record_refund(event: PaymentEventData, refund: RefundContentData) -> Result[
     reversal_ret = save_ledger_entry_data(event, payment_transaction.external_id, LedgerEntryType.TRANSFER_REVERSAL, refund.transfer_balances)
     if reversal_ret.is_err:
         return Result.err(reversal_ret.err_value)
-
-    purchase_repo = injector.get(PurchaseInterface)
-    purchase_ids_ret = purchase_repo.get_ids(PurchaseFilterOption(transaction_id=payment_transaction.id), PurchaseSortOption(), PurchasePageOption())
-    if purchase_ids_ret.is_err:
-        return Result.err(purchase_ids_ret.err_value)
-
-    purchase_ids = purchase_ids_ret.ok_value
-    purchase_delete_ret = purchase_repo.bulk_delete(purchase_ids)
-    if purchase_delete_ret.is_err:
-        return Result.err(purchase_delete_ret.err_value)
 
     log.info("recorded", external_id=event.external_id)
     return Result.ok(None)
@@ -407,104 +378,5 @@ def save_ledger_entry_data(event: PaymentEventData, transaction_external_id: str
     ledger_ret = save_recorded_ledger_data(event.provider, entries, event.occurred_at)
     if ledger_ret.is_err:
         return Result.err(ledger_ret.err_value)
-
-    return Result.ok(None)
-
-
-@Result.shield_exception()
-def save_payment_projection_data() -> Result[int, CommandError]:
-    delete_ret = delete_payment_projection_data()
-    if delete_ret.is_err:
-        return Result.err(delete_ret.err_value)
-
-    subscription_ret = save_subscription_projection_data()
-    if subscription_ret.is_err:
-        return Result.err(subscription_ret.err_value)
-
-    transaction_ret = save_transaction_projection_data()
-    if transaction_ret.is_err:
-        return Result.err(transaction_ret.err_value)
-
-    payout_ret = save_payout_projection_data()
-    if payout_ret.is_err:
-        return Result.err(payout_ret.err_value)
-
-    ledger_ret = save_ledger_projection_data()
-    if ledger_ret.is_err:
-        return Result.err(ledger_ret.err_value)
-
-    repo = injector.get(PaymentEventInterface)
-    ids_ret = repo.get_ids(PaymentEventFilterOption(is_processed=True), PaymentEventSortOption(), PaymentEventPageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    for start in range(0, len(ids), REPLAY_BATCH_SIZE):
-        objs_ret = repo.bulk_get(ids[start:start + REPLAY_BATCH_SIZE])
-        if objs_ret.is_err:
-            return Result.err(objs_ret.err_value)
-
-        objs = objs_ret.ok_value
-        for obj in objs:
-            apply_ret = apply_payment_event(obj)
-            if apply_ret.is_err:
-                log.error("replay failed", event_id=obj.event_id, error=apply_ret.err_value.message)
-                return Result.err(apply_ret.err_value)
-
-    log.info("replayed", count=len(ids))
-    return Result.ok(len(ids))
-
-
-@Result.shield_exception()
-def delete_payment_projection_data() -> Result[None, FatalError]:
-    purchase_repo = injector.get(PurchaseInterface)
-    purchase_ids_ret = purchase_repo.get_ids(PurchaseFilterOption(), PurchaseSortOption(), PurchasePageOption())
-    if purchase_ids_ret.is_err:
-        return Result.err(purchase_ids_ret.err_value)
-
-    purchase_ids = purchase_ids_ret.ok_value
-    purchase_ret = purchase_repo.bulk_delete(purchase_ids)
-    if purchase_ret.is_err:
-        return Result.err(purchase_ret.err_value)
-
-    ledger_ret = delete_ledger_projection_data()
-    if ledger_ret.is_err:
-        return Result.err(ledger_ret.err_value)
-
-    payout_ret = delete_payout_projection_data()
-    if payout_ret.is_err:
-        return Result.err(payout_ret.err_value)
-
-    advertise_ret = delete_advertise_projection_data()
-    if advertise_ret.is_err:
-        return Result.err(advertise_ret.err_value)
-
-    transaction_ret = delete_transaction_projection_data()
-    if transaction_ret.is_err:
-        return Result.err(transaction_ret.err_value)
-
-    subscription_ret = delete_subscription_projection_data()
-    if subscription_ret.is_err:
-        return Result.err(subscription_ret.err_value)
-
-    return Result.ok(None)
-
-
-@Result.shield_exception()
-def delete_advertise_projection_data() -> Result[None, FatalError]:
-    repo = injector.get(AdvertiseInterface)
-    ids_ret = repo.get_ids(AdvertiseFilterOption(), AdvertiseSortOption(), AdvertisePageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    objs_ret = repo.bulk_get(ids)
-    if objs_ret.is_err:
-        return Result.err(objs_ret.err_value)
-
-    objs = objs_ret.ok_value
-    ad_ret = repo.bulk_save([replace(obj, transaction_id=0) for obj in objs if obj.transaction_id != 0])
-    if ad_ret.is_err:
-        return Result.err(ad_ret.err_value)
 
     return Result.ok(None)

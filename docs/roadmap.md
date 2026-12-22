@@ -145,16 +145,6 @@ flowchart LR
 - 投影を追記と別に作りたくなったら、`es_outbox` を読む worker を作る。通知は「どの集約に新しいイベントがあるか」だけに使い、イベントはイベントストアから取り直す
 - 動かしたまま作り直したくなったら、query model と進捗に世代 `generation` を持たせ、新しい世代を並行して作ってから切り替える
 
-### ⏸ Phase 7: 取引・入金・帳簿
-
-- `replay_payment_events` を `reproject` に置き換える。今は `es_event` から全部の Projector を作り直してから `PaymentEvent` を流し直し、購入と、まだ集約の無い事実を作っている
-
-### ⏸ Phase 8: 旧構成の撤去
-
-- `apply_payment_event`・`replay_payment_events` を消す
-- query model にしなかった旧テーブル・カラムを消す
-- 終わったら、決済まわりの usecase が Django ORM・Stripe SDK を直接使わず、`es_event` から全 query model を作り直せる
-
 ---
 
 ### リスクと対策

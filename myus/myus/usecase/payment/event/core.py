@@ -3,11 +3,11 @@ from myus.domain.payment.event.data import PaymentEventData
 from myus.domain.payment.event.interface import FilterOption as PaymentEventFilterOption, PageOption as PaymentEventPageOption, SortOption as PaymentEventSortOption, PaymentEventInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import CommandError, FatalError, Result
+from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.payment import PaymentProvider
 from myus.utils.functions.transaction import atomic_result
 from myus.domain.payment.provider.data import WebhookVerifyResult
-from .convert import PAYMENT_EVENT_MAX_ATTEMPTS, save_payment_event_data, save_processed_payment_event_data, save_failed_payment_event_data, save_payment_projection_data
+from .convert import PAYMENT_EVENT_MAX_ATTEMPTS, save_payment_event_data, save_processed_payment_event_data, save_failed_payment_event_data
 from ..common import get_payment_repository
 
 
@@ -81,7 +81,3 @@ def requeue_payment_events() -> Result[int, FatalError]:
     log.info("requeued", count=len(objs))
     return Result.ok(len(objs))
 
-
-@Result.shield_exception()
-def replay_payment_events() -> Result[int, CommandError]:
-    return atomic_result(lambda: save_payment_projection_data())

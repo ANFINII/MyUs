@@ -562,7 +562,7 @@ aws ecs execute-command --profile myus-prod --cluster myus-prod --container back
 | 手動のスナップショット | 確かめたら消す | 本番に SQL を流す前に取り、失敗したらその直前に戻す |
 
 - 料金は保存した量だけかかる。スナップショットは前との差分だけ増える。AWS Backup のコールドストレージは RDS には使えない
-- 決済の記録はこのバックアップとは別に、`payment_event`・`es_event` を消さずに残す。契約・取引・帳簿のテーブルは、`reproject`・`replay_payment_events` でイベントから作り直せる
+- 決済の記録はこのバックアップとは別に、`payment_event`・`es_event` を消さずに残す。契約・取引・帳簿のテーブルは、`reproject` でイベントから作り直せる
 
 本番に SQL を流す前のスナップショット：
 
