@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import assert_never
 from django.utils import timezone
 from myus.domain.media.audio.interface import AudioInterface
@@ -7,21 +8,28 @@ from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.common import SortType
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.interface import VideoInterface
+from myus.domain.product.data import PriceData, ProductData, ProductItemData
+from myus.domain.product.validation import standard_price_max
 from myus.domain.subscribe.interface import FilterOption, PageOption, SortOption, SubscribeInterface
 from myus.domain.analytics.data import AnalyticsData
 from myus.domain.view_log.data import ViewLogData
 from myus.domain.view_log.interface import ViewLogInterface
 from myus.injectors.container import injector
-from myus.utils.common.result import FatalError, Result
+from myus.utils.common.logger import log
+from myus.utils.common.result import AccessError, FatalError, ForbiddenError, Result
 from myus.utils.enum.access_log import AccessType
 from myus.utils.enum.analytics import AnalyticsMetric, AnalyticsSource
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
+from myus.utils.enum.payment import PriceType, ProductStatus, ProductType
+from myus.utils.functions.map import product_item_type
 from .metadata.category.convert import get_category_data
 from ..access_log.convert import save_access_data
 from ..analytics.convert import save_analytics_daily_data
 from ..notification.convert import create_notification_data, delete_notification_data
+from ..payment.seller.convert import get_seller_currency_data
+from ..payment.subscription.convert import get_high_price_data
 from ..user.dto import MediaUserDTO
 
 
@@ -149,3 +157,46 @@ def create_views_notification_data(owner_id: int, object_type: NotificationObjec
         return Result.err(create_ret.err_value)
 
     return Result.ok(None)
+
+
+@Result.shield_exception()
+def check_high_price_data(user_id: int, product_type: ProductType, price: int) -> Result[None, AccessError]:
+    if price <= standard_price_max(product_type):
+        return Result.ok(None)
+
+    high_price_ret = get_high_price_data(user_id)
+    if high_price_ret.is_err:
+        return Result.err(high_price_ret.err_value)
+
+    is_high_price = high_price_ret.ok_value
+    if not is_high_price:
+        log.info("plan required", user_id=user_id, price=price)
+        return Result.err(ForbiddenError("error.highPricePlanRequired"))
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def create_price_data(user_id: int, price: int) -> Result[PriceData, AccessError]:
+    currency_ret = get_seller_currency_data(user_id)
+    if currency_ret.is_err:
+        return Result.err(currency_ret.err_value)
+
+    currency = currency_ret.ok_value
+    return Result.ok(PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=price, created_at=datetime.min, externals=[]))
+
+
+def media_product_data(product: ProductData | None, owner_id: int, product_type: ProductType, object_id: int, status: ProductStatus, price: PriceData) -> ProductData:
+    item_type = product_item_type(product_type)
+    return ProductData(
+        id=product.id if product is not None else 0,
+        ulid=product.ulid if product is not None else "",
+        owner_id=owner_id,
+        type=product_type,
+        name="",
+        description="",
+        status=status,
+        items=[ProductItemData(object_type=item_type, object_id=object_id)] if item_type is not None else [],
+        price=price,
+        past_prices=[],
+    )

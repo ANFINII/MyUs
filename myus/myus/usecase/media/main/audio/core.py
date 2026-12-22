@@ -6,13 +6,13 @@ from myus.domain.media.audio.data import AudioData, HiresData
 from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at, update_published_at
-from myus.domain.product.data import PriceData, ProductData, ProductItemData
+from myus.domain.product.data import PriceData, ProductData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError
 from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
-from myus.utils.enum.payment import PriceType, ProductItemType, ProductType, ProductStatus, SaleStatus
+from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.encoder import start_encoder
@@ -23,7 +23,7 @@ from myus.utils.functions.transaction import atomic_result
 from .convert import create_audio_data, create_hires_data, save_audio_data, delete_audio_data
 from .dto import AudioCreateDTO, AudioDetailDTO, AudioUpdateDTO
 from ...collection.series.convert import get_media_series_data
-from ...common import media_sort_type, get_media_user_data
+from ...common import media_sort_type, get_media_user_data, create_price_data, media_product_data
 from ...dto import MediaCreateDTO
 from ...interaction.comment.convert import get_comments_data
 from ....like.convert import is_media_liked_data
@@ -31,7 +31,6 @@ from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
 from ....notification.convert import create_publish_notification_data
 from ....payment.membership.convert import get_channel_member_data, check_limited_data
-from ....payment.seller.convert import get_seller_currency_data
 from ....product.convert import get_product_data, get_product_purchase_ids_data, get_purchase_ids_data
 
 
@@ -69,12 +68,11 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, thumb
             log.warning("hires required", user_id=user_id)
             return Result.err(ValidationError("error.hiresInvalid"))
 
-        currency_ret = get_seller_currency_data(user_id)
-        if currency_ret.is_err:
-            return Result.err(currency_ret.err_value)
+        price_ret = create_price_data(user_id, input.price)
+        if price_ret.is_err:
+            return Result.err(price_ret.err_value)
 
-        currency = currency_ret.ok_value
-        price = PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min, externals=[])
+        price = price_ret.ok_value
         hires_ret = create_hires_data(user_id, channel.ulid, None, hires)
         if hires_ret.is_err:
             return Result.err(hires_ret.err_value)
@@ -409,23 +407,12 @@ def update_audio(user_id: int, ulid: str, input: AudioUpdateDTO, thumbnail: Uplo
         save_product = replace(product, status=status) if product is not None else None
         is_price_changed = product is None or input.price != product.price.amount
         if is_price_changed:
-            currency_ret = get_seller_currency_data(user_id)
-            if currency_ret.is_err:
-                return Result.err(currency_ret.err_value)
+            price_ret = create_price_data(user_id, input.price)
+            if price_ret.is_err:
+                return Result.err(price_ret.err_value)
 
-            currency = currency_ret.ok_value
-            save_product = ProductData(
-                id=product.id if product is not None else 0,
-                ulid=product.ulid if product is not None else "",
-                owner_id=user_id,
-                type=ProductType.HIRES,
-                name="",
-                description="",
-                status=status,
-                items=[ProductItemData(object_type=ProductItemType.AUDIO, object_id=obj.id)],
-                price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min, externals=[]),
-                past_prices=[],
-            )
+            price = price_ret.ok_value
+            save_product = media_product_data(product, user_id, ProductType.HIRES, obj.id, status, price)
     else:
         hires_data = None
         if product is not None:
