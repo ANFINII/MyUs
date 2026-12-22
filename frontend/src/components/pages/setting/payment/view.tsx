@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
@@ -8,9 +7,9 @@ import { PaymentPlanOut, PaymentSellerOut, PaymentSubscriptionOut } from 'api/sc
 import { UserMypageOut } from 'api/schema/user/setting'
 import { FetchError } from 'utils/constants/enum'
 import { plans } from 'utils/constants/plan'
-import { toLocale } from 'utils/functions/convert'
 import { toDate } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
+import { usePayment } from 'components/hooks/usePayment'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
@@ -33,10 +32,10 @@ export default function Payment(props: Props): React.JSX.Element {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
+  const { loading: isMethodLoading, handlePayment: handleMethodPayment } = usePayment()
+  const { loading: isSellerLoading, handlePayment: handleSellerPayment } = usePayment()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
-  const [isMethodLoading, setIsMethodLoading] = useState<boolean>(false)
-  const [isSellerLoading, setIsSellerLoading] = useState<boolean>(false)
 
   const currentPlan = mypage.plan
   const purchasable = plans.filter((plan) => plan.name !== 'Free')
@@ -50,30 +49,8 @@ export default function Payment(props: Props): React.JSX.Element {
   const sellerNotice = seller.isEnabled ? t('setting.payment.seller.enabled') : sellerPending
 
   const handleChange = () => router.push('/setting/payment/change')
-
-  const handleMethod = async () => {
-    setIsMethodLoading(true)
-    const locale = toLocale(router.locale)
-    const ret = await postPaymentMethod({ locale })
-    if (ret.isErr()) {
-      setIsMethodLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
-      return
-    }
-    router.push(ret.value.url)
-  }
-
-  const handleSellerOnboard = async () => {
-    setIsSellerLoading(true)
-    const locale = toLocale(router.locale)
-    const ret = await postPaymentSellerOnboard({ locale })
-    if (ret.isErr()) {
-      setIsSellerLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
-      return
-    }
-    router.push(ret.value.url)
-  }
+  const handleMethod = () => handleMethodPayment((locale) => postPaymentMethod({ locale }))
+  const handleSellerOnboard = () => handleSellerPayment((locale) => postPaymentSellerOnboard({ locale }))
 
   const handleRevoke = async () => {
     handleLoading(true)

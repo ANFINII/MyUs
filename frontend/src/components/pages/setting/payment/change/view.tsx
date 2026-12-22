@@ -8,8 +8,7 @@ import { PaymentPlanOut } from 'api/schema/payment'
 import { UserMypageOut } from 'api/schema/user/setting'
 import { FetchError } from 'utils/constants/enum'
 import { plans } from 'utils/constants/plan'
-import { toLocale } from 'utils/functions/convert'
-import { useLoading } from 'components/hooks/useLoading'
+import { usePayment } from 'components/hooks/usePayment'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
@@ -31,8 +30,8 @@ export default function PaymentChange(props: Props): React.JSX.Element {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
+  const { loading, handleLoading, handlePayment } = usePayment()
   const { handleToast } = useToast()
-  const { loading, handleLoading } = useLoading()
   const [isCancelModal, setIsCancelModal] = useState<boolean>(false)
   const [isCancelLoading, setIsCancelLoading] = useState<boolean>(false)
   const [activeName, setActiveName] = useState<string>('')
@@ -45,17 +44,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/setting/payment')
   const handleCancelModal = () => setIsCancelModal(!isCancelModal)
-
-  const handleCheckout = async () => {
-    handleLoading(true)
-    const ret = await postPaymentSubscriptionCheckout({ plan: activeName, locale: toLocale(router.locale) })
-    if (ret.isErr()) {
-      handleLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
-      return
-    }
-    router.push(ret.value.url)
-  }
+  const handleCheckout = () => handlePayment((locale) => postPaymentSubscriptionCheckout({ plan: activeName, locale }))
 
   const handleSubmit = async () => {
     handleLoading(true)
