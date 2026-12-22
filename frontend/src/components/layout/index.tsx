@@ -1,4 +1,5 @@
 import { usePageLoading } from 'components/hooks/usePageLoading'
+import { useScrollDirection } from 'components/hooks/useScrollDirection'
 import { useScrollbar } from 'components/hooks/useScrollbar'
 import { useToast } from 'components/hooks/useToast'
 import Header from 'components/layout/Header'
@@ -17,6 +18,7 @@ export default function Layout(props: Props): React.JSX.Element {
   const { children } = props
 
   useScrollbar()
+  useScrollDirection()
   const { loading } = usePageLoading()
   const { toast } = useToast()
 
