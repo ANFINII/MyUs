@@ -1,7 +1,5 @@
 from datetime import datetime
 from myus.domain.es.interface import EventStoreInterface
-from myus.domain.es.projection.data import ProjectionProgressData
-from myus.domain.es.projection.interface import FilterOption as ProjectionProgressFilterOption, PageOption as ProjectionProgressPageOption, ProjectionProgressInterface, SortOption as ProjectionProgressSortOption
 from myus.domain.payment.payout.apply import replay
 from myus.domain.payment.payout.data import PayoutData
 from myus.domain.payment.payout.decide import accept_provider_state
@@ -13,7 +11,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import CommandError, FatalError, HistoryError, Result
 from myus.utils.enum.es import ProjectorName
 from myus.utils.enum.payment import PaymentProvider, PayoutStatus
-from ...es.convert import handle_command
+from ...es.convert import handle_command, get_progress_data, save_progress_data, save_projection_data
 
 
 @Result.shield_exception()
@@ -85,19 +83,11 @@ def save_provider_payout_data(status: PayoutStatus, detail: PayoutDetail, occurr
 @Result.shield_exception()
 def project_payout_data(state: PayoutState) -> Result[None, FatalError]:
     aggregate_id = payout_aggregate_id(state.detail.provider, state.detail.external_id)
-    repo = injector.get(ProjectionProgressInterface)
-    filter = ProjectionProgressFilterOption(projector=ProjectorName.PAYOUT, aggregate_type=PAYOUT_AGGREGATE_TYPE, aggregate_id=aggregate_id)
-    ids_ret = repo.get_ids(filter, ProjectionProgressSortOption(), ProjectionProgressPageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+    progress_ret = get_progress_data(ProjectorName.PAYOUT, PAYOUT_AGGREGATE_TYPE, aggregate_id)
+    if progress_ret.is_err:
+        return Result.err(progress_ret.err_value)
 
-    ids = ids_ret.ok_value
-    progresses_ret = repo.bulk_get(ids)
-    if progresses_ret.is_err:
-        return Result.err(progresses_ret.err_value)
-
-    progresses = progresses_ret.ok_value
-    progress = progresses[0] if len(progresses) > 0 else None
+    progress = progress_ret.ok_value
     if progress is not None and state.seq <= progress.last_applied_seq:
         return Result.ok(None)
 
@@ -105,16 +95,9 @@ def project_payout_data(state: PayoutState) -> Result[None, FatalError]:
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
-    new_progress = ProjectionProgressData(
-        id=progress.id if progress is not None else 0,
-        aggregate_type=PAYOUT_AGGREGATE_TYPE,
-        aggregate_id=aggregate_id,
-        projector=ProjectorName.PAYOUT,
-        last_applied_seq=state.seq,
-    )
-    progress_ret = repo.bulk_save([new_progress])
-    if progress_ret.is_err:
-        return Result.err(progress_ret.err_value)
+    save_progress_ret = save_progress_data(progress, ProjectorName.PAYOUT, PAYOUT_AGGREGATE_TYPE, aggregate_id, state.seq)
+    if save_progress_ret.is_err:
+        return Result.err(save_progress_ret.err_value)
 
     return Result.ok(None)
 
@@ -147,40 +130,18 @@ def save_payout_data(state: PayoutState) -> Result[None, FatalError]:
 
 @Result.shield_exception()
 def save_payout_projection_data() -> Result[int, CommandError]:
-    delete_ret = delete_payout_progress_data()
-    if delete_ret.is_err:
-        return Result.err(delete_ret.err_value)
-
-    repo = injector.get(EventStoreInterface)
-    aggregate_ids_ret = repo.get_aggregate_ids(PAYOUT_AGGREGATE_TYPE)
-    if aggregate_ids_ret.is_err:
-        return Result.err(aggregate_ids_ret.err_value)
-
-    aggregate_ids = aggregate_ids_ret.ok_value
-    for aggregate_id in aggregate_ids:
-        state_ret = get_payout_state_data(aggregate_id)
-        if state_ret.is_err:
-            return Result.err(state_ret.err_value)
-
-        state = state_ret.ok_value
-        project_ret = project_payout_data(state)
-        if project_ret.is_err:
-            return Result.err(project_ret.err_value)
-
-    log.info("reprojected", projector=ProjectorName.PAYOUT.value, count=len(aggregate_ids))
-    return Result.ok(len(aggregate_ids))
+    return save_projection_data(ProjectorName.PAYOUT, PAYOUT_AGGREGATE_TYPE, reproject_payout_data)
 
 
 @Result.shield_exception()
-def delete_payout_progress_data() -> Result[None, FatalError]:
-    repo = injector.get(ProjectionProgressInterface)
-    ids_ret = repo.get_ids(ProjectionProgressFilterOption(projector=ProjectorName.PAYOUT), ProjectionProgressSortOption(), ProjectionProgressPageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+def reproject_payout_data(aggregate_id: str) -> Result[None, HistoryError]:
+    state_ret = get_payout_state_data(aggregate_id)
+    if state_ret.is_err:
+        return Result.err(state_ret.err_value)
 
-    ids = ids_ret.ok_value
-    delete_ret = repo.bulk_delete(ids)
-    if delete_ret.is_err:
-        return Result.err(delete_ret.err_value)
+    state = state_ret.ok_value
+    project_ret = project_payout_data(state)
+    if project_ret.is_err:
+        return Result.err(project_ret.err_value)
 
     return Result.ok(None)
