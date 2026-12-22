@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { categoriesQuery, channelsQuery, managePictureQuery, paymentSellerQuery } from 'lib/query/options'
 import { useRouter } from 'components/hooks/useRouter'
-import ManagePictureEdit from './view'
+import ManagePictureForm from '../Form'
 
 export default function ManagePictureEditPage(): React.JSX.Element {
   const router = useRouter()
@@ -12,5 +12,5 @@ export default function ManagePictureEditPage(): React.JSX.Element {
   const { data: seller } = useSuspenseQuery(paymentSellerQuery())
   const { data } = useSuspenseQuery(managePictureQuery(ulid))
 
-  return <ManagePictureEdit channels={channels} categories={categories} seller={seller} data={data} />
+  return <ManagePictureForm channels={channels} categories={categories} seller={seller} data={data} />
 }
