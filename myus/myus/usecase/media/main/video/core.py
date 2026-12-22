@@ -30,7 +30,7 @@ from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
 from ....notification.convert import create_publish_notification_data
 from ....payment.membership.convert import check_limited_data
-from ....payment.subscription.convert import get_video_max_size_data, get_video_ad_off_data
+from ....payment.subscription.convert import get_plan_data
 
 
 @Result.shield_exception()
@@ -60,11 +60,12 @@ def create_video(user_id: int, input: VideoCreateDTO, thumbnail: UploadedFile) -
         if limited_ret.is_err:
             return Result.err(limited_ret.err_value)
 
-    ad_off_ret = get_video_ad_off_data(user_id)
-    if ad_off_ret.is_err:
-        return Result.err(ad_off_ret.err_value)
+    plan_ret = get_plan_data(user_id)
+    if plan_ret.is_err:
+        return Result.err(plan_ret.err_value)
 
-    is_ad_off = ad_off_ret.ok_value
+    plan = plan_ret.ok_value
+    is_ad_off = plan is not None and plan.is_video_ad_off
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -124,11 +125,12 @@ def start_video_upload(user_id: int, input: VideoUploadCreateDTO) -> Result[Vide
         log.warning("unsupported type", extension=extension, content_type=input.content_type)
         return Result.err(ValidationError("error.fileTypeInvalid"))
 
-    max_size_ret = get_video_max_size_data(user_id)
-    if max_size_ret.is_err:
-        return Result.err(max_size_ret.err_value)
+    plan_ret = get_plan_data(user_id)
+    if plan_ret.is_err:
+        return Result.err(plan_ret.err_value)
 
-    max_size = max_size_ret.ok_value
+    plan = plan_ret.ok_value
+    max_size = plan.max_video_size if plan is not None else 0
     if input.size <= 0 or input.size > max_size:
         log.warning("too large", size=input.size, max_size=max_size)
         return Result.err(ValidationError("error.fileTooLarge"))
@@ -221,11 +223,12 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
     objs = objs_ret.ok_value
     obj = objs[0]
 
-    ad_off_ret = get_video_ad_off_data(obj.channel.owner.id)
-    if ad_off_ret.is_err:
-        return Result.err(ad_off_ret.err_value)
+    plan_ret = get_plan_data(obj.channel.owner.id)
+    if plan_ret.is_err:
+        return Result.err(plan_ret.err_value)
 
-    is_ad_off = ad_off_ret.ok_value
+    plan = plan_ret.ok_value
+    is_ad_off = plan is not None and plan.is_video_ad_off
     type_no = comment_type_no_map(CommentType.VIDEO)
     comments_ret = get_comments_data(type_no=type_no, object_id=obj.id, user_id=user_id)
     if comments_ret.is_err:
@@ -361,11 +364,12 @@ def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, thumbnail: Uplo
 
     published_at = published_at_ret.ok_value
 
-    ad_off_ret = get_video_ad_off_data(user_id)
-    if ad_off_ret.is_err:
-        return Result.err(ad_off_ret.err_value)
+    plan_ret = get_plan_data(user_id)
+    if plan_ret.is_err:
+        return Result.err(plan_ret.err_value)
 
-    is_ad_off = ad_off_ret.ok_value
+    plan = plan_ret.ok_value
+    is_ad_off = plan is not None and plan.is_video_ad_off
     update_data = replace(obj, title=input.title, content=input.content, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at, is_ad_shown=input.is_ad_shown or not is_ad_off)
     if thumbnail is not None:
         update_data = replace(update_data, thumbnail=save_upload(thumbnail, ImageUpload.VIDEO, obj.channel.ulid))

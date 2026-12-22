@@ -1,14 +1,14 @@
-from datetime import datetime, timezone
 from myus.domain.channel.data import ChannelData
 from myus.domain.media.chat.data import ChatData
 from myus.domain.payment.plan import get_plan
 from myus.domain.payment.provider.data import CancelResult
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
+from myus.domain.payment.subscription.validation import is_subscription_active, is_subscription_canceled
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, Result
-from myus.utils.enum.payment import ProductStatus, ProductType, SubscriptionStatus
+from myus.utils.enum.payment import ProductStatus, ProductType
 from ..subscription.convert import cancel_subscription_data
 from ...product.convert import get_product_data, get_purchase_ids_data
 from ...user.core import get_user_data
@@ -27,7 +27,7 @@ def get_membership_subscription_data(user_id: int, product_id: int) -> Result[Su
         return Result.err(subscriptions_ret.err_value)
 
     subscriptions = subscriptions_ret.ok_value
-    active_subscriptions = [s for s in subscriptions if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE)]
+    active_subscriptions = [s for s in subscriptions if is_subscription_active(s)]
     return Result.ok(active_subscriptions[0] if len(active_subscriptions) > 0 else None)
 
 
@@ -44,7 +44,7 @@ def get_membership_subscriptions_data(filter: SubscriptionFilterOption) -> Resul
         return Result.err(subscriptions_ret.err_value)
 
     subscriptions = subscriptions_ret.ok_value
-    return Result.ok([s for s in subscriptions if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE)])
+    return Result.ok([s for s in subscriptions if is_subscription_active(s)])
 
 
 @Result.shield_exception()
@@ -60,8 +60,7 @@ def cancel_memberships_data(user_id: int, filter: SubscriptionFilterOption) -> R
         return Result.err(subscriptions_ret.err_value)
 
     subscriptions = subscriptions_ret.ok_value
-    not_canceled_at = datetime.min.replace(tzinfo=timezone.utc)
-    memberships = [s for s in subscriptions if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) and s.canceled_at == not_canceled_at]
+    memberships = [s for s in subscriptions if is_subscription_active(s) and not is_subscription_canceled(s)]
 
     cancellations: list[CancelResult] = []
     for subscription in memberships:

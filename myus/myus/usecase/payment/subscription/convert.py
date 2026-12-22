@@ -5,7 +5,7 @@ from myus.domain.channel.interface import ChannelInterface
 from myus.domain.es.interface import EventStoreInterface
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
 from myus.domain.payment.event.data import ProviderSubscriptionData
-from myus.domain.payment.plan import PLAN_MAP, get_plan
+from myus.domain.payment.plan import PLAN_MAP, Plan, get_plan
 from myus.domain.payment.price_notice.data import PriceNoticeData
 from myus.domain.payment.price_notice.interface import FilterOption as PriceNoticeFilterOption, PageOption as PriceNoticePageOption, SortOption as PriceNoticeSortOption, PriceNoticeInterface
 from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData, PlanChangeFailedData, PlanChangeSuccessData, PriceCreateFailedData
@@ -15,6 +15,7 @@ from myus.domain.payment.subscription.decide import accept_provider_state, reque
 from myus.domain.payment.subscription.event import SUBSCRIPTION_AGGREGATE_TYPE, subscription_aggregate_id
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.domain.payment.subscription.state import ActiveSubscription, EndedSubscription, IncompleteSubscription, PastDueSubscription, SubscriptionState, convert_status
+from myus.domain.payment.subscription.validation import is_subscription_active, is_subscription_canceled
 from myus.domain.product.data import ProductData
 from myus.domain.user.data import UserAllData
 from myus.injectors.container import injector
@@ -55,8 +56,7 @@ def get_active_subscription_data(user_id: int) -> Result[SubscriptionData | None
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    not_canceled_at = datetime.min.replace(tzinfo=timezone.utc)
-    active_subscriptions = [s for s in objs if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) and s.canceled_at == not_canceled_at]
+    active_subscriptions = [s for s in objs if is_subscription_active(s) and not is_subscription_canceled(s)]
     if len(active_subscriptions) == 0:
         return Result.ok(None)
 
@@ -64,36 +64,13 @@ def get_active_subscription_data(user_id: int) -> Result[SubscriptionData | None
 
 
 @Result.shield_exception()
-def get_video_max_size_data(user_id: int) -> Result[int, FatalError]:
+def get_plan_data(user_id: int) -> Result[Plan | None, FatalError]:
     user_ret = get_user_data(user_id=user_id)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
 
     user = user_ret.ok_value
-    plan = get_plan(user.user_plan.plan) if user is not None else None
-    return Result.ok(plan.max_video_size if plan is not None else 0)
-
-
-@Result.shield_exception()
-def get_video_ad_off_data(user_id: int) -> Result[bool, FatalError]:
-    user_ret = get_user_data(user_id=user_id)
-    if user_ret.is_err:
-        return Result.err(user_ret.err_value)
-
-    user = user_ret.ok_value
-    plan = get_plan(user.user_plan.plan) if user is not None else None
-    return Result.ok(plan.is_video_ad_off if plan is not None else False)
-
-
-@Result.shield_exception()
-def get_high_price_data(user_id: int) -> Result[bool, FatalError]:
-    user_ret = get_user_data(user_id=user_id)
-    if user_ret.is_err:
-        return Result.err(user_ret.err_value)
-
-    user = user_ret.ok_value
-    plan = get_plan(user.user_plan.plan) if user is not None else None
-    return Result.ok(plan.is_high_price if plan is not None else False)
+    return Result.ok(get_plan(user.user_plan.plan) if user is not None else None)
 
 
 @Result.shield_exception()
@@ -375,7 +352,7 @@ def save_user_plan_data(user: UserAllData, state: SubscriptionState) -> Result[N
                 return Result.err(objs_ret.err_value)
 
             objs = objs_ret.ok_value
-            active_subscriptions = [s for s in objs if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE)]
+            active_subscriptions = [s for s in objs if is_subscription_active(s)]
             if len(active_subscriptions) > 0:
                 return Result.ok(None)
 
@@ -405,8 +382,7 @@ def get_live_subscriptions_data() -> Result[list[SubscriptionData], FatalError]:
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    not_canceled_at = datetime.min.replace(tzinfo=timezone.utc)
-    return Result.ok([o for o in objs if o.price_id != 0 and o.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) and o.canceled_at == not_canceled_at])
+    return Result.ok([o for o in objs if o.price_id != 0 and is_subscription_active(o) and not is_subscription_canceled(o)])
 
 
 @Result.shield_exception()
