@@ -3,16 +3,15 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
+import { postAudio } from 'api/internal/media/create'
 import { putAudio } from 'api/internal/media/update'
 import { ChannelOut } from 'api/schema/channel'
-import { AudioUpdateIn } from 'api/schema/media'
-import { AudioOut } from 'api/schema/media'
-import { HiresOut } from 'api/schema/media'
+import { AudioCreateIn, AudioUpdateIn, AudioOut, HiresOut } from 'api/schema/media'
 import { CategoryOut } from 'api/schema/media/metadata/category'
 import { PaymentSellerOut } from 'api/schema/payment'
 import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
-import { toDate } from 'utils/functions/datetime'
+import { datetimeHour, toDate } from 'utils/functions/datetime'
 import { previewUrl } from 'utils/functions/file'
 import { flacHires, hiresError } from 'utils/functions/media/audio'
 import { useLoading } from 'components/hooks/useLoading'
@@ -35,20 +34,28 @@ import HiresFile from '../HiresFile'
 import LyricEditor from '../LyricEditor'
 import LyricHint from '../LyricHint'
 
+const initData = (channels: ChannelOut[], data?: AudioOut): AudioCreateIn => ({
+  channelUlid: data?.channel.ulid ?? channels.find((c) => c.isDefault)!.ulid,
+  categoryUlid: data?.category.ulid ?? '',
+  title: data?.title ?? '',
+  content: data?.content ?? '',
+  lyric: data?.lyric ?? '',
+  price: data?.product?.price.amount ?? 0,
+  isLimited: data?.isLimited ?? false,
+  isPublished: data?.isPublished ?? true,
+  publishedAt: data?.publishedAt ?? datetimeHour(),
+})
+
 interface Props {
   channels: ChannelOut[]
   categories: CategoryOut[]
   seller: PaymentSellerOut
-  data: AudioOut
+  data?: AudioOut
 }
 
-export default function ManageAudioEdit(props: Props): React.JSX.Element {
+export default function ManageAudioForm(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { title, content, lyric, isLimited, isPublished, publishedAt, category } = data
-  const price = data.product?.price.amount ?? 0
-  const currency = data.product?.price.currency ?? seller.currency
-  const saleStatus = data.product?.status === ProductStatus.Stopped ? SaleStatus.Stopped : SaleStatus.OnSale
-  const categoryUlid = category.ulid
+  const initSaleStatus = data?.product?.status === ProductStatus.Stopped ? SaleStatus.Stopped : SaleStatus.OnSale
 
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -57,14 +64,19 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
+  const [isSale, setIsSale] = useState<boolean>(!!data?.product)
   const [audioUrl, setAudioUrl] = useState<string>('')
-  const [isSale, setIsSale] = useState<boolean>(!!data.product)
-  const [fileHires, setFileHires] = useState<HiresOut | undefined>(undefined)
-  const [values, setValues] = useState<AudioUpdateIn>({ categoryUlid, title, content, lyric, price, saleStatus, isLimited, isPublished, publishedAt })
+  const [saleStatus, setSaleStatus] = useState<SaleStatus>(initSaleStatus)
+  const [fileHires, setFileHires] = useState<HiresOut>()
+  const [values, setValues] = useState<AudioCreateIn>(initData(channels, data))
 
+  const isEdit = !!data
+  const isPublishedAtEdit = !data || toDate(data.publishedAt) > toDate()
+  const currency = data?.product?.price.currency ?? seller.currency
+  const hires = values.hires ? fileHires : data?.hires
+  const submitName = isEdit ? t('action.save') : t('action.create')
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
-  const isPublishedAtEdit = toDate(publishedAt) > toDate()
 
   const handleBack = () => router.push('/manage/audio')
   const handleModal = () => setIsModal(!isModal)
@@ -76,7 +88,7 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleImage = (file: File) => setValues({ ...values, thumbnail: file })
   const handlePrice = (price: number) => setValues({ ...values, price })
-  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
+  const handleStop = () => setSaleStatus(saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped)
 
   const handleFile = (file: File) => {
     setValues({ ...values, audio: file })
@@ -84,8 +96,8 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   }
 
   const handleSale = () => {
-    const sale = isSale ? { saleStatus: SaleStatus.Free, price: 0, hires: undefined } : { saleStatus: SaleStatus.OnSale }
-    setValues({ ...values, ...sale })
+    if (isSale) setValues({ ...values, price: 0, hires: undefined })
+    setSaleStatus(isSale ? SaleStatus.Free : SaleStatus.OnSale)
     setIsSale(!isSale)
   }
 
@@ -99,28 +111,47 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
     setIsModal(false)
   }
 
+  const handleCreate = async (request: AudioCreateIn) => {
+    const ret = await postAudio(request)
+    if (ret.isErr()) {
+      handleToast(errorMessage(ret.error, FetchError.Post), true)
+      return
+    }
+    handleToast(Fetch.Save, false)
+    router.push(`/manage/audio/${ret.value.ulid}`)
+  }
+
+  const handleUpdate = async (ulid: string, request: AudioUpdateIn) => {
+    const ret = await putAudio(ulid, request)
+    if (ret.isErr()) {
+      handleToast(errorMessage(ret.error, FetchError.Put), true)
+      return
+    }
+    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAudio(ulid) })
+    handleToast(Fetch.Save, false)
+  }
+
   const handleForm = async () => {
-    const { categoryUlid, title, content } = values
-    if (!validate({ categoryUlid, title, content })) return
-    const hiresMessage = isSale ? hiresError(values.hires ? fileHires : data.hires, values.price) : ''
+    const { channelUlid, ...request } = values
+    const { categoryUlid, title, content, thumbnail, audio } = request
+    if (!validate({ channelUlid, categoryUlid, title, content, ...(!isEdit && { thumbnail, audio }) })) return
+    const hiresMessage = isSale ? hiresError(hires, values.price) : ''
     if (hiresMessage !== '') {
       handleToast(hiresMessage, true)
       return
     }
     handleLoading(true)
-    const ret = await putAudio(data.ulid, values)
-    handleLoading(false)
-    if (ret.isErr()) {
-      handleToast(errorMessage(ret.error, FetchError.Put), true)
-      return
+    if (data) {
+      await handleUpdate(data.ulid, { ...request, saleStatus })
+    } else {
+      await handleCreate(values)
     }
-    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAudio(data.ulid) })
-    handleToast(Fetch.Save, false)
+    handleLoading(false)
   }
 
   const button = (
     <HStack gap="4">
-      <Button name={t('action.save')} color="green" size="s" loading={loading} onClick={handleForm} />
+      <Button name={submitName} color="green" size="s" loading={loading} onClick={handleForm} />
       <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
@@ -130,32 +161,32 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleField label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <LimitedToggle channelUlid={data.channel.ulid} isActive={values.isLimited} onClick={handleLimited} />
+          <LimitedToggle channelUlid={values.channelUlid} isActive={values.isLimited} onClick={handleLimited} />
           <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" disabled={!isPublishedAtEdit} isTime onChange={handlePublishedAt} />
-          <Select label={t('manage.form.channel')} value={data.channel.ulid} name="channelUlid" options={channelOptions} full disabled />
+          <Select label={t('manage.form.channel')} value={values.channelUlid} name="channelUlid" options={channelOptions} full disabled={isEdit} onChange={handleSelect} />
           <Select label={t('manage.form.category')} value={values.categoryUlid} name="categoryUlid" error={error} options={categoryOptions} full required onChange={handleSelect} />
           <Input label={t('manage.form.title')} value={values.title} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
           <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
           <Textarea label={t('manage.form.lyric')} value={values.lyric} name="lyric" maxHeight="m" onChange={handleText} />
-          <LyricHint onClick={handleModal} />
-          <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleImage} />
-          <InputFile label={t('manage.form.audio')} accept="audio/*" onChange={handleFile} />
+          <LyricHint disabled={!isEdit && !values.audio} onClick={handleModal} />
+          <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required={!isEdit} onChange={handleImage} />
+          <InputFile label={t('manage.form.audio')} accept="audio/*" error={error} required={!isEdit} onChange={handleFile} />
           <SaleInput
             isSale={isSale}
-            isStopped={values.saleStatus === SaleStatus.Stopped}
+            isStopped={saleStatus === SaleStatus.Stopped}
             price={values.price}
             currency={currency}
-            isAvailable={seller.isAvailable || !!data.product}
-            isEnabled={seller.isEnabled || !!data.product}
+            isAvailable={seller.isAvailable || !!data?.product}
+            isEnabled={seller.isEnabled || !!data?.product}
             onSale={handleSale}
             onPrice={handlePrice}
-            onStop={data.product ? handleStop : undefined}
+            onStop={data?.product ? handleStop : undefined}
           >
-            <HiresFile hires={values.hires ? fileHires : data.hires} onChange={handleHires} />
+            <HiresFile hires={hires} onChange={handleHires} />
           </SaleInput>
         </VStack>
       </form>
-      {isModal && <LyricEditor src={audioUrl || data.audio} lyric={values.lyric} onClose={handleModal} onApply={handleLyric} />}
+      {isModal && <LyricEditor src={audioUrl || (data?.audio ?? '')} lyric={values.lyric} onClose={handleModal} onApply={handleLyric} />}
     </Main>
   )
 }
