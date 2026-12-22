@@ -106,11 +106,6 @@
       outline: 2px solid rgb(115, 40, 205);
     }
   }
-
-  &.tall :global(.tiptap) {
-    min-height: 480px;
-    max-height: calc(100dvh - 240px);
-  }
 }
 
 .error {

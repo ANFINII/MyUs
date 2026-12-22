@@ -529,8 +529,6 @@
     "button": {
       "new": "新規作成",
       "preview": "プレビュー",
-      "aiProofread": "AI で添削する",
-      "saveBack": "保存して戻る",
       "uploading": "アップロード中 {{percent}}%"
     },
     "deleteModal": {

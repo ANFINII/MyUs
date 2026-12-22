@@ -9,16 +9,15 @@ import { BlogUpdateIn } from 'api/schema/media'
 import { BlogOut } from 'api/schema/media'
 import { CategoryOut } from 'api/schema/media/metadata/category'
 import { PaymentSellerOut } from 'api/schema/payment'
-import { Fetch, FetchError, SaleStatus } from 'utils/constants/enum'
+import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
-import { blogUpdateIn, normalizeRichtext } from 'utils/functions/media/blog'
+import { normalizeRichtext } from 'utils/functions/media/blog'
 import { paidTextError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
-import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
@@ -43,19 +42,21 @@ interface Props {
 
 export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { paidText, publishedAt } = data
+  const { title, content, richtext, paidText, isPromotion, isLimited, isPublished, publishedAt, category } = data
+  const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
+  const saleStatus = data.product?.status === ProductStatus.Stopped ? SaleStatus.Stopped : SaleStatus.OnSale
+  const categoryUlid = category.ulid
 
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
-  const { user } = useUser()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(paidText !== '')
-  const [values, setValues] = useState<BlogUpdateIn>(blogUpdateIn(data))
+  const [values, setValues] = useState<BlogUpdateIn>({ categoryUlid, title, content, richtext, paidText, price, saleStatus, isPromotion, isLimited, isPublished, publishedAt })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -86,38 +87,28 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
     setIsSale(!isSale)
   }
 
-  const handleForm = async (): Promise<boolean> => {
+  const handleForm = async () => {
     const { categoryUlid, title, content, richtext } = values
-    if (!validate({ categoryUlid, title, content, richtext })) return false
+    if (!validate({ categoryUlid, title, content, richtext })) return
     const paidError = isSale ? paidTextError(values.paidText, values.price) : ''
     if (paidError !== '') {
       handleToast(paidError, true)
-      return false
+      return
     }
     handleLoading(true)
     const ret = await putBlog(data.ulid, values)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)
-      return false
+      return
     }
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageBlog(data.ulid) })
     handleToast(Fetch.Save, false)
-    return true
   }
-
-  const handleAiPage = async (field: 'richtext' | 'paidText') => {
-    if (!(await handleForm())) return
-    await router.push({ pathname: `/manage/blog/${data.ulid}/ai`, query: { field } })
-  }
-
-  const handleAiRichtext = () => handleAiPage('richtext')
-  const handleAiPaidText = () => handleAiPage('paidText')
 
   const button = (
     <HStack gap="4">
       <Button color="purple" size="s" name={t('manage.button.preview')} onClick={handleModal} />
-      <Button color="purple" size="s" name={t('manage.button.aiProofread')} disabled={!user.isAiConnected} loading={loading} onClick={handleAiRichtext} />
       <Button color="green" size="s" name={t('action.save')} loading={loading} onClick={handleForm} />
       <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
     </HStack>
@@ -136,7 +127,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" maxHeight="m" value={values.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleFile} />
-          <TextEditor label={t('manage.form.richtext')} value={values.richtext} required isAi error={error} onAiPage={handleAiRichtext} onChange={handleRichtext} />
+          <TextEditor label={t('manage.form.richtext')} value={values.richtext} required isAi error={error} onChange={handleRichtext} />
           <SaleInput
             isSale={isSale}
             isStopped={values.saleStatus === SaleStatus.Stopped}
@@ -148,7 +139,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
             onPrice={handlePrice}
             onStop={data.product ? handleStop : undefined}
           >
-            <TextEditor label={t('manage.form.paidText')} value={values.paidText} isAi onAiPage={handleAiPaidText} onChange={handlePaidText} />
+            <TextEditor label={t('manage.form.paidText')} value={values.paidText} isAi onChange={handlePaidText} />
           </SaleInput>
         </VStack>
       </form>

@@ -288,7 +288,6 @@ export const manageVideoLoader = ({ queryClient, params }: PageLoad<{ ulid: stri
   Promise.all([queryClient.query(manageVideoQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
 export const manageAudioLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) =>
   Promise.all([queryClient.query(manageAudioQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
-export const manageBlogAiLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(manageBlogQuery(params.ulid))
 export const manageBlogLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) =>
   Promise.all([queryClient.query(manageBlogQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery()), queryClient.query(paymentSellerQuery())])
 export const manageComicLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) =>

@@ -1,8 +1,6 @@
 import { DOMSerializer } from '@tiptap/pm/model'
 import { Editor } from '@tiptap/react'
 import { TocArticle, TocHeading } from 'types/internal/media/common'
-import { BlogOut, BlogUpdateIn } from 'api/schema/media'
-import { ProductStatus, SaleStatus } from 'utils/constants/enum'
 
 const HEADING = 'h1, h2, h3'
 
@@ -61,20 +59,6 @@ export const addHeadingLinks = (html: string, linkLabel: string): string => {
   })
   return doc.body.innerHTML
 }
-
-export const blogUpdateIn = (data: BlogOut): BlogUpdateIn => ({
-  categoryUlid: data.category.ulid,
-  title: data.title,
-  content: data.content,
-  richtext: data.richtext,
-  paidText: data.paidText,
-  price: data.product?.price.amount ?? 0,
-  saleStatus: data.product?.status === ProductStatus.Stopped ? SaleStatus.Stopped : SaleStatus.OnSale,
-  isPromotion: data.isPromotion,
-  isLimited: data.isLimited,
-  isPublished: data.isPublished,
-  publishedAt: data.publishedAt,
-})
 
 export const normalizeRichtext = (html: string): string => (html.trim() === '<p></p>' ? '' : html.trim())
 
