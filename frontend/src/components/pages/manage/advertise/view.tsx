@@ -1,6 +1,4 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { deleteAdvertises } from 'api/internal/advertise'
@@ -15,6 +13,7 @@ import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { usePagination } from 'components/hooks/usePagination'
 import { useRouter } from 'components/hooks/useRouter'
+import { useSelectDelete } from 'components/hooks/useSelectDelete'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
@@ -37,13 +36,12 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const { total, items } = data
 
   const router = useRouter()
-  const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
   const { formatDatetime } = useDatetime()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
-  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
+  const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageAdvertiseAll, (ulids) => deleteAdvertises({ ulids }))
 
   const handleCreate = () => router.push('/manage/advertise/create')
 
@@ -64,23 +62,6 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
     }
     if (advertise.status === AdStatus.Canceled) return t('manage.advertise.statusCanceled')
     return isAdRunning(advertise) ? t('manage.advertise.statusActive') : t('manage.advertise.statusEnded')
-  }
-
-  const handleDeleteSubmit = async () => {
-    const ulids = Array.from(selectedKeys)
-    if (ulids.length === 0) return false
-
-    handleLoading(true)
-    const ret = await deleteAdvertises({ ulids })
-    if (ret.isErr()) {
-      handleLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Delete), true)
-      return false
-    }
-    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdvertiseAll })
-    setSelectedKeys(new Set())
-    handleLoading(false)
-    return true
   }
 
   const columns: Column<AdvertiseOut>[] = [
@@ -191,10 +172,10 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
     <Main title="Advertise" type="table" isFooter={false} button={button}>
       <DataListTable
         table={{ datas: items, columns, rowKey: (a) => a.ulid }}
-        selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
+        selection={{ keys: selectedKeys, onChange: handleSelect }}
         pagination={{ current: currentPage, total: totalPages, onChange: handlePage }}
       />
-      <SelectionBar count={selectedKeys.size} loading={loading} onClear={() => setSelectedKeys(new Set())} onDelete={handleDeleteSubmit} />
+      <SelectionBar count={selectedKeys.size} loading={isDeleting} onClear={handleClear} onDelete={handleDelete} />
     </Main>
   )
 }

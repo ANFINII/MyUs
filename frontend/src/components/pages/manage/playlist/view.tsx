@@ -1,6 +1,6 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useQueryClient } from '@tanstack/react-query'
+import { Result } from 'neverthrow'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { deletePlaylist, postPlaylist } from 'api/internal/media/collection/playlist'
@@ -10,6 +10,7 @@ import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
+import { useSelectDelete } from 'components/hooks/useSelectDelete'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
@@ -36,15 +37,14 @@ export default function ManagePlaylists(props: Props): React.JSX.Element {
   const { items } = data
 
   const router = useRouter()
-  const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
+  const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.mediaPlaylists, async (ulids) => Result.combine(await Promise.all(ulids.map((ulid) => deletePlaylist(ulid)))))
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isPublished, setIsPublished] = useState<boolean>(false)
   const [title, setTitle] = useState<string>('')
-  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const handleModal = () => setIsModal(!isModal)
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)
@@ -56,24 +56,6 @@ export default function ManagePlaylists(props: Props): React.JSX.Element {
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     router.push(`/manage/playlist/${ret.value.ulid}`)
-  }
-
-  const handleDeleteSubmit = async () => {
-    const ulids = Array.from(selectedKeys)
-    if (ulids.length === 0) return false
-
-    handleLoading(true)
-    const rets = await Promise.all(ulids.map((ulid) => deletePlaylist(ulid)))
-    const ret = rets.find((r) => r.isErr())
-    if (ret?.isErr()) {
-      handleLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Delete), true)
-      return false
-    }
-    await queryClient.invalidateQueries({ queryKey: queryKeys.mediaPlaylists })
-    setSelectedKeys(new Set())
-    handleLoading(false)
-    return true
   }
 
   const columns: Column<PlaylistOut>[] = [
@@ -155,9 +137,9 @@ export default function ManagePlaylists(props: Props): React.JSX.Element {
     <Main title="Playlist" type="table" isFooter={false} button={button}>
       <DataListTable
         table={{ datas: items, columns, rowKey: (p) => p.ulid }}
-        selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
+        selection={{ keys: selectedKeys, onChange: handleSelect }}
       />
-      <SelectionBar count={selectedKeys.size} loading={loading} onClear={() => setSelectedKeys(new Set())} onDelete={handleDeleteSubmit} />
+      <SelectionBar count={selectedKeys.size} loading={isDeleting} onClear={handleClear} onDelete={handleDelete} />
       <Modal
         open={isModal}
         onClose={handleModal}
