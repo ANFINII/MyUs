@@ -60,7 +60,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
             <VStack gap="6" className={style.controls}>
               <AudioPlayer src={audio} ulid={other.ulid} gain={gain} playbackRate={speed} isVolumeInline repeat={repeat} audioRef={audioRef} isMain onTimeUpdate={setCurrentTime} onRepeat={handleRepeat} />
               <HStack justify="between">
-                <SpeedControl value={speed} color={audioBarColorMap[user.audioBarColor]} onChange={handleSpeed} className={style.speed} />
+                <SpeedControl value={speed} color={audioBarColorMap[user.audioBarColor]} className={style.speed} onChange={handleSpeed} />
                 <div className={style.actions}>
                   {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} product={product} isPurchased={isOwner || isPurchased} />}
                   <PlaylistAdd audioUlid={other.ulid} />
