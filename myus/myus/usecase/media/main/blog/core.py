@@ -25,11 +25,10 @@ from ...collection.series.convert import get_media_series_data
 from ...common import media_sort_type, get_media_user_data, check_high_price_data, create_price_data, media_product_data
 from ...dto import MediaCreateDTO
 from ...interaction.comment.convert import get_comments_data
-from ....like.convert import is_media_liked_data
 from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
 from ....notification.convert import create_notification_data, create_publish_notification_data
-from ....payment.membership.convert import get_channel_member_data, check_limited_data
+from ....payment.membership.convert import check_limited_data
 from ....product.convert import get_product_data, get_purchase_ids_data, get_product_purchase_ids_data
 
 
@@ -174,25 +173,12 @@ def get_blog_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         return Result.err(comments_ret.err_value)
 
     comments = comments_ret.ok_value
-    is_like = False
-    if user_id is not None:
-        like_ret = is_media_liked_data(MediaType.BLOG, obj.id, user_id)
-        if like_ret.is_err:
-            return Result.err(like_ret.err_value)
-
-        is_like = like_ret.ok_value
-
-    member_ret = get_channel_member_data(obj.channel, user_id)
-    if member_ret.is_err:
-        return Result.err(member_ret.err_value)
-
-    is_member = member_ret.ok_value
-    media_user_ret = get_media_user_data(is_like, is_member, obj.channel.id, user_id)
+    media_user_ret = get_media_user_data(MediaType.BLOG, obj.id, obj.channel, user_id)
     if media_user_ret.is_err:
         return Result.err(media_user_ret.err_value)
 
     media_user = media_user_ret.ok_value
-    is_shown = not obj.is_limited or is_member
+    is_shown = not obj.is_limited or media_user.is_member
     series_ret = get_media_series_data(MediaType.BLOG, obj.id)
     if series_ret.is_err:
         return Result.err(series_ret.err_value)

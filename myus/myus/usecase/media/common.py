@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import assert_never
 from django.utils import timezone
+from myus.domain.channel.data import ChannelData
 from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.media.blog.interface import BlogInterface
 from myus.domain.media.chat.interface import ChatInterface
@@ -27,7 +28,9 @@ from myus.utils.functions.map import product_item_type
 from .metadata.category.convert import get_category_data
 from ..access_log.convert import save_access_data
 from ..analytics.convert import save_analytics_daily_data
+from ..like.convert import is_media_liked_data
 from ..notification.convert import create_notification_data, delete_notification_data
+from ..payment.membership.convert import get_channel_member_data
 from ..payment.seller.convert import get_seller_currency_data
 from ..payment.subscription.convert import get_high_price_data
 from ..user.dto import MediaUserDTO
@@ -66,11 +69,24 @@ def media_sort_type(sort: MediaSort) -> SortType:
 
 
 @Result.shield_exception()
-def get_media_user_data(is_like: bool, is_member: bool, channel_id: int, user_id: int | None) -> Result[MediaUserDTO, FatalError]:
+def get_media_user_data(media_type: MediaType, media_id: int, channel: ChannelData, user_id: int | None) -> Result[MediaUserDTO, FatalError]:
+    is_like = False
+    if user_id is not None:
+        like_ret = is_media_liked_data(media_type, media_id, user_id)
+        if like_ret.is_err:
+            return Result.err(like_ret.err_value)
+
+        is_like = like_ret.ok_value
+
+    member_ret = get_channel_member_data(channel, user_id)
+    if member_ret.is_err:
+        return Result.err(member_ret.err_value)
+
+    is_member = member_ret.ok_value
     subscribe_repo = injector.get(SubscribeInterface)
     subscribe = None
     if user_id is not None:
-        ids_ret = subscribe_repo.get_ids(FilterOption(user_id=user_id, channel_id=channel_id), SortOption(), PageOption())
+        ids_ret = subscribe_repo.get_ids(FilterOption(user_id=user_id, channel_id=channel.id), SortOption(), PageOption())
         if ids_ret.is_err:
             return Result.err(ids_ret.err_value)
 
