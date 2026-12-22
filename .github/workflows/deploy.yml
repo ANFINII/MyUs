@@ -8,7 +8,7 @@ on:
       - "myus/**"
       - "Dockerfile"
       - ".dockerignore"
-      - ".github/scripts/register-task-definition.sh"
+      - ".github/scripts/**"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
@@ -107,9 +107,6 @@ jobs:
           BACKEND: ${{ steps.backend.outputs.arn }}
         run: |
           worker=$(.github/scripts/register-task-definition.sh worker)
+          .github/scripts/deploy-services.sh "$BACKEND" "$worker"
           .github/scripts/register-task-definition.sh encoder
           .github/scripts/register-task-definition.sh notifier
-
-          aws ecs update-service --cluster "$CLUSTER" --service backend --task-definition "$BACKEND" > /dev/null
-          aws ecs update-service --cluster "$CLUSTER" --service worker --task-definition "$worker" > /dev/null
-          aws ecs wait services-stable --cluster "$CLUSTER" --services backend worker

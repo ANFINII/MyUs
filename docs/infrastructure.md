@@ -137,6 +137,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - `backend`・`worker`・`encoder`・`notifier` のタスク定義を新しいイメージで登録し直し、`backend`・`worker` のサービスを更新する。`encoder` は起動のたびに、`notifier` は定期実行のたびに最新のタスク定義を使う
 - サービスを更新する前に、新しいイメージの使い捨てのタスクで `check_schema` を流し、本番の DB がモデルと合わなければ止める
 - 新しいタスクが ALB のヘルスチェックを通ってから古いタスクを止めるので、デプロイで API は止まらない。新しいタスクが起動できなければ前のタスク定義に戻る
+- 更新のあとに、新しい版が動いていることと、`/api/health` と動画の一覧の応答を確かめる。だめなら `backend`・`worker` を前の版に戻し、`deploy` を失敗にする。`encoder`・`notifier` は、確かめたあとに登録する
 - タスク定義とサービスは Terraform が作るが、サービスのタスク定義は `ignore_changes` にしてデプロイに任せる。タスク定義は `track_latest` で最新の版と比べるので、デプロイが登録した版が plan の差分にならない
 - フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す
 
