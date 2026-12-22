@@ -1,5 +1,7 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useQueryClient } from '@tanstack/react-query'
+import { queryKeys } from 'lib/query/keys'
 import { getAddress } from 'api/external/address'
 import { putSettingProfile } from 'api/internal/user/setting'
 import { UserProfileOut, UserProfileIn } from 'api/schema/user/setting'
@@ -35,7 +37,8 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
-  const { updateUser } = useUser()
+  const queryClient = useQueryClient()
+  const { user, updateUser } = useUser()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
@@ -83,7 +86,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
       handleError(FetchError.Put, message)
       return
     }
-    await updateUser()
+    await Promise.all([updateUser(), queryClient.invalidateQueries({ queryKey: queryKeys.settingProfile }), queryClient.invalidateQueries({ queryKey: queryKeys.userpage(user.ulid) })])
     handleBack()
   }
 
