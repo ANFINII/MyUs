@@ -259,6 +259,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
         ),
         custom=UserCustomData(
             bar_color=BarColor.DEFAULT,
+            audio_bar_color=BarColor.DEFAULT,
             player_color=PlayerColor.DEFAULT,
             ai_provider=None,
             is_ad_shown=False,

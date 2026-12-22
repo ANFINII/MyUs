@@ -58,6 +58,7 @@ export interface UserMypageOut {
 
 export interface UserCustomIn {
   barColor: BarColor
+  audioBarColor: BarColor
   playerColor: PlayerColor
   aiProvider?: AiProvider
   isAdShown: boolean
@@ -81,6 +82,7 @@ export interface UserCustomAiOut {
 export interface UserCustomOut {
   plan: string
   barColor: BarColor
+  audioBarColor: BarColor
   playerColor: PlayerColor
   aiProvider?: AiProvider
   isAdShown: boolean

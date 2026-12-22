@@ -5,6 +5,7 @@ export interface UserOut {
   avatar: string
   nickname: string
   barColor: BarColor
+  audioBarColor: BarColor
   playerColor: PlayerColor
   aiProvider?: AiProvider
   isActive: boolean

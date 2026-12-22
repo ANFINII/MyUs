@@ -202,6 +202,7 @@ class SettingCustomAPI:
         data = UserCustomOut(
             plan=user_data.user_plan.plan,
             bar_color=custom.bar_color,
+            audio_bar_color=custom.audio_bar_color,
             player_color=custom.player_color,
             ai_provider=custom.ai_provider,
             is_ad_shown=custom.is_ad_shown,

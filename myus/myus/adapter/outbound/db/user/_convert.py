@@ -67,6 +67,7 @@ def mypage_data(mypage: UserMypage) -> UserMypageData:
 def user_custom_data(user_custom: UserCustom, user_ais: list[UserAi]) -> UserCustomData:
     return UserCustomData(
         bar_color=BarColor(user_custom.bar_color),
+        audio_bar_color=BarColor(user_custom.audio_bar_color),
         player_color=PlayerColor(user_custom.player_color),
         ai_provider=AiProvider(user_custom.ai_provider) if user_custom.ai_provider else None,
         is_ad_shown=user_custom.is_ad_shown,
@@ -156,6 +157,7 @@ def marshal_user_custom_data(user: User, data: UserAllData) -> UserCustom:
     return UserCustom(
         user=user,
         bar_color=custom.bar_color,
+        audio_bar_color=custom.audio_bar_color,
         player_color=custom.player_color,
         ai_provider=custom.ai_provider.value if custom.ai_provider else "",
         is_ad_shown=custom.is_ad_shown,

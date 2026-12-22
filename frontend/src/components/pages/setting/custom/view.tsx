@@ -48,6 +48,9 @@ export default function SettingCustom(props: Props): React.JSX.Element {
         <TableRow isIndent label={t('setting.custom.barColor')}>
           <ColorSelect options={barColorOptions} value={userCustom.barColor} disable className={style.color_select} />
         </TableRow>
+        <TableRow isIndent label={t('setting.custom.audioBarColor')}>
+          <ColorSelect options={barColorOptions} value={userCustom.audioBarColor} disable className={style.color_select} />
+        </TableRow>
         <TableRow isIndent label={t('setting.custom.playerColor')}>
           <ColorSelect options={playerColorOptions} value={userCustom.playerColor} disable className={style.color_select} />
         </TableRow>

@@ -13099,7 +13099,15 @@
         "enum": [
           "Default",
           "Cyan",
-          "Aurora"
+          "Red",
+          "Orange",
+          "Yellow",
+          "Green",
+          "Purple",
+          "Pink",
+          "White",
+          "Aurora",
+          "Midnight"
         ],
         "title": "BarColor",
         "type": "string"
@@ -13137,6 +13145,9 @@
             "type": "string"
           },
           "bar_color": {
+            "$ref": "#/components/schemas/BarColor"
+          },
+          "audio_bar_color": {
             "$ref": "#/components/schemas/BarColor"
           },
           "player_color": {
@@ -13181,6 +13192,7 @@
           "avatar",
           "nickname",
           "bar_color",
+          "audio_bar_color",
           "player_color",
           "ai_provider",
           "is_active",
@@ -17069,6 +17081,9 @@
           "bar_color": {
             "$ref": "#/components/schemas/BarColor"
           },
+          "audio_bar_color": {
+            "$ref": "#/components/schemas/BarColor"
+          },
           "player_color": {
             "$ref": "#/components/schemas/PlayerColor"
           },
@@ -17101,6 +17116,7 @@
         "required": [
           "plan",
           "bar_color",
+          "audio_bar_color",
           "player_color",
           "ai_provider",
           "is_ad_shown",
@@ -17113,6 +17129,9 @@
       "UserCustomIn": {
         "properties": {
           "bar_color": {
+            "$ref": "#/components/schemas/BarColor"
+          },
+          "audio_bar_color": {
             "$ref": "#/components/schemas/BarColor"
           },
           "player_color": {
@@ -17139,6 +17158,7 @@
         },
         "required": [
           "bar_color",
+          "audio_bar_color",
           "player_color",
           "ai_provider",
           "is_ad_shown",

@@ -32,6 +32,7 @@ class UserMypageDTO:
 @dataclass(frozen=True, slots=True)
 class UserCustomDTO:
     bar_color: BarColor
+    audio_bar_color: BarColor
     player_color: PlayerColor
     ai_provider: AiProvider | None
     is_ad_shown: bool

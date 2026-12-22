@@ -52,7 +52,8 @@
 
 #### UserCustom
 - 見る人ごとの見え方の好み。設定の画面は `/setting/custom`
-- 再生バーの色 `bar_color`
+- 動画の再生バーの色 `bar_color`
+- オーディオの再生バーの色 `audio_bar_color`
 - オーディオのプレーヤーの色 `player_color`
 - 全体広告を出すか `is_ad_shown`。出さないにできるのは `Plan.is_hide_global_ad` が真のプランだけ
 - 視聴履歴を記録するか `is_history_saved`。初めは記録する。止めると `WatchHistory` と、アナリティクスの新しい視聴者とリピーターに貯めない

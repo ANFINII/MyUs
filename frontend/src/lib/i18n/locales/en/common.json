@@ -931,12 +931,21 @@
       "advertiseDescription": "When on, site-wide ads are shown",
       "historyRecord": "Record watch history",
       "historyRecordDescription": "When on, the works you view are saved to your watch history",
-      "barColor": "Progress bar color",
-      "playerColor": "Player color",
+      "barColor": "Video progress bar color",
+      "audioBarColor": "Audio progress bar color",
+      "playerColor": "Audio player color",
       "barColors": {
         "Default": "Default",
         "Cyan": "Bright teal",
-        "Aurora": "MyUs gradient"
+        "Red": "Red",
+        "Orange": "Orange",
+        "Yellow": "Yellow",
+        "Green": "Green",
+        "Purple": "Purple",
+        "Pink": "Pink",
+        "White": "White",
+        "Aurora": "MyUs gradient",
+        "Midnight": "MyUs Midnight"
       },
       "playerColors": {
         "Default": "Default",

@@ -11,6 +11,7 @@ class UserOut(BaseModel):
     avatar: str
     nickname: str
     bar_color: BarColor
+    audio_bar_color: BarColor
     player_color: PlayerColor
     ai_provider: AiProvider | None
     is_active: bool
