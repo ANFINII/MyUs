@@ -381,10 +381,10 @@ def profile_check(data: UserProfileIn) -> str:
     if has_number(data.first_name):
         return "error.firstNameInvalid"
 
-    if has_phone(data.phone):
+    if len(data.phone) > 0 and has_phone(data.phone):
         return "error.phoneInvalid"
 
-    if has_postal_code(data.postal_code):
+    if len(data.postal_code) > 0 and has_postal_code(data.postal_code):
         return "error.postalCodeInvalid"
 
     if has_birthday(data.year, data.month, data.day):

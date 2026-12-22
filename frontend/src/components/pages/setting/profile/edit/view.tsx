@@ -72,8 +72,8 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
   }
 
   const handlSubmit = async () => {
-    const { email, username, nickname, lastName, firstName, phone, postalCode } = values
-    if (!validate({ email, username, nickname, lastName, firstName, phone, postalCode })) return
+    const { email, username, nickname, lastName, firstName } = values
+    if (!validate({ email, username, nickname, lastName, firstName })) return
     handleLoading(true)
     const request: UserProfileIn = { ...values, avatarFile }
     const ret = await putSettingProfile(request)
@@ -133,14 +133,14 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
           </HStack>
         </TableRow>
         <TableRow label={t('setting.profile.phone')}>
-          <Input type="tel" name="phone" value={values.phone} maxLength={15} required error={error} onChange={handleInput} />
+          <Input type="tel" name="phone" value={values.phone} maxLength={15} onChange={handleInput} />
         </TableRow>
         <TableRow label={t('setting.profile.country')}>
           <Select name="country" value={values.country} options={countryOptions} full onChange={handleSelect} />
         </TableRow>
         <TableRow label={t('setting.profile.postalCode')}>
           <div className="d_flex">
-            <Input type="tel" name="postalCode" value={values.postalCode} maxLength={8} className="mr_2" required error={error} onChange={handleInput} />
+            <Input type="tel" name="postalCode" value={values.postalCode} maxLength={8} className="mr_2" onChange={handleInput} />
             <Button name={t('setting.profile.autoAddress')} onClick={handleAutoAddress} />
           </div>
         </TableRow>
