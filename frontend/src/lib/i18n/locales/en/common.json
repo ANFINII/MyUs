@@ -938,7 +938,7 @@
       "audioBarColor": "Audio progress bar color",
       "playerColor": "Audio player color",
       "barColors": {
-        "Blue": "Blue (Default)",
+        "Blue": "Default",
         "Cyan": "Teal",
         "Red": "Red",
         "Orange": "Orange",
@@ -951,7 +951,7 @@
         "Midnight": "MyUs Midnight"
       },
       "audioBarColors": {
-        "Aurora": "MyUs gradient (Default)",
+        "Aurora": "Default",
         "Midnight": "MyUs Midnight",
         "Blue": "Blue",
         "Cyan": "Teal",

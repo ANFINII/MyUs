@@ -927,7 +927,7 @@
       "audioBarColor": "オーディオの再生バーの色",
       "playerColor": "オーディオのプレイヤーの色",
       "barColors": {
-        "Blue": "青（デフォルト）",
+        "Blue": "デフォルト",
         "Cyan": "青緑",
         "Red": "赤",
         "Orange": "オレンジ",
@@ -940,7 +940,7 @@
         "Midnight": "MyUs ミッドナイト"
       },
       "audioBarColors": {
-        "Aurora": "MyUs グラデーション（デフォルト）",
+        "Aurora": "デフォルト",
         "Midnight": "MyUs ミッドナイト",
         "Blue": "青",
         "Cyan": "青緑",
