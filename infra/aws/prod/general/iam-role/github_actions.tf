@@ -76,6 +76,21 @@ data "aws_iam_policy_document" "deploy" {
   }
 
   statement {
+    actions   = ["ecs:RunTask"]
+    resources = ["arn:aws:ecs:${local.p.region}:${data.aws_caller_identity.current.account_id}:task-definition/myus-backend-${local.p.env}:*"]
+  }
+
+  statement {
+    actions   = ["ecs:DescribeTasks"]
+    resources = ["arn:aws:ecs:${local.p.region}:${data.aws_caller_identity.current.account_id}:task/myus-${local.p.env}/*"]
+  }
+
+  statement {
+    actions   = ["logs:GetLogEvents"]
+    resources = ["arn:aws:logs:${local.p.region}:${data.aws_caller_identity.current.account_id}:log-group:/ecs/myus-${local.p.env}:log-stream:backend/backend/*"]
+  }
+
+  statement {
     actions = ["iam:PassRole"]
     resources = [
       "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/myus-ecs-execution-${local.p.env}",
