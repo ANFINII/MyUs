@@ -10,10 +10,6 @@
 
 @media screen and (max-width: 760px) {
   .footer {
-    position: sticky;
-    top: 100%;
-    bottom: auto;
-    width: calc(100% + 24px);
-    margin: 0 -12px -12px -12px;
+    display: none;
   }
 }
