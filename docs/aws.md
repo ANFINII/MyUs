@@ -75,7 +75,7 @@
 | `worker` | 0.25 vCPU・0.5GB | 1 | 決済のイベントを処理する |
 | `encoder` | 4 vCPU・8GB・ディスク 100GB | 要るとき | 動画の HLS とオーディオの MP3 への変換。動画かオーディオを作ったときに `backend` がタスクを起動し、変換するものが無くなったら終わる |
 | `redis` | 0.25 vCPU・0.5GB | 1 | キャッシュと WebSocket の Channel Layer |
-| `notifier` | 0.25 vCPU・0.5GB | 毎日 9 時・21 時 | 期限と値段の変更のお知らせ。EventBridge Scheduler が起動する |
+| `notifier` | 0.25 vCPU・0.5GB | 毎日 9 時・21 時 | 期限と値段の変更のお知らせと、垢バンした人の契約の解約。EventBridge Scheduler が起動する |
 
 | 項目 | 値 |
 |---|---|

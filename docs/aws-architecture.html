@@ -246,7 +246,7 @@ section { scroll-margin-top: 16px; }
 <path class="e dash" d="M936 372 H892" marker-end="url(#ah)"/><text class="el" x="932" y="366" text-anchor="end">タスク定義</text>
 <path class="e dash" d="M890 400 H905 V492 H936" marker-end="url(#ah)"/><text class="el" x="909" y="452" text-anchor="start">ログ</text></svg></div>
     <figcaption><div class="legend"><span><i></i>リクエスト・データの流れ</span><span><i class="dash"></i>運用の通り道（イメージの取得・デプロイ・メトリクス）</span></div>
-    <ul class="notes"><li>ALB と ECS のタスクはプライベートサブネットにあり、パブリック IP を持たない。API は CloudFront の VPC オリジンから内部の ALB の 80 番に届き、backend の 8000 番に送られる</li><li>ほかのタスクは Service Connect の <code>redis</code> で Redis につなぐ。notifier は EventBridge Scheduler が毎日 9 時と 21 時に起動する</li><li>Stripe・SES・ECR・Docker Hub などへの外への通信は、パブリックサブネットの fck-nat を通る。S3 へは無料の Gateway エンドポイントで NAT を通らない</li><li>動画とオーディオは変換前のまま S3 に置き、encoder が後から HLS・MP3 に変える</li><li>各サービスの右の数字はタスクのメモリ。encoder は要るときだけ起動し、ほかの 3 つは常に動く</li><li>有料チャットの期限と値段の変更の通知は常に動かさず、EventBridge Scheduler が 1 日 2 回だけ notifier を起動して終わる</li></ul></figcaption>
+    <ul class="notes"><li>ALB と ECS のタスクはプライベートサブネットにあり、パブリック IP を持たない。API は CloudFront の VPC オリジンから内部の ALB の 80 番に届き、backend の 8000 番に送られる</li><li>ほかのタスクは Service Connect の <code>redis</code> で Redis につなぐ。notifier は EventBridge Scheduler が毎日 9 時と 21 時に起動する</li><li>Stripe・SES・ECR・Docker Hub などへの外への通信は、パブリックサブネットの fck-nat を通る。S3 へは無料の Gateway エンドポイントで NAT を通らない</li><li>動画とオーディオは変換前のまま S3 に置き、encoder が後から HLS・MP3 に変える</li><li>各サービスの右の数字はタスクのメモリ。encoder は要るときだけ起動し、ほかの 3 つは常に動く</li><li>有料チャットの期限と値段の変更の通知と、垢バンした人の契約の解約は、常に動かさず、EventBridge Scheduler が 1 日 2 回だけ notifier を起動して終わる</li></ul></figcaption>
   </figure>
 </section>
 

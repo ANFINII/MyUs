@@ -76,7 +76,7 @@ def create_user_channel(user_id: int, input: ChannelDTO, avatar_file: UploadedFi
         is_default=False,
         archived_at=None,
         created_at=datetime.now(timezone.utc),
-        owner=ChannelOwnerData(id=user_id, ulid="", nickname="", avatar=""),
+        owner=ChannelOwnerData(id=user_id, ulid="", nickname="", avatar="", banned_at=None),
     )
 
     ret = repo.bulk_save([data])

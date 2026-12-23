@@ -42,6 +42,7 @@ def convert_data(obj: Chat, hashtags: list[HashtagData]) -> ChatData:
                 ulid=obj.channel.owner.ulid,
                 nickname=obj.channel.owner.nickname,
                 avatar=obj.channel.owner.avatar.name or "",
+                banned_at=obj.channel.owner.banned_at,
             ),
         ),
         category=CategoryData(

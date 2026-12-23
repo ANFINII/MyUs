@@ -18,7 +18,7 @@ from ..media.main.comic.core import get_comics
 from ..media.main.picture.core import get_pictures
 from ..media.main.video.core import get_videos
 from ..user.convert import get_author_map_data
-from ..user.core import get_user_data
+from ..user.core import get_visible_user_data
 from ..user.dto import AuthorDTO
 
 
@@ -101,7 +101,7 @@ def is_followed(follower_id: int, followee_id: int) -> Result[bool, FatalError]:
 
 @Result.shield_exception()
 def increment_userpage_view(ulid: str, ip_address: str) -> Result[None, FindError]:
-    user_ret = get_user_data(ulid=ulid)
+    user_ret = get_visible_user_data(ulid)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
 

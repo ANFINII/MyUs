@@ -13,7 +13,7 @@ from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import NotificationObjectType
 from ._convert import convert_data, get_media_model, marshal_data
-from ..common import get_save_new_ids, page_queryset, sort_ids
+from ..common import filter_ban_visible, get_save_new_ids, page_queryset, sort_ids
 
 
 NOTIFICATION_FIELDS = ["sender_id", "receiver_id", "type_no", "type_name", "object_id", "object_type"]
@@ -92,17 +92,17 @@ class NotificationRepository(NotificationInterface):
         for object_type, obj_ids in groups.items():
             match object_type:
                 case NotificationObjectType.VIDEO:
-                    content_map.update({f"{object_type.value}:{o.id}": o for o in Video.objects.filter(id__in=obj_ids, is_published=True, published_at__lte=Now())})
+                    content_map.update({f"{object_type.value}:{o.id}": o for o in Video.objects.filter(filter_ban_visible("channel__owner"), id__in=obj_ids, is_published=True, published_at__lte=Now())})
                 case NotificationObjectType.AUDIO:
-                    content_map.update({f"{object_type.value}:{o.id}": o for o in Audio.objects.filter(id__in=obj_ids, is_published=True, published_at__lte=Now())})
+                    content_map.update({f"{object_type.value}:{o.id}": o for o in Audio.objects.filter(filter_ban_visible("channel__owner"), id__in=obj_ids, is_published=True, published_at__lte=Now())})
                 case NotificationObjectType.BLOG:
-                    content_map.update({f"{object_type.value}:{o.id}": o for o in Blog.objects.filter(id__in=obj_ids, is_published=True, published_at__lte=Now())})
+                    content_map.update({f"{object_type.value}:{o.id}": o for o in Blog.objects.filter(filter_ban_visible("channel__owner"), id__in=obj_ids, is_published=True, published_at__lte=Now())})
                 case NotificationObjectType.COMIC:
-                    content_map.update({f"{object_type.value}:{o.id}": o for o in Comic.objects.filter(id__in=obj_ids, is_published=True, published_at__lte=Now())})
+                    content_map.update({f"{object_type.value}:{o.id}": o for o in Comic.objects.filter(filter_ban_visible("channel__owner"), id__in=obj_ids, is_published=True, published_at__lte=Now())})
                 case NotificationObjectType.PICTURE:
-                    content_map.update({f"{object_type.value}:{o.id}": o for o in Picture.objects.filter(id__in=obj_ids, is_published=True, published_at__lte=Now())})
+                    content_map.update({f"{object_type.value}:{o.id}": o for o in Picture.objects.filter(filter_ban_visible("channel__owner"), id__in=obj_ids, is_published=True, published_at__lte=Now())})
                 case NotificationObjectType.CHAT:
-                    content_map.update({f"{object_type.value}:{o.id}": o for o in Chat.objects.filter(id__in=obj_ids, is_published=True, published_at__lte=Now())})
+                    content_map.update({f"{object_type.value}:{o.id}": o for o in Chat.objects.filter(filter_ban_visible("channel__owner"), id__in=obj_ids, is_published=True, published_at__lte=Now())})
                 case NotificationObjectType.FOLLOW:
                     content_map.update({f"{object_type.value}:{o.id}": o for o in Follow.objects.filter(id__in=obj_ids)})
                 case NotificationObjectType.COMMENT:
@@ -112,7 +112,7 @@ class NotificationRepository(NotificationInterface):
                 case NotificationObjectType.MESSAGE:
                     content_map.update({f"{object_type.value}:{o.id}": o for o in Message.objects.select_related("chat", "parent").filter(id__in=obj_ids)})
                 case NotificationObjectType.QUIP:
-                    content_map.update({f"{object_type.value}:{o.id}": o for o in Quip.objects.select_related("parent").filter(id__in=obj_ids, deleted_at__isnull=True)})
+                    content_map.update({f"{object_type.value}:{o.id}": o for o in Quip.objects.select_related("parent").filter(filter_ban_visible("author"), id__in=obj_ids, deleted_at__isnull=True)})
                 case NotificationObjectType.PRICE:
                     prices = list(Price.objects.filter(id__in=obj_ids))
                     channel_names = {i.product_id: i.channel.name for i in ProductItem.objects.select_related("channel").filter(product_id__in=[p.product_id for p in prices], channel__isnull=False) if i.channel is not None}

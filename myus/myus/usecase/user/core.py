@@ -1,3 +1,5 @@
+from django.utils import timezone
+from myus.domain.user.ban import is_ban_hidden
 from myus.domain.user.data import UserAllData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.injectors.container import injector
@@ -21,3 +23,16 @@ def get_user_data(user_id: int = 0, ulid: str = "") -> Result[UserAllData | None
 
     objs = objs_ret.ok_value
     return Result.ok(objs[0])
+
+
+@Result.shield_exception()
+def get_visible_user_data(ulid: str) -> Result[UserAllData | None, FatalError]:
+    obj_ret = get_user_data(ulid=ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj is None or is_ban_hidden(obj.user.banned_at, timezone.now()):
+        return Result.ok(None)
+
+    return Result.ok(obj)

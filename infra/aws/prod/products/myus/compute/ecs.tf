@@ -94,7 +94,7 @@ locals {
       cpu     = 256
       memory  = 512
       storage = 21
-      command = ["sh", "-c", "python manage.py notify_chat_expiring --once; python manage.py notify_price_changes --once; python manage.py apply_price_changes --once"]
+      command = ["sh", "-c", "python manage.py notify_chat_expiring --once; python manage.py notify_price_changes --once; python manage.py apply_price_changes --once; python manage.py cancel_banned_contracts --once"]
       ports   = []
     }
   }

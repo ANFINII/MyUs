@@ -11,7 +11,7 @@ from myus.domain.quip.validation import validate
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.like import LikeObjectType
 from ._convert import convert_data, marshal_data, marshal_hashtag_data, marshal_image_data, marshal_note_data
-from ..common import get_save_new_ids, like_count_expression, like_recent_expression, page_queryset, reply_recent_expression, repost_count_expression, repost_recent_expression, sort_ids
+from ..common import filter_ban_visible, get_save_new_ids, like_count_expression, like_recent_expression, page_queryset, reply_recent_expression, repost_count_expression, repost_recent_expression, sort_ids
 
 
 QUIP_IMAGE_FIELDS = ["sequence"]
@@ -37,7 +37,7 @@ class QuipRepository(QuipInterface):
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
-        q_list: list[Q] = []
+        q_list: list[Q] = [filter_ban_visible("author")]
         if filter.id:
             q_list.append(Q(id=filter.id))
         if filter.ulid:
@@ -81,7 +81,7 @@ class QuipRepository(QuipInterface):
 
     @Result.shield_exception()
     def get_trend_hashtags(self, since: datetime, limit: int) -> Result[list[QuipHashtagTrendData], FatalError]:
-        rows = QuipHashtag.objects.filter(quip__deleted_at__isnull=True, quip__created_at__gte=since).values("name").annotate(count=Count("id")).order_by("-count", "name")[:limit]
+        rows = QuipHashtag.objects.filter(filter_ban_visible("quip__author"), quip__deleted_at__isnull=True, quip__created_at__gte=since).values("name").annotate(count=Count("id")).order_by("-count", "name")[:limit]
         return Result.ok([QuipHashtagTrendData(name=r["name"], count=r["count"]) for r in rows])
 
     @Result.shield_exception()

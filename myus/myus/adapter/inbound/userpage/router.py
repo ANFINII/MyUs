@@ -3,7 +3,7 @@ from ninja import Query, Router
 from django.http import HttpRequest
 from myus.usecase.channel.core import get_channel_data, get_user_channels
 from myus.usecase.subscribe.core import get_subscribe_channels
-from myus.usecase.user.core import get_user_data
+from myus.usecase.user.core import get_visible_user_data
 from myus.usecase.userpage.core import get_userpage_advertises, get_userpage_media, increment_userpage_view, is_followed
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError
@@ -33,7 +33,7 @@ class UserpageAPI:
     def get(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
-        user_ret = get_user_data(ulid=ulid)
+        user_ret = get_visible_user_data(ulid)
         if user_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -100,7 +100,7 @@ class UserpageAPI:
     def list_media(request: HttpRequest, ulid: str, input: Query[SearchIn]):
         log.info("request", ulid=ulid, input=input)
 
-        user_ret = get_user_data(ulid=ulid)
+        user_ret = get_visible_user_data(ulid)
         if user_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -140,7 +140,7 @@ class UserpageAPI:
     def list_advertise(request: HttpRequest, ulid: str, input: Query[SearchIn]):
         log.info("request", ulid=ulid, input=input)
 
-        user_ret = get_user_data(ulid=ulid)
+        user_ret = get_visible_user_data(ulid)
         if user_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

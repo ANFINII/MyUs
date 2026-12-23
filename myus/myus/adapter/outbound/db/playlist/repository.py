@@ -7,7 +7,7 @@ from myus.domain.playlist.interface import FilterOption, PageOption, PlaylistInt
 from myus.domain.playlist.validation import validate
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, marshal_data
-from ..common import get_save_new_ids, page_queryset, sort_ids
+from ..common import filter_ban_visible, get_save_new_ids, page_queryset, sort_ids
 
 
 PLAYLIST_FIELDS = ["author_id", "title", "description", "thumbnail", "is_published", "updated_at"]
@@ -19,7 +19,7 @@ class PlaylistRepository(PlaylistInterface):
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
-        q_list: list[Q] = []
+        q_list: list[Q] = [filter_ban_visible("author")]
         if filter.ulid:
             q_list.append(Q(ulid=filter.ulid))
         if filter.author_id:

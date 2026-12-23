@@ -1,18 +1,14 @@
 from dataclasses import replace
 from datetime import UTC, date, datetime
-from typing import assert_never
 from django.conf import settings
 from django.contrib.auth.hashers import check_password, make_password
-from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData
-from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption
 from myus.domain.user.data import UserAllData, UserData, UserProfileData, UserMypageData, UserCustomData, UserNotificationData, UserPlanData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import FatalError, NotFoundError, Result, ValidateError, ValidationError
+from myus.utils.common.result import FatalError, Result, ValidateError, ValidationError
 from myus.utils.constants.auth import LOGIN_FAILURE_LIMIT
 from myus.utils.enum.i18n import Locale
-from myus.utils.enum.payment import CancelError, ProductType
 from myus.utils.enum.user import PlanName, BarColor, AudioBarColor, PlayerColor
 from myus.utils.functions.auth import add_failure, clear_failures, get_failure_count
 from myus.utils.functions.common import create_frontend_url
@@ -21,10 +17,8 @@ from myus.utils.functions.map import country_locale, mail_locale
 from myus.utils.functions.token import access_token, decode_token, is_revoked, password_reset_token, refresh_token, revoke, signup_token
 from myus.utils.functions.transaction import atomic_result
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_password, has_username, has_weak_password
-from .convert import get_active_user_data, is_same_password, create_user_data
+from .convert import cancel_channel_members_data, cancel_user_contracts_data, get_active_user_data, is_same_password, create_user_data
 from .dto import SignupDTO, PasswordChangeDTO, PasswordResetDTO
-from ..payment.membership.convert import cancel_memberships_data
-from ..payment.subscription.core import cancel_subscription
 
 
 @Result.shield_exception()
@@ -488,46 +482,13 @@ def withdraw_user(user_id: int, password: str) -> Result[str, FatalError]:
     if not check_password(password, user_data.user.password):
         return Result.ok("error.passwordWrong")
 
-    cancel_ret = cancel_subscription(user_id, is_notified=False)
-    if cancel_ret.is_err:
-        match cancel_ret.err_value:
-            case NotFoundError():
-                log.info("no active subscription", user_id=user_id)
-            case FatalError():
-                return Result.err(cancel_ret.err_value)
-            case _:
-                assert_never(cancel_ret.err_value)
-    else:
-        cancellation = cancel_ret.ok_value
-        match cancellation:
-            case CancelSuccessData() | CancelFailedData(error=CancelError.NOT_FOUND):
-                log.info("subscription canceled", user_id=user_id)
-            case CancelFailedData(error=error, message=message):
-                log.error("subscription cancel failed", user_id=user_id, error=error.value, message=message)
-                return Result.ok("error.cancelFailed")
-            case _:
-                assert_never(cancellation)
+    contracts_ret = cancel_user_contracts_data(user_id)
+    if contracts_ret.is_err:
+        return Result.err(contracts_ret.err_value)
 
-    memberships_ret = cancel_memberships_data(user_id, SubscriptionFilterOption(customer_user_id=user_id, product_type=ProductType.MEMBERSHIP))
-    if memberships_ret.is_err:
-        match memberships_ret.err_value:
-            case NotFoundError():
-                log.info("no membership customer", user_id=user_id)
-            case FatalError():
-                return Result.err(memberships_ret.err_value)
-            case _:
-                assert_never(memberships_ret.err_value)
-    else:
-        membership_cancellations = memberships_ret.ok_value
-        for membership_cancellation in membership_cancellations:
-            match membership_cancellation:
-                case CancelSuccessData() | CancelFailedData(error=CancelError.NOT_FOUND):
-                    log.info("membership canceled", user_id=user_id)
-                case CancelFailedData(error=error, message=message):
-                    log.error("membership cancel failed", user_id=user_id, error=error.value, message=message)
-                    return Result.ok("error.cancelFailed")
-                case _:
-                    assert_never(membership_cancellation)
+    message = contracts_ret.ok_value
+    if len(message) > 0:
+        return Result.ok(message)
 
     new_user = replace(user_data.user, is_active=False)
     new_data = replace(user_data, user=new_user)
@@ -542,3 +503,28 @@ def withdraw_user(user_id: int, password: str) -> Result[str, FatalError]:
         log.error("withdraw notice not sent", user_id=user_id)
 
     return Result.ok("")
+
+
+@Result.shield_exception()
+def cancel_banned_contracts() -> Result[int, FatalError]:
+    repo = injector.get(UserInterface)
+    ids_ret = repo.get_ids(FilterOption(is_banned=True), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    user_ids = ids_ret.ok_value
+    canceled_count = 0
+    for user_id in user_ids:
+        contracts_ret = cancel_user_contracts_data(user_id)
+        if contracts_ret.is_err:
+            log.error("banned contracts not canceled", user_id=user_id, error=contracts_ret.err_value.message)
+
+        members_ret = cancel_channel_members_data(user_id)
+        if members_ret.is_err:
+            log.error("banned members not canceled", user_id=user_id, error=members_ret.err_value.message)
+            continue
+
+        member_count = members_ret.ok_value
+        canceled_count += member_count
+
+    return Result.ok(canceled_count)

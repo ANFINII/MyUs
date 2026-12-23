@@ -1,10 +1,12 @@
 from datetime import datetime
 from typing import Protocol
 from django.db import transaction
-from django.db.models import Count, IntegerField, Model, OuterRef, Subquery, Value
+from django.db.models import Count, IntegerField, Model, OuterRef, Q, Subquery, Value
 from django.db.models.functions import Coalesce
 from django.db.models.query import QuerySet
+from django.utils import timezone
 from myus.db.models.interaction import Like, Quip, QuipRepost
+from myus.domain.user.ban import ban_hidden_since
 from myus.utils.enum.like import LikeObjectType
 
 
@@ -25,6 +27,10 @@ def page_queryset[T: Model](qs: QuerySet[T], page: PageOption) -> QuerySet[T]:
     if page.limit == 0:
         return qs[page.offset:]
     return qs[page.offset:page.offset + page.limit]
+
+
+def filter_ban_visible(user_field: str) -> Q:
+    return Q(**{f"{user_field}__banned_at__isnull": True}) | Q(**{f"{user_field}__banned_at__gt": ban_hidden_since(timezone.now())})
 
 
 def get_save_new_ids[T: Model](models: list[T], update_fields: list[str]) -> list[int]:

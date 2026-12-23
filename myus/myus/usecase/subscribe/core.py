@@ -1,6 +1,8 @@
+from django.utils import timezone
 from myus.domain.channel.data import ChannelData
 from myus.domain.channel.interface import ChannelInterface
 from myus.domain.subscribe.interface import FilterOption, PageOption, SortOption, SubscribeInterface
+from myus.domain.user.ban import is_ban_hidden
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, NotFoundError, Result, ValidationError
 from myus.utils.functions.transaction import atomic_result
@@ -32,7 +34,7 @@ def get_subscribe_channels(user_id: int) -> Result[list[ChannelData], FatalError
         return Result.err(channels_ret.err_value)
 
     channels = channels_ret.ok_value
-    return Result.ok([c for c in channels if c.archived_at is None])
+    return Result.ok([c for c in channels if c.archived_at is None and not is_ban_hidden(c.owner.banned_at, timezone.now())])
 
 
 @Result.shield_exception()
