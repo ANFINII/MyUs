@@ -9,7 +9,7 @@ export default {
     'color-no-hex': true,
     'color-named': 'never',
     'declaration-no-important': true,
-    'length-zero-no-unit': true,
+    'length-zero-no-unit': [true, { ignore: ['custom-properties'] }],
     'selector-class-pattern': ['^([a-z][a-z0-9]*(_[a-z0-9]+)*|is-editor-empty)$', { message: 'クラス名は snake_case にする' }],
     'function-url-scheme-disallowed-list': [['data'], { message: 'url("data:...") は使わない。SVG はコンポーネントに置く' }],
     'declaration-property-value-disallowed-list': { cursor: ['not-allowed'], 'text-decoration': ['underline'], padding: [THREE_VALUES], margin: [THREE_VALUES], inset: [THREE_VALUES] },

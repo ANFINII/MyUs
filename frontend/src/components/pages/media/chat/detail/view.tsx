@@ -392,7 +392,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                 <div className={style.main_body}>
                   <MemberGate media={media} className={style.member_area}>
                     {!isMemberLocked(media) && isLocked && product ? (
-                      <div className={style.paywall_area}>
+                      <div className={style.paywall_area} data-chat-scroll>
                         <Paywall
                           kind="chat"
                           title={t('media.chat.paywallTitle')}

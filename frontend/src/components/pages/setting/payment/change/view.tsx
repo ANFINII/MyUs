@@ -57,9 +57,9 @@ export default function PaymentChange(props: Props): React.JSX.Element {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
-    setActiveName('')
     handleToast(t('setting.payment.changed'), false)
     await queryClient.invalidateQueries({ queryKey: queryKeys.settingMypage })
+    router.push('/setting/payment')
   }
 
   const handleCancelSubmit = async () => {

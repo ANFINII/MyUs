@@ -49,7 +49,7 @@ export default function SectionThread(props: Props): React.JSX.Element {
         <h2>{t('message.thread')}</h2>
         <ButtonClose size="l" className={style.thread_close} onClick={onClose} />
       </div>
-      <div className={style.thread_area}>
+      <div className={style.thread_area} data-chat-scroll>
         {selectedMessage && (
           <>
             <MessageItem message={selectedMessage} mentionUsers={mentionUsers} isTop isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} onPollCreate={onPollCreate} />

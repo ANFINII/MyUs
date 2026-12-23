@@ -130,5 +130,10 @@
   .mini_player {
     bottom: 56px;
     left: 0;
+    transition: transform 0.1s;
+  }
+
+  :global([data-hide-sidebar]) .mini_player {
+    transform: translateY(calc(100% + 56px));
   }
 }
