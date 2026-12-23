@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 
 
-BAN_VISIBLE_DAYS = 31
+BAN_VISIBLE_DAYS = 30
 
 
 def ban_hidden_since(now: datetime) -> datetime:
