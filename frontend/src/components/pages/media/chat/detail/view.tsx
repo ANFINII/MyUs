@@ -309,7 +309,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     e.preventDefault()
     if (loading || isEmptyHtml(message)) return
     handleLoading(true)
-    const request: MessageCreateIn = { chatUlid: detail.ulid, parentUlid: '', text: normalizeAiBlocks(message, t('message.ai.postedLabel')) }
+    const request: MessageCreateIn = { chatUlid: detail.ulid, parentUlid: '', text: normalizeAiBlocks(message, t('message.ai.postedLabel')), poll: undefined }
     const ret = await postMessage(request)
     handleLoading(false)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
@@ -357,7 +357,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     e.preventDefault()
     if (loading || !selectedMessage || isEmptyHtml(reply)) return
     handleLoading(true)
-    const request: MessageCreateIn = { chatUlid: detail.ulid, parentUlid: selectedMessage.ulid, text: normalizeAiBlocks(reply, t('message.ai.postedLabel')) }
+    const request: MessageCreateIn = { chatUlid: detail.ulid, parentUlid: selectedMessage.ulid, text: normalizeAiBlocks(reply, t('message.ai.postedLabel')), poll: undefined }
     const ret = await postMessage(request)
     handleLoading(false)
     if (ret.isErr()) return handleToast(FetchError.Post, true)

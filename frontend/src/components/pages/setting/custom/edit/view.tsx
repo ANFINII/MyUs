@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from 'lib/query/keys'
 import { putSettingCustom } from 'api/internal/user/setting'
-import { UserCustomOut } from 'api/schema/user/setting'
+import { UserCustomIn, UserCustomOut } from 'api/schema/user/setting'
 import { AiProvider, AudioBarColor, BarColor, FetchError, PlayerColor } from 'utils/constants/enum'
 import { audioBarColorMap, barColorMap, playerColorMap } from 'utils/constants/map'
 import { hasPlanFeature } from 'utils/functions/user'
@@ -55,7 +55,8 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
 
   const handleSubmit = async () => {
     handleLoading(true)
-    const ret = await putSettingCustom(values)
+    const request: UserCustomIn = { ...values, aiProvider: values.aiProvider }
+    const ret = await putSettingCustom(request)
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(FetchError.Put, true)
