@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useRouter } from 'components/hooks/useRouter'
 
-const MIN_RANGE = 240
+const MIN_RANGE = 120
 
 export function useScrollDirection(): void {
   const router = useRouter()

@@ -43,7 +43,7 @@ export default function Guide(): React.JSX.Element {
   const headings = NAV_KEYS.map((key) => ({ id: key, level: 1, text: t(`menu.guide.${key}.nav`) }))
 
   return (
-    <Main metaTitle={t('menu.guide.title')} size="l" isFooter>
+    <Main metaTitle={t('menu.guide.title')} size="l">
       <header className={style.hero} data-origin="My Idea Know Us">
         <div>
           <div className={style.eyebrow}>{t('menu.guide.eyebrow')}</div>
