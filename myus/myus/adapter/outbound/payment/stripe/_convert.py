@@ -111,7 +111,7 @@ def convert_payment_params(input: CheckoutData) -> SessionCreateParams:
                     sub_data["application_fee_percent"] = pct
             return SessionCreateParams(subscription_data=sub_data)
         case PaymentType.ONE_TIME:
-            pi_data = SessionCreateParamsPaymentIntentData(metadata=metadata)
+            pi_data = SessionCreateParamsPaymentIntentData(capture_method="automatic", metadata=metadata)
             if is_marketplace:
                 pi_data["transfer_data"] = SessionCreateParamsPaymentIntentDataTransferData(destination=input.marketplace.seller_id)
                 if input.marketplace.application_fee.amount > 0:

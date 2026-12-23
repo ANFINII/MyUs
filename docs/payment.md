@@ -289,6 +289,7 @@ flowchart TB
 
 ## 投稿者への支払
 destination charge なので、全額がいったん MyUs に入る。
+- 単発の決済は `capture_method` を `automatic` にする。Stripe の初めの設定 `automatic_async` では、手数料と送金の記録が支払の数秒あとにでき、`checkout.session.completed` を受けたときに取れない
 - 決済のときに、値段から利用料を引いた額が投稿者の口座に送られる。送金は MyUs の残高の取引として `Transfer` −で記録する。決済手数料は MyUs が払う
 - 返金は画面に作らず、運営者が Stripe のダッシュボードで「送金を取り消す」と「利用料を返す」を選んで行う。送金の取り消しは `TransferReversal` ＋で記録し、その取引の購入を消すので、買った人は有料部分を読めなくなる
 - 全体広告のキャンセルだけは、広告主が画面から返金を頼める。[myus.md](myus.md) の「Advertise」
