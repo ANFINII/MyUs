@@ -304,6 +304,30 @@ destination charge なので、全額がいったん MyUs に入る。
 - 失敗が30回に達したら反映を諦めて `log.error` を出す。10秒ごとなので約5分。原因を直したら `requeue_payment_events` で戻す
 - 顧客・取引・明細・イベントは消せない。外部キーは `on_delete=PROTECT` にする
 
+## Stripe のダッシュボードの設定
+テスト環境と本番は設定が別なので、それぞれで行う。
+
+- webhook：送り先と、次の 8 つのイベントを選んで作る。連結アカウントのイベントは選ばない
+  - 本番の送り先は `https://api.myus.media/api/payment/webhook`
+  - `checkout.session.completed`
+  - `invoice.paid`
+  - `invoice.payment_failed`
+  - `customer.subscription.created`
+  - `customer.subscription.updated`
+  - `customer.subscription.deleted`
+  - `charge.refunded`
+  - `payout.paid`
+- webhook の署名の鍵 `whsec_...` を `STRIPE_WEBHOOK_SECRET` に入れる
+- Connect：有効にし、プラットフォームの申請を済ませる。投稿者の口座の登録と送金に使う
+- カスタマーポータル：設定を保存する。保存するまで、支払方法の変更の画面を開けない
+- Price は手で作らない。最初の決済のときに `get_price_external_id_data` が作る
+
+手元では webhook を作らず、Stripe CLI で流す。
+
+```bash
+stripe listen --forward-to 127.0.0.1:8000/api/payment/webhook
+```
+
 ## 管理コマンド
 - `uv run python manage.py process_payment_events`：未反映のイベントを古い順に反映する worker。10秒ごとに繰り返し、`--once` で1回だけ。docker-compose の `myus_worker` で動かす。行をロックしていないので、同時に2つ動かさない
 - `uv run python manage.py requeue_payment_events`：反映を諦めたイベントの失敗回数を 0 に戻し、worker がもう一度反映するようにする
