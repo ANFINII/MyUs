@@ -32,7 +32,7 @@ export default function SectionMain(props: Props): React.JSX.Element {
   const { t } = useTranslation()
 
   return (
-    <div ref={messageAreaRef} className={style.chat_section_main}>
+    <div ref={messageAreaRef} className={style.chat_section_main} data-chat-scroll>
       {messages.map((msg, index) => (
         <div key={msg.ulid}>
           <DateDivider createdAt={msg.createdAt} prevCreatedAt={index > 0 ? messages[index - 1]?.createdAt : undefined} />
