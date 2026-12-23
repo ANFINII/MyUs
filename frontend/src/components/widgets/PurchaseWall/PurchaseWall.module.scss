@@ -1,0 +1,140 @@
+.wall {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  border: 1px solid rgb(230, 230, 230);
+  border-radius: 12px;
+  background: rgb(255, 255, 255);
+  overflow: hidden;
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 24px 32px;
+  }
+
+  .channel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: rgb(80, 80, 80);
+  }
+
+  .title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .label {
+    margin: 0;
+    font-size: 14px;
+    color: rgb(80, 80, 80);
+  }
+
+  .band {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px 32px;
+    color: rgb(50, 50, 50);
+    border-top: 1px solid rgb(230, 230, 230);
+    background: rgb(245, 245, 245);
+  }
+
+  .closed {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .price {
+    margin: 0;
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .unit {
+    margin-left: 4px;
+    font-size: 14px;
+    font-weight: normal;
+  }
+
+  .tax {
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: normal;
+  }
+
+  .texts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .note {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .notice {
+    margin: 0;
+    font-size: 12px;
+    color: rgb(70, 70, 70);
+  }
+
+  .terms {
+    padding-top: 8px;
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 18px;
+    border-top: 1px solid rgb(220, 220, 220);
+
+    a {
+      color: rgb(20, 80, 180);
+    }
+  }
+
+  &.compact {
+    .head {
+      padding: 16px;
+    }
+
+    .title {
+      font-size: 15px;
+    }
+
+    .band {
+      gap: 12px;
+      padding: 16px;
+    }
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .wall {
+    .head,
+    .band {
+      padding: 16px;
+    }
+
+    .price {
+      font-size: 24px;
+    }
+  }
+}

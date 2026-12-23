@@ -64,7 +64,7 @@ export const flacHires = async (file: File): Promise<HiresOut | undefined> => {
   return { sampleRate, bitDepth }
 }
 
-export const hiresLabel = (hires: HiresOut): string => `${hires.bitDepth}bit / ${hires.sampleRate / 1000}kHz`
+export const hiresLabel = (hires: HiresOut): string => `${hires.bitDepth}bit / ${hires.sampleRate / 1000}kHz FLAC`
 
 export const hiresError = (hires: HiresOut | undefined, price: number): string => {
   if (!hires || hires.bitDepth !== HIRES_BIT_DEPTH) return 'error.hiresInvalid'

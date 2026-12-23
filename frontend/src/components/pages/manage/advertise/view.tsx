@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { queryKeys } from 'lib/query/keys'
 import { deleteAdvertises } from 'api/internal/advertise'
-import { postPaymentAdCheckout } from 'api/internal/payment'
 import { AdvertiseOut, AdvertiseListOut } from 'api/schema/advertise'
 import { AdStatus, AdType } from 'utils/constants/enum'
 import { isAdRunning } from 'utils/functions/advertise'
@@ -9,7 +8,6 @@ import { dateLocal, toDate } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { usePagination } from 'components/hooks/usePagination'
-import { usePayment } from 'components/hooks/usePayment'
 import { useRouter } from 'components/hooks/useRouter'
 import { useSelectDelete } from 'components/hooks/useSelectDelete'
 import Main from 'components/layout/Main'
@@ -35,16 +33,15 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const { formatDatetime } = useDatetime()
-  const { loading, handlePayment } = usePayment()
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageAdvertiseAll, (ulids) => deleteAdvertises({ ulids }))
 
   const handleCreate = () => router.push('/manage/advertise/create')
-  const handlePay = (advertise: AdvertiseOut) => handlePayment((locale) => postPaymentAdCheckout({ advertiseUlid: advertise.ulid, locale }))
+  const handleApply = (advertise: AdvertiseOut) => router.push(`/manage/advertise/${advertise.ulid}`)
 
   const statusCell = (advertise: AdvertiseOut): React.ReactNode => {
     if (advertise.status === AdStatus.Pending) {
-      return <Button name={t('manage.advertise.payShort')} color="purple" size="s" loading={loading} onClick={() => handlePay(advertise)} />
+      return <Button name={t('action.apply')} color="purple" size="s" onClick={() => handleApply(advertise)} />
     }
     if (advertise.status === AdStatus.Canceled) return t('manage.advertise.statusCanceled')
     return isAdRunning(advertise) ? t('manage.advertise.statusActive') : t('manage.advertise.statusEnded')

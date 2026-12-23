@@ -133,7 +133,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      {isPending && <Button name={t('manage.advertise.payShort')} color="purple" size="s" loading={loading} onClick={handlePay} />}
+      {isPending && <Button name={t('action.apply')} color="purple" size="s" loading={loading} onClick={handlePay} />}
       {refund && <Button name={t('manage.advertise.cancel')} color="red" size="s" loading={loading} onClick={handleModal} />}
       <Button name={t('action.save')} color="green" size="s" loading={loading} onClick={handleForm} />
       <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
@@ -159,7 +159,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
                 format={estimateFormat}
                 totalLabel={isPending ? t('manage.advertise.total') : t('manage.advertise.paid')}
                 total={estimate}
-                notes={isPending ? [t('manage.advertise.pendingNote')] : [t('error.adFormatExceeded'), t('error.adRegionsExceeded'), t('manage.advertise.cancelNote')]}
+                notes={isPending ? [t('manage.advertise.pendingNote'), t('manage.advertise.onceNote'), t('manage.advertise.cancelNote')] : [t('error.adFormatExceeded'), t('error.adRegionsExceeded'), t('manage.advertise.cancelNote')]}
               />
             </>
           ) : (

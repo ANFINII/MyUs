@@ -59,6 +59,12 @@
     font-weight: 700;
   }
 
+  .tax {
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: normal;
+  }
+
   .notes {
     display: flex;
     flex-direction: column;
@@ -68,5 +74,10 @@
     font-size: 12px;
     list-style: none;
     color: rgb(120, 120, 120);
+  }
+
+  .terms {
+    align-self: flex-start;
+    font-size: 12px;
   }
 }
