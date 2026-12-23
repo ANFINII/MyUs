@@ -10,6 +10,7 @@ export function useScrollDirection(): void {
   useEffect(() => {
     let last = 0
     let lastRange = 0
+    let lastHeight = 0
     let lastTarget: HTMLElement | null = null
     delete document.documentElement.dataset.hideSidebar
 
@@ -19,11 +20,13 @@ export function useScrollDirection(): void {
       if (!isMain && !('chatScroll' in e.target.dataset)) return
       const range = e.target.scrollHeight - e.target.clientHeight
       const top = Math.min(e.target.scrollTop, range)
-      const isSame = e.target === lastTarget && range === lastRange
+      const isEnd = range < lastRange && top >= range - 1
+      const isSame = e.target === lastTarget && e.target.scrollHeight === lastHeight && !isEnd
       if (range <= MIN_RANGE || top <= 0 || (isSame && top < last)) delete document.documentElement.dataset.hideSidebar
       else if (isSame && top > last && range > (isMain ? MIN_RANGE : MIN_RANGE_CHAT)) document.documentElement.dataset.hideSidebar = ''
       last = top
       lastRange = range
+      lastHeight = e.target.scrollHeight
       lastTarget = e.target
     }
 
