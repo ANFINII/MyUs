@@ -15,7 +15,6 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Badge from 'components/parts/Badge'
 import ButtonCircle from 'components/parts/Button/Circle'
-import ButtonLink from 'components/parts/Button/Link'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import IconDownload from 'components/parts/Icon/Download'
@@ -90,15 +89,6 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
 
   const typeColumn = <T extends Media>(): Column<T> => ({ key: 'type', header: t('manage.table.type'), className: table.normal, cell: (p) => p.mediaType })
 
-  const detailColumn = <T extends Media>(): Column<T> => ({
-    key: 'detail',
-    header: t('manage.table.detail'),
-    align: 'center',
-    className: table.narrow,
-    cellClass: table.detail,
-    cell: (p) => <ButtonLink href={`/media/${mediaPathMap[p.mediaType]}/${p.ulid}`} background="row_gray" />,
-  })
-
   const purchaseColumns: Column<PaymentPurchaseOut>[] = [
     ...mediaColumns<PaymentPurchaseOut>(),
     {
@@ -126,12 +116,11 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       cellClass: table.detail,
       cell: (p) =>
         p.mediaType === MediaType.Audio || p.mediaType === MediaType.Picture ? (
-          <ButtonCircle title={t('action.download')} icon={<IconDownload size="20" />} background="row_gray" className={style.download} onClick={() => handleDownload(p)} />
+          <ButtonCircle title={t('action.download')} icon={<IconDownload size="16" />} background="row_gray" className={style.download} onClick={() => handleDownload(p)} />
         ) : (
           '-'
         ),
     },
-    detailColumn<PaymentPurchaseOut>(),
     {
       key: 'expiresAt',
       header: t('manage.table.deadline'),
@@ -203,7 +192,6 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       cellClass: table.number,
       cell: (p) => formatPrice(p.earning, p.currency, i18n.language),
     },
-    detailColumn<SaleWorkItem>(),
     {
       key: 'createdAt',
       header: t('manage.table.lastSoldAt'),
@@ -236,14 +224,6 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       header: t('manage.table.status'),
       className: table.narrow,
       cell: (p) => <Badge label={p.isCanceled ? t('manage.membership.canceled') : t('manage.membership.active')} color={p.isCanceled ? 'gray' : 'green'} />,
-    },
-    {
-      key: 'detail',
-      header: t('manage.table.detail'),
-      align: 'center',
-      className: table.narrow,
-      cellClass: table.detail,
-      cell: (p) => <ButtonLink href={`/userpage/${p.channel.owner.ulid}?channel=${p.channel.ulid}`} background="row_gray" />,
     },
     {
       key: 'periodEndsAt',

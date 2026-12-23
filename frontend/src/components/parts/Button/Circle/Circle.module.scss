@@ -14,4 +14,12 @@
   cursor: pointer;
 
   @include button.icon_colors;
+
+  &.row_gray {
+    border-radius: 4px;
+
+    &:hover {
+      color: rgb(40, 130, 250);
+    }
+  }
 }
