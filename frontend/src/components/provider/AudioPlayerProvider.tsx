@@ -53,6 +53,7 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
   const play = (items: AudioOut[], i: number, ulid = '') => {
     const first = items[i]
     if (!first || first.audio === '') return
+    delete document.documentElement.dataset.hideSidebar
     setPlaylistUlid(ulid)
     const playable = items.filter((item) => item.audio !== '')
     setOriginal(playable)
@@ -68,6 +69,7 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
   const playShuffle = (items: AudioOut[], ulid = '') => {
     const playable = items.filter((item) => item.audio !== '')
     if (playable.length === 0) return
+    delete document.documentElement.dataset.hideSidebar
     setPlaylistUlid(ulid)
     setIsShuffle(true)
     setOriginal(playable)
