@@ -26,7 +26,7 @@ export const getSettingCustom = async (): Promise<ApiOut<UserCustomOut>> => {
 }
 
 export const putSettingCustom = async (request: UserCustomIn): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').put(apiSettingCustom, camelSnake(request)))
+  return await apiOut(apiClient('json').put(apiSettingCustom, camelSnake({ ...request, aiProvider: request.aiProvider ?? null })))
 }
 
 export const putSettingCustomAi = async (request: UserCustomAiIn): Promise<ApiOut<void>> => {
