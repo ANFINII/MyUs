@@ -25,7 +25,7 @@ class Plan:
 
 PLANS = [
     Plan(
-        name=PlanName.FREE,
+        name=PlanName.FREE.value,
         max_ad=0,
         max_video_size=5 * GB,
         is_series=False,
@@ -41,7 +41,7 @@ PLANS = [
         max_playlist=3,
     ),
     Plan(
-        name=PlanName.BASIC,
+        name=PlanName.BASIC.value,
         max_ad=1,
         max_video_size=10 * GB,
         is_series=True,
@@ -57,7 +57,7 @@ PLANS = [
         max_playlist=None,
     ),
     Plan(
-        name=PlanName.STANDARD,
+        name=PlanName.STANDARD.value,
         max_ad=2,
         max_video_size=20 * GB,
         is_series=True,
@@ -73,7 +73,7 @@ PLANS = [
         max_playlist=None,
     ),
     Plan(
-        name=PlanName.PREMIUM,
+        name=PlanName.PREMIUM.value,
         max_ad=3,
         max_video_size=30 * GB,
         is_series=True,
@@ -89,7 +89,7 @@ PLANS = [
         max_playlist=None,
     ),
     Plan(
-        name=PlanName.ULTIMATE,
+        name=PlanName.ULTIMATE.value,
         max_ad=4,
         max_video_size=30 * GB,
         is_series=True,
