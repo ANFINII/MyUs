@@ -3,7 +3,7 @@ import Main from 'components/layout/Main'
 import style from '../Menu.module.scss'
 
 const sellerItems = ['seller', 'representative', 'address', 'phone'] as const
-const items = ['email', 'price', 'extraFee', 'payment', 'paymentTiming', 'delivery', 'cancel', 'environment'] as const
+const items = ['email', 'price', 'extraFee', 'payment', 'paymentTiming', 'saleEnd', 'delivery', 'cancel', 'environment'] as const
 
 export default function Commerce(): React.JSX.Element {
   const { t } = useTranslation()
