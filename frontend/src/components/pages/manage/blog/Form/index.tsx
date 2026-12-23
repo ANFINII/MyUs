@@ -90,12 +90,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleStop = () => setSaleStatus(saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped)
   const handlePaidText = (html: string) => setValues({ ...values, paidText: normalizeRichtext(html) })
-
-  const handleSale = () => {
-    if (isSale) setValues({ ...values, paidText: '', price: 0 })
-    setSaleStatus(isSale ? SaleStatus.Free : SaleStatus.OnSale)
-    setIsSale(!isSale)
-  }
+  const handleSale = () => setIsSale(!isSale)
 
   const handleCreate = async (request: BlogCreateIn) => {
     const ret = await postBlog(request)
@@ -118,7 +113,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
   }
 
   const handleForm = async () => {
-    const { channelUlid, ...request } = values
+    const { channelUlid, ...request } = isSale ? values : { ...values, paidText: '', price: 0 }
     const { categoryUlid, title, content, richtext, thumbnail } = request
     if (!validate({ channelUlid, categoryUlid, title, content, richtext, ...(!isEdit && { thumbnail }) })) return
     const paidError = isSale ? paidTextError(values.paidText, values.price) : ''
@@ -128,9 +123,9 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
     }
     handleLoading(true)
     if (data) {
-      await handleUpdate(data.ulid, { ...request, saleStatus })
+      await handleUpdate(data.ulid, { ...request, saleStatus: isSale ? saleStatus : SaleStatus.Free })
     } else {
-      await handleCreate(values)
+      await handleCreate({ ...request, channelUlid })
     }
     handleLoading(false)
   }
