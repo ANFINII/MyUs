@@ -25,6 +25,7 @@ class AdvertiseData:
     view_count: int
     is_published: bool
     ends_on: date | None
+    deleted_at: datetime | None
     created_at: datetime
     updated_at: datetime
     regions: list[Region]

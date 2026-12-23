@@ -6,7 +6,7 @@ from myus.utils.enum.advertise import AdLogSource, AdLogType
 @dataclass(frozen=True, slots=True)
 class AdvertiseLogData:
     id: int
-    advertise_id: int | None
+    advertise_id: int
     analytics_id: int
     user_id: int | None
     type: AdLogType

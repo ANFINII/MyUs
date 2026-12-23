@@ -114,6 +114,7 @@ def create_advertise(user_id: int, input: AdvertiseCreateDTO, image: UploadedFil
         view_count=0,
         is_published=input.is_published,
         ends_on=None if is_all else input.ends_on,
+        deleted_at=None,
         created_at=datetime.min,
         updated_at=datetime.min,
         regions=input.regions if is_all else [],
@@ -383,9 +384,15 @@ def delete_advertises(user_id: int, ulids: list[str]) -> Result[None, FindError]
         log.warning("not found", ulids=ulids, user_id=user_id)
         return Result.err(NotFoundError("error.deleteFailed"))
 
-    delete_ret = repo.bulk_delete(ids)
-    if delete_ret.is_err:
-        return Result.err(delete_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    deleted_at = timezone.now()
+    save_ret = repo.bulk_save([replace(o, deleted_at=deleted_at) for o in objs])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
 
     return Result.ok(None)
 

@@ -43,7 +43,7 @@ class ViewLog(models.Model):
 class AdvertiseLog(models.Model):
     """AdvertiseLog"""
     id         = models.BigAutoField(primary_key=True)
-    advertise  = models.ForeignKey(Advertise, on_delete=models.SET_NULL, blank=True, null=True)
+    advertise  = models.ForeignKey(Advertise, on_delete=models.PROTECT)
     analytics  = models.ForeignKey(Analytics, on_delete=models.CASCADE)
     user       = models.ForeignKey(User, on_delete=models.SET_NULL, blank=True, null=True)
     type       = models.CharField(max_length=10, choices=AD_LOG_TYPE_CHOICES)

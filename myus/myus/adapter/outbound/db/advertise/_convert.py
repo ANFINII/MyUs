@@ -26,6 +26,7 @@ def convert_data(obj: Advertise) -> AdvertiseData:
         view_count=obj.view_count,
         is_published=obj.is_published,
         ends_on=obj.ends_on,
+        deleted_at=obj.deleted_at,
         created_at=obj.created_at,
         updated_at=obj.updated_at,
         regions=[Region(r) for r in obj.regions],
@@ -54,4 +55,5 @@ def marshal_data(data: AdvertiseData) -> Advertise:
         is_published=data.is_published,
         regions=[r.value for r in data.regions],
         ends_on=data.ends_on,
+        deleted_at=data.deleted_at,
     )
