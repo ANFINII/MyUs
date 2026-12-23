@@ -47,7 +47,7 @@ class FakePayment(PaymentInterface):
     def change_plan(self, external_id: str, product_code: str, price_external_id: str) -> Result[PlanChangeResult, FatalError]:
         raise NotImplementedError
 
-    def change_price(self, external_id: str, price_external_id: str, idempotency_key: str) -> Result[PlanChangeResult, FatalError]:
+    def change_price(self, external_id: str, price_external_id: str, price: MoneyData, fee_rate: int, idempotency_key: str) -> Result[PlanChangeResult, FatalError]:
         subscription = replace(self.subscriptions[external_id], price_external_id=price_external_id)
         self.subscriptions[external_id] = subscription
         self.idempotency_keys.append(idempotency_key)

@@ -4,6 +4,7 @@ from typing import assert_never
 from myus.domain.channel.interface import ChannelInterface
 from myus.domain.es.interface import EventStoreInterface
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
+from myus.domain.payment.data import MoneyData
 from myus.domain.payment.event.data import ProviderSubscriptionData
 from myus.domain.payment.plan import PLAN_MAP, Plan, get_plan
 from myus.domain.payment.price_notice.data import PriceNoticeData
@@ -31,7 +32,7 @@ from myus.utils.functions.mail import send_template_mail
 from myus.utils.functions.map import country_locale, mail_locale
 from myus.utils.functions.payment import price_text
 from myus.utils.functions.transaction import atomic_result
-from ..common import get_payment_repository, save_payment_customer_data
+from ..common import PLATFORM_FEE_RATE, get_payment_repository, save_payment_customer_data
 from ...es.convert import handle_command, get_progress_data, save_progress_data, save_projection_data
 from ...notification.convert import create_notification_data
 from ...product.convert import find_price, get_price_data, get_price_external_id_data, get_price_product_data, get_subscription_price_data
@@ -658,7 +659,7 @@ def apply_price_change_data(subscription: SubscriptionData) -> Result[bool, Fata
         return Result.ok(False)
 
     payment_repo = get_payment_repository(provider)
-    change_ret = payment_repo.change_price(subscription.external_id, price_external_id, f"price_change_{subscription.external_id}_{product.price.ulid}")
+    change_ret = payment_repo.change_price(subscription.external_id, price_external_id, MoneyData(amount=product.price.amount, currency=product.price.currency), PLATFORM_FEE_RATE, f"price_change_{subscription.external_id}_{product.price.ulid}")
     if change_ret.is_err:
         return Result.err(change_ret.err_value)
 

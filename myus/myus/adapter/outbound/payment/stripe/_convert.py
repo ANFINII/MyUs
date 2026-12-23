@@ -58,6 +58,14 @@ def stripe_mode(payment_type: PaymentType) -> str:
             assert_never(payment_type)
 
 
+def transfer_amount(price: MoneyData, fee_rate: int) -> int:
+    return price.amount * (100 - fee_rate) // 100
+
+
+def transfer_percent(price: MoneyData, fee_rate: int) -> float:
+    return round(transfer_amount(price, fee_rate) * 100 / price.amount, 2)
+
+
 def stripe_product_id(product_ulid: str) -> str:
     return f"prod_{product_ulid}"
 
@@ -99,12 +107,12 @@ def convert_payment_params(input: CheckoutData) -> SessionCreateParams:
         case PaymentType.SUBSCRIPTION:
             sub_data = SessionCreateParamsSubscriptionData(metadata=metadata)
             if is_marketplace:
-                sub_data["transfer_data"] = SessionCreateParamsSubscriptionDataTransferData(destination=input.marketplace.seller_id, amount_percent=100 - input.marketplace.fee_rate)
+                sub_data["transfer_data"] = SessionCreateParamsSubscriptionDataTransferData(destination=input.marketplace.seller_id, amount_percent=transfer_percent(input.price, input.marketplace.fee_rate))
             return SessionCreateParams(subscription_data=sub_data)
         case PaymentType.ONE_TIME:
             pi_data = SessionCreateParamsPaymentIntentData(capture_method="automatic", metadata=metadata)
             if is_marketplace:
-                amount = input.price.amount - input.price.amount * input.marketplace.fee_rate // 100
+                amount = transfer_amount(input.price, input.marketplace.fee_rate)
                 pi_data["transfer_data"] = SessionCreateParamsPaymentIntentDataTransferData(destination=input.marketplace.seller_id, amount=amount)
             return SessionCreateParams(payment_intent_data=pi_data, customer_creation="always")
         case _:

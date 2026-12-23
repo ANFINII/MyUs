@@ -25,7 +25,7 @@ def test_one_time_transfers_amount_without_fee() -> None:
 
     params = convert_payment_params(checkout_data(PaymentType.ONE_TIME, 330, marketplace))
 
-    assert params["payment_intent_data"].get("transfer_data") == {"destination": "acct_1", "amount": 281}
+    assert params["payment_intent_data"].get("transfer_data") == {"destination": "acct_1", "amount": 280}
     assert params["payment_intent_data"].get("capture_method") == "automatic"
 
 
@@ -34,7 +34,7 @@ def test_subscription_transfers_percent_without_fee() -> None:
 
     params = convert_payment_params(checkout_data(PaymentType.SUBSCRIPTION, 330, marketplace))
 
-    assert params["subscription_data"].get("transfer_data") == {"destination": "acct_1", "amount_percent": 85}
+    assert params["subscription_data"].get("transfer_data") == {"destination": "acct_1", "amount_percent": 84.85}
 
 
 def test_own_sale_is_not_transferred() -> None:
