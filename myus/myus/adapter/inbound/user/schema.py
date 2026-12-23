@@ -17,7 +17,6 @@ class UserOut(BaseModel):
     is_search_tag_shown: bool
     is_active: bool
     is_staff: bool
-    is_video_ad_off: bool
     is_ai_connected: bool
     ai_providers: list[AiProvider]
 

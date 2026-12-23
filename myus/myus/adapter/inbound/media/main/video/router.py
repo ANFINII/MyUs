@@ -165,7 +165,6 @@ class VideoAPI:
                 thumbnail=obj.thumbnail,
                 video=obj.video,
                 convert=obj.convert,
-                is_ad_shown=obj.is_ad_shown,
                 comments=convert_comments(obj.comments),
                 hashtags=convert_hashtags(obj.hashtags),
                 view_count=obj.view_count,

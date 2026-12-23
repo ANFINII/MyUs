@@ -11,7 +11,6 @@ export interface UserOut {
   isSearchTagShown: boolean
   isActive: boolean
   isStaff: boolean
-  isVideoAdOff: boolean
   isAiConnected: boolean
   aiProviders: AiProvider[]
 }

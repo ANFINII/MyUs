@@ -10,7 +10,6 @@ export interface VideoCreateIn {
   title: string
   content: string
   videoUpload: string
-  isAdShown: boolean
   isLimited: boolean
   isPublished: boolean
   publishedAt: Date
@@ -34,7 +33,6 @@ export interface VideoUpdateIn {
   title: string
   content: string
   videoUpload: string
-  isAdShown: boolean
   isLimited: boolean
   isPublished: boolean
   publishedAt: Date
@@ -56,7 +54,6 @@ export interface VideoOut extends MediaOut {
   video: string
   convert: string
   encodeStatus: EncodeStatus
-  isAdShown: boolean
 }
 
 export type MediaMeOut = VideoOut | AudioOut | BlogOut | ComicOut | PictureOut | ChatOut
@@ -75,7 +72,6 @@ export interface VideoDetailOut extends MediaDetailOut {
   thumbnail: string
   video: string
   convert: string
-  isAdShown: boolean
   comments: CommentOut[]
 }
 
