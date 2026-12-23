@@ -11,7 +11,7 @@
 - BE が返す `null` の項目は、`lib/axios` が `utils/functions/convert.ts` の `snakeCamel` で取り除き、FE では `undefined` になる
 - 有るかどうかは `!`・`&&`・`!!` で判定し、`undefined`・`null` と比べない: `if (!product) return`
 - `0`・`''`・`false` も値として扱う項目だけは `!== undefined` で比べる
-- BE に「値が無い」を伝える項目は、型は `?:` のまま、`api/` の関数で `?? null` にして送る: `camelSnake({ ...request, endsOn: request.endsOn ?? null })`
+- BE に「値が無い」を伝える項目は、型は `?:` のまま、呼ぶ側で `request` に `undefined` を必ず入れる: `{ chatUlid, parentUlid, text, poll: undefined }`。`camelSnake` が `null` にして送るので、`api/` の関数は `camelSnake(request)` だけにする
 - `useState<File | null>(null)` の `| null` は対象外
 
 ## 命名規則
