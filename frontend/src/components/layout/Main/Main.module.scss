@@ -66,16 +66,10 @@
   .main {
     left: 0;
     width: 100%;
-    height: calc(100% - 112px - var(--search-tag-height));
-    padding: 12px;
-    transition: height 0.2s;
+    padding: 12px 12px 68px 12px;
 
     .header.pc_only {
       display: none;
     }
-  }
-
-  :global([data-hide-sidebar]) .main {
-    height: calc(100% - 56px - var(--search-tag-height));
   }
 }
