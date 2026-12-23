@@ -70,6 +70,7 @@ export const apiGlobalAdvertises = base + '/advertise/global'
 export const apiAdvertises = base + '/advertise'
 export const apiAdvertise = (ulid: string) => base + `/advertise/${ulid}`
 export const apiAdvertiseView = (ulid: string) => base + `/advertise/${ulid}/view`
+export const apiAdvertiseLog = (ulid: string) => base + `/advertise/${ulid}/log`
 
 // Analytics
 export const apiAnalytics = base + '/analytics'

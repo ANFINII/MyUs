@@ -1,4 +1,4 @@
-from ..enum.advertise import AdType, AdStatus, AdFormat
+from ..enum.advertise import AdType, AdStatus, AdFormat, AdLogType, AdLogSource
 from ..enum.ai import AiProvider
 from ..enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource, AnalyticsAiTarget
 from ..enum.es import ProjectorName
@@ -14,6 +14,8 @@ GENDER_CHOICES = ((GenderType.MALE, "男性"), (GenderType.FEMALE, "女性"), (G
 AD_TYPE_CHOICES = ((AdType.ALL, "全体"), (AdType.ONE, "個別"))
 AD_FORMAT_CHOICES = ((AdFormat.IMAGE, "画像だけ"), (AdFormat.VIDEO, "動画"))
 AD_STATUS_CHOICES = ((AdStatus.PENDING, "支払い待ち"), (AdStatus.ACTIVE, "支払い済み"), (AdStatus.CANCELED, "キャンセル済み"))
+AD_LOG_TYPE_CHOICES = [(t, t) for t in AdLogType]
+AD_LOG_SOURCE_CHOICES = [(s, s) for s in AdLogSource]
 
 PLAN_CHOICES = [(p, p) for p in PlanName]
 BAR_COLOR_CHOICES = [(c, c) for c in BarColor]

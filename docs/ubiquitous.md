@@ -101,6 +101,7 @@ MyUs で決まった用語と、その説明。
 | フォロー数 | `followee_count` | 自分がフォローしている人の数 |
 | 表示回数 | `impression` | 広告が表示された数 |
 | クリック数 | `Advertise` の `view_count` | 広告が押された数 |
+| 広告の再生・クリックの記録 | `AdvertiseLog` | 全体広告が、どの作品で流れたか、押されたかの1回ごとの記録 |
 | 投稿数 | `SeriesOut` の `count` | シリーズに入った作品の数 |
 | 曲数 | `PlaylistOut` の `count` | プレイリストに入った楽曲の数 |
 | 件 | `count` | 検索結果や選んだ数 |

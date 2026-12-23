@@ -15,3 +15,13 @@ class AdStatus(str, Enum):
 class AdFormat(str, Enum):
     IMAGE = "Image"
     VIDEO = "Video"
+
+
+class AdLogType(str, Enum):
+    PLAY = "Play"
+    CLICK = "Click"
+
+
+class AdLogSource(str, Enum):
+    VIDEO = "Video"
+    ASIDE = "Aside"

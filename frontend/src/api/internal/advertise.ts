@@ -1,8 +1,8 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { AdvertiseCreateIn, AdvertiseCreateOut, AdvertiseUpdateIn, AdvertiseOut, AdvertiseListOut, AdvertiseViewOut } from 'api/schema/advertise'
+import { AdvertiseCreateIn, AdvertiseCreateOut, AdvertiseUpdateIn, AdvertiseOut, AdvertiseListOut, AdvertiseViewOut, AdvertiseLogIn } from 'api/schema/advertise'
 import { SearchIn, BulkDeleteIn, SuccessOut } from 'api/schema/common'
-import { apiAdvertisesMe, apiAdvertises, apiAdvertise, apiGlobalAdvertises, apiPersonalAdvertises, apiAdvertiseView } from 'api/uri'
+import { apiAdvertisesMe, apiAdvertises, apiAdvertise, apiGlobalAdvertises, apiPersonalAdvertises, apiAdvertiseView, apiAdvertiseLog } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const postAdvertise = async (request: AdvertiseCreateIn): Promise<ApiOut<AdvertiseCreateOut>> => {
@@ -35,4 +35,8 @@ export const deleteAdvertises = async (request: BulkDeleteIn): Promise<ApiOut<Su
 
 export const postAdvertiseView = async (ulid: string): Promise<ApiOut<AdvertiseViewOut>> => {
   return await apiOut(apiClient('json').post(apiAdvertiseView(ulid)))
+}
+
+export const postAdvertiseLog = async (ulid: string, request: AdvertiseLogIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').post(apiAdvertiseLog(ulid), camelSnake(request)))
 }

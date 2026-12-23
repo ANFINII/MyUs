@@ -52,7 +52,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
     </div>
   )
 
-  const renderBreak = videoAd ? (onEnd: () => void) => <AdvertiseVideo item={videoAd} onEnd={onEnd} /> : undefined
+  const renderBreak = videoAd ? (onEnd: () => void) => <AdvertiseVideo item={videoAd} mediaUlid={other.ulid} onEnd={onEnd} /> : undefined
 
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
@@ -61,7 +61,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
           isLocked ? (
             <ExImage src={thumbnail} />
           ) : advertise !== null ? (
-            <AdvertiseVideo item={advertise} onEnd={handleAdEnd} />
+            <AdvertiseVideo item={advertise} mediaUlid={other.ulid} onEnd={handleAdEnd} />
           ) : (
             <Suspense fallback={<ExImage src={thumbnail} />}>
               <VideoPlayer

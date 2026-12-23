@@ -1,6 +1,7 @@
 import { BlogOut, ChatOut, ComicOut, AudioOut, PictureOut, VideoOut } from 'api/schema/media'
 import { MediaSeriesOut } from 'api/schema/media/common'
 import { MediaPath } from 'utils/constants/enum'
+import { mediaTypeMap } from 'utils/constants/map'
 import Advertise from 'components/widgets/Advertise'
 import MediaDetailSeries from 'components/widgets/Media/Series'
 
@@ -23,7 +24,7 @@ export default function MediaAside(props: Props): React.JSX.Element {
 
   return (
     <>
-      <Advertise userUlid={userUlid} isVideoOnly={isVideoOnly} isAutoPlay={isAutoPlay} className={advertiseClassName} />
+      <Advertise mediaType={mediaTypeMap[mediaPath]} mediaUlid={ulid} userUlid={userUlid} isVideoOnly={isVideoOnly} isAutoPlay={isAutoPlay} className={advertiseClassName} />
       <MediaDetailSeries series={series} mediaPath={mediaPath} ulid={ulid} userUlid={userUlid} channelUlid={channelUlid} className={seriesClassName} />
     </>
   )
