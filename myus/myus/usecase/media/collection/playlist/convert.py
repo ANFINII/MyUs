@@ -51,7 +51,11 @@ def check_playlist_limit_data(user_id: int) -> Result[None, AccessError]:
         return Result.err(plan_ret.err_value)
 
     plan = plan_ret.ok_value
-    if plan is None or plan.max_playlist is None:
+    if plan is None:
+        log.warning("plan not found", user_id=user_id)
+        return Result.err(ForbiddenError("error.createFailed"))
+
+    if plan.max_playlist is None:
         return Result.ok(None)
 
     repo = injector.get(PlaylistInterface)
