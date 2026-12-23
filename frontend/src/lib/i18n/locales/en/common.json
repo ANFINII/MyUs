@@ -1613,7 +1613,7 @@
         "p2": "At the time of payment, the sale price minus 15% is sent to the poster. The operator pays the payment processing fees.",
         "p3": "Content that someone has bought cannot be deleted or taken off sale.",
         "p4": "You shall use purchased content only for your personal enjoyment.",
-        "p5": "Refunds are not accepted after purchase. However, we will refund content that cannot be used because of a defect.",
+        "p5": "You pay once, when you buy. Refunds are not accepted after purchase. However, we will refund content that cannot be used because of a defect.",
         "p6": "After a refund, the buyer can no longer use the content. The earnings sent to the poster are also reversed."
       },
       "article8": {
@@ -1622,7 +1622,7 @@
         "p2": "The poster sets the price and the sales deadline. The chat cannot be bought after the deadline.",
         "p3": "Buyers can join the chat until the end of its period. For a chat without a period, buyers can join for 30 days after buying.",
         "p4": "At the time of payment, the sale price minus 15% is sent to the poster. The operator pays the payment processing fees.",
-        "p5": "Refunds are not accepted after purchase. However, we will refund it if you cannot join because of a defect.",
+        "p5": "You pay once, when you buy. Refunds are not accepted after purchase. However, we will refund it if you cannot join because of a defect.",
         "p6": "After a refund, the buyer can no longer join the chat. The earnings sent to the poster are also reversed."
       },
       "article9": {
@@ -1754,15 +1754,19 @@
       },
       "paymentTiming": {
         "label": "Payment timing",
-        "content": "For paid plans and memberships, the first payment is made when you apply, and the subscription then renews and is paid automatically every month until you cancel. When a creator raises a membership price, it applies from the first bill after 30 days from the notice, and when it is lowered, from the next bill. When you change your paid plan, the difference is prorated by day and settled on the next bill. Paid content and paid chats are paid for at purchase. Site-wide ads are paid for when you apply."
+        "content": "For paid plans and memberships, the first payment is made when you apply, and the subscription then renews and is paid automatically every month until you cancel. When a creator raises a membership price, it applies from the first bill after 30 days from the notice, and when it is lowered, from the next bill. When you change your paid plan, the difference is prorated by day and settled on the next bill. Paid content and paid chats are paid for at purchase. Site-wide ads are paid for when you apply. Paid content, paid chats, and site-wide ads are paid for only once and don't renew automatically."
+      },
+      "saleEnd": {
+        "label": "Sales deadline",
+        "content": "Some paid chats have a sales deadline set by the poster. The deadline is shown on the purchase screen, and the chat cannot be bought after it."
       },
       "delivery": {
         "label": "Delivery",
-        "content": "Available immediately after payment is completed. Site-wide ads start running on the day you pay. It may take a moment to be reflected."
+        "content": "Available immediately after payment is completed. You can join a paid chat until the end of its period. For a chat without a period, you can join for 30 days after buying. Site-wide ads start running on the day you pay. It may take a moment to be reflected."
       },
       "cancel": {
         "label": "Cancellation and refunds",
-        "content": "Paid plans and memberships can be canceled at any time and used until the end of the period you have paid for. No prorated refund is given. Even if a creator stops accepting members, current members can keep watching until the end of the period they have paid for. Due to the nature of digital content, paid content and paid chats cannot be returned or refunded after purchase. However, if they cannot be used because of a defect, we will refund them after you contact us. Site-wide ads can be stopped within 3 days after they start running, and we refund the amount paid minus the days already used. No refund is given after 3 days or when the ad is stopped for violating the Terms."
+        "content": "Paid plans and memberships can be canceled at any time and used until the end of the period you have paid for. No prorated refund is given. You can cancel a paid plan on the \"Change plan\" screen, and a membership on the user page of the channel. Even if a creator stops accepting members, current members can keep watching until the end of the period they have paid for. If you delete your account, your paid plan and memberships are canceled and you can no longer use the rest of the period. No prorated refund is given.\n\nDue to the nature of digital content, paid content and paid chats cannot be returned or refunded after purchase. However, if they cannot be used because of a defect, we will refund them after you contact us.\n\nSite-wide ads can be stopped within 3 days after they start running, and we refund the amount paid minus the days already used. No refund is given after 3 days or when the ad is stopped for violating the Terms."
       },
       "environment": {
         "label": "System requirements",
