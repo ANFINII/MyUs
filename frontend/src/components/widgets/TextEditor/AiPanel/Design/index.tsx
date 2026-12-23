@@ -53,7 +53,7 @@ export default function Design(props: Props): React.JSX.Element {
   }
 
   const actions = [
-    { name: t('textEditor.ai.formatApply'), color: 'blue' as const, disabled: !aiBlogDesign, onClick: handleApply },
+    { name: t('textEditor.ai.formatApply'), color: 'purple' as const, disabled: !aiBlogDesign, onClick: handleApply },
     { name: t('textEditor.ai.design'), color: 'purple' as const, loading: isAsking, disabled: kinds.length === 0, onClick: handleRun },
     { name: t('action.cancel'), color: 'white' as const, onClick: handleClose },
   ]

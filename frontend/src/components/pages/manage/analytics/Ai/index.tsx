@@ -64,7 +64,7 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
       {aiAnalytics && renderText(aiAnalytics.text)}
       {aiAnalytics && (
         <div className={style.ai_foot}>
-          <Button name={t('action.save')} size="s" disabled={isAiSaved} onClick={handleSave} />
+          <Button name={t('action.save')} color="green" size="s" disabled={isAiSaved} onClick={handleSave} />
         </div>
       )}
       {histories.length > 0 && (

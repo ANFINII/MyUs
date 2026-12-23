@@ -87,7 +87,7 @@ export default function Payment(props: Props): React.JSX.Element {
 
         {isCanceled && (
           <div className={style.actions}>
-            <Button name={t('setting.payment.revoke')} color="green" loading={loading} onClick={handleRevoke} />
+            <Button name={t('setting.payment.revoke')} color="purple" loading={loading} onClick={handleRevoke} />
             <Button name={t('setting.payment.method')} color="blue" loading={isMethodLoading} onClick={handleMethod} />
           </div>
         )}
