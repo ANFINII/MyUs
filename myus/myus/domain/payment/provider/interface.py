@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Locale
 from .data import CancelResult, CheckoutData, CheckoutResult, PriceCreateData, PriceCreateResult, PaymentMethodSessionResult, PlanChangeResult, RefundResult, RevokeResult, SellerOnboardData, SellerOnboardResult, SellerStatusResult, WebhookVerifyResult
+from ..data import MoneyData
 from ..event.data import ProviderSubscriptionData
 
 
@@ -35,7 +36,7 @@ class PaymentInterface(ABC):
         ...
 
     @abstractmethod
-    def change_price(self, external_id: str, price_external_id: str, idempotency_key: str) -> Result[PlanChangeResult, FatalError]:
+    def change_price(self, external_id: str, price_external_id: str, price: MoneyData, fee_rate: int, idempotency_key: str) -> Result[PlanChangeResult, FatalError]:
         ...
 
     @abstractmethod

@@ -7,7 +7,6 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import NotFoundError, Result, ValidationError, InputError
 from myus.utils.enum.advertise import AdStatus, AdType
 from myus.domain.advertise.price import AD_CANCEL_DAYS, ad_refund, ad_used_days
-from myus.domain.payment.data import MoneyData
 from myus.domain.payment.provider.data import CheckoutData, CheckoutResult, CustomerData, MarketplaceData, RedirectUrlsData, RefundFailedData, RefundResult
 from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import PaymentType, RefundError
@@ -67,7 +66,7 @@ def create_ad_checkout(user_id: int, ad_ulid: str, locale: Locale) -> Result[Che
         locale=locale,
         customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),
         redirect=RedirectUrlsData(success_url=ad_url, cancel_url=ad_url),
-        marketplace=MarketplaceData(seller_id="", application_fee=MoneyData(amount=0, currency=ad_price.price.currency)),
+        marketplace=MarketplaceData(seller_id="", fee_rate=0),
     )
 
     payment_repo = get_payment_repository(CHECKOUT_PROVIDER)

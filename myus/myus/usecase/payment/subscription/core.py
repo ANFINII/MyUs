@@ -87,7 +87,7 @@ def create_checkout(user_id: int, plan_name: str, locale: Locale) -> Result[Chec
             success_url=f"{frontend_url}/setting/payment/success",
             cancel_url=f"{frontend_url}/setting/payment/cancel",
         ),
-        marketplace=MarketplaceData(seller_id="", application_fee=MoneyData(amount=0, currency=product.price.currency)),
+        marketplace=MarketplaceData(seller_id="", fee_rate=0),
     )
 
     repo = get_payment_repository(CHECKOUT_PROVIDER)

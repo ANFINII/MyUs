@@ -58,10 +58,12 @@ def stripe_mode(payment_type: PaymentType) -> str:
             assert_never(payment_type)
 
 
-def fee_percent(fee: MoneyData, price: MoneyData) -> int:
-    if price.amount <= 0:
-        return 0
-    return int(fee.amount * 100 / price.amount)
+def transfer_amount(price: MoneyData, fee_rate: int) -> int:
+    return price.amount * (100 - fee_rate) // 100
+
+
+def transfer_percent(price: MoneyData, fee_rate: int) -> float:
+    return round(transfer_amount(price, fee_rate) * 100 / price.amount, 2)
 
 
 def stripe_product_id(product_ulid: str) -> str:
@@ -105,17 +107,13 @@ def convert_payment_params(input: CheckoutData) -> SessionCreateParams:
         case PaymentType.SUBSCRIPTION:
             sub_data = SessionCreateParamsSubscriptionData(metadata=metadata)
             if is_marketplace:
-                sub_data["transfer_data"] = SessionCreateParamsSubscriptionDataTransferData(destination=input.marketplace.seller_id)
-                pct = fee_percent(input.marketplace.application_fee, input.price)
-                if pct > 0:
-                    sub_data["application_fee_percent"] = pct
+                sub_data["transfer_data"] = SessionCreateParamsSubscriptionDataTransferData(destination=input.marketplace.seller_id, amount_percent=transfer_percent(input.price, input.marketplace.fee_rate))
             return SessionCreateParams(subscription_data=sub_data)
         case PaymentType.ONE_TIME:
-            pi_data = SessionCreateParamsPaymentIntentData(metadata=metadata)
+            pi_data = SessionCreateParamsPaymentIntentData(capture_method="automatic", metadata=metadata)
             if is_marketplace:
-                pi_data["transfer_data"] = SessionCreateParamsPaymentIntentDataTransferData(destination=input.marketplace.seller_id)
-                if input.marketplace.application_fee.amount > 0:
-                    pi_data["application_fee_amount"] = input.marketplace.application_fee.amount
+                amount = transfer_amount(input.price, input.marketplace.fee_rate)
+                pi_data["transfer_data"] = SessionCreateParamsPaymentIntentDataTransferData(destination=input.marketplace.seller_id, amount=amount)
             return SessionCreateParams(payment_intent_data=pi_data, customer_creation="always")
         case _:
             assert_never(input.payment_type)

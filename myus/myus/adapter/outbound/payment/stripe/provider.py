@@ -2,6 +2,7 @@ import stripe
 from datetime import datetime, timezone
 from typing import Any, assert_never
 from django.conf import settings
+from stripe.params import SubscriptionModifyParams, SubscriptionModifyParamsTransferData
 from myus.domain.payment.data import MoneyData
 from myus.domain.payment.event.data import PaymentEventContent, ProviderSubscriptionData, RefundContentData
 from myus.domain.payment.provider.data import PriceCreateData, PriceCreatedData, PriceCreateFailedData, PriceCreateResult, CancelFailedData, CancelResult, CancelSuccessData, CheckoutCreatedData, CheckoutData, CheckoutFailedData, CheckoutResult, CheckoutSessionData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PaymentMethodSessionResult, PlanChangeFailedData, PlanChangeResult, PlanChangeSuccessData, RefundFailedData, RefundResult, RefundSuccessData, RevokeFailedData, RevokeResult, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardData, SellerOnboardFailedData, SellerOnboardResult, SellerStatusFailedData, SellerStatusResult, SellerStatusSuccessData, WebhookVerifiedData, WebhookVerifyFailedData, WebhookVerifyResult
@@ -10,7 +11,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import PriceCreateError, CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PlanChangeError, RefundError, RevokeError, SellerOnboardError, SellerStatusError, WebhookEventType, WebhookVerifyError
-from ._convert import stripe_interval, stripe_product_id, convert_stripe_ad, convert_stripe_balance, convert_stripe_event, convert_stripe_failed, convert_stripe_paid, convert_stripe_params, convert_stripe_payout, convert_stripe_purchase, convert_stripe_subscription, stripe_currency, stripe_id, stripe_locale, stripe_period_end
+from ._convert import stripe_interval, stripe_product_id, convert_stripe_ad, convert_stripe_balance, convert_stripe_event, convert_stripe_failed, convert_stripe_paid, convert_stripe_params, convert_stripe_payout, convert_stripe_purchase, convert_stripe_subscription, stripe_currency, stripe_id, stripe_locale, stripe_period_end, transfer_percent
 from ._type import stripe_event_type
 
 
@@ -169,17 +170,15 @@ class StripeProvider(PaymentInterface):
         return Result.ok(PlanChangeSuccessData(subscription=convert_stripe_subscription(subscription)))
 
     @Result.shield_exception()
-    def change_price(self, external_id: str, price_external_id: str, idempotency_key: str) -> Result[PlanChangeResult, FatalError]:
+    def change_price(self, external_id: str, price_external_id: str, price: MoneyData, fee_rate: int, idempotency_key: str) -> Result[PlanChangeResult, FatalError]:
         stripe.api_key = settings.STRIPE_SECRET_KEY
         try:
             current = stripe.Subscription.retrieve(external_id)
             item_id = current["items"]["data"][0]["id"]
-            subscription = stripe.Subscription.modify(
-                external_id,
-                items=[{"id": item_id, "price": price_external_id}],
-                proration_behavior="none",
-                idempotency_key=idempotency_key,
-            )
+            params = SubscriptionModifyParams(items=[{"id": item_id, "price": price_external_id}], proration_behavior="none", idempotency_key=idempotency_key)
+            if current.transfer_data is not None:
+                params["transfer_data"] = SubscriptionModifyParamsTransferData(destination=stripe_id(current.transfer_data.destination), amount_percent=transfer_percent(price, fee_rate))
+            subscription = stripe.Subscription.modify(external_id, **params)
         except stripe.InvalidRequestError as e:
             log.warning("not found", external_id=external_id, exc=e)
             return Result.ok(PlanChangeFailedData(error=PlanChangeError.NOT_FOUND, message=str(e)))

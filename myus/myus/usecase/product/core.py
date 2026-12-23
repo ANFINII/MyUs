@@ -115,7 +115,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
         locale=locale,
         customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),
         redirect=RedirectUrlsData(success_url=media_url, cancel_url=media_url),
-        marketplace=MarketplaceData(seller_id=seller.external_id, application_fee=MoneyData(amount=obj.price.amount * PLATFORM_FEE_RATE // 100, currency=obj.price.currency)),
+        marketplace=MarketplaceData(seller_id=seller.external_id, fee_rate=PLATFORM_FEE_RATE),
     )
 
     payment_repo = get_payment_repository(seller.provider)
