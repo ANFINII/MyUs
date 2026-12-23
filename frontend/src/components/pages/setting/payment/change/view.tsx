@@ -79,11 +79,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
   const button = (
     <HStack gap="4">
       <Button name={t('action.cancel')} color="white" onClick={handleBack} />
-      {isPaid ? (
-        <Button name={t('action.save')} color="green" loading={loading} onClick={handleSubmit} />
-      ) : (
-        <Button name={t('action.apply')} color="purple" loading={loading} onClick={handleCheckout} />
-      )}
+      <Button name={t('action.apply')} color="purple" loading={loading} onClick={isPaid ? handleSubmit : handleCheckout} />
     </HStack>
   )
 

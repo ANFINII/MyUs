@@ -1157,7 +1157,7 @@
       "notice": "The first payment is made when you subscribe. You can cancel at any time and keep using your plan until the end of the period you paid for. No prorated refunds."
     },
     "planChange": {
-      "note": "Your plan changes as soon as you save. It renews and is charged automatically every month.",
+      "note": "Your plan changes as soon as you select Buy. It renews and is charged automatically every month.",
       "notice": "The difference from your previous plan is prorated and settled on your next bill. You can cancel at any time and keep using your plan until the end of the period you paid for."
     }
   },
