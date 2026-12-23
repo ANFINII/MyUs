@@ -12,7 +12,7 @@ from myus.domain.product.interface import FilterOption as ProductFilterOption, P
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.payment import PaymentProvider, ProductType
+from myus.utils.enum.payment import PaymentProvider, ProductStatus, ProductType
 from myus.utils.functions.map import product_item_type
 from ..payment.common import get_payment_repository
 
@@ -240,6 +240,13 @@ def get_product_by_ulid_data(product_ulid: str) -> Result[ProductData | None, Fa
 
     objs = objs_ret.ok_value
     return Result.ok(objs[0] if len(objs) > 0 else None)
+
+
+def convert_sale_product(product: ProductData | None, banned_at: datetime | None) -> ProductData | None:
+    if product is None or banned_at is None:
+        return product
+
+    return replace(product, status=ProductStatus.STOPPED)
 
 
 def find_price(product: ProductData, price_id: int) -> PriceData | None:

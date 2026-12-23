@@ -19,6 +19,7 @@ def convert_data(obj: Channel) -> ChannelData:
             ulid=obj.owner.ulid,
             nickname=obj.owner.nickname,
             avatar=obj.owner.avatar.name or "",
+            banned_at=obj.owner.banned_at,
         ),
     )
 

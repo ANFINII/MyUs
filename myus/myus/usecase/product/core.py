@@ -64,6 +64,10 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
         return Result.err(NotFoundError("error.mediaNotFound"))
 
     media = medias[0]
+    if media.channel.owner.banned_at is not None:
+        log.info("owner banned", product_ulid=product_ulid, owner_id=media.channel.owner.id)
+        return Result.err(ValidationError("error.saleClosed"))
+
     if obj.owner_id == user_id:
         log.warning("own content", product_ulid=product_ulid, user_id=user_id)
         return Result.err(ValidationError("error.purchaseSelf"))

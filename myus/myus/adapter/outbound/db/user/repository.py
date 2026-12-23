@@ -43,6 +43,8 @@ class UserRepository(UserInterface):
             q_list.append(Q(username=filter.username))
         if filter.nickname:
             q_list.append(Q(nickname=filter.nickname))
+        if filter.is_banned is not None:
+            q_list.append(Q(banned_at__isnull=not filter.is_banned))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"

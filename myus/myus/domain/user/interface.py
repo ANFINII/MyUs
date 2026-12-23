@@ -18,6 +18,7 @@ class FilterOption:
     email: str = ""
     username: str = ""
     nickname: str = ""
+    is_banned: bool | None = None
 
 
 @dataclass(frozen=True, slots=True)

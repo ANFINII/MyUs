@@ -6,7 +6,7 @@ from myus.domain.advertise.interface import AdvertiseInterface, FilterOption, Pa
 from myus.domain.advertise.validation import validate
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, marshal_data
-from ..common import get_save_new_ids, page_queryset, sort_ids
+from ..common import filter_ban_visible, get_save_new_ids, page_queryset, sort_ids
 
 
 AD_FIELDS = ["author_id", "transaction_id", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "ends_on", "is_published", "updated_at"]
@@ -20,6 +20,8 @@ def _filter_q_list(filter: FilterOption) -> list[Q]:
         q_list.append(Q(ulid__in=filter.ulids))
     if filter.is_published is not None:
         q_list.append(Q(is_published=filter.is_published))
+    if filter.is_published:
+        q_list.append(filter_ban_visible("author"))
     if filter.owner_id:
         q_list.append(Q(author_id=filter.owner_id))
     if filter.search:

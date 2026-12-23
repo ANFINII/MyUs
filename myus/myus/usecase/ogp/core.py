@@ -12,7 +12,7 @@ from ..media.collection.series.core import get_series
 from ..media.collection.playlist.core import get_playlist
 from ..media.common import get_media_repository
 from ..quip.convert import get_quip_data
-from ..user.core import get_user_data
+from ..user.core import get_user_data, get_visible_user_data
 
 OGP_DESCRIPTION_MAX = 100
 OGP_QUIP_MAX = 140
@@ -86,7 +86,7 @@ def get_media_ogp_image(media_type: MediaType, ulid: str) -> Result[bytes, FindE
 
 @Result.shield_exception()
 def get_userpage_ogp(ulid: str) -> Result[OgpDTO, FindError]:
-    user_ret = get_user_data(ulid=ulid)
+    user_ret = get_visible_user_data(ulid)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
 

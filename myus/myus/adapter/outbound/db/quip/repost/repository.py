@@ -5,14 +5,14 @@ from myus.domain.quip.repost.data import QuipRepostData
 from myus.domain.quip.repost.interface import FilterOption, PageOption, QuipRepostInterface, SortOption
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, marshal_data
-from ...common import get_save_new_ids, page_queryset, sort_ids
+from ...common import filter_ban_visible, get_save_new_ids, page_queryset, sort_ids
 
 
 QUIP_REPOST_FIELDS = ["user_id", "quip_id"]
 
 
 def filter_queryset(filter: FilterOption) -> QuerySet[QuipRepost]:
-    q_list: list[Q] = []
+    q_list: list[Q] = [filter_ban_visible("user"), filter_ban_visible("quip__author")]
     if filter.user_id:
         q_list.append(Q(user_id=filter.user_id))
     if filter.user_ids:

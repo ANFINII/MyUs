@@ -22,3 +22,4 @@ class ChannelOwnerData:
     ulid: str
     nickname: str
     avatar: str
+    banned_at: datetime | None

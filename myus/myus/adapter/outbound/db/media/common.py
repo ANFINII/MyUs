@@ -16,7 +16,7 @@ from myus.domain.media.common import FilterOption, PageOption, SortOption, SortT
 from myus.utils.enum.analytics import AnalyticsMetric
 from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.media import MediaType
-from ..common import like_count_expression, page_queryset
+from ..common import filter_ban_visible, like_count_expression, page_queryset
 
 
 TRENDING_DAYS = 7
@@ -62,6 +62,7 @@ def filter_q_list(filter: FilterOption, media_type: MediaType) -> list[Q]:
     if filter.is_published:
         q_list.append(Q(published_at__lte=Now()))
         q_list.append(Q(channel__archived_at__isnull=True))
+        q_list.append(filter_ban_visible("channel__owner"))
     if filter.owner_id:
         q_list.append(Q(channel__owner_id=filter.owner_id))
     if filter.channel_id:

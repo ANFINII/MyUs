@@ -29,7 +29,7 @@ from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
 from ....notification.convert import create_notification_data, create_publish_notification_data
 from ....payment.membership.convert import check_limited_data
-from ....product.convert import get_product_data, get_purchase_ids_data, get_product_purchase_ids_data
+from ....product.convert import convert_sale_product, get_product_data, get_purchase_ids_data, get_product_purchase_ids_data
 
 
 @Result.shield_exception()
@@ -221,7 +221,7 @@ def get_blog_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         mediaUser=media_user,
         series=series,
         comments=comments,
-        product=product,
+        product=convert_sale_product(product, obj.channel.owner.banned_at),
     )
 
     return Result.ok(data)

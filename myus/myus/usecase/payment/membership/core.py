@@ -70,7 +70,7 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[PaymentMemb
         return Result.ok(PaymentMembershipDTO(price=None, description="", member_count=0, banner=banner, is_closed=False, is_member=False, is_canceled=False, period_ends_at=None))
 
     owner_plan = get_plan(owner.user_plan.plan) if owner is not None else None
-    is_closed = owner_plan is None or not owner_plan.is_membership or product.status != ProductStatus.ON_SALE
+    is_closed = channel.owner.banned_at is not None or owner_plan is None or not owner_plan.is_membership or product.status != ProductStatus.ON_SALE
     if subscription is None:
         return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), description=product.description, member_count=member_count, banner=banner, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
 
@@ -275,6 +275,10 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
     if channel.owner.id == user_id:
         log.warning("own membership", channel_ulid=channel_ulid, user_id=user_id)
         return Result.err(ValidationError("error.joinSelf"))
+
+    if channel.owner.banned_at is not None:
+        log.info("owner banned", channel_ulid=channel_ulid, owner_id=channel.owner.id)
+        return Result.err(ValidationError("error.membershipClosed"))
 
     product_ret = get_product_data(ProductType.MEMBERSHIP, channel.id)
     if product_ret.is_err:

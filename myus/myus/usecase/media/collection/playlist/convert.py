@@ -5,6 +5,7 @@ from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.playlist.data import PlaylistData
 from myus.domain.playlist.interface import FilterOption, PageOption, PlaylistInterface, SortOption
+from myus.domain.user.ban import is_ban_hidden
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
@@ -14,7 +15,8 @@ from ....payment.subscription.convert import get_plan_data
 
 
 def is_visible_audio(audio: AudioData, user_id: int | None) -> bool:
-    is_public = audio.is_published and audio.published_at <= timezone.now()
+    now = timezone.now()
+    is_public = audio.is_published and audio.published_at <= now and not is_ban_hidden(audio.channel.owner.banned_at, now)
     return is_public or audio.channel.owner.id == user_id
 
 

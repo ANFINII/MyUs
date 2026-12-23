@@ -1563,7 +1563,10 @@
       "article1": {
         "title": "Article 1. Account",
         "p1": "You shall manage your username, email address, and password at your own responsibility.",
-        "p2": "If you violate these Terms, the operator may delete your posts, suspend your use, or delete your account without notice."
+        "p2": "If you violate these Terms, the operator may delete your posts, suspend your use, or delete your account without notice.",
+        "p3": "When a user is suspended, their posts and channels are hidden 30 days after the suspension. Posts that violate these Terms may be hidden immediately.",
+        "p4": "From the time of the suspension, works by the suspended user cannot be bought and their channel memberships cannot be joined. The paid plan and joined memberships of the suspended user, and the memberships of members of their channels, are canceled at the end of the period already paid for. No prorated refund is given.",
+        "p5": "If you can no longer use something you bought because its poster was suspended, the operator decides on a refund after you contact us."
       },
       "article2": {
         "title": "Article 2. Posts and Copyright",
@@ -1762,7 +1765,7 @@
       },
       "cancel": {
         "label": "Cancellation and refunds",
-        "content": "Paid plans and memberships can be canceled at any time and used until the end of the period you have paid for. No prorated refund is given. You can cancel a paid plan on the \"Change plan\" screen, and a membership on the user page of the channel. Even if a creator stops accepting members, current members can keep watching until the end of the period they have paid for. If you delete your account, your paid plan and memberships are canceled and you can no longer use the rest of the period. No prorated refund is given.\n\nDue to the nature of digital content, paid content and paid chats cannot be returned or refunded after purchase. However, if they cannot be used because of a defect, we will refund them after you contact us.\n\nSite-wide ads can be stopped within 3 days after they start running, and we refund the amount paid minus the days already used. No refund is given after 3 days or when the ad is stopped for violating the Terms."
+        "content": "Paid plans and memberships can be canceled at any time and used until the end of the period you have paid for. No prorated refund is given. You can cancel a paid plan on the \"Change plan\" screen, and a membership on the user page of the channel. Even if a creator stops accepting members, current members can keep watching until the end of the period they have paid for. If you delete your account, your paid plan and memberships are canceled and you can no longer use the rest of the period. No prorated refund is given. When we suspend a poster for violating the Terms, we cancel the memberships of their channels and stop the next bill.\n\nDue to the nature of digital content, paid content and paid chats cannot be returned or refunded after purchase. However, if they cannot be used because of a defect, we will refund them after you contact us. When a poster is suspended, what you bought from them becomes unavailable 30 days after the suspension. Items that violate the Terms may become unavailable immediately. In these cases, we decide on a refund after you contact us.\n\nSite-wide ads can be stopped within 3 days after they start running, and we refund the amount paid minus the days already used. No refund is given after 3 days or when the ad is stopped for violating the Terms."
       },
       "environment": {
         "label": "System requirements",
