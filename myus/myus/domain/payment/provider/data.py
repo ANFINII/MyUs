@@ -59,7 +59,7 @@ class RedirectUrlsData:
 @dataclass(frozen=True, slots=True)
 class MarketplaceData:
     seller_id: str
-    application_fee: MoneyData
+    fee_rate: int
 
 
 @dataclass(frozen=True, slots=True)
