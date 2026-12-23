@@ -13,7 +13,6 @@ import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
-import { useUser } from 'components/hooks/useUser'
 import { useVideoUpload } from 'components/hooks/useVideoUpload'
 import Main from 'components/layout/Main'
 import Alert from 'components/parts/Alert'
@@ -27,7 +26,6 @@ import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
-import PlanHint from 'components/widgets/PlanHint'
 
 const initData = (channels: ChannelOut[], data?: VideoOut): VideoCreateIn => ({
   channelUlid: data?.channel.ulid ?? channels.find((c) => c.isDefault)!.ulid,
@@ -35,7 +33,6 @@ const initData = (channels: ChannelOut[], data?: VideoOut): VideoCreateIn => ({
   title: data?.title ?? '',
   content: data?.content ?? '',
   videoUpload: '',
-  isAdShown: data?.isAdShown ?? true,
   isLimited: data?.isLimited ?? false,
   isPublished: data?.isPublished ?? true,
   publishedAt: data?.publishedAt ?? datetimeHour(),
@@ -52,7 +49,6 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
-  const { user } = useUser()
   const { isUploading, percent, handleUpload } = useVideoUpload()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
@@ -69,7 +65,6 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
 
   const handleBack = () => router.push('/manage/video')
-  const handleAdShown = () => setValues({ ...values, isAdShown: !values.isAdShown })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
@@ -141,8 +136,6 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
           <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required={!isEdit} onChange={handleFile} />
           {isVideo && <InputFile label={t('manage.form.video')} accept="video/*" error={error} required onChange={handleMovie} />}
-          <ToggleField label={t('manage.form.advertise')} isActive={values.isAdShown || !user.isVideoAdOff} disable={!user.isVideoAdOff} onClick={user.isVideoAdOff ? handleAdShown : undefined} />
-          {!user.isVideoAdOff && <PlanHint text={t('manage.form.adPlanHint')} />}
         </VStack>
       </form>
     </Main>

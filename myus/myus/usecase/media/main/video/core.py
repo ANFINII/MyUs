@@ -60,12 +60,6 @@ def create_video(user_id: int, input: VideoCreateDTO, thumbnail: UploadedFile) -
         if limited_ret.is_err:
             return Result.err(limited_ret.err_value)
 
-    plan_ret = get_plan_data(user_id)
-    if plan_ret.is_err:
-        return Result.err(plan_ret.err_value)
-
-    plan = plan_ret.ok_value
-    is_ad_off = plan is not None and plan.is_video_ad_off
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -86,7 +80,6 @@ def create_video(user_id: int, input: VideoCreateDTO, thumbnail: UploadedFile) -
         video=uploaded_path,
         convert="",
         encode_status=EncodeStatus.ENCODING,
-        is_ad_shown=input.is_ad_shown or not is_ad_off,
         view_count=0,
         like_count=0,
         is_limited=input.is_limited,
@@ -223,12 +216,6 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
     objs = objs_ret.ok_value
     obj = objs[0]
 
-    plan_ret = get_plan_data(obj.channel.owner.id)
-    if plan_ret.is_err:
-        return Result.err(plan_ret.err_value)
-
-    plan = plan_ret.ok_value
-    is_ad_off = plan is not None and plan.is_video_ad_off
     type_no = comment_type_no_map(CommentType.VIDEO)
     comments_ret = get_comments_data(type_no=type_no, object_id=obj.id, user_id=user_id)
     if comments_ret.is_err:
@@ -254,7 +241,6 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         thumbnail=create_url(obj.thumbnail),
         video=create_url(obj.video) if is_shown else "",
         convert=create_url(obj.convert) if is_shown else "",
-        is_ad_shown=obj.is_ad_shown or not is_ad_off,
         view_count=obj.view_count,
         like_count=obj.like_count,
         is_limited=obj.is_limited,
@@ -364,13 +350,7 @@ def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, thumbnail: Uplo
 
     published_at = published_at_ret.ok_value
 
-    plan_ret = get_plan_data(user_id)
-    if plan_ret.is_err:
-        return Result.err(plan_ret.err_value)
-
-    plan = plan_ret.ok_value
-    is_ad_off = plan is not None and plan.is_video_ad_off
-    update_data = replace(obj, title=input.title, content=input.content, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at, is_ad_shown=input.is_ad_shown or not is_ad_off)
+    update_data = replace(obj, title=input.title, content=input.content, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
     if thumbnail is not None:
         update_data = replace(update_data, thumbnail=save_upload(thumbnail, ImageUpload.VIDEO, obj.channel.ulid))
     if input.video_upload != "":

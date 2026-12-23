@@ -13,7 +13,6 @@ class Plan:
     is_series: bool
     is_ai: bool
     is_hide_global_ad: bool
-    is_video_ad_off: bool
     is_paid_content: bool
     is_long_hires: bool
     is_high_price: bool
@@ -31,7 +30,6 @@ PLANS = [
         is_series=False,
         is_ai=False,
         is_hide_global_ad=False,
-        is_video_ad_off=False,
         is_paid_content=False,
         is_long_hires=False,
         is_high_price=False,
@@ -47,7 +45,6 @@ PLANS = [
         is_series=True,
         is_ai=True,
         is_hide_global_ad=False,
-        is_video_ad_off=False,
         is_paid_content=False,
         is_long_hires=False,
         is_high_price=False,
@@ -63,7 +60,6 @@ PLANS = [
         is_series=True,
         is_ai=True,
         is_hide_global_ad=True,
-        is_video_ad_off=True,
         is_paid_content=True,
         is_long_hires=False,
         is_high_price=False,
@@ -79,7 +75,6 @@ PLANS = [
         is_series=True,
         is_ai=True,
         is_hide_global_ad=True,
-        is_video_ad_off=True,
         is_paid_content=True,
         is_long_hires=True,
         is_high_price=True,
@@ -95,7 +90,6 @@ PLANS = [
         is_series=True,
         is_ai=True,
         is_hide_global_ad=True,
-        is_video_ad_off=True,
         is_paid_content=True,
         is_long_hires=True,
         is_high_price=True,

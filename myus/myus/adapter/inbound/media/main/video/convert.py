@@ -14,7 +14,6 @@ def convert_videos(objs: list[VideoData], is_owner: bool = False) -> list[VideoO
             video=x.video if is_owner or not x.is_limited else "",
             convert=x.convert if is_owner or not x.is_limited else "",
             encode_status=x.encode_status,
-            is_ad_shown=x.is_ad_shown,
             view_count=x.view_count,
             like_count=x.like_count,
             is_limited=x.is_limited,

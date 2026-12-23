@@ -6049,10 +6049,6 @@
                     "title": "Video Upload",
                     "type": "string"
                   },
-                  "is_ad_shown": {
-                    "title": "Is Ad Shown",
-                    "type": "boolean"
-                  },
                   "is_limited": {
                     "title": "Is Limited",
                     "type": "boolean"
@@ -6078,7 +6074,6 @@
                   "title",
                   "content",
                   "video_upload",
-                  "is_ad_shown",
                   "is_limited",
                   "is_published",
                   "published_at",
@@ -6527,10 +6522,6 @@
                     "title": "Video Upload",
                     "type": "string"
                   },
-                  "is_ad_shown": {
-                    "title": "Is Ad Shown",
-                    "type": "boolean"
-                  },
                   "is_limited": {
                     "title": "Is Limited",
                     "type": "boolean"
@@ -6562,7 +6553,6 @@
                   "title",
                   "content",
                   "video_upload",
-                  "is_ad_shown",
                   "is_limited",
                   "is_published",
                   "published_at"
@@ -13192,10 +13182,6 @@
             "title": "Is Staff",
             "type": "boolean"
           },
-          "is_video_ad_off": {
-            "title": "Is Video Ad Off",
-            "type": "boolean"
-          },
           "is_ai_connected": {
             "title": "Is Ai Connected",
             "type": "boolean"
@@ -13219,7 +13205,6 @@
           "is_search_tag_shown",
           "is_active",
           "is_staff",
-          "is_video_ad_off",
           "is_ai_connected",
           "ai_providers"
         ],
@@ -14542,10 +14527,6 @@
           },
           "encode_status": {
             "$ref": "#/components/schemas/EncodeStatus"
-          },
-          "is_ad_shown": {
-            "title": "Is Ad Shown",
-            "type": "boolean"
           }
         },
         "required": [
@@ -14564,8 +14545,7 @@
           "thumbnail",
           "video",
           "convert",
-          "encode_status",
-          "is_ad_shown"
+          "encode_status"
         ],
         "title": "VideoOut",
         "type": "object"
@@ -17523,10 +17503,6 @@
             "title": "Video Upload",
             "type": "string"
           },
-          "is_ad_shown": {
-            "title": "Is Ad Shown",
-            "type": "boolean"
-          },
           "is_limited": {
             "title": "Is Limited",
             "type": "boolean"
@@ -17547,7 +17523,6 @@
           "title",
           "content",
           "video_upload",
-          "is_ad_shown",
           "is_limited",
           "is_published",
           "published_at"
@@ -17809,10 +17784,6 @@
             "title": "Convert",
             "type": "string"
           },
-          "is_ad_shown": {
-            "title": "Is Ad Shown",
-            "type": "boolean"
-          },
           "comments": {
             "items": {
               "$ref": "#/components/schemas/CommentOut"
@@ -17838,7 +17809,6 @@
           "thumbnail",
           "video",
           "convert",
-          "is_ad_shown",
           "comments"
         ],
         "title": "VideoDetailOut",
@@ -17887,10 +17857,6 @@
             "title": "Video Upload",
             "type": "string"
           },
-          "is_ad_shown": {
-            "title": "Is Ad Shown",
-            "type": "boolean"
-          },
           "is_limited": {
             "title": "Is Limited",
             "type": "boolean"
@@ -17910,7 +17876,6 @@
           "title",
           "content",
           "video_upload",
-          "is_ad_shown",
           "is_limited",
           "is_published",
           "published_at"
