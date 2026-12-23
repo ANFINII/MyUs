@@ -405,6 +405,16 @@ export enum AdFormat {
   Video = 'Video',
 }
 
+export enum AdLogType {
+  Play = 'Play',
+  Click = 'Click',
+}
+
+export enum AdLogSource {
+  Video = 'Video',
+  Aside = 'Aside',
+}
+
 export enum Region {
   Tohoku = 'Tohoku',
   Kanto = 'Kanto',

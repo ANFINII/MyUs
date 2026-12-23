@@ -22,7 +22,7 @@
 | やりとり | `Like`・`Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Quip`（`QuipImage`・`QuipNote`・`QuipHashtag`・`QuipRepost`）・`Follow`・`Subscribe`・`WatchLater`・`WatchHistory`・`Notification` |
 | 決済 | `PaymentEvent`・`PaymentCustomer`・`Subscription`・`PaymentTransaction`・`PaymentLedgerEntry`・`Purchase`・`Product`・`ProductItem`・`Price`・`PriceExternal`・`PriceNotice`・`PaymentSeller`・`PaymentPayout`。詳しくは [payment.md](payment.md) |
 | イベントソーシング | `EsEvent`・`EsOutbox`（集約のイベント）・`EsProjectionProgress`（Projector が反映した位置）・`EsLedgerEntryIndex`（帳簿の二重記帳を防ぐ索引） |
-| マスター・その他 | `Category`・`Hashtag`・`MediaHashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`AnalyticsAiHistory`・`Advertise` |
+| マスター・その他 | `Category`・`Hashtag`・`MediaHashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`AdvertiseLog`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`AnalyticsAiHistory`・`Advertise` |
 
 - 料金プランはテーブルではなく `myus/domain/payment/plan.py` の定数
 - `Product` は売る物の種類を表す。種類はブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ。`Price` に値段、`Purchase` に誰が何を買ったかを持つ
@@ -465,6 +465,16 @@
 - 地方は、ログインしている人のプロフィールの国と都道府県から決める。ログインしていない人とプロフィールが空の人は空
 - 全体広告の料金を、カテゴリーごと・地方ごとの閲覧数から決めるときの元にする。今は貯めるだけで、どこからも読まない
 
+#### AdvertiseLog
+- 全体広告の再生とクリックを、1回ごとに1行で残す。広告・作品・見た人・種類・場所・IP アドレス・日時を持つ
+- 種類は `AdLogType` の再生 `Play` とクリック `Click`、場所は `AdLogSource` の動画の中 `Video` と広告の欄 `Aside`
+- 再生は、動画の中で広告が5秒流れたら数える。5秒より短い広告は、最後まで流れたら数える。本編の前と途中は、それぞれ1回と数える。広告の欄で流れる動画は数えない
+- クリックは、6つのメディアの詳細の画面で、全体広告のリンクを押したときに数える
+- 作品は `Analytics` の行で持つ。作品を消しても、どの投稿者の分かが残る。広告も `deleted_at` を入れるだけなので、どの広告の分かが残る
+- 数えないもの：投稿者が自分の作品で見た分、掲載中でない広告、公開していない作品、個別広告。同じ IP アドレス・広告・作品・種類・場所の組は、`AD_LOG_INTERVAL` の5分の間は1回だけ数える
+- 広告の `impression` は広告を選んで返した回数、`view_count` は `AccessLog` で間を空けたクリックの合計で、どちらも `AdvertiseLog` とは別に数える
+- 投稿者に広告の売上を分配するときの元にする。今は貯めるだけで、どこからも読まない
+
 #### Analytics
 
 - アナリティクスの土台。分析する対象 `object_type`・`object_id` ごとに1行で、`AnalyticsDaily` などの記録がここにつながる
@@ -570,6 +580,7 @@
 - 広告コンテンツ管理
 - 画像/動画対応。動画は全体広告が5分まで、個別広告が30秒まで。動画は高さ 720p までの MP4 に変換して保存し、元より大きくはしない。変換できないファイルは `error.fileTypeInvalid`
 - 表示期間設定
+- 削除は `deleted_at` を入れ、行と画像・動画は残す。消した広告は、一覧・編集・配信・ユーザーページのどこにも出さず、個別広告の件数にも数えない
 - 全体/個別配信設定。`type` が `All` のものが全体広告、`One` のものが個別広告
 
 ##### 全体広告の申し込みと掲載

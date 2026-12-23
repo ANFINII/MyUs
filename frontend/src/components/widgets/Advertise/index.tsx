@@ -4,7 +4,8 @@ import { useQuery } from '@tanstack/react-query'
 import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
 import { globalAdvertisesQuery } from 'lib/query/options'
-import { getPersonalAdvertises } from 'api/internal/advertise'
+import { getPersonalAdvertises, postAdvertiseLog } from 'api/internal/advertise'
+import { AdLogSource, AdLogType, MediaType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import ButtonMore from 'components/parts/Button/More'
 import Card from 'components/parts/Card'
@@ -14,6 +15,8 @@ import style from './Advertise.module.scss'
 const FOLD_COUNT = 1
 
 interface Props {
+  mediaType: MediaType
+  mediaUlid: string
   userUlid: string
   isVideoOnly?: boolean
   isAutoPlay?: boolean
@@ -21,7 +24,7 @@ interface Props {
 }
 
 export default function Advertise(props: Props): React.JSX.Element {
-  const { userUlid, isVideoOnly = false, isAutoPlay = true, className } = props
+  const { mediaType, mediaUlid, userUlid, isVideoOnly = false, isAutoPlay = true, className } = props
 
   const { t } = useTranslation()
   const globals = useQuery(globalAdvertisesQuery(isVideoOnly))
@@ -37,6 +40,7 @@ export default function Advertise(props: Props): React.JSX.Element {
   const isFoldable = personalItems.length > FOLD_COUNT
   const visibleItems = isFoldable && !isMore ? personalItems.slice(0, FOLD_COUNT) : personalItems
 
+  const handleClick = (ulid: string) => postAdvertiseLog(ulid, { mediaType, mediaUlid, type: AdLogType.Click, source: AdLogSource.Aside })
   const handleGlobal = () => setIsGlobal(!isOpen)
   const handlePersonal = (ulid: string) => setPersonalUlids(personalUlids.includes(ulid) ? personalUlids.filter((v) => v !== ulid) : [...personalUlids, ulid])
   const handleMore = () => setIsMore(!isMore)
@@ -56,6 +60,7 @@ export default function Advertise(props: Props): React.JSX.Element {
             color="orange"
             isOpen={isOpen}
             isAutoPlay={isAutoPlay && isAdvertise}
+            onClick={() => handleClick(item.ulid)}
             onToggle={handleGlobal}
           />
         ))}

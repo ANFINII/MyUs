@@ -7,21 +7,25 @@ from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption, PageOption, SortOption, AD_PAGE_SIZE
 from myus.domain.advertise.price import ad_format, format_rate, regions_price
 from myus.domain.advertise.validation import AD_WEEKS, ad_video_max_seconds
+from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.data import MoneyData
 from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result, InputError, ValidationError
-from myus.utils.enum.advertise import AdType, AdStatus, AdFormat
+from myus.utils.enum.advertise import AdType, AdStatus, AdFormat, AdLogType, AdLogSource
 from myus.utils.enum.i18n import Region
+from myus.utils.enum.media import MediaType
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.map import prefecture_region, country_currency
 from myus.utils.functions.media import convert_ad_upload, probe_duration, probe_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from myus.utils.functions.validation import has_url
-from .convert import ad_pace, is_active, save_view_count_data, get_ad_price_data
+from .convert import ad_pace, is_active, save_view_count_data, save_ad_log_data, get_ad_price_data
 from .dto import AdvertiseCreateDTO, AdvertisePriceDTO, AdvertiseUpdateDTO
+from ..analytics.convert import media_analytics_data
+from ..media.common import get_media_repository
 from ..user.convert import get_author_map_data
 from ..user.core import get_user_data
 from ..user.dto import AuthorDTO
@@ -110,6 +114,7 @@ def create_advertise(user_id: int, input: AdvertiseCreateDTO, image: UploadedFil
         view_count=0,
         is_published=input.is_published,
         ends_on=None if is_all else input.ends_on,
+        deleted_at=None,
         created_at=datetime.min,
         updated_at=datetime.min,
         regions=input.regions if is_all else [],
@@ -379,9 +384,15 @@ def delete_advertises(user_id: int, ulids: list[str]) -> Result[None, FindError]
         log.warning("not found", ulids=ulids, user_id=user_id)
         return Result.err(NotFoundError("error.deleteFailed"))
 
-    delete_ret = repo.bulk_delete(ids)
-    if delete_ret.is_err:
-        return Result.err(delete_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    deleted_at = timezone.now()
+    save_ret = repo.bulk_save([replace(o, deleted_at=deleted_at) for o in objs])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
 
     return Result.ok(None)
 
@@ -410,6 +421,48 @@ def increment_advertise_view(ulid: str, ip_address: str) -> Result[int, FindErro
 
     view_count = view_count_ret.ok_value
     return Result.ok(view_count)
+
+
+@Result.shield_exception()
+def create_advertise_log(user_id: int | None, ulid: str, media_type: MediaType, media_ulid: str, type: AdLogType, source: AdLogSource, ip_address: str) -> Result[None, FindError]:
+    if source == AdLogSource.VIDEO and media_type != MediaType.VIDEO or type == AdLogType.PLAY and source != AdLogSource.VIDEO:
+        log.warning("source mismatch", media_type=media_type.value, type=type.value, source=source.value)
+        return Result.ok(None)
+
+    repo = injector.get(AdvertiseInterface)
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=True, advertise_type=AdType.ALL, status=AdStatus.ACTIVE, ends_on=timezone.localdate()), SortOption(), PageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0:
+        log.info("not found", ulid=ulid)
+        return Result.err(NotFoundError("error.adNotFound"))
+
+    media_repo = get_media_repository(media_type)
+    media_ids_ret = media_repo.get_ids(MediaFilterOption(ulid=media_ulid, is_published=True), MediaSortOption(), MediaPageOption(limit=1))
+    if media_ids_ret.is_err:
+        return Result.err(media_ids_ret.err_value)
+
+    media_ids = media_ids_ret.ok_value
+    medias_ret = media_repo.bulk_get(media_ids)
+    if medias_ret.is_err:
+        return Result.err(medias_ret.err_value)
+
+    medias = medias_ret.ok_value
+    if len(medias) == 0:
+        log.info("not found", media_type=media_type.value, media_ulid=media_ulid)
+        return Result.err(NotFoundError("error.mediaNotFound"))
+
+    media = medias[0]
+    if media.channel.owner.id == user_id:
+        return Result.ok(None)
+
+    save_ret = atomic_result(lambda: save_ad_log_data(ids[0], media_analytics_data(media_type, media), user_id, type, source, ip_address))
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
 
 
 @Result.shield_exception()

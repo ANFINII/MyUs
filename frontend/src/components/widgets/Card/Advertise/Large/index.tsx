@@ -23,17 +23,22 @@ interface Props {
   color: 'orange' | 'green'
   isOpen: boolean
   isAutoPlay: boolean
+  onClick?: () => void
   onToggle: () => void
 }
 
 export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
-  const { item, name, label, color, isOpen, isAutoPlay, onToggle } = props
+  const { item, name, label, color, isOpen, isAutoPlay, onClick, onToggle } = props
   const { ulid, title, url, image, video, viewCount, author } = item
 
   const { t } = useTranslation()
 
   const href = isHttpsUrl(url) ? url : undefined
-  const handleView = () => postAdvertiseView(ulid)
+
+  const handleView = () => {
+    postAdvertiseView(ulid)
+    if (href) onClick?.()
+  }
 
   const handleDetail = () => {
     if (!href) return

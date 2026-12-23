@@ -1672,7 +1672,7 @@
       "collect": {
         "title": "Information We Collect",
         "p1": "Account and profile: email address, username, nickname, name, date of birth, gender, country/region, phone number, and address",
-        "p2": "Usage records: actions such as views, likes, and follows, IP address, and cookies",
+        "p2": "Usage records: actions such as views, likes, and follows, ad plays and clicks, IP address, and cookies",
         "p3": "Payments: records of payments and earnings. Credit card numbers are handled by Stripe, and the operator does not receive them",
         "p4": "Posts: content you post and its title, description, and so on",
         "p5": "AI integration: the AI provider you registered and your encrypted API key"
@@ -1684,7 +1684,7 @@
         "p3": "To send notices and emails",
         "p4": "To prevent misuse and improve the Service",
         "p5": "To provide the AI features in chat and the blog editor",
-        "p6": "IP addresses are used to count views, set the price of site-wide ads, and limit login attempts",
+        "p6": "IP addresses are used to count views and ad plays and clicks, set the price of site-wide ads, and limit login attempts",
         "p7": "Country and prefecture are used to choose where site-wide ads are shown and for regional statistics"
       },
       "thirdParty": {

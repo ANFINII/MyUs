@@ -4365,6 +4365,61 @@
         ]
       }
     },
+    "/api/advertise/{ulid}/log": {
+      "post": {
+        "operationId": "myus_adapter_inbound_advertise_router_create_log",
+        "summary": "Create Log",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Advertise"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdvertiseLogIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/analytics": {
       "get": {
         "operationId": "myus_adapter_inbound_analytics_router_get",
@@ -16024,6 +16079,47 @@
           "view_count"
         ],
         "title": "AdvertiseViewOut",
+        "type": "object"
+      },
+      "AdLogSource": {
+        "enum": [
+          "Video",
+          "Aside"
+        ],
+        "title": "AdLogSource",
+        "type": "string"
+      },
+      "AdLogType": {
+        "enum": [
+          "Play",
+          "Click"
+        ],
+        "title": "AdLogType",
+        "type": "string"
+      },
+      "AdvertiseLogIn": {
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "media_ulid": {
+            "title": "Media Ulid",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/AdLogType"
+          },
+          "source": {
+            "$ref": "#/components/schemas/AdLogSource"
+          }
+        },
+        "required": [
+          "media_type",
+          "media_ulid",
+          "type",
+          "source"
+        ],
+        "title": "AdvertiseLogIn",
         "type": "object"
       },
       "AnalyticsIn": {

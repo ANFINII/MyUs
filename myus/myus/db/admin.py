@@ -349,16 +349,16 @@ class NotificationAdmin(admin.ModelAdmin):
 
 @admin.register(Advertise)
 class AdvertiseAdmin(admin.ModelAdmin):
-    list_display = ("id", "author", "title", "url", "view_count", "impression", "type", "status", "ends_on", "is_published", "created_at", "updated_at")
+    list_display = ("id", "author", "title", "url", "view_count", "impression", "type", "status", "ends_on", "is_published", "deleted_at", "created_at", "updated_at")
     list_select_related = ("author",)
     search_fields = ("title", "author__nickname", "created_at")
     ordering = ("author", "created_at")
-    readonly_fields = ("view_count", "impression", "created_at", "updated_at")
+    readonly_fields = ("view_count", "impression", "deleted_at", "created_at", "updated_at")
 
     # 詳細画面
     fieldsets = [
         ("編集項目", {"fields": ("author", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "ends_on", "is_published")}),
-        ("確認項目", {"fields": ("view_count", "impression", "created_at", "updated_at")})
+        ("確認項目", {"fields": ("view_count", "impression", "deleted_at", "created_at", "updated_at")})
     ]
 
 

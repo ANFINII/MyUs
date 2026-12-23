@@ -2,14 +2,21 @@ from datetime import date, timedelta
 from django.utils import timezone
 from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import AdvertiseInterface
+from myus.domain.advertise.log.data import AdvertiseLogData
+from myus.domain.advertise.log.interface import AdvertiseLogInterface, FilterOption as LogFilterOption, PageOption as LogPageOption, SortOption as LogSortOption
 from myus.domain.advertise.price import ACTIVE_USER_DAYS, ad_price, ad_used_days, format_rate, weekly_price
+from myus.domain.analytics.data import AnalyticsData
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.access_log import AccessType
-from myus.utils.enum.advertise import AdType, AdFormat
+from myus.utils.enum.advertise import AdType, AdFormat, AdLogType, AdLogSource
 from myus.utils.enum.i18n import Currency, Region
 from .dto import AdvertisePriceDTO
 from ..access_log.convert import get_active_user_count_data, save_access_data
+from ..analytics.convert import save_analytics_ids_data
+
+
+AD_LOG_INTERVAL = timedelta(minutes=5)
 
 
 @Result.shield_exception()
@@ -29,6 +36,33 @@ def save_view_count_data(ad_id: int, view_count: int, ip_address: str) -> Result
 
     new_view_count = view_count_ret.ok_value
     return Result.ok(new_view_count)
+
+
+@Result.shield_exception()
+def save_ad_log_data(ad_id: int, analytics: AnalyticsData, user_id: int | None, type: AdLogType, source: AdLogSource, ip_address: str) -> Result[None, FatalError]:
+    analytics_ids_ret = save_analytics_ids_data([analytics])
+    if analytics_ids_ret.is_err:
+        return Result.err(analytics_ids_ret.err_value)
+
+    analytics_ids = analytics_ids_ret.ok_value
+    analytics_id = analytics_ids[0]
+    now = timezone.now()
+    repo = injector.get(AdvertiseLogInterface)
+    filter = LogFilterOption(advertise_id=ad_id, analytics_id=analytics_id, type=type, source=source, ip_address=ip_address, created_from=now - AD_LOG_INTERVAL)
+    ids_ret = repo.get_ids(filter, LogSortOption(), LogPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) > 0:
+        return Result.ok(None)
+
+    obj = AdvertiseLogData(id=0, advertise_id=ad_id, analytics_id=analytics_id, user_id=user_id, type=type, source=source, ip_address=ip_address, created_at=now)
+    save_ret = repo.bulk_save([obj])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
 
 
 def is_active(ad: AdvertiseData, today: date) -> bool:

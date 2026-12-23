@@ -1,6 +1,6 @@
 import { MoneyOut } from 'api/schema/payment'
 import { AuthorOut } from 'api/schema/user'
-import { AdFormat, AdStatus, AdType, Region } from 'utils/constants/enum'
+import { AdFormat, AdLogSource, AdLogType, AdStatus, AdType, MediaType, Region } from 'utils/constants/enum'
 
 export interface AdvertiseCreateIn {
   title: string
@@ -60,6 +60,13 @@ export interface AdvertiseListOut {
 
 export interface AdvertiseViewOut {
   viewCount: number
+}
+
+export interface AdvertiseLogIn {
+  mediaType: MediaType
+  mediaUlid: string
+  type: AdLogType
+  source: AdLogSource
 }
 
 export interface AdvertisePriceIn {

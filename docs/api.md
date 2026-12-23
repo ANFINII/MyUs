@@ -366,6 +366,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `update` | PUT | `/api/advertise/{ulid}` | `putAdvertise`（advertise.ts） |
 | `delete` | DELETE | `/api/advertise` | `deleteAdvertises`（advertise.ts） |
 | `create_view` | POST | `/api/advertise/{ulid}/view` | `postAdvertiseView`（advertise.ts） |
+| `create_log` | POST | `/api/advertise/{ulid}/log` | `postAdvertiseLog`（advertise.ts） |
 
 ## PaymentAPI
 

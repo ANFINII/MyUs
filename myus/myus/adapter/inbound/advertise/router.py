@@ -2,14 +2,14 @@ from typing import assert_never
 from ninja import Router, File, Form, Query, UploadedFile
 from django.http import HttpRequest
 from myus.domain.advertise.interface import PageOption
-from myus.usecase.advertise.core import get_global_advertises, get_personal_advertises, increment_advertise_view, get_advertises_me, get_advertise_me, create_advertise, update_advertise, delete_advertises
+from myus.usecase.advertise.core import get_global_advertises, get_personal_advertises, increment_advertise_view, create_advertise_log, get_advertises_me, get_advertise_me, create_advertise, update_advertise, delete_advertises
 from myus.usecase.advertise.dto import AdvertiseCreateDTO, AdvertiseUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import get_client_ip
 from .convert import convert_advertises
-from .schema import AdvertiseListOut, AdvertiseViewOut, AdvertiseCreateIn, AdvertiseCreateOut, AdvertiseOut, AdvertiseUpdateIn
+from .schema import AdvertiseListOut, AdvertiseViewOut, AdvertiseLogIn, AdvertiseCreateIn, AdvertiseCreateOut, AdvertiseOut, AdvertiseUpdateIn
 from ..auth.router import auth_check
 from ..common.schema import BulkDeleteIn, ErrorOut, SearchIn, SuccessOut
 
@@ -198,3 +198,26 @@ class AdvertiseAPI:
 
         view_count = ret.ok_value
         return 200, AdvertiseViewOut(view_count=view_count)
+
+    @staticmethod
+    @router.post("/{ulid}/log", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def create_log(request: HttpRequest, ulid: str, input: AdvertiseLogIn):
+        log.info("request", ulid=ulid, input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        ret = create_advertise_log(user_id, ulid, input.media_type, input.media_ulid, input.type, input.source, get_client_ip(request))
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        return 200, None
