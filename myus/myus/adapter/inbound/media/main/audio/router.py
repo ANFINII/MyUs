@@ -295,7 +295,7 @@ class AudioAPI:
 
     @staticmethod
     @router.get("/{ulid}/hires/download", response={200: HiresUrlOut, 400: ErrorOut, 500: ErrorOut})
-    def get_hires_download(request: HttpRequest, ulid: str):
+    def get_hires_download_url(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
         user_id_ret = auth_check(request)

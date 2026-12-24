@@ -161,7 +161,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `update` | PUT | `/api/media/audio/{ulid}` | `putAudio`（media/update.ts） |
 | `delete` | DELETE | `/api/media/audio` | `deleteAudios`（media/delete.ts） |
 | `get_hires` | GET | `/api/media/audio/{ulid}/hires` | `getHires`（media/common.ts） |
-| `get_hires_download` | GET | `/api/media/audio/{ulid}/hires/download` | `getHiresDownload`（media/common.ts） |
+| `get_hires_download_url` | GET | `/api/media/audio/{ulid}/hires/download` | `getHiresDownloadUrl`（media/common.ts） |
 
 ## BlogAPI
 
@@ -208,7 +208,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `get` | GET | `/api/media/picture/{ulid}` | `getPicture`（media/detail.ts） |
 | `update` | PUT | `/api/media/picture/{ulid}` | `putPicture`（media/update.ts） |
 | `delete` | DELETE | `/api/media/picture` | `deletePictures`（media/delete.ts） |
-| `get_url` | GET | `/api/media/picture/{ulid}/url` | `getPictureUrl`（media/common.ts） |
+| `get_download_url` | GET | `/api/media/picture/{ulid}/download` | `getPictureDownloadUrl`（media/common.ts） |
 
 ## ChatAPI
 

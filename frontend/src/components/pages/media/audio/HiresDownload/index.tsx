@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { getHiresDownload } from 'api/internal/media/common'
+import { getHiresDownloadUrl } from 'api/internal/media/common'
 import { postPaymentProductCheckout } from 'api/internal/payment'
 import { ChannelOut } from 'api/schema/channel'
 import { HiresOut } from 'api/schema/media'
@@ -47,7 +47,7 @@ export default function HiresDownload(props: Props): React.JSX.Element {
 
   const handleDownload = async () => {
     handleLoading(true)
-    const ret = await getHiresDownload(audioUlid)
+    const ret = await getHiresDownloadUrl(audioUlid)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Get), true)

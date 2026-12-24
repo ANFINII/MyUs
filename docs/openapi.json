@@ -7412,8 +7412,8 @@
     },
     "/api/media/audio/{ulid}/hires/download": {
       "get": {
-        "operationId": "myus_adapter_inbound_media_main_audio_router_get_hires_download",
-        "summary": "Get Hires Download",
+        "operationId": "myus_adapter_inbound_media_main_audio_router_get_hires_download_url",
+        "summary": "Get Hires Download Url",
         "parameters": [
           {
             "in": "path",
@@ -9563,10 +9563,10 @@
         }
       }
     },
-    "/api/media/picture/{ulid}/url": {
+    "/api/media/picture/{ulid}/download": {
       "get": {
-        "operationId": "myus_adapter_inbound_media_main_picture_router_get_url",
-        "summary": "Get Url",
+        "operationId": "myus_adapter_inbound_media_main_picture_router_get_download_url",
+        "summary": "Get Download Url",
         "parameters": [
           {
             "in": "path",
