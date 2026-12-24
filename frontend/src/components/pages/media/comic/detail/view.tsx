@@ -36,7 +36,7 @@ export default function ComicDetail(props: Props): React.JSX.Element {
           isRest={pages.length < pageCount}
           isRtl
         />
-        {isLocked && product && <Paywall kind="read" title={t('media.comic.paywallTitle')} channel={other.channel} product={product} queryKey={queryKeys.mediaComic(other.ulid)} />}
+        {isLocked && product && <Paywall kind="read" title={t('media.comic.paywallTitle')} labels={[t('media.comic.pageRest', { count: pageCount - pages.length })]} channel={other.channel} product={product} queryKey={queryKeys.mediaComic(other.ulid)} />}
         <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
