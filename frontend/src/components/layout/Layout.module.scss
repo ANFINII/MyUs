@@ -8,3 +8,15 @@
     --search-tag-height: 0px;
   }
 }
+
+@media screen and (max-width: 760px) {
+  .layout {
+    &.media_detail {
+      --search-tag-height: 0px;
+
+      .search_tag {
+        display: none;
+      }
+    }
+  }
+}
