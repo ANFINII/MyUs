@@ -16,7 +16,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.encoder import start_encoder
-from myus.utils.functions.file import create_upload_part_url, create_upload_token, file_extension, read_upload_token, start_multipart_upload, video_path, delete_stored_files, delete_video_files, public_storage
+from myus.utils.functions.file import create_upload_part_url, create_upload_token, file_extension, read_upload_token, start_multipart_upload, video_path, delete_video_files, delete_thumbnails
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, upload_rule, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -375,7 +375,7 @@ def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, thumbnail: Uplo
         return Result.err(save_ret.err_value)
 
     if thumbnail is not None:
-        delete_stored_files([obj.thumbnail], public_storage())
+        delete_thumbnails([obj.thumbnail])
 
     if update_data.video != obj.video:
         delete_video_files(obj.video)
@@ -410,7 +410,7 @@ def delete_videos(user_id: int, ulids: list[str]) -> Result[None, FindError]:
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([obj.thumbnail for obj in objs], public_storage())
+    delete_thumbnails([obj.thumbnail for obj in objs])
     for obj in objs:
         delete_video_files(obj.video)
         delete_video_files(obj.convert)

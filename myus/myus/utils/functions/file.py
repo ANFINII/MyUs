@@ -29,6 +29,13 @@ def thumbnail_path(type: ImageUpload, ulid: str, extension: str) -> str:
     return f"images/{type.value}/channel_{ulid}/{new_ulid()}{extension}"
 
 
+def small_thumbnail_path(path: str) -> str:
+    directory, name = posixpath.split(path)
+    if not posixpath.basename(directory).startswith("channel_"):
+        return path
+    return posixpath.join(directory, f"{Path(name).stem}_small.webp")
+
+
 def video_path(type: MediaUpload, ulid: str, extension: str) -> str:
     return f"videos/{type.value}/channel_{ulid}/{new_ulid()}{extension}"
 
@@ -227,6 +234,10 @@ def delete_stored_files(paths: list[str], storage: Storage) -> None:
             storage.delete(path)
         except (BotoCoreError, ClientError, OSError) as e:
             log.error("delete failed", exc=e, path=path)
+
+
+def delete_thumbnails(paths: list[str]) -> None:
+    delete_stored_files([p for path in paths for p in (path, small_thumbnail_path(path))], public_storage())
 
 
 def original_video_path(path: str) -> str:
