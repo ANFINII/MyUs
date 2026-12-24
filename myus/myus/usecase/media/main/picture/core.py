@@ -15,7 +15,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import create_download_url, picture_storage, delete_stored_files, delete_thumbnails, create_small_url
+from myus.utils.functions.file import create_download_url, picture_storage, delete_stored_files, delete_thumbnails, create_thumbnail_url
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_picture_thumbnail, save_picture_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -145,7 +145,7 @@ def get_pictures(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: i
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    data = [replace(o, thumbnail=create_small_url(o.thumbnail), images=[]) for o in objs]
+    data = [replace(o, thumbnail=create_thumbnail_url(o.thumbnail), images=[]) for o in objs]
     return Result.ok((data, total))
 
 
@@ -288,7 +288,7 @@ def get_pictures_me(user_id: int, search: str, channel_ulid: str = "", limit: in
 
     objs = objs_ret.ok_value
 
-    data = [replace(o, thumbnail=create_small_url(o.thumbnail), images=[]) for o in objs]
+    data = [replace(o, thumbnail=create_thumbnail_url(o.thumbnail), images=[]) for o in objs]
     return Result.ok((data, total))
 
 

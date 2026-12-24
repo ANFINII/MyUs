@@ -10,7 +10,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError
 from myus.utils.enum.analytics import AnalyticsCompareMetric, AnalyticsObjectType, AnalyticsMetric, AnalyticsPeriod, AnalyticsSource
 from myus.utils.enum.media import MediaType
-from myus.utils.functions.file import create_small_url
+from myus.utils.functions.file import create_thumbnail_url
 from myus.utils.functions.map import analytics_compare_metrics
 from myus.utils.functions.transaction import atomic_result
 from .common import check_analytics_plan_data, convert_analytics_dailys, convert_analytics_sources, get_analytics_media_map_data, get_analytics_works_data, get_analytics_viewer_layer_data, get_analytics_viewer_age_data, get_analytics_sales_data, get_analytics_posts_data, get_analytics_earning_data, save_impression_data
@@ -189,7 +189,7 @@ def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: 
         media_type=media_type,
         ulid=media.ulid,
         title=media.title,
-        thumbnail=create_small_url(media.thumbnail),
+        thumbnail=create_thumbnail_url(media.thumbnail),
         view_count=media.view_count,
         like_count=media.like_count,
         published_at=media.published_at,
@@ -253,7 +253,7 @@ def get_analytics_compare(user_id: int, metric: AnalyticsCompareMetric) -> Resul
         for daily in dailys_ret.ok_value:
             counts[(daily.counted_on - published_on).days] += -daily.count if daily.metric == AnalyticsMetric.UNLIKE else daily.count
 
-        works.append(AnalyticsCompareWorkDTO(media_type=media_type, ulid=media.ulid, title=media.title, thumbnail=create_small_url(media.thumbnail), published_at=obj.published_at, counts=counts))
+        works.append(AnalyticsCompareWorkDTO(media_type=media_type, ulid=media.ulid, title=media.title, thumbnail=create_thumbnail_url(media.thumbnail), published_at=obj.published_at, counts=counts))
 
     return Result.ok(works)
 

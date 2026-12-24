@@ -36,7 +36,7 @@ def small_thumbnail_path(path: str) -> str:
     return posixpath.join(directory, f"{Path(name).stem}_small.webp")
 
 
-def create_small_url(path: str) -> str:
+def create_thumbnail_url(path: str) -> str:
     return create_url(small_thumbnail_path(path))
 
 

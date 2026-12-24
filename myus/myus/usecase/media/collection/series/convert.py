@@ -14,7 +14,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.media import MediaType
-from myus.utils.functions.file import create_small_url
+from myus.utils.functions.file import create_thumbnail_url
 from .dto import MediaSeriesDTO, SeriesItemDTO
 from ...common import get_media_repository
 from ....payment.subscription.convert import get_plan_data
@@ -124,7 +124,7 @@ def delete_series_media_data(media_type: MediaType, media_ids: list[int]) -> Res
 
 
 def convert_series_item(media: MediaDataType) -> SeriesItemDTO:
-    return SeriesItemDTO(ulid=media.ulid, title=media.title, thumbnail=create_small_url(media.thumbnail), view_count=media.view_count, is_published=media.is_published, published_at=media.published_at)
+    return SeriesItemDTO(ulid=media.ulid, title=media.title, thumbnail=create_thumbnail_url(media.thumbnail), view_count=media.view_count, is_published=media.is_published, published_at=media.published_at)
 
 
 @Result.shield_exception()
