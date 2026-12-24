@@ -8,6 +8,7 @@ from myus.utils.enum.payment import LedgerEntryType, PaymentType
 class PaymentSellerDTO:
     currency: Currency
     is_available: bool
+    can_register: bool
     is_registered: bool
     is_enabled: bool
 

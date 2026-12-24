@@ -8,6 +8,7 @@ import { UserMypageOut } from 'api/schema/user/setting'
 import { FetchError } from 'utils/constants/enum'
 import { plans } from 'utils/constants/plan'
 import { toDate } from 'utils/functions/datetime'
+import { hasPlanFeature } from 'utils/functions/user'
 import { useLoading } from 'components/hooks/useLoading'
 import { usePayment } from 'components/hooks/usePayment'
 import { useRouter } from 'components/hooks/useRouter'
@@ -45,8 +46,11 @@ export default function Payment(props: Props): React.JSX.Element {
   const isPastDue = isPaid && subscription.isPastDue
   const cancelNotice = isCanceled ? t('setting.payment.cancelScheduled', { periodEnd: toDate(subscription.periodEndsAt).toLocaleDateString(i18n.language) }) : ''
   const notice = isPastDue ? t('setting.payment.pastDue') : cancelNotice
-  const sellerPending = seller.isRegistered ? t('setting.payment.seller.pending') : t('setting.payment.seller.description')
-  const sellerNotice = seller.isEnabled ? t('setting.payment.seller.enabled') : sellerPending
+  const isPaidContent = hasPlanFeature(currentPlan, 'paidContent')
+  const sellerDescription = isPaidContent ? t('setting.payment.seller.description') : t('setting.payment.seller.descriptionPlan')
+  const sellerEnabled = isPaidContent ? t('setting.payment.seller.enabled') : t('setting.payment.seller.enabledPlan')
+  const sellerPending = seller.isRegistered ? t('setting.payment.seller.pending') : sellerDescription
+  const sellerNotice = seller.isEnabled ? sellerEnabled : sellerPending
 
   const handleChange = () => router.push('/setting/payment/change')
   const handleMethod = () => handleMethodPayment((locale) => postPaymentMethod({ locale }))
@@ -99,7 +103,7 @@ export default function Payment(props: Props): React.JSX.Element {
           </div>
         )}
 
-        {(seller.isAvailable || seller.isRegistered) && (
+        {(seller.canRegister || seller.isRegistered) && (
           <section className={style.seller}>
             <div className={style.seller_text}>
               <h2 className={style.seller_title}>{t('setting.payment.seller.title')}</h2>

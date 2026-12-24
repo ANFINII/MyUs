@@ -15687,6 +15687,10 @@
             "title": "Is Available",
             "type": "boolean"
           },
+          "can_register": {
+            "title": "Can Register",
+            "type": "boolean"
+          },
           "is_registered": {
             "title": "Is Registered",
             "type": "boolean"
@@ -15699,6 +15703,7 @@
         "required": [
           "currency",
           "is_available",
+          "can_register",
           "is_registered",
           "is_enabled"
         ],
