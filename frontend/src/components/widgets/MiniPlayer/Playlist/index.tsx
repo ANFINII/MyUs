@@ -89,7 +89,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
         </div>
         <div className={style.audios}>
           {audios.map(({ audio, i }, position) => (
-            <PlaylistItem key={audio.ulid} type="audio" name={audio.title} sub={audio.channel.name} isCurrent={i === index} isHires={isPlayableHires(audio)} isHiresPlaying={i === index && isHires && isPlayableHires(audio)} number={position + 1} onClick={() => select(i)} />
+            <PlaylistItem key={audio.ulid} type="audio" name={audio.title} sub={audio.channel.name} isCurrent={i === index} isHires={isPlayableHires(audio)} isHiresActive={i === index && isHires && isPlayableHires(audio)} number={position + 1} onClick={() => select(i)} />
           ))}
         </div>
       </div>

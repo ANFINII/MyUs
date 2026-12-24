@@ -8,7 +8,7 @@ interface Props {
   sub: string
   isCurrent: boolean
   isHires?: boolean
-  isHiresPlaying?: boolean
+  isHiresActive?: boolean
   disabled?: boolean
   thumbnail?: React.ReactNode
   number?: number
@@ -16,7 +16,7 @@ interface Props {
 }
 
 export default function MiniPlayerPlaylistItem(props: Props): React.JSX.Element {
-  const { type, name, sub, isCurrent, isHires = false, isHiresPlaying = false, disabled = false, thumbnail, number, onClick } = props
+  const { type, name, sub, isCurrent, isHires = false, isHiresActive = false, disabled = false, thumbnail, number, onClick } = props
 
   return (
     <button type="button" className={cx(style.item, style[type], isCurrent && style.current)} disabled={disabled} onClick={onClick}>
@@ -35,7 +35,7 @@ export default function MiniPlayerPlaylistItem(props: Props): React.JSX.Element 
         <span className={style.name}>{name}</span>
         <span className={style.sub}>{sub}</span>
       </div>
-      {isHires && <IconHires size="16" type="fill" className={cx(style.hires, isHiresPlaying && style.playing)} />}
+      {isHires && <IconHires size="16" type="fill" className={cx(style.hires, isHiresActive && style.active)} />}
     </button>
   )
 }
