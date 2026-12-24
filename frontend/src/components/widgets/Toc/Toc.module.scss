@@ -79,6 +79,7 @@
     width: 100%;
     padding: 8px 8px 8px 32px;
     font-size: 14px;
+    font-weight: 700;
     line-height: 1.6;
     text-align: left;
     word-break: auto-phrase;
@@ -127,10 +128,6 @@
       background: rgb(240, 240, 240);
     }
 
-    &.main {
-      font-weight: 700;
-    }
-
     &.sub::before {
       top: 14px;
       left: 8px;
@@ -152,7 +149,6 @@
     }
 
     &.active {
-      font-weight: 700;
       color: rgb(35, 40, 60);
       background: rgba(50, 150, 255, 0.12);
 
