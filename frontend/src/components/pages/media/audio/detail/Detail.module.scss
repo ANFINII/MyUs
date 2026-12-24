@@ -94,24 +94,32 @@
 
 @media screen and (max-width: 760px) {
   .media_detail_audio {
-    grid-template-columns: minmax(0, 1fr);
+    gap: 12px 16px;
+    grid-template-columns: 120px minmax(0, 1fr);
     padding: 12px;
 
     &.no_lyric {
       grid-template-columns: minmax(0, 1fr);
-    }
 
-    .thumbnail {
-      justify-self: center;
-      width: min(100%, 220px);
+      .thumbnail {
+        justify-self: center;
+        width: min(100%, 220px);
+      }
+
+      .actions {
+        grid-column: 1;
+        grid-row: auto;
+      }
     }
 
     .actions {
-      grid-row: auto;
+      align-self: end;
+      grid-column: 2;
+      grid-row: 1;
     }
 
     .lyric {
-      grid-column: auto;
+      grid-column: 1 / -1;
       grid-row: auto;
 
       > * {
@@ -120,15 +128,20 @@
     }
 
     &.expand {
+      grid-template-columns: 56px minmax(0, 1fr);
       grid-template-rows: none;
 
-      .thumbnail,
       .actions {
-        display: none;
+        align-self: center;
       }
 
       .lyric {
         min-height: 0;
+
+        > div {
+          height: calc(100svh - 148px - var(--mini-player-height, 0px));
+          max-height: none;
+        }
       }
     }
   }
