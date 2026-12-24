@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from .data import AdvertiseShareChannelData
@@ -11,7 +11,8 @@ class SortType(Enum):
 
 @dataclass(frozen=True, slots=True)
 class FilterOption:
-    is_approved: bool | None = None
+    channel_ids: list[int] = field(default_factory=list)
+    is_started: bool | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,4 +34,8 @@ class AdvertiseShareChannelInterface(ABC):
 
     @abstractmethod
     def bulk_get(self, ids: list[int]) -> Result[list[AdvertiseShareChannelData], FatalError]:
+        ...
+
+    @abstractmethod
+    def bulk_save(self, objs: list[AdvertiseShareChannelData]) -> Result[list[int], FatalError]:
         ...

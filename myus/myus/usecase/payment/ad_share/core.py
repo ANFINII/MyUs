@@ -1,12 +1,31 @@
-from datetime import date
+from datetime import date, timedelta
+from django.utils.timezone import localdate
+from myus.domain.advertise.price import AD_SHARE_TRANSFER_DAY
 from myus.domain.advertise.share.data import AdvertiseShareData
 from myus.domain.advertise.share.interface import FilterOption
+from myus.domain.advertise.share_channel.interface import AdvertiseShareChannelInterface
+from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result, ValidateError
 from myus.utils.functions.transaction import atomic_result
-from .convert import get_new_shares_data, get_shares_data, get_waiting_shares_data, save_new_shares_data, transfer_share_data
+from .convert import get_new_share_channels_data, get_new_shares_data, get_shares_data, get_waiting_shares_data, save_new_shares_data, transfer_share_data
 from .dto import AdShareDTO, AdShareTransferDTO
 from ...user.convert import get_author_map_data
+
+
+@Result.shield_exception()
+def start_ad_share_channels() -> Result[int, FatalError]:
+    objs_ret = get_new_share_channels_data()
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    repo = injector.get(AdvertiseShareChannelInterface)
+    save_ret = repo.bulk_save(objs)
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(len(objs))
 
 
 @Result.shield_exception()
@@ -70,3 +89,18 @@ def transfer_ad_shares() -> Result[AdShareTransferDTO, FatalError]:
             transferred_count += 1
 
     return Result.ok(AdShareTransferDTO(transferred_count=transferred_count, waiting_count=len(objs) - transferred_count))
+
+
+@Result.shield_exception()
+def transfer_monthly_ad_shares() -> Result[AdShareTransferDTO, ValidateError]:
+    today = localdate()
+    if today.day >= AD_SHARE_TRANSFER_DAY:
+        close_ret = close_ad_shares(today.replace(day=1) - timedelta(days=1))
+        if close_ret.is_err:
+            return Result.err(close_ret.err_value)
+
+    ret = transfer_ad_shares()
+    if ret.is_err:
+        return Result.err(ret.err_value)
+
+    return Result.ok(ret.ok_value)

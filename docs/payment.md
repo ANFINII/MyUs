@@ -299,30 +299,26 @@ destination charge なので、全額がいったん MyUs に入る。
 ## 広告の売上の分配
 全体広告の料金から引いた額の70% `AD_SHARE_RATE` を、投稿者に月ごとに送る。引き方は [myus.md](myus.md) の「予算」。
 
-- 対象は、`AdvertiseShareChannel` の `approved_at` に日時が入ったチャンネル。運営者が条件を確かめ、Django admin で入れる。その日時より後の `AdvertiseLog` の `amount` だけを数える
-- 月は日本時間で区切り、終わった月だけを締められる。ユーザーごとに、全部のチャンネルの額を足してから70%を出し、1円未満を切り捨てる
+- 対象は、`AdvertiseShareChannel` の `started_at` に日時が入ったチャンネル。その日時より後の `AdvertiseLog` の `amount` だけを数える
+- 始めるのは `start_ad_share_channels`。登録者100人 `AD_SHARE_SUBSCRIBER_MIN` 以上と、直近90日 `AD_SHARE_VIEW_DAYS` の6つのメディアの閲覧数の合計5,000回 `AD_SHARE_VIEW_MIN` 以上の、両方を満たしたチャンネルに行を足す。アーカイブしたチャンネルと垢バンした人のチャンネルは外す
+- 一度始めたチャンネルは、数が下回っても続ける
+- 止めるときは、Django admin で `started_at` を空にする。行が残っている間は、条件を満たしても始め直さない。止めた月の分は分配されない。前の月からの繰り越しは送る
+- 締めて送るのは `transfer_ad_shares`。毎月10日 `AD_SHARE_TRANSFER_DAY` から、前の月の分を締める。月は日本時間で区切り、終わった月だけを締められる。ユーザーごとに、全部のチャンネルの額を足してから70%を出し、1円未満を切り捨てる
 - 締めると `AdvertiseShare` に、分配の額 `amount` と送る額 `transfer_amount` を残す。残した額は、あとから変えない
 - まだ送っていない分との合計が1,000円 `AD_SHARE_MIN` に届き、口座が有効なら全額を送る。届かないか、口座が無ければ、次の月に繰り越す
 - 垢バンした人の分は、締めも送金もしない。退会した人には、ほかの人と同じように送る
 - 送金は Stripe の Transfer を直接作る。`transfer_group` を `ad_share:ユーザーの ulid:月` にし、作る前に同じ組の送金を探して、あれば新しく作らない。冪等キーは `transfer_group` と日付
-- Stripe の残高が足りないなどで送れなかった分は、次に流したときにもう一度送る。同じ日は同じ失敗が返ることがあるので、次の日に流す
+- Stripe の残高が足りないなどで送れなかった分は、次の回にもう一度送る。冪等キーに日付が入るので、遅くとも次の日には新しい送金として試す
 - 送ったら、同じトランザクションで `transferred_at` と、`AdSharePaid` の `PaymentEvent` を残す。worker が帳簿に `AdShare` として記帳する。webhook は使わない
 - `AdShare` の明細は、もとの取引が1つに決まらないので、取引 `transaction` を空にする
 - 送金を Stripe のダッシュボードで取り消しても、帳簿には記帳されない
 - 源泉徴収はせず、インボイスの登録番号が無くても同じ額を送る。調べたことは [research.md](research.md) の「広告の売上を分配するときの税金」
 
-毎月の流し方：
+`start_ad_share_channels` と `transfer_ad_shares` は、notifier が1日2回動かす。
 
-1. 前の月の全体広告の売上のうち、分配する額が Stripe の残高にあるかを確かめる。自動の入金で足りないときは、入金を止めておくか、残高を足す
-2. `transfer_ad_shares --month 2026-12` を `--confirm` 無しで流し、名前と額を見る。おかしな増え方の人がいれば、送る前に調べる。不正と分かった人は、チャンネルの `approved_at` を空にする。その月の分は分配されない。前の月からの繰り越しは送る
-3. `--confirm` を付けて流す
-
-本番では `run-task.sh` で流す。
-
-```bash
-infra/aws/prod/products/myus/compute/run-task.sh 'python manage.py transfer_ad_shares --month 2026-12'
-infra/aws/prod/products/myus/compute/run-task.sh 'python manage.py transfer_ad_shares --month 2026-12 --confirm'
-```
+- Stripe の自動の入金で残高が無くなると送れない。ダッシュボードの入金の設定で「最小残高」をオンにし、1か月の分配より多い額を残す
+- 額を先に見たいときは `transfer_ad_shares --month 2026-12 --dry-run`
+- notifier が1か月止まって締め損ねた月は、`transfer_ad_shares --month 2026-12` で締める
 
 ## 売上の明細
 - 投稿者は、決済の設定の画面で年を選び、自分の売上の明細を CSV でダウンロードできる。口座を登録した人に出し、プランでは絞らない
@@ -365,7 +361,8 @@ stripe listen --forward-to 127.0.0.1:8000/api/payment/webhook
 - `uv run python manage.py reproject --projector Transaction --confirm`：Projector の進捗を消し、`es_event` にある Transaction の集約から `PaymentTransaction` と `Purchase` を上書きする。行は消さない。worker を止めてから実行する
 - `uv run python manage.py reproject --projector Payout --confirm`：Projector の進捗を消し、`es_event` にある Payout の集約から `PaymentPayout` を上書きする。行は消さない。worker を止めてから実行する
 - `uv run python manage.py reproject --projector Ledger --confirm`：`PaymentLedgerEntry` と Projector の進捗を消し、`es_event` にある Ledger の集約から作り直す。事実索引は消さない。worker を止めてから実行する
-- `uv run python manage.py transfer_ad_shares --month 2026-12 --confirm`：広告の売上の分配を月ごとに締めて送る。`--confirm` が無いと、名前と額を出すだけ。同時に2つ動かさない
+- `uv run python manage.py start_ad_share_channels`：条件を満たしたチャンネルで、広告の売上の分配を始める。`--once` で1回だけ
+- `uv run python manage.py transfer_ad_shares`：毎月10日から、前の月の分配を締めて送る。`--once` で1回だけ。`--month 2026-12` で締め損ねた月を締め、`--dry-run` も付けると名前と額を出すだけ。同時に2つ動かさない
 - `uv run python manage.py close_ledger --provider stripe --year 2026 --confirm`：決済会社の会計年度の帳簿を閉じる。閉じた年度には記帳できない。`--confirm` が無いと何もしない
 - `uv run python manage.py reproject --projector Subscription --confirm`：Projector の進捗を消し、`es_event` にある Subscription の集約を最初のイベントの古い順に、`Subscription` へ上書きする。行は消さない。`UserPlan` は状態から上書きする。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
 - `uv run python manage.py export_ledger --from 2026-01-01 --to 2026-12-31`：期間の明細を日本時間の CSV で出す。`--to` の日も含む。列は日時・決済会社・種類・金額・消費税額・通貨・取引 ID・請求書番号・入金 ID・入金日

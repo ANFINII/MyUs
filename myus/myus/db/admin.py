@@ -369,7 +369,7 @@ class ChannelChoiceField(ModelChoiceField):
 
 @admin.register(AdvertiseShareChannel)
 class AdvertiseShareChannelAdmin(admin.ModelAdmin):
-    list_display = ("id", "channel", "owner", "subscriber_count", "approved_at", "created_at")
+    list_display = ("id", "channel", "owner", "subscriber_count", "started_at", "created_at")
     list_select_related = ("channel__owner",)
     search_fields = ("channel__name", "channel__owner__nickname")
     ordering = ("id",)
@@ -390,7 +390,7 @@ class AdvertiseShareChannelAdmin(admin.ModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "approved_at")}),
+        ("編集項目", {"fields": ("channel", "started_at")}),
         ("確認項目", {"fields": ("created_at",)}),
     ]
 

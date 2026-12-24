@@ -46,13 +46,13 @@ class Advertise(models.Model):
 
 class AdvertiseShareChannel(models.Model):
     """AdvertiseShareChannel"""
-    id          = models.BigAutoField(primary_key=True)
-    channel     = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="advertise_share_channels")
-    approved_at = models.DateTimeField(blank=True, null=True)
-    created_at  = models.DateTimeField(auto_now_add=True)
+    id         = models.BigAutoField(primary_key=True)
+    channel    = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="advertise_share_channels")
+    started_at = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self) -> str:
-        return f"{self.channel_id}:{self.approved_at}"
+        return f"{self.channel_id}:{self.started_at}"
 
     class Meta:
         db_table = "advertise_share_channel"

@@ -6,5 +6,5 @@ from datetime import datetime
 class AdvertiseShareChannelData:
     id: int
     channel_id: int
-    approved_at: datetime | None
+    started_at: datetime | None
     created_at: datetime

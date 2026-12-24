@@ -2,18 +2,22 @@ from dataclasses import replace
 from datetime import date, datetime, time, timedelta, timezone
 from django.utils.timezone import localdate, make_aware
 from myus.domain.advertise.log.interface import AdvertiseLogInterface, FilterOption as LogFilterOption, PageOption as LogPageOption, SortOption as LogSortOption
-from myus.domain.advertise.price import AD_SHARE_MIN, ad_share
+from myus.domain.advertise.price import AD_SHARE_MIN, AD_SHARE_SUBSCRIBER_MIN, AD_SHARE_VIEW_DAYS, AD_SHARE_VIEW_MIN, ad_share
 from myus.domain.advertise.share.data import AdvertiseShareData
 from myus.domain.advertise.share.interface import AdvertiseShareInterface, FilterOption as ShareFilterOption, PageOption as SharePageOption, SortOption as ShareSortOption
+from myus.domain.advertise.share_channel.data import AdvertiseShareChannelData
 from myus.domain.advertise.share_channel.interface import AdvertiseShareChannelInterface, FilterOption as ShareChannelFilterOption, PageOption as ShareChannelPageOption, SortOption as ShareChannelSortOption
-from myus.domain.channel.interface import ChannelInterface
+from myus.domain.analytics.daily.interface import AnalyticsDailyInterface, FilterOption as DailyFilterOption
+from myus.domain.channel.interface import ChannelInterface, FilterOption as ChannelFilterOption, PageOption as ChannelPageOption, SortOption as ChannelSortOption
 from myus.domain.payment.event.data import AdSharePaidContentData, PaymentEventData
 from myus.domain.payment.provider.data import TransferData, TransferFailedData, TransferSuccessData
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result, ValidateError, ValidationError
+from myus.utils.enum.analytics import AnalyticsMetric, AnalyticsObjectType
 from myus.utils.enum.i18n import Currency
+from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import PaymentProvider, WebhookEventType
 from myus.utils.functions.transaction import atomic_result
 from ..event.convert import save_payment_event_data
@@ -28,6 +32,70 @@ def month_range(month: date) -> tuple[datetime, datetime]:
     start = month.replace(day=1)
     end = (start + timedelta(days=31)).replace(day=1)
     return make_aware(datetime.combine(start, time.min)), make_aware(datetime.combine(end, time.min))
+
+
+@Result.shield_exception()
+def get_channel_view_count_data(channel_id: int) -> Result[int, FatalError]:
+    repo = injector.get(AnalyticsDailyInterface)
+    today = localdate()
+    filter = DailyFilterOption(
+        channel_id=channel_id,
+        object_types=[AnalyticsObjectType(t.value) for t in MediaType],
+        metrics=[AnalyticsMetric.VIEW],
+        counted_from=today - timedelta(days=AD_SHARE_VIEW_DAYS - 1),
+        counted_to=today,
+    )
+    totals_ret = repo.sum_by_day(filter)
+    if totals_ret.is_err:
+        return Result.err(totals_ret.err_value)
+
+    totals = totals_ret.ok_value
+    return Result.ok(sum(t.count for t in totals))
+
+
+@Result.shield_exception()
+def get_new_share_channels_data() -> Result[list[AdvertiseShareChannelData], FatalError]:
+    channel_repo = injector.get(ChannelInterface)
+    channel_ids_ret = channel_repo.get_ids(ChannelFilterOption(subscriber_min=AD_SHARE_SUBSCRIBER_MIN, is_archived=False), ChannelSortOption(), ChannelPageOption())
+    if channel_ids_ret.is_err:
+        return Result.err(channel_ids_ret.err_value)
+
+    channel_ids = channel_ids_ret.ok_value
+    if len(channel_ids) == 0:
+        return Result.ok([])
+
+    repo = injector.get(AdvertiseShareChannelInterface)
+    ids_ret = repo.get_ids(ShareChannelFilterOption(channel_ids=channel_ids), ShareChannelSortOption(), ShareChannelPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    share_channels_ret = repo.bulk_get(ids)
+    if share_channels_ret.is_err:
+        return Result.err(share_channels_ret.err_value)
+
+    share_channels = share_channels_ret.ok_value
+    saved_ids = {c.channel_id for c in share_channels}
+    channels_ret = channel_repo.bulk_get([id for id in channel_ids if id not in saved_ids])
+    if channels_ret.is_err:
+        return Result.err(channels_ret.err_value)
+
+    channels = channels_ret.ok_value
+    now = datetime.now(timezone.utc)
+    objs: list[AdvertiseShareChannelData] = []
+    for channel in channels:
+        if channel.owner.banned_at is not None:
+            continue
+
+        view_count_ret = get_channel_view_count_data(channel.id)
+        if view_count_ret.is_err:
+            return Result.err(view_count_ret.err_value)
+
+        view_count = view_count_ret.ok_value
+        if view_count >= AD_SHARE_VIEW_MIN:
+            objs.append(AdvertiseShareChannelData(id=0, channel_id=channel.id, started_at=now, created_at=now))
+
+    return Result.ok(objs)
 
 
 @Result.shield_exception()
@@ -69,7 +137,7 @@ def get_new_shares_data(month: date) -> Result[list[AdvertiseShareData], Validat
         return Result.err(ValidationError("Month not ended"))
 
     share_channel_repo = injector.get(AdvertiseShareChannelInterface)
-    share_channel_ids_ret = share_channel_repo.get_ids(ShareChannelFilterOption(is_approved=True), ShareChannelSortOption(), ShareChannelPageOption())
+    share_channel_ids_ret = share_channel_repo.get_ids(ShareChannelFilterOption(is_started=True), ShareChannelSortOption(), ShareChannelPageOption())
     if share_channel_ids_ret.is_err:
         return Result.err(share_channel_ids_ret.err_value)
 
@@ -79,9 +147,9 @@ def get_new_shares_data(month: date) -> Result[list[AdvertiseShareData], Validat
         return Result.err(share_channels_ret.err_value)
 
     share_channels = share_channels_ret.ok_value
-    approved_at_map = {c.channel_id: c.approved_at for c in share_channels if c.approved_at is not None}
+    started_at_map = {c.channel_id: c.started_at for c in share_channels if c.started_at is not None}
     channel_repo = injector.get(ChannelInterface)
-    channels_ret = channel_repo.bulk_get(list(approved_at_map))
+    channels_ret = channel_repo.bulk_get(list(started_at_map))
     if channels_ret.is_err:
         return Result.err(channels_ret.err_value)
 
@@ -109,7 +177,7 @@ def get_new_shares_data(month: date) -> Result[list[AdvertiseShareData], Validat
 
         total = 0
         for channel in [c for c in channels if c.owner.id == user_id]:
-            amount_ret = get_channel_amount_data(channel.id, max(approved_at_map[channel.id], start), end)
+            amount_ret = get_channel_amount_data(channel.id, max(started_at_map[channel.id], start), end)
             if amount_ret.is_err:
                 return Result.err(amount_ret.err_value)
 
