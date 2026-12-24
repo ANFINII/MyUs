@@ -45,8 +45,22 @@
     overflow: hidden;
   }
 
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
   .player {
     flex: 1;
+    min-width: 0;
+  }
+
+  .track {
+    display: flex;
+    gap: 12px;
   }
 
   .playlist {
@@ -81,7 +95,7 @@
     grid-template-columns: 40px minmax(0, 1fr) repeat(3, 32px);
     grid-template-areas:
       "thumbnail info playlist shuffle close"
-      "player player player prev next";
+      "controls controls controls controls controls";
     height: 103px;
     padding: 8px 8px 8px 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -105,24 +119,24 @@
       justify-self: center;
     }
 
-    .prev {
-      grid-area: prev;
-      justify-self: center;
-    }
-
-    .next {
-      grid-area: next;
-      justify-self: center;
-    }
 
     .close {
       grid-area: close;
       justify-self: center;
     }
 
-    .player {
-      grid-area: player;
-      margin-right: 8px;
+    .controls {
+      grid-area: controls;
+      gap: 8px;
+    }
+
+    .track {
+      gap: 0;
+    }
+
+    .prev,
+    .next {
+      width: 32px;
     }
   }
 }
