@@ -1,8 +1,8 @@
 .sidebar {
   position: fixed;
-  top: var(--header-height);
+  top: 56px;
   width: 72px;
-  height: calc(100% - var(--header-height));
+  height: calc(100% - 56px);
   background: rgb(0, 0, 50);
   z-index: 60;
   user-select: none;
