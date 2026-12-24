@@ -52,7 +52,6 @@ export default function MediaSeriesViewer(props: Props): React.JSX.Element {
 
   return (
     <ImageViewer
-      ulid={ulid}
       pages={pages}
       labels={labels}
       isFillScreen={isFillScreen}

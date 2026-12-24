@@ -10,7 +10,6 @@ import style from './ImageViewer.module.scss'
 const IDLE_MS = 2500
 
 interface Props {
-  ulid?: string
   pages: string[]
   labels?: string[]
   isFillScreen?: boolean
@@ -21,7 +20,7 @@ interface Props {
 }
 
 export default function ImageViewer(props: Props): React.JSX.Element {
-  const { ulid, pages, labels, isFillScreen = false, isRtl = false, onPage, renderPrev, renderNext } = props
+  const { pages, labels, isFillScreen = false, isRtl = false, onPage, renderPrev, renderNext } = props
 
   useFullscreenLandscape()
   const viewerRef = useRef<HTMLDivElement>(null)
@@ -29,7 +28,6 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   const [page, setPage] = useState<number>(0)
   const [isFull, setIsFull] = useState<boolean>(false)
   const [isIdle, setIsIdle] = useState<boolean>(false)
-  const [viewUlid, setViewUlid] = useState<string | undefined>(ulid)
 
   const firstPage = renderPrev ? -1 : 0
   const lastPage = renderNext ? pages.length : pages.length - 1
@@ -37,11 +35,6 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   const isNext = page > viewPage
   const renderConfirm = isNext ? renderNext : renderPrev
   const isConfirm = page !== viewPage && !!renderConfirm
-
-  if (viewUlid !== ulid) {
-    setViewUlid(ulid)
-    setPage(0)
-  }
 
   const handlePage = useCallback(
     (next: number) => {
