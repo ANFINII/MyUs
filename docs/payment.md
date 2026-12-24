@@ -304,11 +304,11 @@ destination charge なので、全額がいったん MyUs に入る。
 - 状態 `GET /payment/advertise/share/channel`・`get_ad_share_channel` は、今の登録者数と閲覧数、有効にできるか `can_enable`、状態 `status`（`Disabled`・`Enabled`・`Stopped`）、始めた日時を持ち主にだけ返す
 - 条件は、登録者100人 `AD_SHARE_SUBSCRIBER_MIN` 以上と、直近90日 `AD_SHARE_VIEW_DAYS` の6つのメディアの閲覧数の合計5,000回 `AD_SHARE_VIEW_MIN` 以上の両方。アーカイブしたチャンネルと垢バンした人のチャンネルは外す
 - 一度始めたチャンネルは、数が下回っても続ける
-- 持ち主が止めるボタンは無い。違反などで運営者が止めるときは、Django admin の一覧で「広告の収益を停止する」を選ぶ。`started_at` が空になり、画面では「停止」と出て、持ち主は有効にできず `error.adShareStopped` になる。まだ締めていない分は分配されない。「停止を解除し、今から有効にする」を選ぶと、その時から始まる。前の月からの繰り越しは送る
+- 持ち主が止めるボタンは無い。違反などで運営者が止めるときは、Django admin の一覧で「広告収益を停止する」を選ぶ。`started_at` が空になり、画面では「停止」と出て、持ち主は有効にできず `error.adShareStopped` になる。まだ締めていない分は分配されない。「停止を解除し、今から有効にする」を選ぶと、その時から始まる。前の月からの繰り越しは送る
 - 締めて送るのは `transfer_ad_shares`。毎月10日 `AD_SHARE_TRANSFER_DAY` から、前の月の分を締める。月は日本時間で区切り、終わった月だけを締められる。ユーザーごとに、全部のチャンネルの額を足してから70%を出し、1円未満を切り捨てる
 - 締めると `AdvertiseShare` に、分配の額 `amount` と送る額 `transfer_amount` を残す。残した額は、あとから変えない
 - まだ送っていない分との合計が1,000円 `AD_SHARE_MIN` に届き、口座が有効なら全額を送る。届かないか、口座がまだ有効でなければ、次の月に繰り越す
-- 投稿者は、購入の画面の「広告の収益」で月ごとの分配額・送金額・状態を見る。`GET /payment/advertise/share`・`get_ad_shares`
+- 投稿者は、購入の画面の「広告収益」で月ごとの分配額・送金額・状態を見る。`GET /payment/advertise/share`・`get_ad_shares`
 - 垢バンした人の分は、締めも送金もしない。退会した人には、ほかの人と同じように送る
 - 送金は Stripe の Transfer を直接作る。`transfer_group` を `ad_share:ユーザーの ulid:月` にし、作る前に同じ組の送金を探して、あれば新しく作らない。冪等キーは `transfer_group` と日付
 - Stripe の残高が足りないなどで送れなかった分は、次の回にもう一度送る。冪等キーに日付が入るので、遅くとも次の日には新しい送金として試す

@@ -394,7 +394,7 @@ class AdvertiseShareChannelAdmin(admin.ModelAdmin):
     def status(self, obj: AdvertiseShareChannel) -> str:
         return "有効" if obj.started_at is not None else "停止"
 
-    @admin.action(description="広告の収益を停止する")
+    @admin.action(description="広告収益を停止する")
     def stop(self, request: HttpRequest, queryset: QuerySet[AdvertiseShareChannel]) -> None:
         count = queryset.filter(started_at__isnull=False).update(started_at=None)
         self.message_user(request, f"{count}件を停止しました")
