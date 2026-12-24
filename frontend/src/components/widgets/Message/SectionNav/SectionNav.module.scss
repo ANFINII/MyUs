@@ -137,19 +137,22 @@
 
 @media screen and (max-width: 760px) {
   .chat_section_nav {
-    display: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    min-width: min(320px, 100%);
+    max-width: min(320px, 100%);
+    visibility: hidden;
+    background: rgb(255, 255, 255);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease, visibility 0.3s;
+    z-index: 60;
 
     &.open {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      display: flex;
-      min-width: 320px;
-      max-width: 320px;
+      visibility: visible;
       box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-      background: rgb(255, 255, 255);
-      z-index: 60;
+      transform: none;
     }
 
     .nav_back {
@@ -183,7 +186,15 @@
     position: absolute;
     inset: 0;
     display: block;
+    visibility: hidden;
     background: rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s;
     z-index: 60;
+
+    &.open {
+      visibility: visible;
+      opacity: 1;
+    }
   }
 }

@@ -34,7 +34,7 @@ export default function SectionNav(props: Props): React.JSX.Element {
 
   return (
     <>
-      {isDrawer && <div className={style.nav_backdrop} onClick={onDrawer} />}
+      <div className={cx(style.nav_backdrop, isDrawer && style.open)} onClick={onDrawer} />
       <div ref={navRef} className={cx(style.chat_section_nav, isDrawer && style.open)}>
         <div className={style.nav_back} onClick={onDrawer}>
           <IconArrow size="16" type="left" />
