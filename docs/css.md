@@ -62,6 +62,7 @@
 - アイコンのボタンの色は、`parts/Button/mixin.scss` の `icon_colors` を使う
 - メニューを開いたとき、最初の項目に色を付けない。`data-highlighted` ではなく `:focus-visible` で、キーボードのときだけ付ける
 - `z-index` は0〜100の10刻みにする。100が一番上で、サイドメニュー・LightBox・Toast・scrollbar の thumb など、ほかに被ってはいけないものだけが使う。ヘッダー・サイドバーの値は変えず、上に出てしまう側を下げる
+- 下のタブを隠す・出すときに一緒に動くものの `transition` は `0.2s` にする: `transition: transform 0.2s`
 - 同じプロパティを持つ複数のセレクタは、カンマ区切りでまとめる
 
 ## 詳細度
