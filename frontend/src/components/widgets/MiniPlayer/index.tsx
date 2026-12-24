@@ -101,10 +101,10 @@ export default function MiniPlayer(): React.JSX.Element {
         <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} playbackRate={speed} autoPlay isVolumeInline isHires={isPlayable && isHires} repeat={repeat} audioRef={audioRef} startTimeRef={startTimeRef} isMain={router.pathname === `/media/audio/${current.ulid}`} className={style.player} onEnded={next} onRepeat={toggleRepeat} />
         <div className={style.track}>
           <MiniPlayerButton className={style.prev} onClick={prev}>
-            <IconSkipTrack size="20" type="prev" />
+            <IconSkipTrack size="24" type="prev" />
           </MiniPlayerButton>
           <MiniPlayerButton className={style.next} onClick={next}>
-            <IconSkipTrack size="20" type="next" />
+            <IconSkipTrack size="24" type="next" />
           </MiniPlayerButton>
         </div>
       </div>

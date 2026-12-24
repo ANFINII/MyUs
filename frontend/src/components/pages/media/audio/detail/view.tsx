@@ -85,15 +85,15 @@ export default function AudioDetail(props: Props): React.JSX.Element {
                 type="button"
                 title={isPlaying ? t('player.pause') : t('player.play')}
                 aria-label={isPlaying ? t('player.pause') : t('player.play')}
-                className={cx(style.play, isLightPlayer(user.playerColor) && style.light, user.playerColor === PlayerColor.Black && style.black)}
+                className={cx(style.play, isLightPlayer(user.playerColor) && style.light, user.playerColor === PlayerColor.White && style.white)}
                 style={{ '--player-color': playerColorMap[user.playerColor] } as React.CSSProperties}
                 onClick={handlePlay}
               >
                 <IconPlay size="22" type={isPlaying ? 'pause' : 'play'} className={cx(!isPlaying && style.triangle)} />
               </button>
             )}
-            {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} channel={other.channel} product={product} isPurchased={isOwner || isPurchased} />}
-            <PlaylistAdd audioUlid={other.ulid} />
+            {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} channel={other.channel} product={product} isPurchased={isOwner || isPurchased} className={style.icon} />}
+            <PlaylistAdd audioUlid={other.ulid} className={style.icon} />
           </div>
           {lyric && (
             <div className={style.lyric}>
