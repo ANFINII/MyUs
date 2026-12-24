@@ -108,6 +108,7 @@ export interface PaymentSellerOnboardIn {
 export interface PaymentSellerOut {
   currency: Currency
   isAvailable: boolean
+  canRegister: boolean
   isRegistered: boolean
   isEnabled: boolean
 }

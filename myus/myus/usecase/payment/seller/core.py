@@ -32,7 +32,8 @@ def get_seller(user_id: int) -> Result[PaymentSellerDTO, FindError]:
         return Result.err(NotFoundError("error.userNotFound"))
 
     plan = get_plan(user.user_plan.plan)
-    is_available = plan is not None and plan.is_paid_content and user.profile.country in SELLER_COUNTRIES
+    can_register = user.profile.country in SELLER_COUNTRIES
+    is_available = plan is not None and plan.is_paid_content and can_register
     currency = country_currency(user.profile.country)
 
     obj_ret = get_payment_seller_data(user_id)
@@ -41,10 +42,10 @@ def get_seller(user_id: int) -> Result[PaymentSellerDTO, FindError]:
 
     obj = obj_ret.ok_value
     if obj is None:
-        return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, is_registered=False, is_enabled=False))
+        return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, can_register=can_register, is_registered=False, is_enabled=False))
 
     if obj.is_enabled:
-        return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, is_registered=True, is_enabled=True))
+        return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, can_register=can_register, is_registered=True, is_enabled=True))
 
     repo = get_payment_repository(obj.provider)
     status_ret = repo.get_seller(obj.external_id)
@@ -58,10 +59,10 @@ def get_seller(user_id: int) -> Result[PaymentSellerDTO, FindError]:
                 save_ret = save_payment_seller_data(replace(obj, is_enabled=is_enabled))
                 if save_ret.is_err:
                     return Result.err(save_ret.err_value)
-            return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, is_registered=True, is_enabled=is_enabled))
+            return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, can_register=can_register, is_registered=True, is_enabled=is_enabled))
         case SellerStatusFailedData(error=error, message=message):
             log.warning("seller status failed", user_id=user_id, error=error.value, message=message)
-            return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, is_registered=True, is_enabled=obj.is_enabled))
+            return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, can_register=can_register, is_registered=True, is_enabled=obj.is_enabled))
         case _:
             assert_never(status)
 
@@ -75,11 +76,6 @@ def onboard_seller(user_id: int, locale: Locale) -> Result[SellerOnboardResult, 
     user = user_ret.ok_value
     if user is None:
         return Result.err(NotFoundError("error.userNotFound"))
-
-    plan = get_plan(user.user_plan.plan)
-    if plan is None or not plan.is_paid_content:
-        log.info("plan required", user_id=user_id)
-        return Result.err(ForbiddenError("error.paidContentPlanRequired"))
 
     if user.profile.country not in SELLER_COUNTRIES:
         log.info("seller country unavailable", user_id=user_id)

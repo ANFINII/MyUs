@@ -1040,10 +1040,12 @@
       "checkoutCancelHeading": "Payment was canceled",
       "checkoutCancelMessage": "You have not been charged.",
       "seller": {
-        "title": "Sell your content",
+        "title": "Receiving earnings",
         "description": "To sell, register an account to receive your earnings.",
+        "descriptionPlan": "You can register an account to receive your earnings. To sell content, you need the Standard plan or higher.",
         "pending": "Your account registration is not finished. Please continue.",
         "enabled": "Your account is registered. You can sell your content.",
+        "enabledPlan": "Your account is registered. To sell content, you need the Standard plan or higher.",
         "register": "Register account",
         "continue": "Continue registration"
       },
@@ -2164,7 +2166,7 @@
         "begin": {
           "title": "How to start",
           "items": {
-            "i1": "Register an account to receive payouts from Selling content on the plans page.",
+            "i1": "Register an account to receive payouts from Receiving earnings on the plans page.",
             "i2": "Set a price on the create or edit page of a post.",
             "i3": "In Manage, the Purchase tab lists what you bought, the Sale tab lists what was bought from you, and the Membership tab lists the channels you joined. You can download the sales statement from the Sale tab."
           }

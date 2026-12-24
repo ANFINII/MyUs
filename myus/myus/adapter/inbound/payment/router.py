@@ -582,7 +582,7 @@ class PaymentAPI:
                     assert_never(seller_ret.err_value)
 
         seller = seller_ret.ok_value
-        return 200, PaymentSellerOut(currency=seller.currency, is_available=seller.is_available, is_registered=seller.is_registered, is_enabled=seller.is_enabled)
+        return 200, PaymentSellerOut(currency=seller.currency, is_available=seller.is_available, can_register=seller.can_register, is_registered=seller.is_registered, is_enabled=seller.is_enabled)
 
     @staticmethod
     @router.post("/seller/onboard", response={200: PaymentSellerOnboardOut, 400: ErrorOut, 500: ErrorOut})
