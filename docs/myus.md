@@ -442,6 +442,7 @@
 
 #### WatchLater
 - 後で見る動画。ユーザーと動画を1行で持ち、この組で一意。プランで制限せず、誰でも使える
+- ビデオの詳細の下の一覧も、一覧のカードと同じく、カーソルを乗せるとサムネイルで再生し、「後で見る」に足すボタンが出る。`widgets/Card/Media/Video/Side`
 - 動画の詳細で `POST /media/collection/watch-later` に `is_watch_later` を送って入れ外しする。入れたかどうかは詳細の `mediaUser.is_watch_later` で返す
 - 一覧は `GET /media/collection/watch-later` が入れた日時の新しい順で返す。公開中の動画だけを出す
 - 画面はサイドメニューの「後で見る」から開く `/menu/watch-later`

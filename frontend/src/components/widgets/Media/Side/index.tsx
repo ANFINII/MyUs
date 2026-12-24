@@ -9,16 +9,16 @@ interface Props {
   href: string
   src: string
   media: MediaOut
-  jacket?: React.ReactNode
+  thumbnail?: React.ReactNode
 }
 
 export default function MediaSide(props: Props): React.JSX.Element {
-  const { href, src, media, jacket } = props
+  const { href, src, media, thumbnail } = props
 
-  if (jacket) {
+  if (thumbnail) {
     return (
       <section>
-        <CardRow thumbnail={jacket}>
+        <CardRow thumbnail={thumbnail}>
           <Link href={href} className={style.info_link}>
             <CardMediaContentBase media={media} isSide />
           </Link>

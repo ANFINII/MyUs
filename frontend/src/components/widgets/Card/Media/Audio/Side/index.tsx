@@ -20,5 +20,5 @@ export default function AudioSide(props: Props): React.JSX.Element {
     </div>
   )
 
-  return <MediaSide href={`/media/audio/${ulid}`} src={thumbnail || channel.avatar} media={item} jacket={jacket} />
+  return <MediaSide href={`/media/audio/${ulid}`} src={thumbnail || channel.avatar} media={item} thumbnail={jacket} />
 }
