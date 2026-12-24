@@ -17,18 +17,22 @@
   .copy {
     display: none;
   }
+}
 
-  &.flow {
+@media screen and (max-width: 880px) {
+  .title {
     text-overflow: clip;
 
-    .link {
-      display: inline-flex;
-      gap: 40px;
-      animation: title_flow 12s linear infinite;
-    }
+    &.flow {
+      .link {
+        display: inline-flex;
+        gap: 40px;
+        animation: title_flow 12s linear infinite;
+      }
 
-    .copy {
-      display: inline;
+      .copy {
+        display: inline;
+      }
     }
   }
 }

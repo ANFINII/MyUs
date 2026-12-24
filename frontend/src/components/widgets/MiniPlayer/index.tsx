@@ -77,8 +77,8 @@ export default function MiniPlayer(): React.JSX.Element {
       <div className={style.info}>
         <MiniPlayerTitle key={current.ulid} href={`/media/audio/${current.ulid}`} title={current.title} />
         <div className={style.sub}>
-          <span className={style.channel}>{current.channel.name}</span>
           {isPlayable && <HiresToggle size="16" className={style.hires} />}
+          <span className={style.channel}>{current.channel.name}</span>
         </div>
       </div>
       <div className={style.playlist}>

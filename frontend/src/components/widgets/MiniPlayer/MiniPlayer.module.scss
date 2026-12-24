@@ -34,7 +34,7 @@
   }
 
   .hires {
-    margin: -4px 0 -4px auto;
+    margin: -4px 0;
   }
 
   .channel {
@@ -88,9 +88,9 @@
 
   .mini_player {
     display: grid;
-    column-gap: 0;
+    column-gap: 4px;
     row-gap: 4px;
-    grid-template-columns: 40px minmax(0, 1fr) repeat(3, 32px);
+    grid-template-columns: 40px minmax(0, 1fr) repeat(3, auto);
     grid-template-areas:
       "thumbnail info playlist shuffle close"
       "player player player prev next";
@@ -109,27 +109,23 @@
 
     .playlist {
       grid-area: playlist;
-      justify-content: center;
     }
 
     .shuffle {
       grid-area: shuffle;
-      justify-self: center;
     }
 
     .prev {
       grid-area: prev;
-      justify-self: center;
     }
 
     .next {
       grid-area: next;
-      justify-self: center;
     }
 
     .close {
       grid-area: close;
-      justify-self: center;
+      margin: 0 12px;
     }
 
     .player {
