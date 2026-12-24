@@ -1,8 +1,12 @@
 import pytest
 from collections.abc import Callable
 from datetime import date, datetime, timedelta, timezone
+from django.contrib.admin import AdminSite
+from django.contrib.messages.storage.fallback import FallbackStorage
 from django.core.management import call_command
 from django.core.management.base import CommandError
+from django.http import HttpRequest
+from myus.db.admin import AdvertiseShareChannelAdmin
 from myus.db.models.advertise import Advertise, AdvertiseShare, AdvertiseShareChannel
 from myus.db.models.analytics import Analytics, AnalyticsDaily
 from myus.db.models.channel import Channel
@@ -15,6 +19,7 @@ from myus.usecase.payment.event.core import process_payment_events
 from myus.usecase.payment.ledger.core import export_ledger, reproject_ledgers
 from myus.usecase.payment.seller.core import get_seller, onboard_seller
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.advertise import AdShareStatus
 from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import LedgerEntryType, PaymentProvider
 from tests.fakes import FakePayment
@@ -190,6 +195,13 @@ def open_seller(owner: User) -> None:
     PaymentSeller.objects.create(user=owner, external_id=f"acct_{owner.username}", provider=PaymentProvider.STRIPE, is_enabled=True)
 
 
+def admin_request() -> HttpRequest:
+    request = HttpRequest()
+    setattr(request, "session", {})
+    setattr(request, "_messages", FallbackStorage(request))
+    return request
+
+
 def add_views(owner: User, subscriber_count: int, view_count: int, days_ago: int) -> Channel:
     channel = Channel.objects.create(owner=owner, name="channel", subscriber_count=subscriber_count, is_default=True)
     for object_type, count in (("Video", view_count - 1), ("Blog", 1), ("Channel", 9000)):
@@ -244,10 +256,15 @@ def test_enabled_channel_keeps_start_and_stopped_channel_is_not_enabled_again(ma
     assert get_ad_share_channel(bob.id, channel.ulid).ok_value.started_at == started_at
 
     Channel.objects.update(subscriber_count=100)
-    AdvertiseShareChannel.objects.update(started_at=None)
+    AdvertiseShareChannelAdmin(AdvertiseShareChannel, AdminSite()).stop(admin_request(), AdvertiseShareChannel.objects.all())
     share_channel = get_ad_share_channel(bob.id, channel.ulid).ok_value
-    assert share_channel.is_stopped and not share_channel.can_enable
+    assert share_channel.status == AdShareStatus.STOPPED and not share_channel.can_enable
     assert enable_ad_share_channel(bob.id, channel.ulid).err_value.message == "error.adShareStopped"
+
+    AdvertiseShareChannelAdmin(AdvertiseShareChannel, AdminSite()).resume(admin_request(), AdvertiseShareChannel.objects.all())
+    resumed = get_ad_share_channel(bob.id, channel.ulid).ok_value
+    assert resumed.status == AdShareStatus.ENABLED
+    assert resumed.started_at is not None and started_at is not None and resumed.started_at > started_at
 
 
 @pytest.mark.django_db

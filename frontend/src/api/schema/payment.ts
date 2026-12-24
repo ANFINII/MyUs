@@ -1,5 +1,5 @@
 import { ChannelOut } from 'api/schema/channel'
-import { Currency, Locale, MediaType, ProductStatus } from 'utils/constants/enum'
+import { AdShareStatus, Currency, Locale, MediaType, ProductStatus } from 'utils/constants/enum'
 
 export interface MoneyOut {
   amount: number
@@ -108,7 +108,7 @@ export interface PaymentAdvertiseShareChannelOut {
   subscriberCount: number
   viewCount: number
   canEnable: boolean
-  isStopped: boolean
+  status: AdShareStatus
   startedAt?: Date
 }
 

@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
+from myus.utils.enum.advertise import AdShareStatus
 from ...user.dto import AuthorDTO
 
 
@@ -16,7 +17,7 @@ class AdShareChannelDTO:
     subscriber_count: int
     view_count: int
     can_enable: bool
-    is_stopped: bool
+    status: AdShareStatus
     started_at: datetime | None
 
 

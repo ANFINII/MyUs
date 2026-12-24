@@ -1,5 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel
+from myus.utils.enum.advertise import AdShareStatus
 from myus.utils.enum.i18n import Currency, Locale
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType, PaymentType, ProductStatus
@@ -119,7 +120,7 @@ class PaymentAdvertiseShareChannelOut(BaseModel):
     subscriber_count: int
     view_count: int
     can_enable: bool
-    is_stopped: bool
+    status: AdShareStatus
     started_at: datetime | None
 
 

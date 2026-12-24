@@ -17,6 +17,12 @@ class AdFormat(str, Enum):
     VIDEO = "Video"
 
 
+class AdShareStatus(str, Enum):
+    DISABLED = "Disabled"
+    ENABLED = "Enabled"
+    STOPPED = "Stopped"
+
+
 class AdLogType(str, Enum):
     PLAY = "Play"
     CLICK = "Click"

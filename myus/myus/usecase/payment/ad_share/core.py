@@ -8,8 +8,9 @@ from myus.domain.advertise.share_channel.interface import AdvertiseShareChannelI
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result, ValidateError
+from myus.utils.enum.advertise import AdShareStatus
 from myus.utils.functions.transaction import atomic_result
-from .convert import get_channel_view_count_data, get_new_shares_data, get_share_channel_data, get_shares_data, get_waiting_shares_data, save_new_shares_data, transfer_share_data
+from .convert import get_channel_view_count_data, get_new_shares_data, get_share_channel_data, get_shares_data, get_waiting_shares_data, save_new_shares_data, share_status, transfer_share_data
 from .dto import AdShareChannelDTO, AdShareDTO, AdShareMonthlyDTO, AdShareTransferDTO
 from ..seller.convert import get_payment_seller_data
 from ...channel.core import get_channel_data
@@ -61,7 +62,7 @@ def get_ad_share_channel(user_id: int, channel_ulid: str) -> Result[AdShareChann
         subscriber_count=channel.subscriber_count,
         view_count=view_count,
         can_enable=share_channel is None and is_condition_met,
-        is_stopped=share_channel is not None and share_channel.started_at is None,
+        status=share_status(share_channel),
         started_at=share_channel.started_at if share_channel is not None else None,
     ))
 
@@ -73,10 +74,10 @@ def enable_ad_share_channel(user_id: int, channel_ulid: str) -> Result[None, Acc
         return Result.err(obj_ret.err_value)
 
     obj = obj_ret.ok_value
-    if obj.started_at is not None:
+    if obj.status == AdShareStatus.ENABLED:
         return Result.ok(None)
 
-    if obj.is_stopped:
+    if obj.status == AdShareStatus.STOPPED:
         log.info("ad share stopped", channel_ulid=channel_ulid)
         return Result.err(ForbiddenError("error.adShareStopped"))
 

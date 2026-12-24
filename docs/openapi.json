@@ -15877,6 +15877,15 @@
         "title": "PaymentAdvertiseShareOut",
         "type": "object"
       },
+      "AdShareStatus": {
+        "enum": [
+          "Disabled",
+          "Enabled",
+          "Stopped"
+        ],
+        "title": "AdShareStatus",
+        "type": "string"
+      },
       "PaymentAdvertiseShareChannelOut": {
         "properties": {
           "subscriber_count": {
@@ -15891,9 +15900,8 @@
             "title": "Can Enable",
             "type": "boolean"
           },
-          "is_stopped": {
-            "title": "Is Stopped",
-            "type": "boolean"
+          "status": {
+            "$ref": "#/components/schemas/AdShareStatus"
           },
           "started_at": {
             "anyOf": [
@@ -15912,7 +15920,7 @@
           "subscriber_count",
           "view_count",
           "can_enable",
-          "is_stopped",
+          "status",
           "started_at"
         ],
         "title": "PaymentAdvertiseShareChannelOut",

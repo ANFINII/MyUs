@@ -570,7 +570,7 @@ class PaymentAPI:
                     assert_never(share_channel_ret.err_value)
 
         share_channel = share_channel_ret.ok_value
-        return 200, PaymentAdvertiseShareChannelOut(subscriber_count=share_channel.subscriber_count, view_count=share_channel.view_count, can_enable=share_channel.can_enable, is_stopped=share_channel.is_stopped, started_at=share_channel.started_at)
+        return 200, PaymentAdvertiseShareChannelOut(subscriber_count=share_channel.subscriber_count, view_count=share_channel.view_count, can_enable=share_channel.can_enable, status=share_channel.status, started_at=share_channel.started_at)
 
     @staticmethod
     @router.post("/advertise/share/channel", response={200: None, 400: ErrorOut, 500: ErrorOut})

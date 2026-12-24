@@ -4,6 +4,7 @@ import { postPaymentSellerOnboard } from 'api/internal/payment'
 import { ChannelOut } from 'api/schema/channel'
 import { PaymentAdvertiseShareChannelOut, PaymentMembershipOut, PaymentSellerOut } from 'api/schema/payment'
 import { UserMypageOut } from 'api/schema/user/setting'
+import { adShareStatusMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { formatPrice } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -45,7 +46,7 @@ export default function SettingMypage(props: Props): React.JSX.Element {
   const channelIndex = channels.findIndex((c) => c.ulid === channelUlid)
   const channel = channels[channelIndex]
   const membership = memberships[channelIndex]
-  const startedAt = shareChannels[channelIndex]?.startedAt
+  const shareChannel = shareChannels[channelIndex]
   const price = membership?.price
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
 
@@ -128,7 +129,7 @@ export default function SettingMypage(props: Props): React.JSX.Element {
               <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{channel.description}</div>
             </TableRow>
             <TableRow label={t('setting.mypage.adShare')} isIndent>
-              {startedAt ? t('setting.mypage.adShareEnabled', { date: formatNumericDate(startedAt) }) : t('setting.mypage.adShareDisabled')}
+              {shareChannel && adShareStatusMap[shareChannel.status](t, shareChannel.startedAt ? formatNumericDate(shareChannel.startedAt) : '')}
             </TableRow>
             <TableRow label={t('setting.mypage.membership')} isIndent>
               {price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')}

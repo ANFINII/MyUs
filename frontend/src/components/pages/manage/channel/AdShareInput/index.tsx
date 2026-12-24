@@ -4,7 +4,8 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { postPaymentAdShareChannel } from 'api/internal/payment'
 import { PaymentAdvertiseShareChannelOut, PaymentSellerOut } from 'api/schema/payment'
-import { FetchError } from 'utils/constants/enum'
+import { AdShareStatus, FetchError } from 'utils/constants/enum'
+import { adShareStatusMap } from 'utils/constants/map'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
@@ -19,7 +20,7 @@ interface Props {
 
 export default function AdShareInput(props: Props): React.JSX.Element {
   const { channelUlid, shareChannel, seller } = props
-  const { subscriberCount, viewCount, canEnable, isStopped, startedAt } = shareChannel
+  const { subscriberCount, viewCount, canEnable, status, startedAt } = shareChannel
 
   const queryClient = useQueryClient()
   const { t } = useTranslation()
@@ -42,7 +43,7 @@ export default function AdShareInput(props: Props): React.JSX.Element {
   }
 
   const hint = () => {
-    if (isStopped) return t('error.adShareStopped')
+    if (status === AdShareStatus.Stopped) return t('error.adShareStopped')
     if (!canEnable) return t('setting.mypage.adShareConditionHint', { subscriber: subscriberCount.toLocaleString(), view: viewCount.toLocaleString() })
     if (!seller.canRegister) return t('error.sellerCountryUnavailable')
     if (!seller.isEnabled) return t('setting.mypage.adShareSellerHint')
@@ -53,14 +54,14 @@ export default function AdShareInput(props: Props): React.JSX.Element {
     <>
       <InputAction
         label={t('setting.mypage.adShare')}
-        value={startedAt ? t('setting.mypage.adShareEnabled', { date: formatNumericDate(startedAt) }) : t('setting.mypage.adShareDisabled')}
-        action={startedAt ? undefined : t('setting.mypage.adShareEnable')}
+        value={adShareStatusMap[status](t, startedAt ? formatNumericDate(startedAt) : '')}
+        action={status === AdShareStatus.Disabled ? t('setting.mypage.adShareEnable') : undefined}
         color="blue"
         disable={!canEnable || !seller.isEnabled}
         loading={loading}
         onClick={handleEnable}
       />
-      {!startedAt && (
+      {status !== AdShareStatus.Enabled && (
         <PlanHint
           text={hint()}
           href={isSellerHint ? '/setting/mypage' : '/menu/userpolicy'}

@@ -15,6 +15,7 @@ from myus.domain.payment.provider.interface import PaymentInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result, ValidateError, ValidationError
+from myus.utils.enum.advertise import AdShareStatus
 from myus.utils.enum.analytics import AnalyticsMetric, AnalyticsObjectType
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
@@ -26,6 +27,14 @@ from ...user.core import get_user_data
 
 
 LOG_BATCH_SIZE = 1000
+
+
+def share_status(share_channel: AdvertiseShareChannelData | None) -> AdShareStatus:
+    if share_channel is None:
+        return AdShareStatus.DISABLED
+    if share_channel.started_at is None:
+        return AdShareStatus.STOPPED
+    return AdShareStatus.ENABLED
 
 
 def month_range(month: date) -> tuple[datetime, datetime]:
