@@ -90,10 +90,10 @@
     display: grid;
     column-gap: 4px;
     row-gap: 4px;
-    grid-template-columns: 40px minmax(0, 1fr) repeat(5, auto);
+    grid-template-columns: 40px minmax(0, 1fr) repeat(3, auto);
     grid-template-areas:
-      "thumbnail info playlist shuffle prev next close"
-      "player player player player player player player";
+      "thumbnail info playlist shuffle close"
+      "player player player prev next";
     height: 103px;
     padding: 8px 8px 8px 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
