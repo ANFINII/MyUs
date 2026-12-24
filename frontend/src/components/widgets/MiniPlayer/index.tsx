@@ -13,9 +13,9 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
-import IconChevron from 'components/parts/Icon/Chevron'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconShuffle from 'components/parts/Icon/Shuffle'
+import IconSkipTrack from 'components/parts/Icon/SkipTrack'
 import AudioPlayer from 'components/widgets/AudioPlayer'
 import HiresToggle from 'components/widgets/HiresToggle'
 import MiniPlayerButton from './Button'
@@ -91,11 +91,11 @@ export default function MiniPlayer(): React.JSX.Element {
         <IconShuffle size="16" />
       </MiniPlayerButton>
       <MiniPlayerButton className={style.prev} onClick={prev}>
-        <IconChevron size="16" type="left" />
+        <IconSkipTrack size="18" type="prev" />
       </MiniPlayerButton>
       <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} playbackRate={speed} autoPlay isVolumeInline isHires={isPlayable && isHires} repeat={repeat} audioRef={audioRef} startTimeRef={startTimeRef} isMain={router.pathname === `/media/audio/${current.ulid}`} className={style.player} onEnded={next} onRepeat={toggleRepeat} />
       <MiniPlayerButton className={style.next} onClick={next}>
-        <IconChevron size="16" type="right" />
+        <IconSkipTrack size="18" type="next" />
       </MiniPlayerButton>
       <ButtonClose size="l" background="dark_gray" className={style.close} onClick={handleClose} />
     </div>
