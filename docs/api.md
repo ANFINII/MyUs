@@ -208,7 +208,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `get` | GET | `/api/media/picture/{ulid}` | `getPicture`（media/detail.ts） |
 | `update` | PUT | `/api/media/picture/{ulid}` | `putPicture`（media/update.ts） |
 | `delete` | DELETE | `/api/media/picture` | `deletePictures`（media/delete.ts） |
-| `get_download` | GET | `/api/media/picture/{ulid}/download` | `getPictureDownload`（media/common.ts） |
+| `get_url` | GET | `/api/media/picture/{ulid}/url` | `getPictureUrl`（media/common.ts） |
 
 ## ChatAPI
 

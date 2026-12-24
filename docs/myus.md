@@ -315,7 +315,7 @@
 - 買った人が商用で使ってよいかを、投稿者が `is_commercial` で決める。著作権の扱いは投稿者に任せる
 - 販売の入力は漫画と同じ `widgets/SaleInput` に、商用の可否の切り替えを入れる
 - 詳細 `GET /media/picture/{ulid}` は、`images`・`is_commercial` も返す
-- ダウンロード `GET /media/picture/{ulid}/download`・`get_picture_download_url`：投稿者と購入した人にだけ、全部の画像の1時間だけ使える、ダウンロードとして渡す URL を返す。販売していなければ `error.pictureNotForSale`、購入していなければ `error.pictureNotPurchased`
+- ダウンロード `GET /media/picture/{ulid}/url`・`get_picture_url`：投稿者と購入した人にだけ、全部の画像の1時間だけ使える、ダウンロードとして渡す URL を返す。販売していなければ `error.pictureNotForSale`、購入していなければ `error.pictureNotPurchased`
 - URL には、ダウンロードとして渡す指定 `response-content-disposition` を付ける。ハイレゾ音源の URL も同じ関数 `create_download_url` で作る
 - 詳細画面では、投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。どちらにも枚数と商用の可否を出す。ダウンロードは全部の画像を、少しずつ間を空けて続けて落とす
 

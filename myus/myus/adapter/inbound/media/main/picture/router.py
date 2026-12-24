@@ -1,7 +1,7 @@
 from typing import assert_never
 from ninja import File, Form, Query, Router, UploadedFile
 from django.http import HttpRequest
-from myus.usecase.media.main.picture.core import get_pictures_me, get_picture_me, update_picture, delete_pictures, create_picture, get_pictures, get_picture_download_url, get_picture_detail
+from myus.usecase.media.main.picture.core import get_pictures_me, get_picture_me, update_picture, delete_pictures, create_picture, get_pictures, get_picture_url, get_picture_detail
 from myus.usecase.media.main.picture.dto import PictureCreateDTO, PictureUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -243,8 +243,8 @@ class PictureAPI:
         return 200, SuccessOut(message="OK")
 
     @staticmethod
-    @router.get("/{ulid}/download", response={200: PictureUrlOut, 400: ErrorOut, 500: ErrorOut})
-    def get_download(request: HttpRequest, ulid: str):
+    @router.get("/{ulid}/url", response={200: PictureUrlOut, 400: ErrorOut, 500: ErrorOut})
+    def get_url(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
         user_id_ret = auth_check(request)
@@ -255,7 +255,7 @@ class PictureAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        urls_ret = get_picture_download_url(user_id, ulid)
+        urls_ret = get_picture_url(user_id, ulid)
         if urls_ret.is_err:
             message = urls_ret.err_value.message
             match urls_ret.err_value:

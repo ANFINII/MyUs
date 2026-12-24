@@ -9563,10 +9563,10 @@
         }
       }
     },
-    "/api/media/picture/{ulid}/download": {
+    "/api/media/picture/{ulid}/url": {
       "get": {
-        "operationId": "myus_adapter_inbound_media_main_picture_router_get_download",
-        "summary": "Get Download",
+        "operationId": "myus_adapter_inbound_media_main_picture_router_get_url",
+        "summary": "Get Url",
         "parameters": [
           {
             "in": "path",

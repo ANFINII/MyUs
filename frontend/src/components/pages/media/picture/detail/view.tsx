@@ -2,7 +2,7 @@ import { SyntheticEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { getPictureDownload } from 'api/internal/media/common'
+import { getPictureUrl } from 'api/internal/media/common'
 import { PictureDetailsOut } from 'api/schema/media'
 import { FetchError, MediaPath } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
@@ -46,7 +46,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
 
   const handleDownload = async () => {
     handleLoading(true)
-    const ret = await getPictureDownload(other.ulid)
+    const ret = await getPictureUrl(other.ulid)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Get), true)

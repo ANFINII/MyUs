@@ -128,7 +128,7 @@ export const apiPicturesMe = base + '/media/picture/me'
 export const apiPictureMe = (ulid: string) => base + `/media/picture/me/${ulid}`
 export const apiPictures = base + '/media/picture'
 export const apiPicture = (ulid: string) => base + `/media/picture/${ulid}`
-export const apiPictureDownload = (ulid: string) => base + `/media/picture/${ulid}/download`
+export const apiPictureUrl = (ulid: string) => base + `/media/picture/${ulid}/url`
 
 export const apiChatsMe = base + '/media/chat/me'
 export const apiChatMe = (ulid: string) => base + `/media/chat/me/${ulid}`
