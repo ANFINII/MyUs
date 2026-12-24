@@ -4,9 +4,8 @@
   grid-template-columns: min(40%, 300px) minmax(0, 1fr);
   padding: 40px;
   margin: 0 0 16px 0;
-  color: rgb(255, 255, 255);
   border-radius: 8px;
-  background: rgb(35, 45, 65);
+  background: rgb(240, 240, 240);
 
   &.no_lyric {
     justify-content: center;
@@ -27,6 +26,10 @@
     gap: 12px;
     grid-column: 1;
     grid-row: 2;
+
+    .icon:not(:hover) {
+      color: rgb(50, 50, 50);
+    }
   }
 
   .lyric {
@@ -74,8 +77,8 @@
       color: rgb(60, 60, 60);
     }
 
-    &.black {
-      border: 1px solid rgba(255, 255, 255, 0.3);
+    &.white {
+      border: 1px solid rgba(0, 0, 0, 0.1);
     }
   }
 
