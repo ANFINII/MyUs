@@ -229,7 +229,8 @@ def strip_image_upload(file: UploadedFile) -> tuple[ContentFile, PictureUploadDa
 def resize_image_upload(content: ContentFile, data: PictureUploadData, max_side: int) -> tuple[ContentFile, PictureUploadData]:
     raw = content.read()
     with Image.open(BytesIO(raw)) as image:
-        if max(data.width, data.height) <= max_side or getattr(image, "is_animated", False):
+        is_animated = data.format != "JPEG" and getattr(image, "is_animated", False)
+        if max(data.width, data.height) <= max_side or is_animated:
             return ContentFile(raw), data
         resized = ImageOps.exif_transpose(image)
         resized.thumbnail((max_side, max_side))
@@ -262,7 +263,8 @@ def encode_image(image: Image.Image, image_format: str) -> bytes:
     buffer = BytesIO()
     if image_format == "JPEG" and image.mode not in ("RGB", "L"):
         image = image.convert("RGB")
-    image.save(buffer, format=image_format, quality=PICTURE_THUMBNAIL_QUALITY)
+        image.info.pop("icc_profile", None)
+    image.save(buffer, format=image_format, quality=PICTURE_THUMBNAIL_QUALITY, icc_profile=image.info.get("icc_profile"))
     return buffer.getvalue()
 
 
