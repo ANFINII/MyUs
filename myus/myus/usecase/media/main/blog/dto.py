@@ -41,6 +41,8 @@ class BlogUpdateDTO:
 class BlogDetailDTO(MediaDetailDTO):
     richtext: str
     paid_text: str
+    paid_text_count: int
+    paid_image_count: int
     thumbnail: str
     is_promotion: bool
     is_purchased: bool

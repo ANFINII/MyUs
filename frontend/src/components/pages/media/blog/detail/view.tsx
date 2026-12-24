@@ -22,13 +22,17 @@ interface Props {
 export default function BlogDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { richtext, paidText, isPromotion, isPurchased, isPublished, product, ...other } = detail
+  const { richtext, paidText, paidTextCount, paidImageCount, isPromotion, isPurchased, isPublished, product, ...other } = detail
 
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   const media = { mediaPath: MediaPath.Blog, ...other }
   const isLocked = !isMemberLocked(media) && !!product && paidText === '' && !isPurchased
   const article = buildToc(richtext, paidText)
+  const text = paidTextCount.toLocaleString(i18n.language)
+  const textRest = paidImageCount > 0 ? t('media.blog.paidRest', { text, count: paidImageCount }) : t('media.blog.paidTextRest', { text })
+  const rest = paidTextCount > 0 ? textRest : t('media.blog.paidImageRest', { count: paidImageCount })
+  const labels = paidTextCount + paidImageCount > 0 ? [rest] : []
 
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
@@ -37,8 +41,8 @@ export default function BlogDetail(props: Props): React.JSX.Element {
           <div className={style.main}>
             <h1 className={style.title}>{other.title}</h1>
             {article.headings.length > 0 && <TocMobile headings={article.headings} className={style.mobile_toc} />}
-            <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} />
-            {isLocked && product && <Paywall kind="read" title={t('media.blog.paywallTitle')} channel={other.channel} product={product} queryKey={queryKeys.mediaBlog(other.ulid)} />}
+            <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} isFade={isLocked} />
+            {isLocked && product && <Paywall kind="read" title={t('media.blog.paywallTitle')} labels={labels} channel={other.channel} product={product} queryKey={queryKeys.mediaBlog(other.ulid)} />}
             <MediaSeriesPager
               series={series}
               mediaPath={MediaPath.Blog}
