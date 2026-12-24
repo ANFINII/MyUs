@@ -71,7 +71,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
       <Link href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
         <ExImage src={parent.thumbnail} alt={parent.title} width="104" height="58" className={style.parent_thumbnail} />
         <span className={style.parent_text}>
-          <Badge label={t('media.relation.parents')} color="yellow" icon={<IconBadge size="12" />} />
+          <Badge label={t('media.relation.parents')} color="yellow" icon={<IconBadge size="12" className={style.parent_icon} />} />
           <span className={style.parent_info}>
             <Avatar src={parent.channelAvatar} title={parent.channelName} size="32" />
             <span className={style.parent_lines}>
