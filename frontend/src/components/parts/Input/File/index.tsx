@@ -6,6 +6,7 @@ import style from '../Input.module.scss'
 interface Props {
   label?: string
   accept?: string
+  file?: File
   error?: string
   className?: string
   required?: boolean
@@ -14,11 +15,11 @@ interface Props {
 }
 
 export default function InputFile(props: Props): React.JSX.Element {
-  const { label, accept, error, className, required = false, onChange, onMultiChange } = props
+  const { label, accept, file, error, className, required = false, onChange, onMultiChange } = props
 
   const { t } = useTranslation()
   const inputEl = useRef<HTMLInputElement>(null)
-  const [fileNames, setFileNames] = useState<string[]>([])
+  const [fileNames, setFileNames] = useState<string[]>(file ? [file.name] : [])
 
   const isMultiple = onMultiChange !== undefined
   const isError = !!error || (error === '' && required && fileNames.length === 0)

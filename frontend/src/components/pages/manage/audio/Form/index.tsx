@@ -29,6 +29,7 @@ import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
+import SaleOffModal from 'components/widgets/Modal/SaleOff'
 import SaleInput from 'components/widgets/SaleInput'
 import HiresFile from '../HiresFile'
 import LyricEditor from '../LyricEditor'
@@ -45,6 +46,8 @@ const initData = (channels: ChannelOut[], data?: AudioOut): AudioCreateIn => ({
   isPublished: data?.isPublished ?? true,
   publishedAt: data?.publishedAt ?? datetimeHour(),
 })
+
+const freeValues = { price: 0, hires: undefined }
 
 interface Props {
   channels: ChannelOut[]
@@ -64,6 +67,7 @@ export default function ManageAudioForm(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
+  const [isSaleModal, setIsSaleModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(!!data?.product)
   const [audioUrl, setAudioUrl] = useState<string>('')
   const [saleStatus, setSaleStatus] = useState<SaleStatus>(initSaleStatus)
@@ -80,6 +84,8 @@ export default function ManageAudioForm(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/manage/audio')
   const handleModal = () => setIsModal(!isModal)
+  const handleSaleModal = () => setIsSaleModal(!isSaleModal)
+  const handleSale = () => setIsSale(!isSale)
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
@@ -93,12 +99,6 @@ export default function ManageAudioForm(props: Props): React.JSX.Element {
   const handleFile = (file: File) => {
     setValues({ ...values, audio: file })
     setAudioUrl(previewUrl(file, audioUrl))
-  }
-
-  const handleSale = () => {
-    if (isSale) setValues({ ...values, price: 0, hires: undefined })
-    setSaleStatus(isSale ? SaleStatus.Free : SaleStatus.OnSale)
-    setIsSale(!isSale)
   }
 
   const handleHires = async (file: File) => {
@@ -129,6 +129,21 @@ export default function ManageAudioForm(props: Props): React.JSX.Element {
     }
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageAudio(ulid) })
     handleToast(Fetch.Save, false)
+    if (isSale) return
+    setSaleStatus(SaleStatus.OnSale)
+    setValues((prev) => ({ ...prev, ...freeValues }))
+  }
+
+  const handleSave = async () => {
+    const { channelUlid, ...request } = isSale ? values : { ...values, ...freeValues }
+    handleLoading(true)
+    if (data) {
+      await handleUpdate(data.ulid, { ...request, saleStatus: isSale ? saleStatus : SaleStatus.Free })
+    } else {
+      await handleCreate({ ...request, channelUlid })
+    }
+    handleLoading(false)
+    setIsSaleModal(false)
   }
 
   const handleForm = async () => {
@@ -140,13 +155,11 @@ export default function ManageAudioForm(props: Props): React.JSX.Element {
       handleToast(hiresMessage, true)
       return
     }
-    handleLoading(true)
-    if (data) {
-      await handleUpdate(data.ulid, { ...request, saleStatus })
-    } else {
-      await handleCreate(values)
+    if (!isSale && (values.price !== 0 || !!hires)) {
+      handleSaleModal()
+      return
     }
-    handleLoading(false)
+    await handleSave()
   }
 
   const button = (
@@ -182,10 +195,11 @@ export default function ManageAudioForm(props: Props): React.JSX.Element {
             onPrice={handlePrice}
             onStop={data?.product ? handleStop : undefined}
           >
-            <HiresFile hires={hires} onChange={handleHires} />
+            <HiresFile file={values.hires} hires={hires} onChange={handleHires} />
           </SaleInput>
         </VStack>
       </form>
+      <SaleOffModal open={isSaleModal} isEdit={isEdit} loading={loading} onClose={handleSaleModal} onAction={handleSave} />
       {isModal && <LyricEditor src={audioUrl || (data?.audio ?? '')} lyric={values.lyric} onClose={handleModal} onApply={handleLyric} />}
     </Main>
   )

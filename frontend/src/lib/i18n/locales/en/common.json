@@ -1373,6 +1373,13 @@
     "messageDelete": {
       "title": "Delete message",
       "confirm": "Delete this message?"
+    },
+    "saleOff": {
+      "title": "Paid content will be deleted",
+      "confirm": "\"Sell this\" is off. If you continue, everything you entered for the paid version will be deleted.",
+      "hint": "To keep it, cancel and turn it back on.",
+      "create": "Delete and create",
+      "save": "Delete and save"
     }
   },
   "hashtag": {

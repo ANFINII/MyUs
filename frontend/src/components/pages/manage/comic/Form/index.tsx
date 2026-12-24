@@ -32,6 +32,7 @@ import VStack from 'components/parts/Stack/Vertical'
 import ImageListEditor from 'components/widgets/ImageListEditor'
 import LimitedToggle from 'components/widgets/LimitedToggle'
 import ComicModal from 'components/widgets/Modal/Comic'
+import SaleOffModal from 'components/widgets/Modal/SaleOff'
 import SaleInput from 'components/widgets/SaleInput'
 
 const initData = (channels: ChannelOut[], data?: ComicOut): Omit<ComicCreateIn, 'pages'> => ({
@@ -45,6 +46,8 @@ const initData = (channels: ChannelOut[], data?: ComicOut): Omit<ComicCreateIn, 
   isPublished: data?.isPublished ?? true,
   publishedAt: data?.publishedAt ?? datetimeHour(),
 })
+
+const freeValues = { price: 0, freePages: 0 }
 
 interface Props {
   channels: ChannelOut[]
@@ -64,6 +67,7 @@ export default function ManageComicForm(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
+  const [isSaleModal, setIsSaleModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(!!data?.product)
   const [thumbnailSrc, setThumbnailSrc] = useState<string>(data?.thumbnail ?? '')
   const [saleStatus, setSaleStatus] = useState<SaleStatus>(initSaleStatus)
@@ -79,6 +83,8 @@ export default function ManageComicForm(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/manage/comic')
   const handleModal = () => setIsModal(!isModal)
+  const handleSaleModal = () => setIsSaleModal(!isSaleModal)
+  const handleSale = () => setIsSale(!isSale)
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
@@ -93,12 +99,6 @@ export default function ManageComicForm(props: Props): React.JSX.Element {
     if (values.thumbnail) URL.revokeObjectURL(thumbnailSrc)
     setThumbnailSrc(previewUrl(file))
     setValues({ ...values, thumbnail: file })
-  }
-
-  const handleSale = () => {
-    if (isSale) setValues({ ...values, price: 0, freePages: 0 })
-    setSaleStatus(isSale ? SaleStatus.Free : SaleStatus.OnSale)
-    setIsSale(!isSale)
   }
 
   const handleCreate = async (request: ComicCreateIn) => {
@@ -119,6 +119,22 @@ export default function ManageComicForm(props: Props): React.JSX.Element {
     }
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageComic(ulid) })
     handleToast(Fetch.Save, false)
+    if (isSale) return
+    setSaleStatus(SaleStatus.OnSale)
+    setValues((prev) => ({ ...prev, ...freeValues }))
+  }
+
+  const handleSave = async () => {
+    const { channelUlid, ...request } = isSale ? values : { ...values, ...freeValues }
+    const files = pages.flatMap((page) => (page.file ? [page.file] : []))
+    handleLoading(true)
+    if (data) {
+      await handleUpdate(data.ulid, { ...request, saleStatus: isSale ? saleStatus : SaleStatus.Free, pages: pages.map((page) => (page.file ? '' : page.key)), newPages: files })
+    } else {
+      await handleCreate({ ...request, channelUlid, pages: files })
+    }
+    handleLoading(false)
+    setIsSaleModal(false)
   }
 
   const handleForm = async () => {
@@ -130,14 +146,11 @@ export default function ManageComicForm(props: Props): React.JSX.Element {
       handleToast(paidError, true)
       return
     }
-    const files = pages.flatMap((page) => (page.file ? [page.file] : []))
-    handleLoading(true)
-    if (data) {
-      await handleUpdate(data.ulid, { ...request, saleStatus, pages: pages.map((page) => (page.file ? '' : page.key)), newPages: files })
-    } else {
-      await handleCreate({ ...values, pages: files })
+    if (!isSale && (values.price !== 0 || values.freePages !== 0)) {
+      handleSaleModal()
+      return
     }
-    handleLoading(false)
+    await handleSave()
   }
 
   const button = (
@@ -176,6 +189,7 @@ export default function ManageComicForm(props: Props): React.JSX.Element {
           </SaleInput>
         </VStack>
       </form>
+      <SaleOffModal open={isSaleModal} isEdit={isEdit} loading={loading} onClose={handleSaleModal} onAction={handleSave} />
       <ComicModal open={isModal} onClose={handleModal} pages={[thumbnailSrc, ...pages.map((page) => page.src)].filter((src) => src !== '')} />
     </Main>
   )

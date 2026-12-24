@@ -28,6 +28,7 @@ import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
+import SaleOffModal from 'components/widgets/Modal/SaleOff'
 import SaleInput from 'components/widgets/SaleInput'
 
 const initData = (channels: ChannelOut[], data?: ChatOut): ChatCreateIn => ({
@@ -42,6 +43,8 @@ const initData = (channels: ChannelOut[], data?: ChatOut): ChatCreateIn => ({
   isPublished: data?.isPublished ?? true,
   publishedAt: data?.publishedAt ?? datetimeHour(),
 })
+
+const freeValues = { price: 0, saleEndsOn: undefined }
 
 interface Props {
   channels: ChannelOut[]
@@ -60,6 +63,7 @@ export default function ManageChatForm(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
+  const [isModal, setIsModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(!!data?.product)
   const [saleStatus, setSaleStatus] = useState<SaleStatus>(initSaleStatus)
   const [values, setValues] = useState<ChatCreateIn>(initData(channels, data))
@@ -72,6 +76,8 @@ export default function ManageChatForm(props: Props): React.JSX.Element {
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
 
   const handleBack = () => router.push('/manage/chat')
+  const handleModal = () => setIsModal(!isModal)
+  const handleSale = () => setIsSale(!isSale)
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
@@ -85,12 +91,6 @@ export default function ManageChatForm(props: Props): React.JSX.Element {
   const handleStop = () => setSaleStatus(saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped)
   const handleSaleEndsOn = (saleEndsOn: Date) => setValues({ ...values, saleEndsOn })
   const handleSaleEndsOnClear = () => setValues({ ...values, saleEndsOn: undefined })
-
-  const handleSale = () => {
-    if (isSale) setValues({ ...values, price: 0, saleEndsOn: undefined })
-    setSaleStatus(isSale ? SaleStatus.Free : SaleStatus.OnSale)
-    setIsSale(!isSale)
-  }
 
   const handleCreate = async (request: ChatCreateIn) => {
     const ret = await postChat(request)
@@ -110,6 +110,21 @@ export default function ManageChatForm(props: Props): React.JSX.Element {
     }
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageChat(ulid) })
     handleToast(Fetch.Save, false)
+    if (isSale) return
+    setSaleStatus(SaleStatus.OnSale)
+    setValues((prev) => ({ ...prev, ...freeValues }))
+  }
+
+  const handleSave = async () => {
+    const { channelUlid, ...request } = isSale ? values : { ...values, ...freeValues }
+    handleLoading(true)
+    if (data) {
+      await handleUpdate(data.ulid, { ...request, saleStatus: isSale ? saleStatus : SaleStatus.Free })
+    } else {
+      await handleCreate({ ...request, channelUlid })
+    }
+    handleLoading(false)
+    setIsModal(false)
   }
 
   const handleForm = async () => {
@@ -121,13 +136,11 @@ export default function ManageChatForm(props: Props): React.JSX.Element {
       handleToast(priceError, true)
       return
     }
-    handleLoading(true)
-    if (data) {
-      await handleUpdate(data.ulid, { ...request, saleStatus })
-    } else {
-      await handleCreate(values)
+    if (!isSale && (values.price !== 0 || !!values.saleEndsOn)) {
+      handleModal()
+      return
     }
-    handleLoading(false)
+    await handleSave()
   }
 
   const button = (
@@ -165,6 +178,7 @@ export default function ManageChatForm(props: Props): React.JSX.Element {
           </SaleInput>
         </VStack>
       </form>
+      <SaleOffModal open={isModal} isEdit={isEdit} loading={loading} onClose={handleModal} onAction={handleSave} />
     </Main>
   )
 }
