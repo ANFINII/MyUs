@@ -1,4 +1,3 @@
-import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PlaylistOut } from 'api/schema/media/collection/playlist'
 import { audioBarColorMap } from 'utils/constants/map'
@@ -43,8 +42,6 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
   const total = playlists.reduce((sum, p) => sum + p.count, 0)
   const nowLabel = !playlistUlid ? t('player.playlistOutside') : isAll ? t('player.playlistAllPlay') : (playlist?.title ?? '')
 
-  const handleSpeed = (e: ChangeEvent<HTMLInputElement>) => setSpeed(Number(e.target.value))
-
   return (
     <div className={style.panel}>
       <div className={style.header}>
@@ -57,7 +54,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
           </span>
         </span>
       </div>
-      <SpeedControl value={speed} color={audioBarColorMap[user.audioBarColor]} className={style.speed} onChange={handleSpeed} />
+      <SpeedControl value={speed} color={audioBarColorMap[user.audioBarColor]} className={style.speed} onChange={setSpeed} />
       <div className={style.body}>
         <div className={style.playlists}>
           {playlists.length > 0 ? (
