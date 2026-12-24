@@ -16,12 +16,13 @@ interface Props {
   channel?: ChannelOut
   price: MoneyOut
   isClosed?: boolean
+  isReflecting?: boolean
   isCompact?: boolean
   button?: React.ReactNode
 }
 
 export default function PurchaseWall(props: Props): React.JSX.Element {
-  const { kind, title, labels = [], channel, price, isClosed, isCompact, button } = props
+  const { kind, title, labels = [], channel, price, isClosed, isReflecting, isCompact, button } = props
 
   const { t, i18n } = useTranslation()
   const { user } = useUser()
@@ -41,8 +42,8 @@ export default function PurchaseWall(props: Props): React.JSX.Element {
         {!isClosed && labels.map((label) => <p key={label} className={style.label}>{label}</p>)}
       </div>
       <div className={style.band}>
-        {isClosed ? (
-          <p className={style.closed}>{t('media.saleClosed')}</p>
+        {isReflecting || isClosed ? (
+          <p className={style.closed}>{t(isReflecting ? 'purchase.reflecting' : 'media.saleClosed')}</p>
         ) : (
           <>
             <div className={style.row}>

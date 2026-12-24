@@ -7,6 +7,8 @@ import { postPaymentMembershipCancel } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
 import { useMembership } from 'components/hooks/useMembership'
+import { useReflect } from 'components/hooks/useReflect'
+import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
 import Modal from 'components/parts/Modal'
@@ -22,10 +24,12 @@ export default function MembershipButton(props: Props): React.JSX.Element {
   const { channel, isSelf } = props
   const channelUlid = channel.ulid
 
+  const router = useRouter()
   const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
   const { handleToast } = useToast()
   const { data, loading, handleLoading } = useMembership(channelUlid)
+  const isReflecting = useReflect(router.query.paid === channelUlid && data?.isMember === false, queryKeys.paymentMembership(channelUlid))
   const [isModal, setIsModal] = useState<boolean>(false)
 
   if (data?.price === undefined) return <></>
@@ -49,7 +53,7 @@ export default function MembershipButton(props: Props): React.JSX.Element {
   if (!data.isMember) {
     return (
       <>
-        <Button name={t(data.isClosed ? 'membership.closed' : 'membership.join')} color="gold" size="s" disabled={isSelf || data.isClosed} onClick={handleModal} />
+        <Button name={t(data.isClosed ? 'membership.closed' : 'membership.join')} color="gold" size="s" disabled={isSelf || data.isClosed} loading={isReflecting} onClick={handleModal} />
         <Modal open={isModal} onClose={handleModal} title={t('membership.join')} size="l">
           <PaywallMembership channelUlid={channelUlid} channelName={channel.name} channelAvatar={channel.avatar} ownerUlid={channel.owner.ulid} />
         </Modal>

@@ -8,6 +8,7 @@ import { dateLocal, toDate } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { usePagination } from 'components/hooks/usePagination'
+import { useReflect } from 'components/hooks/useReflect'
 import { useRouter } from 'components/hooks/useRouter'
 import { useSelectDelete } from 'components/hooks/useSelectDelete'
 import Main from 'components/layout/Main'
@@ -33,6 +34,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const { formatDatetime } = useDatetime()
+  const isReflecting = useReflect(items.some((a) => a.ulid === router.query.paid && a.status === AdStatus.Pending), queryKeys.manageAdvertiseAll)
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageAdvertiseAll, (ulids) => deleteAdvertises({ ulids }))
 
@@ -41,7 +43,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
 
   const statusCell = (advertise: AdvertiseOut): React.ReactNode => {
     if (advertise.status === AdStatus.Pending) {
-      return <Button name={t('action.apply')} color="purple" size="s" onClick={() => handleApply(advertise)} />
+      return <Button name={t('action.apply')} color="purple" size="s" loading={isReflecting && advertise.ulid === router.query.paid} onClick={() => handleApply(advertise)} />
     }
     if (advertise.status === AdStatus.Canceled) return t('manage.advertise.statusCanceled')
     return isAdRunning(advertise) ? t('manage.advertise.statusActive') : t('manage.advertise.statusEnded')

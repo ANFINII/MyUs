@@ -1032,6 +1032,8 @@
       "successTitle": "Payment complete",
       "successHeading": "Payment complete",
       "thanks": "Thank you for your purchase.",
+      "reflecting": "Updating your plan. Please wait a moment.",
+      "reflected": "You're now on the {{name}} plan.",
       "reflect": "It may take a few minutes for changes to take effect.",
       "backToPlans": "Back to plans",
       "checkoutCancelTitle": "Payment canceled",
@@ -1142,6 +1144,8 @@
   },
   "purchase": {
     "login": "Log in to buy.",
+    "reflecting": "Updating your purchase",
+    "delayed": "This is taking longer than usual. Please don't pay again. Wait a moment, then reload the page.",
     "read": {
       "note": "You can read it as soon as you buy it. It may take a moment to update.",
       "notice": "You pay once, when you buy. No returns or refunds after purchase. If a problem on our side keeps you from reading it, we'll refund you."

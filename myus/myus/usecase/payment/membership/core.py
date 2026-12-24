@@ -333,7 +333,7 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
         payment_type=PaymentType.SUBSCRIPTION,
         locale=locale,
         customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),
-        redirect=RedirectUrlsData(success_url=userpage_url, cancel_url=userpage_url),
+        redirect=RedirectUrlsData(success_url=f"{userpage_url}?channel={channel.ulid}&paid={channel.ulid}", cancel_url=userpage_url),
         marketplace=MarketplaceData(seller_id=seller.external_id, fee_rate=PLATFORM_FEE_RATE),
     )
 

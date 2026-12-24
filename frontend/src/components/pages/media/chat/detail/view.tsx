@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback, FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
+import { queryKeys } from 'lib/query/keys'
 import { globalAdvertisesQuery } from 'lib/query/options'
 import { MentionUser, MessageReply } from 'types/internal/message'
 import { postLikeMedia } from 'api/internal/media/interaction/like'
@@ -400,6 +401,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                           channel={detail.channel}
                           product={product}
                           isSaleClosed={isSaleClosed}
+                          queryKey={queryKeys.mediaChat(detail.ulid)}
                         />
                       </div>
                     ) : (

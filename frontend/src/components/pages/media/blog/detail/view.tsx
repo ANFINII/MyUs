@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { queryKeys } from 'lib/query/keys'
 import { BlogDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
@@ -37,7 +38,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
             <h1 className={style.title}>{other.title}</h1>
             {article.headings.length > 0 && <TocMobile headings={article.headings} className={style.mobile_toc} />}
             <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} />
-            {isLocked && product && <Paywall kind="read" title={t('media.blog.paywallTitle')} channel={other.channel} product={product} />}
+            {isLocked && product && <Paywall kind="read" title={t('media.blog.paywallTitle')} channel={other.channel} product={product} queryKey={queryKeys.mediaBlog(other.ulid)} />}
             <MediaSeriesPager
               series={series}
               mediaPath={MediaPath.Blog}

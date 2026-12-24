@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { queryKeys } from 'lib/query/keys'
 import { ComicDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
@@ -27,7 +28,7 @@ export default function ComicDetail(props: Props): React.JSX.Element {
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
       <MediaDetail isPublished={isPublished} media={media}>
         <ImageViewer pages={[thumbnail, ...pages]} isRtl />
-        {isLocked && product && <Paywall kind="read" title={t('media.comic.paywallTitle')} channel={other.channel} product={product} />}
+        {isLocked && product && <Paywall kind="read" title={t('media.comic.paywallTitle')} channel={other.channel} product={product} queryKey={queryKeys.mediaComic(other.ulid)} />}
         <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
