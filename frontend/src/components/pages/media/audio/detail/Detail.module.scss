@@ -1,8 +1,8 @@
 .media_detail_audio {
   display: grid;
-  gap: 16px;
+  gap: 20px;
   grid-template-columns: min(40%, 300px) minmax(0, 1fr);
-  padding: 16px;
+  padding: 32px;
   margin: 0 0 16px 0;
   color: rgb(255, 255, 255);
   border-radius: 8px;
@@ -36,7 +36,7 @@
 
     > * {
       position: absolute;
-      inset: 0 0 56px 0;
+      inset: 0 0 60px 0;
     }
   }
 
