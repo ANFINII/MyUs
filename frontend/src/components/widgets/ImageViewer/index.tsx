@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import cx from 'utils/functions/cx'
 import { useFullscreenLandscape } from 'components/hooks/useFullscreenLandscape'
 import ExImage from 'components/parts/ExImage'
@@ -38,6 +39,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   const [page, setPage] = useState<number>(0)
   const [isFull, setIsFull] = useState<boolean>(false)
   const [isIdle, setIsIdle] = useState<boolean>(false)
+  const [isOverlay, setIsOverlay] = useState<boolean>(false)
 
   const firstPage = renderPrev ? -1 : 0
   const lastPage = renderNext ? pages.length : pages.length - 1
@@ -61,15 +63,17 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   const handleFull = useCallback(() => {
     const viewer = viewerRef.current
     if (!viewer) return
-    if (document.fullscreenElement) {
+    if (isOverlay || (isPinned && window.matchMedia(PINNED_QUERY).matches)) {
+      setIsOverlay(!isOverlay)
+    } else if (document.fullscreenElement) {
       document.exitFullscreen()
     } else {
-      viewer.requestFullscreen?.()
+      viewer.requestFullscreen()
     }
-  }, [])
+  }, [isOverlay, isPinned])
 
   const handleZoom = () => {
-    if (isFull) return
+    if (isFull || isOverlay) return
     if (isFillScreen || (isPinned && window.matchMedia(PINNED_QUERY).matches)) handleFull()
   }
 
@@ -86,6 +90,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
       if (e.key === 'ArrowLeft') (isRtl ? handleNext : handlePrev)()
       if (e.key === 'ArrowRight') (isRtl ? handlePrev : handleNext)()
       if (e.key === 'Escape' && isFull) setIsFull(false)
+      if (e.key === 'Escape') setIsOverlay(false)
     }
 
     window.addEventListener('keydown', handleKeyDown)
@@ -113,12 +118,8 @@ export default function ImageViewer(props: Props): React.JSX.Element {
 
   if (pages.length === 0) return <></>
 
-  return (
-    <div
-      ref={viewerRef}
-      className={cx(style.viewer, isFull && style.full, isRtl && style.rtl, isFillScreen && style.fill, isPinned && style.pinned, isIdle && style.idle)}
-      onMouseMove={isFull && isFillScreen ? handleIdle : undefined}
-    >
+  const content = (
+    <>
       <div className={cx(style.display, isConfirm && style.confirmed)}>
         <div className={style.prev} onClick={isRtl ? handleNext : handlePrev}>
           <IconChevron size="32" type="left" />
@@ -155,9 +156,22 @@ export default function ImageViewer(props: Props): React.JSX.Element {
           ))}
         </div>
         <div className={style.full_icon} onClick={handleFull}>
-          <IconFullscreen size="16" type={isFull ? 'exit' : 'enter'} />
+          <IconFullscreen size="16" type={isFull || isOverlay ? 'exit' : 'enter'} />
         </div>
       </div>
-    </div>
+    </>
+  )
+
+  return (
+    <>
+      <div
+        ref={viewerRef}
+        className={cx(style.viewer, isFull && style.full, isRtl && style.rtl, isFillScreen && style.fill, isPinned && style.pinned, isIdle && style.idle)}
+        onMouseMove={isFull && isFillScreen ? handleIdle : undefined}
+      >
+        {content}
+      </div>
+      {isOverlay && createPortal(<div className={cx(style.viewer, style.full, style.overlay, isRtl && style.rtl)}>{content}</div>, document.body)}
+    </>
   )
 }
