@@ -309,11 +309,12 @@ destination charge なので、全額がいったん MyUs に入る。
 - 送ったら、同じトランザクションで `transferred_at` と、`AdSharePaid` の `PaymentEvent` を残す。worker が帳簿に `AdShare` として記帳する。webhook は使わない
 - `AdShare` の明細は、もとの取引が1つに決まらないので、取引 `transaction` を空にする
 - 送金を Stripe のダッシュボードで取り消しても、帳簿には記帳されない
+- 源泉徴収はせず、インボイスの登録番号が無くても同じ額を送る。調べたことは [research.md](research.md) の「広告の売上を分配するときの税金」
 
 毎月の流し方：
 
 1. 前の月の全体広告の売上のうち、分配する額が Stripe の残高にあるかを確かめる。自動の入金で足りないときは、入金を止めておくか、残高を足す
-2. `transfer_ad_shares --month 2026-12` を `--confirm` 無しで流し、名前と額を見る。おかしな増え方の人がいれば、送る前に調べる
+2. `transfer_ad_shares --month 2026-12` を `--confirm` 無しで流し、名前と額を見る。おかしな増え方の人がいれば、送る前に調べる。不正と分かった人は、`ad_share_started_at` を空にする。その月の分は分配されない。前の月からの繰り越しは送る
 3. `--confirm` を付けて流す
 
 本番では `run-task.sh` で流す。

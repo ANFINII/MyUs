@@ -118,6 +118,15 @@ def test_banned_and_not_enabled_users_are_not_transferred(make_user: Callable[[s
 
 
 @pytest.mark.django_db
+def test_withdrawn_user_is_transferred(make_user: Callable[[str], User], fake_payment: FakePayment) -> None:
+    owner = make_user("bob")
+    add_log(open_channel(owner), 2000, datetime(2026, 9, 20, tzinfo=JST))
+    User.objects.filter(id=owner.id).update(is_active=False)
+
+    assert run(date(2026, 9, 1)) == (1, 0)
+
+
+@pytest.mark.django_db
 def test_transfer_is_recorded_in_ledger(make_user: Callable[[str], User], fake_payment: FakePayment) -> None:
     add_log(open_channel(make_user("bob")), 2000, datetime(2026, 9, 20, tzinfo=JST))
     run(date(2026, 9, 1))

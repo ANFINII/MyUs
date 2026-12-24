@@ -180,6 +180,20 @@ type SellerOnboardResult = SellerOnboardCreatedData | SellerOnboardFailedData
 
 
 @dataclass(frozen=True, slots=True)
+class SellerStatusSuccessData:
+    is_enabled: bool
+
+
+@dataclass(frozen=True, slots=True)
+class SellerStatusFailedData:
+    error: SellerStatusError
+    message: str
+
+
+type SellerStatusResult = SellerStatusSuccessData | SellerStatusFailedData
+
+
+@dataclass(frozen=True, slots=True)
 class TransferData:
     seller_external_id: str
     amount: int
@@ -201,17 +215,3 @@ class TransferFailedData:
 
 
 type TransferResult = TransferSuccessData | TransferFailedData
-
-
-@dataclass(frozen=True, slots=True)
-class SellerStatusSuccessData:
-    is_enabled: bool
-
-
-@dataclass(frozen=True, slots=True)
-class SellerStatusFailedData:
-    error: SellerStatusError
-    message: str
-
-
-type SellerStatusResult = SellerStatusSuccessData | SellerStatusFailedData

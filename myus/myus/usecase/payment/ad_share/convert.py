@@ -109,7 +109,8 @@ def get_new_shares_data(month: date) -> Result[list[AdvertiseShareData], Validat
             if amount_ret.is_err:
                 return Result.err(amount_ret.err_value)
 
-            total += amount_ret.ok_value
+            channel_amount = amount_ret.ok_value
+            total += channel_amount
 
         seller_ret = get_payment_seller_data(user_id)
         if seller_ret.is_err:
