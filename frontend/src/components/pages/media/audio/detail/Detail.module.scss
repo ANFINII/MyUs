@@ -117,24 +117,19 @@
     }
 
     &.expand {
-      grid-template-columns: 56px minmax(0, 1fr);
-      grid-template-rows: none;
+      grid-template-columns: 120px minmax(0, 1fr);
 
       .actions {
-        align-self: center;
-        gap: 12px;
-        grid-column: 2;
-        grid-row: 1;
+        gap: 0;
       }
 
       .lyric {
-        grid-column: 1 / -1;
-        grid-row: 2;
         min-height: 0;
 
         > div {
           position: static;
           height: 528px;
+          max-height: none;
         }
       }
     }
@@ -148,6 +143,6 @@
   }
 
   .media_detail_audio.expand .lyric > div {
-    height: calc(100svh - 136px - var(--mini-player-height, 0px));
+    height: calc(100svh - 72px - var(--mini-player-height, 0px));
   }
 }
