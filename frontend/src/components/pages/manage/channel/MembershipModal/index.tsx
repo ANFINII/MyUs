@@ -88,7 +88,7 @@ export default function MembershipModal(props: Props): React.JSX.Element {
     return t('setting.mypage.membershipSellerHint')
   }
 
-  const save = { name: t('action.save'), color: 'green' as const, loading, onClick: handleSave }
+  const save = { name: t('action.save'), color: 'gold' as const, loading, onClick: handleSave }
   const create = { name: t('setting.mypage.membershipCreate'), color: 'gold' as const, loading, disabled: !isOpen, onClick: handleSave }
   const cancel = { name: t('action.cancel'), color: 'white' as const, onClick: handleClose }
   const actions = isOpenable ? [price ? save : create, cancel] : [cancel]
