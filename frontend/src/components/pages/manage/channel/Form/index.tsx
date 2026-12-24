@@ -4,8 +4,8 @@ import { ChannelIn } from 'api/schema/channel'
 import { previewUrl } from 'utils/functions/file'
 import Avatar from 'components/parts/Avatar'
 import Input from 'components/parts/Input'
+import InputAction from 'components/parts/Input/Action'
 import InputFile from 'components/parts/Input/File'
-import InputMembership from 'components/parts/Input/Membership'
 import Textarea from 'components/parts/Input/Textarea'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
@@ -23,11 +23,12 @@ interface Props {
   avatar: string
   error?: string
   membership?: Membership
+  children?: React.ReactNode
   onChange: (values: ChannelIn) => void
 }
 
 export default function ChannelForm(props: Props): React.JSX.Element {
-  const { values, avatar, error, membership, onChange } = props
+  const { values, avatar, error, membership, children, onChange } = props
 
   const { t } = useTranslation()
   const [avatarPreview, setAvatarPreview] = useState<string>()
@@ -52,8 +53,9 @@ export default function ChannelForm(props: Props): React.JSX.Element {
         </div>
         <Input label={t('setting.channelCreate.name')} value={values.name} name="name" error={error} maxLength={50} required onChange={handleInput} />
         <Textarea label={t('setting.channelCreate.description')} name="description" defaultValue={values.description} maxHeight="m" onChange={handleText} />
+        {children}
         {membership && (
-          <InputMembership label={t('setting.mypage.membership')} price={membership.price} action={membership.action} isActive={membership.isActive} onClick={membership.onClick} />
+          <InputAction label={t('setting.mypage.membership')} value={membership.price} action={membership.action} isActive={membership.isActive} onClick={membership.onClick} />
         )}
       </VStack>
     </form>

@@ -2,13 +2,12 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { deletePaymentSubscriptionCancel, postPaymentMethod, postPaymentSellerOnboard } from 'api/internal/payment'
-import { PaymentPlanOut, PaymentSellerOut, PaymentSubscriptionOut } from 'api/schema/payment'
+import { deletePaymentSubscriptionCancel, postPaymentMethod } from 'api/internal/payment'
+import { PaymentPlanOut, PaymentSubscriptionOut } from 'api/schema/payment'
 import { UserMypageOut } from 'api/schema/user/setting'
 import { FetchError } from 'utils/constants/enum'
 import { plans } from 'utils/constants/plan'
 import { toDate } from 'utils/functions/datetime'
-import { hasPlanFeature } from 'utils/functions/user'
 import { useLoading } from 'components/hooks/useLoading'
 import { usePayment } from 'components/hooks/usePayment'
 import { useRouter } from 'components/hooks/useRouter'
@@ -24,17 +23,15 @@ interface Props {
   mypage: UserMypageOut
   subscription: PaymentSubscriptionOut
   planPrices: PaymentPlanOut[]
-  seller: PaymentSellerOut
 }
 
 export default function Payment(props: Props): React.JSX.Element {
-  const { mypage, subscription, planPrices, seller } = props
+  const { mypage, subscription, planPrices } = props
 
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
   const { loading: isMethodLoading, handlePayment: handleMethodPayment } = usePayment()
-  const { loading: isSellerLoading, handlePayment: handleSellerPayment } = usePayment()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
 
@@ -46,15 +43,9 @@ export default function Payment(props: Props): React.JSX.Element {
   const isPastDue = isPaid && subscription.isPastDue
   const cancelNotice = isCanceled ? t('setting.payment.cancelScheduled', { periodEnd: toDate(subscription.periodEndsAt).toLocaleDateString(i18n.language) }) : ''
   const notice = isPastDue ? t('setting.payment.pastDue') : cancelNotice
-  const isPaidContent = hasPlanFeature(currentPlan, 'paidContent')
-  const sellerDescription = isPaidContent ? t('setting.payment.seller.description') : t('setting.payment.seller.descriptionPlan')
-  const sellerEnabled = isPaidContent ? t('setting.payment.seller.enabled') : t('setting.payment.seller.enabledPlan')
-  const sellerPending = seller.isRegistered ? t('setting.payment.seller.pending') : sellerDescription
-  const sellerNotice = seller.isEnabled ? sellerEnabled : sellerPending
 
   const handleChange = () => router.push('/setting/payment/change')
   const handleMethod = () => handleMethodPayment((locale) => postPaymentMethod({ locale }))
-  const handleSellerOnboard = () => handleSellerPayment((locale) => postPaymentSellerOnboard({ locale }))
 
   const handleRevoke = async () => {
     handleLoading(true)
@@ -101,23 +92,6 @@ export default function Payment(props: Props): React.JSX.Element {
             <Button name={t('setting.payment.change')} color="green" onClick={handleChange} />
             {isPaid && <Button name={t('setting.payment.method')} color="blue" loading={isMethodLoading} onClick={handleMethod} />}
           </div>
-        )}
-
-        {(seller.canRegister || seller.isRegistered) && (
-          <section className={style.seller}>
-            <div className={style.seller_text}>
-              <h2 className={style.seller_title}>{t('setting.payment.seller.title')}</h2>
-              <p className={style.seller_notice}>{sellerNotice}</p>
-            </div>
-            {!seller.isEnabled && (
-              <Button
-                name={seller.isRegistered ? t('setting.payment.seller.continue') : t('setting.payment.seller.register')}
-                color="blue"
-                loading={isSellerLoading}
-                onClick={handleSellerOnboard}
-              />
-            )}
-          </section>
         )}
 
         <footer className={style.footer}>

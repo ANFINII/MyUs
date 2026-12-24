@@ -22,45 +22,6 @@
     font-size: 13px;
   }
 
-  .seller {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    align-self: center;
-    gap: 16px;
-    width: 100%;
-    max-width: 600px;
-    padding: 20px 16px;
-    border: 1px solid rgb(230, 230, 230);
-    border-radius: 8px;
-
-    .seller_text {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .seller_title {
-      font-size: 16px;
-      font-weight: bold;
-    }
-
-    .seller_notice {
-      font-size: 13px;
-      color: rgb(100, 100, 100);
-    }
-
-    button {
-      flex-shrink: 0;
-    }
-
-    @media screen and (max-width: 760px) {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
-
   .footer {
     display: flex;
     flex-direction: column;

@@ -405,6 +405,12 @@ export enum AdFormat {
   Video = 'Video',
 }
 
+export enum AdShareStatus {
+  Disabled = 'Disabled',
+  Enabled = 'Enabled',
+  Stopped = 'Stopped',
+}
+
 export enum AdLogType {
   Play = 'Play',
   Click = 'Click',

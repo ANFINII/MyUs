@@ -49,6 +49,7 @@ export default function MembershipModal(props: Props): React.JSX.Element {
   const isSellerOk = !!seller.data?.isEnabled || price !== undefined
   const isSubscriberOk = subscriberCount >= MEMBERSHIP_SUBSCRIBER_MIN || price !== undefined
   const isOpenable = isPlanOk && isSellerOk && isSubscriberOk
+  const isSellerHint = isPlanOk && isSubscriberOk && !isSellerOk
 
   const handleOpen = () => setIsOpen(!isOpen)
   const handlePrice = (e: ChangeEvent<HTMLInputElement>) => setText(e.target.value)
@@ -89,7 +90,7 @@ export default function MembershipModal(props: Props): React.JSX.Element {
     <Modal open={open} onClose={handleClose} title={t('setting.mypage.membership')} actions={actions}>
       <VStack gap="8">
         <ToggleField label={t('setting.mypage.membershipOpen')} isActive={isOpen} disable={!isOpenable} onClick={isOpenable ? handleOpen : undefined} />
-        {!isOpenable && <PlanHint text={membershipHint()} />}
+        {!isOpenable && <PlanHint text={membershipHint()} href={isSellerHint ? '/setting/mypage' : undefined} linkText={isSellerHint ? t('manage.form.limitedSetting') : undefined} />}
         <Input label={t('setting.mypage.membershipPriceLabel', { currency })} value={text} type="number" name="price" disabled={!isOpen} onChange={handlePrice} />
         <Textarea
           label={t('setting.mypage.membershipDescription')}

@@ -1,5 +1,5 @@
 import { TFunction } from 'i18next'
-import { AudioBarColor, BarColor, MediaPath, MediaType, PlayerColor, ReactionEmoji } from 'utils/constants/enum'
+import { AdShareStatus, AudioBarColor, BarColor, MediaPath, MediaType, PlayerColor, ReactionEmoji } from 'utils/constants/enum'
 
 export const mediaTypeMap: Record<MediaPath, MediaType> = {
   [MediaPath.Video]: MediaType.Video,
@@ -101,6 +101,12 @@ export const analyticsCardTabMap: Record<string, string> = {
   subscriber: 'growth',
   follower: 'growth',
   earning: 'earning',
+}
+
+export const adShareStatusMap: Record<AdShareStatus, (t: TFunction, date: string) => string> = {
+  [AdShareStatus.Disabled]: (t) => t('setting.mypage.adShareDisabled'),
+  [AdShareStatus.Enabled]: (t, date) => t('setting.mypage.adShareEnabled', { date }),
+  [AdShareStatus.Stopped]: (t) => t('setting.mypage.adShareStopped'),
 }
 
 export const pageTitleMap: Record<string, (t: TFunction) => string> = {

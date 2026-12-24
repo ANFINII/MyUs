@@ -5,7 +5,7 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { putChannel } from 'api/internal/channel'
 import { ChannelIn, ChannelOut } from 'api/schema/channel'
-import { PaymentMembershipOut } from 'api/schema/payment'
+import { PaymentAdvertiseShareChannelOut, PaymentMembershipOut, PaymentSellerOut } from 'api/schema/payment'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
@@ -15,17 +15,20 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import HStack from 'components/parts/Stack/Horizontal'
+import AdShareInput from '../AdShareInput'
 import ChannelForm from '../Form'
 import MembershipModal from '../MembershipModal'
 
 interface Props {
   channel: ChannelOut
   membership: PaymentMembershipOut
+  shareChannel: PaymentAdvertiseShareChannelOut
+  seller: PaymentSellerOut
   plan: string
 }
 
 export default function ChannelEdit(props: Props): React.JSX.Element {
-  const { channel, membership, plan } = props
+  const { channel, membership, shareChannel, seller, plan } = props
 
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -71,7 +74,9 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
 
   return (
     <Main title="Channel" type="table" size="l" isFooter={false} button={button}>
-      <ChannelForm values={values} avatar={channel.avatar} error={error} membership={member} onChange={setValues} />
+      <ChannelForm values={values} avatar={channel.avatar} error={error} membership={member} onChange={setValues}>
+        <AdShareInput channelUlid={channel.ulid} shareChannel={shareChannel} seller={seller} />
+      </ChannelForm>
       <MembershipModal open={isMembershipModal} onClose={handleMembershipModal} channelUlid={channel.ulid} subscriberCount={channel.subscriberCount} plan={plan} />
     </Main>
   )

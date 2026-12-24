@@ -87,7 +87,7 @@ def onboard_seller(user_id: int, locale: Locale) -> Result[SellerOnboardResult, 
 
     obj = obj_ret.ok_value
     provider = obj.provider if obj is not None else CHECKOUT_PROVIDER
-    return_url = f"{create_frontend_url(locale)}/setting/payment"
+    return_url = f"{create_frontend_url(locale)}/setting/mypage"
     data = SellerOnboardData(
         external_id=obj.external_id if obj is not None else "",
         user_ulid=user.user.ulid,

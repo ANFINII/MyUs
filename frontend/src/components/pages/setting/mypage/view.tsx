@@ -1,10 +1,14 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { postPaymentSellerOnboard } from 'api/internal/payment'
 import { ChannelOut } from 'api/schema/channel'
-import { PaymentMembershipOut } from 'api/schema/payment'
+import { PaymentAdvertiseShareChannelOut, PaymentMembershipOut, PaymentSellerOut } from 'api/schema/payment'
 import { UserMypageOut } from 'api/schema/user/setting'
+import { adShareStatusMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { formatPrice } from 'utils/functions/price'
+import { useDatetime } from 'components/hooks/useDatetime'
+import { usePayment } from 'components/hooks/usePayment'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
@@ -20,22 +24,29 @@ import style from '../Setting.module.scss'
 interface Props {
   channels: ChannelOut[]
   mypage: UserMypageOut
+  seller: PaymentSellerOut
   memberships: PaymentMembershipOut[]
+  shareChannels: PaymentAdvertiseShareChannelOut[]
 }
 
 export default function SettingMypage(props: Props): React.JSX.Element {
-  const { channels, mypage, memberships } = props
+  const { channels, mypage, seller, memberships, shareChannels } = props
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
+  const { formatNumericDate } = useDatetime()
+  const { loading, handlePayment } = usePayment()
   const [channelUlid, setChannelUlid] = useState<string>(channels.find((c) => c.isDefault)!.ulid)
 
   const handleEdit = () => router.push('/setting/mypage/edit')
   const handleUserpage = () => router.push(`/userpage/${mypage.ulid}`)
+  const handleSellerOnboard = () => handlePayment((locale) => postPaymentSellerOnboard({ locale }))
   const handleSelectChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannelUlid(e.target.value)
 
-  const channel = channels.find((c) => c.ulid === channelUlid)
-  const membership = memberships[channels.findIndex((c) => c.ulid === channelUlid)]
+  const channelIndex = channels.findIndex((c) => c.ulid === channelUlid)
+  const channel = channels[channelIndex]
+  const membership = memberships[channelIndex]
+  const shareChannel = shareChannels[channelIndex]
   const price = membership?.price
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
 
@@ -72,6 +83,22 @@ export default function SettingMypage(props: Props): React.JSX.Element {
         <TableRow label={t('setting.mypage.plan')} isIndent>
           {mypage.plan}
         </TableRow>
+        <TableRow label={t('setting.mypage.seller')} isIndent>
+          {seller.isEnabled && t('setting.mypage.sellerEnabled')}
+          {!seller.isEnabled && !seller.canRegister && t('error.sellerCountryUnavailable')}
+          {!seller.isEnabled && seller.canRegister && (
+            <HStack gap="8">
+              {seller.isRegistered ? t('setting.mypage.sellerPending') : t('setting.mypage.sellerNone')}
+              <Button
+                name={seller.isRegistered ? t('setting.mypage.sellerContinue') : t('setting.mypage.sellerRegister')}
+                color="blue"
+                size="s"
+                loading={loading}
+                onClick={handleSellerOnboard}
+              />
+            </HStack>
+          )}
+        </TableRow>
         <TableRow label={t('setting.mypage.bio')} isIndent>
           <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{mypage.bio}</div>
         </TableRow>
@@ -100,6 +127,9 @@ export default function SettingMypage(props: Props): React.JSX.Element {
             </TableRow>
             <TableRow label={t('setting.mypage.description')} isIndent>
               <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{channel.description}</div>
+            </TableRow>
+            <TableRow label={t('setting.mypage.adShare')} isIndent>
+              {shareChannel && adShareStatusMap[shareChannel.status](t, shareChannel.startedAt ? formatNumericDate(shareChannel.startedAt) : '')}
             </TableRow>
             <TableRow label={t('setting.mypage.membership')} isIndent>
               {price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')}

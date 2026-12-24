@@ -2,7 +2,7 @@ from typing import Any
 import time
 from datetime import date
 from django.core.management.base import BaseCommand, CommandError, CommandParser
-from myus.usecase.payment.ad_share.core import close_ad_shares, get_ad_shares, transfer_monthly_ad_shares
+from myus.usecase.payment.ad_share.core import close_ad_shares, get_monthly_ad_shares, transfer_monthly_ad_shares
 from myus.utils.common.logger import log
 
 
@@ -47,7 +47,7 @@ class Command(BaseCommand):
             time.sleep(options["interval"])
 
     def show(self, month: date) -> None:
-        shares_ret = get_ad_shares(month)
+        shares_ret = get_monthly_ad_shares(month)
         if shares_ret.is_err:
             raise CommandError(f"集計できませんでした: {shares_ret.err_value.message}")
 

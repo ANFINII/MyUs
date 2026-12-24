@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { getHiresDownloadUrl, getPictureDownloadUrl } from 'api/internal/media/common'
 import { ChannelOut } from 'api/schema/channel'
-import { PaymentMembershipJoinOut, PaymentPurchaseOut, PaymentSellerPurchaseOut } from 'api/schema/payment'
-import { FetchError, MediaType } from 'utils/constants/enum'
+import { PaymentAdvertiseShareOut, PaymentMembershipJoinOut, PaymentPurchaseOut, PaymentSellerPurchaseOut } from 'api/schema/payment'
+import { Currency, FetchError, MediaType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { toDate } from 'utils/functions/datetime'
 import { downloadUrls } from 'utils/functions/file'
@@ -26,20 +26,21 @@ import SalesCsv from './SalesCsv'
 import style from './Purchase.module.scss'
 import ManageHeader from '../_container/Header'
 
-type TabKey = 'purchase' | 'sale' | 'membership'
+type TabKey = 'purchase' | 'sale' | 'adShare' | 'membership'
 
 type Media = Pick<PaymentPurchaseOut, 'mediaType' | 'ulid' | 'title' | 'thumbnail'>
 
 interface Props {
   purchases: PaymentPurchaseOut[]
   sales: PaymentSellerPurchaseOut[]
+  shares: PaymentAdvertiseShareOut[]
   joins: PaymentMembershipJoinOut[]
   channels: ChannelOut[]
   isSale: boolean
 }
 
 export default function ManagePurchase(props: Props): React.JSX.Element {
-  const { purchases, sales, joins, channels, isSale } = props
+  const { purchases, sales, shares, joins, channels, isSale } = props
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
@@ -50,7 +51,12 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
 
   const tabItems = [
     { key: 'purchase' as const, label: t('manage.purchaseTab.purchase') },
-    ...(isSale ? [{ key: 'sale' as const, label: t('manage.purchaseTab.sale') }] : []),
+    ...(isSale
+      ? [
+          { key: 'sale' as const, label: t('manage.purchaseTab.sale') },
+          { key: 'adShare' as const, label: t('setting.mypage.adShare') },
+        ]
+      : []),
     { key: 'membership' as const, label: t('manage.purchaseTab.membership') },
   ]
 
@@ -202,6 +208,51 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
     },
   ]
 
+  const shareStatus = (p: PaymentAdvertiseShareOut) => {
+    if (p.transferredAt) return <Badge label={t('manage.adShare.transferred')} color="green" />
+    return <Badge label={p.transferAmount > 0 ? t('manage.adShare.waiting') : t('manage.adShare.carriedOver')} color="gray" />
+  }
+
+  const shareColumns: Column<PaymentAdvertiseShareOut>[] = [
+    {
+      key: 'month',
+      header: t('manage.adShare.month'),
+      sortable: true,
+      sortValue: (p) => p.month,
+      className: table.normal,
+      cell: (p) => toDate(`${p.month}-01T00:00:00`).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long' }),
+    },
+    {
+      key: 'amount',
+      header: t('manage.adShare.amount'),
+      align: 'right',
+      sortable: true,
+      sortValue: (p) => p.amount,
+      className: table.normal,
+      cellClass: table.number,
+      cell: (p) => formatPrice(p.amount, Currency.Jpy, i18n.language),
+    },
+    {
+      key: 'transferAmount',
+      header: t('manage.adShare.transferAmount'),
+      align: 'right',
+      sortable: true,
+      sortValue: (p) => p.transferAmount,
+      className: table.normal,
+      cellClass: table.number,
+      cell: (p) => (p.transferAmount > 0 ? formatPrice(p.transferAmount, Currency.Jpy, i18n.language) : '-'),
+    },
+    { key: 'status', header: t('manage.table.status'), className: table.normal, cell: shareStatus },
+    {
+      key: 'transferredAt',
+      header: t('manage.adShare.transferredAt'),
+      sortable: true,
+      sortValue: (p) => (p.transferredAt ? toDate(p.transferredAt).getTime() : 0),
+      className: table.datetime,
+      cell: (p) => (p.transferredAt ? formatDatetime(p.transferredAt) : '-'),
+    },
+  ]
+
   const joinColumns: Column<PaymentMembershipJoinOut>[] = [
     {
       key: 'channel',
@@ -253,6 +304,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
         <DataListTable table={{ datas: purchases, columns: purchaseColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} />
       )}
       {tab === 'sale' && <DataListTable table={{ datas: saleWorkItems(channel === '' ? sales : sales.filter((p) => p.channel.ulid === channel)), columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}` }} />}
+      {tab === 'adShare' && <DataListTable table={{ datas: shares, columns: shareColumns, rowKey: (p) => p.month }} />}
       {tab === 'membership' && <DataListTable table={{ datas: joins, columns: joinColumns, rowKey: (p) => `${p.channel.ulid}-${toDate(p.startedAt).getTime()}` }} />}
     </Main>
   )

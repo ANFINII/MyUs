@@ -7,6 +7,7 @@ from django.core.exceptions import ValidationError
 from django.db.models import Count, QuerySet
 from django.forms import ModelChoiceField, ModelForm
 from django.http import HttpRequest
+from django.utils import timezone
 from .models import Notification, AccessLog, Comment, Message, Quip, Follow, Advertise, AdvertiseShareChannel, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Channel, Hashtag, Category, NgWord, Video, Audio, Blog, Comic, Picture, Chat
 
 
@@ -369,11 +370,12 @@ class ChannelChoiceField(ModelChoiceField):
 
 @admin.register(AdvertiseShareChannel)
 class AdvertiseShareChannelAdmin(admin.ModelAdmin):
-    list_display = ("id", "channel", "owner", "subscriber_count", "started_at", "created_at")
+    list_display = ("id", "channel", "owner", "subscriber_count", "status", "started_at", "created_at")
     list_select_related = ("channel__owner",)
     search_fields = ("channel__name", "channel__owner__nickname")
     ordering = ("id",)
     readonly_fields = ("created_at",)
+    actions = ("stop", "resume")
 
     def formfield_for_foreignkey(self, db_field: Any, request: HttpRequest, **kwargs: Any) -> Any:
         if db_field.name == "channel":
@@ -387,6 +389,20 @@ class AdvertiseShareChannelAdmin(admin.ModelAdmin):
     @admin.display(description="subscriber_count")
     def subscriber_count(self, obj: AdvertiseShareChannel) -> int:
         return obj.channel.subscriber_count
+
+    @admin.display(description="status")
+    def status(self, obj: AdvertiseShareChannel) -> str:
+        return "有効" if obj.started_at is not None else "停止"
+
+    @admin.action(description="広告の収益を停止する")
+    def stop(self, request: HttpRequest, queryset: QuerySet[AdvertiseShareChannel]) -> None:
+        count = queryset.filter(started_at__isnull=False).update(started_at=None)
+        self.message_user(request, f"{count}件を停止しました")
+
+    @admin.action(description="停止を解除し、今から有効にする")
+    def resume(self, request: HttpRequest, queryset: QuerySet[AdvertiseShareChannel]) -> None:
+        count = queryset.filter(started_at__isnull=True).update(started_at=timezone.now())
+        self.message_user(request, f"{count}件を有効にしました")
 
     # 詳細画面
     fieldsets = [

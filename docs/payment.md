@@ -114,8 +114,8 @@ flowchart TB
 ## PaymentSeller
 - 商品を売る人と、決済会社ごとの受け取り口座の対応。Stripe では Connect の Express のアカウント `acct_...`。ユーザーと決済会社の組で1つ
 - `is_enabled` は、決済会社がその口座での決済を認めているか。Stripe の `charges_enabled`
-- 登録 `POST /payment/seller/onboard`・`onboard_seller` は、プランを問わず、国/地域が `SELLER_COUNTRIES` にある人だけ。今は日本だけで、外れると `error.sellerCountryUnavailable`。口座が無ければ作り、決済会社の登録の画面の URL を返す。登録が終わるか、URL の期限が切れると決済の画面に戻る
-- 状態 `GET /payment/seller`・`get_seller` は、まだ使えない口座のときだけ決済会社から取り直し、使えるようになっていれば `is_enabled` を保存する。Connect の webhook は使わない。今のプランと国/地域で売れるか `is_available`、国/地域で口座を登録できるか `can_register`、値段に使う通貨 `currency` も返す
+- 登録 `POST /payment/seller/onboard`・`onboard_seller` は、国/地域が `SELLER_COUNTRIES` にある人なら、どのプランでもできる。今は日本だけで、外れると `error.sellerCountryUnavailable`。口座が無ければ作り、決済会社の登録の画面の URL を返す。登録が終わるか、URL の期限が切れるとマイページ設定に戻る
+- 状態 `GET /payment/seller`・`get_seller` は、まだ使えない口座のときだけ決済会社から取り直し、使えるようになっていれば `is_enabled` を保存する。Connect の webhook は使わない。今のプランと国/地域で売れるか `is_available`、口座を登録できるか `can_register`、値段に使う通貨 `currency` も返す
 
 ## Product
 - 売る物の共通のテーブル。商品のオーナー `owner`・種類 `type` を持つ。行があれば販売中
@@ -300,12 +300,15 @@ destination charge なので、全額がいったん MyUs に入る。
 全体広告の料金から引いた額の70% `AD_SHARE_RATE` を、投稿者に月ごとに送る。引き方は [myus.md](myus.md) の「予算」。
 
 - 対象は、`AdvertiseShareChannel` の `started_at` に日時が入ったチャンネル。その日時より後の `AdvertiseLog` の `amount` だけを数える
-- 始めるのは `start_ad_share_channels`。登録者100人 `AD_SHARE_SUBSCRIBER_MIN` 以上と、直近90日 `AD_SHARE_VIEW_DAYS` の6つのメディアの閲覧数の合計5,000回 `AD_SHARE_VIEW_MIN` 以上の、両方を満たしたチャンネルに行を足す。アーカイブしたチャンネルと垢バンした人のチャンネルは外す
+- 始まるのは、持ち主がチャンネルの編集画面で「有効にする」を押した時。`POST /payment/advertise/share/channel`・`enable_ad_share_channel` が行を足す。条件を満たし、口座が有効なことが要る。足りなければ `error.adShareConditionRequired`・`error.sellerNotEnabled`
+- 状態 `GET /payment/advertise/share/channel`・`get_ad_share_channel` は、今の登録者数と閲覧数、有効にできるか `can_enable`、状態 `status`（`Disabled`・`Enabled`・`Stopped`）、始めた日時を持ち主にだけ返す
+- 条件は、登録者100人 `AD_SHARE_SUBSCRIBER_MIN` 以上と、直近90日 `AD_SHARE_VIEW_DAYS` の6つのメディアの閲覧数の合計5,000回 `AD_SHARE_VIEW_MIN` 以上の両方。アーカイブしたチャンネルと垢バンした人のチャンネルは外す
 - 一度始めたチャンネルは、数が下回っても続ける
-- 止めるときは、Django admin で `started_at` を空にする。行が残っている間は、条件を満たしても始め直さない。止めた月の分は分配されない。前の月からの繰り越しは送る
+- 持ち主が止めるボタンは無い。違反などで運営者が止めるときは、Django admin の一覧で「広告の収益を停止する」を選ぶ。`started_at` が空になり、画面では「停止」と出て、持ち主は有効にできず `error.adShareStopped` になる。まだ締めていない分は分配されない。「停止を解除し、今から有効にする」を選ぶと、その時から始まる。前の月からの繰り越しは送る
 - 締めて送るのは `transfer_ad_shares`。毎月10日 `AD_SHARE_TRANSFER_DAY` から、前の月の分を締める。月は日本時間で区切り、終わった月だけを締められる。ユーザーごとに、全部のチャンネルの額を足してから70%を出し、1円未満を切り捨てる
 - 締めると `AdvertiseShare` に、分配の額 `amount` と送る額 `transfer_amount` を残す。残した額は、あとから変えない
-- まだ送っていない分との合計が1,000円 `AD_SHARE_MIN` に届き、口座が有効なら全額を送る。届かないか、口座が無ければ、次の月に繰り越す
+- まだ送っていない分との合計が1,000円 `AD_SHARE_MIN` に届き、口座が有効なら全額を送る。届かないか、口座がまだ有効でなければ、次の月に繰り越す
+- 投稿者は、購入の画面の「広告の収益」で月ごとの分配額・送金額・状態を見る。`GET /payment/advertise/share`・`get_ad_shares`
 - 垢バンした人の分は、締めも送金もしない。退会した人には、ほかの人と同じように送る
 - 送金は Stripe の Transfer を直接作る。`transfer_group` を `ad_share:ユーザーの ulid:月` にし、作る前に同じ組の送金を探して、あれば新しく作らない。冪等キーは `transfer_group` と日付
 - Stripe の残高が足りないなどで送れなかった分は、次の回にもう一度送る。冪等キーに日付が入るので、遅くとも次の日には新しい送金として試す
@@ -314,7 +317,7 @@ destination charge なので、全額がいったん MyUs に入る。
 - 送金を Stripe のダッシュボードで取り消しても、帳簿には記帳されない
 - 源泉徴収はせず、インボイスの登録番号が無くても同じ額を送る。調べたことは [research.md](research.md) の「広告の売上を分配するときの税金」
 
-`start_ad_share_channels` と `transfer_ad_shares` は、notifier が1日2回動かす。
+`transfer_ad_shares` は、notifier が1日2回動かす。
 
 - Stripe の自動の入金で残高が無くなると送れない。ダッシュボードの入金の設定で「最小残高」をオンにし、1か月の分配より多い額を残す
 - 額を先に見たいときは `transfer_ad_shares --month 2026-12 --dry-run`
@@ -361,7 +364,6 @@ stripe listen --forward-to 127.0.0.1:8000/api/payment/webhook
 - `uv run python manage.py reproject --projector Transaction --confirm`：Projector の進捗を消し、`es_event` にある Transaction の集約から `PaymentTransaction` と `Purchase` を上書きする。行は消さない。worker を止めてから実行する
 - `uv run python manage.py reproject --projector Payout --confirm`：Projector の進捗を消し、`es_event` にある Payout の集約から `PaymentPayout` を上書きする。行は消さない。worker を止めてから実行する
 - `uv run python manage.py reproject --projector Ledger --confirm`：`PaymentLedgerEntry` と Projector の進捗を消し、`es_event` にある Ledger の集約から作り直す。事実索引は消さない。worker を止めてから実行する
-- `uv run python manage.py start_ad_share_channels`：条件を満たしたチャンネルで、広告の売上の分配を始める。`--once` で1回だけ
 - `uv run python manage.py transfer_ad_shares`：毎月10日から、前の月の分配を締めて送る。`--once` で1回だけ。`--month 2026-12` で締め損ねた月を締め、`--dry-run` も付けると名前と額を出すだけ。同時に2つ動かさない
 - `uv run python manage.py close_ledger --provider stripe --year 2026 --confirm`：決済会社の会計年度の帳簿を閉じる。閉じた年度には記帳できない。`--confirm` が無いと何もしない
 - `uv run python manage.py reproject --projector Subscription --confirm`：Projector の進捗を消し、`es_event` にある Subscription の集約を最初のイベントの古い順に、`Subscription` へ上書きする。行は消さない。`UserPlan` は状態から上書きする。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する

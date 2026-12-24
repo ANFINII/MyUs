@@ -5,6 +5,7 @@ from django.http import HttpRequest
 from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData, CheckoutCreatedData, CheckoutFailedData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PlanChangeFailedData, PlanChangeSuccessData, RevokeFailedData, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardFailedData, WebhookVerifiedData, WebhookVerifyFailedData
 from myus.domain.payment.subscription.validation import is_subscription_canceled
 from myus.usecase.advertise.core import get_ad_price
+from myus.usecase.payment.ad_share.core import enable_ad_share_channel, get_ad_share_channel, get_ad_shares
 from myus.usecase.payment.advertise.core import create_ad_checkout
 from myus.usecase.payment.event.core import verify_webhook, receive_payment_event
 from myus.usecase.payment.purchase.core import get_purchases, get_seller_purchases
@@ -17,7 +18,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, 
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.payment import PaymentProvider, SubscriptionStatus, WebhookVerifyError
 from myus.utils.functions.common import create_url
-from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentMembershipJoinOut, PaymentMembershipMemberOut, PaymentAdvertiseCheckoutIn, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentPurchaseOut, PaymentSellerPurchaseOut, PaymentSellerOnboardOut, PaymentWebhookOut
+from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentMembershipJoinOut, PaymentMembershipMemberOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseShareOut, PaymentAdvertiseShareChannelIn, PaymentAdvertiseShareChannelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentPurchaseOut, PaymentSellerPurchaseOut, PaymentSellerOnboardOut, PaymentWebhookOut
 from ..advertise.schema import AdvertisePriceIn, AdvertisePriceOut
 from ..auth.router import auth_check
 from ..channel.convert import convert_channel
@@ -521,6 +522,83 @@ class PaymentAPI:
             case CheckoutFailedData(error=error, message=message):
                 log.error("checkout failed", error=error.value, message=message)
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.checkoutFailed")
+
+    @staticmethod
+    @router.get("/advertise/share", response={200: list[PaymentAdvertiseShareOut], 400: ErrorOut, 500: ErrorOut})
+    def list_advertise_share(request: HttpRequest):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        shares_ret = get_ad_shares(user_id)
+        if shares_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        shares = shares_ret.ok_value
+        return 200, [PaymentAdvertiseShareOut(month=s.month, amount=s.amount, transfer_amount=s.transfer_amount, transferred_at=s.transferred_at) for s in shares]
+
+    @staticmethod
+    @router.get("/advertise/share/channel", response={200: PaymentAdvertiseShareChannelOut, 400: ErrorOut, 500: ErrorOut})
+    def get_advertise_share_channel(request: HttpRequest, channel: str):
+        log.info("request", channel=channel)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        share_channel_ret = get_ad_share_channel(user_id, channel)
+        if share_channel_ret.is_err:
+            message = share_channel_ret.err_value.message
+            match share_channel_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(share_channel_ret.err_value)
+
+        share_channel = share_channel_ret.ok_value
+        return 200, PaymentAdvertiseShareChannelOut(subscriber_count=share_channel.subscriber_count, view_count=share_channel.view_count, can_enable=share_channel.can_enable, status=share_channel.status, started_at=share_channel.started_at)
+
+    @staticmethod
+    @router.post("/advertise/share/channel", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def create_advertise_share_channel(request: HttpRequest, input: PaymentAdvertiseShareChannelIn):
+        log.info("request", channel_ulid=input.channel_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        enable_ret = enable_ad_share_channel(user_id, input.channel_ulid)
+        if enable_ret.is_err:
+            message = enable_ret.err_value.message
+            match enable_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(enable_ret.err_value)
+
+        return 200, None
 
     @staticmethod
     @router.get("/seller", response={200: PaymentSellerOut, 400: ErrorOut, 500: ErrorOut})

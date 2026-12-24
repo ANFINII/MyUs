@@ -1,8 +1,12 @@
 import pytest
 from collections.abc import Callable
 from datetime import date, datetime, timedelta, timezone
+from django.contrib.admin import AdminSite
+from django.contrib.messages.storage.session import SessionStorage
 from django.core.management import call_command
 from django.core.management.base import CommandError
+from django.http import HttpRequest
+from myus.db.admin import AdvertiseShareChannelAdmin
 from myus.db.models.advertise import Advertise, AdvertiseShare, AdvertiseShareChannel
 from myus.db.models.analytics import Analytics, AnalyticsDaily
 from myus.db.models.channel import Channel
@@ -10,10 +14,13 @@ from myus.db.models.log import AdvertiseLog
 from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentSeller
 from myus.db.models.user import User
 from myus.usecase.payment.ad_share import convert, core
-from myus.usecase.payment.ad_share.core import close_ad_shares, get_ad_shares, start_ad_share_channels, transfer_ad_shares
+from myus.usecase.payment.ad_share.core import close_ad_shares, enable_ad_share_channel, get_ad_share_channel, get_ad_shares, get_monthly_ad_shares, transfer_ad_shares
 from myus.usecase.payment.event.core import process_payment_events
 from myus.usecase.payment.ledger.core import export_ledger, reproject_ledgers
+from myus.usecase.payment.seller.core import get_seller, onboard_seller
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.advertise import AdShareStatus
+from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import LedgerEntryType, PaymentProvider
 from tests.fakes import FakePayment
 
@@ -167,7 +174,7 @@ def test_month_must_be_ended_and_dry_run_sends_nothing(make_user: Callable[[str]
 
     call_command("transfer_ad_shares", "--month", "2026-09", "--dry-run")
 
-    share = get_ad_shares(date(2026, 9, 1)).ok_value[0]
+    share = get_monthly_ad_shares(date(2026, 9, 1)).ok_value[0]
     assert (share.author.nickname, share.transfer_amount) == ("bob", 1400)
     assert AdvertiseShare.objects.count() == 0 and len(fake_payment.transfers) == 0
 
@@ -184,6 +191,17 @@ def test_last_month_is_transferred_from_tenth(make_user: Callable[[str], User], 
     assert [t.amount for t in fake_payment.transfers.values()] == [1400] * count
 
 
+def open_seller(owner: User) -> None:
+    PaymentSeller.objects.create(user=owner, external_id=f"acct_{owner.username}", provider=PaymentProvider.STRIPE, is_enabled=True)
+
+
+def admin_request() -> HttpRequest:
+    request = HttpRequest()
+    setattr(request, "session", {})
+    setattr(request, "_messages", SessionStorage(request))
+    return request
+
+
 def add_views(owner: User, subscriber_count: int, view_count: int, days_ago: int) -> Channel:
     channel = Channel.objects.create(owner=owner, name="channel", subscriber_count=subscriber_count, is_default=True)
     for object_type, count in (("Video", view_count - 1), ("Blog", 1), ("Channel", 9000)):
@@ -193,26 +211,82 @@ def add_views(owner: User, subscriber_count: int, view_count: int, days_ago: int
 
 
 @pytest.mark.django_db
-def test_only_channels_meeting_conditions_are_started(make_user: Callable[[str], User]) -> None:
-    channel = add_views(make_user("bob"), 100, 5000, 89)
-    add_views(make_user("few_subscribers"), 99, 5000, 0)
-    add_views(make_user("few_views"), 100, 4999, 0)
-    add_views(make_user("old_views"), 100, 5000, 90)
-    banned = make_user("banned")
-    add_views(banned, 100, 5000, 0)
-    User.objects.filter(id=banned.id).update(banned_at=datetime.now(JST))
+@pytest.mark.parametrize("subscriber_count, view_count, days_ago, can_enable", [(100, 5000, 89, True), (99, 5000, 0, False), (100, 4999, 0, False), (100, 5000, 90, False)])
+def test_channel_is_enabled_only_when_conditions_are_met(make_user: Callable[[str], User], subscriber_count: int, view_count: int, days_ago: int, can_enable: bool) -> None:
+    bob = make_user("bob")
+    channel = add_views(bob, subscriber_count, view_count, days_ago)
+    open_seller(bob)
+    assert get_ad_share_channel(bob.id, channel.ulid).ok_value.can_enable == can_enable
 
-    ret = start_ad_share_channels()
+    ret = enable_ad_share_channel(bob.id, channel.ulid)
 
-    assert ret.is_ok and ret.ok_value == 1, ret
-    assert AdvertiseShareChannel.objects.get().channel_id == channel.id
+    assert ret.is_ok == can_enable
+    assert AdvertiseShareChannel.objects.count() == int(can_enable)
+    if ret.is_err:
+        assert ret.err_value.message == "error.adShareConditionRequired"
 
 
 @pytest.mark.django_db
-def test_stopped_channel_is_not_started_again(make_user: Callable[[str], User]) -> None:
-    add_views(make_user("bob"), 100, 5000, 0)
-    assert start_ad_share_channels().ok_value == 1
-    AdvertiseShareChannel.objects.update(started_at=None)
+def test_enabling_needs_owner_and_enabled_seller(make_user: Callable[[str], User]) -> None:
+    bob = make_user("bob")
+    alice = make_user("alice")
+    channel = add_views(bob, 100, 5000, 0)
+    open_seller(alice)
 
-    assert start_ad_share_channels().ok_value == 0
-    assert AdvertiseShareChannel.objects.get().started_at is None
+    assert enable_ad_share_channel(alice.id, channel.ulid).err_value.message == "error.forbidden"
+    assert get_ad_share_channel(alice.id, channel.ulid).err_value.message == "error.forbidden"
+    assert enable_ad_share_channel(bob.id, channel.ulid).err_value.message == "error.sellerNotEnabled"
+
+    open_seller(bob)
+    PaymentSeller.objects.filter(user=bob).update(is_enabled=False)
+    assert enable_ad_share_channel(bob.id, channel.ulid).err_value.message == "error.sellerNotEnabled"
+    assert AdvertiseShareChannel.objects.count() == 0
+
+
+@pytest.mark.django_db
+def test_enabled_channel_keeps_start_and_stopped_channel_is_not_enabled_again(make_user: Callable[[str], User]) -> None:
+    bob = make_user("bob")
+    channel = add_views(bob, 100, 5000, 0)
+    open_seller(bob)
+    assert enable_ad_share_channel(bob.id, channel.ulid).is_ok
+    started_at = AdvertiseShareChannel.objects.get().started_at
+
+    Channel.objects.update(subscriber_count=0)
+    assert enable_ad_share_channel(bob.id, channel.ulid).is_ok
+    assert get_ad_share_channel(bob.id, channel.ulid).ok_value.started_at == started_at
+
+    Channel.objects.update(subscriber_count=100)
+    AdvertiseShareChannelAdmin(AdvertiseShareChannel, AdminSite()).stop(admin_request(), AdvertiseShareChannel.objects.all())
+    share_channel = get_ad_share_channel(bob.id, channel.ulid).ok_value
+    assert share_channel.status == AdShareStatus.STOPPED and not share_channel.can_enable
+    assert enable_ad_share_channel(bob.id, channel.ulid).err_value.message == "error.adShareStopped"
+
+    AdvertiseShareChannelAdmin(AdvertiseShareChannel, AdminSite()).resume(admin_request(), AdvertiseShareChannel.objects.all())
+    resumed = get_ad_share_channel(bob.id, channel.ulid).ok_value
+    assert resumed.status == AdShareStatus.ENABLED
+    assert resumed.started_at is not None and started_at is not None and resumed.started_at > started_at
+
+
+@pytest.mark.django_db
+def test_user_sees_only_own_shares_from_latest_month(make_user: Callable[[str], User], fake_payment: FakePayment) -> None:
+    bob = make_user("bob")
+    analytics = open_channel(bob)
+    add_log(analytics, 1000, datetime(2026, 9, 20, tzinfo=JST))
+    add_log(analytics, 1000, datetime(2026, 10, 20, tzinfo=JST))
+    add_log(open_channel(make_user("alice")), 2000, datetime(2026, 9, 20, tzinfo=JST))
+    run(date(2026, 9, 1))
+    run(date(2026, 10, 1))
+
+    shares = get_ad_shares(bob.id).ok_value
+
+    assert [(s.month, s.amount, s.transfer_amount, s.transferred_at is not None) for s in shares] == [("2026-10", 700, 1400, True), ("2026-09", 700, 0, False)]
+
+
+@pytest.mark.django_db
+def test_seller_is_registered_on_any_plan_without_conditions(make_user: Callable[[str], User], fake_payment: FakePayment) -> None:
+    bob = make_user("bob")
+    assert get_seller(bob.id).ok_value.can_register
+
+    assert onboard_seller(bob.id, Locale.JA).is_ok
+
+    assert PaymentSeller.objects.count() == 1 and AdvertiseShareChannel.objects.count() == 0
