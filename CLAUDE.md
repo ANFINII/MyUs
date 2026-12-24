@@ -4,7 +4,14 @@
 
 画面の文言・docs・コメント・PR・返事は [docs/ubiquitous.md](docs/ubiquitous.md) の言葉で書く。書き方は [docs/writing.md](docs/writing.md) に従う。
 
+## 指示の残し方
+
+ユーザーが今後も守る指示を出したら、頼まれなくても CLAUDE.md か docs の該当する決まりに書き、PR に入れる。memory だけに残さない。
+
 ## コーディングルール
+
+### 共通
+- 素の名前は主な使い方に付け、ほかの動きは名前に足す。似た関数を足すときは、前の名前も見直す。例は再生の `getHires` とダウンロードの `getHiresDownload`
 
 ### バックエンド（myus/）
 - 対象: Python・Django のコード
