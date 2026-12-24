@@ -69,18 +69,6 @@
 }
 
 @media screen and (max-width: 960px) {
-  .mini_player {
-    gap: 8px;
-
-    .info {
-      flex: 0 1 140px;
-      width: auto;
-      min-width: 80px;
-    }
-  }
-}
-
-@media screen and (max-width: 880px) {
   :global(body):has(.mini_player) :global(main) {
     --mini-player-height: 103px;
     padding-bottom: 119px;
