@@ -116,8 +116,18 @@
       gap: 4px;
     }
 
+    .play {
+      width: 32px;
+      height: 32px;
+
+      > svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
     &.expand {
-      grid-template-columns: 120px minmax(0, 1fr);
+      grid-template-columns: 100px minmax(0, 1fr);
 
       .actions {
         gap: 0;
