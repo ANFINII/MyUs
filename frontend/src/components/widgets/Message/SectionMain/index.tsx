@@ -1,4 +1,4 @@
-import { RefObject } from 'react'
+import { RefObject, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MentionUser } from 'types/internal/message'
 import { MessageOut, MessagePollCreateIn } from 'api/schema/media/interaction/message'
@@ -31,14 +31,33 @@ export default function SectionMain(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
 
+  useEffect(() => {
+    const area = messageAreaRef.current
+    if (!area) return
+
+    let lastHeight = area.scrollHeight
+
+    const observer = new ResizeObserver(() => {
+      const isEnd = lastHeight - area.clientHeight - area.scrollTop <= 1
+      lastHeight = area.scrollHeight
+      if (isEnd) area.scrollTop = area.scrollHeight
+    })
+
+    Array.from(area.children).forEach((child) => observer.observe(child))
+
+    return () => observer.disconnect()
+  }, [messageAreaRef])
+
   return (
     <div ref={messageAreaRef} className={style.chat_section_main} data-chat-scroll>
-      {messages.map((msg, index) => (
-        <div key={msg.ulid}>
-          <DateDivider createdAt={msg.createdAt} prevCreatedAt={index > 0 ? messages[index - 1]?.createdAt : undefined} />
-          <MessageItem message={msg} mentionUsers={mentionUsers} isFocus={msg.ulid === focusUlid} isTop={index === 0} isDisabled={isDisabled} onThread={onThread} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} onPollCreate={onPollCreate} />
-        </div>
-      ))}
+      <div>
+        {messages.map((msg, index) => (
+          <div key={msg.ulid}>
+            <DateDivider createdAt={msg.createdAt} prevCreatedAt={index > 0 ? messages[index - 1]?.createdAt : undefined} />
+            <MessageItem message={msg} mentionUsers={mentionUsers} isFocus={msg.ulid === focusUlid} isTop={index === 0} isDisabled={isDisabled} onThread={onThread} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} onPollCreate={onPollCreate} />
+          </div>
+        ))}
+      </div>
       <footer className={style.chat_footer}>
         <form onSubmit={onSubmit}>
           <ChatEditor
