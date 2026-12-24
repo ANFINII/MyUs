@@ -391,6 +391,9 @@ BE の router と FE の `api/internal` の関数の対応。
 | `delete_membership` | DELETE | `/api/payment/membership` | `deletePaymentMembership`（payment.ts） |
 | `get_advertise_price` | GET | `/api/payment/advertise/price` | `getPaymentAdPrice`（payment.ts） |
 | `create_advertise_checkout` | POST | `/api/payment/advertise/checkout` | `postPaymentAdCheckout`（payment.ts） |
+| `list_advertise_share` | GET | `/api/payment/advertise/share` | `getPaymentAdShares`（payment.ts） |
+| `get_advertise_share_channel` | GET | `/api/payment/advertise/share/channel` | `getPaymentAdShareChannel`（payment.ts） |
+| `create_advertise_share_channel` | POST | `/api/payment/advertise/share/channel` | `postPaymentAdShareChannel`（payment.ts） |
 | `get_seller` | GET | `/api/payment/seller` | `getPaymentSeller`（payment.ts） |
 | `create_seller_onboard` | POST | `/api/payment/seller/onboard` | `postPaymentSellerOnboard`（payment.ts） |
 | `list_seller_sale` | GET | `/api/payment/seller/sale` | `getPaymentSellerSales`（payment.ts） |

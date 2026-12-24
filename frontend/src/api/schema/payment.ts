@@ -93,6 +93,25 @@ export interface PaymentAdvertiseCheckoutIn {
   locale: Locale
 }
 
+export interface PaymentAdvertiseShareOut {
+  month: string
+  amount: number
+  transferAmount: number
+  transferredAt?: Date
+}
+
+export interface PaymentAdvertiseShareChannelIn {
+  channelUlid: string
+}
+
+export interface PaymentAdvertiseShareChannelOut {
+  subscriberCount: number
+  viewCount: number
+  canEnable: boolean
+  isStopped: boolean
+  startedAt?: Date
+}
+
 export interface PaymentSellerOnboardIn {
   locale: Locale
 }

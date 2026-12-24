@@ -3401,6 +3401,147 @@
         }
       }
     },
+    "/api/payment/advertise/share": {
+      "get": {
+        "operationId": "myus_adapter_inbound_payment_router_list_advertise_share",
+        "summary": "List Advertise Share",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PaymentAdvertiseShareOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Payment"
+        ]
+      }
+    },
+    "/api/payment/advertise/share/channel": {
+      "get": {
+        "operationId": "myus_adapter_inbound_payment_router_get_advertise_share_channel",
+        "summary": "Get Advertise Share Channel",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "channel",
+            "schema": {
+              "title": "Channel",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentAdvertiseShareChannelOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Payment"
+        ]
+      },
+      "post": {
+        "operationId": "myus_adapter_inbound_payment_router_create_advertise_share_channel",
+        "summary": "Create Advertise Share Channel",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Payment"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentAdvertiseShareChannelIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/payment/seller": {
       "get": {
         "operationId": "myus_adapter_inbound_payment_router_get_seller",
@@ -15698,6 +15839,96 @@
           "locale"
         ],
         "title": "PaymentAdvertiseCheckoutIn",
+        "type": "object"
+      },
+      "PaymentAdvertiseShareOut": {
+        "properties": {
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "transfer_amount": {
+            "title": "Transfer Amount",
+            "type": "integer"
+          },
+          "transferred_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transferred At"
+          }
+        },
+        "required": [
+          "month",
+          "amount",
+          "transfer_amount",
+          "transferred_at"
+        ],
+        "title": "PaymentAdvertiseShareOut",
+        "type": "object"
+      },
+      "PaymentAdvertiseShareChannelOut": {
+        "properties": {
+          "subscriber_count": {
+            "title": "Subscriber Count",
+            "type": "integer"
+          },
+          "view_count": {
+            "title": "View Count",
+            "type": "integer"
+          },
+          "can_enable": {
+            "title": "Can Enable",
+            "type": "boolean"
+          },
+          "is_stopped": {
+            "title": "Is Stopped",
+            "type": "boolean"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          }
+        },
+        "required": [
+          "subscriber_count",
+          "view_count",
+          "can_enable",
+          "is_stopped",
+          "started_at"
+        ],
+        "title": "PaymentAdvertiseShareChannelOut",
+        "type": "object"
+      },
+      "PaymentAdvertiseShareChannelIn": {
+        "properties": {
+          "channel_ulid": {
+            "title": "Channel Ulid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel_ulid"
+        ],
+        "title": "PaymentAdvertiseShareChannelIn",
         "type": "object"
       },
       "PaymentSellerOut": {

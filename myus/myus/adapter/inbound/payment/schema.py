@@ -104,6 +104,25 @@ class PaymentAdvertiseCheckoutIn(BaseModel):
     locale: Locale
 
 
+class PaymentAdvertiseShareOut(BaseModel):
+    month: str
+    amount: int
+    transfer_amount: int
+    transferred_at: datetime | None
+
+
+class PaymentAdvertiseShareChannelIn(BaseModel):
+    channel_ulid: str
+
+
+class PaymentAdvertiseShareChannelOut(BaseModel):
+    subscriber_count: int
+    view_count: int
+    can_enable: bool
+    is_stopped: bool
+    started_at: datetime | None
+
+
 class PaymentSellerOnboardIn(BaseModel):
     locale: Locale
 

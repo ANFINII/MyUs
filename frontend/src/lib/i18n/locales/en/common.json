@@ -153,7 +153,8 @@
     "membersOnly": "Only members can buy this",
     "membersOnlyAction": "Only members can do this on a members-only post",
     "sellerCountryUnavailable": "Only users whose country/region is Japan can register an account",
-    "sellerConditionRequired": "You can register an account only on the Standard plan or higher, or if you meet the conditions for ad revenue sharing",
+    "adShareConditionRequired": "You can turn on ad earnings only for channels that meet the conditions",
+    "adShareStopped": "This cannot be turned on because the operator has stopped it",
     "sellerOnboardFailed": "Could not start the account registration. Please try again later",
     "sellerNotEnabled": "The account to receive earnings is not registered",
     "adNotFound": "Advertisement not found",
@@ -486,6 +487,15 @@
       "purchase": "Purchases",
       "sale": "Sales",
       "membership": "Memberships"
+    },
+    "adShare": {
+      "month": "Month",
+      "amount": "Share",
+      "transferAmount": "Transferred",
+      "transferredAt": "Transferred at",
+      "transferred": "Transferred",
+      "waiting": "Pending",
+      "carriedOver": "Carried over"
     },
     "salesCsv": {
       "download": "Download statement",
@@ -894,10 +904,24 @@
       "followees": "Followee",
       "followers": "Followers",
       "plan": "Plan",
+      "seller": "Payout account",
+      "sellerNone": "Not registered",
+      "sellerPending": "Registration not finished",
+      "sellerEnabled": "Registered",
+      "sellerRegister": "Register account",
+      "sellerContinue": "Continue registration",
       "bio": "Bio",
       "avatar": "Avatar",
       "channelName": "Channel name",
       "description": "Description",
+      "adShare": "Ad earnings",
+      "adShareEnabled": "On (since {{date}})",
+      "adShareDisabled": "Off",
+      "adShareEnable": "Turn on",
+      "adShareHint": "Once you turn this on, you receive 70% of the ad revenue from that moment.",
+      "adShareSellerHint": "To turn this on, register an account to receive your earnings.",
+      "adShareConditionHint": "You can turn this on with at least 100 subscribers and 5,000 views in the last 90 days. You now have {{subscriber}} subscribers and {{view}} views.",
+      "adShareSaved": "Ad earnings turned on",
       "membership": "Membership",
       "membershipNone": "Not open",
       "membershipCreate": "Open",
@@ -1034,16 +1058,6 @@
       "checkoutCancelTitle": "Payment canceled",
       "checkoutCancelHeading": "Payment was canceled",
       "checkoutCancelMessage": "You have not been charged.",
-      "seller": {
-        "title": "Receiving earnings",
-        "description": "To sell, register an account to receive your earnings.",
-        "descriptionPlan": "You meet the conditions for ad revenue sharing. Sharing starts when you register an account. To sell content, you need the Standard plan or higher.",
-        "pending": "Your account registration is not finished. Please continue.",
-        "enabled": "Your account is registered. You can sell your content.",
-        "enabledPlan": "Your account is registered. To sell content, you need the Standard plan or higher.",
-        "register": "Register account",
-        "continue": "Continue registration"
-      },
       "features": {
         "individualAds": "Channel ads",
         "hideGlobalAds": "Turn off ads",
@@ -1661,7 +1675,7 @@
       },
       "article11": {
         "title": "Article 11. Ad Revenue Sharing",
-        "p1": "The operator shares part of the revenue from site-wide ads with channels that meet the conditions: at least 100 subscribers and at least 5,000 views in the last 90 days. Once the conditions are met, you can register an account to receive earnings, and sharing starts from the time you register it. If you already have an account, sharing starts automatically after the conditions are met. It continues even if the numbers fall below these after it starts.",
+        "p1": "We share part of the revenue from site-wide ads with channels that meet the conditions and have ad earnings turned on. The conditions are at least 100 subscribers and at least 5,000 views in the last 90 days. You also need to register an account to receive earnings. Sharing starts when you turn it on from the channel edit page. Once started, sharing continues even if the numbers fall below the conditions.",
         "p2": "The share is 70% of the site-wide ad price used on the channel's works. This is ¥1.4 for each 5-second play of a video ad and ¥14 for each click. Plays and clicks that did not use the ad's price, and any price left unused, are not shared. Nothing is shared for the time before sharing starts.",
         "p3": "The share is totaled each month, rounded down to the nearest yen, and sent on or after the 10th of the following month to the account registered to receive earnings. If the total is less than ¥1,000, or the account registration is not finished, it is carried over to the next month.",
         "p4": "Increasing plays or clicks yourself, through people you know, or with programs is prohibited. If this is found, the operator may cancel that part of the share and stop sharing.",
@@ -2177,9 +2191,9 @@
         "begin": {
           "title": "How to start",
           "items": {
-            "i1": "Register an account to receive payouts from Receiving earnings on the plans page.",
+            "i1": "Register an account to receive payouts from Payout account in My page settings.",
             "i2": "Set a price on the create or edit page of a post.",
-            "i3": "In Manage, the Purchase tab lists what you bought, the Sale tab lists what was bought from you, and the Membership tab lists the channels you joined. You can download the sales statement from the Sale tab."
+            "i3": "In Manage, the Purchases tab lists what you bought, the Sales tab lists what was bought from you, the Ad earnings tab lists your monthly ad share, and the Memberships tab lists the channels you joined. You can download the sales statement from the Sales tab."
           }
         },
         "currency": {

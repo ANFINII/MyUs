@@ -36,6 +36,8 @@ import {
   audiosQuery,
   passwordResetQuery,
   paymentAdPriceQuery,
+  paymentAdShareChannelQuery,
+  paymentAdSharesQuery,
   paymentMembershipQuery,
   paymentPlansQuery,
   paymentPurchaseQuery,
@@ -175,6 +177,7 @@ export const paymentPurchaseLoader = ({ queryClient }: PageLoad<object>) =>
     queryClient.query(paymentPurchaseQuery()),
     queryClient.query(paymentSellerQuery()),
     queryClient.query(paymentSellerPurchaseQuery()),
+    queryClient.query(paymentAdSharesQuery()),
     queryClient.query(paymentMembershipJoinQuery()),
     queryClient.query(channelsQuery()),
   ])
@@ -226,7 +229,7 @@ export const followersLoader = ({ queryClient, search }: PageLoad<object>) => qu
 export const settingProfileLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingProfileQuery())
 export const settingMypageLoader = async ({ queryClient }: PageLoad<object>) => {
   const [, channels] = await Promise.all([queryClient.query(settingMypageQuery()), queryClient.query(channelsQuery()), queryClient.query(paymentSellerQuery())])
-  return Promise.all(channels.map((c) => queryClient.query(paymentMembershipQuery(c.ulid))))
+  return Promise.all(channels.flatMap((c) => [queryClient.query(paymentMembershipQuery(c.ulid)), queryClient.query(paymentAdShareChannelQuery(c.ulid))]))
 }
 export const settingCustomLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingCustomQuery())
 export const settingNotificationLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingNotificationQuery())
@@ -236,7 +239,6 @@ export const settingPaymentLoader = ({ queryClient }: PageLoad<object>) =>
     queryClient.query(settingMypageQuery()),
     queryClient.query(paymentSubscriptionQuery()),
     queryClient.query(paymentPlansQuery()),
-    queryClient.query(paymentSellerQuery()),
   ])
 
 export const manageLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(userQuery())
@@ -248,6 +250,7 @@ export const manageChannelLoader = ({ queryClient, params }: PageLoad<{ ulid: st
   Promise.all([
     queryClient.query(channelsQuery()),
     queryClient.query(paymentMembershipQuery(params.ulid)),
+    queryClient.query(paymentAdShareChannelQuery(params.ulid)),
     queryClient.query(settingMypageQuery()),
     queryClient.query(paymentSellerQuery()),
   ])

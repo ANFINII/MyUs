@@ -196,7 +196,7 @@ export default [
     rules: { 'no-restricted-imports': partsImports(['Button', 'Input/Select']) },
   },
   {
-    files: ['src/components/parts/Input/Membership/**'],
+    files: ['src/components/parts/Input/Action/**'],
     rules: { 'no-restricted-imports': partsImports(['Button']) },
   },
   {

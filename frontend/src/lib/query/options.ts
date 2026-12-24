@@ -27,7 +27,7 @@ import {
 } from 'api/internal/media/list'
 import { getCategories } from 'api/internal/media/metadata/category'
 import { getRelation, getRelationChildren } from 'api/internal/media/metadata/relation'
-import { getPaymentAdPrice, getPaymentMembership, getPaymentMembershipJoins, getPaymentPlans, getPaymentPurchases, getPaymentSeller, getPaymentSellerPurchases, getPaymentSubscription } from 'api/internal/payment'
+import { getPaymentAdPrice, getPaymentAdShareChannel, getPaymentAdShares, getPaymentMembership, getPaymentMembershipJoins, getPaymentPlans, getPaymentPurchases, getPaymentSeller, getPaymentSellerPurchases, getPaymentSubscription } from 'api/internal/payment'
 import { getQuip, getQuipHashtagTrend, getQuips, getQuipsByTab } from 'api/internal/quip'
 import { getFollowees, getFollowers, getUserMe, getUserpage, getUserpageAdvertises, getUserpageMedia } from 'api/internal/user'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/user/setting'
@@ -124,6 +124,9 @@ export const paymentMembershipJoinQuery = () =>
   queryOptions({ queryKey: queryKeys.paymentMembershipJoin, queryFn: () => toQuery(getPaymentMembershipJoins()), refetchOnMount: false })
 export const paymentAdPriceQuery = (params: AdvertisePriceIn) =>
   queryOptions({ queryKey: queryKeys.paymentAdPrice(params), queryFn: () => toQuery(getPaymentAdPrice(params)), refetchOnMount: false })
+export const paymentAdSharesQuery = () => queryOptions({ queryKey: queryKeys.paymentAdShares, queryFn: () => toQuery(getPaymentAdShares()), refetchOnMount: false })
+export const paymentAdShareChannelQuery = (channelUlid: string) =>
+  queryOptions({ queryKey: queryKeys.paymentAdShareChannel(channelUlid), queryFn: () => toQuery(getPaymentAdShareChannel(channelUlid)), refetchOnMount: false })
 
 export const manageVideosQuery = (params: SearchIn) =>
   queryOptions({ queryKey: queryKeys.manageVideos(params), queryFn: () => toQuery(getVideosMe(params)), refetchOnMount: false })
