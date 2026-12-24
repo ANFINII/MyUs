@@ -119,9 +119,14 @@
     height: 52px;
     padding: 0;
     border-radius: calc(infinity * 1px);
+    transition: transform 0.2s;
 
     .label {
       display: none;
     }
+  }
+
+  :global([data-hide-sidebar]) .fab {
+    transform: translateY(calc(56px + var(--mini-player-height, 0px)));
   }
 }
