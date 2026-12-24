@@ -13,7 +13,9 @@ import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
 import ButtonLink from 'components/parts/Button/Link'
 import ExImage from 'components/parts/ExImage'
+import IconHires from 'components/parts/Icon/Hires'
 import IconPlaylist from 'components/parts/Icon/Playlist'
+import Tabs from 'components/parts/Tabs'
 import ShareButton from 'components/widgets/Button/Share'
 import Empty from 'components/widgets/Status/Empty'
 import style from '../Collection.module.scss'
@@ -28,13 +30,23 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
-  const { current, play, playShuffle } = useAudioPlayer()
+  const { current, isPlayableHires, play, playShuffle } = useAudioPlayer()
   const { formatNumericDate } = useDatetime()
+  const [isHiresOnly, setIsHiresOnly] = useState<boolean>(false)
   const [durations, setDurations] = useState<Record<string, string>>({})
 
+  const hiresCount = audios.filter(isPlayableHires).length
+  const isFiltered = isHiresOnly && hiresCount > 0
+  const rows = audios.map((audio, i) => ({ audio, i })).filter(({ audio }) => !isFiltered || isPlayableHires(audio))
+
+  const filterItems = [
+    { key: 'all', label: `${t('player.filterAll')} ${audios.length}` },
+    { key: 'hires', label: `${t('player.hires')} ${hiresCount}` },
+  ]
+
   const handleUserpage = () => router.push({ pathname: `/userpage/${author.ulid}`, query: { tab: UserpageTab.Playlist } })
-  const handlePlay = (index: number) => play(audios, index, ulid)
-  const handlePlayShuffle = () => playShuffle(audios, ulid)
+  const handlePlay = (index: number) => play(audios, index, ulid, isFiltered)
+  const handlePlayShuffle = () => playShuffle(audios, ulid, isFiltered)
   const handleStop = (e: React.MouseEvent) => e.stopPropagation()
 
   const handleDuration = (audioUlid: string, e: React.SyntheticEvent<HTMLAudioElement>) => {
@@ -69,6 +81,11 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
 
       {audios.length > 0 ? (
         <div className={style.list}>
+          {hiresCount > 0 && (
+            <div className={style.filter}>
+              <Tabs items={filterItems} selected={isFiltered ? 'hires' : 'all'} type="pill" size="s" onSelect={(key) => setIsHiresOnly(key === 'hires')} />
+            </div>
+          )}
           <div className={cx(style.row, style.list_header)}>
             <span className={style.index}>#</span>
             <span className={style.header_title}>{t('playlist.title')}</span>
@@ -80,12 +97,15 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
             </div>
           </div>
           <ul>
-            {audios.map((audio, index) => (
-              <li key={audio.ulid} className={cx(style.row, style.item, current?.ulid === audio.ulid && style.current)} onClick={() => handlePlay(index)}>
-                <span className={style.index}>{String(index + 1).padStart(3, '0')}</span>
+            {rows.map(({ audio, i }, position) => (
+              <li key={audio.ulid} className={cx(style.row, style.item, current?.ulid === audio.ulid && style.current)} onClick={() => handlePlay(i)}>
+                <span className={style.index}>{String(position + 1).padStart(3, '0')}</span>
                 <ExImage src={audio.thumbnail || audio.channel.avatar} className={style.item_thumbnail} />
                 <div className={style.item_text}>
-                  <div className={style.item_title}>{audio.title}</div>
+                  <div className={style.title_row}>
+                    <div className={style.item_title}>{audio.title}</div>
+                    {isPlayableHires(audio) && <IconHires size="16" type="fill" className={style.hires} />}
+                  </div>
                   <div className={style.item_channel}>{audio.channel.name}</div>
                 </div>
                 <div className={style.columns}>

@@ -10,4 +10,4 @@ export interface PlanFeature {
   isDetailOnly?: boolean
 }
 
-export type PurchaseKind = 'read' | 'download' | 'chat' | 'plan' | 'planChange'
+export type PurchaseKind = 'read' | 'download' | 'hires' | 'chat' | 'plan' | 'planChange'

@@ -296,6 +296,28 @@ def get_product_purchase_ids_data(product_type: ProductType, object_ids: list[in
 
 
 @Result.shield_exception()
+def get_purchased_object_ids_data(product_type: ProductType, user_id: int) -> Result[list[int], FatalError]:
+    repo = injector.get(PurchaseInterface)
+    ids_ret = repo.get_ids(PurchaseFilterOption(user_id=user_id, active_at=datetime.now(timezone.utc)), PurchaseSortOption(), PurchasePageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    purchases_ret = repo.bulk_get(ids)
+    if purchases_ret.is_err:
+        return Result.err(purchases_ret.err_value)
+
+    purchases = purchases_ret.ok_value
+    product_repo = injector.get(ProductInterface)
+    products_ret = product_repo.bulk_get(list({p.product_id for p in purchases}))
+    if products_ret.is_err:
+        return Result.err(products_ret.err_value)
+
+    products = products_ret.ok_value
+    return Result.ok([p.items[0].object_id for p in products if p.type == product_type and len(p.items) > 0])
+
+
+@Result.shield_exception()
 def get_purchase_expires_at_data(product: ProductData, paid_at: datetime) -> Result[datetime | None, FatalError]:
     if product.type != ProductType.CHAT:
         return Result.ok(None)

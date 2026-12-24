@@ -65,6 +65,24 @@
     }
   }
 
+  &.pill.dark {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: transparent;
+
+    a {
+      color: rgba(255, 255, 255, 0.7);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      &.active {
+        color: rgb(255, 255, 255);
+        background: rgb(40, 130, 255);
+      }
+    }
+  }
+
   &.icon {
     a {
       height: auto;

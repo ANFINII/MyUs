@@ -1,7 +1,7 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
-import { getHires, getPictureUrl } from 'api/internal/media/common'
+import { getHiresDownload, getPictureUrl } from 'api/internal/media/common'
 import { ChannelOut } from 'api/schema/channel'
 import { PaymentMembershipJoinOut, PaymentPurchaseOut, PaymentSellerPurchaseOut } from 'api/schema/payment'
 import { FetchError, MediaType } from 'utils/constants/enum'
@@ -59,7 +59,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
 
   const handleDownload = async (p: PaymentPurchaseOut) => {
     if (p.mediaType === MediaType.Audio) {
-      const ret = await getHires(p.ulid)
+      const ret = await getHiresDownload(p.ulid)
       if (ret.isErr()) {
         handleToast(errorMessage(ret.error, FetchError.Get), true)
         return

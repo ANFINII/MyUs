@@ -1,10 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { PlaylistOut } from 'api/schema/media/collection/playlist'
 import { ALL_PLAYLIST } from 'utils/constants/playlist'
+import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import Badge from 'components/parts/Badge'
 import ExImage from 'components/parts/ExImage'
 import IconPlaylist from 'components/parts/Icon/Playlist'
+import Tabs from 'components/parts/Tabs'
 import Empty from 'components/widgets/Status/Empty'
 import TextLink from 'components/widgets/TextLink'
 import PlaylistItem from './Item'
@@ -20,7 +22,16 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
   const { playlists, onPlaylist, onAllPlay } = props
 
   const { t } = useTranslation()
-  const { queue, index, playlistUlid, select } = useAudioPlayer()
+  const { queue, index, playlistUlid, isHiresOnly, isPlayableHires, select, setIsHiresOnly } = useAudioPlayer()
+
+  const hasHires = queue.some(isPlayableHires)
+  const isFiltered = isHiresOnly && hasHires
+  const audios = queue.map((audio, i) => ({ audio, i })).filter(({ audio }) => !isFiltered || isPlayableHires(audio))
+
+  const filterItems = [
+    { key: 'all', label: t('player.filterAll') },
+    { key: 'hires', label: t('player.hires') },
+  ]
 
   const playlist = playlists.find((p) => p.ulid === playlistUlid)
   const isAll = playlistUlid === ALL_PLAYLIST
@@ -32,8 +43,11 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
       <div className={style.header}>
         <span className={style.heading}>{t('player.playlistNow')}</span>
         <span className={style.summary}>
-          <Badge label={nowLabel} color="gray" isClear />
-          <span>{t('playlist.count', { count: queue.length })}</span>
+          {hasHires && <Tabs items={filterItems} selected={isFiltered ? 'hires' : 'all'} type="pill" size="s" isDark onSelect={(key) => setIsHiresOnly(key === 'hires')} />}
+          <span className={cx(style.now, hasHires && style.narrow_hidden)}>
+            <Badge label={nowLabel} color="gray" isClear />
+            <span>{t('playlist.count', { count: audios.length })}</span>
+          </span>
         </span>
       </div>
       <div className={style.body}>
@@ -66,8 +80,8 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
           )}
         </div>
         <div className={style.audios}>
-          {queue.map((audio, i) => (
-            <PlaylistItem key={audio.ulid} type="audio" name={audio.title} sub={audio.channel.name} isCurrent={i === index} number={i + 1} onClick={() => select(i)} />
+          {audios.map(({ audio, i }, position) => (
+            <PlaylistItem key={audio.ulid} type="audio" name={audio.title} sub={audio.channel.name} isCurrent={i === index} isHires={isPlayableHires(audio)} number={position + 1} onClick={() => select(i)} />
           ))}
         </div>
       </div>

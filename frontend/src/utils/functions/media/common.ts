@@ -43,6 +43,24 @@ export const saveVolume = (volume: number): void => {
   }
 }
 
+const HIRES_KEY = 'media_hires'
+
+export const getIsHires = (): boolean => {
+  try {
+    return localStorage.getItem(HIRES_KEY) !== 'false'
+  } catch {
+    return true
+  }
+}
+
+export const saveIsHires = (isHires: boolean): void => {
+  try {
+    localStorage.setItem(HIRES_KEY, String(isHires))
+  } catch {
+    return
+  }
+}
+
 export const gainVolume = (volume: number, gain: number): number => volume * Math.pow(10, gain / 20)
 
 export const sortComments = (comments: CommentOut[], sort: CommentSort): CommentOut[] => {

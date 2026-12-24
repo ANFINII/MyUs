@@ -106,7 +106,9 @@ export const apiAudiosMe = base + '/media/audio/me'
 export const apiAudioMe = (ulid: string) => base + `/media/audio/me/${ulid}`
 export const apiAudios = base + '/media/audio'
 export const apiAudio = (ulid: string) => base + `/media/audio/${ulid}`
+export const apiHiresList = base + '/media/audio/hires'
 export const apiHires = (ulid: string) => base + `/media/audio/${ulid}/hires`
+export const apiHiresDownload = (ulid: string) => base + `/media/audio/${ulid}/hires/download`
 
 export const apiBlogsMe = base + '/media/blog/me'
 export const apiBlogMe = (ulid: string) => base + `/media/blog/me/${ulid}`
