@@ -16,6 +16,7 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
+import MediaDetailPin from 'components/widgets/Media/Detail/Pin'
 import MediaSeriesViewer from 'components/widgets/Media/Series/Viewer'
 import Paywall from 'components/widgets/Paywall'
 import style from './Detail.module.scss'
@@ -57,9 +58,11 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
       <MediaDetail isPublished={isPublished} media={media}>
-        <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
-          <MediaSeriesViewer series={series} mediaPath={MediaPath.Picture} ulid={other.ulid} pages={pages} labels={labels} isLocked={isMemberLocked(media)} isFillScreen />
-        </div>
+        <MediaDetailPin media={media}>
+          <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
+            <MediaSeriesViewer series={series} mediaPath={MediaPath.Picture} ulid={other.ulid} pages={pages} labels={labels} isLocked={isMemberLocked(media)} isFillScreen />
+          </div>
+        </MediaDetailPin>
         {isDownload && (
           <section className={style.original}>
             <p className={style.original_title}>{t('media.picture.originalTitle')}</p>

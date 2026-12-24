@@ -1,0 +1,107 @@
+.anchor {
+  display: none;
+}
+
+@media screen and (max-width: 760px) and (orientation: portrait) {
+  .anchor {
+    position: sticky;
+    top: -12px;
+    display: block;
+    height: 0;
+    margin: 0 -24px;
+    z-index: 40;
+  }
+
+  .bar {
+    visibility: hidden;
+    border-bottom: 1px solid rgb(230, 235, 245);
+    background: rgb(255, 255, 255);
+    opacity: 0;
+    transition: opacity 0.2s, visibility 0.2s;
+
+    &.shown {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    text-align: left;
+    color: rgb(35, 40, 60);
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .texts {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .title,
+  .heading {
+    display: block;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .title {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .heading,
+  .count {
+    font-size: 12px;
+    color: rgb(120, 120, 120);
+  }
+
+  .count {
+    white-space: nowrap;
+  }
+
+  .progress {
+    height: 4px;
+    background: rgb(230, 235, 245);
+  }
+
+  .progress_bar {
+    height: 100%;
+    background: linear-gradient(to right, rgb(10, 115, 120), rgb(255, 0, 130));
+  }
+
+  .menu {
+    max-height: 50dvh;
+    padding: 4px 8px 8px 8px;
+    margin: 0;
+    list-style: none;
+    box-shadow: 0 4px 12px rgba(20, 30, 60, 0.10);
+    background: rgb(255, 255, 255);
+    overflow-y: auto;
+  }
+
+  .item {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+    color: rgb(70, 76, 100);
+    border: none;
+    border-radius: 6px;
+    background: none;
+    cursor: pointer;
+
+    &.active {
+      font-weight: 700;
+      background: rgba(50, 150, 255, 0.12);
+    }
+  }
+}

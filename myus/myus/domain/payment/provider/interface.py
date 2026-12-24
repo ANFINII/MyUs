@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Locale
-from .data import CancelResult, CheckoutData, CheckoutResult, PriceCreateData, PriceCreateResult, PaymentMethodSessionResult, PlanChangeResult, RevokeResult, SellerOnboardData, SellerOnboardResult, SellerStatusResult, WebhookVerifyResult
+from .data import CancelResult, CheckoutData, CheckoutResult, PriceCreateData, PriceCreateResult, PaymentMethodSessionResult, PlanChangeResult, RevokeResult, SellerOnboardData, SellerOnboardResult, SellerStatusResult, TransferData, TransferResult, WebhookVerifyResult
 from ..data import MoneyData
 from ..event.data import ProviderSubscriptionData
 
@@ -49,4 +49,8 @@ class PaymentInterface(ABC):
 
     @abstractmethod
     def get_seller(self, external_id: str) -> Result[SellerStatusResult, FatalError]:
+        ...
+
+    @abstractmethod
+    def create_transfer(self, input: TransferData) -> Result[TransferResult, FatalError]:
         ...

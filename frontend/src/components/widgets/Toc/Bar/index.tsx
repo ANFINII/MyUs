@@ -1,0 +1,90 @@
+import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { TocHeading } from 'types/internal/media/common'
+import cx from 'utils/functions/cx'
+import { findActiveHeading } from 'utils/functions/media/blog'
+import style from './Bar.module.scss'
+
+interface Props {
+  title: string
+  headings: TocHeading[]
+}
+
+export default function TocBar(props: Props): React.JSX.Element {
+  const { title, headings } = props
+
+  const { t } = useTranslation()
+  const anchorRef = useRef<HTMLDivElement>(null)
+  const [progress, setProgress] = useState<number>(0)
+  const [isShown, setIsShown] = useState<boolean>(false)
+  const [isMenu, setIsMenu] = useState<boolean>(false)
+  const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? '')
+
+  const activeIndex = Math.max(
+    headings.findIndex((heading) => heading.id === activeId),
+    0,
+  )
+
+  const active = headings[activeIndex]
+
+  const handleMenu = () => setIsMenu(!isMenu)
+
+  const handleHeading = (id: string) => {
+    setIsMenu(false)
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  useEffect(() => {
+    const anchor = anchorRef.current
+    const article = anchor?.parentElement
+    const scroller = anchor?.closest('main')
+    if (!anchor || !article || !scroller) return
+    const elements = headings.map((heading) => document.getElementById(heading.id)).filter((element) => element !== null)
+
+    const handleScroll = () => {
+      const top = scroller.getBoundingClientRect().top
+      const rect = article.getBoundingClientRect()
+      const isPassed = anchor.getBoundingClientRect().top <= top + 1 && rect.bottom > top + (anchor.querySelector('button')?.offsetHeight ?? 0)
+      const range = rect.height - scroller.clientHeight
+      setIsShown(isPassed)
+      if (!isPassed) setIsMenu(false)
+      setProgress(range > 0 ? Math.min(Math.max((top - rect.top) / range, 0), 1) * 100 : 100)
+      setActiveId(findActiveHeading(elements, scroller) ?? '')
+    }
+
+    scroller.addEventListener('scroll', handleScroll)
+    return () => scroller.removeEventListener('scroll', handleScroll)
+  }, [headings])
+
+  return (
+    <div ref={anchorRef} className={style.anchor}>
+      <nav className={cx(style.bar, isShown && style.shown)} aria-label={t('toc')}>
+        <button type="button" className={style.head} disabled={!active} aria-expanded={isMenu} onClick={handleMenu}>
+          <span className={style.texts}>
+            <span className={style.title}>{title}</span>
+            {active && <span className={style.heading}>{active.text}</span>}
+          </span>
+          {active && (
+            <span className={style.count}>
+              {activeIndex + 1} / {headings.length} ▾
+            </span>
+          )}
+        </button>
+        <div className={style.progress}>
+          <div className={style.progress_bar} style={{ width: `${progress}%` }} />
+        </div>
+        {isMenu && (
+          <ul className={style.menu}>
+            {headings.map((heading, index) => (
+              <li key={heading.id}>
+                <button type="button" className={cx(style.item, index === activeIndex && style.active)} onClick={() => handleHeading(heading.id)}>
+                  {heading.text}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </nav>
+    </div>
+  )
+}

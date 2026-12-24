@@ -15,6 +15,8 @@ class AnalyticsDailyRepository(AnalyticsDailyInterface):
         q_list: list[Q] = []
         if filter.owner_id != 0:
             q_list.append(Q(analytics__owner_id=filter.owner_id))
+        if filter.channel_id != 0:
+            q_list.append(Q(analytics__channel_id=filter.channel_id))
         if filter.object_id != 0:
             q_list.append(Q(analytics__object_id=filter.object_id))
         if len(filter.object_types) > 0:

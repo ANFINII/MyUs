@@ -476,7 +476,7 @@ flowchart LR
 |---|---|---|
 | `myus_worker` | `process_payment_events` | 決済のイベントを反映する |
 | `myus_encoder` | `encode_videos` | 動画を HLS に、オーディオを MP3 に変換する |
-| `myus_notifier` | `notify_chat_expiring`・`notify_price_changes`・`apply_price_changes`・`cancel_banned_contracts` | 有料チャットの期限を知らせる。垢バンした人の契約と、その人のチャンネルのメンバーの契約を解約する。値段が替わった契約の人にメールで知らせ、知らせてから30日たった契約の値段を差し替える |
+| `myus_notifier` | `notify_chat_expiring`・`notify_price_changes`・`apply_price_changes`・`cancel_banned_contracts`・`start_ad_share_channels`・`transfer_ad_shares` | 有料チャットの期限を知らせる。広告の売上の分配を始め、毎月締めて送る。垢バンした人の契約と、その人のチャンネルのメンバーの契約を解約する。値段が替わった契約の人にメールで知らせ、知らせてから30日たった契約の値段を差し替える |
 
 どれも DB を決まった間隔で読む形で始めている。本番の `encoder` は常には動かさず、動画かオーディオを作ったときと、編集でファイルを差し替えたときに `backend` が ECS のタスクとして起動し、変換するものが無くなったら終わる。件数が増えたら Redis Streams か SQS を考える。
 

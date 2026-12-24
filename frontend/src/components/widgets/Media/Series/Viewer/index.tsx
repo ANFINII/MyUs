@@ -56,6 +56,7 @@ export default function MediaSeriesViewer(props: Props): React.JSX.Element {
       labels={labels}
       isFillScreen={isFillScreen}
       isRtl={isRtl}
+      isPinned={!isLocked}
       renderPrev={prev && ((onClose) => renderConfirm(prev, false, onClose))}
       renderNext={next && ((onClose) => renderConfirm(next, true, onClose))}
     />

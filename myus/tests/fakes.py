@@ -1,12 +1,12 @@
 from dataclasses import replace
 from datetime import datetime, timezone
 from myus.domain.payment.data import MoneyData
-from myus.domain.payment.event.data import ProviderSubscriptionData
-from myus.domain.payment.provider.data import PriceCreateData, PriceCreatedData, PriceCreateResult, CancelResult, CancelSuccessData, CheckoutData, CheckoutResult, PaymentMethodSessionResult, PlanChangeResult, PlanChangeSuccessData, RevokeResult, SellerOnboardData, SellerOnboardResult, SellerStatusResult, WebhookVerifyResult
+from myus.domain.payment.event.data import BalanceData, ProviderSubscriptionData
+from myus.domain.payment.provider.data import PriceCreateData, PriceCreatedData, PriceCreateResult, CancelResult, CancelSuccessData, CheckoutData, CheckoutResult, PaymentMethodSessionResult, PlanChangeResult, PlanChangeSuccessData, RevokeResult, SellerOnboardData, SellerOnboardResult, SellerStatusResult, TransferData, TransferFailedData, TransferResult, TransferSuccessData, WebhookVerifyResult
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Currency, Locale
-from myus.utils.enum.payment import PaymentProvider, SubscriptionStatus
+from myus.utils.enum.payment import PaymentProvider, SubscriptionStatus, TransferError
 
 
 class FakePayment(PaymentInterface):
@@ -14,6 +14,8 @@ class FakePayment(PaymentInterface):
         self.subscriptions: dict[str, ProviderSubscriptionData] = {}
         self.canceled_ids: list[str] = []
         self.idempotency_keys: list[str] = []
+        self.transfers: dict[str, TransferData] = {}
+        self.is_transfer_failed = False
         self.cancel_result: CancelResult = CancelSuccessData(
             canceled_at=datetime(2026, 10, 15, tzinfo=timezone.utc),
             period_ends_at=datetime(2026, 11, 1, tzinfo=timezone.utc),
@@ -58,6 +60,14 @@ class FakePayment(PaymentInterface):
 
     def get_seller(self, external_id: str) -> Result[SellerStatusResult, FatalError]:
         raise NotImplementedError
+
+    def create_transfer(self, input: TransferData) -> Result[TransferResult, FatalError]:
+        if self.is_transfer_failed:
+            return Result.ok(TransferFailedData(error=TransferError.PROVIDER_REJECTED, message="balance_insufficient"))
+
+        transfer = self.transfers.setdefault(input.group, input)
+        balance = BalanceData(external_id=f"txn_{input.group}", amount=-transfer.amount, fee=0, currency=transfer.currency, occurred_at=datetime(2027, 1, 5, tzinfo=timezone.utc))
+        return Result.ok(TransferSuccessData(external_id=f"tr_{input.group}", balance=balance))
 
 
 def provider_subscription(external_id: str, user_ulid: str, product_code: str, status: SubscriptionStatus) -> ProviderSubscriptionData:

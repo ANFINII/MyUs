@@ -15763,7 +15763,8 @@
           "Refund",
           "Fee",
           "Transfer",
-          "TransferReversal"
+          "TransferReversal",
+          "AdShare"
         ],
         "title": "LedgerEntryType",
         "type": "string"

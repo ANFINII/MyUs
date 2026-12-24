@@ -2,10 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TocHeading } from 'types/internal/media/common'
 import cx from 'utils/functions/cx'
+import { findActiveHeading } from 'utils/functions/media/blog'
 import style from './Toc.module.scss'
-
-const ACTIVE_RATIO = 0.3
-const BOTTOM_GAP = 5
 
 interface Props {
   headings: TocHeading[]
@@ -40,9 +38,7 @@ export default function Toc(props: Props): React.JSX.Element {
     const handleScroll = (e: Event) => {
       const scroller = e.target instanceof HTMLElement ? e.target : document.documentElement
       if (!elements[0] || !scroller.contains(elements[0])) return
-      const isBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - BOTTOM_GAP
-      const passed = elements.filter((element) => element.getBoundingClientRect().top < window.innerHeight * ACTIVE_RATIO)
-      const id = (isBottom ? elements.at(-1) : passed.at(-1))?.id ?? elements[0].id
+      const id = findActiveHeading(elements, scroller) ?? elements[0].id
       if (id === currentId) return
       currentId = id
       setActiveId(id)

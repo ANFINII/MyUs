@@ -11,6 +11,12 @@ ACTIVE_USER_DAYS = 30
 AD_PLAY_PRICE = 2
 AD_CLICK_PRICE = 20
 AD_CLICK_LIMIT_RATE = 50
+AD_SHARE_RATE = 70
+AD_SHARE_MIN = 1000
+AD_SHARE_SUBSCRIBER_MIN = 100
+AD_SHARE_VIEW_MIN = 5000
+AD_SHARE_VIEW_DAYS = 90
+AD_SHARE_TRANSFER_DAY = 10
 
 
 @dataclass(frozen=True, slots=True)
@@ -98,3 +104,7 @@ def ad_charge(ad: AdvertiseData, type: AdLogType) -> int:
     if type == AdLogType.CLICK and ad.format == AdFormat.VIDEO:
         rest = min(rest, max(ad.price.amount * AD_CLICK_LIMIT_RATE // 100 - ad.click_amount, 0))
     return min(ad_log_price(type), rest)
+
+
+def ad_share(amount: int) -> int:
+    return amount * AD_SHARE_RATE // 100

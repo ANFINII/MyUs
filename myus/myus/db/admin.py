@@ -5,9 +5,9 @@ from django.contrib.auth.models import Group
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db.models import Count, QuerySet
-from django.forms import ModelForm
+from django.forms import ModelChoiceField, ModelForm
 from django.http import HttpRequest
-from .models import Notification, AccessLog, Comment, Message, Quip, Follow, Advertise, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Hashtag, Category, NgWord, Video, Audio, Blog, Comic, Picture, Chat
+from .models import Notification, AccessLog, Comment, Message, Quip, Follow, Advertise, AdvertiseShareChannel, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Channel, Hashtag, Category, NgWord, Video, Audio, Blog, Comic, Picture, Chat
 
 
 ADMIN_LOGIN_FAILURE_LIMIT = 5
@@ -359,6 +359,39 @@ class AdvertiseAdmin(admin.ModelAdmin):
     fieldsets = [
         ("編集項目", {"fields": ("author", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "ends_on", "is_published")}),
         ("確認項目", {"fields": ("play_amount", "click_amount", "view_count", "impression", "deleted_at", "created_at", "updated_at")})
+    ]
+
+
+class ChannelChoiceField(ModelChoiceField):
+    def label_from_instance(self, obj: Channel) -> str:
+        return f"{obj.id} {obj.name}（{obj.owner.nickname}）"
+
+
+@admin.register(AdvertiseShareChannel)
+class AdvertiseShareChannelAdmin(admin.ModelAdmin):
+    list_display = ("id", "channel", "owner", "subscriber_count", "started_at", "created_at")
+    list_select_related = ("channel__owner",)
+    search_fields = ("channel__name", "channel__owner__nickname")
+    ordering = ("id",)
+    readonly_fields = ("created_at",)
+
+    def formfield_for_foreignkey(self, db_field: Any, request: HttpRequest, **kwargs: Any) -> Any:
+        if db_field.name == "channel":
+            return ChannelChoiceField(queryset=Channel.objects.select_related("owner"))
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+
+    @admin.display(description="owner")
+    def owner(self, obj: AdvertiseShareChannel) -> str:
+        return obj.channel.owner.nickname
+
+    @admin.display(description="subscriber_count")
+    def subscriber_count(self, obj: AdvertiseShareChannel) -> int:
+        return obj.channel.subscriber_count
+
+    # 詳細画面
+    fieldsets = [
+        ("編集項目", {"fields": ("channel", "started_at")}),
+        ("確認項目", {"fields": ("created_at",)}),
     ]
 
 
