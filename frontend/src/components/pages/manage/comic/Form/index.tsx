@@ -66,7 +66,7 @@ export default function ManageComicForm(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [isModal, setIsModal] = useState<boolean>(false)
+  const [isPreviewModal, setIsPreviewModal] = useState<boolean>(false)
   const [isSaleModal, setIsSaleModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(!!data?.product)
   const [thumbnailSrc, setThumbnailSrc] = useState<string>(data?.thumbnail ?? '')
@@ -82,7 +82,7 @@ export default function ManageComicForm(props: Props): React.JSX.Element {
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
 
   const handleBack = () => router.push('/manage/comic')
-  const handleModal = () => setIsModal(!isModal)
+  const handlePreviewModal = () => setIsPreviewModal(!isPreviewModal)
   const handleSaleModal = () => setIsSaleModal(!isSaleModal)
   const handleSale = () => setIsSale(!isSale)
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
@@ -155,7 +155,7 @@ export default function ManageComicForm(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button name={t('manage.button.preview')} color="purple" size="s" onClick={handleModal} />
+      <Button name={t('manage.button.preview')} color="purple" size="s" onClick={handlePreviewModal} />
       <Button name={submitName} color="green" size="s" loading={loading} onClick={handleForm} />
       <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
@@ -190,7 +190,7 @@ export default function ManageComicForm(props: Props): React.JSX.Element {
         </VStack>
       </form>
       <SaleOffModal open={isSaleModal} isEdit={isEdit} loading={loading} onClose={handleSaleModal} onAction={handleSave} />
-      <ComicModal open={isModal} onClose={handleModal} pages={[thumbnailSrc, ...pages.map((page) => page.src)].filter((src) => src !== '')} />
+      <ComicModal open={isPreviewModal} onClose={handlePreviewModal} pages={[thumbnailSrc, ...pages.map((page) => page.src)].filter((src) => src !== '')} />
     </Main>
   )
 }

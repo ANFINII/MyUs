@@ -66,7 +66,7 @@ export default function ManageAudioForm(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [isModal, setIsModal] = useState<boolean>(false)
+  const [isLyricModal, setIsLyricModal] = useState<boolean>(false)
   const [isSaleModal, setIsSaleModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(!!data?.product)
   const [audioUrl, setAudioUrl] = useState<string>('')
@@ -83,7 +83,7 @@ export default function ManageAudioForm(props: Props): React.JSX.Element {
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
 
   const handleBack = () => router.push('/manage/audio')
-  const handleModal = () => setIsModal(!isModal)
+  const handleLyricModal = () => setIsLyricModal(!isLyricModal)
   const handleSaleModal = () => setIsSaleModal(!isSaleModal)
   const handleSale = () => setIsSale(!isSale)
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
@@ -108,7 +108,7 @@ export default function ManageAudioForm(props: Props): React.JSX.Element {
 
   const handleLyric = (lyric: string) => {
     setValues({ ...values, lyric })
-    setIsModal(false)
+    setIsLyricModal(false)
   }
 
   const handleCreate = async (request: AudioCreateIn) => {
@@ -181,7 +181,7 @@ export default function ManageAudioForm(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} value={values.title} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
           <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
           <Textarea label={t('manage.form.lyric')} value={values.lyric} name="lyric" maxHeight="m" onChange={handleText} />
-          <LyricHint disabled={!isEdit && !values.audio} onClick={handleModal} />
+          <LyricHint disabled={!isEdit && !values.audio} onClick={handleLyricModal} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required={!isEdit} onChange={handleImage} />
           <InputFile label={t('manage.form.audio')} accept="audio/*" error={error} required={!isEdit} onChange={handleFile} />
           <SaleInput
@@ -200,7 +200,7 @@ export default function ManageAudioForm(props: Props): React.JSX.Element {
         </VStack>
       </form>
       <SaleOffModal open={isSaleModal} isEdit={isEdit} loading={loading} onClose={handleSaleModal} onAction={handleSave} />
-      {isModal && <LyricEditor src={audioUrl || (data?.audio ?? '')} lyric={values.lyric} onClose={handleModal} onApply={handleLyric} />}
+      {isLyricModal && <LyricEditor src={audioUrl || (data?.audio ?? '')} lyric={values.lyric} onClose={handleLyricModal} onApply={handleLyric} />}
     </Main>
   )
 }
