@@ -64,13 +64,6 @@
     flex-shrink: 0;
   }
 
-  .shuffle svg path {
-    stroke-width: 0.25px;
-  }
-
-  .close {
-    flex-shrink: 0;
-  }
 }
 
 :global(body):has(.mini_player) :global(main) {

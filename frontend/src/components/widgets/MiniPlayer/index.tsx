@@ -11,8 +11,8 @@ import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
-import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
+import IconCross from 'components/parts/Icon/Cross'
 import IconHires from 'components/parts/Icon/Hires'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconShuffle from 'components/parts/Icon/Shuffle'
@@ -82,30 +82,32 @@ export default function MiniPlayer(): React.JSX.Element {
       </div>
       <div className={style.playlist}>
         <MiniPlayerButton title={t('player.playlist')} isOpen={isPlaylist} isActive={!!playlistUlid} onClick={handlePlaylist}>
-          <IconPlaylist size="16" />
+          <IconPlaylist size="18" />
         </MiniPlayerButton>
         {isPlaylist && <MiniPlayerPlaylist playlists={playlists} onPlaylist={handlePlaylistPlay} onAllPlay={handleAllPlay} />}
       </div>
       {isPlayable && (
         <MiniPlayerButton title={t('player.hires')} isActive={isHires} isPressed={isHires} className={style.hires} onClick={toggleHires}>
-          <IconHires size="16" type={isHires ? 'fill' : 'line'} />
+          <IconHires size="18" type="line" />
         </MiniPlayerButton>
       )}
       <MiniPlayerButton title={t('player.shuffle')} isActive={isShuffle} className={style.shuffle} onClick={toggleShuffle}>
-        <IconShuffle size="16" />
+        <IconShuffle size="18" />
       </MiniPlayerButton>
       <div className={style.controls}>
         <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} playbackRate={speed} autoPlay isVolumeInline isHires={isPlayable && isHires} repeat={repeat} audioRef={audioRef} startTimeRef={startTimeRef} isMain={router.pathname === `/media/audio/${current.ulid}`} className={style.player} onEnded={next} onRepeat={toggleRepeat} />
         <div className={style.track}>
           <MiniPlayerButton className={style.prev} onClick={prev}>
-            <IconSkipTrack size="18" type="prev" />
+            <IconSkipTrack size="24" type="prev" />
           </MiniPlayerButton>
           <MiniPlayerButton className={style.next} onClick={next}>
-            <IconSkipTrack size="18" type="next" />
+            <IconSkipTrack size="24" type="next" />
           </MiniPlayerButton>
         </div>
       </div>
-      <ButtonClose size="l" background="dark_gray" className={style.close} onClick={handleClose} />
+      <MiniPlayerButton className={style.close} onClick={handleClose}>
+        <IconCross size="16" />
+      </MiniPlayerButton>
     </div>
   )
 }
