@@ -67,7 +67,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [isBlogModal, setIsBlogModal] = useState<boolean>(false)
+  const [isPreviewModal, setIsPreviewModal] = useState<boolean>(false)
   const [isSaleModal, setIsSaleModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(!!data?.paidText)
   const [saleStatus, setSaleStatus] = useState<SaleStatus>(initSaleStatus)
@@ -81,7 +81,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
 
   const handleBack = () => router.push('/manage/blog')
-  const handleBlogModal = () => setIsBlogModal(!isBlogModal)
+  const handlePreviewModal = () => setIsPreviewModal(!isPreviewModal)
   const handleSaleModal = () => setIsSaleModal(!isSaleModal)
   const handleSale = () => setIsSale(!isSale)
   const handlePromotion = () => setValues({ ...values, isPromotion: !values.isPromotion })
@@ -150,7 +150,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button name={t('manage.button.preview')} color="purple" size="s" onClick={handleBlogModal} />
+      <Button name={t('manage.button.preview')} color="purple" size="s" onClick={handlePreviewModal} />
       <Button name={submitName} color="green" size="s" loading={loading} onClick={handleForm} />
       <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
@@ -186,7 +186,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
         </VStack>
       </form>
       <SaleOffModal open={isSaleModal} isEdit={isEdit} loading={loading} onClose={handleSaleModal} onAction={handleSave} />
-      <BlogModal open={isBlogModal} onClose={handleBlogModal} richtext={values.richtext} paidText={isSale ? values.paidText : ''} isPromotion={values.isPromotion} />
+      <BlogModal open={isPreviewModal} onClose={handlePreviewModal} richtext={values.richtext} paidText={isSale ? values.paidText : ''} isPromotion={values.isPromotion} />
     </Main>
   )
 }
