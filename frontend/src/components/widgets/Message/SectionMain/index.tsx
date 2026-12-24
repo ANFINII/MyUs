@@ -1,4 +1,4 @@
-import { RefObject, useEffect } from 'react'
+import { RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MentionUser } from 'types/internal/message'
 import { MessageOut, MessagePollCreateIn } from 'api/schema/media/interaction/message'
@@ -31,10 +31,8 @@ export default function SectionMain(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
 
-  useEffect(() => {
-    const area = messageAreaRef.current
-    if (!area) return
-
+  const handleArea = (area: HTMLDivElement) => {
+    messageAreaRef.current = area
     let lastHeight = area.scrollHeight
 
     const observer = new ResizeObserver(() => {
@@ -45,11 +43,14 @@ export default function SectionMain(props: Props): React.JSX.Element {
 
     Array.from(area.children).forEach((child) => observer.observe(child))
 
-    return () => observer.disconnect()
-  }, [messageAreaRef])
+    return () => {
+      observer.disconnect()
+      messageAreaRef.current = null
+    }
+  }
 
   return (
-    <div ref={messageAreaRef} className={style.chat_section_main} data-chat-scroll>
+    <div ref={handleArea} className={style.chat_section_main} data-chat-scroll>
       <div>
         {messages.map((msg, index) => (
           <div key={msg.ulid}>
