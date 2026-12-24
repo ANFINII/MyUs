@@ -307,7 +307,7 @@
       }
     }
 
-    @container (max-width: 539px) {
+    @container (max-width: 540px) {
       .volume {
         width: 2.5em;
 
@@ -333,7 +333,7 @@
     }
   }
 
-  @container (max-width: 329px) {
+  @container (max-width: 320px) {
     .skip_back,
     .skip_forward {
       display: none;
