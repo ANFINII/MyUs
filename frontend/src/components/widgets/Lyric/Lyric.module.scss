@@ -42,7 +42,7 @@
   .line {
     padding: 4px 0;
     margin: 0;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.7;
     white-space: pre-wrap;
     color: rgb(230, 230, 230);
@@ -50,7 +50,7 @@
 
   &.synced {
     .line {
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 600;
       color: rgb(170, 170, 170);
       transform-origin: left center;
