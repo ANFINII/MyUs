@@ -35,7 +35,7 @@ export default function MiniPlayerPlaylistItem(props: Props): React.JSX.Element 
         <span className={style.name}>{name}</span>
         <span className={style.sub}>{sub}</span>
       </div>
-      {isHires && <IconHires size="16" type="fill" className={cx(style.hires, isHiresActive && style.active)} />}
+      {isHires && <IconHires size="16" type="line" className={cx(style.hires, isHiresActive && style.active)} />}
     </button>
   )
 }
