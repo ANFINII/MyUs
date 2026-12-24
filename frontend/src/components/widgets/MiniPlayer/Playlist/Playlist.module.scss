@@ -5,8 +5,8 @@
   left: 68px;
   display: flex;
   flex-direction: column;
-  width: 800px;
-  height: 400px;
+  max-width: 960px;
+  height: 452px;
   margin: 0 auto;
   color: rgb(255, 255, 255);
   border-radius: 6px;
@@ -99,7 +99,7 @@
     right: 0;
     bottom: 103px;
     left: 68px;
-    width: auto;
+    max-width: none;
     height: auto;
     margin: 0;
     border-radius: 0;
