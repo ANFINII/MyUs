@@ -75,6 +75,7 @@
       border: none;
       border-radius: 0;
       box-shadow: none;
+      transition: height 0.2s;
     }
 
     .header {
@@ -102,5 +103,9 @@
         display: none;
       }
     }
+  }
+
+  :global([data-hide-sidebar]) .content.active {
+    height: 100%;
   }
 }
