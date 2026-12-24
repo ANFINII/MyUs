@@ -1,4 +1,5 @@
 .layout {
+  --header-height: 56px;
   --search-tag-height: 26px;
   width: 100vw;
   height: 100dvh;
@@ -6,5 +7,19 @@
 
   &.no_search_tag {
     --search-tag-height: 0px;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .layout {
+    &.media_detail {
+      --header-height: 0px;
+      --search-tag-height: 0px;
+
+      .header,
+      .search_tag {
+        display: none;
+      }
+    }
   }
 }

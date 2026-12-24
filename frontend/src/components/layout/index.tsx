@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import cx from 'utils/functions/cx'
 import { usePageLoading } from 'components/hooks/usePageLoading'
+import { useRouter } from 'components/hooks/useRouter'
 import { useScrollDirection } from 'components/hooks/useScrollDirection'
 import { useScrollbar } from 'components/hooks/useScrollbar'
 import { useToast } from 'components/hooks/useToast'
@@ -15,6 +16,8 @@ import style from './Layout.module.scss'
 
 const VideoPip = lazy(() => import('components/widgets/VideoPip'))
 
+const MEDIA_DETAIL_PATTERN = /^\/media\/(video|audio|blog|comic|picture|chat)\/[^/]+/
+
 interface Props {
   children: React.ReactNode
 }
@@ -24,16 +27,25 @@ export default function Layout(props: Props): React.JSX.Element {
 
   useScrollbar()
   useScrollDirection()
+  const router = useRouter()
   const { user } = useUser()
   const { loading } = usePageLoading()
   const { toast } = useToast()
   const { pip } = useVideoPip()
 
+  const isMediaDetail = MEDIA_DETAIL_PATTERN.test(router.pathname)
+
   return (
-    <div className={cx(style.layout, !user.isSearchTagShown && style.no_search_tag)}>
-      <Header loading={loading} />
+    <div className={cx(style.layout, !user.isSearchTagShown && style.no_search_tag, isMediaDetail && style.media_detail)}>
+      <div className={style.header}>
+        <Header loading={loading} />
+      </div>
       <SideBar />
-      {user.isSearchTagShown && <SearchTagBar />}
+      {user.isSearchTagShown && (
+        <div className={style.search_tag}>
+          <SearchTagBar />
+        </div>
+      )}
       {children}
       <MiniPlayer />
       {pip && (
