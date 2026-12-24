@@ -76,6 +76,17 @@
 
 @media screen and (max-width: 760px) {
   .chat_section_thread {
+    .thread_area {
+      > div:last-of-type {
+        margin-bottom: calc(8px + var(--chat-bottom, 0px));
+      }
+
+      .thread_footer {
+        transform: translateY(calc(0px - var(--chat-bottom, 0px)));
+        transition: transform 0.2s;
+      }
+    }
+
     &.active {
       position: absolute;
       inset: 0;
@@ -118,5 +129,9 @@
         display: none;
       }
     }
+  }
+
+  :global([data-hide-sidebar]) .chat_section_thread .thread_footer {
+    transform: none;
   }
 }

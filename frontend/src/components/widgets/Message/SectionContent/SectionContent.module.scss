@@ -86,7 +86,7 @@
       flex-direction: column;
       align-items: stretch;
       gap: 20px;
-      padding: 16px;
+      padding: 16px 16px calc(16px + var(--chat-bottom, 0px)) 16px;
     }
 
     .left {
