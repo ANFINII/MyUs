@@ -13,11 +13,11 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
+import IconHires from 'components/parts/Icon/Hires'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconShuffle from 'components/parts/Icon/Shuffle'
 import IconSkipTrack from 'components/parts/Icon/SkipTrack'
 import AudioPlayer from 'components/widgets/AudioPlayer'
-import HiresToggle from 'components/widgets/HiresToggle'
 import MiniPlayerButton from './Button'
 import MiniPlayerPlaylist from './Playlist'
 import MiniPlayerTitle from './Title'
@@ -28,7 +28,7 @@ export default function MiniPlayer(): React.JSX.Element {
   const { t } = useTranslation()
   const { user } = useUser()
   const { handleToast } = useToast()
-  const { current, playlistUlid, audioRef, startTimeRef, speed, isShuffle, isHires, isHiresOnly, repeat, isPlayableHires, play, next, prev, toggleShuffle, toggleRepeat, close } = useAudioPlayer()
+  const { current, playlistUlid, audioRef, startTimeRef, speed, isShuffle, isHires, isHiresOnly, repeat, isPlayableHires, play, next, prev, toggleShuffle, toggleRepeat, toggleHires, close } = useAudioPlayer()
   const miniPlayerRef = useRef<HTMLDivElement>(null)
   const [isPlaylist, setIsPlaylist] = useState<boolean>(false)
   const [playlists, setPlaylists] = useState<PlaylistOut[]>([])
@@ -78,7 +78,6 @@ export default function MiniPlayer(): React.JSX.Element {
         <MiniPlayerTitle key={current.ulid} href={`/media/audio/${current.ulid}`} title={current.title} />
         <div className={style.sub}>
           <span className={style.channel}>{current.channel.name}</span>
-          {isPlayable && <HiresToggle size="16" className={style.hires} />}
         </div>
       </div>
       <div className={style.playlist}>
@@ -87,6 +86,11 @@ export default function MiniPlayer(): React.JSX.Element {
         </MiniPlayerButton>
         {isPlaylist && <MiniPlayerPlaylist playlists={playlists} onPlaylist={handlePlaylistPlay} onAllPlay={handleAllPlay} />}
       </div>
+      {isPlayable && (
+        <MiniPlayerButton title={t('player.hires')} isActive={isHires} isPressed={isHires} className={style.hires} onClick={toggleHires}>
+          <IconHires size="16" type={isHires ? 'fill' : 'line'} />
+        </MiniPlayerButton>
+      )}
       <MiniPlayerButton title={t('player.shuffle')} isActive={isShuffle} className={style.shuffle} onClick={toggleShuffle}>
         <IconShuffle size="16" />
       </MiniPlayerButton>

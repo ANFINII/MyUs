@@ -33,10 +33,6 @@
     height: 18px;
   }
 
-  .hires {
-    margin: -4px 0 -4px auto;
-  }
-
   .channel {
     font-size: 12px;
     text-overflow: ellipsis;
@@ -92,10 +88,10 @@
     display: grid;
     column-gap: 0;
     row-gap: 4px;
-    grid-template-columns: 40px minmax(0, 1fr) repeat(3, 32px);
+    grid-template-columns: 40px minmax(0, 1fr) repeat(4, auto);
     grid-template-areas:
-      "thumbnail info playlist shuffle close"
-      "controls controls controls controls controls";
+      "thumbnail info playlist hires shuffle close"
+      "controls controls controls controls controls controls";
     height: 103px;
     padding: 8px 8px 8px 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -112,6 +108,10 @@
     .playlist {
       grid-area: playlist;
       justify-content: center;
+    }
+
+    .hires {
+      grid-area: hires;
     }
 
     .shuffle {
