@@ -7,7 +7,7 @@ import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getChannels, getChannelSubscribe } from 'api/internal/channel'
 import { getPlaylistsMe, getPlaylists, getPlaylist } from 'api/internal/media/collection/playlist'
 import { getSeriesListMe, getSeriesMe, getSeriesList, getSeries } from 'api/internal/media/collection/series'
-import { getHiresList, getHiresStream, getMediaLink, getWatchLater, getWatchHistory } from 'api/internal/media/common'
+import { getHiresList, getHires, getMediaLink, getWatchLater, getWatchHistory } from 'api/internal/media/common'
 import { getVideoMe, getAudioMe, getBlogMe, getComicMe, getPictureMe, getChatMe, getVideo, getAudio, getBlog, getComic, getPicture, getChat } from 'api/internal/media/detail'
 import { getMessageLinks } from 'api/internal/media/interaction/message'
 import {
@@ -47,8 +47,8 @@ export const watchLaterVideosQuery = () => queryOptions({ queryKey: queryKeys.wa
 export const watchHistoryQuery = (params: WatchHistoryIn) =>
   queryOptions({ queryKey: queryKeys.watchHistory(params), queryFn: () => toQuery(getWatchHistory(params)), refetchOnMount: false })
 export const hiresListQuery = () => queryOptions({ queryKey: queryKeys.hiresList, queryFn: () => toQuery(getHiresList()) })
-export const hiresStreamQuery = (ulid: string) =>
-  queryOptions({ queryKey: queryKeys.hiresStream(ulid), queryFn: () => toQuery(getHiresStream(ulid)), staleTime: Infinity, gcTime: 0, refetchOnReconnect: false })
+export const hiresQuery = (ulid: string) =>
+  queryOptions({ queryKey: queryKeys.hires(ulid), queryFn: () => toQuery(getHires(ulid)), staleTime: Infinity, gcTime: 0, refetchOnReconnect: false })
 export const categoriesQuery = () => queryOptions({ queryKey: queryKeys.categories, queryFn: () => toQuery(getCategories()), refetchOnMount: false })
 
 export const homeQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.home(params), queryFn: () => toQuery(getHome(params)), refetchOnMount: false })

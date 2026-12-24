@@ -5,7 +5,7 @@ import { WatchHistoryDeleteIn, WatchHistoryIn, WatchHistoryListOut } from 'api/s
 import { WatchLaterIn, WatchLaterOut } from 'api/schema/media/collection/watchLater'
 import { MediaLinkOut, MediaViewOut } from 'api/schema/media/common'
 import { MediaViewIn } from 'api/schema/media/common'
-import { apiHiresList, apiHires, apiHiresStream, apiPictureUrl, apiMediaLink, apiMediaView, apiWatchLater, apiWatchHistory } from 'api/uri'
+import { apiHiresList, apiHires, apiHiresDownload, apiPictureUrl, apiMediaLink, apiMediaView, apiWatchLater, apiWatchHistory } from 'api/uri'
 import { MediaType } from 'utils/constants/enum'
 import { camelSnake } from 'utils/functions/convert'
 
@@ -17,8 +17,8 @@ export const getHires = async (ulid: string): Promise<ApiOut<HiresUrlOut>> => {
   return await apiOut(apiClient('json').get(apiHires(ulid)))
 }
 
-export const getHiresStream = async (ulid: string): Promise<ApiOut<HiresUrlOut>> => {
-  return await apiOut(apiClient('json').get(apiHiresStream(ulid)))
+export const getHiresDownload = async (ulid: string): Promise<ApiOut<HiresUrlOut>> => {
+  return await apiOut(apiClient('json').get(apiHiresDownload(ulid)))
 }
 
 export const getPictureUrl = async (ulid: string): Promise<ApiOut<PictureUrlOut>> => {

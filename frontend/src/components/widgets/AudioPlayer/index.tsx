@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
-import { hiresStreamQuery } from 'lib/query/options'
+import { hiresQuery } from 'lib/query/options'
 import { RepeatMode } from 'types/internal/media/common'
 import { MediaType, PlayerColor } from 'utils/constants/enum'
 import { audioBarColorMap, playerColorMap } from 'utils/constants/map'
@@ -58,7 +58,7 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
   const [duration, setDuration] = useState<number>(0)
   const [loaded, setLoaded] = useState<number>(0)
   const [volume, setVolume] = useState<number>(getVolume())
-  const { data: stream, isError, refetch } = useQuery({ ...hiresStreamQuery(ulid), enabled: isHires })
+  const { data: stream, isError, refetch } = useQuery({ ...hiresQuery(ulid), enabled: isHires })
 
   const isStream = isHires && !isHiresFailed && !isError
   const source = isStream ? stream?.url : src

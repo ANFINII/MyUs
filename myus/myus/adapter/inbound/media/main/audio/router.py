@@ -277,7 +277,7 @@ class AudioAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        url_ret = get_hires_url(user_id, ulid, is_stream=False)
+        url_ret = get_hires_url(user_id, ulid, is_stream=True)
         if url_ret.is_err:
             message = url_ret.err_value.message
             match url_ret.err_value:
@@ -294,8 +294,8 @@ class AudioAPI:
         return 200, HiresUrlOut(url=url)
 
     @staticmethod
-    @router.get("/{ulid}/hires/stream", response={200: HiresUrlOut, 400: ErrorOut, 500: ErrorOut})
-    def get_hires_stream(request: HttpRequest, ulid: str):
+    @router.get("/{ulid}/hires/download", response={200: HiresUrlOut, 400: ErrorOut, 500: ErrorOut})
+    def get_hires_download(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
         user_id_ret = auth_check(request)
@@ -306,7 +306,7 @@ class AudioAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        url_ret = get_hires_url(user_id, ulid, is_stream=True)
+        url_ret = get_hires_url(user_id, ulid, is_stream=False)
         if url_ret.is_err:
             message = url_ret.err_value.message
             match url_ret.err_value:

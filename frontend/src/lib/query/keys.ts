@@ -20,7 +20,7 @@ export const queryKeys = {
   mediaAudios: (params: SearchIn) => ['media', 'audio', params] as const,
   mediaAudio: (ulid: string) => ['media', 'audio', ulid] as const,
   hiresList: ['media', 'audio', 'hires'] as const,
-  hiresStream: (ulid: string) => ['hiresStream', ulid] as const,
+  hires: (ulid: string) => ['hires', ulid] as const,
   mediaSeries: (ulid: string) => ['media', 'series', ulid] as const,
   mediaPlaylists: ['media', 'playlist'] as const,
   mediaPlaylist: (ulid: string) => ['media', 'playlist', ulid] as const,

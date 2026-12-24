@@ -161,7 +161,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `update` | PUT | `/api/media/audio/{ulid}` | `putAudio`（media/update.ts） |
 | `delete` | DELETE | `/api/media/audio` | `deleteAudios`（media/delete.ts） |
 | `get_hires` | GET | `/api/media/audio/{ulid}/hires` | `getHires`（media/common.ts） |
-| `get_hires_stream` | GET | `/api/media/audio/{ulid}/hires/stream` | `getHiresStream`（media/common.ts） |
+| `get_hires_download` | GET | `/api/media/audio/{ulid}/hires/download` | `getHiresDownload`（media/common.ts） |
 
 ## BlogAPI
 

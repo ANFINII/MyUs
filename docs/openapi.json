@@ -7410,10 +7410,10 @@
         ]
       }
     },
-    "/api/media/audio/{ulid}/hires/stream": {
+    "/api/media/audio/{ulid}/hires/download": {
       "get": {
-        "operationId": "myus_adapter_inbound_media_main_audio_router_get_hires_stream",
-        "summary": "Get Hires Stream",
+        "operationId": "myus_adapter_inbound_media_main_audio_router_get_hires_download",
+        "summary": "Get Hires Download",
         "parameters": [
           {
             "in": "path",
