@@ -1,4 +1,4 @@
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AudioDetailsOut } from 'api/schema/media'
 import { MediaPath, PlayerColor } from 'utils/constants/enum'
@@ -33,8 +33,9 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
-  const { current, audioRef, play, playAt, toggle } = useAudioPlayer()
+  const { current, queue, audioRef, play, playAt, toggle } = useAudioPlayer()
   const timeRef = useRef(-1)
+  const playingRef = useRef(current?.ulid)
   const [isLyricView, setIsLyricView] = useState<boolean>(false)
 
   const isCurrent = current?.ulid === other.ulid
@@ -60,6 +61,13 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   const media = { mediaPath: MediaPath.Audio, ...other }
   const seriesIndex = series.items.findIndex((item) => item.ulid === other.ulid)
   const tracks = seriesIndex >= 0 ? series.items : [detail]
+
+  useEffect(() => {
+    const previous = playingRef.current
+    playingRef.current = current?.ulid
+    if (previous !== other.ulid || !current || current.ulid === other.ulid) return
+    if (queue.every((track) => series.items.some((item) => item.ulid === track.ulid))) router.replace(`/media/audio/${current.ulid}`)
+  }, [current, queue, series.items, other.ulid, router])
 
   const handleLyricView = () => setIsLyricView(!isLyricView)
 
