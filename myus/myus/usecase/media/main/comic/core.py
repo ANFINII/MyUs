@@ -15,7 +15,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import create_comic_page_url, comic_storage, delete_stored_files, delete_thumbnails
+from myus.utils.functions.file import create_comic_page_url, comic_storage, delete_stored_files, delete_thumbnails, create_thumbnail_url
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -140,7 +140,7 @@ def get_comics(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int
 
     objs = objs_ret.ok_value
 
-    data = [replace(o, thumbnail=create_url(o.thumbnail), pages=[]) for o in objs]
+    data = [replace(o, thumbnail=create_thumbnail_url(o.thumbnail), pages=[]) for o in objs]
     return Result.ok((data, total))
 
 
@@ -243,7 +243,7 @@ def get_comics_me(user_id: int, search: str, channel_ulid: str = "", limit: int 
 
     objs = objs_ret.ok_value
 
-    data = [replace(o, thumbnail=create_url(o.thumbnail), pages=[]) for o in objs]
+    data = [replace(o, thumbnail=create_thumbnail_url(o.thumbnail), pages=[]) for o in objs]
     return Result.ok((data, total))
 
 

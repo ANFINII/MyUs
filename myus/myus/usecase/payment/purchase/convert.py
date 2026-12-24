@@ -7,7 +7,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import MediaType
-from myus.utils.functions.common import create_url
+from myus.utils.functions.file import create_thumbnail_url
 from myus.utils.functions.map import product_media_type
 from typing import assert_never
 from .dto import PaymentPurchaseDTO
@@ -52,7 +52,7 @@ def get_purchase_dto_data(objs: list[PurchaseData]) -> Result[list[tuple[Purchas
             log.error("not found", purchase_id=obj.id, product_id=product.id)
             continue
 
-        purchases.append((obj, PaymentPurchaseDTO(media_type=media_type, ulid=media.ulid, title=media.title, thumbnail=create_url(media.thumbnail), currency=price.currency, amount=price.amount, expires_at=obj.expires_at, created_at=obj.created_at, channel=media.channel)))
+        purchases.append((obj, PaymentPurchaseDTO(media_type=media_type, ulid=media.ulid, title=media.title, thumbnail=create_thumbnail_url(media.thumbnail), currency=price.currency, amount=price.amount, expires_at=obj.expires_at, created_at=obj.created_at, channel=media.channel)))
 
     return Result.ok(purchases)
 

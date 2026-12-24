@@ -29,6 +29,7 @@ export interface QuipTimelineIn {
 }
 
 export interface QuipImageOut {
+  thumbnail: string
   image: string
   width: number
   height: number

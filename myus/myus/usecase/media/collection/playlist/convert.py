@@ -10,6 +10,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
 from myus.utils.functions.common import create_url
+from myus.utils.functions.file import create_thumbnail_url
 from .dto import PlaylistDTO
 from ....payment.subscription.convert import get_plan_data
 
@@ -26,8 +27,8 @@ def audio_thumbnail(audio: AudioData) -> str:
 
 def playlist_thumbnail(audios: list[AudioData], thumbnail: str) -> str:
     if thumbnail:
-        return create_url(thumbnail)
-    return create_url(audio_thumbnail(audios[0])) if len(audios) > 0 else ""
+        return create_thumbnail_url(thumbnail)
+    return create_thumbnail_url(audio_thumbnail(audios[0])) if len(audios) > 0 else ""
 
 
 @Result.shield_exception()
@@ -177,4 +178,4 @@ def keep_hidden_audio_ids(old_ids: list[int], new_ids: list[int], hidden_ids: se
 
 
 def audio_urls(audios: list[AudioData]) -> list[AudioData]:
-    return [replace(m, thumbnail=create_url(m.thumbnail), audio=create_url(m.audio)) for m in audios]
+    return [replace(m, thumbnail=create_thumbnail_url(m.thumbnail), audio=create_url(m.audio)) for m in audios]

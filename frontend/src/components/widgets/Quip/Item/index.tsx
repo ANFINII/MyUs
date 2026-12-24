@@ -202,7 +202,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
                           maxWidth: `${QUIP_IMAGE_MAX_HEIGHT * (image.width / image.height)}px`,
                         }}
                       >
-                        <ExImage src={image.image} className={style.image} onClick={handleZoom(image.image)} />
+                        <ExImage src={image.thumbnail} className={style.image} onClick={handleZoom(image.image)} />
                       </div>
                     ))}
                   </div>
