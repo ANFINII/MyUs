@@ -77,6 +77,11 @@
 .hires {
   flex-shrink: 0;
   color: rgba(255, 255, 255, 0.7);
+
+  &.active {
+    color: rgb(0, 240, 240);
+    filter: drop-shadow(0 0 3px rgba(0, 240, 240, 0.5));
+  }
 }
 
 .number {

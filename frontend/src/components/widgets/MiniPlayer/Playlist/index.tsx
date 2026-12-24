@@ -22,7 +22,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
   const { playlists, onPlaylist, onAllPlay } = props
 
   const { t } = useTranslation()
-  const { queue, index, playlistUlid, isHiresOnly, isPlayableHires, select, setIsHiresOnly } = useAudioPlayer()
+  const { queue, index, playlistUlid, isHires, isHiresOnly, isPlayableHires, select, setIsHiresOnly } = useAudioPlayer()
 
   const hasHires = queue.some(isPlayableHires)
   const isFiltered = isHiresOnly && hasHires
@@ -81,7 +81,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
         </div>
         <div className={style.audios}>
           {audios.map(({ audio, i }, position) => (
-            <PlaylistItem key={audio.ulid} type="audio" name={audio.title} sub={audio.channel.name} isCurrent={i === index} isHires={isPlayableHires(audio)} number={position + 1} onClick={() => select(i)} />
+            <PlaylistItem key={audio.ulid} type="audio" name={audio.title} sub={audio.channel.name} isCurrent={i === index} isHires={isPlayableHires(audio)} isHiresActive={i === index && isHires && isPlayableHires(audio)} number={position + 1} onClick={() => select(i)} />
           ))}
         </div>
       </div>
