@@ -2,7 +2,7 @@
   display: flex;
   justify-content: center;
   gap: 32px;
-  padding: 32px;
+  padding: 32px 60px;
   border-radius: 8px;
   background: rgb(240, 245, 255);
 
@@ -43,6 +43,8 @@
 
 @media screen and (max-width: 1280px) {
   .media_detail {
+    padding: 32px;
+
     .side {
       width: 300px;
     }
