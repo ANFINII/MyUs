@@ -818,11 +818,10 @@
 
 @media screen and (max-width: 960px) {
   .body {
-    gap: 16px;
-    grid-template-columns: minmax(0, 1fr) 240px;
+    grid-template-columns: minmax(0, 1fr);
 
     .toc {
-      top: 16px;
+      display: none;
     }
   }
 
@@ -863,14 +862,6 @@
 }
 
 @media screen and (max-width: 760px) {
-  .body {
-    grid-template-columns: minmax(0, 1fr);
-
-    .toc {
-      display: none;
-    }
-  }
-
   .steps,
   .connect {
     grid-template-columns: 1fr;
@@ -889,7 +880,7 @@
   }
 }
 
-@media screen and (max-width: 760px) and (orientation: portrait) {
+@media screen and (max-width: 960px) {
   .section {
     scroll-margin-top: 80px;
   }

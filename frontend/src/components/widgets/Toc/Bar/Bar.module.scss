@@ -1,141 +1,157 @@
+@mixin pinned($space) {
+  position: sticky;
+  top: -$space;
+  display: block;
+  height: 0;
+  margin: 0 (-$space);
+  z-index: 40;
+}
+
 .anchor {
   display: none;
 }
 
+.bar {
+  position: relative;
+  visibility: hidden;
+  border-bottom: 1px solid rgb(230, 235, 245);
+  background: rgb(255, 255, 255);
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
+
+  &.shown {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+.head {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  color: rgb(35, 40, 60);
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  &[aria-expanded='true'] .chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.title,
+.heading {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.title {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 12px;
+  margin-top: 4px;
+  border: 1px solid rgb(200, 200, 200);
+  border-radius: 6px;
+}
+
+.heading {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.count {
+  font-size: 12px;
+  white-space: nowrap;
+  color: rgb(120, 120, 120);
+}
+
+.chevron {
+  font-size: 12px;
+  color: rgb(120, 120, 120);
+  transition: transform 0.2s;
+}
+
+.progress {
+  height: 4px;
+  background: rgb(230, 235, 245);
+}
+
+.progress_bar {
+  height: 100%;
+  background: linear-gradient(to right, rgb(10, 115, 120), rgb(255, 0, 130));
+  transition: width 0.3s;
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  right: 8px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 50dvh;
+  padding: 8px;
+  margin: 4px 0 0 0;
+  list-style: none;
+  border: 1px solid rgb(230, 230, 230);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(20, 30, 60, 0.10);
+  background: rgb(255, 255, 255);
+  overflow-y: auto;
+}
+
+.item {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+  color: rgb(70, 76, 100);
+  border: none;
+  border-radius: 6px;
+  background: none;
+  transition: color 0.1s, background 0.1s;
+  cursor: pointer;
+
+  &:hover {
+    color: rgb(35, 40, 60);
+    background: rgb(240, 240, 240);
+  }
+
+  &.active {
+    font-weight: 700;
+    color: rgb(35, 40, 60);
+    background: rgba(50, 150, 255, 0.12);
+  }
+}
+
+@media screen and (max-width: 960px) {
+  .anchor.tablet {
+    @include pinned(20px);
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .anchor.tablet {
+    @include pinned(12px);
+  }
+}
+
 @media screen and (max-width: 760px) and (orientation: portrait) {
   .anchor {
-    position: sticky;
-    top: -12px;
-    display: block;
-    height: 0;
-    margin: 0 -12px;
-    z-index: 40;
-  }
-
-  .bar {
-    position: relative;
-    visibility: hidden;
-    border-bottom: 1px solid rgb(230, 235, 245);
-    background: rgb(255, 255, 255);
-    opacity: 0;
-    transition: opacity 0.2s, visibility 0.2s;
-
-    &.shown {
-      visibility: visible;
-      opacity: 1;
-    }
-  }
-
-  .head {
-    display: block;
-    width: 100%;
-    padding: 8px 12px;
-    text-align: left;
-    color: rgb(35, 40, 60);
-    border: none;
-    background: none;
-    cursor: pointer;
-
-    &[aria-expanded='true'] .chevron {
-      transform: rotate(180deg);
-    }
-  }
-
-  .title,
-  .heading {
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-
-  .title {
-    display: block;
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .select {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 4px 8px 4px 12px;
-    margin-top: 4px;
-    border: 1px solid rgb(200, 200, 200);
-    border-radius: 6px;
-  }
-
-  .heading {
-    flex: 1;
-    min-width: 0;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .count {
-    font-size: 12px;
-    white-space: nowrap;
-    color: rgb(120, 120, 120);
-  }
-
-  .chevron {
-    font-size: 12px;
-    color: rgb(120, 120, 120);
-    transition: transform 0.2s;
-  }
-
-  .progress {
-    height: 4px;
-    background: rgb(230, 235, 245);
-  }
-
-  .progress_bar {
-    height: 100%;
-    background: linear-gradient(to right, rgb(10, 115, 120), rgb(255, 0, 130));
-    transition: width 0.3s;
-  }
-
-  .menu {
-    position: absolute;
-    top: 100%;
-    right: 8px;
-    left: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    max-height: 50dvh;
-    padding: 8px;
-    margin: 4px 0 0 0;
-    list-style: none;
-    border: 1px solid rgb(230, 230, 230);
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(20, 30, 60, 0.10);
-    background: rgb(255, 255, 255);
-    overflow-y: auto;
-  }
-
-  .item {
-    display: block;
-    width: 100%;
-    padding: 8px 12px;
-    font-size: 14px;
-    line-height: 1.6;
-    text-align: left;
-    color: rgb(70, 76, 100);
-    border: none;
-    border-radius: 6px;
-    background: none;
-    transition: color 0.1s, background 0.1s;
-    cursor: pointer;
-
-    &:hover {
-      color: rgb(35, 40, 60);
-      background: rgb(240, 240, 240);
-    }
-
-    &.active {
-      font-weight: 700;
-      color: rgb(35, 40, 60);
-      background: rgba(50, 150, 255, 0.12);
-    }
+    @include pinned(12px);
   }
 }
