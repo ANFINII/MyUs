@@ -14,7 +14,7 @@ from myus.utils.enum.media import CommentType, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload
-from myus.utils.functions.common import create_url
+from myus.utils.functions.common import create_url, text_count, image_count
 from myus.utils.functions.file import delete_stored_files, public_storage
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, validate_uploads
@@ -206,6 +206,8 @@ def get_blog_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         content=obj.content,
         richtext=obj.richtext if is_shown else "",
         paid_text=obj.paid_text if is_shown and (is_owner or is_purchased) else "",
+        paid_text_count=text_count(obj.paid_text) if is_shown else 0,
+        paid_image_count=image_count(obj.paid_text) if is_shown else 0,
         thumbnail=create_url(obj.thumbnail),
         is_promotion=obj.is_promotion,
         is_purchased=is_purchased,
