@@ -54,12 +54,16 @@
     gap: 16px;
     padding: 16px;
 
-    .side {
-      width: 240px;
-
-      .toc {
-        top: 16px;
+    .main {
+      h1,
+      h2,
+      h3 {
+        scroll-margin-top: 80px;
       }
+    }
+
+    .side {
+      display: none;
     }
   }
 }
@@ -75,22 +79,6 @@
       .title {
         margin-bottom: 24px;
         font-size: 24px;
-      }
-    }
-
-    .side {
-      display: none;
-    }
-  }
-}
-
-@media screen and (max-width: 760px) and (orientation: portrait) {
-  .media_detail {
-    .main {
-      h1,
-      h2,
-      h3 {
-        scroll-margin-top: 80px;
       }
     }
   }

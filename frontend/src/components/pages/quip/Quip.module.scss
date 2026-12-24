@@ -12,8 +12,8 @@
 }
 
 .main {
-  flex-shrink: 0;
   width: min(600px, 100%);
+  min-width: 0;
   margin: 16px 0;
 
   .more {
@@ -75,7 +75,7 @@
   }
 }
 
-@media screen and (max-width: 1040px) {
+@media screen and (max-width: 960px) {
   .page {
     .side {
       display: none;
