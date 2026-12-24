@@ -16,7 +16,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import delete_stored_files, public_storage
+from myus.utils.functions.file import delete_thumbnails
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from .convert import create_chat_data, save_chat_data, delete_chat_data
@@ -416,7 +416,7 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO, thumbnail: Upload
         return Result.err(save_ret.err_value)
 
     if thumbnail is not None:
-        delete_stored_files([obj.thumbnail], public_storage())
+        delete_thumbnails([obj.thumbnail])
 
     extended_user_ids = save_ret.ok_value
     for extended_user_id in extended_user_ids:
@@ -468,6 +468,6 @@ def delete_chats(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([obj.thumbnail for obj in objs], public_storage())
+    delete_thumbnails([obj.thumbnail for obj in objs])
 
     return Result.ok(None)

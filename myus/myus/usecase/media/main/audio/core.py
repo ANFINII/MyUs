@@ -16,7 +16,7 @@ from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.encoder import start_encoder
-from myus.utils.functions.file import create_download_url, private_storage, delete_stored_files, public_storage
+from myus.utils.functions.file import create_download_url, private_storage, delete_stored_files, public_storage, delete_thumbnails
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -427,7 +427,7 @@ def update_audio(user_id: int, ulid: str, input: AudioUpdateDTO, thumbnail: Uplo
         return Result.err(save_ret.err_value)
 
     if thumbnail is not None:
-        delete_stored_files([obj.thumbnail], public_storage())
+        delete_thumbnails([obj.thumbnail])
 
     if audio is not None:
         delete_stored_files([obj.audio], public_storage())
@@ -474,7 +474,8 @@ def delete_audios(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([path for obj in objs for path in (obj.thumbnail, obj.audio)], public_storage())
+    delete_thumbnails([obj.thumbnail for obj in objs])
+    delete_stored_files([obj.audio for obj in objs], public_storage())
     delete_stored_files([obj.hires.file for obj in objs if obj.hires is not None], private_storage())
 
     return Result.ok(None)

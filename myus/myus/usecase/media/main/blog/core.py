@@ -15,7 +15,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url, text_count, image_count
-from myus.utils.functions.file import delete_stored_files, public_storage
+from myus.utils.functions.file import delete_thumbnails
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -364,7 +364,7 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, thumbnail: Upload
         return Result.err(save_ret.err_value)
 
     if thumbnail is not None:
-        delete_stored_files([obj.thumbnail], public_storage())
+        delete_thumbnails([obj.thumbnail])
 
     if not obj.is_published and input.is_published:
         notification_ret = create_publish_notification_data(user_id, NotificationTypeNo.BLOG, obj.id, NotificationObjectType.BLOG)
@@ -404,6 +404,6 @@ def delete_blogs(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([obj.thumbnail for obj in objs], public_storage())
+    delete_thumbnails([obj.thumbnail for obj in objs])
 
     return Result.ok(None)
