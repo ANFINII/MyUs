@@ -173,6 +173,10 @@
     .nav_toggle {
       display: none;
     }
+
+    .nav_area {
+      padding-bottom: var(--chat-bottom);
+    }
   }
 
   .nav_backdrop {

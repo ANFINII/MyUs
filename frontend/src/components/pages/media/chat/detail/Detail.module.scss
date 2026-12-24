@@ -50,12 +50,12 @@
 
 @media screen and (max-width: 760px) {
   .chat_section {
-    height: calc(100dvh - var(--header-height) - 56px - var(--search-tag-height) - var(--mini-player-height, 0px));
+    --chat-bottom: calc(56px + var(--mini-player-height, 0px));
+    height: calc(100dvh - var(--header-height) - var(--search-tag-height));
     margin: -12px -12px calc(-68px - var(--mini-player-height, 0px)) -12px;
-    transition: height 0.2s;
   }
 
-  :global([data-hide-sidebar]) .chat_section {
-    height: calc(100dvh - var(--header-height) - var(--search-tag-height));
+  .paywall_area {
+    padding-bottom: calc(20px + var(--chat-bottom));
   }
 }
