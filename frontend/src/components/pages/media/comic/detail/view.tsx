@@ -3,7 +3,7 @@ import { queryKeys } from 'lib/query/keys'
 import { ComicDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
-import { isMemberLocked, scrollToTop } from 'utils/functions/media/common'
+import { isMemberLocked } from 'utils/functions/media/common'
 import Main from 'components/layout/Main'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
@@ -36,10 +36,8 @@ export default function ComicDetail(props: Props): React.JSX.Element {
           isRest={pages.length < pageCount}
           isRtl
         />
-        <div key={other.ulid} ref={scrollToTop}>
-          {isLocked && product && <Paywall kind="read" title={t('media.comic.paywallTitle')} channel={other.channel} product={product} queryKey={queryKeys.mediaComic(other.ulid)} />}
-          <MediaDetailCommon media={media} list={list} series={series} />
-        </div>
+        {isLocked && product && <Paywall kind="read" title={t('media.comic.paywallTitle')} channel={other.channel} product={product} queryKey={queryKeys.mediaComic(other.ulid)} />}
+        <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
   )

@@ -7,7 +7,7 @@ import { PictureDetailsOut } from 'api/schema/media'
 import { FetchError, MediaPath } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
 import { downloadUrls } from 'utils/functions/file'
-import { isMemberLocked, scrollToTop } from 'utils/functions/media/common'
+import { isMemberLocked } from 'utils/functions/media/common'
 import { pictureImageLabel } from 'utils/functions/media/picture'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
@@ -60,19 +60,17 @@ export default function PictureDetail(props: Props): React.JSX.Element {
         <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
           <MediaSeriesViewer series={series} mediaPath={MediaPath.Picture} ulid={other.ulid} pages={pages} labels={labels} isLocked={isMemberLocked(media)} isFillScreen />
         </div>
-        <div key={other.ulid} ref={scrollToTop}>
-          {isDownload && (
-            <section className={style.original}>
-              <p className={style.original_title}>{t('media.picture.originalTitle')}</p>
-              <p className={style.original_label}>{saleLabel}</p>
-              <Button name={t('action.download')} color="green" size="s" loading={loading} onClick={handleDownload} />
-            </section>
-          )}
-          {product && !isOwner && !isPurchased && !isMemberLocked(media) && (
-            <Paywall kind="download" title={t('media.picture.originalTitle')} labels={[saleLabel]} channel={other.channel} product={product} queryKey={queryKeys.mediaPicture(other.ulid)} />
-          )}
-          <MediaDetailCommon media={media} list={list} series={series} />
-        </div>
+        {isDownload && (
+          <section className={style.original}>
+            <p className={style.original_title}>{t('media.picture.originalTitle')}</p>
+            <p className={style.original_label}>{saleLabel}</p>
+            <Button name={t('action.download')} color="green" size="s" loading={loading} onClick={handleDownload} />
+          </section>
+        )}
+        {product && !isOwner && !isPurchased && !isMemberLocked(media) && (
+          <Paywall kind="download" title={t('media.picture.originalTitle')} labels={[saleLabel]} channel={other.channel} product={product} queryKey={queryKeys.mediaPicture(other.ulid)} />
+        )}
+        <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
   )
