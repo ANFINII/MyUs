@@ -30,6 +30,7 @@ export interface QuipTimelineIn {
 
 export interface QuipImageOut {
   image: string
+  originalImage: string
   width: number
   height: number
 }

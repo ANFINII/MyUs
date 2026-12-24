@@ -16,7 +16,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import delete_thumbnails
+from myus.utils.functions.file import delete_thumbnails, create_small_url
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from .convert import create_chat_data, save_chat_data, delete_chat_data
@@ -152,7 +152,7 @@ def get_chats(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int 
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    data = [replace(o, thumbnail=create_url(o.thumbnail)) for o in objs]
+    data = [replace(o, thumbnail=create_small_url(o.thumbnail)) for o in objs]
     return Result.ok((data, total))
 
 
@@ -282,7 +282,7 @@ def get_chats_me(user_id: int, search: str, channel_ulid: str = "", limit: int =
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    data = [replace(o, thumbnail=create_url(o.thumbnail)) for o in objs]
+    data = [replace(o, thumbnail=create_small_url(o.thumbnail)) for o in objs]
     return Result.ok((data, total))
 
 

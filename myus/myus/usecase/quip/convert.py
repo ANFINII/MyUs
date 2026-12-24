@@ -14,6 +14,7 @@ from myus.utils.constants.upload import PictureUploadData
 from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.notification import NotificationObjectType
 from myus.utils.functions.common import create_url
+from myus.utils.functions.file import create_small_url
 from .dto import QuipChannelDTO, QuipDTO, QuipImageDTO, QuipNoteDTO
 from ..media.metadata.hashtag.convert import normalize_name
 from ..like.convert import get_liked_ids_data
@@ -113,7 +114,7 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
             created_at=o.created_at,
             updated_at=o.updated_at,
             author=author_map[o.author_id],
-            images=[QuipImageDTO(image=create_url(i.image), width=i.width, height=i.height) for i in o.images],
+            images=[QuipImageDTO(image=create_small_url(i.image), original_image=create_url(i.image), width=i.width, height=i.height) for i in o.images],
             notes=[QuipNoteDTO(ulid=n.ulid, text=n.text, created_at=n.created_at) for n in o.notes],
             channel=channel_map.get(o.channel_id) if o.channel_id is not None else None,
             reposter=None,

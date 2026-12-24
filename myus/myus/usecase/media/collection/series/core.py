@@ -7,7 +7,7 @@ from myus.domain.series.interface import FilterOption, SeriesInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FindError, ForbiddenError, NotFoundError, Result
-from myus.utils.functions.common import create_url
+from myus.utils.functions.file import create_small_url
 from .convert import check_series_plan_data, convert_series_item, get_own_series_data, get_published_media_data, get_series_items_data, get_series_list_data
 from .dto import SeriesCreateDTO, SeriesDetailDTO, SeriesDTO, SeriesUpdateDTO
 from ...common import get_media_repository
@@ -42,7 +42,7 @@ def get_series_list(channel_ulid: str) -> Result[list[SeriesDTO], FindError]:
 
         first = medias[0]
         thumbnail = first.thumbnail or channel.avatar
-        data.append(SeriesDTO(ulid=obj.ulid, media_type=obj.media_type, title=obj.title, count=len(medias), thumbnail=create_url(thumbnail), updated_at=obj.updated_at))
+        data.append(SeriesDTO(ulid=obj.ulid, media_type=obj.media_type, title=obj.title, count=len(medias), thumbnail=create_small_url(thumbnail), updated_at=obj.updated_at))
 
     return Result.ok(data)
 

@@ -14884,6 +14884,10 @@
             "title": "Image",
             "type": "string"
           },
+          "original_image": {
+            "title": "Original Image",
+            "type": "string"
+          },
           "width": {
             "title": "Width",
             "type": "integer"
@@ -14895,6 +14899,7 @@
         },
         "required": [
           "image",
+          "original_image",
           "width",
           "height"
         ],

@@ -7,7 +7,7 @@ from storages.backends.s3 import S3Storage
 from django.conf import settings
 from django.core import signing
 from django.core.files.storage import Storage, storages
-from .common import new_ulid
+from .common import create_url, new_ulid
 from ..common.logger import log
 from ..constants.upload import UPLOAD_TOKEN_EXPIRE, UPLOAD_URL_EXPIRE, MultipartUploadData
 from ..enum.upload import ImageUpload, MediaUpload
@@ -34,6 +34,10 @@ def small_thumbnail_path(path: str) -> str:
     if not posixpath.basename(directory).startswith("channel_") and not directory.startswith("images/quip/"):
         return path
     return posixpath.join(directory, f"{Path(name).stem}_small.webp")
+
+
+def create_small_url(path: str) -> str:
+    return create_url(small_thumbnail_path(path))
 
 
 def video_path(type: MediaUpload, ulid: str, extension: str) -> str:

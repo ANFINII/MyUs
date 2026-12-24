@@ -16,7 +16,7 @@ from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, Anal
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType, ProductItemType
-from myus.utils.functions.common import create_url
+from myus.utils.functions.file import create_small_url
 from .convert import media_analytics_data, save_analytics_ids_data
 from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsSaleDTO, AnalyticsPostDTO, AnalyticsViewerLayerDTO
 from ..media.collection.series.convert import MediaDataType
@@ -109,7 +109,7 @@ def get_analytics_works_data(owner_id: int, media_types: list[MediaType], counte
             media_type=media_type,
             ulid=media.ulid,
             title=media.title,
-            thumbnail=create_url(media.thumbnail),
+            thumbnail=create_small_url(media.thumbnail),
             period_view_count=total.count,
             view_count=media.view_count,
         ))
@@ -211,7 +211,7 @@ def get_analytics_sales_data(seller_id: int, media_types: list[MediaType], count
         if media is None:
             continue
 
-        sales.append(AnalyticsSaleDTO(media_type=obj[0], ulid=media.ulid, title=media.title, thumbnail=create_url(media.thumbnail), sale_count=sale_count, amount=amount))
+        sales.append(AnalyticsSaleDTO(media_type=obj[0], ulid=media.ulid, title=media.title, thumbnail=create_small_url(media.thumbnail), sale_count=sale_count, amount=amount))
 
     return Result.ok(sales)
 
