@@ -30,7 +30,8 @@
 - 口座を登録できる国は、`domain/payment/seller/data.py` の `SELLER_COUNTRIES` に足す
 - 広告の地域ごとの値段 `region_prices` に、ドルの値を足す
 - 画面の値段の範囲と単位の文言に、ドルを足す
-- 海外の口座を Stripe Connect で受けるか、Stripe Checkout のアダプティブプライシングで換算して見せるかは、そのときに確かめる
+- 海外の口座に払う方法と税金は、[research.md](research.md) の「海外の投稿者への支払」にある。日本からは今の送り方で送れないと読めるので、先に Stripe のサポートに聞く
+- 買う人の通貨に換算して見せるなら、Stripe Checkout のアダプティブプライシングを使えるか確かめる
 
 ### まとめ売りと投げ銭
 

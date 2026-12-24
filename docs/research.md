@@ -447,6 +447,56 @@
 - [クリエイター奨励プログラムのインボイス番号登録 - ニコニコインフォ](https://blog.nicovideo.jp/niconews/202518.html)
 - [インボイスの経過措置は10月から70%に - 福岡の会計士の解説](https://cpa-ogushi.com/column/invoice-2026)
 
+## 海外の投稿者への支払
+
+調べた日：2026-12-24。確かめ方：Stripe の公式ドキュメントと、国税庁のタックスアンサーの本文。Stripe のサポートと税理士には確かめていない。
+
+### Stripe で送れるか
+
+- 海外の口座に送る越境入金は、プラットフォームと投稿者の口座の両方が、対象の国に無いと使えない。対象は米国・英国・EEA・スイス・カナダ・シンガポール・オーストラリアなどで、日本は入っていない
+- そのほかの送金は、両方が同じ地域に無いとエラーになる。日本から海外の口座へは、今の送り方では送れないと読める
+- 国が違うときの destination charge は、`on_behalf_of` で投稿者を売り手にする必要がある。日本のプラットフォームで使えるかは書かれていない
+- Global Payouts は、米国と英国の事業者だけが使える
+- 日本のアカウントは、ドルの残高を持てる地域に入っていない
+- アダプティブプライシングは、買う人の通貨に円がある。日本の事業者が使えるかと、destination charge で使えるかは書かれていない
+- 海外の口座の手数料は、日本の料金のページに載っていない
+
+### 源泉徴収
+
+- 海外に住む人に払う著作権の使用料は、国内の業務に使うものなら、20.42%の源泉徴収の対象になる。2027年分からは防衛特別所得税が加わる
+- 作品の売上の85%と広告の売上の分配が、著作権の使用料に当たるかは分からない
+- 給与を払っていない個人は源泉徴収をしなくてよいという例外は、弁護士報酬などの報酬・料金についてのもの。海外に住む人への使用料にも当てはまるとは書かれていない
+- 租税条約で税率を下げるか免除を受けるには、投稿者の届出書を、最初に払う日の前日までに MyUs から税務署に出す。出さなければ、国内の税率で引く。国ごとの税率は確かめていない
+- 納める期限は、引いた月の翌月10日。国外で払ったものを国内で払ったとみなすときは、翌月末日
+
+### 消費税
+
+- 海外の事業者が日本の利用者に電子的に売るものにも、消費税がかかる。消費者向けは、原則として売った海外の事業者が納める
+- 国税庁長官の指定を受けたプラットフォームが代金を受け取るときは、プラットフォームが納める。国内の事業者が売るものは対象外
+- 今は MyUs が売り手なので、対象外と読める。投稿者を売り手にすると、もう一度確かめる必要がある
+
+### 海外の投稿者に開く前に確かめること
+
+- 日本のプラットフォームから海外の口座に払う方法があるかを、Stripe のサポートに聞く
+- 源泉徴収が要るかと、届出書の集め方を、税務署か税理士に聞く
+
+出典：
+
+- [Cross-border payouts - Stripe](https://docs.stripe.com/connect/cross-border-payouts)
+- [Account capabilities - Stripe](https://docs.stripe.com/connect/account-capabilities)
+- [Destination charges - Stripe](https://docs.stripe.com/connect/destination-charges)
+- [Global Payouts - Stripe](https://docs.stripe.com/global-payouts)
+- [Multi-currency settlement - Stripe](https://docs.stripe.com/payouts/multicurrency-settlement)
+- [Adaptive Pricing - Stripe](https://docs.stripe.com/payments/currencies/localize-prices/adaptive-pricing)
+- [Connect の料金 - Stripe](https://stripe.com/jp/connect/pricing)
+- [No.2502 源泉徴収義務者とは - 国税庁](https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2502.htm)
+- [No.2878 - 国税庁](https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2878.htm)
+- [No.2884 - 国税庁](https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2884.htm)
+- [No.2885 - 国税庁](https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2885.htm)
+- [No.2888 - 国税庁](https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2888.htm)
+- [No.6118 - 国税庁](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6118.htm)
+- [No.6568 - 国税庁](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6568.htm)
+
 ## YouTube のアナリティクス
 
 調べた日：2026-11-30。確かめ方：YouTube のヘルプ。
