@@ -1,6 +1,7 @@
 import { SyntheticEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
+import { queryKeys } from 'lib/query/keys'
 import { getPictureUrl } from 'api/internal/media/common'
 import { PictureDetailsOut } from 'api/schema/media'
 import { FetchError, MediaPath } from 'utils/constants/enum'
@@ -67,7 +68,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
           </section>
         )}
         {product && !isOwner && !isPurchased && !isMemberLocked(media) && (
-          <Paywall kind="download" title={t('media.picture.originalTitle')} labels={[saleLabel]} channel={other.channel} product={product} />
+          <Paywall kind="download" title={t('media.picture.originalTitle')} labels={[saleLabel]} channel={other.channel} product={product} queryKey={queryKeys.mediaPicture(other.ulid)} />
         )}
         <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>

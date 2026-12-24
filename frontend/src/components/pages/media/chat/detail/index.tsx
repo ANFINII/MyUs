@@ -10,5 +10,5 @@ export default function ChatDetailPage(): React.JSX.Element {
   const focusUlid = String(router.query.focusUlid ?? '')
   const { data } = useSuspenseQuery(chatQuery(ulid))
 
-  return <ChatDetail key={ulid} data={data} threadUlid={threadUlid} focusUlid={focusUlid} />
+  return <ChatDetail key={`${ulid}${data.detail.isPurchased}`} data={data} threadUlid={threadUlid} focusUlid={focusUlid} />
 }

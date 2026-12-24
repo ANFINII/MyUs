@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
+import { queryKeys } from 'lib/query/keys'
 import { getHires } from 'api/internal/media/common'
 import { postPaymentProductCheckout } from 'api/internal/payment'
 import { ChannelOut } from 'api/schema/channel'
@@ -9,6 +10,7 @@ import { ProductOut } from 'api/schema/payment'
 import { FetchError, ProductStatus } from 'utils/constants/enum'
 import { hiresLabel } from 'utils/functions/media/audio'
 import { usePayment } from 'components/hooks/usePayment'
+import { useReflect } from 'components/hooks/useReflect'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
@@ -34,7 +36,8 @@ export default function HiresDownload(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { loading, handleLoading, handlePayment } = usePayment()
   const { handleToast } = useToast()
-  const [isModal, setIsModal] = useState<boolean>(false)
+  const isReflecting = useReflect(router.query.paid === product.ulid && !isPurchased, queryKeys.mediaAudio(audioUlid))
+  const [isModal, setIsModal] = useState<boolean>(router.query.paid === product.ulid)
 
   const isClosed = product.status === ProductStatus.Stopped
 
@@ -59,7 +62,7 @@ export default function HiresDownload(props: Props): React.JSX.Element {
   const login = { name: t('status.login'), color: 'blue' as const, onClick: handleLogin }
   const buy = user.isActive ? purchase : login
   const action = isPurchased ? download : buy
-  const actions = !isPurchased && isClosed ? [cancel] : [action, cancel]
+  const actions = !isPurchased && (isClosed || isReflecting) ? [cancel] : [action, cancel]
 
   return (
     <>
@@ -69,7 +72,7 @@ export default function HiresDownload(props: Props): React.JSX.Element {
         {isPurchased ? (
           <p className="fs_14">{hiresLabel(hires)}</p>
         ) : (
-          <PurchaseWall kind="download" title={hiresLabel(hires)} channel={channel} price={product.price} isClosed={isClosed} isCompact />
+          <PurchaseWall kind="download" title={hiresLabel(hires)} channel={channel} price={product.price} isClosed={isClosed} isReflecting={isReflecting} isCompact />
         )}
       </Modal>
     </>
