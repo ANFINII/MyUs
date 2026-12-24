@@ -26,7 +26,9 @@
 }
 
 .head {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   width: 100%;
   padding: 8px 12px;
   text-align: left;
@@ -48,7 +50,6 @@
 }
 
 .title {
-  display: block;
   font-size: 16px;
   font-weight: 700;
 }
@@ -58,7 +59,6 @@
   align-items: center;
   gap: 8px;
   padding: 4px 8px 4px 12px;
-  margin-top: 4px;
   border: 1px solid rgb(200, 200, 200);
   border-radius: 6px;
 }
