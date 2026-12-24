@@ -2343,7 +2343,11 @@
       "nextArticle": "Next article"
     },
     "comic": {
-      "paywallTitle": "Read the rest of this comic"
+      "paywallTitle": "Read the rest of this comic",
+      "prevConfirm": "Read the previous one?",
+      "prev": "Read previous",
+      "nextConfirm": "Read the next one?",
+      "next": "Read next"
     },
     "picture": {
       "originalTitle": "Original images",
