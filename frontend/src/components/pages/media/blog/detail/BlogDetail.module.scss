@@ -2,9 +2,9 @@
   display: flex;
   justify-content: center;
   gap: 32px;
-  padding: 32px;
+  padding: 32px 64px;
   border-radius: 8px;
-  background: rgb(230, 240, 250);
+  background: rgb(240, 245, 255);
 
   .main {
     flex: 1;
@@ -17,7 +17,7 @@
     .title {
       padding-bottom: 24px;
       margin: 0 0 40px 0;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       line-height: 1.4;
       word-break: auto-phrase;
@@ -33,7 +33,7 @@
 
   .side {
     flex-shrink: 0;
-    width: 400px;
+    width: 320px;
 
     .toc {
       padding: 20px;
@@ -43,9 +43,7 @@
 
 @media screen and (max-width: 1280px) {
   .media_detail {
-    .side {
-      width: 300px;
-    }
+    padding: 32px;
   }
 }
 
@@ -58,7 +56,7 @@
       h1,
       h2,
       h3 {
-        scroll-margin-top: 80px;
+        scroll-margin-top: 88px;
       }
     }
 

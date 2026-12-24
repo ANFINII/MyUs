@@ -27,6 +27,7 @@
     margin-top: 4px;
     margin-bottom: 4px;
     font-family: monospace;
+    font-size: 14px;
     white-space: pre-wrap;
     color: rgb(225, 230, 245);
     border-radius: 6px;
@@ -34,7 +35,7 @@
 
     code {
       padding: 0;
-      font-size: 0.9em;
+      font-size: 1em;
       color: inherit;
       background: none;
     }
@@ -144,7 +145,6 @@
 @mixin article {
   font-size: 16px;
   line-height: 1.9;
-  letter-spacing: 0.02em;
   color: rgb(34, 38, 58);
   @include tiptap;
 
@@ -174,7 +174,9 @@
   }
 
   h2 {
+    padding-bottom: 8px;
     font-size: 24px;
+    border-bottom: 1px solid rgb(220, 220, 220);
   }
 
   h3 {
@@ -213,7 +215,6 @@
     padding: 16px 20px;
     font-size: 14px;
     line-height: 1.7;
-    letter-spacing: 0;
     border-radius: 8px;
     overflow-x: auto;
   }
