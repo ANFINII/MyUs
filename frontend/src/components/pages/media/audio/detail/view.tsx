@@ -58,19 +58,21 @@ export default function AudioDetail(props: Props): React.JSX.Element {
 
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
   const media = { mediaPath: MediaPath.Audio, ...other }
+  const seriesIndex = series.items.findIndex((item) => item.ulid === other.ulid)
+  const tracks = seriesIndex >= 0 ? series.items : [detail]
 
   const handleLyricView = () => setIsLyricView(!isLyricView)
 
   const handlePlay = () => {
     if (isCurrent) return toggle()
     const startTime = parseStartTime(String(router.query.t ?? ''))
-    if (startTime > 0) return playAt(detail, startTime)
-    play([detail], 0)
+    if (startTime > 0) return playAt(detail, startTime, tracks)
+    play(tracks, Math.max(seriesIndex, 0))
   }
 
   const handleSeek = (time: number) => {
     const element = audioRef.current
-    if (!isCurrent || !element) return playAt(detail, time)
+    if (!isCurrent || !element) return playAt(detail, time, tracks)
     element.currentTime = time
     element.play()?.catch(() => {})
   }
