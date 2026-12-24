@@ -2,6 +2,7 @@ from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
 from myus.usecase.media.core import get_home, get_media_link, increment_media_view
+from myus.usecase.media.main.audio.core import get_member_audio_ulids
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError
 from myus.utils.enum.error import ErrorType
@@ -28,14 +29,22 @@ class HomeAPI:
     def get(request: HttpRequest, input: Query[SearchIn]):
         log.info("request", input=input)
 
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
         ret = get_home(8, input.search, input.sort)
         if ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         home = ret.ok_value
+        member_ret = get_member_audio_ulids(user_id_ret.ok_value, home.audios)
+        if member_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
         data = HomeOut(
             videos=convert_videos(home.videos),
-            audios=convert_audios(home.audios),
+            audios=convert_audios(home.audios, unlocked=frozenset(member_ret.ok_value)),
             blogs=convert_blogs(home.blogs),
             comics=convert_comics(home.comics),
             pictures=convert_pictures(home.pictures),

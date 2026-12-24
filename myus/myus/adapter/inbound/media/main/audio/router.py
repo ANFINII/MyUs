@@ -1,7 +1,7 @@
 from typing import assert_never
 from ninja import File, Form, Query, Router, UploadedFile
 from django.http import HttpRequest
-from myus.usecase.media.main.audio.core import get_audios_me, get_audio_me, update_audio, delete_audios, create_audio, get_audios, get_audio_detail, get_hires_ulids, get_hires_url
+from myus.usecase.media.main.audio.core import get_audios_me, get_audio_me, update_audio, delete_audios, create_audio, get_audios, get_audio_detail, get_hires_ulids, get_hires_url, get_member_audio_ulids
 from myus.usecase.media.main.audio.dto import AudioCreateDTO, AudioUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -118,7 +118,11 @@ class AudioAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = objs_ret.ok_value
-        data = AudioListOut(total=total, items=convert_audios(objs))
+        member_ret = get_member_audio_ulids(user_id, objs)
+        if member_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        data = AudioListOut(total=total, items=convert_audios(objs, unlocked=frozenset(member_ret.ok_value)))
         return 200, data
 
     @staticmethod

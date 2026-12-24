@@ -32,6 +32,11 @@
     }
   }
 
+  .thumbnail_box.locked,
+  .thumbnail_box.locked .thumbnail {
+    cursor: default;
+  }
+
   .play {
     position: absolute;
     top: 50%;

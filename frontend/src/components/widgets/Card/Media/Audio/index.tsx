@@ -26,6 +26,7 @@ export default function AudioCard(props: Props): React.JSX.Element {
   const [duration, setDuration] = useState<number>(0)
 
   const isCurrent = current?.ulid === ulid
+  const isLocked = item.isLimited && audio === ''
 
   const handleDuration = () => {
     if (duration > 0 || audio === '') return
@@ -50,9 +51,9 @@ export default function AudioCard(props: Props): React.JSX.Element {
 
   return (
     <Card className={style.card}>
-      <div className={cx(style.thumbnail_box, isCurrent && style.current)} onMouseEnter={handleDuration} onClick={handlePlay}>
+      <div className={cx(style.thumbnail_box, isCurrent && style.current, isLocked && style.locked)} onMouseEnter={handleDuration} onClick={isLocked ? undefined : handlePlay}>
         <ExImage src={thumbnail || channel.avatar} width="176" height="176" className={style.thumbnail} />
-        <span className={style.play} />
+        {!isLocked && <span className={style.play} />}
         {duration > 0 && <span className={style.duration}>{formatTime(duration)}</span>}
         <CardMediaLabels isLimited={item.isLimited} />
       </div>
