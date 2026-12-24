@@ -183,6 +183,7 @@ const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
 - ほかの hooks の下に置く
 - 並びは、数・真偽値・文字列・enum などの値の型を先に、オブジェクトの型をその下にする。同じ型どうしはまとめる
 - `avatarFile`・`avatarPreview` のように組になっているものは、型が違っても離さない
+- モーダルの開閉は、画面にモーダルが1つなら `isModal`・`handleModal`、2つ以上なら種類を付けて `isSaleModal`・`handleSaleModal` にする
 - 画面の主な値 `const [values, setValues] = useState<XxxIn>` は一番下に置く
 
 ```typescript
