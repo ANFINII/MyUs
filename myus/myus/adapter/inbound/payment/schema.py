@@ -104,14 +104,6 @@ class PaymentAdvertiseCheckoutIn(BaseModel):
     locale: Locale
 
 
-class PaymentAdvertiseCancelIn(BaseModel):
-    advertise_ulid: str
-
-
-class PaymentAdvertiseCancelOut(BaseModel):
-    refund: MoneyOut
-
-
 class PaymentSellerOnboardIn(BaseModel):
     locale: Locale
 

@@ -1,8 +1,8 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { AdvertisePriceIn, AdvertisePriceOut } from 'api/schema/advertise'
-import { PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipJoinOut, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentPurchaseOut, PaymentSaleOut, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSellerPurchaseOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentSubscriptionOut } from 'api/schema/payment'
-import { apiPaymentAdCancel, apiPaymentAdCheckout, apiPaymentAdPrice, apiPaymentMembership, apiPaymentMembershipCancel, apiPaymentMembershipCheckout, apiPaymentMembershipJoin, apiPaymentMethod, apiPaymentPlans, apiPaymentProductCheckout, apiPaymentPurchase, apiPaymentSeller, apiPaymentSellerOnboard, apiPaymentSellerPurchase, apiPaymentSellerSales, apiPaymentSubscription, apiPaymentSubscriptionCancel, apiPaymentSubscriptionCheckout } from 'api/uri'
+import { PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipJoinOut, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentPurchaseOut, PaymentSaleOut, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSellerPurchaseOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentSubscriptionOut } from 'api/schema/payment'
+import { apiPaymentAdCheckout, apiPaymentAdPrice, apiPaymentMembership, apiPaymentMembershipCancel, apiPaymentMembershipCheckout, apiPaymentMembershipJoin, apiPaymentMethod, apiPaymentPlans, apiPaymentProductCheckout, apiPaymentPurchase, apiPaymentSeller, apiPaymentSellerOnboard, apiPaymentSellerPurchase, apiPaymentSellerSales, apiPaymentSubscription, apiPaymentSubscriptionCancel, apiPaymentSubscriptionCheckout } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getPaymentSubscription = async (): Promise<ApiOut<PaymentSubscriptionOut>> => {
@@ -67,10 +67,6 @@ export const getPaymentAdPrice = async (params: AdvertisePriceIn): Promise<ApiOu
 
 export const postPaymentAdCheckout = async (request: PaymentAdvertiseCheckoutIn): Promise<ApiOut<PaymentCheckoutOut>> => {
   return await apiOut(apiClient('json').post(apiPaymentAdCheckout, camelSnake(request)))
-}
-
-export const postPaymentAdCancel = async (request: PaymentAdvertiseCancelIn): Promise<ApiOut<PaymentAdvertiseCancelOut>> => {
-  return await apiOut(apiClient('json').post(apiPaymentAdCancel, camelSnake(request)))
 }
 
 export const getPaymentSeller = async (): Promise<ApiOut<PaymentSellerOut>> => {

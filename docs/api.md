@@ -389,7 +389,6 @@ BE の router と FE の `api/internal` の関数の対応。
 | `delete_membership` | DELETE | `/api/payment/membership` | `deletePaymentMembership`（payment.ts） |
 | `get_advertise_price` | GET | `/api/payment/advertise/price` | `getPaymentAdPrice`（payment.ts） |
 | `create_advertise_checkout` | POST | `/api/payment/advertise/checkout` | `postPaymentAdCheckout`（payment.ts） |
-| `create_advertise_cancel` | POST | `/api/payment/advertise/cancel` | `postPaymentAdCancel`（payment.ts） |
 | `get_seller` | GET | `/api/payment/seller` | `getPaymentSeller`（payment.ts） |
 | `create_seller_onboard` | POST | `/api/payment/seller/onboard` | `postPaymentSellerOnboard`（payment.ts） |
 | `list_seller_sale` | GET | `/api/payment/seller/sale` | `getPaymentSellerSales`（payment.ts） |

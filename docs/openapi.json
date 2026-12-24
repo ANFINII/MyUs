@@ -3401,58 +3401,6 @@
         }
       }
     },
-    "/api/payment/advertise/cancel": {
-      "post": {
-        "operationId": "myus_adapter_inbound_payment_router_create_advertise_cancel",
-        "summary": "Create Advertise Cancel",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaymentAdvertiseCancelOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Payment"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PaymentAdvertiseCancelIn"
-              }
-            }
-          },
-          "required": true
-        }
-      }
-    },
     "/api/payment/seller": {
       "get": {
         "operationId": "myus_adapter_inbound_payment_router_get_seller",
@@ -15651,31 +15599,6 @@
           "locale"
         ],
         "title": "PaymentAdvertiseCheckoutIn",
-        "type": "object"
-      },
-      "PaymentAdvertiseCancelOut": {
-        "properties": {
-          "refund": {
-            "$ref": "#/components/schemas/MoneyOut"
-          }
-        },
-        "required": [
-          "refund"
-        ],
-        "title": "PaymentAdvertiseCancelOut",
-        "type": "object"
-      },
-      "PaymentAdvertiseCancelIn": {
-        "properties": {
-          "advertise_ulid": {
-            "title": "Advertise Ulid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "advertise_ulid"
-        ],
-        "title": "PaymentAdvertiseCancelIn",
         "type": "object"
       },
       "PaymentSellerOut": {

@@ -56,7 +56,6 @@ export const apiPaymentMembershipCheckout = base + '/payment/membership/checkout
 export const apiPaymentMembershipCancel = base + '/payment/membership/cancel'
 export const apiPaymentAdPrice = base + '/payment/advertise/price'
 export const apiPaymentAdCheckout = base + '/payment/advertise/checkout'
-export const apiPaymentAdCancel = base + '/payment/advertise/cancel'
 export const apiPaymentSeller = base + '/payment/seller'
 export const apiPaymentSellerOnboard = base + '/payment/seller/onboard'
 export const apiPaymentSellerSales = base + '/payment/seller/sale'

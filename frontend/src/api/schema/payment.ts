@@ -93,14 +93,6 @@ export interface PaymentAdvertiseCheckoutIn {
   locale: Locale
 }
 
-export interface PaymentAdvertiseCancelIn {
-  advertiseUlid: string
-}
-
-export interface PaymentAdvertiseCancelOut {
-  refund: MoneyOut
-}
-
 export interface PaymentSellerOnboardIn {
   locale: Locale
 }

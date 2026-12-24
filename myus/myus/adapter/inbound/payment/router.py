@@ -2,10 +2,10 @@ from datetime import datetime, timezone
 from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
-from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData, CheckoutCreatedData, CheckoutFailedData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PlanChangeFailedData, PlanChangeSuccessData, RefundFailedData, RefundSuccessData, RevokeFailedData, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardFailedData, WebhookVerifiedData, WebhookVerifyFailedData
+from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData, CheckoutCreatedData, CheckoutFailedData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PlanChangeFailedData, PlanChangeSuccessData, RevokeFailedData, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardFailedData, WebhookVerifiedData, WebhookVerifyFailedData
 from myus.domain.payment.subscription.validation import is_subscription_canceled
 from myus.usecase.advertise.core import get_ad_price
-from myus.usecase.payment.advertise.core import create_ad_checkout, cancel_ad
+from myus.usecase.payment.advertise.core import create_ad_checkout
 from myus.usecase.payment.event.core import verify_webhook, receive_payment_event
 from myus.usecase.payment.purchase.core import get_purchases, get_seller_purchases
 from myus.usecase.payment.membership.core import get_membership, get_membership_joins, get_membership_members, save_membership, delete_membership, create_membership_checkout, cancel_membership
@@ -15,9 +15,9 @@ from myus.usecase.product.core import create_product_checkout
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
-from myus.utils.enum.payment import PaymentProvider, RefundError, SubscriptionStatus, WebhookVerifyError
+from myus.utils.enum.payment import PaymentProvider, SubscriptionStatus, WebhookVerifyError
 from myus.utils.functions.common import create_url
-from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentMembershipJoinOut, PaymentMembershipMemberOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentPurchaseOut, PaymentSellerPurchaseOut, PaymentSellerOnboardOut, PaymentWebhookOut
+from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentMembershipJoinOut, PaymentMembershipMemberOut, PaymentAdvertiseCheckoutIn, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentPurchaseOut, PaymentSellerPurchaseOut, PaymentSellerOnboardOut, PaymentWebhookOut
 from ..advertise.schema import AdvertisePriceIn, AdvertisePriceOut
 from ..auth.router import auth_check
 from ..channel.convert import convert_channel
@@ -521,43 +521,6 @@ class PaymentAPI:
             case CheckoutFailedData(error=error, message=message):
                 log.error("checkout failed", error=error.value, message=message)
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.checkoutFailed")
-
-    @staticmethod
-    @router.post("/advertise/cancel", response={200: PaymentAdvertiseCancelOut, 400: ErrorOut, 500: ErrorOut})
-    def create_advertise_cancel(request: HttpRequest, input: PaymentAdvertiseCancelIn):
-        log.info("request", advertise_ulid=input.advertise_ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        cancel_ret = cancel_ad(user_id, input.advertise_ulid)
-        if cancel_ret.is_err:
-            message = cancel_ret.err_value.message
-            match cancel_ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(cancel_ret.err_value)
-
-        refund = cancel_ret.ok_value
-        match refund:
-            case RefundSuccessData(amount=amount):
-                return 200, PaymentAdvertiseCancelOut(refund=MoneyOut(amount=amount.amount, currency=amount.currency))
-            case RefundFailedData(error=RefundError.NETWORK_ERROR, message=message):
-                log.error("refund result unknown", message=message)
-                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.adCancelUnknown")
-            case RefundFailedData(error=error, message=message):
-                log.error("refund failed", error=error.value, message=message)
-                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.adCancelFailed")
 
     @staticmethod
     @router.get("/seller", response={200: PaymentSellerOut, 400: ErrorOut, 500: ErrorOut})
