@@ -6,18 +6,19 @@ import VStack from 'components/parts/Stack/Vertical'
 import style from './HiresFile.module.scss'
 
 interface Props {
+  file?: File
   hires?: HiresOut
   onChange: (file: File) => void
 }
 
 export default function HiresFile(props: Props): React.JSX.Element {
-  const { hires, onChange } = props
+  const { file, hires, onChange } = props
 
   const { t } = useTranslation()
 
   return (
     <VStack gap="4">
-      <InputFile label={t('manage.hires.file')} accept=".flac,audio/flac" onChange={onChange} />
+      <InputFile label={t('manage.hires.file')} accept=".flac,audio/flac" file={file} onChange={onChange} />
       <p className={style.hires_note}>{hires ? hiresLabel(hires) : t('manage.hires.fileHint')}</p>
     </VStack>
   )

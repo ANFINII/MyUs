@@ -32,6 +32,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import ImageListEditor from 'components/widgets/ImageListEditor'
 import LimitedToggle from 'components/widgets/LimitedToggle'
+import SaleOffModal from 'components/widgets/Modal/SaleOff'
 import SaleInput from 'components/widgets/SaleInput'
 
 const initData = (channels: ChannelOut[], data?: PictureOut): Omit<PictureCreateIn, 'images'> => ({
@@ -45,6 +46,8 @@ const initData = (channels: ChannelOut[], data?: PictureOut): Omit<PictureCreate
   isPublished: data?.isPublished ?? true,
   publishedAt: data?.publishedAt ?? datetimeHour(),
 })
+
+const freeValues = { price: 0, isCommercial: false }
 
 interface Props {
   channels: ChannelOut[]
@@ -63,6 +66,7 @@ export default function ManagePictureForm(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
+  const [isModal, setIsModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(!!data?.product)
   const [thumbnailSrc, setThumbnailSrc] = useState<string>(data?.thumbnail ?? '')
   const [saleStatus, setSaleStatus] = useState<SaleStatus>(initSaleStatus)
@@ -77,6 +81,8 @@ export default function ManagePictureForm(props: Props): React.JSX.Element {
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
 
   const handleBack = () => router.push('/manage/picture')
+  const handleModal = () => setIsModal(!isModal)
+  const handleSale = () => setIsSale(!isSale)
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
@@ -91,12 +97,6 @@ export default function ManagePictureForm(props: Props): React.JSX.Element {
     if (values.thumbnail) URL.revokeObjectURL(thumbnailSrc)
     setThumbnailSrc(previewUrl(file))
     setValues({ ...values, thumbnail: file })
-  }
-
-  const handleSale = () => {
-    if (isSale) setValues({ ...values, price: 0, isCommercial: false })
-    setSaleStatus(isSale ? SaleStatus.Free : SaleStatus.OnSale)
-    setIsSale(!isSale)
   }
 
   const handleCreate = async (request: PictureCreateIn) => {
@@ -117,6 +117,22 @@ export default function ManagePictureForm(props: Props): React.JSX.Element {
     }
     await queryClient.invalidateQueries({ queryKey: queryKeys.managePicture(ulid) })
     handleToast(Fetch.Save, false)
+    if (isSale) return
+    setSaleStatus(SaleStatus.OnSale)
+    setValues((prev) => ({ ...prev, ...freeValues }))
+  }
+
+  const handleSave = async () => {
+    const { channelUlid, ...request } = isSale ? values : { ...values, ...freeValues }
+    const files = images.flatMap((image) => (image.file ? [image.file] : []))
+    handleLoading(true)
+    if (data) {
+      await handleUpdate(data.ulid, { ...request, saleStatus: isSale ? saleStatus : SaleStatus.Free, images: images.map((image) => (image.file ? '' : image.key)), newImages: files })
+    } else {
+      await handleCreate({ ...request, channelUlid, images: files })
+    }
+    handleLoading(false)
+    setIsModal(false)
   }
 
   const handleForm = async () => {
@@ -128,14 +144,11 @@ export default function ManagePictureForm(props: Props): React.JSX.Element {
       handleToast(priceError, true)
       return
     }
-    const files = images.flatMap((image) => (image.file ? [image.file] : []))
-    handleLoading(true)
-    if (data) {
-      await handleUpdate(data.ulid, { ...request, saleStatus, images: images.map((image) => (image.file ? '' : image.key)), newImages: files })
-    } else {
-      await handleCreate({ ...values, images: files })
+    if (!isSale && (values.price !== 0 || values.isCommercial)) {
+      handleModal()
+      return
     }
-    handleLoading(false)
+    await handleSave()
   }
 
   const button = (
@@ -173,6 +186,7 @@ export default function ManagePictureForm(props: Props): React.JSX.Element {
           </SaleInput>
         </VStack>
       </form>
+      <SaleOffModal open={isModal} isEdit={isEdit} loading={loading} onClose={handleModal} onAction={handleSave} />
     </Main>
   )
 }

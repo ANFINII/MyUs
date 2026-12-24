@@ -30,6 +30,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
 import BlogModal from 'components/widgets/Modal/Blog'
+import SaleOffModal from 'components/widgets/Modal/SaleOff'
 import SaleInput from 'components/widgets/SaleInput'
 import TextEditor from 'components/widgets/TextEditor'
 
@@ -46,6 +47,8 @@ const initData = (channels: ChannelOut[], data?: BlogOut): BlogCreateIn => ({
   isPublished: data?.isPublished ?? true,
   publishedAt: data?.publishedAt ?? datetimeHour(),
 })
+
+const freeValues = { paidText: '', price: 0 }
 
 interface Props {
   channels: ChannelOut[]
@@ -65,6 +68,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
+  const [isSaleModal, setIsSaleModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(!!data?.paidText)
   const [saleStatus, setSaleStatus] = useState<SaleStatus>(initSaleStatus)
   const [values, setValues] = useState<BlogCreateIn>(initData(channels, data))
@@ -78,6 +82,8 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/manage/blog')
   const handleModal = () => setIsModal(!isModal)
+  const handleSaleModal = () => setIsSaleModal(!isSaleModal)
+  const handleSale = () => setIsSale(!isSale)
   const handlePromotion = () => setValues({ ...values, isPromotion: !values.isPromotion })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
@@ -90,7 +96,6 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleStop = () => setSaleStatus(saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped)
   const handlePaidText = (html: string) => setValues({ ...values, paidText: normalizeRichtext(html) })
-  const handleSale = () => setIsSale(!isSale)
 
   const handleCreate = async (request: BlogCreateIn) => {
     const ret = await postBlog(request)
@@ -110,17 +115,13 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
     }
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageBlog(ulid) })
     handleToast(Fetch.Save, false)
+    if (isSale) return
+    setSaleStatus(SaleStatus.OnSale)
+    setValues((prev) => ({ ...prev, ...freeValues }))
   }
 
-  const handleForm = async () => {
-    const { channelUlid, ...request } = isSale ? values : { ...values, paidText: '', price: 0 }
-    const { categoryUlid, title, content, richtext, thumbnail } = request
-    if (!validate({ channelUlid, categoryUlid, title, content, richtext, ...(!isEdit && { thumbnail }) })) return
-    const paidError = isSale ? paidTextError(values.paidText, values.price) : ''
-    if (paidError !== '') {
-      handleToast(paidError, true)
-      return
-    }
+  const handleSave = async () => {
+    const { channelUlid, ...request } = isSale ? values : { ...values, ...freeValues }
     handleLoading(true)
     if (data) {
       await handleUpdate(data.ulid, { ...request, saleStatus: isSale ? saleStatus : SaleStatus.Free })
@@ -128,6 +129,23 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
       await handleCreate({ ...request, channelUlid })
     }
     handleLoading(false)
+    setIsSaleModal(false)
+  }
+
+  const handleForm = async () => {
+    const { channelUlid, ...request } = values
+    const { categoryUlid, title, content, richtext, thumbnail } = request
+    if (!validate({ channelUlid, categoryUlid, title, content, richtext, ...(!isEdit && { thumbnail }) })) return
+    const paidError = isSale ? paidTextError(values.paidText, values.price) : ''
+    if (paidError !== '') {
+      handleToast(paidError, true)
+      return
+    }
+    if (!isSale && (values.paidText !== '' || values.price !== 0)) {
+      handleSaleModal()
+      return
+    }
+    await handleSave()
   }
 
   const button = (
@@ -167,6 +185,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
           </SaleInput>
         </VStack>
       </form>
+      <SaleOffModal open={isSaleModal} isEdit={isEdit} loading={loading} onClose={handleSaleModal} onAction={handleSave} />
       <BlogModal open={isModal} onClose={handleModal} richtext={values.richtext} paidText={isSale ? values.paidText : ''} isPromotion={values.isPromotion} />
     </Main>
   )
