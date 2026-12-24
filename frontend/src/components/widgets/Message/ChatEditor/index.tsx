@@ -222,7 +222,6 @@ export default function ChatEditor(props: Props): React.JSX.Element {
   const editor = useEditor({
     extensions,
     content: removeMessageLinks(value, attachedLinkHrefs(value)),
-    immediatelyRender: false,
     editable: !disabled,
     editorProps: { handleKeyDown },
     onUpdate: handleUpdate,
