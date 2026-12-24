@@ -30,6 +30,14 @@
     .icon:not(:hover) {
       color: rgb(50, 50, 50);
     }
+
+    .icon:hover {
+      background: rgb(10, 70, 160);
+    }
+
+    .icon:active {
+      background: rgb(5, 90, 210);
+    }
   }
 
   .lyric {
