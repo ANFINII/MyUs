@@ -15,9 +15,11 @@ class SortType(Enum):
 class FilterOption:
     advertise_id: int = 0
     analytics_id: int = 0
+    user_id: int = 0
     type: AdLogType | None = None
     source: AdLogSource | None = None
     ip_address: str = ""
+    is_charged: bool | None = None
     created_from: datetime | None = None
 
 

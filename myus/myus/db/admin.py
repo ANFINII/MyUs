@@ -353,12 +353,12 @@ class AdvertiseAdmin(admin.ModelAdmin):
     list_select_related = ("author",)
     search_fields = ("title", "author__nickname", "created_at")
     ordering = ("author", "created_at")
-    readonly_fields = ("view_count", "impression", "deleted_at", "created_at", "updated_at")
+    readonly_fields = ("play_amount", "click_amount", "view_count", "impression", "deleted_at", "created_at", "updated_at")
 
     # 詳細画面
     fieldsets = [
         ("編集項目", {"fields": ("author", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "ends_on", "is_published")}),
-        ("確認項目", {"fields": ("view_count", "impression", "deleted_at", "created_at", "updated_at")})
+        ("確認項目", {"fields": ("play_amount", "click_amount", "view_count", "impression", "deleted_at", "created_at", "updated_at")})
     ]
 
 

@@ -49,6 +49,7 @@ class AdvertiseLog(models.Model):
     type       = models.CharField(max_length=10, choices=AD_LOG_TYPE_CHOICES)
     source     = models.CharField(max_length=10, choices=AD_LOG_SOURCE_CHOICES)
     ip_address = models.GenericIPAddressField()
+    amount     = models.IntegerField()
     created_at = models.DateTimeField()
 
     def __str__(self) -> str:
@@ -57,4 +58,7 @@ class AdvertiseLog(models.Model):
     class Meta:
         db_table = "advertise_log"
         verbose_name_plural = "13 AdvertiseLog"
-        indexes = [models.Index(fields=["advertise", "analytics", "ip_address", "created_at"], name="ix_advertise_log_analytics")]
+        indexes = [
+            models.Index(fields=["advertise", "analytics", "ip_address", "created_at"], name="ix_advertise_log_analytics"),
+            models.Index(fields=["ip_address", "created_at"], name="ix_advertise_log_ip_address"),
+        ]

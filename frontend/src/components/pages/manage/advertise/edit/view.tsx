@@ -159,7 +159,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
                 format={estimateFormat}
                 totalLabel={isPending ? t('manage.advertise.total') : t('manage.advertise.paid')}
                 total={estimate}
-                notes={isPending ? [t('manage.advertise.pendingNote'), t('manage.advertise.onceNote'), t('manage.advertise.cancelNote')] : [t('error.adFormatExceeded'), t('error.adRegionsExceeded'), t('manage.advertise.cancelNote')]}
+                notes={isPending ? [t('manage.advertise.pendingNote'), t('manage.advertise.budgetNote'), t('manage.advertise.onceNote'), t('manage.advertise.cancelNote')] : [t('manage.advertise.budgetNote'), t('error.adFormatExceeded'), t('error.adRegionsExceeded'), t('manage.advertise.cancelNote')]}
               />
             </>
           ) : (

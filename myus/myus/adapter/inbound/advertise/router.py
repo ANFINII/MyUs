@@ -91,7 +91,7 @@ class AdvertiseAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        ret = get_global_advertises(user_id, is_video)
+        ret = get_global_advertises(user_id, is_video, get_client_ip(request))
         if ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

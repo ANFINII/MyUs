@@ -12,6 +12,7 @@ def convert_data(obj: AdvertiseLog) -> AdvertiseLogData:
         type=AdLogType(obj.type),
         source=AdLogSource(obj.source),
         ip_address=obj.ip_address,
+        amount=obj.amount,
         created_at=obj.created_at,
     )
 
@@ -25,5 +26,6 @@ def marshal_data(data: AdvertiseLogData) -> AdvertiseLog:
         type=data.type.value,
         source=data.source.value,
         ip_address=data.ip_address,
+        amount=data.amount,
         created_at=data.created_at,
     )

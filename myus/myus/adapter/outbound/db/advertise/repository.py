@@ -5,6 +5,7 @@ from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption, PageOption, SortOption
 from myus.domain.advertise.validation import validate
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.advertise import AdType, AdStatus, AdFormat
 from ._convert import convert_data, marshal_data
 from ..common import filter_ban_visible, get_save_new_ids, page_queryset, sort_ids
 
@@ -31,7 +32,8 @@ def _filter_q_list(filter: FilterOption) -> list[Q]:
     if filter.status is not None:
         q_list.append(Q(status=filter.status))
     if filter.ends_on is not None:
-        q_list.append(Q(ends_on__isnull=True) | Q(ends_on__gte=filter.ends_on))
+        is_budget = Q(type=AdType.ALL, format=AdFormat.VIDEO)
+        q_list.append(is_budget & Q(price__gt=F("play_amount") + F("click_amount")) | ~is_budget & (Q(ends_on__isnull=True) | Q(ends_on__gte=filter.ends_on)))
     return q_list
 
 
@@ -91,3 +93,9 @@ class AdvertiseRepository(AdvertiseInterface):
         Advertise.objects.filter(id=media_id).update(impression=F("impression") + 1)
         impression = Advertise.objects.filter(id=media_id).values_list("impression", flat=True).first()
         return Result.ok(impression if impression is not None else 0)
+
+    @Result.shield_exception()
+    def save_amount(self, obj: AdvertiseData, play_amount: int, click_amount: int) -> Result[bool, FatalError]:
+        qs = Advertise.objects.filter(id=obj.id, status=AdStatus.ACTIVE, play_amount=obj.play_amount, click_amount=obj.click_amount)
+        count = qs.update(play_amount=play_amount, click_amount=click_amount)
+        return Result.ok(count > 0)

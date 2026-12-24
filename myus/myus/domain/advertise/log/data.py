@@ -12,4 +12,5 @@ class AdvertiseLogData:
     type: AdLogType
     source: AdLogSource
     ip_address: str
+    amount: int
     created_at: datetime

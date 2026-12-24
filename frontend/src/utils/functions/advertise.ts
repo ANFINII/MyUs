@@ -22,8 +22,14 @@ export const isAdVideoLong = (duration: number): boolean => {
   return duration <= 0 || duration > AD_VIDEO_MAX_SECONDS
 }
 
+const adRest = (advertise: AdvertiseOut): number => {
+  const { price, playAmount, clickAmount } = advertise
+  return Math.max(price.amount - playAmount - clickAmount, 0)
+}
+
 export const isAdRunning = (advertise: AdvertiseOut): boolean => {
   if (advertise.status !== AdStatus.Active) return false
+  if (advertise.type === AdType.All && advertise.format === AdFormat.Video) return adRest(advertise) > 0
   if (!advertise.endsOn) return true
   return dateLocal(advertise.endsOn) >= dateLocal()
 }
@@ -36,5 +42,7 @@ export const adRefund = (advertise: AdvertiseOut): MoneyOut | null => {
   const today = toDate(dateLocal()).getTime()
   const usedDays = Math.max(Math.floor((today - start) / DAY_MS) + 1, 1)
   if (usedDays > AD_CANCEL_DAYS) return null
-  return { amount: Math.floor((price.amount * (days - usedDays)) / days), currency: price.currency }
+  const amount = Math.min(Math.floor((price.amount * (days - usedDays)) / days), adRest(advertise))
+  if (amount <= 0) return null
+  return { amount, currency: price.currency }
 }

@@ -644,6 +644,20 @@ def test_ad_cancel_refunds_unused_days(make_user: Callable[[str], User], fake_pa
 
 
 @pytest.mark.django_db
+def test_ad_cancel_refunds_only_unused_budget(make_user: Callable[[str], User], fake_payment: FakePayment, monkeypatch: pytest.MonkeyPatch) -> None:
+    user = make_user("alice")
+    advertise = make_ad(user)
+    send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", ad_paid(user, advertise.ulid))
+    Advertise.objects.filter(id=advertise.id).update(play_amount=400, click_amount=100)
+    monkeypatch.setattr("myus.usecase.payment.advertise.core.localdate", lambda: date(2026, 10, 2))
+
+    ret = cancel_ad(user.id, advertise.ulid)
+
+    assert ret.is_ok, ret
+    assert fake_payment.refunds == [("pi_a1", 100)]
+
+
+@pytest.mark.django_db
 def test_ad_cancel_after_three_days_is_rejected(make_user: Callable[[str], User], fake_payment: FakePayment, monkeypatch: pytest.MonkeyPatch) -> None:
     user = make_user("alice")
     advertise = make_ad(user)

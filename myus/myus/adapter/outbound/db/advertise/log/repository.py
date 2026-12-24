@@ -7,7 +7,7 @@ from ._convert import convert_data, marshal_data
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
-ADVERTISE_LOG_FIELDS = ["advertise_id", "analytics_id", "user_id", "type", "source", "ip_address", "created_at"]
+ADVERTISE_LOG_FIELDS = ["advertise_id", "analytics_id", "user_id", "type", "source", "ip_address", "amount", "created_at"]
 
 
 class AdvertiseLogRepository(AdvertiseLogInterface):
@@ -18,12 +18,16 @@ class AdvertiseLogRepository(AdvertiseLogInterface):
             q_list.append(Q(advertise_id=filter.advertise_id))
         if filter.analytics_id != 0:
             q_list.append(Q(analytics_id=filter.analytics_id))
+        if filter.user_id != 0:
+            q_list.append(Q(user_id=filter.user_id))
         if filter.type is not None:
             q_list.append(Q(type=filter.type.value))
         if filter.source is not None:
             q_list.append(Q(source=filter.source.value))
         if filter.ip_address != "":
             q_list.append(Q(ip_address=filter.ip_address))
+        if filter.is_charged is not None:
+            q_list.append(Q(amount__gt=0) if filter.is_charged else Q(amount=0))
         if filter.created_from is not None:
             q_list.append(Q(created_at__gte=filter.created_from))
 

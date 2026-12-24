@@ -14698,6 +14698,14 @@
             "title": "Weeks",
             "type": "integer"
           },
+          "play_amount": {
+            "title": "Play Amount",
+            "type": "integer"
+          },
+          "click_amount": {
+            "title": "Click Amount",
+            "type": "integer"
+          },
           "impression": {
             "title": "Impression",
             "type": "integer"
@@ -14762,6 +14770,8 @@
           "status",
           "price",
           "weeks",
+          "play_amount",
+          "click_amount",
           "impression",
           "view_count",
           "is_published",

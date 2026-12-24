@@ -115,7 +115,11 @@ def cancel_ad(user_id: int, ad_ulid: str) -> Result[RefundResult, InputError]:
         log.error("transaction not found", ad_ulid=ad_ulid, transaction_id=obj.transaction_id)
         return Result.err(NotFoundError("error.adNotFound"))
 
-    refund = ad_refund(obj.price, obj.weeks, used_days)
+    refund = ad_refund(obj, used_days)
+    if refund.amount <= 0:
+        log.info("budget used", ad_ulid=ad_ulid, play_amount=obj.play_amount, click_amount=obj.click_amount)
+        return Result.err(ValidationError("error.adCancelUsed"))
+
     payment_repo = get_payment_repository(CHECKOUT_PROVIDER)
     refund_ret = payment_repo.refund_payment(transactions[0].external_id, refund.amount, f"advertise-cancel-{obj.ulid}")
     if refund_ret.is_err:

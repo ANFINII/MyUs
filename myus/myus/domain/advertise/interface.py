@@ -67,3 +67,7 @@ class AdvertiseInterface(ABC):
     @abstractmethod
     def save_impression(self, media_id: int) -> Result[int, FatalError]:
         ...
+
+    @abstractmethod
+    def save_amount(self, obj: AdvertiseData, play_amount: int, click_amount: int) -> Result[bool, FatalError]:
+        ...

@@ -44,6 +44,12 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const handleAdEnd = () => {
     setAdvertise(null)
     setIsAutoplay(true)
+    globalAdvertises.refetch()
+  }
+
+  const handleBreakEnd = (onEnd: () => void) => {
+    onEnd()
+    globalAdvertises.refetch()
   }
 
   const renderVideo = (content: React.ReactNode) => (
@@ -52,7 +58,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
     </div>
   )
 
-  const renderBreak = videoAd ? (onEnd: () => void) => <AdvertiseVideo item={videoAd} mediaUlid={other.ulid} onEnd={onEnd} /> : undefined
+  const renderBreak = videoAd ? (onEnd: () => void) => <AdvertiseVideo item={videoAd} mediaUlid={other.ulid} onEnd={() => handleBreakEnd(onEnd)} /> : undefined
 
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
