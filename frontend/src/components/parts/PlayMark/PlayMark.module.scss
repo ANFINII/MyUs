@@ -1,0 +1,22 @@
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  border-radius: calc(infinity * 1px);
+  background: rgba(0, 0, 0, 0.1);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s, background-color 0.2s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    border-color: transparent transparent transparent rgb(255, 255, 255);
+    border-style: solid;
+    border-width: 9px 0 9px 15px;
+    transform: translate(-50%, -50%);
+  }
+}

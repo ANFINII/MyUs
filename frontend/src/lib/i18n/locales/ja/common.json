@@ -1230,7 +1230,6 @@
     "playlistAllSub": "{{playlists}}つのプレイリスト　{{count}}曲",
     "filterAll": "すべて",
     "hires": "ハイレゾ",
-    "standard": "標準",
     "speed": "速度",
     "repeat": {
       "off": "リピートなし",

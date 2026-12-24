@@ -1243,7 +1243,6 @@
     "playlistAllSub": "{{playlists}} playlists, {{count}} songs",
     "filterAll": "All",
     "hires": "Hi-Res",
-    "standard": "Standard",
     "speed": "Speed",
     "repeat": {
       "off": "Repeat off",

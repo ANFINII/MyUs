@@ -1,11 +1,15 @@
+import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PlaylistOut } from 'api/schema/media/collection/playlist'
+import { audioBarColorMap } from 'utils/constants/map'
 import { ALL_PLAYLIST } from 'utils/constants/playlist'
 import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
+import { useUser } from 'components/hooks/useUser'
 import Badge from 'components/parts/Badge'
 import ExImage from 'components/parts/ExImage'
 import IconPlaylist from 'components/parts/Icon/Playlist'
+import SpeedControl from 'components/parts/SpeedControl'
 import Tabs from 'components/parts/Tabs'
 import Empty from 'components/widgets/Status/Empty'
 import TextLink from 'components/widgets/TextLink'
@@ -22,7 +26,8 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
   const { playlists, onPlaylist, onAllPlay } = props
 
   const { t } = useTranslation()
-  const { queue, index, playlistUlid, isHiresOnly, isPlayableHires, select, setIsHiresOnly } = useAudioPlayer()
+  const { user } = useUser()
+  const { queue, index, playlistUlid, speed, isHires, isHiresOnly, isPlayableHires, select, setSpeed, setIsHiresOnly } = useAudioPlayer()
 
   const hasHires = queue.some(isPlayableHires)
   const isFiltered = isHiresOnly && hasHires
@@ -38,6 +43,8 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
   const total = playlists.reduce((sum, p) => sum + p.count, 0)
   const nowLabel = !playlistUlid ? t('player.playlistOutside') : isAll ? t('player.playlistAllPlay') : (playlist?.title ?? '')
 
+  const handleSpeed = (e: ChangeEvent<HTMLInputElement>) => setSpeed(Number(e.target.value))
+
   return (
     <div className={style.panel}>
       <div className={style.header}>
@@ -50,6 +57,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
           </span>
         </span>
       </div>
+      <SpeedControl value={speed} color={audioBarColorMap[user.audioBarColor]} className={style.speed} onChange={handleSpeed} />
       <div className={style.body}>
         <div className={style.playlists}>
           {playlists.length > 0 ? (
@@ -81,7 +89,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
         </div>
         <div className={style.audios}>
           {audios.map(({ audio, i }, position) => (
-            <PlaylistItem key={audio.ulid} type="audio" name={audio.title} sub={audio.channel.name} isCurrent={i === index} isHires={isPlayableHires(audio)} number={position + 1} onClick={() => select(i)} />
+            <PlaylistItem key={audio.ulid} type="audio" name={audio.title} sub={audio.channel.name} isCurrent={i === index} isHires={isPlayableHires(audio)} isHiresPlaying={i === index && isHires && isPlayableHires(audio)} number={position + 1} onClick={() => select(i)} />
           ))}
         </div>
       </div>
