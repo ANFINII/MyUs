@@ -33,8 +33,11 @@
 
 
     .icon:hover {
-      color: rgb(40, 100, 200);
-      background: none;
+      background: rgb(10, 70, 160);
+    }
+
+    .icon:active {
+      background: rgb(5, 90, 210);
     }
   }
 
