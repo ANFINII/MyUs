@@ -8,22 +8,20 @@
     height: auto;
     min-height: 36px;
     line-height: 1.4;
-    overflow-y: hidden;
+    field-sizing: content;
+    overflow-y: auto;
     resize: none;
 
     &.s {
       max-height: 200px;
-      overflow-y: auto;
     }
 
     &.m {
       max-height: 400px;
-      overflow-y: auto;
     }
 
     &.l {
       max-height: 600px;
-      overflow-y: auto;
     }
   }
 
