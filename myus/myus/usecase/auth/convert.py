@@ -49,7 +49,6 @@ def create_user_data(data: UserAllData, channel_name: str) -> Result[None, Fatal
         description="",
         subscriber_count=0,
         is_default=True,
-        ad_share_started_at=None,
         archived_at=None,
         created_at=timezone.now(),
         owner=ChannelOwnerData(id=user_ids[0], ulid="", nickname="", avatar="", banned_at=None),

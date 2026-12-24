@@ -299,7 +299,7 @@ destination charge なので、全額がいったん MyUs に入る。
 ## 広告の売上の分配
 全体広告の料金から引いた額の70% `AD_SHARE_RATE` を、投稿者に月ごとに送る。引き方は [myus.md](myus.md) の「予算」。
 
-- 対象は、`Channel` の `ad_share_started_at` に日時が入ったチャンネル。運営者が条件を確かめ、Django admin で入れる。その日時より後の `AdvertiseLog` の `amount` だけを数える
+- 対象は、`AdvertiseShareRequest` の `approved_at` に日時が入ったチャンネル。運営者が条件を確かめ、Django admin で入れる。その日時より後の `AdvertiseLog` の `amount` だけを数える
 - 月は日本時間で区切り、終わった月だけを締められる。ユーザーごとに、全部のチャンネルの額を足してから70%を出し、1円未満を切り捨てる
 - 締めると `AdvertiseShare` に、分配の額 `amount` と送る額 `transfer_amount` を残す。残した額は、あとから変えない
 - まだ送っていない分との合計が1,000円 `AD_SHARE_MIN` に届き、口座が有効なら全額を送る。届かないか、口座が無ければ、次の月に繰り越す
@@ -314,7 +314,7 @@ destination charge なので、全額がいったん MyUs に入る。
 毎月の流し方：
 
 1. 前の月の全体広告の売上のうち、分配する額が Stripe の残高にあるかを確かめる。自動の入金で足りないときは、入金を止めておくか、残高を足す
-2. `transfer_ad_shares --month 2026-12` を `--confirm` 無しで流し、名前と額を見る。おかしな増え方の人がいれば、送る前に調べる。不正と分かった人は、`ad_share_started_at` を空にする。その月の分は分配されない。前の月からの繰り越しは送る
+2. `transfer_ad_shares --month 2026-12` を `--confirm` 無しで流し、名前と額を見る。おかしな増え方の人がいれば、送る前に調べる。不正と分かった人は、チャンネルの `approved_at` を空にする。その月の分は分配されない。前の月からの繰り越しは送る
 3. `--confirm` を付けて流す
 
 本番では `run-task.sh` で流す。

@@ -15,7 +15,6 @@ class FilterOption:
     owner_id: int = 0
     is_default: bool | None = None
     is_archived: bool | None = None
-    is_ad_shared: bool | None = None
 
 
 @dataclass(frozen=True, slots=True)

@@ -74,7 +74,6 @@ def create_user_channel(user_id: int, input: ChannelDTO, avatar_file: UploadedFi
         description=input.description,
         subscriber_count=0,
         is_default=False,
-        ad_share_started_at=None,
         archived_at=None,
         created_at=datetime.now(timezone.utc),
         owner=ChannelOwnerData(id=user_id, ulid="", nickname="", avatar="", banned_at=None),

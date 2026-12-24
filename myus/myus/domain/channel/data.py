@@ -11,7 +11,6 @@ class ChannelData:
     description: str
     subscriber_count: int
     is_default: bool
-    ad_share_started_at: datetime | None
     archived_at: datetime | None
     created_at: datetime
     owner: ChannelOwnerData

@@ -3,7 +3,7 @@ from collections.abc import Callable
 from datetime import date, datetime, timedelta, timezone
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from myus.db.models.advertise import Advertise, AdvertiseShare
+from myus.db.models.advertise import Advertise, AdvertiseShare, AdvertiseShareRequest
 from myus.db.models.analytics import Analytics
 from myus.db.models.channel import Channel
 from myus.db.models.log import AdvertiseLog
@@ -19,13 +19,14 @@ from tests.fakes import FakePayment
 
 
 JST = timezone(timedelta(hours=9))
-STARTED_AT = datetime(2026, 9, 10, tzinfo=JST)
+APPROVED_AT = datetime(2026, 9, 10, tzinfo=JST)
 
 
 def open_channel(owner: User, is_enabled: bool = True) -> Analytics:
-    channel = Channel.objects.create(owner=owner, name="channel", is_default=True, ad_share_started_at=STARTED_AT)
+    channel = Channel.objects.create(owner=owner, name="channel", is_default=True)
+    AdvertiseShareRequest.objects.create(channel=channel, approved_at=APPROVED_AT)
     PaymentSeller.objects.create(user=owner, external_id=f"acct_{owner.username}", provider=PaymentProvider.STRIPE, is_enabled=is_enabled)
-    return Analytics.objects.create(owner=owner, channel=channel, object_type="Video", object_id=owner.id, published_at=STARTED_AT)
+    return Analytics.objects.create(owner=owner, channel=channel, object_type="Video", object_id=owner.id, published_at=APPROVED_AT)
 
 
 def add_log(analytics: Analytics, amount: int, created_at: datetime) -> None:
@@ -42,10 +43,10 @@ def run(month: date) -> tuple[int, int]:
 
 
 @pytest.mark.django_db
-def test_only_logs_after_start_and_in_japan_month_are_shared(make_user: Callable[[str], User], fake_payment: FakePayment) -> None:
+def test_only_logs_after_approval_and_in_japan_month_are_shared(make_user: Callable[[str], User], fake_payment: FakePayment) -> None:
     analytics = open_channel(make_user("bob"))
-    add_log(analytics, 5000, STARTED_AT - timedelta(seconds=1))
-    add_log(analytics, 2001, STARTED_AT)
+    add_log(analytics, 5000, APPROVED_AT - timedelta(seconds=1))
+    add_log(analytics, 2001, APPROVED_AT)
     add_log(analytics, 1000, datetime(2026, 9, 30, 23, 59, 59, tzinfo=JST))
     add_log(analytics, 7000, datetime(2026, 10, 1, tzinfo=JST))
 
@@ -54,6 +55,15 @@ def test_only_logs_after_start_and_in_japan_month_are_shared(make_user: Callable
     share = AdvertiseShare.objects.get()
     assert (share.month, share.amount, share.transfer_amount) == ("2026-09", 2100, 2100)
     assert [t.amount for t in fake_payment.transfers.values()] == [2100]
+
+
+@pytest.mark.django_db
+def test_not_approved_channel_is_not_shared(make_user: Callable[[str], User], fake_payment: FakePayment) -> None:
+    add_log(open_channel(make_user("bob")), 2000, datetime(2026, 9, 20, tzinfo=JST))
+    AdvertiseShareRequest.objects.update(approved_at=None)
+
+    assert run(date(2026, 9, 1)) == (0, 0)
+    assert AdvertiseShare.objects.count() == 0
 
 
 @pytest.mark.django_db

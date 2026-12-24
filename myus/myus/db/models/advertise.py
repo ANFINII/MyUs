@@ -2,6 +2,7 @@ from myus.utils.functions.common import new_ulid
 from django.db import models
 from myus.utils.constants.choice import AD_TYPE_CHOICES, AD_FORMAT_CHOICES, AD_STATUS_CHOICES, CURRENCY_CHOICES
 from myus.utils.functions.file import ad_image_upload, ad_video_upload
+from .channel import Channel
 from .payment import PaymentTransaction
 from .user import User
 
@@ -41,6 +42,24 @@ class Advertise(models.Model):
         db_table = "advertise"
         verbose_name_plural = "08 Advertise"
         indexes = [models.Index(fields=["author", "type", "is_published"], name="ix_advertise_author_type")]
+
+
+class AdvertiseShareRequest(models.Model):
+    """AdvertiseShareRequest"""
+    id          = models.BigAutoField(primary_key=True)
+    channel     = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="advertise_share_requests")
+    approved_at = models.DateTimeField(blank=True, null=True)
+    created_at  = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"{self.channel_id}:{self.approved_at}"
+
+    class Meta:
+        db_table = "advertise_share_request"
+        verbose_name_plural = "08 AdvertiseShareRequest"
+        constraints = [
+            models.UniqueConstraint(fields=["channel"], name="uq_advertise_share_request_channel_id"),
+        ]
 
 
 class AdvertiseShare(models.Model):

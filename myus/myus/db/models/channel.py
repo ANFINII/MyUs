@@ -6,19 +6,18 @@ from .user import User
 
 class Channel(models.Model):
     """Channel"""
-    img                 = "../static/img/user_icon.png"
-    id                  = models.BigAutoField(primary_key=True)
-    ulid                = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
-    owner               = models.ForeignKey(User, on_delete=models.CASCADE, related_name="owner")
-    avatar              = models.ImageField(upload_to=avatar_upload, max_length=255, default=img, blank=True)
-    name                = models.CharField(max_length=100)
-    description         = models.TextField(blank=True)
-    subscriber_count    = models.IntegerField(default=0)
-    is_default          = models.BooleanField()
-    ad_share_started_at = models.DateTimeField(blank=True, null=True)
-    archived_at         = models.DateTimeField(blank=True, null=True)
-    created_at          = models.DateTimeField(auto_now_add=True)
-    updated_at          = models.DateTimeField(auto_now=True)
+    img              = "../static/img/user_icon.png"
+    id               = models.BigAutoField(primary_key=True)
+    ulid             = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
+    owner            = models.ForeignKey(User, on_delete=models.CASCADE, related_name="owner")
+    avatar           = models.ImageField(upload_to=avatar_upload, max_length=255, default=img, blank=True)
+    name             = models.CharField(max_length=100)
+    description      = models.TextField(blank=True)
+    subscriber_count = models.IntegerField(default=0)
+    is_default       = models.BooleanField()
+    archived_at      = models.DateTimeField(blank=True, null=True)
+    created_at       = models.DateTimeField(auto_now_add=True)
+    updated_at       = models.DateTimeField(auto_now=True)
 
     def __str__(self) -> str:
         return self.name

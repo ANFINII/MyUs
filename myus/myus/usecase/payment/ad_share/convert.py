@@ -5,8 +5,8 @@ from myus.domain.advertise.log.interface import AdvertiseLogInterface, FilterOpt
 from myus.domain.advertise.price import AD_SHARE_MIN, ad_share
 from myus.domain.advertise.share.data import AdvertiseShareData
 from myus.domain.advertise.share.interface import AdvertiseShareInterface, FilterOption as ShareFilterOption, PageOption as SharePageOption, SortOption as ShareSortOption
-from myus.domain.channel.data import ChannelData
-from myus.domain.channel.interface import ChannelInterface, FilterOption as ChannelFilterOption, PageOption as ChannelPageOption, SortOption as ChannelSortOption
+from myus.domain.advertise.share_request.interface import AdvertiseShareRequestInterface, FilterOption as RequestFilterOption, PageOption as RequestPageOption, SortOption as RequestSortOption
+from myus.domain.channel.interface import ChannelInterface
 from myus.domain.payment.event.data import AdSharePaidContentData, PaymentEventData
 from myus.domain.payment.provider.data import TransferData, TransferFailedData, TransferSuccessData
 from myus.domain.payment.provider.interface import PaymentInterface
@@ -42,12 +42,9 @@ def get_shares_data(filter: ShareFilterOption) -> Result[list[AdvertiseShareData
 
 
 @Result.shield_exception()
-def get_channel_amount_data(channel: ChannelData, start: datetime, end: datetime) -> Result[int, FatalError]:
-    if channel.ad_share_started_at is None:
-        return Result.ok(0)
-
+def get_channel_amount_data(channel_id: int, start: datetime, end: datetime) -> Result[int, FatalError]:
     repo = injector.get(AdvertiseLogInterface)
-    filter = LogFilterOption(channel_id=channel.id, is_charged=True, created_from=max(channel.ad_share_started_at, start), created_to=end)
+    filter = LogFilterOption(channel_id=channel_id, is_charged=True, created_from=start, created_to=end)
     ids_ret = repo.get_ids(filter, LogSortOption(), LogPageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
@@ -71,13 +68,20 @@ def get_new_shares_data(month: date) -> Result[list[AdvertiseShareData], Validat
     if end > datetime.now(timezone.utc):
         return Result.err(ValidationError("Month not ended"))
 
-    channel_repo = injector.get(ChannelInterface)
-    channel_ids_ret = channel_repo.get_ids(ChannelFilterOption(is_ad_shared=True), ChannelSortOption(), ChannelPageOption())
-    if channel_ids_ret.is_err:
-        return Result.err(channel_ids_ret.err_value)
+    request_repo = injector.get(AdvertiseShareRequestInterface)
+    request_ids_ret = request_repo.get_ids(RequestFilterOption(is_approved=True), RequestSortOption(), RequestPageOption())
+    if request_ids_ret.is_err:
+        return Result.err(request_ids_ret.err_value)
 
-    channel_ids = channel_ids_ret.ok_value
-    channels_ret = channel_repo.bulk_get(channel_ids)
+    request_ids = request_ids_ret.ok_value
+    requests_ret = request_repo.bulk_get(request_ids)
+    if requests_ret.is_err:
+        return Result.err(requests_ret.err_value)
+
+    requests = requests_ret.ok_value
+    approved_at_map = {r.channel_id: r.approved_at for r in requests if r.approved_at is not None}
+    channel_repo = injector.get(ChannelInterface)
+    channels_ret = channel_repo.bulk_get(list(approved_at_map))
     if channels_ret.is_err:
         return Result.err(channels_ret.err_value)
 
@@ -105,7 +109,7 @@ def get_new_shares_data(month: date) -> Result[list[AdvertiseShareData], Validat
 
         total = 0
         for channel in [c for c in channels if c.owner.id == user_id]:
-            amount_ret = get_channel_amount_data(channel, start, end)
+            amount_ret = get_channel_amount_data(channel.id, max(approved_at_map[channel.id], start), end)
             if amount_ret.is_err:
                 return Result.err(amount_ret.err_value)
 

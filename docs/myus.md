@@ -22,7 +22,7 @@
 | やりとり | `Like`・`Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Quip`（`QuipImage`・`QuipNote`・`QuipHashtag`・`QuipRepost`）・`Follow`・`Subscribe`・`WatchLater`・`WatchHistory`・`Notification` |
 | 決済 | `PaymentEvent`・`PaymentCustomer`・`Subscription`・`PaymentTransaction`・`PaymentLedgerEntry`・`Purchase`・`Product`・`ProductItem`・`Price`・`PriceExternal`・`PriceNotice`・`PaymentSeller`・`PaymentPayout`。詳しくは [payment.md](payment.md) |
 | イベントソーシング | `EsEvent`・`EsOutbox`（集約のイベント）・`EsProjectionProgress`（Projector が反映した位置）・`EsLedgerEntryIndex`（帳簿の二重記帳を防ぐ索引） |
-| マスター・その他 | `Category`・`Hashtag`・`MediaHashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`AdvertiseLog`・`AdvertiseShare`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`AnalyticsAiHistory`・`Advertise` |
+| マスター・その他 | `Category`・`Hashtag`・`MediaHashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`AdvertiseLog`・`AdvertiseShareRequest`・`AdvertiseShare`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`AnalyticsAiHistory`・`Advertise` |
 
 - 料金プランはテーブルではなく `myus/domain/payment/plan.py` の定数
 - `Product` は売る物の種類を表す。種類はブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ。`Price` に値段、`Purchase` に誰が何を買ったかを持つ
@@ -92,7 +92,6 @@
 - **description**: チャンネル説明
 - **subscriber_count**: 登録者数
 - **is_default**: デフォルトチャンネルフラグ。使い方は下の「チャンネルの利用フロー」
-- **ad_share_started_at**: 広告の売上の分配を始めた日時。空なら分配しない。運営者が Django admin で入れる
 - **archived_at**: アーカイブした日時。空なら公開中
   - アーカイブは、チャンネルを消さずにほかの人から隠す。`PUT /channel/{ulid}/archive`・`archive_user_channel` で、アーカイブと解除を切り替える
   - アーカイブすると、ユーザーページのチャンネル・登録中のチャンネルの一覧と、作品の一覧・検索・詳細から外す。作品は、メディアの `FilterOption` の `is_published` が真のときに、チャンネルがアーカイブされていないものだけにする。持ち主は管理画面で今までどおり見られる
@@ -486,6 +485,11 @@
 - 広告の `impression` は広告を選んで返した回数、`view_count` は `AccessLog` で間を空けたクリックの合計で、どちらも `AdvertiseLog` とは別に数える
 - 引いた額の決まりは「Advertise」の「予算」にある。引かなかった記録は `amount` が0
 - 投稿者に広告の売上を分配するときの元にする。分配は [payment.md](payment.md) の「広告の売上の分配」
+
+#### AdvertiseShareRequest
+- 広告の売上の分配の申請を、チャンネルごとに1行で残す
+- `approved_at` は運営者が認めた日時。空なら、まだ認めていない。この日時より後の分だけを分配する
+- 申請の画面はまだ無い。運営者が Django admin で足す
 
 #### AdvertiseShare
 - 全体広告の売上の分配を、ユーザーと月ごとに1行で残す。月 `month` は `2026-12` の形
