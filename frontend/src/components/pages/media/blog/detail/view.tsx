@@ -38,10 +38,10 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
       <MediaDetail isPublished={isPublished} media={media}>
+        {!isMemberLocked(media) && <TocBar title={other.title} headings={article.headings} />}
         <div className={style.media_detail}>
           <div className={style.main}>
             <h1 className={style.title}>{other.title}</h1>
-            {!isMemberLocked(media) && <TocBar title={other.title} headings={article.headings} />}
             {article.headings.length > 0 && <TocMobile headings={article.headings} className={style.mobile_toc} />}
             <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} isFade={isLocked} />
             {isLocked && product && <Paywall kind="read" title={t('media.blog.paywallTitle')} labels={labels} channel={other.channel} product={product} queryKey={queryKeys.mediaBlog(other.ulid)} />}
