@@ -15,7 +15,7 @@ export default function TocBar(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const anchorRef = useRef<HTMLDivElement>(null)
-  const [progress, setProgress] = useState<number>(0)
+  const [scrolled, setScrolled] = useState<number>(0)
   const [isShown, setIsShown] = useState<boolean>(false)
   const [isMenu, setIsMenu] = useState<boolean>(false)
   const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? '')
@@ -26,6 +26,7 @@ export default function TocBar(props: Props): React.JSX.Element {
   )
 
   const active = headings[activeIndex]
+  const progress = active ? ((activeIndex + 1) / headings.length) * 100 : scrolled
 
   const handleMenu = () => setIsMenu(!isMenu)
 
@@ -39,16 +40,17 @@ export default function TocBar(props: Props): React.JSX.Element {
     const article = anchor?.parentElement
     const scroller = anchor?.closest('main')
     if (!anchor || !article || !scroller) return
-    const elements = headings.map((heading) => document.getElementById(heading.id)).filter((element) => element !== null)
 
     const handleScroll = () => {
+      const heading = article.querySelector('h1')
+      if (!heading) return
       const top = scroller.getBoundingClientRect().top
-      const rect = article.getBoundingClientRect()
-      const isPassed = anchor.getBoundingClientRect().top <= top + 1 && rect.bottom > top + (anchor.querySelector('button')?.offsetHeight ?? 0)
-      const range = rect.height - scroller.clientHeight
+      const isPassed = heading.getBoundingClientRect().bottom <= top
+      const elements = headings.map((item) => document.getElementById(item.id)).filter((element) => element !== null)
+      const range = article.scrollHeight - scroller.clientHeight
       setIsShown(isPassed)
       if (!isPassed) setIsMenu(false)
-      setProgress(range > 0 ? Math.min(Math.max((top - rect.top) / range, 0), 1) * 100 : 100)
+      setScrolled(range > 0 ? Math.min(Math.max((top - article.getBoundingClientRect().top) / range, 0), 1) * 100 : 100)
       setActiveId(findActiveHeading(elements, scroller) ?? '')
     }
 
