@@ -54,7 +54,6 @@ export default function Toc(props: Props): React.JSX.Element {
     0,
   )
 
-  const topLevel = Math.min(...headings.map((heading) => heading.level))
   const progress = ((activeIndex + 1) / headings.length) * 100
 
   const handleHeading = (id: string) => {
@@ -80,7 +79,7 @@ export default function Toc(props: Props): React.JSX.Element {
               <button
                 type="button"
                 data-toc-id={heading.id}
-                className={cx(style.item, heading.level !== topLevel && style.sub, index < activeIndex && style.passed, index === activeIndex && style.active)}
+                className={cx(style.item, index < activeIndex && style.passed, index === activeIndex && style.active)}
                 onClick={() => handleHeading(heading.id)}
               >
                 <span className={style.text}>{heading.text}</span>

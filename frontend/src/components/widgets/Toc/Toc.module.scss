@@ -78,7 +78,7 @@
     display: block;
     width: 100%;
     padding: 8px 8px 8px 32px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     line-height: 1.6;
     text-align: left;
@@ -126,13 +126,6 @@
     &:hover {
       color: rgb(35, 40, 60);
       background: rgb(240, 240, 240);
-    }
-
-    &.sub::before {
-      top: 14px;
-      left: 8px;
-      width: 8px;
-      height: 8px;
     }
 
     &.passed {
