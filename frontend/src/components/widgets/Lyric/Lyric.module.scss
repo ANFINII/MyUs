@@ -45,24 +45,24 @@
     font-size: 14px;
     line-height: 1.7;
     white-space: pre-wrap;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgb(230, 230, 230);
   }
 
   &.synced {
     .line {
       font-size: 15px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.7);
+      color: rgb(170, 170, 170);
       transform-origin: left center;
       transition: color 0.3s, transform 0.3s;
       cursor: pointer;
 
       &:hover {
-        color: rgba(255, 255, 255, 0.9);
+        color: rgb(230, 230, 230);
       }
 
       &.passed {
-        color: rgba(255, 255, 255, 0.3);
+        color: rgb(105, 105, 105);
         transform: scale(0.97);
       }
 
