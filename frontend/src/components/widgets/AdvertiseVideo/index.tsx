@@ -5,6 +5,7 @@ import { AdvertiseOut } from 'api/schema/advertise'
 import { AdLogSource, AdLogType, MediaType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
+import Badge from 'components/parts/Badge'
 import IconSound from 'components/parts/Icon/Sound'
 import style from './AdvertiseVideo.module.scss'
 
@@ -74,6 +75,7 @@ export default function AdvertiseVideo(props: Props): React.JSX.Element {
   return (
     <div className={style.advertise}>
       <video src={video} poster={image} muted={isMuted} playsInline className={style.video} onCanPlay={handleCanPlay} onClick={handleDetail} onPlaying={handlePlaying} onWaiting={handleWaiting} onPause={handleWaiting} onTimeUpdate={handleTime} onEnded={handleEnded} onError={onEnd} />
+      <Badge label={t('advertise.globalLabel')} color="dark" isClear className={style.badge} />
       <button type="button" className={style.mute} aria-label={isMuted ? t('advertise.unmute') : t('advertise.mute')} onClick={handleMute}>
         <IconSound size="20" type={isMuted ? 'off' : 'on'} />
       </button>
