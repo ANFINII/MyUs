@@ -68,12 +68,6 @@ class CancelError(str, Enum):
     NETWORK_ERROR = "NetworkError"
 
 
-class RefundError(str, Enum):
-    NOT_FOUND = "NotFound"
-    PROVIDER_REJECTED = "ProviderRejected"
-    NETWORK_ERROR = "NetworkError"
-
-
 class RevokeError(str, Enum):
     NOT_FOUND = "NotFound"
     PROVIDER_REJECTED = "ProviderRejected"

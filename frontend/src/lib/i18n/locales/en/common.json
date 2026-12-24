@@ -163,11 +163,7 @@
     "adVideoTooLong": "Personal ad videos can be up to 30 seconds, and site-wide ad videos up to 5 minutes",
     "adFormatExceeded": "You can't add a video to a site-wide ad paid for as image only",
     "adRegionsExceeded": "A paid site-wide ad can't be changed to regions that cost more than the ones you paid for",
-    "adAlreadyPaid": "This site-wide ad has already been paid for",
-    "adCancelExpired": "A site-wide ad can't be canceled more than 3 days after it starts running",
-    "adCancelUsed": "A site-wide ad can't be canceled after its price has been used up",
-    "adCancelFailed": "Failed to refund. Please try again later",
-    "adCancelUnknown": "We couldn't confirm the refund. Please check the status in the list later"
+    "adAlreadyPaid": "This site-wide ad has already been paid for"
   },
   "gender": {
     "Male": "Male",
@@ -671,9 +667,7 @@
       "statusActive": "Running",
       "statusEnded": "Ended",
       "statusCanceled": "Canceled",
-      "cancel": "Stop the ad",
-      "cancelConfirm": "The ad will stop and {{price}} will be refunded. This is the amount paid minus the days already used or the amount used by plays and clicks, whichever is larger.",
-      "cancelNote": "Within 3 days after the ad starts running, you can stop it and get a refund. The refund is the amount paid minus the days already used or the amount used by plays and clicks, whichever is larger. No refunds after 3 days."
+      "refundNote": "No refunds after you buy it. If a problem on our side keeps it from running, we'll refund you."
     },
     "analytics": {
       "media": "Media",
@@ -1652,7 +1646,7 @@
         "p1": "Site-wide ads are paid ads shown across the Service. You can apply from the ads page in post management.",
         "p2": "The price depends on the selected regions, the number of weeks, whether the ad has a video, and the number of people using the Service. It is shown on the application page.",
         "p3": "You pay when you apply, and the ad starts running on the day you pay. An image-only ad runs until the end of its period. A video ad uses ¥2 of its price for each 5-second play and ¥20 for each click, and ends when the price is used up, even before the end of its period. If some remains after the period, the ad runs until it is used up.",
-        "p4": "Within 3 days after the ad starts running, you can stop it. We refund the amount paid minus the days already used or the amount used by plays and clicks, whichever is larger. No refund is given after 3 days.",
+        "p4": "No refund is given after you buy a site-wide ad. However, if it cannot run because of a defect, we will refund it after you contact us.",
         "p5": "The ad is shown to people in the selected regions. People who are not logged in and others see only ads that selected all regions. The number of impressions is not guaranteed.",
         "p6": "Ads shall follow the prohibited acts in Article 4. The operator may stop an ad that violates them without notice, and no refund is given in that case.",
         "p7": "The operator is not responsible for the content of the ad's link or for any dealings between the advertiser and people who see the ad."
@@ -1779,7 +1773,7 @@
       },
       "cancel": {
         "label": "Cancellation and refunds",
-        "content": "Paid plans and memberships can be canceled at any time and used until the end of the period you have paid for. No prorated refund is given. You can cancel a paid plan on the \"Change plan\" screen, and a membership on the user page of the channel. Even if a creator stops accepting members, current members can keep watching until the end of the period they have paid for. If you delete your account, your paid plan and memberships are canceled and you can no longer use the rest of the period. No prorated refund is given. When we suspend a poster for violating the Terms, we cancel the memberships of their channels and stop the next bill.\n\nDue to the nature of digital content, paid content and paid chats cannot be returned or refunded after purchase. However, if they cannot be used because of a defect, we will refund them after you contact us. When a poster is suspended, what you bought from them becomes unavailable 30 days after the suspension. Items that violate the Terms may become unavailable immediately. In these cases, we decide on a refund after you contact us.\n\nSite-wide ads can be stopped within 3 days after they start running, and we refund the amount paid minus the days already used or the amount used by plays and clicks, whichever is larger. No refund is given after 3 days or when the ad is stopped for violating the Terms."
+        "content": "Paid plans and memberships can be canceled at any time and used until the end of the period you have paid for. No prorated refund is given. You can cancel a paid plan on the \"Change plan\" screen, and a membership on the user page of the channel. Even if a creator stops accepting members, current members can keep watching until the end of the period they have paid for. If you delete your account, your paid plan and memberships are canceled and you can no longer use the rest of the period. No prorated refund is given. When we suspend a poster for violating the Terms, we cancel the memberships of their channels and stop the next bill.\n\nDue to the nature of digital content, paid content and paid chats cannot be returned or refunded after purchase. However, if they cannot be used because of a defect, we will refund them after you contact us. When a poster is suspended, what you bought from them becomes unavailable 30 days after the suspension. Items that violate the Terms may become unavailable immediately. In these cases, we decide on a refund after you contact us.\n\nNo refund is given for site-wide ads after you buy them. However, if an ad cannot run because of a defect, we will refund it after you contact us. No refund is given when the ad is stopped for violating the Terms."
       },
       "environment": {
         "label": "System requirements",

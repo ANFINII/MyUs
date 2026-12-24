@@ -58,7 +58,6 @@ def test_ban_cancels_own_contracts_and_channel_members(make_user: Callable[[str]
 
     assert cancel() == 2
     assert sorted(fake_payment.canceled_ids) == ["sub_join", "sub_m1", "sub_m2", "sub_plan"]
-    assert fake_payment.refunds == []
 
     assert cancel() == 0
     assert len(fake_payment.canceled_ids) == 4

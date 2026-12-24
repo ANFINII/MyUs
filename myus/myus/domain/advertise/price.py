@@ -8,7 +8,6 @@ from ..payment.data import MoneyData
 
 
 ACTIVE_USER_DAYS = 30
-AD_CANCEL_DAYS = 3
 AD_PLAY_PRICE = 2
 AD_CLICK_PRICE = 20
 AD_CLICK_LIMIT_RATE = 50
@@ -99,9 +98,3 @@ def ad_charge(ad: AdvertiseData, type: AdLogType) -> int:
     if type == AdLogType.CLICK and ad.format == AdFormat.VIDEO:
         rest = min(rest, max(ad.price.amount * AD_CLICK_LIMIT_RATE // 100 - ad.click_amount, 0))
     return min(ad_log_price(type), rest)
-
-
-def ad_refund(ad: AdvertiseData, used_days: int) -> MoneyData:
-    days = ad.weeks * 7
-    amount = ad.price.amount * max(days - used_days, 0) // days
-    return MoneyData(amount=min(amount, ad_rest(ad)), currency=ad.price.currency)
