@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react'
+import { useRef, useState, useSyncExternalStore } from 'react'
 import { AudioDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
@@ -29,17 +29,25 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   const router = useRouter()
   const { user } = useUser()
   const { current, audioRef, play, playAt, toggle } = useAudioPlayer()
+  const timeRef = useRef(-1)
   const [isLyricView, setIsLyricView] = useState<boolean>(false)
 
   const isCurrent = current?.ulid === other.ulid
 
   const subscribeTime = (onChange: () => void) => {
     const element = isCurrent ? audioRef.current : null
-    element?.addEventListener('timeupdate', onChange)
-    return () => element?.removeEventListener('timeupdate', onChange)
+
+    const handleTime = () => {
+      timeRef.current = element?.currentTime ?? -1
+      onChange()
+    }
+
+    timeRef.current = element?.currentTime ?? -1
+    element?.addEventListener('timeupdate', handleTime)
+    return () => element?.removeEventListener('timeupdate', handleTime)
   }
 
-  const currentTime = useSyncExternalStore(subscribeTime, () => (isCurrent ? (audioRef.current?.currentTime ?? 0) : -1))
+  const currentTime = useSyncExternalStore(subscribeTime, () => (isCurrent ? timeRef.current : -1))
 
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
   const media = { mediaPath: MediaPath.Audio, ...other }
