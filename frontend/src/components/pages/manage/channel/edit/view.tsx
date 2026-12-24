@@ -37,17 +37,17 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [values, setValues] = useState<ChannelIn>({ name: channel.name, description: channel.description })
-  const [isModal, setIsModal] = useState<boolean>(false)
+  const [isMembershipModal, setIsMembershipModal] = useState<boolean>(false)
 
   const price = membership.price
   const handleBack = () => router.push('/manage/channel')
-  const handleModal = () => setIsModal(!isModal)
+  const handleMembershipModal = () => setIsMembershipModal(!isMembershipModal)
 
   const member = {
     price: price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone'),
     action: price ? t('action.edit') : t('setting.mypage.membershipCreate'),
-    isActive: isModal,
-    onClick: handleModal,
+    isActive: isMembershipModal,
+    onClick: handleMembershipModal,
   }
 
   const handleForm = async () => {
@@ -77,7 +77,7 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
       <ChannelForm values={values} avatar={channel.avatar} error={error} membership={member} onChange={setValues}>
         <AdShareInput channelUlid={channel.ulid} shareChannel={shareChannel} seller={seller} />
       </ChannelForm>
-      <MembershipModal open={isModal} onClose={handleModal} channelUlid={channel.ulid} subscriberCount={channel.subscriberCount} plan={plan} />
+      <MembershipModal open={isMembershipModal} onClose={handleMembershipModal} channelUlid={channel.ulid} subscriberCount={channel.subscriberCount} plan={plan} />
     </Main>
   )
 }

@@ -34,7 +34,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading, handlePayment } = usePayment()
   const { handleToast } = useToast()
-  const [isModal, setIsModal] = useState<boolean>(false)
+  const [isCancelModal, setIsCancelModal] = useState<boolean>(false)
   const [isCancelLoading, setIsCancelLoading] = useState<boolean>(false)
   const [activeName, setActiveName] = useState<string>('')
 
@@ -46,7 +46,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
   const activePrice = isChanged ? priceMap.get(activeName) : undefined
 
   const handleBack = () => router.push('/setting/payment')
-  const handleModal = () => setIsModal(!isModal)
+  const handleCancelModal = () => setIsCancelModal(!isCancelModal)
   const handleCheckout = () => handlePayment((locale) => postPaymentSubscriptionCheckout({ plan: activeName, locale }))
 
   const handleSubmit = async () => {
@@ -70,7 +70,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
-    setIsModal(false)
+    setIsCancelModal(false)
     await queryClient.invalidateQueries({ queryKey: queryKeys.settingMypage })
     await queryClient.invalidateQueries({ queryKey: queryKeys.paymentSubscription })
     router.push('/setting/payment')
@@ -111,17 +111,17 @@ export default function PaymentChange(props: Props): React.JSX.Element {
 
         <div className={style.actions}>
           {!activePrice && <Button name={t('action.cancel')} color="white" onClick={handleBack} />}
-          {isPaid && <Button name={t('setting.payment.cancel')} color="red" onClick={handleModal} />}
+          {isPaid && <Button name={t('setting.payment.cancel')} color="red" onClick={handleCancelModal} />}
         </div>
       </div>
 
       <Modal
-        open={isModal}
-        onClose={handleModal}
+        open={isCancelModal}
+        onClose={handleCancelModal}
         title={t('setting.payment.cancelTitle')}
         actions={[
           { name: t('setting.payment.cancel'), color: 'red', loading: isCancelLoading, onClick: handleCancelSubmit },
-          { name: t('action.cancel'), color: 'white', disabled: isCancelLoading, onClick: handleModal },
+          { name: t('action.cancel'), color: 'white', disabled: isCancelLoading, onClick: handleCancelModal },
         ]}
       >
         <div className="fs_14">
