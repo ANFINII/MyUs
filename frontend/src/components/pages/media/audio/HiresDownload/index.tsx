@@ -36,7 +36,7 @@ export default function HiresDownload(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { loading, handleLoading, handlePayment } = usePayment()
   const { handleToast } = useToast()
-  const isReflecting = useReflect(router.query.paid === product.ulid && !isPurchased, queryKeys.mediaAudio(audioUlid))
+  const isReflecting = useReflect(router.query.paid === product.ulid && !isPurchased, queryKeys.mediaAudioAll)
   const [isModal, setIsModal] = useState<boolean>(router.query.paid === product.ulid)
 
   const isClosed = product.status === ProductStatus.Stopped
@@ -72,7 +72,7 @@ export default function HiresDownload(props: Props): React.JSX.Element {
         {isPurchased ? (
           <p className="fs_14">{hiresLabel(hires)}</p>
         ) : (
-          <PurchaseWall kind="download" title={hiresLabel(hires)} channel={channel} price={product.price} isClosed={isClosed} isReflecting={isReflecting} isCompact />
+          <PurchaseWall kind="hires" title={hiresLabel(hires)} channel={channel} price={product.price} isClosed={isClosed} isReflecting={isReflecting} isCompact />
         )}
       </Modal>
     </>

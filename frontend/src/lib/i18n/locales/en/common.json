@@ -1150,6 +1150,10 @@
       "note": "You can download it after you buy it. It may take a moment to update.",
       "notice": "You pay once, when you buy. No returns or refunds after purchase. If a problem on our side keeps you from downloading it, we'll refund you."
     },
+    "hires": {
+      "note": "You can listen in hi-res and download it after you buy it. It may take a moment to update.",
+      "notice": "You pay once, when you buy. No returns or refunds after purchase. If a problem on our side keeps you from both listening to and downloading it, we'll refund you."
+    },
     "chat": {
       "note": "You can join as soon as you buy it. It may take a moment to update.",
       "notice": "You pay once, when you buy. It doesn't renew automatically. No returns or refunds after purchase. If a problem on our side keeps you from joining, we'll refund you."
@@ -1220,6 +1224,9 @@
     "shuffle": "Shuffle",
     "playlistAllPlay": "All playlists",
     "playlistAllSub": "{{playlists}} playlists, {{count}} songs",
+    "filterAll": "All",
+    "hires": "Hi-Res",
+    "standard": "Standard",
     "speed": "Speed",
     "repeat": {
       "off": "Repeat off",
@@ -2133,7 +2140,7 @@
           },
           "hires": {
             "what": "Hi-Res audio",
-            "can": "Download a 24bit FLAC",
+            "can": "Play and download a 24bit FLAC",
             "price": "¥300–5,000"
           },
           "comic": {

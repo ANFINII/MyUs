@@ -16,7 +16,7 @@ from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.encoder import start_encoder
-from myus.utils.functions.file import create_download_url, private_storage, delete_stored_files, public_storage, delete_thumbnails, create_thumbnail_url
+from myus.utils.functions.file import create_download_url, create_stream_url, private_storage, delete_stored_files, public_storage, delete_thumbnails, create_thumbnail_url
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -30,7 +30,7 @@ from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
 from ....notification.convert import create_publish_notification_data
 from ....payment.membership.convert import get_channel_member_data, check_limited_data
-from ....product.convert import convert_sale_product, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data
+from ....product.convert import convert_sale_product, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_purchased_object_ids_data
 
 
 @Result.shield_exception()
@@ -236,7 +236,28 @@ def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) 
 
 
 @Result.shield_exception()
-def get_hires_url(user_id: int, ulid: str) -> Result[str, AccessError]:
+def get_hires_ulids(user_id: int) -> Result[list[str], FatalError]:
+    repo = injector.get(AudioInterface)
+    ids_ret = repo.get_ids(FilterOption(owner_id=user_id), SortOption(), PageOption(limit=0))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    purchased_ids_ret = get_purchased_object_ids_data(ProductType.HIRES, user_id)
+    if purchased_ids_ret.is_err:
+        return Result.err(purchased_ids_ret.err_value)
+
+    own_ids = ids_ret.ok_value
+    purchased_ids = purchased_ids_ret.ok_value
+    objs_ret = repo.bulk_get(list(dict.fromkeys([*own_ids, *purchased_ids])))
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok([o.ulid for o in objs if o.hires is not None])
+
+
+@Result.shield_exception()
+def get_hires_url(user_id: int, ulid: str, is_stream: bool) -> Result[str, AccessError]:
     repo = injector.get(AudioInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
@@ -278,7 +299,8 @@ def get_hires_url(user_id: int, ulid: str) -> Result[str, AccessError]:
             log.warning("not purchased", ulid=ulid, user_id=user_id)
             return Result.err(ForbiddenError("error.hiresNotPurchased"))
 
-    return Result.ok(create_download_url(private_storage(), hires.file))
+    create_hires_url = create_stream_url if is_stream else create_download_url
+    return Result.ok(create_hires_url(private_storage(), hires.file))
 
 
 @Result.shield_exception()

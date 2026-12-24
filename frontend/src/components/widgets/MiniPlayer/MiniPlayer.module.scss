@@ -25,6 +25,18 @@
     min-width: 0;
   }
 
+  .sub {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    height: 18px;
+  }
+
+  .hires {
+    margin: -4px 0;
+  }
+
   .channel {
     font-size: 12px;
     text-overflow: ellipsis;

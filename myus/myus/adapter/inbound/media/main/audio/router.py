@@ -1,13 +1,13 @@
 from typing import assert_never
 from ninja import File, Form, Query, Router, UploadedFile
 from django.http import HttpRequest
-from myus.usecase.media.main.audio.core import get_audios_me, get_audio_me, update_audio, delete_audios, create_audio, get_audios, get_audio_detail, get_hires_url
+from myus.usecase.media.main.audio.core import get_audios_me, get_audio_me, update_audio, delete_audios, create_audio, get_audios, get_audio_detail, get_hires_ulids, get_hires_url
 from myus.usecase.media.main.audio.dto import AudioCreateDTO, AudioUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from .convert import convert_audios, convert_hires
-from .schema import AudioCreateIn, HiresUrlOut, AudioListOut, AudioDetailOut, AudioDetailsOut, AudioUpdateIn, AudioOut
+from .schema import AudioCreateIn, HiresListOut, HiresUrlOut, AudioListOut, AudioDetailOut, AudioDetailsOut, AudioUpdateIn, AudioOut
 from ..schema import MediaCreateOut, MediaSeriesOut
 from ...interaction.comment.convert import convert_comments
 from ...metadata.hashtag.convert import convert_hashtags
@@ -120,6 +120,26 @@ class AudioAPI:
         objs, total = objs_ret.ok_value
         data = AudioListOut(total=total, items=convert_audios(objs))
         return 200, data
+
+    @staticmethod
+    @router.get("/hires", response={200: HiresListOut, 400: ErrorOut, 500: ErrorOut})
+    def list_hires(request: HttpRequest):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ulids_ret = get_hires_ulids(user_id)
+        if ulids_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        ulids = ulids_ret.ok_value
+        return 200, HiresListOut(ulids=ulids)
 
     @staticmethod
     @router.get("/{ulid}", response={200: AudioDetailsOut, 400: ErrorOut, 500: ErrorOut})
@@ -257,7 +277,36 @@ class AudioAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        url_ret = get_hires_url(user_id, ulid)
+        url_ret = get_hires_url(user_id, ulid, is_stream=False)
+        if url_ret.is_err:
+            message = url_ret.err_value.message
+            match url_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(url_ret.err_value)
+
+        url = url_ret.ok_value
+        return 200, HiresUrlOut(url=url)
+
+    @staticmethod
+    @router.get("/{ulid}/hires/stream", response={200: HiresUrlOut, 400: ErrorOut, 500: ErrorOut})
+    def get_hires_stream(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        url_ret = get_hires_url(user_id, ulid, is_stream=True)
         if url_ret.is_err:
             message = url_ret.err_value.message
             match url_ret.err_value:

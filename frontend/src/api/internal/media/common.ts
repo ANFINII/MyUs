@@ -1,16 +1,24 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { HiresUrlOut, PictureUrlOut, VideoOut } from 'api/schema/media'
+import { HiresListOut, HiresUrlOut, PictureUrlOut, VideoOut } from 'api/schema/media'
 import { WatchHistoryDeleteIn, WatchHistoryIn, WatchHistoryListOut } from 'api/schema/media/collection/watchHistory'
 import { WatchLaterIn, WatchLaterOut } from 'api/schema/media/collection/watchLater'
 import { MediaLinkOut, MediaViewOut } from 'api/schema/media/common'
 import { MediaViewIn } from 'api/schema/media/common'
-import { apiHires, apiPictureUrl, apiMediaLink, apiMediaView, apiWatchLater, apiWatchHistory } from 'api/uri'
+import { apiHiresList, apiHires, apiHiresStream, apiPictureUrl, apiMediaLink, apiMediaView, apiWatchLater, apiWatchHistory } from 'api/uri'
 import { MediaType } from 'utils/constants/enum'
 import { camelSnake } from 'utils/functions/convert'
 
+export const getHiresList = async (): Promise<ApiOut<HiresListOut>> => {
+  return await apiOut(apiClient('json').get(apiHiresList))
+}
+
 export const getHires = async (ulid: string): Promise<ApiOut<HiresUrlOut>> => {
   return await apiOut(apiClient('json').get(apiHires(ulid)))
+}
+
+export const getHiresStream = async (ulid: string): Promise<ApiOut<HiresUrlOut>> => {
+  return await apiOut(apiClient('json').get(apiHiresStream(ulid)))
 }
 
 export const getPictureUrl = async (ulid: string): Promise<ApiOut<PictureUrlOut>> => {

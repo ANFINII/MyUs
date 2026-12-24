@@ -1,5 +1,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useQuery } from '@tanstack/react-query'
+import { hiresStreamQuery } from 'lib/query/options'
 import { RepeatMode } from 'types/internal/media/common'
 import { MediaType, PlayerColor } from 'utils/constants/enum'
 import { audioBarColorMap, playerColorMap } from 'utils/constants/map'
@@ -14,6 +16,7 @@ import IconSkip from 'components/parts/Icon/Skip'
 import style from './AudioPlayer.module.scss'
 
 const PLAY_EVENT = 'audioplayer:play'
+const HIRES_RETRY_INTERVAL_MS = 60000
 
 interface Props {
   src: string
@@ -22,6 +25,7 @@ interface Props {
   playbackRate?: number
   autoPlay?: boolean
   isVolumeInline?: boolean
+  isHires?: boolean
   repeat?: RepeatMode
   audioRef?: React.RefObject<HTMLAudioElement | null>
   isMain?: boolean
@@ -32,7 +36,7 @@ interface Props {
 }
 
 export default function AudioPlayer(props: Props): React.JSX.Element {
-  const { src, ulid = '', gain = 0, playbackRate = 1, autoPlay = false, isVolumeInline = false, repeat = 'off', audioRef: sharedAudioRef, isMain = false, className, onEnded, onRepeat, onTimeUpdate } = props
+  const { src, ulid = '', gain = 0, playbackRate = 1, autoPlay = false, isVolumeInline = false, isHires = false, repeat = 'off', audioRef: sharedAudioRef, isMain = false, className, onEnded, onRepeat, onTimeUpdate } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -42,6 +46,11 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
   const barRef = useRef<HTMLDivElement>(null)
   const volumeTrackRef = useRef<HTMLDivElement>(null)
   const wasPlayingRef = useRef(false)
+  const resumeTimeRef = useRef(0)
+  const isResumeRef = useRef(false)
+  const retriedAtRef = useRef(0)
+  const [isLoadedOnce, setIsLoadedOnce] = useState<boolean>(false)
+  const [isHiresFailed, setIsHiresFailed] = useState<boolean>(false)
   const [isPlaying, setIsPlaying] = useState<boolean>(false)
   const [isMuted, setIsMuted] = useState<boolean>(false)
   const [isVolumeOpen, setIsVolumeOpen] = useState<boolean>(false)
@@ -49,6 +58,10 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
   const [duration, setDuration] = useState<number>(0)
   const [loaded, setLoaded] = useState<number>(0)
   const [volume, setVolume] = useState<number>(getVolume())
+  const { data: stream, isError, refetch } = useQuery({ ...hiresStreamQuery(ulid), enabled: isHires })
+
+  const isStream = isHires && !isHiresFailed && !isError
+  const source = isStream ? stream?.url : src
 
   const seekToPosition = (clientX: number) => {
     const audio = audioRef.current
@@ -139,7 +152,8 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
 
   const handleTimeUpdate = () => {
     const audio = audioRef.current
-    if (!audio) return
+    if (!audio || audio.readyState === 0) return
+    resumeTimeRef.current = audio.currentTime
     setCurrentTime(audio.currentTime)
     onTimeUpdate?.(audio.currentTime)
     handleWatchTimeUpdate(audio.currentTime, audio.duration)
@@ -149,7 +163,15 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
     const audio = audioRef.current
     if (!audio) return
     audio.volume = gainVolume(volume, gain)
+    audio.playbackRate = playbackRate
     setDuration(audio.duration)
+    if (isLoadedOnce) {
+      audio.currentTime = resumeTimeRef.current
+      if (isResumeRef.current) audio.play()?.catch(() => {})
+      return
+    }
+    setIsLoadedOnce(true)
+    if (autoPlay) audio.play()?.catch(() => {})
     const startTime = parseStartTime(String(router.query.t ?? ''))
     if (isMain && startTime > 0 && startTime < audio.duration) audio.currentTime = startTime
   }
@@ -161,12 +183,14 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
   }
 
   const handlePlay = () => {
+    isResumeRef.current = true
     setIsPlaying(true)
     handleWatchPlay()
     window.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: audioRef.current }))
   }
 
   const handlePause = () => {
+    if (audioRef.current?.readyState !== 0) isResumeRef.current = false
     setIsPlaying(false)
     handleWatchPause()
   }
@@ -176,7 +200,16 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
     if (sharedAudioRef) sharedAudioRef.current = audio
   }
 
+  const handleError = () => {
+    if (!isStream) return
+    const now = Date.now()
+    if (now - retriedAtRef.current < HIRES_RETRY_INTERVAL_MS) return setIsHiresFailed(true)
+    retriedAtRef.current = now
+    refetch()
+  }
+
   const handleEnded = () => {
+    isResumeRef.current = false
     setIsPlaying(false)
     handleWatchPause()
     onEnded?.()
@@ -240,15 +273,16 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
       <audio
         ref={handleAudioRef}
         data-player={isMain ? '' : undefined}
-        src={src}
-        preload="auto"
-        autoPlay={autoPlay}
+        src={source}
+        preload={isStream ? 'metadata' : 'auto'}
+        autoPlay={autoPlay && !isLoadedOnce}
         loop={repeat === 'one'}
         onTimeUpdate={handleTimeUpdate}
         onLoadedMetadata={handleLoadedMetadata}
         onProgress={handleProgress}
         onPlay={handlePlay}
         onPause={handlePause}
+        onError={handleError}
         onEnded={handleEnded}
       />
     </div>

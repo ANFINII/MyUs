@@ -78,6 +78,11 @@
   }
 }
 
+.filter {
+  display: flex;
+  margin-bottom: 8px;
+}
+
 .row {
   display: flex;
   align-items: center;
@@ -178,8 +183,20 @@
     overflow: hidden;
   }
 
+  .title_row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+  }
+
   .item_title {
     font-size: 14px;
+  }
+
+  .hires {
+    flex-shrink: 0;
+    color: rgb(100, 100, 100);
   }
 
   .item_channel {

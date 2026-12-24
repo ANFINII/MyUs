@@ -16,6 +16,7 @@ import IconChevron from 'components/parts/Icon/Chevron'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconShuffle from 'components/parts/Icon/Shuffle'
 import AudioPlayer from 'components/widgets/AudioPlayer'
+import HiresToggle from 'components/widgets/HiresToggle'
 import MiniPlayerButton from './Button'
 import MiniPlayerPlaylist from './Playlist'
 import MiniPlayerTitle from './Title'
@@ -25,7 +26,7 @@ export default function MiniPlayer(): React.JSX.Element {
   const { t } = useTranslation()
   const { user } = useUser()
   const { handleToast } = useToast()
-  const { current, playlistUlid, audioRef, isShuffle, repeat, play, next, prev, toggleShuffle, toggleRepeat, close } = useAudioPlayer()
+  const { current, playlistUlid, audioRef, isShuffle, isHires, isHiresOnly, repeat, isPlayableHires, play, next, prev, toggleShuffle, toggleRepeat, close } = useAudioPlayer()
   const miniPlayerRef = useRef<HTMLDivElement>(null)
   const [isPlaylist, setIsPlaylist] = useState<boolean>(false)
   const [playlists, setPlaylists] = useState<PlaylistOut[]>([])
@@ -43,7 +44,7 @@ export default function MiniPlayer(): React.JSX.Element {
     const ret = await getPlaylist(ulid)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Get), true)
     if (ret.value.audios.length === 0) return handleToast(t('playlist.emptyAudio'), true)
-    play(ret.value.audios, 0, ulid)
+    play(ret.value.audios, 0, ulid, isHiresOnly)
   }
 
   const handleAllPlay = async () => {
@@ -54,7 +55,7 @@ export default function MiniPlayer(): React.JSX.Element {
       ret.value.audios.forEach((audio) => audios.set(audio.ulid, audio))
     }
     if (audios.size === 0) return handleToast(t('playlist.emptyAudio'), true)
-    play([...audios.values()], 0, ALL_PLAYLIST)
+    play([...audios.values()], 0, ALL_PLAYLIST, isHiresOnly)
   }
 
   const handleClose = () => {
@@ -66,12 +67,17 @@ export default function MiniPlayer(): React.JSX.Element {
 
   if (current === undefined) return <></>
 
+  const isPlayable = isPlayableHires(current)
+
   return (
     <div ref={miniPlayerRef} className={style.mini_player}>
       <ExImage src={current.thumbnail || current.channel.avatar} width="40" height="40" className={style.thumbnail} />
       <div className={style.info}>
         <MiniPlayerTitle key={current.ulid} href={`/media/audio/${current.ulid}`} title={current.title} />
-        <span className={style.channel}>{current.channel.name}</span>
+        <div className={style.sub}>
+          {isPlayable && <HiresToggle size="16" className={style.hires} />}
+          <span className={style.channel}>{current.channel.name}</span>
+        </div>
       </div>
       <div className={style.playlist}>
         <MiniPlayerButton title={t('player.playlist')} isOpen={isPlaylist} isActive={!!playlistUlid} onClick={handlePlaylist}>
@@ -85,7 +91,7 @@ export default function MiniPlayer(): React.JSX.Element {
       <MiniPlayerButton className={style.prev} onClick={prev}>
         <IconChevron size="16" type="left" />
       </MiniPlayerButton>
-      <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} autoPlay isVolumeInline repeat={repeat} audioRef={audioRef} className={style.player} onEnded={next} onRepeat={toggleRepeat} />
+      <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} autoPlay isVolumeInline isHires={isPlayable && isHires} repeat={repeat} audioRef={audioRef} className={style.player} onEnded={next} onRepeat={toggleRepeat} />
       <MiniPlayerButton className={style.next} onClick={next}>
         <IconChevron size="16" type="right" />
       </MiniPlayerButton>

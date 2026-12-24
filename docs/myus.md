@@ -254,6 +254,10 @@
 - 作成・編集画面は `widgets/SaleInput` の中に FLAC の入力 `pages/manage/audio/HiresFile` を置き、`POST /media/audio`・`PUT /media/audio/{ulid}` に `price` と `hires`（編集は `sale_status` も）を送る。作成は `price` が 1 以上のとき `hires` が必須。編集で `sale_status` を `Free` にすると、ハイレゾ音源の行と `Product` を消す。購入した人がいるときは `error.saleStopPurchased`
 - FE は FLAC の先頭の STREAMINFO を読んで、24bit・48kHz〜192kHz かと値段の範囲を確かめてから送る。`utils/functions/media/audio.ts` の `flacHires`・`hiresError`。送信のタイムアウトは30分 `LARGE_UPLOAD_TIMEOUT_MS`。プランが足りないときや口座が無いときは切り替えを押せなくし、案内 `widgets/PlanHint` を出す
 - 詳細画面：投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。ブログの有料部分と同じ部品
+- 再生 `GET /media/audio/{ulid}/hires/stream`・`get_hires_url`：確かめることはダウンロードと同じで、1時間 `HIRES_STREAM_EXPIRE` だけ使える再生用の URL を返す。FLAC は変換せずに流す
+- 一覧 `GET /media/audio/hires`・`get_hires_ulids`：自分の楽曲と購入した楽曲のうち、ハイレゾ音源があるものの ulid を返す。ミニプレイヤーとプレイリストはこれで聴ける楽曲を決める
+- 投稿者と購入した人は、詳細・ミニプレイヤーではじめからハイレゾで再生する。`widgets/HiresToggle` で標準に切り替え、選んだ音質はブラウザに覚える。切り替えは同じ位置から続ける。URL が使えなくなったら取り直し、続けて失敗したら標準で再生する
+- プレイリストのページとミニプレイヤーのパネルは、「すべて」と「ハイレゾ」で絞り込む。絞り込むと、流れる楽曲もハイレゾで聴けるものだけになる
 - 本番は S3 の署名付き URL。開発は `config/storages.py` の `SignedFileSystemStorage` が署名付きの URL `/private/{token}` を作り、DEBUG のときだけの `serve_private` が署名と期限を確かめて渡す
 
 #### Blog（ブログ）

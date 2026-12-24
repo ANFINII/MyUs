@@ -40,6 +40,12 @@
       align-items: center;
       gap: 12px;
     }
+
+    .now {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
   }
 
   .body {
@@ -113,5 +119,9 @@
   .panel {
     bottom: 159px;
     left: 0;
+
+    .header .narrow_hidden {
+      display: none;
+    }
   }
 }

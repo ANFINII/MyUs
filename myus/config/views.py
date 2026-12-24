@@ -25,6 +25,12 @@ def serve_media(request: HttpRequest, path: str) -> HttpResponseBase:
     if not file_path.exists():
         return HttpResponse(status=404)
 
+    return range_response(request, file_path)
+
+
+def range_response(request: HttpRequest, file_path: Path) -> HttpResponseBase:
+    """Range に対応してファイルを返す"""
+
     file_size = file_path.stat().st_size
     content_type = mimetypes.guess_type(str(file_path))[0] or "application/octet-stream"
 
@@ -67,6 +73,9 @@ def serve_private(request: HttpRequest, token: str) -> HttpResponseBase:
     storage = storages["private"]
     if not storage.exists(name):
         return HttpResponse(status=404)
+
+    if "HTTP_RANGE" in request.META:
+        return range_response(request, Path(storage.path(name)))
 
     return FileResponse(storage.open(name, "rb"), as_attachment=True, filename=Path(name).name)
 

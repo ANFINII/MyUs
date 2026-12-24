@@ -7101,6 +7101,48 @@
         ]
       }
     },
+    "/api/media/audio/hires": {
+      "get": {
+        "operationId": "myus_adapter_inbound_media_main_audio_router_list_hires",
+        "summary": "List Hires",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HiresListOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Audio"
+        ]
+      }
+    },
     "/api/media/audio/{ulid}": {
       "get": {
         "operationId": "myus_adapter_inbound_media_main_audio_router_get",
@@ -7320,6 +7362,58 @@
       "get": {
         "operationId": "myus_adapter_inbound_media_main_audio_router_get_hires",
         "summary": "Get Hires",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HiresUrlOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Audio"
+        ]
+      }
+    },
+    "/api/media/audio/{ulid}/hires/stream": {
+      "get": {
+        "operationId": "myus_adapter_inbound_media_main_audio_router_get_hires_stream",
+        "summary": "Get Hires Stream",
         "parameters": [
           {
             "in": "path",
@@ -18084,6 +18178,22 @@
           "items"
         ],
         "title": "AudioListOut",
+        "type": "object"
+      },
+      "HiresListOut": {
+        "properties": {
+          "ulids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Ulids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ulids"
+        ],
+        "title": "HiresListOut",
         "type": "object"
       },
       "AudioDetailOut": {
