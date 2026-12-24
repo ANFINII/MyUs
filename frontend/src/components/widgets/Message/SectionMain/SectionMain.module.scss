@@ -33,3 +33,20 @@
     }
   }
 }
+
+@media screen and (max-width: 760px) {
+  .chat_section_main {
+    > div:last-of-type {
+      margin-bottom: calc(8px + var(--chat-bottom, 0px));
+    }
+
+    .chat_footer {
+      transform: translateY(calc(0px - var(--chat-bottom, 0px)));
+      transition: transform 0.2s;
+    }
+  }
+
+  :global([data-hide-sidebar]) .chat_footer {
+    transform: none;
+  }
+}
