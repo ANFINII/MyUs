@@ -5,12 +5,12 @@ from django.conf import settings
 from stripe.params import SubscriptionModifyParams, SubscriptionModifyParamsTransferData
 from myus.domain.payment.data import MoneyData
 from myus.domain.payment.event.data import PaymentEventContent, ProviderSubscriptionData, RefundContentData
-from myus.domain.payment.provider.data import PriceCreateData, PriceCreatedData, PriceCreateFailedData, PriceCreateResult, CancelFailedData, CancelResult, CancelSuccessData, CheckoutCreatedData, CheckoutData, CheckoutFailedData, CheckoutResult, CheckoutSessionData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PaymentMethodSessionResult, PlanChangeFailedData, PlanChangeResult, PlanChangeSuccessData, RevokeFailedData, RevokeResult, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardData, SellerOnboardFailedData, SellerOnboardResult, SellerStatusFailedData, SellerStatusResult, SellerStatusSuccessData, WebhookVerifiedData, WebhookVerifyFailedData, WebhookVerifyResult
+from myus.domain.payment.provider.data import PriceCreateData, PriceCreatedData, PriceCreateFailedData, PriceCreateResult, CancelFailedData, CancelResult, CancelSuccessData, CheckoutCreatedData, CheckoutData, CheckoutFailedData, CheckoutResult, CheckoutSessionData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PaymentMethodSessionResult, PlanChangeFailedData, PlanChangeResult, PlanChangeSuccessData, RevokeFailedData, RevokeResult, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardData, SellerOnboardFailedData, SellerOnboardResult, SellerStatusFailedData, SellerStatusResult, SellerStatusSuccessData, TransferData, TransferFailedData, TransferResult, TransferSuccessData, WebhookVerifiedData, WebhookVerifyFailedData, WebhookVerifyResult
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Locale
-from myus.utils.enum.payment import PriceCreateError, CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PlanChangeError, RevokeError, SellerOnboardError, SellerStatusError, WebhookEventType, WebhookVerifyError
+from myus.utils.enum.payment import PriceCreateError, CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PlanChangeError, RevokeError, SellerOnboardError, SellerStatusError, TransferError, WebhookEventType, WebhookVerifyError
 from ._convert import stripe_interval, stripe_product_id, convert_stripe_ad, convert_stripe_balance, convert_stripe_event, convert_stripe_failed, convert_stripe_paid, convert_stripe_params, convert_stripe_payout, convert_stripe_purchase, convert_stripe_subscription, stripe_id, stripe_locale, stripe_period_end, transfer_percent
 from ._type import stripe_event_type
 
@@ -246,6 +246,32 @@ class StripeProvider(PaymentInterface):
 
         return Result.ok(SellerStatusSuccessData(is_enabled=account.charges_enabled is True))
 
+    @Result.shield_exception()
+    def create_transfer(self, input: TransferData) -> Result[TransferResult, FatalError]:
+        stripe.api_key = settings.STRIPE_SECRET_KEY
+        try:
+            transfers = stripe.Transfer.list(transfer_group=input.group, limit=1)
+            if len(transfers.data) > 0:
+                transfer = transfers.data[0]
+                log.info("already transferred", external_id=transfer.id, group=input.group)
+            else:
+                transfer = stripe.Transfer.create(
+                    amount=input.amount,
+                    currency=input.currency.value.lower(),
+                    destination=input.seller_external_id,
+                    transfer_group=input.group,
+                    idempotency_key=input.idempotency_key,
+                )
+            balance = stripe.BalanceTransaction.retrieve(stripe_id(transfer.balance_transaction))
+        except stripe.APIConnectionError as e:
+            log.error("network error", exc=e)
+            return Result.ok(TransferFailedData(error=TransferError.NETWORK_ERROR, message=str(e)))
+        except stripe.StripeError as e:
+            log.error("api error", exc=e)
+            return Result.ok(TransferFailedData(error=TransferError.PROVIDER_REJECTED, message=str(e)))
+
+        return Result.ok(TransferSuccessData(external_id=transfer.id, balance=convert_stripe_balance(balance)))
+
 
 def stripe_event_content(event_type: WebhookEventType, obj: dict[str, Any]) -> tuple[str, PaymentEventContent] | None:
     match event_type:
@@ -314,6 +340,8 @@ def stripe_event_content(event_type: WebhookEventType, obj: dict[str, Any]) -> t
             if not isinstance(transfer, stripe.Transfer) or not isinstance(transfer.balance_transaction, stripe.BalanceTransaction):
                 raise ValueError(f"transfer missing payment_intent={payment_intent.id}")
             return payment_intent.id, convert_stripe_purchase(session, payment_intent, charge, charge.balance_transaction, transfer.balance_transaction)
+        case WebhookEventType.AD_SHARE_PAID:
+            return None
         case _:
             assert_never(event_type)
 

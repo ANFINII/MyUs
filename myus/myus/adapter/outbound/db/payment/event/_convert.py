@@ -1,7 +1,7 @@
 from typing import assert_never
 from pydantic import TypeAdapter
 from myus.db.models.payment import PaymentEvent
-from myus.domain.payment.event.data import AdvertisePaidContentData, PaymentEventContent, PaymentEventData, PaymentFailedContentData, PaymentPaidContentData, PayoutContentData, ProviderSubscriptionData, PurchasePaidContentData, RefundContentData
+from myus.domain.payment.event.data import AdSharePaidContentData, AdvertisePaidContentData, PaymentEventContent, PaymentEventData, PaymentFailedContentData, PaymentPaidContentData, PayoutContentData, ProviderSubscriptionData, PurchasePaidContentData, RefundContentData
 from myus.utils.enum.payment import PaymentProvider, WebhookEventType
 
 
@@ -36,6 +36,8 @@ def convert_content(event_type: WebhookEventType, content: str) -> PaymentEventC
             return TypeAdapter(PayoutContentData).validate_json(content)
         case WebhookEventType.PURCHASE_SUCCEEDED:
             return TypeAdapter(PurchasePaidContentData | AdvertisePaidContentData).validate_json(content)
+        case WebhookEventType.AD_SHARE_PAID:
+            return TypeAdapter(AdSharePaidContentData).validate_json(content)
         case _:
             assert_never(event_type)
 

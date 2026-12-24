@@ -82,6 +82,13 @@ class AdvertisePaidContentData:
 
 
 @dataclass(frozen=True, slots=True)
+class AdSharePaidContentData:
+    user_ulid: str
+    month: str
+    balance: BalanceData
+
+
+@dataclass(frozen=True, slots=True)
 class RefundContentData:
     balances: list[BalanceData]
     transfer_balances: list[BalanceData] = field(default_factory=list)
@@ -96,4 +103,4 @@ class PayoutContentData:
     balance_external_ids: list[str]
 
 
-type PaymentEventContent = ProviderSubscriptionData | PaymentPaidContentData | PaymentFailedContentData | RefundContentData | PayoutContentData | PurchasePaidContentData | AdvertisePaidContentData
+type PaymentEventContent = ProviderSubscriptionData | PaymentPaidContentData | PaymentFailedContentData | RefundContentData | PayoutContentData | PurchasePaidContentData | AdvertisePaidContentData | AdSharePaidContentData

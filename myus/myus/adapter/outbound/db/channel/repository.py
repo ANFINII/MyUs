@@ -22,6 +22,8 @@ class ChannelRepository(ChannelInterface):
             q_list.append(Q(ulid=filter.ulid))
         if filter.owner_id:
             q_list.append(Q(owner_id=filter.owner_id))
+        if filter.subscriber_min:
+            q_list.append(Q(subscriber_count__gte=filter.subscriber_min))
         if filter.is_default is not None:
             q_list.append(Q(is_default=filter.is_default))
         if filter.is_archived is not None:

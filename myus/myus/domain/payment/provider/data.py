@@ -1,9 +1,9 @@
 from dataclasses import dataclass
 from datetime import datetime
 from myus.utils.enum.i18n import Country, Currency, Locale
-from myus.utils.enum.payment import CancelError, CheckoutError, PriceCreateError, PaymentMethodSessionError, PaymentProvider, PaymentType, PriceInterval, PlanChangeError, RevokeError, SellerOnboardError, SellerStatusError, WebhookVerifyError
+from myus.utils.enum.payment import CancelError, CheckoutError, PriceCreateError, PaymentMethodSessionError, PaymentProvider, PaymentType, PriceInterval, PlanChangeError, RevokeError, SellerOnboardError, SellerStatusError, TransferError, WebhookVerifyError
 from ..data import MoneyData
-from ..event.data import PaymentEventData, ProviderSubscriptionData
+from ..event.data import BalanceData, PaymentEventData, ProviderSubscriptionData
 
 
 @dataclass(frozen=True, slots=True)
@@ -191,3 +191,27 @@ class SellerStatusFailedData:
 
 
 type SellerStatusResult = SellerStatusSuccessData | SellerStatusFailedData
+
+
+@dataclass(frozen=True, slots=True)
+class TransferData:
+    seller_external_id: str
+    amount: int
+    currency: Currency
+    group: str
+    idempotency_key: str
+
+
+@dataclass(frozen=True, slots=True)
+class TransferSuccessData:
+    external_id: str
+    balance: BalanceData
+
+
+@dataclass(frozen=True, slots=True)
+class TransferFailedData:
+    error: TransferError
+    message: str
+
+
+type TransferResult = TransferSuccessData | TransferFailedData

@@ -1652,26 +1652,35 @@
         "p7": "The operator is not responsible for the content of the ad's link or for any dealings between the advertiser and people who see the ad."
       },
       "article11": {
-        "title": "Article 11. AI Integration",
+        "title": "Article 11. Ad Revenue Sharing",
+        "p1": "The operator shares part of the revenue from site-wide ads with channels that meet the conditions: at least 100 subscribers and at least 5,000 views in the last 90 days. Sharing starts once the conditions are met, without an application. It continues even if the numbers fall below these after it starts.",
+        "p2": "The share is 70% of the site-wide ad price used on the channel's works. This is ¥1.4 for each 5-second play of a video ad and ¥14 for each click. Plays and clicks that did not use the ad's price, and any price left unused, are not shared. Nothing is shared for the time before sharing starts.",
+        "p3": "The share is totaled each month, rounded down to the nearest yen, and sent on or after the 10th of the following month to the account registered to receive earnings. If the total is less than ¥1,000, or no account is registered, it is carried over to the next month.",
+        "p4": "Increasing plays or clicks yourself, through people you know, or with programs is prohibited. If this is found, the operator may cancel that part of the share and stop sharing.",
+        "p5": "Nothing is sent to a person whose use has been suspended, including amounts not yet sent. A person who has withdrawn is paid in accordance with this Article.",
+        "p6": "The share includes consumption tax. The operator does not withhold income tax except where required by law. Tax filing and other tax procedures are the responsibility of the person who receives the share. You can receive the share without a qualified invoice registration number, and the amount does not change."
+      },
+      "article12": {
+        "title": "Article 12. AI Integration",
         "p1": "If you register your own AI API key in custom settings, you can write chat messages based on answers from the AI. In the blog editor, you can proofread the text, tidy the format, and rewrite selected text. Availability depends on your plan.",
         "p2": "When you ask the AI, your question, the chat's title and description, and the latest 50 messages with their posters' names are sent to the AI provider you registered. When you paste a message URL into your question, the text of that message is sent as well. When you have the AI analyze your analytics, the numbers for that period and the titles of your most viewed and newly posted works are sent to the AI provider you registered. When you use the AI in the blog editor, the whole text you are editing is sent for proofreading and formatting, and the selected text is sent for rewriting, together with your instruction, to the AI provider you registered. The same applies to the paid-text editor.",
         "p3": "Paying the AI provider and following its terms are the responsibility of the person who registered the API key.",
         "p4": "The operator does not guarantee that AI answers are correct. Check the content before posting.",
         "p5": "API keys are stored encrypted and are deleted when you stop the AI integration."
       },
-      "article12": {
-        "title": "Article 12. Withdrawal",
+      "article13": {
+        "title": "Article 13. Withdrawal",
         "p1": "You can withdraw from Withdraw in the menu. After you withdraw, your account can no longer be used, and this cannot be undone.",
         "p2": "Your paid plan and memberships you have joined are canceled, and future billing stops. You can no longer use the remaining period, and no prorated refund is given.",
         "p3": "Content you posted and your user page stay public after you withdraw. If you want to remove them, delete them before you withdraw."
       },
-      "article13": {
-        "title": "Article 13. Disclaimer",
+      "article14": {
+        "title": "Article 14. Disclaimer",
         "p1": "The operator is not responsible for the content of posts.",
         "p2": "The Service may be stopped without notice for maintenance, failures, and other reasons."
       },
-      "article14": {
-        "title": "Article 14. Changes and Governing Law",
+      "article15": {
+        "title": "Article 15. Changes and Governing Law",
         "p1": "The operator may change these Terms. Changed Terms take effect when they are posted on this page.",
         "p2": "These Terms shall be governed by and construed in accordance with the laws of Japan. The district court having jurisdiction over the operator's address shall have exclusive agreed jurisdiction as the court of first instance for any dispute concerning the Service."
       }

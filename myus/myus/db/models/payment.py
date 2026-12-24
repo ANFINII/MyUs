@@ -199,7 +199,7 @@ class PaymentPayout(models.Model):
 class PaymentLedgerEntry(models.Model):
     """PaymentLedgerEntry"""
     id          = models.BigAutoField(primary_key=True)
-    transaction = models.ForeignKey(PaymentTransaction, on_delete=models.PROTECT, related_name="ledger_entries")
+    transaction = models.ForeignKey(PaymentTransaction, on_delete=models.PROTECT, related_name="ledger_entries", null=True, blank=True)
     payout      = models.ForeignKey(PaymentPayout, on_delete=models.PROTECT, related_name="ledger_entries", null=True, blank=True)
     event       = models.ForeignKey(PaymentEvent, on_delete=models.PROTECT, related_name="ledger_entries")
     external_id = models.CharField(max_length=255)

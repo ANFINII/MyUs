@@ -22,7 +22,7 @@
 | やりとり | `Like`・`Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Quip`（`QuipImage`・`QuipNote`・`QuipHashtag`・`QuipRepost`）・`Follow`・`Subscribe`・`WatchLater`・`WatchHistory`・`Notification` |
 | 決済 | `PaymentEvent`・`PaymentCustomer`・`Subscription`・`PaymentTransaction`・`PaymentLedgerEntry`・`Purchase`・`Product`・`ProductItem`・`Price`・`PriceExternal`・`PriceNotice`・`PaymentSeller`・`PaymentPayout`。詳しくは [payment.md](payment.md) |
 | イベントソーシング | `EsEvent`・`EsOutbox`（集約のイベント）・`EsProjectionProgress`（Projector が反映した位置）・`EsLedgerEntryIndex`（帳簿の二重記帳を防ぐ索引） |
-| マスター・その他 | `Category`・`Hashtag`・`MediaHashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`AdvertiseLog`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`AnalyticsAiHistory`・`Advertise` |
+| マスター・その他 | `Category`・`Hashtag`・`MediaHashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`AdvertiseLog`・`AdvertiseShare`・`AdvertiseShareChannel`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`AnalyticsAiHistory`・`Advertise` |
 
 - 料金プランはテーブルではなく `myus/domain/payment/plan.py` の定数
 - `Product` は売る物の種類を表す。種類はブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ。`Price` に値段、`Purchase` に誰が何を買ったかを持つ
@@ -484,7 +484,17 @@
 - 数えないもの：投稿者が自分の作品で見た分、掲載中でない広告、公開していない作品、個別広告。同じ IP アドレス・広告・作品・種類・場所の組は、`AD_LOG_INTERVAL` の5分の間は1回だけ数える
 - 広告の `impression` は広告を選んで返した回数、`view_count` は `AccessLog` で間を空けたクリックの合計で、どちらも `AdvertiseLog` とは別に数える
 - 引いた額の決まりは「Advertise」の「予算」にある。引かなかった記録は `amount` が0
-- 投稿者に広告の売上を分配するときの元にする
+- 投稿者に広告の売上を分配するときの元にする。分配は [payment.md](payment.md) の「広告の売上の分配」
+
+#### AdvertiseShare
+- 全体広告の売上の分配を、ユーザーと月ごとに1行で残す。月 `month` は `2026-12` の形
+- `amount` はその月の分配の額、`transfer_amount` は送る額。送らない月は0にし、残りは次の月に繰り越す
+- `external_id` は決済会社の送金の ID、`transferred_at` は送った日時。まだ送っていなければ空
+
+#### AdvertiseShareChannel
+- 広告の売上を分配するチャンネルを、1チャンネルに1行で残す
+- 登録者数と閲覧数の条件を満たすと、notifier が自動で足す。条件は [payment.md](payment.md) の「広告の売上の分配」
+- `started_at` は分配を始めた日時。この日時より後の分だけを分配する。空なら、運営者が止めている
 
 #### Analytics
 

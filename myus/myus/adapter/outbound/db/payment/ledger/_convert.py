@@ -6,7 +6,7 @@ from myus.utils.enum.payment import LedgerEntryType
 def convert_data(obj: PaymentLedgerEntry) -> LedgerEntryData:
     return LedgerEntryData(
         id=obj.id,
-        transaction_id=obj.transaction_id,
+        transaction_id=obj.transaction_id or 0,
         payout_id=obj.payout_id or 0,
         event_id=obj.event_id,
         external_id=obj.external_id,
@@ -20,7 +20,7 @@ def convert_data(obj: PaymentLedgerEntry) -> LedgerEntryData:
 def marshal_data(data: LedgerEntryData) -> PaymentLedgerEntry:
     return PaymentLedgerEntry(
         id=data.id if data.id != 0 else None,
-        transaction_id=data.transaction_id,
+        transaction_id=data.transaction_id if data.transaction_id != 0 else None,
         payout_id=data.payout_id if data.payout_id != 0 else None,
         event_id=data.event_id,
         external_id=data.external_id,
