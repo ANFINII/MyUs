@@ -9,6 +9,14 @@ import style from './ImageViewer.module.scss'
 
 const IDLE_MS = 2500
 
+const scrollToCenter = (element: HTMLDivElement | null) => {
+  const list = element?.parentElement
+  if (!element || !list) return
+  const item = element.getBoundingClientRect()
+  const area = list.getBoundingClientRect()
+  list.scrollBy({ left: item.left + item.width / 2 - (area.left + area.width / 2), behavior: 'smooth' })
+}
+
 interface Props {
   pages: string[]
   labels?: string[]
@@ -134,7 +142,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
         </p>
         <div className={style.thumbnails}>
           {pages.map((src, index) => (
-            <div key={src} className={cx(style.thumbnail, index === viewPage && style.active)} onClick={() => handlePage(index)}>
+            <div key={src} ref={index === viewPage ? scrollToCenter : undefined} className={cx(style.thumbnail, index === viewPage && style.active)} onClick={() => handlePage(index)}>
               <ExImage src={src} />
             </div>
           ))}
