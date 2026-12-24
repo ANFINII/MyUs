@@ -22,15 +22,14 @@
   }
 
   [data-heading-link] {
-    position: absolute;
-    top: 0;
-    left: -32px;
-    display: flex;
+    display: inline-flex;
     justify-content: center;
     align-items: center;
     width: 24px;
     height: 1.45em;
     padding: 0;
+    margin-left: 4px;
+    vertical-align: top;
     font-size: inherit;
     font-weight: 700;
     line-height: 1;
@@ -70,8 +69,6 @@
   h1,
   h2,
   h3 {
-    position: relative;
-
     &:hover [data-heading-link] {
       opacity: 1;
     }
@@ -158,11 +155,6 @@
 @media screen and (max-width: 760px) {
   .article {
     [data-heading-link] {
-      position: static;
-      display: inline-flex;
-      height: auto;
-      margin-left: 4px;
-      vertical-align: middle;
       opacity: 1;
     }
   }
