@@ -2,7 +2,7 @@ from injector import Module, multiprovider, provider, singleton
 from myus.adapter.outbound.db.access_log.repository import AccessLogRepository
 from myus.adapter.outbound.db.advertise.log.repository import AdvertiseLogRepository
 from myus.adapter.outbound.db.advertise.share.repository import AdvertiseShareRepository
-from myus.adapter.outbound.db.advertise.share_request.repository import AdvertiseShareRequestRepository
+from myus.adapter.outbound.db.advertise.share_channel.repository import AdvertiseShareChannelRepository
 from myus.adapter.outbound.db.advertise.repository import AdvertiseRepository
 from myus.adapter.outbound.db.analytics.ai.repository import AnalyticsAiHistoryRepository
 from myus.adapter.outbound.db.analytics.daily.repository import AnalyticsDailyRepository
@@ -58,7 +58,7 @@ from myus.domain.ai.interface import AiInterface
 from myus.domain.advertise.interface import AdvertiseInterface
 from myus.domain.advertise.log.interface import AdvertiseLogInterface
 from myus.domain.advertise.share.interface import AdvertiseShareInterface
-from myus.domain.advertise.share_request.interface import AdvertiseShareRequestInterface
+from myus.domain.advertise.share_channel.interface import AdvertiseShareChannelInterface
 from myus.domain.analytics.ai.interface import AnalyticsAiHistoryInterface
 from myus.domain.analytics.daily.interface import AnalyticsDailyInterface
 from myus.domain.analytics.interface import AnalyticsInterface
@@ -253,10 +253,10 @@ class AdvertiseLogModule(Module):
         return AdvertiseLogRepository()
 
 
-class AdvertiseShareRequestModule(Module):
+class AdvertiseShareChannelModule(Module):
     @provider
-    def provide_advertise_share_request_repository(self) -> AdvertiseShareRequestInterface:
-        return AdvertiseShareRequestRepository()
+    def provide_advertise_share_channel_repository(self) -> AdvertiseShareChannelInterface:
+        return AdvertiseShareChannelRepository()
 
 
 class AdvertiseShareModule(Module):

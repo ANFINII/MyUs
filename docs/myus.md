@@ -22,7 +22,7 @@
 | やりとり | `Like`・`Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Quip`（`QuipImage`・`QuipNote`・`QuipHashtag`・`QuipRepost`）・`Follow`・`Subscribe`・`WatchLater`・`WatchHistory`・`Notification` |
 | 決済 | `PaymentEvent`・`PaymentCustomer`・`Subscription`・`PaymentTransaction`・`PaymentLedgerEntry`・`Purchase`・`Product`・`ProductItem`・`Price`・`PriceExternal`・`PriceNotice`・`PaymentSeller`・`PaymentPayout`。詳しくは [payment.md](payment.md) |
 | イベントソーシング | `EsEvent`・`EsOutbox`（集約のイベント）・`EsProjectionProgress`（Projector が反映した位置）・`EsLedgerEntryIndex`（帳簿の二重記帳を防ぐ索引） |
-| マスター・その他 | `Category`・`Hashtag`・`MediaHashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`AdvertiseLog`・`AdvertiseShareRequest`・`AdvertiseShare`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`AnalyticsAiHistory`・`Advertise` |
+| マスター・その他 | `Category`・`Hashtag`・`MediaHashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`AdvertiseLog`・`AdvertiseShareChannel`・`AdvertiseShare`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`AnalyticsAiHistory`・`Advertise` |
 
 - 料金プランはテーブルではなく `myus/domain/payment/plan.py` の定数
 - `Product` は売る物の種類を表す。種類はブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ。`Price` に値段、`Purchase` に誰が何を買ったかを持つ
@@ -486,8 +486,8 @@
 - 引いた額の決まりは「Advertise」の「予算」にある。引かなかった記録は `amount` が0
 - 投稿者に広告の売上を分配するときの元にする。分配は [payment.md](payment.md) の「広告の売上の分配」
 
-#### AdvertiseShareRequest
-- 広告の売上の分配の申請を、チャンネルごとに1行で残す
+#### AdvertiseShareChannel
+- 広告の売上を分配するチャンネルを、1チャンネルに1行で残す
 - `approved_at` は運営者が認めた日時。空なら、まだ認めていない。この日時より後の分だけを分配する
 - 申請の画面はまだ無い。運営者が Django admin で足す
 

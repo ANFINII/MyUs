@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
-from .data import AdvertiseShareRequestData
+from .data import AdvertiseShareChannelData
 
 
 class SortType(Enum):
@@ -26,11 +26,11 @@ class PageOption:
     offset: int = 0
 
 
-class AdvertiseShareRequestInterface(ABC):
+class AdvertiseShareChannelInterface(ABC):
     @abstractmethod
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
         ...
 
     @abstractmethod
-    def bulk_get(self, ids: list[int]) -> Result[list[AdvertiseShareRequestData], FatalError]:
+    def bulk_get(self, ids: list[int]) -> Result[list[AdvertiseShareChannelData], FatalError]:
         ...

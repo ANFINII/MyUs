@@ -3,7 +3,7 @@ from datetime import datetime
 
 
 @dataclass(frozen=True, slots=True)
-class AdvertiseShareRequestData:
+class AdvertiseShareChannelData:
     id: int
     channel_id: int
     approved_at: datetime | None

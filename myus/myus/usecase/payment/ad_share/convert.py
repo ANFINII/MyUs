@@ -5,7 +5,7 @@ from myus.domain.advertise.log.interface import AdvertiseLogInterface, FilterOpt
 from myus.domain.advertise.price import AD_SHARE_MIN, ad_share
 from myus.domain.advertise.share.data import AdvertiseShareData
 from myus.domain.advertise.share.interface import AdvertiseShareInterface, FilterOption as ShareFilterOption, PageOption as SharePageOption, SortOption as ShareSortOption
-from myus.domain.advertise.share_request.interface import AdvertiseShareRequestInterface, FilterOption as RequestFilterOption, PageOption as RequestPageOption, SortOption as RequestSortOption
+from myus.domain.advertise.share_channel.interface import AdvertiseShareChannelInterface, FilterOption as ShareChannelFilterOption, PageOption as ShareChannelPageOption, SortOption as ShareChannelSortOption
 from myus.domain.channel.interface import ChannelInterface
 from myus.domain.payment.event.data import AdSharePaidContentData, PaymentEventData
 from myus.domain.payment.provider.data import TransferData, TransferFailedData, TransferSuccessData
@@ -68,18 +68,18 @@ def get_new_shares_data(month: date) -> Result[list[AdvertiseShareData], Validat
     if end > datetime.now(timezone.utc):
         return Result.err(ValidationError("Month not ended"))
 
-    request_repo = injector.get(AdvertiseShareRequestInterface)
-    request_ids_ret = request_repo.get_ids(RequestFilterOption(is_approved=True), RequestSortOption(), RequestPageOption())
-    if request_ids_ret.is_err:
-        return Result.err(request_ids_ret.err_value)
+    share_channel_repo = injector.get(AdvertiseShareChannelInterface)
+    share_channel_ids_ret = share_channel_repo.get_ids(ShareChannelFilterOption(is_approved=True), ShareChannelSortOption(), ShareChannelPageOption())
+    if share_channel_ids_ret.is_err:
+        return Result.err(share_channel_ids_ret.err_value)
 
-    request_ids = request_ids_ret.ok_value
-    requests_ret = request_repo.bulk_get(request_ids)
-    if requests_ret.is_err:
-        return Result.err(requests_ret.err_value)
+    share_channel_ids = share_channel_ids_ret.ok_value
+    share_channels_ret = share_channel_repo.bulk_get(share_channel_ids)
+    if share_channels_ret.is_err:
+        return Result.err(share_channels_ret.err_value)
 
-    requests = requests_ret.ok_value
-    approved_at_map = {r.channel_id: r.approved_at for r in requests if r.approved_at is not None}
+    share_channels = share_channels_ret.ok_value
+    approved_at_map = {c.channel_id: c.approved_at for c in share_channels if c.approved_at is not None}
     channel_repo = injector.get(ChannelInterface)
     channels_ret = channel_repo.bulk_get(list(approved_at_map))
     if channels_ret.is_err:

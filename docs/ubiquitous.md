@@ -151,7 +151,7 @@ MyUs で決まった用語と、その説明。
 | 口座 | `PaymentSeller` | 売上を受け取る口座 |
 | 売上 | `earning` | 販売で投稿者が受け取るお金 |
 | 分配 | `AdvertiseShare`・`ad_share` | 全体広告の売上の一部を、投稿者に分けること |
-| 分配の申請 | `AdvertiseShareRequest` | チャンネルに広告の売上を分配してもらうための申請。運営者が認めると始まる |
+| 分配するチャンネル | `AdvertiseShareChannel` | 広告の売上を分配するチャンネル。運営者が認めると始まる |
 | 繰り越し |  | 1,000円に届かない分配を、次の月に回すこと |
 | 売上の明細 | `list_seller_sale`・`PaymentSaleOut` | 投稿者が年ごとにダウンロードする、販売と返金の一覧 |
 | 手数料 | `fee` |  |

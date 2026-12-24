@@ -44,10 +44,10 @@ class Advertise(models.Model):
         indexes = [models.Index(fields=["author", "type", "is_published"], name="ix_advertise_author_type")]
 
 
-class AdvertiseShareRequest(models.Model):
-    """AdvertiseShareRequest"""
+class AdvertiseShareChannel(models.Model):
+    """AdvertiseShareChannel"""
     id          = models.BigAutoField(primary_key=True)
-    channel     = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="advertise_share_requests")
+    channel     = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="advertise_share_channels")
     approved_at = models.DateTimeField(blank=True, null=True)
     created_at  = models.DateTimeField(auto_now_add=True)
 
@@ -55,10 +55,10 @@ class AdvertiseShareRequest(models.Model):
         return f"{self.channel_id}:{self.approved_at}"
 
     class Meta:
-        db_table = "advertise_share_request"
-        verbose_name_plural = "08 AdvertiseShareRequest"
+        db_table = "advertise_share_channel"
+        verbose_name_plural = "08 AdvertiseShareChannel"
         constraints = [
-            models.UniqueConstraint(fields=["channel"], name="uq_advertise_share_request_channel_id"),
+            models.UniqueConstraint(fields=["channel"], name="uq_advertise_share_channel_id"),
         ]
 
 

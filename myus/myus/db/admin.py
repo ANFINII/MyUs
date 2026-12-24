@@ -7,7 +7,7 @@ from django.core.exceptions import ValidationError
 from django.db.models import Count, QuerySet
 from django.forms import ModelChoiceField, ModelForm
 from django.http import HttpRequest
-from .models import Notification, AccessLog, Comment, Message, Quip, Follow, Advertise, AdvertiseShareRequest, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Channel, Hashtag, Category, NgWord, Video, Audio, Blog, Comic, Picture, Chat
+from .models import Notification, AccessLog, Comment, Message, Quip, Follow, Advertise, AdvertiseShareChannel, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Channel, Hashtag, Category, NgWord, Video, Audio, Blog, Comic, Picture, Chat
 
 
 ADMIN_LOGIN_FAILURE_LIMIT = 5
@@ -367,8 +367,8 @@ class ChannelChoiceField(ModelChoiceField):
         return f"{obj.id} {obj.name}（{obj.owner.nickname}）"
 
 
-@admin.register(AdvertiseShareRequest)
-class AdvertiseShareRequestAdmin(admin.ModelAdmin):
+@admin.register(AdvertiseShareChannel)
+class AdvertiseShareChannelAdmin(admin.ModelAdmin):
     list_display = ("id", "channel", "owner", "subscriber_count", "approved_at", "created_at")
     list_select_related = ("channel__owner",)
     search_fields = ("channel__name", "channel__owner__nickname")
@@ -381,11 +381,11 @@ class AdvertiseShareRequestAdmin(admin.ModelAdmin):
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
     @admin.display(description="owner")
-    def owner(self, obj: AdvertiseShareRequest) -> str:
+    def owner(self, obj: AdvertiseShareChannel) -> str:
         return obj.channel.owner.nickname
 
     @admin.display(description="subscriber_count")
-    def subscriber_count(self, obj: AdvertiseShareRequest) -> int:
+    def subscriber_count(self, obj: AdvertiseShareChannel) -> int:
         return obj.channel.subscriber_count
 
     # 詳細画面
