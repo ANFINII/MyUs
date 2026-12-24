@@ -5,7 +5,7 @@ import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
 import Link from 'components/parts/Link'
 import Toc from 'components/widgets/Toc'
-import TocMobile from 'components/widgets/Toc/Mobile'
+import TocBar from 'components/widgets/Toc/Bar'
 import CollectGuide from './CollectGuide'
 import MediaGuide from './MediaGuide'
 import PlanCompare from './PlanCompare'
@@ -44,6 +44,7 @@ export default function Guide(): React.JSX.Element {
 
   return (
     <Main metaTitle={t('menu.guide.title')} size="l">
+      <TocBar title={t('menu.guide.title')} headings={headings} />
       <header className={style.hero} data-origin="My Idea Know Us">
         <div>
           <div className={style.eyebrow}>{t('menu.guide.eyebrow')}</div>
@@ -65,7 +66,6 @@ export default function Guide(): React.JSX.Element {
       <div className={style.body}>
         <Toc headings={headings} className={style.toc} />
         <div className={style.content}>
-          <TocMobile headings={headings} className={style.mobile_toc} />
           <GuideSection id="start" eyebrow={t('menu.guide.start.eyebrow')} title={t('menu.guide.start.title')} lead={t('menu.guide.start.lead')}>
             <ol className={style.steps}>
               {STEPS.map(({ key, href }) => (
