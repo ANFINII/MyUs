@@ -145,7 +145,6 @@
 @mixin article {
   font-size: 16px;
   line-height: 1.9;
-  letter-spacing: 0.02em;
   color: rgb(34, 38, 58);
   @include tiptap;
 
@@ -214,7 +213,6 @@
     padding: 16px 20px;
     font-size: 14px;
     line-height: 1.7;
-    letter-spacing: 0;
     border-radius: 8px;
     overflow-x: auto;
   }
