@@ -217,4 +217,9 @@
     flex-direction: column;
     align-items: center;
   }
+
+  .row .view,
+  .row .date {
+    display: none;
+  }
 }
