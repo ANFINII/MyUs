@@ -77,7 +77,7 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
       <ChannelForm values={values} avatar={channel.avatar} error={error} membership={member} onChange={setValues}>
         <AdShareInput channelUlid={channel.ulid} shareChannel={shareChannel} seller={seller} />
       </ChannelForm>
-      {isMembershipModal && <MembershipModal open onClose={handleMembershipModal} channelUlid={channel.ulid} subscriberCount={channel.subscriberCount} plan={plan} />}
+      <MembershipModal open={isMembershipModal} onClose={handleMembershipModal} channelUlid={channel.ulid} subscriberCount={channel.subscriberCount} plan={plan} />
     </Main>
   )
 }

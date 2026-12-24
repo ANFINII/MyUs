@@ -34,6 +34,13 @@ export default function Textarea(props: Props): React.JSX.Element {
 
   useEffect(() => adjustHeight(), [value])
 
+  useEffect(() => {
+    if (!ref.current) return
+    const observer = new ResizeObserver(() => adjustHeight())
+    observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [])
+
   const isError = !!error || (error === '' && required && !isValue && isEmpty(value))
 
   const handleChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
