@@ -917,7 +917,7 @@
       "membershipCreate": "開設",
       "membershipPrice": "月額 {{price}}",
       "membershipMemberCount": "メンバー数",
-      "membershipOpen": "メンバーシップを開く",
+      "membershipOpen": "メンバーシップを開設",
       "membershipPriceLabel": "月額 {{currency}}",
       "membershipDescription": "紹介の文",
       "membershipDescriptionPlaceholder": "どんな人に入ってほしいか、入ると受け取れる特典などを書きます",
@@ -926,6 +926,7 @@
       "membershipPlanHint": "メンバーシップは Premium 以上のプランで開けます。",
       "membershipSubscriberHint": "メンバーシップは、チャンネル登録者が {{count}} 人以上で開けます。",
       "membershipSellerHint": "開設するには、売上を受け取る口座の登録が必要です。",
+      "membershipCreated": "メンバーシップを開設しました",
       "membershipSaved": "メンバーシップを保存しました",
       "membershipDeleted": "メンバーシップを閉じました"
     },
