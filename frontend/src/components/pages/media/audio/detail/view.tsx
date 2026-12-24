@@ -78,26 +78,28 @@ export default function AudioDetail(props: Props): React.JSX.Element {
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
       <MediaDetail isPublished={isPublished} media={media}>
         <div className={cx(style.media_detail_audio, isLyricView && style.expand, !lyric && style.no_lyric)}>
-          <div className={style.side}>
-            <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
-            <div className={style.actions}>
-              {audio !== '' && (
-                <button
-                  type="button"
-                  title={isPlaying ? t('player.pause') : t('player.play')}
-                  aria-label={isPlaying ? t('player.pause') : t('player.play')}
-                  className={cx(style.play, isLightPlayer(user.playerColor) && style.light, user.playerColor === PlayerColor.Black && style.black)}
-                  style={{ '--player-color': playerColorMap[user.playerColor] } as React.CSSProperties}
-                  onClick={handlePlay}
-                >
-                  <IconPlay size="22" type={isPlaying ? 'pause' : 'play'} />
-                </button>
-              )}
-              {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} channel={other.channel} product={product} isPurchased={isOwner || isPurchased} />}
-              <PlaylistAdd audioUlid={other.ulid} />
-            </div>
+          <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
+          <div className={style.actions}>
+            {audio !== '' && (
+              <button
+                type="button"
+                title={isPlaying ? t('player.pause') : t('player.play')}
+                aria-label={isPlaying ? t('player.pause') : t('player.play')}
+                className={cx(style.play, isLightPlayer(user.playerColor) && style.light, user.playerColor === PlayerColor.Black && style.black)}
+                style={{ '--player-color': playerColorMap[user.playerColor] } as React.CSSProperties}
+                onClick={handlePlay}
+              >
+                <IconPlay size="22" type={isPlaying ? 'pause' : 'play'} className={cx(!isPlaying && style.triangle)} />
+              </button>
+            )}
+            {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} channel={other.channel} product={product} isPurchased={isOwner || isPurchased} />}
+            <PlaylistAdd audioUlid={other.ulid} />
           </div>
-          {lyric && <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} isPanel onSeek={handleSeek} onExpand={handleLyricView} />}
+          {lyric && (
+            <div className={style.lyric}>
+              <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} isPanel onSeek={handleSeek} onExpand={handleLyricView} />
+            </div>
+          )}
         </div>
         <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
