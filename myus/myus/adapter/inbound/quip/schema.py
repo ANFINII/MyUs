@@ -38,8 +38,8 @@ class QuipTimelineIn(BaseModel):
 
 
 class QuipImageOut(BaseModel):
+    thumbnail: str
     image: str
-    original_image: str
     width: int
     height: int
 

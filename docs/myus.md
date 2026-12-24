@@ -414,7 +414,7 @@
 
 #### Quip
 - 文と画像だけを短く発信する。作品ではなく、メディアの種類に入れない。持ち主 `author` はユーザー。発信する名前は個人か、自分のチャンネル `channel`
-- 本文は300文字 `QUIP_TEXT_MAX` まで。画像は4枚まで `QuipImage` で、文か画像のどちらかは要る。画像は長い辺を 1,600 `QUIP_IMAGE_MAX_SIDE` に縮めて保存し、作品のサムネイルと同じ小さい画像 `{名前}_small.webp` も作る。一覧の `image` は小さい画像、押して拡大したときの `original_image` は元の画像
+- 本文は300文字 `QUIP_TEXT_MAX` まで。画像は4枚まで `QuipImage` で、文か画像のどちらかは要る。画像は長い辺を 1,600 `QUIP_IMAGE_MAX_SIDE` に縮めて保存し、作品のサムネイルと同じ小さい画像 `{名前}_small.webp` も作る。一覧には小さい画像の `thumbnail`、押して拡大したときは元の画像の `image` を出す
 - 本文の `#タグ` は `QuipHashtag` に名前で持ち、`Hashtag` のテーブルには入れない。名前の長さ・文字・重複は `domain/quip/validation.py` が確かめる
 - 追記 `QuipNote`：持ち主が自分の Quip に足す文で、5件まで `QUIP_NOTE_MAX_COUNT`。作成・編集・削除ができる
 - 本文の編集で `edited_at` を入れる。画像とチャンネルは変えられない

@@ -14880,12 +14880,12 @@
       },
       "QuipImageOut": {
         "properties": {
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
-          "original_image": {
-            "title": "Original Image",
+          "image": {
+            "title": "Image",
             "type": "string"
           },
           "width": {
@@ -14898,8 +14898,8 @@
           }
         },
         "required": [
+          "thumbnail",
           "image",
-          "original_image",
           "width",
           "height"
         ],

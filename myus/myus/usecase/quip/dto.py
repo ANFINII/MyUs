@@ -26,8 +26,8 @@ class QuipDTO:
 
 @dataclass(frozen=True, slots=True)
 class QuipImageDTO:
+    thumbnail: str
     image: str
-    original_image: str
     width: int
     height: int
 
