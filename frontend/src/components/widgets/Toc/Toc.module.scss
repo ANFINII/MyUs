@@ -79,7 +79,6 @@
     width: 100%;
     padding: 8px 8px 8px 28px;
     font-size: 13px;
-    font-weight: 700;
     line-height: 20px;
     text-align: left;
     word-break: auto-phrase;
@@ -128,6 +127,17 @@
       background: rgb(240, 240, 240);
     }
 
+    &.main {
+      font-weight: 700;
+    }
+
+    &.sub::before {
+      top: 14px;
+      left: 8px;
+      width: 8px;
+      height: 8px;
+    }
+
     &.passed {
       color: rgb(70, 76, 100);
 
@@ -142,6 +152,7 @@
     }
 
     &.active {
+      font-weight: 700;
       color: rgb(35, 40, 60);
       background: rgba(50, 150, 255, 0.12);
 
