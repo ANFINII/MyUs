@@ -1,6 +1,6 @@
 .media_detail_audio {
   display: grid;
-  gap: 20px;
+  gap: 20px 32px;
   grid-template-columns: min(40%, 300px) minmax(0, 1fr);
   padding: 32px;
   margin: 0 0 16px 0;
