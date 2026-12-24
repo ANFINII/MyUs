@@ -19,6 +19,8 @@ def convert_advertises(objs: list[AdvertiseData], author_map: dict[int, AuthorDT
             status=o.status,
             price=MoneyOut(amount=o.price.amount, currency=o.price.currency),
             weeks=o.weeks,
+            play_amount=o.play_amount,
+            click_amount=o.click_amount,
             impression=o.impression,
             view_count=o.view_count,
             is_published=o.is_published,

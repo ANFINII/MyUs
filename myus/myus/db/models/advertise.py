@@ -23,6 +23,8 @@ class Advertise(models.Model):
     currency     = models.CharField(choices=CURRENCY_CHOICES, max_length=3)
     price        = models.IntegerField()
     weeks        = models.IntegerField()
+    play_amount  = models.IntegerField(default=0)
+    click_amount = models.IntegerField(default=0)
     impression   = models.IntegerField()
     view_count   = models.IntegerField(default=0)
     is_published = models.BooleanField()

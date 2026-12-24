@@ -148,7 +148,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
                 total={estimate.price}
                 weekly={estimate.weekly}
                 rate={estimate.rate}
-                notes={[t('manage.advertise.videoHint'), t('manage.advertise.tierNote'), t('manage.advertise.payNote'), t('manage.advertise.onceNote'), t('manage.advertise.cancelNote')]}
+                notes={[t('manage.advertise.videoHint'), t('manage.advertise.budgetNote'), t('manage.advertise.tierNote'), t('manage.advertise.payNote'), t('manage.advertise.onceNote'), t('manage.advertise.cancelNote')]}
               />
             </>
           ) : (

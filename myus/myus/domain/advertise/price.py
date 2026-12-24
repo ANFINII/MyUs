@@ -1,13 +1,17 @@
 from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import assert_never
-from myus.utils.enum.advertise import AdFormat
+from myus.utils.enum.advertise import AdFormat, AdLogType
 from myus.utils.enum.i18n import Currency, Region
+from .data import AdvertiseData
 from ..payment.data import MoneyData
 
 
 ACTIVE_USER_DAYS = 30
 AD_CANCEL_DAYS = 3
+AD_PLAY_PRICE = 2
+AD_CLICK_PRICE = 20
+AD_CLICK_LIMIT_RATE = 50
 
 
 @dataclass(frozen=True, slots=True)
@@ -76,6 +80,28 @@ def ad_used_days(weeks: int, period: date, today: date) -> int:
     return max((today - start).days + 1, 1)
 
 
-def ad_refund(price: MoneyData, weeks: int, used_days: int) -> MoneyData:
-    days = weeks * 7
-    return MoneyData(amount=price.amount * max(days - used_days, 0) // days, currency=price.currency)
+def ad_log_price(type: AdLogType) -> int:
+    match type:
+        case AdLogType.PLAY:
+            return AD_PLAY_PRICE
+        case AdLogType.CLICK:
+            return AD_CLICK_PRICE
+        case _:
+            assert_never(type)
+
+
+def ad_rest(ad: AdvertiseData) -> int:
+    return max(ad.price.amount - ad.play_amount - ad.click_amount, 0)
+
+
+def ad_charge(ad: AdvertiseData, type: AdLogType) -> int:
+    rest = ad_rest(ad)
+    if type == AdLogType.CLICK and ad.format == AdFormat.VIDEO:
+        rest = min(rest, max(ad.price.amount * AD_CLICK_LIMIT_RATE // 100 - ad.click_amount, 0))
+    return min(ad_log_price(type), rest)
+
+
+def ad_refund(ad: AdvertiseData, used_days: int) -> MoneyData:
+    days = ad.weeks * 7
+    amount = ad.price.amount * max(days - used_days, 0) // days
+    return MoneyData(amount=min(amount, ad_rest(ad)), currency=ad.price.currency)

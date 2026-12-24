@@ -44,6 +44,8 @@ class AdvertiseOut(BaseModel):
     status: AdStatus
     price: MoneyOut
     weeks: int
+    play_amount: int
+    click_amount: int
     impression: int
     view_count: int
     is_published: bool

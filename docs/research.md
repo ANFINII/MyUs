@@ -235,6 +235,27 @@
 - [About YouTube's cost-per-view (CPV) bidding - Google Ads Help](https://support.google.com/google-ads/answer/2472735?hl=en-EN)
 - [About video ad formats - Google Ads Help](https://support.google.com/google-ads/answer/2375464?hl=en)
 
+### 動画の広告の単価
+
+調べた日：2026-12-24。確かめ方：検索した記事の要約。ニコニコは公式の資料、ほかは解説記事の値。
+
+| サービス | 1回と数えるとき | 1回の値段 |
+|---|---|---|
+| YouTube | 表示されただけ | 0.3〜0.7円 |
+| ニコニコの動画広告 | 表示されただけ | 0.8円から |
+| TikTok | 6秒見た | 5〜60円 |
+| YouTube | 30秒見たか、クリックした | 2〜25円。0.2円台からと書く記事もある |
+
+- MyUs は5秒で数えて2円にした。クリックの20円は再生10回分と見た仮の値で、相場は調べていない
+
+出典：
+
+- [ニコニコのメディアガイド](https://mediaguide.kadokawa.co.jp/archives/018/202505/niconico_メディアガイド_20250303.pdf)
+- [YouTube 広告の形式と料金](https://app-tatsujin.com/youtube-ad-formats-pricing-2026/)
+- [YouTube 広告の費用相場](https://sienca.jp/blog/internetad/youtube-ads-benchmarkreport/)
+- [動画広告の費用](https://stock-sun.com/column/video-ad-cost/)
+- [TikTok 広告の費用](https://stock-sun.com/column/tiktokads-cost/)
+
 ## 国と通貨
 
 調べた日：2026-11-14。確かめ方：公式ヘルプと外部の記事。呼び方は知識。

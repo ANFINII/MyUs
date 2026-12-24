@@ -102,6 +102,7 @@ MyUs で決まった用語と、その説明。
 | 表示回数 | `impression` | 広告が表示された数 |
 | クリック数 | `Advertise` の `view_count` | 広告が押された数 |
 | 広告の再生・クリックの記録 | `AdvertiseLog` | 全体広告が、どの作品で流れたか、押されたかの1回ごとの記録 |
+| 予算 | `price`・使った分は `play_amount`・`click_amount` | 全体広告の料金を、再生とクリックで使う額として見たもの |
 | 投稿数 | `SeriesOut` の `count` | シリーズに入った作品の数 |
 | 曲数 | `PlaylistOut` の `count` | プレイリストに入った楽曲の数 |
 | 件 | `count` | 検索結果や選んだ数 |

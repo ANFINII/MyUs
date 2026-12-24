@@ -1,10 +1,13 @@
+from collections import Counter
+from dataclasses import replace
 from datetime import date, timedelta
+from typing import assert_never
 from django.utils import timezone
 from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import AdvertiseInterface
 from myus.domain.advertise.log.data import AdvertiseLogData
 from myus.domain.advertise.log.interface import AdvertiseLogInterface, FilterOption as LogFilterOption, PageOption as LogPageOption, SortOption as LogSortOption
-from myus.domain.advertise.price import ACTIVE_USER_DAYS, ad_price, ad_used_days, format_rate, weekly_price
+from myus.domain.advertise.price import ACTIVE_USER_DAYS, ad_charge, ad_price, ad_used_days, format_rate, weekly_price
 from myus.domain.analytics.data import AnalyticsData
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
@@ -17,6 +20,7 @@ from ..analytics.convert import save_analytics_ids_data
 
 
 AD_LOG_INTERVAL = timedelta(minutes=5)
+AD_PLAY_LIMIT = 3
 
 
 @Result.shield_exception()
@@ -38,8 +42,55 @@ def save_view_count_data(ad_id: int, view_count: int, ip_address: str) -> Result
     return Result.ok(new_view_count)
 
 
+def viewer_filter(user_id: int | None, ip_address: str) -> LogFilterOption:
+    if user_id is not None:
+        return LogFilterOption(user_id=user_id)
+    return LogFilterOption(ip_address=ip_address)
+
+
 @Result.shield_exception()
-def save_ad_log_data(ad_id: int, analytics: AnalyticsData, user_id: int | None, type: AdLogType, source: AdLogSource, ip_address: str) -> Result[None, FatalError]:
+def get_ad_play_count_data(user_id: int | None, ip_address: str) -> Result[Counter[int], FatalError]:
+    repo = injector.get(AdvertiseLogInterface)
+    today = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
+    filter = replace(viewer_filter(user_id, ip_address), type=AdLogType.PLAY, created_from=today)
+    ids_ret = repo.get_ids(filter, LogSortOption(), LogPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(Counter(o.advertise_id for o in objs))
+
+
+@Result.shield_exception()
+def get_ad_charge_data(ad: AdvertiseData, user_id: int | None, type: AdLogType, ip_address: str) -> Result[int, FatalError]:
+    match type:
+        case AdLogType.PLAY:
+            play_count_ret = get_ad_play_count_data(user_id, ip_address)
+            if play_count_ret.is_err:
+                return Result.err(play_count_ret.err_value)
+
+            play_count = play_count_ret.ok_value
+            return Result.ok(ad_charge(ad, type) if play_count[ad.id] < AD_PLAY_LIMIT else 0)
+        case AdLogType.CLICK:
+            repo = injector.get(AdvertiseLogInterface)
+            filter = replace(viewer_filter(user_id, ip_address), advertise_id=ad.id, type=type, is_charged=True)
+            ids_ret = repo.get_ids(filter, LogSortOption(), LogPageOption(limit=1))
+            if ids_ret.is_err:
+                return Result.err(ids_ret.err_value)
+
+            ids = ids_ret.ok_value
+            return Result.ok(ad_charge(ad, type) if len(ids) == 0 else 0)
+        case _:
+            assert_never(type)
+
+
+@Result.shield_exception()
+def save_ad_log_data(ad_id: int, analytics: AnalyticsData, user_id: int | None, type: AdLogType, source: AdLogSource, ip_address: str) -> Result[bool, FatalError]:
     analytics_ids_ret = save_analytics_ids_data([analytics])
     if analytics_ids_ret.is_err:
         return Result.err(analytics_ids_ret.err_value)
@@ -55,14 +106,37 @@ def save_ad_log_data(ad_id: int, analytics: AnalyticsData, user_id: int | None, 
 
     ids = ids_ret.ok_value
     if len(ids) > 0:
-        return Result.ok(None)
+        return Result.ok(True)
 
-    obj = AdvertiseLogData(id=0, advertise_id=ad_id, analytics_id=analytics_id, user_id=user_id, type=type, source=source, ip_address=ip_address, created_at=now)
+    ad_repo = injector.get(AdvertiseInterface)
+    ads_ret = ad_repo.bulk_get([ad_id])
+    if ads_ret.is_err:
+        return Result.err(ads_ret.err_value)
+
+    ads = ads_ret.ok_value
+    ad = ads[0]
+    amount_ret = get_ad_charge_data(ad, user_id, type, ip_address)
+    if amount_ret.is_err:
+        return Result.err(amount_ret.err_value)
+
+    amount = amount_ret.ok_value
+    if amount > 0:
+        play_amount = ad.play_amount + amount if type == AdLogType.PLAY else ad.play_amount
+        click_amount = ad.click_amount + amount if type == AdLogType.CLICK else ad.click_amount
+        is_saved_ret = ad_repo.save_amount(ad, play_amount, click_amount)
+        if is_saved_ret.is_err:
+            return Result.err(is_saved_ret.err_value)
+
+        is_saved = is_saved_ret.ok_value
+        if not is_saved:
+            return Result.ok(False)
+
+    obj = AdvertiseLogData(id=0, advertise_id=ad_id, analytics_id=analytics_id, user_id=user_id, type=type, source=source, ip_address=ip_address, amount=amount, created_at=now)
     save_ret = repo.bulk_save([obj])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
-    return Result.ok(None)
+    return Result.ok(True)
 
 
 def is_active(ad: AdvertiseData, today: date) -> bool:

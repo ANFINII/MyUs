@@ -22,7 +22,7 @@ from myus.utils.functions.map import prefecture_region, country_currency
 from myus.utils.functions.media import convert_ad_upload, probe_duration, probe_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from myus.utils.functions.validation import has_url
-from .convert import ad_pace, is_active, save_view_count_data, save_ad_log_data, get_ad_price_data
+from .convert import AD_PLAY_LIMIT, ad_pace, is_active, get_ad_play_count_data, save_view_count_data, save_ad_log_data, get_ad_price_data
 from .dto import AdvertiseCreateDTO, AdvertisePriceDTO, AdvertiseUpdateDTO
 from ..analytics.convert import media_analytics_data
 from ..media.common import get_media_repository
@@ -33,6 +33,7 @@ from ..user.dto import AuthorDTO
 
 GLOBAL_AD_LIMIT = 1
 AD_PERSONAL_LIMIT = 5
+AD_LOG_ATTEMPTS = 5
 
 
 @Result.shield_exception()
@@ -110,6 +111,8 @@ def create_advertise(user_id: int, input: AdvertiseCreateDTO, image: UploadedFil
         status=AdStatus.PENDING if is_all else AdStatus.ACTIVE,
         price=price,
         weeks=input.weeks if is_all else 0,
+        play_amount=0,
+        click_amount=0,
         impression=0,
         view_count=0,
         is_published=input.is_published,
@@ -209,7 +212,7 @@ def get_personal_advertises(user_ulid: str) -> Result[tuple[list[AdvertiseData],
 
 
 @Result.shield_exception()
-def get_global_advertises(user_id: int | None, is_video: bool) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO], bool], FatalError]:
+def get_global_advertises(user_id: int | None, is_video: bool, ip_address: str) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO], bool], FatalError]:
     is_advertise = True
     region = None
     if user_id is not None:
@@ -241,7 +244,12 @@ def get_global_advertises(user_id: int | None, is_video: bool) -> Result[tuple[l
     objs = objs_ret.ok_value
     targets = [a for a in objs if region in a.regions] if region is not None else [a for a in objs if set(a.regions) == set(Region)]
     if is_video:
-        targets = [a for a in targets if a.video != ""]
+        play_count_ret = get_ad_play_count_data(user_id, ip_address)
+        if play_count_ret.is_err:
+            return Result.err(play_count_ret.err_value)
+
+        play_count = play_count_ret.ok_value
+        targets = [a for a in targets if a.video != "" and play_count[a.id] < AD_PLAY_LIMIT]
     picked = sorted(targets, key=lambda a: (ad_pace(a, today), random.random()))[:GLOBAL_AD_LIMIT]
     if is_advertise:
         for a in picked:
@@ -458,10 +466,16 @@ def create_advertise_log(user_id: int | None, ulid: str, media_type: MediaType, 
     if media.channel.owner.id == user_id:
         return Result.ok(None)
 
-    save_ret = atomic_result(lambda: save_ad_log_data(ids[0], media_analytics_data(media_type, media), user_id, type, source, ip_address))
-    if save_ret.is_err:
-        return Result.err(save_ret.err_value)
+    for _ in range(AD_LOG_ATTEMPTS):
+        save_ret = atomic_result(lambda: save_ad_log_data(ids[0], media_analytics_data(media_type, media), user_id, type, source, ip_address))
+        if save_ret.is_err:
+            return Result.err(save_ret.err_value)
 
+        is_saved = save_ret.ok_value
+        if is_saved:
+            return Result.ok(None)
+
+    log.error("save conflicted", ulid=ulid, media_ulid=media_ulid, type=type.value)
     return Result.ok(None)
 
 

@@ -42,6 +42,8 @@ export interface AdvertiseOut {
   status: AdStatus
   price: MoneyOut
   weeks: number
+  playAmount: number
+  clickAmount: number
   impression: number
   viewCount: number
   isPublished: boolean
