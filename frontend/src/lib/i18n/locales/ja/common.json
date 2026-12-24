@@ -2320,7 +2320,9 @@
       "nextArticle": "次の記事"
     },
     "comic": {
-      "paywallTitle": "この続きを読むには"
+      "paywallTitle": "この続きを読むには",
+      "nextConfirm": "次を読みますか？",
+      "next": "次を読む"
     },
     "picture": {
       "originalTitle": "原寸の画像",

@@ -277,6 +277,7 @@
   - ページの URL は `create_comic_page_url` で作る、1時間 `COMIC_URL_EXPIRE` だけ使える署名付き URL
   - 管理画面の取得はページを `path`・`url` の組で返し、編集では `path` で残すページを送る。一覧ではページを返さない
 - 詳細画面では `widgets/ImageViewer` で1ページずつ切りかえる
+- シリーズに次の漫画があれば、最後のページでもう一度めくったときに `widgets/Media/Series/Next` を出し、次を読むか聞く。試し読みで続きのページが残っているときは出さない。全画面のまま次の漫画に移れる
 
 #### Picture（画像）
 
