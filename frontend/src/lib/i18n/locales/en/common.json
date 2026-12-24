@@ -1233,6 +1233,8 @@
     "create": "Create and add"
   },
   "player": {
+    "play": "Play",
+    "pause": "Pause",
     "playlist": "Playlist",
     "playlistNow": "Now playing",
     "playlistHint": "Choosing a playlist plays it from the first song",

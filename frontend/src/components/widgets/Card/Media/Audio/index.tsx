@@ -7,7 +7,6 @@ import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useRouter } from 'components/hooks/useRouter'
 import Card from 'components/parts/Card'
 import ExImage from 'components/parts/ExImage'
-import PlayMark from 'components/parts/PlayMark'
 import PlaylistAdd from 'components/widgets/PlaylistAdd'
 import style from './Audio.module.scss'
 import CardMediaContent from '../Content'
@@ -53,7 +52,7 @@ export default function AudioCard(props: Props): React.JSX.Element {
     <Card className={style.card}>
       <div className={cx(style.thumbnail_box, isCurrent && style.current)} onMouseEnter={handleDuration} onClick={handlePlay}>
         <ExImage src={thumbnail || channel.avatar} width="176" height="176" className={style.thumbnail} />
-        <PlayMark className={style.play} />
+        <span className={style.play} />
         {duration > 0 && <span className={style.duration}>{formatTime(duration)}</span>}
         <CardMediaLabels isLimited={item.isLimited} />
       </div>

@@ -93,10 +93,10 @@ export default function MiniPlayer(): React.JSX.Element {
       <MiniPlayerButton className={style.prev} onClick={prev}>
         <IconSkipTrack size="18" type="prev" />
       </MiniPlayerButton>
-      <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} playbackRate={speed} autoPlay isVolumeInline isHires={isPlayable && isHires} repeat={repeat} audioRef={audioRef} startTimeRef={startTimeRef} isMain={router.pathname === `/media/audio/${current.ulid}`} className={style.player} onEnded={next} onRepeat={toggleRepeat} />
       <MiniPlayerButton className={style.next} onClick={next}>
         <IconSkipTrack size="18" type="next" />
       </MiniPlayerButton>
+      <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} playbackRate={speed} autoPlay isVolumeInline isHires={isPlayable && isHires} repeat={repeat} audioRef={audioRef} startTimeRef={startTimeRef} isMain={router.pathname === `/media/audio/${current.ulid}`} className={style.player} onEnded={next} onRepeat={toggleRepeat} />
       <ButtonClose size="l" background="dark_gray" className={style.close} onClick={handleClose} />
     </div>
   )

@@ -1,15 +1,18 @@
 import { useRef, useState, useSyncExternalStore } from 'react'
+import { useTranslation } from 'react-i18next'
 import { AudioDetailsOut } from 'api/schema/media'
-import { MediaPath } from 'utils/constants/enum'
+import { MediaPath, PlayerColor } from 'utils/constants/enum'
+import { playerColorMap } from 'utils/constants/map'
 import { metaTitle } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
+import { isLightPlayer } from 'utils/functions/media/audio'
 import { parseStartTime } from 'utils/functions/media/common'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import ExImage from 'components/parts/ExImage'
-import PlayMark from 'components/parts/PlayMark'
+import IconPlay from 'components/parts/Icon/Play'
 import Lyric from 'components/widgets/Lyric'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
@@ -27,6 +30,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   const { lyric, thumbnail, audio, isPurchased, isPublished, hires, product, ...other } = detail
 
   const router = useRouter()
+  const { t } = useTranslation()
   const { user } = useUser()
   const { current, audioRef, play, playAt, toggle } = useAudioPlayer()
   const timeRef = useRef(-1)
@@ -34,20 +38,22 @@ export default function AudioDetail(props: Props): React.JSX.Element {
 
   const isCurrent = current?.ulid === other.ulid
 
-  const subscribeTime = (onChange: () => void) => {
+  const subscribeAudio = (onChange: () => void) => {
     const element = isCurrent ? audioRef.current : null
+    const events = ['timeupdate', 'play', 'pause']
 
-    const handleTime = () => {
+    const handleChange = () => {
       timeRef.current = element?.currentTime ?? -1
       onChange()
     }
 
     timeRef.current = element?.currentTime ?? -1
-    element?.addEventListener('timeupdate', handleTime)
-    return () => element?.removeEventListener('timeupdate', handleTime)
+    events.forEach((event) => element?.addEventListener(event, handleChange))
+    return () => events.forEach((event) => element?.removeEventListener(event, handleChange))
   }
 
-  const currentTime = useSyncExternalStore(subscribeTime, () => (isCurrent ? timeRef.current : -1))
+  const currentTime = useSyncExternalStore(subscribeAudio, () => (isCurrent ? timeRef.current : -1))
+  const isPlaying = useSyncExternalStore(subscribeAudio, () => isCurrent && audioRef.current?.paused === false)
 
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
   const media = { mediaPath: MediaPath.Audio, ...other }
@@ -73,11 +79,20 @@ export default function AudioDetail(props: Props): React.JSX.Element {
       <MediaDetail isPublished={isPublished} media={media}>
         <div className={cx(style.media_detail_audio, isLyricView && style.expand, !lyric && style.no_lyric)}>
           <div className={style.side}>
-            <button type="button" className={style.jacket} disabled={audio === ''} onClick={handlePlay}>
-              <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
-              {audio !== '' && !isCurrent && <PlayMark className={style.play} />}
-            </button>
+            <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
             <div className={style.actions}>
+              {audio !== '' && (
+                <button
+                  type="button"
+                  title={isPlaying ? t('player.pause') : t('player.play')}
+                  aria-label={isPlaying ? t('player.pause') : t('player.play')}
+                  className={cx(style.play, isLightPlayer(user.playerColor) && style.light, user.playerColor === PlayerColor.Black && style.black)}
+                  style={{ '--player-color': playerColorMap[user.playerColor] } as React.CSSProperties}
+                  onClick={handlePlay}
+                >
+                  <IconPlay size="22" type={isPlaying ? 'pause' : 'play'} />
+                </button>
+              )}
               {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} channel={other.channel} product={product} isPurchased={isOwner || isPurchased} />}
               <PlaylistAdd audioUlid={other.ulid} />
             </div>
