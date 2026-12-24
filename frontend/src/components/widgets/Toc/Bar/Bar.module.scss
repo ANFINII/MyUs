@@ -121,10 +121,17 @@
     border: none;
     border-radius: 6px;
     background: none;
+    transition: color 0.1s, background 0.1s;
     cursor: pointer;
+
+    &:hover {
+      color: rgb(35, 40, 60);
+      background: rgb(240, 240, 240);
+    }
 
     &.active {
       font-weight: 700;
+      color: rgb(35, 40, 60);
       background: rgba(50, 150, 255, 0.12);
     }
   }
