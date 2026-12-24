@@ -13,6 +13,7 @@ import ExImage from 'components/parts/ExImage'
 import AdvertiseVideo from 'components/widgets/AdvertiseVideo'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
+import MediaDetailPin from 'components/widgets/Media/Detail/Pin'
 import style from './Detail.module.scss'
 
 const loadVideoPlayer = () => import('components/widgets/Video')
@@ -63,26 +64,28 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
       <MediaDetail isPublished={isPublished} media={media}>
-        {renderVideo(
-          isLocked ? (
-            <ExImage src={thumbnail} />
-          ) : advertise !== null ? (
-            <AdvertiseVideo item={advertise} mediaUlid={other.ulid} onEnd={handleAdEnd} />
-          ) : (
-            <Suspense fallback={<ExImage src={thumbnail} />}>
-              <VideoPlayer
-                src={video}
-                poster={thumbnail}
-                ulid={other.ulid}
-                scene={sceneUrl(video)}
-                autoPlay={isAutoplay}
-                isTheater={isTheater}
-                renderBreak={renderBreak}
-                onTheater={handleTheater}
-              />
-            </Suspense>
-          ),
-        )}
+        <MediaDetailPin media={media}>
+          {renderVideo(
+            isLocked ? (
+              <ExImage src={thumbnail} />
+            ) : advertise !== null ? (
+              <AdvertiseVideo item={advertise} mediaUlid={other.ulid} onEnd={handleAdEnd} />
+            ) : (
+              <Suspense fallback={<ExImage src={thumbnail} />}>
+                <VideoPlayer
+                  src={video}
+                  poster={thumbnail}
+                  ulid={other.ulid}
+                  scene={sceneUrl(video)}
+                  autoPlay={isAutoplay}
+                  isTheater={isTheater}
+                  renderBreak={renderBreak}
+                  onTheater={handleTheater}
+                />
+              </Suspense>
+            ),
+          )}
+        </MediaDetailPin>
         <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>

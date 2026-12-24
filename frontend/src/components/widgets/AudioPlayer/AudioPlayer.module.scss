@@ -335,6 +335,12 @@
     }
   }
 
+  @container (max-width: 279px) {
+    &.volume_open .repeat {
+      display: none;
+    }
+  }
+
   // 音量波アイコン（ミュートでない時のみ）
 
   &:not(.muted) .volume_button .icon::after {

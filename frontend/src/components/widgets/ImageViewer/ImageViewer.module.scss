@@ -309,3 +309,57 @@
     }
   }
 }
+
+@media screen and (max-width: 760px) and (orientation: portrait) {
+  .viewer {
+    &.pinned:not(.full) {
+      margin: -12px -12px 0 -12px;
+
+      .display {
+        aspect-ratio: 16 / 9;
+
+        .prev,
+        .next {
+          position: absolute;
+          top: 50%;
+          align-self: auto;
+          flex: none;
+          width: 36px;
+          min-width: 0;
+          height: 36px;
+          color: rgba(255, 255, 255, 0.9);
+          border-radius: calc(infinity * 1px);
+          background: rgba(0, 0, 0, 0.6);
+          transform: translateY(-50%);
+          z-index: 10;
+        }
+
+        .prev {
+          left: 8px;
+        }
+
+        .next {
+          right: 8px;
+        }
+
+        .page {
+          position: absolute;
+          inset: 0;
+
+          img {
+            width: 100%;
+            height: 100%;
+            max-height: none;
+            object-fit: contain;
+          }
+        }
+      }
+
+      .footer {
+        border-width: 0 0 1px 0;
+        border-radius: 0;
+        background: rgb(255, 255, 255);
+      }
+    }
+  }
+}

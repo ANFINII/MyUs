@@ -14,6 +14,7 @@ import AudioPlayer from 'components/widgets/AudioPlayer'
 import Lyric from 'components/widgets/Lyric'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
+import MediaDetailPin from 'components/widgets/Media/Detail/Pin'
 import PlaylistAdd from 'components/widgets/PlaylistAdd'
 import style from './Detail.module.scss'
 import HiresDownload from '../HiresDownload'
@@ -51,21 +52,23 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
       <MediaDetail isPublished={isPublished} media={media}>
-        <div className={style.media_detail_audio}>
-          <div className={style.thumbnail_box}>
-            <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
+        <MediaDetailPin media={media}>
+          <div className={style.media_detail_audio}>
+            <div className={style.thumbnail_box}>
+              <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
+            </div>
+            <VStack gap="6" className={style.controls}>
+              <AudioPlayer src={audio} ulid={other.ulid} gain={gain} playbackRate={speed} isVolumeInline repeat={repeat} audioRef={audioRef} isMain onRepeat={handleRepeat} onTimeUpdate={setCurrentTime} />
+              <HStack justify="between">
+                <SpeedControl value={speed} color={audioBarColorMap[user.audioBarColor]} className={style.speed} onChange={handleSpeed} />
+                <div className={style.actions}>
+                  {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} channel={other.channel} product={product} isPurchased={isOwner || isPurchased} />}
+                  <PlaylistAdd audioUlid={other.ulid} />
+                </div>
+              </HStack>
+            </VStack>
           </div>
-          <VStack gap="6" className={style.controls}>
-            <AudioPlayer src={audio} ulid={other.ulid} gain={gain} playbackRate={speed} isVolumeInline repeat={repeat} audioRef={audioRef} isMain onRepeat={handleRepeat} onTimeUpdate={setCurrentTime} />
-            <HStack justify="between">
-              <SpeedControl value={speed} color={audioBarColorMap[user.audioBarColor]} className={style.speed} onChange={handleSpeed} />
-              <div className={style.actions}>
-                {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} channel={other.channel} product={product} isPurchased={isOwner || isPurchased} />}
-                <PlaylistAdd audioUlid={other.ulid} />
-              </div>
-            </HStack>
-          </VStack>
-        </div>
+        </MediaDetailPin>
         {lyric && (
           <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} onSeek={handleSeek} onExpand={handleLyricView} />
         )}

@@ -8,6 +8,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import style from './ImageViewer.module.scss'
 
 const IDLE_MS = 2500
+const PINNED_QUERY = '(max-width: 760px) and (orientation: portrait)'
 
 const scrollToCenter = (element: HTMLDivElement | null) => {
   const list = element?.parentElement
@@ -22,13 +23,14 @@ interface Props {
   labels?: string[]
   isFillScreen?: boolean
   isRtl?: boolean
+  isPinned?: boolean
   onPage?: (page: number) => void
   renderPrev?: (onClose: () => void) => React.ReactNode
   renderNext?: (onClose: () => void) => React.ReactNode
 }
 
 export default function ImageViewer(props: Props): React.JSX.Element {
-  const { pages, labels, isFillScreen = false, isRtl = false, onPage, renderPrev, renderNext } = props
+  const { pages, labels, isFillScreen = false, isRtl = false, isPinned = false, onPage, renderPrev, renderNext } = props
 
   useFullscreenLandscape()
   const viewerRef = useRef<HTMLDivElement>(null)
@@ -62,9 +64,14 @@ export default function ImageViewer(props: Props): React.JSX.Element {
     if (document.fullscreenElement) {
       document.exitFullscreen()
     } else {
-      viewer.requestFullscreen()
+      viewer.requestFullscreen?.()
     }
   }, [])
+
+  const handleZoom = () => {
+    if (isFull) return
+    if (isFillScreen || (isPinned && window.matchMedia(PINNED_QUERY).matches)) handleFull()
+  }
 
   const handleIdle = useCallback(() => {
     setIsIdle(false)
@@ -109,14 +116,14 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   return (
     <div
       ref={viewerRef}
-      className={cx(style.viewer, isFull && style.full, isRtl && style.rtl, isFillScreen && style.fill, isIdle && style.idle)}
+      className={cx(style.viewer, isFull && style.full, isRtl && style.rtl, isFillScreen && style.fill, isPinned && style.pinned, isIdle && style.idle)}
       onMouseMove={isFull && isFillScreen ? handleIdle : undefined}
     >
       <div className={cx(style.display, isConfirm && style.confirmed)}>
         <div className={style.prev} onClick={isRtl ? handleNext : handlePrev}>
           <IconChevron size="32" type="left" />
         </div>
-        <div className={cx(style.page, isFillScreen && !isFull && style.zoom)} onClick={isFillScreen && !isFull ? handleFull : undefined}>
+        <div className={cx(style.page, isFillScreen && !isFull && style.zoom)} onClick={handleZoom}>
           <ExImage src={pages[viewPage]} />
         </div>
         <div className={style.next} onClick={isRtl ? handlePrev : handleNext}>
