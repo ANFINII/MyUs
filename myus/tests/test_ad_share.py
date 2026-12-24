@@ -168,5 +168,6 @@ def test_month_must_be_ended_and_confirmed(make_user: Callable[[str], User], fak
 
     call_command("transfer_ad_shares", "--month", "2026-09")
 
-    assert get_ad_shares(date(2026, 9, 1)).ok_value[0].transfer_amount == 1400
+    share = get_ad_shares(date(2026, 9, 1)).ok_value[0]
+    assert (share.author.nickname, share.transfer_amount) == ("bob", 1400)
     assert AdvertiseShare.objects.count() == 0 and len(fake_payment.transfers) == 0

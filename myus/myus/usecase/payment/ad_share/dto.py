@@ -1,14 +1,14 @@
 from dataclasses import dataclass
+from ...user.dto import AuthorDTO
 
 
 @dataclass(frozen=True, slots=True)
 class AdShareDTO:
-    user_ulid: str
-    nickname: str
     month: str
     amount: int
     balance: int
     transfer_amount: int
+    author: AuthorDTO
 
 
 @dataclass(frozen=True, slots=True)

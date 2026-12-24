@@ -6,7 +6,7 @@ from myus.utils.common.result import FatalError, Result, ValidateError
 from myus.utils.functions.transaction import atomic_result
 from .convert import get_new_shares_data, get_shares_data, get_waiting_shares_data, save_new_shares_data, transfer_share_data
 from .dto import AdShareDTO, AdShareTransferDTO
-from ...user.core import get_user_data
+from ...user.convert import get_author_map_data
 
 
 @Result.shield_exception()
@@ -22,13 +22,13 @@ def get_ad_shares(month: date) -> Result[list[AdShareDTO], ValidateError]:
     waiting = waiting_ret.ok_value
     new_objs = new_ret.ok_value
     objs: list[AdvertiseShareData] = waiting + new_objs
+    author_map_ret = get_author_map_data([o.user_id for o in objs])
+    if author_map_ret.is_err:
+        return Result.err(author_map_ret.err_value)
+
+    author_map = author_map_ret.ok_value
     dtos: list[AdShareDTO] = []
     for obj in objs:
-        user_ret = get_user_data(user_id=obj.user_id)
-        if user_ret.is_err:
-            return Result.err(user_ret.err_value)
-
-        user = user_ret.ok_value
         shares_ret = get_shares_data(FilterOption(user_id=obj.user_id))
         if shares_ret.is_err:
             return Result.err(shares_ret.err_value)
@@ -36,12 +36,11 @@ def get_ad_shares(month: date) -> Result[list[AdShareDTO], ValidateError]:
         shares = shares_ret.ok_value
         balance = sum(s.amount - s.transfer_amount for s in shares if s.month < obj.month)
         dtos.append(AdShareDTO(
-            user_ulid=user.user.ulid if user is not None else "",
-            nickname=user.user.nickname if user is not None else "",
             month=obj.month,
             amount=obj.amount,
             balance=balance,
             transfer_amount=obj.transfer_amount,
+            author=author_map[obj.user_id],
         ))
 
     return Result.ok(dtos)

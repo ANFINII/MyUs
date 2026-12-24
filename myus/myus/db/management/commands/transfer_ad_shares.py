@@ -23,7 +23,7 @@ class Command(BaseCommand):
 
         shares = shares_ret.ok_value
         for share in shares:
-            self.stdout.write(f"{share.month} {share.user_ulid} {share.nickname} 分配 {share.amount}円 繰り越し {share.balance}円 送金 {share.transfer_amount}円")
+            self.stdout.write(f"{share.month} {share.author.ulid} {share.author.nickname} 分配 {share.amount}円 繰り越し {share.balance}円 送金 {share.transfer_amount}円")
         self.stdout.write(f"{len(shares)}件・送金の合計 {sum(s.transfer_amount for s in shares)}円")
 
         if not options["confirm"]:
