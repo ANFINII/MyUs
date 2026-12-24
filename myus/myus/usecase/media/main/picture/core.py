@@ -72,7 +72,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, thumbnail: UploadedFil
         price = price_ret.ok_value
 
     picture_images = [convert_picture_upload(save_picture_upload(i, channel.ulid)) for i in images]
-    thumbnail_path = save_picture_thumbnail(thumbnail, channel.ulid)
+    image_path = save_picture_thumbnail(thumbnail, channel.ulid)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -84,7 +84,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, thumbnail: UploadedFil
         ulid="",
         title=input.title,
         content=input.content,
-        thumbnail=thumbnail_path,
+        thumbnail=image_path,
         is_commercial=input.is_commercial,
         view_count=0,
         like_count=0,
@@ -400,8 +400,8 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, thumbnail: 
     for path in input.images:
         images.append(current_images[path] if path != "" else uploaded_images.pop(0))
 
-    thumbnail_path = save_picture_thumbnail(thumbnail, obj.channel.ulid) if thumbnail is not None else obj.thumbnail
-    update_data = replace(obj, title=input.title, content=input.content, thumbnail=thumbnail_path, is_commercial=input.is_commercial, images=images, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
+    image_path = save_picture_thumbnail(thumbnail, obj.channel.ulid) if thumbnail is not None else obj.thumbnail
+    update_data = replace(obj, title=input.title, content=input.content, thumbnail=image_path, is_commercial=input.is_commercial, images=images, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -412,7 +412,7 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, thumbnail: 
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
-    if thumbnail_path != obj.thumbnail:
+    if image_path != obj.thumbnail:
         delete_thumbnails([obj.thumbnail])
 
     if not obj.is_published and input.is_published:

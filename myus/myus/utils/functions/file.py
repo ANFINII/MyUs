@@ -25,11 +25,11 @@ def avatar_path(type: ImageUpload, ulid: str, extension: str) -> str:
     return f"images/{type.value}/{ulid}/{new_ulid()}{extension}"
 
 
-def thumbnail_path(type: ImageUpload, ulid: str, extension: str) -> str:
+def image_path(type: ImageUpload, ulid: str, extension: str) -> str:
     return f"images/{type.value}/channel_{ulid}/{new_ulid()}{extension}"
 
 
-def small_thumbnail_path(path: str) -> str:
+def thumbnail_path(path: str) -> str:
     directory, name = posixpath.split(path)
     if not posixpath.basename(directory).startswith("channel_") and not directory.startswith("images/quip/"):
         return path
@@ -37,7 +37,7 @@ def small_thumbnail_path(path: str) -> str:
 
 
 def create_thumbnail_url(path: str) -> str:
-    return create_url(small_thumbnail_path(path))
+    return create_url(thumbnail_path(path))
 
 
 def video_path(type: MediaUpload, ulid: str, extension: str) -> str:
@@ -92,7 +92,7 @@ def thumbnail_upload(obj: Any, filename: str) -> str:
         "Chat": ImageUpload.CHAT,
     }
     upload_type = type_map[type(obj).__name__]
-    return thumbnail_path(upload_type, str(obj.channel.ulid), file_extension(filename))
+    return image_path(upload_type, str(obj.channel.ulid), file_extension(filename))
 
 
 def video_upload(obj: Any, filename: str) -> str:
@@ -241,7 +241,7 @@ def delete_stored_files(paths: list[str], storage: Storage) -> None:
 
 
 def delete_thumbnails(paths: list[str]) -> None:
-    delete_stored_files([p for path in paths for p in (path, small_thumbnail_path(path))], public_storage())
+    delete_stored_files([p for path in paths for p in (path, thumbnail_path(path))], public_storage())
 
 
 def original_video_path(path: str) -> str:
