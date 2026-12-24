@@ -1,5 +1,5 @@
 .chat_section {
-  height: calc(100dvh - 56px - var(--search-tag-height) - var(--mini-player-height, 0px));
+  height: calc(100dvh - var(--header-height) - var(--search-tag-height) - var(--mini-player-height, 0px));
   margin: -20px;
   overflow-y: hidden;
 }
@@ -51,7 +51,7 @@
 @media screen and (max-width: 760px) {
   .chat_section {
     --chat-bottom: calc(56px + var(--mini-player-height, 0px));
-    height: calc(100dvh - 56px - var(--search-tag-height));
+    height: calc(100dvh - var(--header-height) - var(--search-tag-height));
     margin: -12px -12px calc(-68px - var(--mini-player-height, 0px)) -12px;
   }
 

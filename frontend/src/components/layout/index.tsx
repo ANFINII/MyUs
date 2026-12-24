@@ -16,7 +16,7 @@ import style from './Layout.module.scss'
 
 const VideoPip = lazy(() => import('components/widgets/VideoPip'))
 
-const MEDIA_DETAIL_PATTERN = /^\/media\/(video|audio|blog|comic|picture)\/[^/]+$/
+const MEDIA_DETAIL_PATTERN = /^\/media\/(video|audio|blog|comic|picture|chat)\/[^/]+/
 
 interface Props {
   children: React.ReactNode
