@@ -2,10 +2,12 @@
   display: grid;
   gap: 20px 40px;
   grid-template-columns: min(40%, 300px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   padding: 40px;
   margin: 0 0 16px 0;
   border-radius: 8px;
   background: rgb(240, 240, 240);
+  container-type: inline-size;
 
   &.no_lyric {
     justify-content: center;
@@ -23,6 +25,7 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
+    align-self: start;
     gap: 12px;
     grid-column: 1;
     grid-row: 2;
@@ -45,6 +48,8 @@
     position: relative;
     grid-column: 2;
     grid-row: 1 / 3;
+    min-height: calc(min(40cqw, 300px) + 60px);
+    transition: min-height 0.3s;
 
     > * {
       position: absolute;
@@ -53,12 +58,6 @@
   }
 
   &.expand {
-    grid-template-rows: auto 1fr;
-
-    .actions {
-      align-self: start;
-    }
-
     .lyric {
       min-height: 528px;
     }
@@ -96,8 +95,8 @@
   .media_detail_audio {
     gap: 8px;
     grid-template-columns: 160px minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
     padding: 8px;
+    transition: grid-template-columns 0.3s;
 
     &.no_lyric {
       grid-template-columns: minmax(0, 1fr);
@@ -113,7 +112,6 @@
     }
 
     .actions {
-      align-self: start;
       gap: 4px;
     }
 
@@ -128,10 +126,13 @@
     }
 
     .lyric {
-      min-height: 280px;
+      min-height: 0;
 
       > div {
+        position: static;
+        height: 280px;
         max-height: none;
+        transition: height 0.3s;
       }
     }
 
@@ -140,7 +141,6 @@
         min-height: 0;
 
         > div {
-          position: static;
           height: 528px;
           max-height: none;
         }
@@ -151,11 +151,7 @@
 
 @media screen and (max-width: 520px) {
   .media_detail_audio.expand {
-    grid-template-columns: 100px minmax(0, 1fr);
-
-    .actions {
-      gap: 0;
-    }
+    grid-template-columns: 120px minmax(0, 1fr);
   }
 }
 
