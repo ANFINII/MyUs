@@ -1,57 +1,112 @@
 .media_detail_audio {
-  display: flex;
-  align-items: center;
+  display: grid;
   gap: 16px;
-  padding: 12px;
+  grid-template-columns: min(40%, 300px) minmax(0, 1fr);
+  padding: 16px;
   margin: 0 0 16px 0;
+  color: rgb(255, 255, 255);
   border-radius: 8px;
   background: rgb(20, 20, 20);
 
-  .thumbnail_box {
-    flex-shrink: 0;
-    width: calc(2.5em + 52px);
-    height: calc(2.5em + 52px);
+  &.no_lyric {
+    justify-content: center;
+    grid-template-columns: min(100%, 300px);
   }
 
   .thumbnail {
     width: 100%;
-    height: 100%;
+    aspect-ratio: 1;
     object-fit: cover;
     border-radius: 8px;
-    cursor: default;
   }
 
-  .controls {
-    flex: 1;
-    min-width: 0;
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
-  .speed {
-    width: 50%;
+  .lyric {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+
+    > * {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .play {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin-right: auto;
+    color: rgb(255, 255, 255);
+    border: none;
+    border-radius: calc(infinity * 1px);
+    background: var(--player-color);
+    cursor: pointer;
+
+    &.light {
+      color: rgb(60, 60, 60);
+    }
+
+    &.black {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  .triangle {
+    transform: translateX(2px);
   }
 }
 
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+@media screen and (max-width: 760px) {
+  .media_detail_audio {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+
+    &.no_lyric {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .thumbnail {
+      justify-self: center;
+      width: min(100%, 220px);
+    }
+
+    .actions {
+      grid-row: auto;
+    }
+
+    .lyric {
+      grid-column: auto;
+      grid-row: auto;
+
+      > * {
+        position: static;
+      }
+    }
+
+    &.expand {
+      .thumbnail,
+      .actions {
+        display: none;
+      }
+    }
+  }
 }
 
 @media screen and (max-width: 760px) and (orientation: portrait) {
   .media_detail_audio {
     margin: -12px -12px 16px -12px;
     border-radius: 0;
-
-    .controls > div {
-      flex-wrap: wrap;
-    }
-
-    .speed {
-      flex: 1 1 160px;
-    }
-
-    .actions {
-      margin-left: auto;
-    }
   }
 }

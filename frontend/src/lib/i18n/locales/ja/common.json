@@ -1220,6 +1220,8 @@
     "create": "作成して追加"
   },
   "player": {
+    "play": "再生",
+    "pause": "一時停止",
     "playlist": "プレイリスト",
     "playlistNow": "再生中のプレイリスト",
     "playlistHint": "プレイリストを選ぶと、先頭から再生します",
@@ -1230,7 +1232,6 @@
     "playlistAllSub": "{{playlists}}つのプレイリスト　{{count}}曲",
     "filterAll": "すべて",
     "hires": "ハイレゾ",
-    "standard": "標準",
     "speed": "速度",
     "repeat": {
       "off": "リピートなし",

@@ -8,6 +8,7 @@ import { FetchError } from 'utils/constants/enum'
 import { ALL_PLAYLIST } from 'utils/constants/playlist'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useClickOutside } from 'components/hooks/useClickOutside'
+import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ButtonClose from 'components/parts/Button/Close'
@@ -23,10 +24,11 @@ import MiniPlayerTitle from './Title'
 import style from './MiniPlayer.module.scss'
 
 export default function MiniPlayer(): React.JSX.Element {
+  const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
   const { handleToast } = useToast()
-  const { current, playlistUlid, audioRef, isShuffle, isHires, isHiresOnly, repeat, isPlayableHires, play, next, prev, toggleShuffle, toggleRepeat, close } = useAudioPlayer()
+  const { current, playlistUlid, audioRef, startTimeRef, speed, isShuffle, isHires, isHiresOnly, repeat, isPlayableHires, play, next, prev, toggleShuffle, toggleRepeat, close } = useAudioPlayer()
   const miniPlayerRef = useRef<HTMLDivElement>(null)
   const [isPlaylist, setIsPlaylist] = useState<boolean>(false)
   const [playlists, setPlaylists] = useState<PlaylistOut[]>([])
@@ -88,7 +90,7 @@ export default function MiniPlayer(): React.JSX.Element {
       <MiniPlayerButton title={t('player.shuffle')} isActive={isShuffle} className={style.shuffle} onClick={toggleShuffle}>
         <IconShuffle size="16" />
       </MiniPlayerButton>
-      <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} autoPlay isVolumeInline isHires={isPlayable && isHires} repeat={repeat} audioRef={audioRef} className={style.player} onEnded={next} onRepeat={toggleRepeat} />
+      <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} playbackRate={speed} autoPlay isVolumeInline isHires={isPlayable && isHires} repeat={repeat} audioRef={audioRef} startTimeRef={startTimeRef} isMain={router.pathname === `/media/audio/${current.ulid}`} className={style.player} onEnded={next} onRepeat={toggleRepeat} />
       <MiniPlayerButton className={style.prev} onClick={prev}>
         <IconSkipTrack size="18" type="prev" />
       </MiniPlayerButton>

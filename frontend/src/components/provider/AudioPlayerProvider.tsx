@@ -1,25 +1,27 @@
 import { useRef, useState, createContext } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { hiresListQuery } from 'lib/query/options'
-import { RepeatMode } from 'types/internal/media/common'
-import { AudioOut } from 'api/schema/media'
+import { AudioTrack, RepeatMode } from 'types/internal/media/common'
 import { shuffleItems } from 'utils/functions/common'
 import { getIsHires, saveIsHires } from 'utils/functions/media/common'
 import { useUser } from 'components/hooks/useUser'
 
 export interface AudioPlayerContextValue {
-  current: AudioOut | undefined
-  queue: AudioOut[]
+  current: AudioTrack | undefined
+  queue: AudioTrack[]
   index: number
   playlistUlid: string
   audioRef: React.RefObject<HTMLAudioElement | null>
+  startTimeRef: React.RefObject<number>
+  speed: number
   isShuffle: boolean
   isHires: boolean
   isHiresOnly: boolean
   repeat: RepeatMode
-  isPlayableHires: (audio: AudioOut) => boolean
-  play: (queue: AudioOut[], index: number, playlistUlid?: string, isOnly?: boolean) => void
-  playShuffle: (queue: AudioOut[], playlistUlid?: string, isOnly?: boolean) => void
+  isPlayableHires: (audio: AudioTrack) => boolean
+  play: (queue: AudioTrack[], index: number, playlistUlid?: string, isOnly?: boolean) => void
+  playAt: (audio: AudioTrack, time: number) => void
+  playShuffle: (queue: AudioTrack[], playlistUlid?: string, isOnly?: boolean) => void
   toggle: () => void
   next: () => void
   prev: () => void
@@ -27,6 +29,7 @@ export interface AudioPlayerContextValue {
   toggleShuffle: () => void
   toggleRepeat: () => void
   toggleHires: () => void
+  setSpeed: (speed: number) => void
   setIsHiresOnly: (isOnly: boolean) => void
   close: () => void
 }
@@ -35,7 +38,7 @@ export const AudioPlayerContext = createContext<AudioPlayerContextValue | undefi
 
 const NEXT_REPEAT: Record<RepeatMode, RepeatMode> = { off: 'all', all: 'one', one: 'off' }
 
-const shuffleFrom = (items: AudioOut[], first: AudioOut): AudioOut[] => [first, ...shuffleItems(items.filter((m) => m.ulid !== first.ulid))]
+const shuffleFrom = (items: AudioTrack[], first: AudioTrack): AudioTrack[] => [first, ...shuffleItems(items.filter((m) => m.ulid !== first.ulid))]
 
 interface Props {
   children: React.ReactNode
@@ -47,13 +50,15 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { data: hiresList } = useQuery({ ...hiresListQuery(), enabled: user.isActive })
   const audioRef = useRef<HTMLAudioElement>(null)
+  const startTimeRef = useRef(0)
+  const [speed, setSpeed] = useState<number>(1)
   const [index, setIndex] = useState<number>(0)
   const [isShuffle, setIsShuffle] = useState<boolean>(false)
   const [isHires, setIsHires] = useState<boolean>(getIsHires)
   const [isHiresOnly, setIsHiresOnly] = useState<boolean>(false)
   const [repeat, setRepeat] = useState<RepeatMode>('off')
-  const [original, setOriginal] = useState<AudioOut[]>([])
-  const [queue, setQueue] = useState<AudioOut[]>([])
+  const [original, setOriginal] = useState<AudioTrack[]>([])
+  const [queue, setQueue] = useState<AudioTrack[]>([])
   const [playlistUlid, setPlaylistUlid] = useState<string>('')
 
   const close = () => {
@@ -63,16 +68,17 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
 
   const current = queue[index]
   const hiresUlids = new Set(user.isActive ? hiresList?.ulids : [])
-  const isPlayableHires = (audio: AudioOut) => audio.audio !== '' && hiresUlids.has(audio.ulid)
+  const isPlayableHires = (audio: AudioTrack) => audio.audio !== '' && hiresUlids.has(audio.ulid)
   const isFiltered = isHiresOnly && queue.some(isPlayableHires)
-  const isAllowed = (audio: AudioOut) => !isFiltered || isPlayableHires(audio)
+  const isAllowed = (audio: AudioTrack) => !isFiltered || isPlayableHires(audio)
 
-  const play = (items: AudioOut[], i: number, ulid = '', isOnly = false) => {
+  const play = (items: AudioTrack[], i: number, ulid = '', isOnly = false) => {
     const playable = items.filter((item) => item.audio !== '')
     const isOnlyHires = isOnly && playable.some(isPlayableHires)
     const picked = items[i]
     const first = isOnlyHires && picked && !isPlayableHires(picked) ? playable.find(isPlayableHires) : picked
     if (!first || first.audio === '') return
+    startTimeRef.current = 0
     delete document.documentElement.dataset.hideSidebar
     setPlaylistUlid(ulid)
     setIsHiresOnly(isOnlyHires)
@@ -86,9 +92,15 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
     setIndex(playable.indexOf(first))
   }
 
-  const playShuffle = (items: AudioOut[], ulid = '', isOnly = false) => {
+  const playAt = (audio: AudioTrack, time: number) => {
+    play([audio], 0)
+    startTimeRef.current = time
+  }
+
+  const playShuffle = (items: AudioTrack[], ulid = '', isOnly = false) => {
     const playable = items.filter((item) => item.audio !== '')
     if (playable.length === 0) return
+    startTimeRef.current = 0
     delete document.documentElement.dataset.hideSidebar
     setPlaylistUlid(ulid)
     setIsShuffle(true)
@@ -149,6 +161,6 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
 
   const select = (i: number) => setIndex(i)
   const toggleRepeat = () => setRepeat(NEXT_REPEAT[repeat])
-  const value = { current, queue, index, playlistUlid, audioRef, isShuffle, isHires, isHiresOnly, repeat, isPlayableHires, play, playShuffle, toggle, next, prev, select, toggleShuffle, toggleRepeat, toggleHires, setIsHiresOnly, close }
+  const value = { current, queue, index, playlistUlid, audioRef, startTimeRef, speed, isShuffle, isHires, isHiresOnly, repeat, isPlayableHires, play, playAt, playShuffle, toggle, next, prev, select, toggleShuffle, toggleRepeat, toggleHires, setSpeed, setIsHiresOnly, close }
   return <AudioPlayerContext.Provider value={value}>{children}</AudioPlayerContext.Provider>
 }

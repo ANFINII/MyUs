@@ -15,13 +15,14 @@ interface Props {
   lyric: string
   currentTime: number
   isExpand: boolean
+  isPanel?: boolean
   className?: string
   onSeek: (time: number) => void
   onExpand?: () => void
 }
 
 export default function Lyric(props: Props): React.JSX.Element {
-  const { lyric, currentTime, isExpand, className, onSeek, onExpand } = props
+  const { lyric, currentTime, isExpand, isPanel = false, className, onSeek, onExpand } = props
 
   const { t } = useTranslation()
   const boxRef = useRef<HTMLDivElement>(null)
@@ -56,7 +57,7 @@ export default function Lyric(props: Props): React.JSX.Element {
   }, [activeIndex, isExpand, isSynced])
 
   return (
-    <div className={cx(style.lyric, isSynced && style.synced, isExpand && style.expand, className)}>
+    <div className={cx(style.lyric, isSynced && style.synced, isPanel && style.panel, isExpand && style.expand, className)}>
       {onExpand && (
         <div className={style.header}>
           <span className={style.title}>{t('manage.form.lyric')}</span>

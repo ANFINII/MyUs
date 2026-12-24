@@ -1,11 +1,14 @@
 import { LyricLine, ParsedLyric } from 'types/internal/media/common'
 import { HiresOut } from 'api/schema/media'
+import { PlayerColor } from 'utils/constants/enum'
 import { PRICE_UNIT } from 'utils/functions/price'
 
 const TIME_TAG = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g
 const TIME_INPUT = /^\[?(\d{1,2}):([0-5]\d)(?:[.:](\d{1,3}))?\]?$/
 
 const toSeconds = (minutes: string, seconds: string, fraction: string | undefined): number => Number(minutes) * 60 + Number(seconds) + (fraction ? Number(`0.${fraction}`) : 0)
+
+export const isLightPlayer = (color: PlayerColor): boolean => [PlayerColor.Yellow, PlayerColor.Pink, PlayerColor.White].includes(color)
 
 export const parseLyric = (lyric: string): ParsedLyric => {
   const rows = lyric.split(/\r?\n/)

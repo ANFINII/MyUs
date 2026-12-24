@@ -1,24 +1,21 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
-import { RepeatMode } from 'types/internal/media/common'
 import { AudioDetailsOut } from 'api/schema/media'
-import { MediaPath } from 'utils/constants/enum'
-import { audioBarColorMap } from 'utils/constants/map'
+import { MediaPath, PlayerColor } from 'utils/constants/enum'
+import { playerColorMap } from 'utils/constants/map'
 import { metaTitle } from 'utils/functions/common'
-import { hiresLabel } from 'utils/functions/media/audio'
+import cx from 'utils/functions/cx'
+import { isLightPlayer } from 'utils/functions/media/audio'
+import { parseStartTime } from 'utils/functions/media/common'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
+import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import ExImage from 'components/parts/ExImage'
-import SpeedControl from 'components/parts/SpeedControl'
-import HStack from 'components/parts/Stack/Horizontal'
-import VStack from 'components/parts/Stack/Vertical'
-import AudioPlayer from 'components/widgets/AudioPlayer'
-import HiresToggle from 'components/widgets/HiresToggle'
+import IconPlay from 'components/parts/Icon/Play'
 import Lyric from 'components/widgets/Lyric'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
-import MediaDetailPin from 'components/widgets/Media/Detail/Pin'
 import PlaylistAdd from 'components/widgets/PlaylistAdd'
 import style from './Detail.module.scss'
 import HiresDownload from '../HiresDownload'
@@ -30,27 +27,49 @@ interface Props {
 export default function AudioDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { lyric, thumbnail, audio, gain, isPurchased, isPublished, hires, product, ...other } = detail
+  const { lyric, thumbnail, audio, isPurchased, isPublished, hires, product, ...other } = detail
 
+  const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
-  const { isHires } = useAudioPlayer()
-  const [speed, setSpeed] = useState<number>(1)
-  const [currentTime, setCurrentTime] = useState<number>(0)
+  const { current, audioRef, play, playAt, toggle } = useAudioPlayer()
+  const timeRef = useRef(-1)
   const [isLyricView, setIsLyricView] = useState<boolean>(false)
-  const [repeat, setRepeat] = useState<RepeatMode>('off')
-  const audioRef = useRef<HTMLAudioElement>(null)
+
+  const isCurrent = current?.ulid === other.ulid
+
+  const subscribeAudio = (onChange: () => void) => {
+    const element = isCurrent ? audioRef.current : null
+    const events = ['timeupdate', 'play', 'pause']
+
+    const handleChange = () => {
+      timeRef.current = element?.currentTime ?? -1
+      onChange()
+    }
+
+    timeRef.current = element?.currentTime ?? -1
+    events.forEach((event) => element?.addEventListener(event, handleChange))
+    return () => events.forEach((event) => element?.removeEventListener(event, handleChange))
+  }
+
+  const currentTime = useSyncExternalStore(subscribeAudio, () => (isCurrent ? timeRef.current : -1))
+  const isPlaying = useSyncExternalStore(subscribeAudio, () => isCurrent && audioRef.current?.paused === false)
 
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
-  const isPlayable = !!hires && (isOwner || isPurchased) && audio !== ''
   const media = { mediaPath: MediaPath.Audio, ...other }
 
   const handleLyricView = () => setIsLyricView(!isLyricView)
-  const handleRepeat = () => setRepeat(repeat === 'off' ? 'one' : 'off')
+
+  const handlePlay = () => {
+    if (isCurrent) return toggle()
+    const startTime = parseStartTime(String(router.query.t ?? ''))
+    if (startTime > 0) return playAt(detail, startTime)
+    play([detail], 0)
+  }
 
   const handleSeek = (time: number) => {
     const element = audioRef.current
-    if (!element) return
+    if (!isCurrent || !element) return playAt(detail, time)
     element.currentTime = time
     element.play()?.catch(() => {})
   }
@@ -58,27 +77,30 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
       <MediaDetail isPublished={isPublished} media={media}>
-        <MediaDetailPin media={media}>
-          <div className={style.media_detail_audio}>
-            <div className={style.thumbnail_box}>
-              <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
-            </div>
-            <VStack gap="6" className={style.controls}>
-              <AudioPlayer key={other.ulid} src={audio} ulid={other.ulid} gain={gain} playbackRate={speed} isVolumeInline isHires={isPlayable && isHires} repeat={repeat} audioRef={audioRef} isMain onRepeat={handleRepeat} onTimeUpdate={setCurrentTime} />
-              <HStack justify="between">
-                <SpeedControl value={speed} color={audioBarColorMap[user.audioBarColor]} className={style.speed} onChange={setSpeed} />
-                <div className={style.actions}>
-                  {isPlayable && <HiresToggle size="20" label={isHires ? hiresLabel(hires) : t('player.standard')} />}
-                  {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} channel={other.channel} product={product} isPurchased={isOwner || isPurchased} />}
-                  <PlaylistAdd audioUlid={other.ulid} />
-                </div>
-              </HStack>
-            </VStack>
+        <div className={cx(style.media_detail_audio, isLyricView && style.expand, !lyric && style.no_lyric)}>
+          <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
+          <div className={style.actions}>
+            {audio !== '' && (
+              <button
+                type="button"
+                title={isPlaying ? t('player.pause') : t('player.play')}
+                aria-label={isPlaying ? t('player.pause') : t('player.play')}
+                className={cx(style.play, isLightPlayer(user.playerColor) && style.light, user.playerColor === PlayerColor.Black && style.black)}
+                style={{ '--player-color': playerColorMap[user.playerColor] } as React.CSSProperties}
+                onClick={handlePlay}
+              >
+                <IconPlay size="22" type={isPlaying ? 'pause' : 'play'} className={cx(!isPlaying && style.triangle)} />
+              </button>
+            )}
+            {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} channel={other.channel} product={product} isPurchased={isOwner || isPurchased} />}
+            <PlaylistAdd audioUlid={other.ulid} />
           </div>
-        </MediaDetailPin>
-        {lyric && (
-          <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} onSeek={handleSeek} onExpand={handleLyricView} />
-        )}
+          {lyric && (
+            <div className={style.lyric}>
+              <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} isPanel onSeek={handleSeek} onExpand={handleLyricView} />
+            </div>
+          )}
+        </div>
         <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>

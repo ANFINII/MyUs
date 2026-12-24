@@ -73,3 +73,39 @@
     }
   }
 }
+
+.lyric.panel {
+  max-height: 344px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  background: none;
+
+  .header {
+    display: none;
+  }
+
+  .body {
+    padding: 8px 16px;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .lyric.panel {
+    max-height: 245px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: none;
+
+    .header {
+      display: flex;
+      padding: 8px 0 8px 4px;
+    }
+
+    .body {
+      padding: 8px 4px;
+    }
+
+    &.expand {
+      max-height: 528px;
+    }
+  }
+}

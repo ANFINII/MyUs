@@ -1,4 +1,7 @@
+import { AudioOut } from 'api/schema/media'
 export type RepeatMode = 'off' | 'all' | 'one'
+
+export type AudioTrack = Pick<AudioOut, 'ulid' | 'title' | 'thumbnail' | 'audio' | 'gain' | 'channel'>
 
 export interface TocHeading {
   id: string

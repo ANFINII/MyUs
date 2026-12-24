@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   width: 800px;
-  height: 360px;
+  height: 400px;
   margin: 0 auto;
   color: rgb(255, 255, 255);
   border-radius: 6px;
@@ -46,6 +46,12 @@
       align-items: center;
       gap: 12px;
     }
+  }
+
+  .speed {
+    flex-shrink: 0;
+    padding: 0 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .body {
@@ -99,18 +105,33 @@
     border-radius: 0;
 
     .body {
-      flex-direction: column;
+      display: contents;
+    }
+
+    .speed {
+      order: 2;
+    }
+
+    .audios {
+      order: 3;
+      min-height: 0;
+    }
+
+    .footer {
+      order: 4;
     }
 
     .playlists {
       display: flex;
       flex-direction: row;
       gap: 8px;
+      flex-shrink: 0;
       width: auto;
       padding: 8px 12px;
       border-right: none;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       overflow: auto hidden;
+      order: 1;
     }
   }
 }

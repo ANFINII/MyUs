@@ -3,12 +3,12 @@ import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { hiresQuery } from 'lib/query/options'
 import { RepeatMode } from 'types/internal/media/common'
-import { MediaType, PlayerColor } from 'utils/constants/enum'
+import { MediaType } from 'utils/constants/enum'
 import { audioBarColorMap, playerColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
-import { SKIP_SECONDS, gainVolume, getVolume, parseStartTime, saveVolume } from 'utils/functions/media/common'
-import { useRouter } from 'components/hooks/useRouter'
+import { isLightPlayer } from 'utils/functions/media/audio'
+import { SKIP_SECONDS, gainVolume, getVolume, saveVolume } from 'utils/functions/media/common'
 import { useUser } from 'components/hooks/useUser'
 import { useWatch } from 'components/hooks/useWatch'
 import IconRepeat from 'components/parts/Icon/Repeat'
@@ -28,6 +28,7 @@ interface Props {
   isHires?: boolean
   repeat?: RepeatMode
   audioRef?: React.RefObject<HTMLAudioElement | null>
+  startTimeRef?: React.RefObject<number>
   isMain?: boolean
   className?: string
   onEnded?: () => void
@@ -36,9 +37,8 @@ interface Props {
 }
 
 export default function AudioPlayer(props: Props): React.JSX.Element {
-  const { src, ulid = '', gain = 0, playbackRate = 1, autoPlay = false, isVolumeInline = false, isHires = false, repeat = 'off', audioRef: sharedAudioRef, isMain = false, className, onEnded, onRepeat, onTimeUpdate } = props
+  const { src, ulid = '', gain = 0, playbackRate = 1, autoPlay = false, isVolumeInline = false, isHires = false, repeat = 'off', audioRef: sharedAudioRef, startTimeRef, isMain = false, className, onEnded, onRepeat, onTimeUpdate } = props
 
-  const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
   const { handleWatchPlay, handleWatchPause, handleWatchTimeUpdate } = useWatch(MediaType.Audio, ulid)
@@ -172,8 +172,9 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
     }
     setIsLoadedOnce(true)
     if (autoPlay) audio.play()?.catch(() => {})
-    const startTime = parseStartTime(String(router.query.t ?? ''))
-    if (isMain && startTime > 0 && startTime < audio.duration) audio.currentTime = startTime
+    const startTime = startTimeRef?.current ?? 0
+    if (startTime > 0 && startTime < audio.duration) audio.currentTime = startTime
+    if (startTimeRef) startTimeRef.current = 0
   }
 
   const handleProgress = () => {
@@ -235,7 +236,7 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
 
   return (
     <div
-      className={cx(style.player, isPlaying && style.playing, isMuted && style.muted, isVolumeInline && style.volume_inline, isVolumeOpen && style.volume_open, [PlayerColor.Yellow, PlayerColor.Pink, PlayerColor.White].includes(user.playerColor) && style.light, className)}
+      className={cx(style.player, isPlaying && style.playing, isMuted && style.muted, isVolumeInline && style.volume_inline, isVolumeOpen && style.volume_open, isLightPlayer(user.playerColor) && style.light, className)}
       style={{ '--player-color': playerColorMap[user.playerColor], '--bar-color': audioBarColorMap[user.audioBarColor] } as React.CSSProperties}
     >
       <div className={style.playpause} onClick={handlePlayPause}>
