@@ -324,11 +324,16 @@
             display: flex;
           }
         }
+
+        .skip_back,
+        .skip_forward {
+          display: none;
+        }
       }
     }
   }
 
-  @container (max-width: 419px) {
+  @container (max-width: 339px) {
     .skip_back,
     .skip_forward {
       display: none;
