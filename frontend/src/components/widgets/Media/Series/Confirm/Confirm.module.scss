@@ -1,4 +1,4 @@
-.next {
+.box {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -67,7 +67,7 @@
 }
 
 @media screen and (max-width: 760px) {
-  .next {
+  .box {
     gap: 12px;
     max-width: 360px;
 

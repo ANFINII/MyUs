@@ -2344,6 +2344,8 @@
     },
     "comic": {
       "paywallTitle": "Read the rest of this comic",
+      "prevConfirm": "Read the previous one?",
+      "prev": "Read previous",
       "nextConfirm": "Read the next one?",
       "next": "Read next"
     },

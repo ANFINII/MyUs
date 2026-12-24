@@ -140,7 +140,7 @@
     align-items: center;
     background: rgb(20, 20, 20);
 
-    &.ended {
+    &.confirmed {
       > .prev,
       > .next {
         visibility: hidden;
@@ -178,7 +178,7 @@
       }
     }
 
-    .end {
+    .confirm {
       position: absolute;
       inset: 0;
       display: flex;
@@ -298,7 +298,7 @@
 @media screen and (max-width: 760px) {
   .viewer {
     &:not(.full) {
-      .end {
+      .confirm {
         bottom: -57px;
         border-radius: 0 0 6px 6px;
       }

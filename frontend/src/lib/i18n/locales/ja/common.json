@@ -2324,6 +2324,8 @@
     },
     "comic": {
       "paywallTitle": "この続きを読むには",
+      "prevConfirm": "前を読みますか？",
+      "prev": "前を読む",
       "nextConfirm": "次を読みますか？",
       "next": "次を読む"
     },
