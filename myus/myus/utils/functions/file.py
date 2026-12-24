@@ -31,7 +31,7 @@ def thumbnail_path(type: ImageUpload, ulid: str, extension: str) -> str:
 
 def small_thumbnail_path(path: str) -> str:
     directory, name = posixpath.split(path)
-    if not posixpath.basename(directory).startswith("channel_"):
+    if not posixpath.basename(directory).startswith("channel_") and not directory.startswith("images/quip/"):
         return path
     return posixpath.join(directory, f"{Path(name).stem}_small.webp")
 
