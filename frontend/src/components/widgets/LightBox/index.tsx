@@ -9,6 +9,7 @@ interface Props {
   height?: string
   src: string
   title?: string
+  className?: string
 }
 
 export default function LightBox(props: Props): React.JSX.Element {

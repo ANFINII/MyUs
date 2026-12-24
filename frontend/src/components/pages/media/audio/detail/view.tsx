@@ -11,8 +11,8 @@ import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
-import ExImage from 'components/parts/ExImage'
 import IconPlay from 'components/parts/Icon/Play'
+import LightBox from 'components/widgets/LightBox'
 import Lyric from 'components/widgets/Lyric'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
@@ -80,7 +80,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
       <MediaDetail isPublished={isPublished} media={media}>
         <MediaDetailPin media={media}>
           <div className={cx(style.media_detail_audio, isLyricView && style.expand, !lyric && style.no_lyric)}>
-            <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
+            <LightBox src={thumbnail || other.channel.avatar} title={other.title} className={style.thumbnail} />
             <div className={style.actions}>
               {audio !== '' && (
                 <button
