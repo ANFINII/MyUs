@@ -2,7 +2,7 @@ import pytest
 from collections.abc import Callable
 from datetime import date, datetime, timedelta, timezone
 from django.contrib.admin import AdminSite
-from django.contrib.messages.storage.fallback import FallbackStorage
+from django.contrib.messages.storage.session import SessionStorage
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.http import HttpRequest
@@ -198,7 +198,7 @@ def open_seller(owner: User) -> None:
 def admin_request() -> HttpRequest:
     request = HttpRequest()
     setattr(request, "session", {})
-    setattr(request, "_messages", FallbackStorage(request))
+    setattr(request, "_messages", SessionStorage(request))
     return request
 
 
