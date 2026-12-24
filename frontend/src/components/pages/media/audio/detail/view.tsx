@@ -1,4 +1,4 @@
-import { ChangeEvent, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RepeatMode } from 'types/internal/media/common'
 import { AudioDetailsOut } from 'api/schema/media'
@@ -47,7 +47,6 @@ export default function AudioDetail(props: Props): React.JSX.Element {
 
   const handleLyricView = () => setIsLyricView(!isLyricView)
   const handleRepeat = () => setRepeat(repeat === 'off' ? 'one' : 'off')
-  const handleSpeed = (e: ChangeEvent<HTMLInputElement>) => setSpeed(Number(e.target.value))
 
   const handleSeek = (time: number) => {
     const element = audioRef.current
@@ -67,7 +66,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
             <VStack gap="6" className={style.controls}>
               <AudioPlayer key={other.ulid} src={audio} ulid={other.ulid} gain={gain} playbackRate={speed} isVolumeInline isHires={isPlayable && isHires} repeat={repeat} audioRef={audioRef} isMain onRepeat={handleRepeat} onTimeUpdate={setCurrentTime} />
               <HStack justify="between">
-                <SpeedControl value={speed} color={audioBarColorMap[user.audioBarColor]} className={style.speed} onChange={handleSpeed} />
+                <SpeedControl value={speed} color={audioBarColorMap[user.audioBarColor]} className={style.speed} onChange={setSpeed} />
                 <div className={style.actions}>
                   {isPlayable && <HiresToggle size="20" label={isHires ? hiresLabel(hires) : t('player.standard')} />}
                   {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} channel={other.channel} product={product} isPurchased={isOwner || isPurchased} />}
