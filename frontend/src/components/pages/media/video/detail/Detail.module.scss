@@ -1,40 +1,55 @@
+.media_detail_main {
+  grid-area: video;
+  min-width: 0;
+}
+
 .media_detail_video {
+  border-radius: 12px;
   background: rgb(20, 20, 20);
+  overflow: hidden;
 
   .contents {
-    width: 72%;
+    width: 100%;
     margin: 0 auto;
     cursor: pointer;
+    aspect-ratio: 16 / 9;
+
+    > * {
+      width: 100%;
+      height: 100%;
+    }
 
     img {
       width: 100%;
-    }
-
-    &.advertise {
-      aspect-ratio: 16 / 9;
+      height: 100%;
+      object-fit: contain;
     }
   }
 
   &.theater {
-    margin: -20px -20px 0 -20px;
+    margin: -12px -12px 0 -12px;
+    border-radius: 0;
 
     .contents {
       width: min(100%, calc((100dvh - 114px - var(--search-tag-height)) * 16 / 9));
-      aspect-ratio: 16 / 9;
     }
   }
 }
 
 @media screen and (max-width: 760px) {
-  .media_detail_video {
+  .media_detail_main {
     margin: -12px -12px 0 -12px;
+  }
 
-    .contents {
-      width: 100%;
-    }
+  .media_detail_video {
+    border-radius: 0;
 
     &.theater {
-      margin: -12px -12px 0 -12px;
+      margin: 0;
+
+      .contents {
+        width: 100%;
+      }
     }
   }
 }

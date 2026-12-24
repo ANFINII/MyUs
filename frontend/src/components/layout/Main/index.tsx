@@ -14,12 +14,13 @@ interface Props {
   search?: Search
   isHeader?: boolean
   isFooter?: boolean
+  isDetail?: boolean
   button?: React.ReactNode
   children: React.ReactNode
 }
 
 export default function Main(props: Props): React.JSX.Element {
-  const { title, metaTitle, type = 'defalt', size, search, isHeader = true, isFooter = type === 'table', button, children } = props
+  const { title, metaTitle, type = 'defalt', size, search, isHeader = true, isFooter = type === 'table', isDetail = false, button, children } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -27,7 +28,7 @@ export default function Main(props: Props): React.JSX.Element {
   const content = size ? <div className={cx(style.content, style[size])}>{children}</div> : children
 
   return (
-    <main className={style.main}>
+    <main className={cx(style.main, isDetail && style.detail)}>
       <Meta title={metaTitle || title} />
       {type === 'defalt' && (
         <>

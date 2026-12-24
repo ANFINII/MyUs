@@ -1,6 +1,14 @@
 /* z-indexは0〜100の10刻みとします。 */
 /* 全体のデザイン */
 
+:root {
+  --header-height: 56px;
+
+  @media screen and (max-width: 760px) {
+    --header-height: 48px;
+  }
+}
+
 html,
 body {
   overflow: hidden;

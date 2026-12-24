@@ -6,7 +6,7 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  height: 56px;
+  height: var(--header-height);
   padding: 0 12px;
   background: linear-gradient(60deg, rgb(0, 0, 50) 0%, rgb(10, 115, 120) 60%, rgb(255, 0, 130) 100%);
   z-index: 10;
@@ -31,10 +31,10 @@
 
   .trend {
     position: absolute;
-    top: 56px;
+    top: var(--header-height);
     left: 0;
     width: 100%;
-    height: calc(100dvh - 56px);
+    height: calc(100dvh - var(--header-height));
     padding: 12px;
     color: rgb(20, 20, 20);
     background: rgb(255, 255, 255);

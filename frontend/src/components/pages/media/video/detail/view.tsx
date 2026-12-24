@@ -55,38 +55,45 @@ export default function VideoDetail(props: Props): React.JSX.Element {
 
   const renderVideo = (content: React.ReactNode) => (
     <div className={cx(style.media_detail_video, isTheater && style.theater)}>
-      <div className={cx(style.contents, advertise !== null && style.advertise)}>{content}</div>
+      <div className={style.contents}>{content}</div>
     </div>
   )
 
   const renderBreak = videoAd ? (onEnd: () => void) => <AdvertiseVideo item={videoAd} mediaUlid={other.ulid} onEnd={() => handleBreakEnd(onEnd)} /> : undefined
 
   return (
-    <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
+    <Main metaTitle={metaTitle(detail.title, detail.channel.name)} isDetail>
       <MediaDetail isPublished={isPublished} media={media}>
-        <MediaDetailPin media={media}>
-          {renderVideo(
-            isLocked ? (
-              <ExImage src={thumbnail} />
-            ) : advertise !== null ? (
-              <AdvertiseVideo item={advertise} mediaUlid={other.ulid} onEnd={handleAdEnd} />
-            ) : (
-              <Suspense fallback={<ExImage src={thumbnail} />}>
-                <VideoPlayer
-                  src={video}
-                  poster={thumbnail}
-                  ulid={other.ulid}
-                  scene={sceneUrl(video)}
-                  autoPlay={isAutoplay}
-                  isTheater={isTheater}
-                  renderBreak={renderBreak}
-                  onTheater={handleTheater}
-                />
-              </Suspense>
-            ),
-          )}
-        </MediaDetailPin>
-        <MediaDetailCommon media={media} list={list} series={series} />
+        <MediaDetailCommon
+          media={media}
+          list={list}
+          series={series}
+          isTheater={isTheater}
+          main={
+            <MediaDetailPin media={media} className={style.media_detail_main}>
+              {renderVideo(
+                isLocked ? (
+                  <ExImage src={thumbnail} />
+                ) : advertise !== null ? (
+                  <AdvertiseVideo item={advertise} mediaUlid={other.ulid} onEnd={handleAdEnd} />
+                ) : (
+                  <Suspense fallback={<ExImage src={thumbnail} />}>
+                    <VideoPlayer
+                      src={video}
+                      poster={thumbnail}
+                      ulid={other.ulid}
+                      scene={sceneUrl(video)}
+                      autoPlay={isAutoplay}
+                      isTheater={isTheater}
+                      renderBreak={renderBreak}
+                      onTheater={handleTheater}
+                    />
+                  </Suspense>
+                ),
+              )}
+            </MediaDetailPin>
+          }
+        />
       </MediaDetail>
     </Main>
   )
