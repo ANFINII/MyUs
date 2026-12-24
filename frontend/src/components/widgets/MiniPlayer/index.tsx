@@ -80,20 +80,25 @@ export default function MiniPlayer(): React.JSX.Element {
           <span className={style.channel}>{current.channel.name}</span>
         </div>
       </div>
-      <div className={style.playlist}>
-        <MiniPlayerButton title={t('player.playlist')} isOpen={isPlaylist} isActive={!!playlistUlid} onClick={handlePlaylist}>
-          <IconPlaylist size="18" />
+      <div className={style.actions}>
+        <div className={style.playlist}>
+          <MiniPlayerButton title={t('player.playlist')} isOpen={isPlaylist} isActive={!!playlistUlid} onClick={handlePlaylist}>
+            <IconPlaylist size="18" />
+          </MiniPlayerButton>
+          {isPlaylist && <MiniPlayerPlaylist playlists={playlists} onPlaylist={handlePlaylistPlay} onAllPlay={handleAllPlay} />}
+        </div>
+        {isPlayable && (
+          <MiniPlayerButton title={t('player.hires')} isActive={isHires} isPressed={isHires} onClick={toggleHires}>
+            <IconHires size="18" type="line" />
+          </MiniPlayerButton>
+        )}
+        <MiniPlayerButton title={t('player.shuffle')} isActive={isShuffle} onClick={toggleShuffle}>
+          <IconShuffle size="18" />
         </MiniPlayerButton>
-        {isPlaylist && <MiniPlayerPlaylist playlists={playlists} onPlaylist={handlePlaylistPlay} onAllPlay={handleAllPlay} />}
+        <MiniPlayerButton className={style.close} onClick={handleClose}>
+          <IconCross size="16" />
+        </MiniPlayerButton>
       </div>
-      {isPlayable && (
-        <MiniPlayerButton title={t('player.hires')} isActive={isHires} isPressed={isHires} className={style.hires} onClick={toggleHires}>
-          <IconHires size="18" type="line" />
-        </MiniPlayerButton>
-      )}
-      <MiniPlayerButton title={t('player.shuffle')} isActive={isShuffle} className={style.shuffle} onClick={toggleShuffle}>
-        <IconShuffle size="18" />
-      </MiniPlayerButton>
       <div className={style.controls}>
         <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} playbackRate={speed} autoPlay isVolumeInline isHires={isPlayable && isHires} repeat={repeat} audioRef={audioRef} startTimeRef={startTimeRef} isMain={router.pathname === `/media/audio/${current.ulid}`} className={style.player} onEnded={next} onRepeat={toggleRepeat} />
         <div className={style.track}>
@@ -105,9 +110,6 @@ export default function MiniPlayer(): React.JSX.Element {
           </MiniPlayerButton>
         </div>
       </div>
-      <MiniPlayerButton className={style.close} onClick={handleClose}>
-        <IconCross size="16" />
-      </MiniPlayerButton>
     </div>
   )
 }

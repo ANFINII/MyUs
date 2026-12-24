@@ -59,6 +59,14 @@
     gap: 12px;
   }
 
+  .actions {
+    display: contents;
+  }
+
+  .close {
+    order: 1;
+  }
+
   .playlist {
     display: flex;
     flex-shrink: 0;
@@ -79,12 +87,12 @@
 
   .mini_player {
     display: grid;
-    column-gap: 0;
+    column-gap: 8px;
     row-gap: 4px;
-    grid-template-columns: 40px minmax(0, 1fr) repeat(4, auto);
+    grid-template-columns: 40px minmax(0, 1fr) auto;
     grid-template-areas:
-      "thumbnail info playlist hires shuffle close"
-      "controls controls controls controls controls controls";
+      "thumbnail info actions"
+      "controls controls controls";
     height: 103px;
     padding: 8px 8px 8px 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -95,28 +103,14 @@
 
     .info {
       grid-area: info;
-      margin-left: 8px;
     }
 
-    .playlist {
-      grid-area: playlist;
-      justify-content: center;
+    .actions {
+      display: flex;
+      grid-area: actions;
+      gap: 8px;
     }
 
-    .hires {
-      grid-area: hires;
-    }
-
-    .shuffle {
-      grid-area: shuffle;
-      justify-self: center;
-    }
-
-
-    .close {
-      grid-area: close;
-      justify-self: center;
-    }
 
     .controls {
       grid-area: controls;
@@ -124,7 +118,7 @@
     }
 
     .track {
-      gap: 0;
+      gap: 8px;
     }
 
     .prev,
