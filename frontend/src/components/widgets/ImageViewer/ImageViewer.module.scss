@@ -167,14 +167,11 @@
     .page {
       flex: 0 1 auto;
 
-      &.zoom {
-        cursor: zoom-in;
-      }
-
       img {
         display: block;
         max-width: 100%;
         max-height: calc(100dvh - 240px);
+        cursor: default;
       }
     }
 

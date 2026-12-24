@@ -73,11 +73,6 @@ export default function ImageViewer(props: Props): React.JSX.Element {
     }
   }, [isOverlay, isPinned])
 
-  const handleZoom = () => {
-    if (isFull || isOverlay || window.matchMedia('(pointer: coarse)').matches) return
-    if (isFillScreen) handleFull()
-  }
-
   const handleIdle = useCallback(() => {
     setIsIdle(false)
     window.clearTimeout(idleRef.current)
@@ -125,7 +120,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
         <div className={style.prev} onClick={isRtl ? handleNext : handlePrev}>
           <IconChevron size="32" type="left" />
         </div>
-        <div className={cx(style.page, isFillScreen && !isFull && style.zoom)} onClick={handleZoom}>
+        <div className={style.page}>
           <ExImage src={pages[viewPage]} />
         </div>
         <div className={style.next} onClick={isRtl ? handlePrev : handleNext}>
