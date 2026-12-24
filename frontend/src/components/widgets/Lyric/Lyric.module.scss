@@ -76,8 +76,7 @@
 
 .lyric.panel {
   max-height: 344px;
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   background: none;
 
   &.expand {
@@ -85,7 +84,7 @@
   }
 
   .header {
-    padding: 0 0 8px 16px;
+    padding: 8px 8px 8px 16px;
   }
 
   .body {
@@ -96,15 +95,13 @@
 @media screen and (max-width: 760px) {
   .lyric.panel {
     max-height: 245px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    border-left: none;
 
     .header {
-      padding: 8px 0 8px 4px;
+      padding: 8px 8px 8px 12px;
     }
 
     .body {
-      padding: 8px 4px;
+      padding: 8px 12px;
     }
 
     &.expand {
