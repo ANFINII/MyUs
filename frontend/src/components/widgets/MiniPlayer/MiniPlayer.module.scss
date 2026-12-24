@@ -33,10 +33,6 @@
     height: 18px;
   }
 
-  .hires {
-    margin: -4px 0 -4px auto;
-  }
-
   .channel {
     font-size: 12px;
     text-overflow: ellipsis;
@@ -45,8 +41,30 @@
     overflow: hidden;
   }
 
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
   .player {
     flex: 1;
+    min-width: 0;
+  }
+
+  .track {
+    display: flex;
+    gap: 12px;
+  }
+
+  .actions {
+    display: contents;
+  }
+
+  .close {
+    order: 1;
   }
 
   .playlist {
@@ -54,13 +72,6 @@
     flex-shrink: 0;
   }
 
-  .shuffle svg path {
-    stroke-width: 0.25px;
-  }
-
-  .close {
-    flex-shrink: 0;
-  }
 }
 
 :global(body):has(.mini_player) :global(main) {
@@ -69,18 +80,6 @@
 }
 
 @media screen and (max-width: 960px) {
-  .mini_player {
-    gap: 8px;
-
-    .info {
-      flex: 0 1 140px;
-      width: auto;
-      min-width: 80px;
-    }
-  }
-}
-
-@media screen and (max-width: 880px) {
   :global(body):has(.mini_player) :global(main) {
     --mini-player-height: 103px;
     padding-bottom: 119px;
@@ -88,12 +87,12 @@
 
   .mini_player {
     display: grid;
-    column-gap: 0;
+    column-gap: 8px;
     row-gap: 4px;
-    grid-template-columns: 40px minmax(0, 1fr) repeat(3, 32px);
+    grid-template-columns: 40px minmax(0, 1fr) auto;
     grid-template-areas:
-      "thumbnail info playlist shuffle close"
-      "player player player prev next";
+      "thumbnail info actions"
+      "controls controls controls";
     height: 103px;
     padding: 8px 8px 8px 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -104,36 +103,27 @@
 
     .info {
       grid-area: info;
-      margin-left: 8px;
     }
 
-    .playlist {
-      grid-area: playlist;
-      justify-content: center;
+    .actions {
+      display: flex;
+      grid-area: actions;
+      gap: 8px;
     }
 
-    .shuffle {
-      grid-area: shuffle;
-      justify-self: center;
+
+    .controls {
+      grid-area: controls;
+      gap: 8px;
     }
 
-    .prev {
-      grid-area: prev;
-      justify-self: center;
+    .track {
+      gap: 8px;
     }
 
+    .prev,
     .next {
-      grid-area: next;
-      justify-self: center;
-    }
-
-    .close {
-      grid-area: close;
-      justify-self: center;
-    }
-
-    .player {
-      grid-area: player;
+      width: 32px;
     }
   }
 }

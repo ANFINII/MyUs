@@ -76,7 +76,14 @@
 
 .hires {
   flex-shrink: 0;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgb(220, 220, 220);
+
+  path {
+    stroke: currentColor;
+    stroke-linejoin: round;
+    stroke-width: 0.2px;
+    vector-effect: non-scaling-stroke;
+  }
 
   &.active {
     color: rgb(0, 240, 240);
@@ -120,7 +127,7 @@
   }
 }
 
-@media screen and (max-width: 880px) {
+@media screen and (max-width: 960px) {
   .item.playlist {
     width: auto;
     height: 28px;
