@@ -1,9 +1,9 @@
 .main {
   position: relative;
-  top: calc(56px + var(--search-tag-height));
+  top: calc(var(--header-height) + var(--search-tag-height));
   left: 72px;
   width: calc(100% - 72px);
-  height: calc(100% - 56px - var(--search-tag-height));
+  height: calc(100% - var(--header-height) - var(--search-tag-height));
   padding: 20px;
   overflow-x: hidden;
   overflow-y: auto;

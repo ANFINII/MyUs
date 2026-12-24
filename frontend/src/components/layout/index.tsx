@@ -37,7 +37,9 @@ export default function Layout(props: Props): React.JSX.Element {
 
   return (
     <div className={cx(style.layout, !user.isSearchTagShown && style.no_search_tag, isMediaDetail && style.media_detail)}>
-      <Header loading={loading} />
+      <div className={style.header}>
+        <Header loading={loading} />
+      </div>
       <SideBar />
       {user.isSearchTagShown && (
         <div className={style.search_tag}>
