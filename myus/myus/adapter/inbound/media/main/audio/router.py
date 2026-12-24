@@ -178,7 +178,11 @@ class AudioAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         series_objs, _ = series_ret.ok_value
+        member_ret = get_member_audio_ulids(user_id, objs + series_objs)
+        if member_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
+        unlocked = frozenset(member_ret.ok_value)
         data = AudioDetailsOut(
             detail=AudioDetailOut(
                 ulid=obj.ulid,
@@ -203,8 +207,8 @@ class AudioAPI:
                 channel=convert_channel(obj.channel),
                 mediaUser=convert_media_user(obj.mediaUser),
             ),
-            list=convert_audios(objs),
-            series=MediaSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_audios(series_objs)),
+            list=convert_audios(objs, unlocked=unlocked),
+            series=MediaSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_audios(series_objs, unlocked=unlocked)),
         )
 
         return 200, data

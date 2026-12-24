@@ -1,0 +1,16 @@
+.jacket_box {
+  position: relative;
+  flex-shrink: 0;
+
+  &:hover .playlist_add {
+    opacity: 1;
+  }
+
+  .playlist_add {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    opacity: 0;
+    transition: opacity 0.2s, background-color 0.2s;
+  }
+}
