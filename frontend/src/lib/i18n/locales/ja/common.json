@@ -2314,11 +2314,8 @@
     "blog": {
       "promotion": "この記事はプロモーションを含みます",
       "promotionBadge": "PR",
-      "paidLine": "有料の続き",
+      "paidLine": "ここから先は有料部分です",
       "paywallTitle": "この続きを読むには",
-      "paidRest": "残り{{text}}文字・画像{{count}}枚",
-      "paidTextRest": "残り{{text}}文字",
-      "paidImageRest": "残り画像{{count}}枚",
       "prevArticle": "前の記事",
       "nextArticle": "次の記事"
     },

@@ -258,7 +258,6 @@
 - 有料部分 `paid_text` と値段。有料部分があれば `Product` を作り、値段はそこに持つ。有料部分を空にすると `Product` を消す
   - 有料部分と値段の組み合わせの誤りは FE で出す
   - 詳細 `GET /media/blog/{ulid}` は、投稿者本人と買った人にだけ `paid_text` を返し、ほかの人には空にする。一覧には有料部分を入れない
-  - 詳細は、有料部分の文字数 `paid_text_count` と画像の枚数 `paid_image_count` も返す。空白とリンクのカードは文字数に入れない。買っていない人には、購入の枠に残りの文字数と画像の枚数を出し、無料部分の終わりを薄くする
   - 買う：`POST /payment/product/checkout` に `product.ulid` を送る。[payment.md](payment.md) の「Product」
 - 作成と編集の画面のエディタ `widgets/TextEditor` に、AI 連携を設定した人向けの AI がある。本文と有料部分のどちらのエディタにも付く。鍵と `Plan.is_ai` の条件は、チャットの AI と同じ。FE の状態と handler は `useAi` にまとめる
   - 添削 `POST /media/blog/ai/proofread`・`ask_blog_proofread_ai`：誤字 `Typo`・表記ゆれ `Notation`・わかりやすさ `Clarity`・構成 `Structure` の提案を10件まで返す。AI の返事は JSON だけ受け、本文にない文字を指す提案は捨てる。FE は本文から `before` を探して、`after` に書き換える。構成の提案は読むだけ

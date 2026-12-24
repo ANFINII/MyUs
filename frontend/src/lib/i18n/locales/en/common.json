@@ -2332,13 +2332,8 @@
     "blog": {
       "promotion": "This post contains promotions",
       "promotionBadge": "PR",
-      "paidLine": "Paid content",
+      "paidLine": "The rest of this article is paid",
       "paywallTitle": "Read the rest of this article",
-      "paidRest_one": "{{text}} characters and {{count}} image left",
-      "paidRest_other": "{{text}} characters and {{count}} images left",
-      "paidTextRest": "{{text}} characters left",
-      "paidImageRest_one": "{{count}} image left",
-      "paidImageRest_other": "{{count}} images left",
       "prevArticle": "Previous article",
       "nextArticle": "Next article"
     },

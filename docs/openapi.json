@@ -18839,14 +18839,6 @@
             "title": "Paid Text",
             "type": "string"
           },
-          "paid_text_count": {
-            "title": "Paid Text Count",
-            "type": "integer"
-          },
-          "paid_image_count": {
-            "title": "Paid Image Count",
-            "type": "integer"
-          },
           "thumbnail": {
             "title": "Thumbnail",
             "type": "string"
@@ -18893,8 +18885,6 @@
           "hashtags",
           "richtext",
           "paid_text",
-          "paid_text_count",
-          "paid_image_count",
           "thumbnail",
           "is_promotion",
           "is_purchased",

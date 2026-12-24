@@ -1,6 +1,5 @@
 import { MouseEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import cx from 'utils/functions/cx'
 import { addHeadingLinks, decorateCodeBlocks } from 'utils/functions/media/blog'
 import { useRouter } from 'components/hooks/useRouter'
 import Alert from 'components/parts/Alert'
@@ -14,11 +13,10 @@ interface Props {
   richtext: string
   paidText: string
   isPromotion: boolean
-  isFade?: boolean
 }
 
 export default function BlogArticle(props: Props): React.JSX.Element {
-  const { richtext, paidText, isPromotion, isFade } = props
+  const { richtext, paidText, isPromotion } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -59,7 +57,7 @@ export default function BlogArticle(props: Props): React.JSX.Element {
   }
 
   return (
-    <div className={cx(style.article, isFade && style.fade)} onClick={handleClick}>
+    <div className={style.article} onClick={handleClick}>
       {isPromotion && <Alert type="info">{t('media.blog.promotion')}</Alert>}
       <FormatHtml content={decorate(richtext)} isSponsored={isPromotion} />
       {paidText !== '' && (

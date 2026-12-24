@@ -43,12 +43,3 @@ def remove_ai_heads(html: str) -> str:
 def html_text(value: str) -> str:
     text = re.sub(r"<br\s*/?>|</p>|</li>|</div>", "\n", value)
     return html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
-
-
-def text_count(value: str) -> int:
-    text = re.sub(r'<div[^>]*data-type="link-card"[^>]*>.*?</div>', "", value, flags=re.S)
-    return len(re.sub(r"\s", "", html_text(text)))
-
-
-def image_count(value: str) -> int:
-    return len(re.findall(r"<img\b", value))

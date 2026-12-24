@@ -198,8 +198,6 @@ export interface BlogListOut {
 export interface BlogDetailOut extends MediaDetailOut {
   richtext: string
   paidText: string
-  paidTextCount: number
-  paidImageCount: number
   thumbnail: string
   isPromotion: boolean
   isPurchased: boolean

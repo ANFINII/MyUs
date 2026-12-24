@@ -287,8 +287,6 @@ class BlogAPI:
                 content=obj.content,
                 richtext=obj.richtext,
                 paid_text=obj.paid_text,
-                paid_text_count=obj.paid_text_count,
-                paid_image_count=obj.paid_image_count,
                 thumbnail=obj.thumbnail,
                 is_promotion=obj.is_promotion,
                 is_purchased=obj.is_purchased,
