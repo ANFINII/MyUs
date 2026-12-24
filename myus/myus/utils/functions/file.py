@@ -9,7 +9,7 @@ from django.core import signing
 from django.core.files.storage import Storage, storages
 from .common import create_url, new_ulid
 from ..common.logger import log
-from ..constants.upload import UPLOAD_TOKEN_EXPIRE, UPLOAD_URL_EXPIRE, MultipartUploadData
+from ..constants.upload import UPLOAD_TOKEN_EXPIRE, UPLOAD_URL_EXPIRE, HIRES_STREAM_EXPIRE, MultipartUploadData
 from ..enum.upload import ImageUpload, MediaUpload
 
 
@@ -134,6 +134,13 @@ def picture_storage() -> Storage:
 def create_download_url(storage: Storage, name: str) -> str:
     if isinstance(storage, S3Storage):
         url: str = storage.url(name, parameters={"ResponseContentDisposition": f'attachment; filename="{Path(name).name}"'})
+        return url
+    return storage.url(name)
+
+
+def create_stream_url(storage: Storage, name: str) -> str:
+    if isinstance(storage, S3Storage):
+        url: str = storage.url(name, parameters={"ResponseContentType": "audio/flac"}, expire=HIRES_STREAM_EXPIRE)
         return url
     return storage.url(name)
 

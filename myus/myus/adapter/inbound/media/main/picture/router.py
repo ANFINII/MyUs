@@ -244,7 +244,7 @@ class PictureAPI:
 
     @staticmethod
     @router.get("/{ulid}/download", response={200: PictureUrlOut, 400: ErrorOut, 500: ErrorOut})
-    def get_download(request: HttpRequest, ulid: str):
+    def get_download_url(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
         user_id_ret = auth_check(request)

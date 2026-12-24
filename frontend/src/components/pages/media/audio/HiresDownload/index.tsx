@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { getHires } from 'api/internal/media/common'
+import { getHiresDownloadUrl } from 'api/internal/media/common'
 import { postPaymentProductCheckout } from 'api/internal/payment'
 import { ChannelOut } from 'api/schema/channel'
 import { HiresOut } from 'api/schema/media'
@@ -36,7 +36,7 @@ export default function HiresDownload(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { loading, handleLoading, handlePayment } = usePayment()
   const { handleToast } = useToast()
-  const isReflecting = useReflect(router.query.paid === product.ulid && !isPurchased, queryKeys.mediaAudio(audioUlid))
+  const isReflecting = useReflect(router.query.paid === product.ulid && !isPurchased, queryKeys.mediaAudioAll)
   const [isModal, setIsModal] = useState<boolean>(router.query.paid === product.ulid)
 
   const isClosed = product.status === ProductStatus.Stopped
@@ -47,7 +47,7 @@ export default function HiresDownload(props: Props): React.JSX.Element {
 
   const handleDownload = async () => {
     handleLoading(true)
-    const ret = await getHires(audioUlid)
+    const ret = await getHiresDownloadUrl(audioUlid)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Get), true)
@@ -72,7 +72,7 @@ export default function HiresDownload(props: Props): React.JSX.Element {
         {isPurchased ? (
           <p className="fs_14">{hiresLabel(hires)}</p>
         ) : (
-          <PurchaseWall kind="download" title={hiresLabel(hires)} channel={channel} price={product.price} isClosed={isClosed} isReflecting={isReflecting} isCompact />
+          <PurchaseWall kind="hires" title={hiresLabel(hires)} channel={channel} price={product.price} isClosed={isClosed} isReflecting={isReflecting} isCompact />
         )}
       </Modal>
     </>

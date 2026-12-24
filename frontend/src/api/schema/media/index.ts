@@ -111,6 +111,10 @@ export interface AudioUpdateIn {
   hires?: File
 }
 
+export interface HiresListOut {
+  ulids: string[]
+}
+
 export interface HiresUrlOut {
   url: string
 }

@@ -32,6 +32,10 @@ class AudioUpdateIn(BaseModel):
     published_at: datetime
 
 
+class HiresListOut(BaseModel):
+    ulids: list[str]
+
+
 class HiresUrlOut(BaseModel):
     url: str
 

@@ -106,7 +106,9 @@ export const apiAudiosMe = base + '/media/audio/me'
 export const apiAudioMe = (ulid: string) => base + `/media/audio/me/${ulid}`
 export const apiAudios = base + '/media/audio'
 export const apiAudio = (ulid: string) => base + `/media/audio/${ulid}`
+export const apiHiresList = base + '/media/audio/hires'
 export const apiHires = (ulid: string) => base + `/media/audio/${ulid}/hires`
+export const apiHiresDownloadUrl = (ulid: string) => base + `/media/audio/${ulid}/hires/download`
 
 export const apiBlogsMe = base + '/media/blog/me'
 export const apiBlogMe = (ulid: string) => base + `/media/blog/me/${ulid}`
@@ -126,7 +128,7 @@ export const apiPicturesMe = base + '/media/picture/me'
 export const apiPictureMe = (ulid: string) => base + `/media/picture/me/${ulid}`
 export const apiPictures = base + '/media/picture'
 export const apiPicture = (ulid: string) => base + `/media/picture/${ulid}`
-export const apiPictureDownload = (ulid: string) => base + `/media/picture/${ulid}/download`
+export const apiPictureDownloadUrl = (ulid: string) => base + `/media/picture/${ulid}/download`
 
 export const apiChatsMe = base + '/media/chat/me'
 export const apiChatMe = (ulid: string) => base + `/media/chat/me/${ulid}`
