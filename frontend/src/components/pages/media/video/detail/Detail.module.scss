@@ -5,13 +5,17 @@
     width: 72%;
     margin: 0 auto;
     cursor: pointer;
+    aspect-ratio: 16 / 9;
+
+    > * {
+      width: 100%;
+      height: 100%;
+    }
 
     img {
       width: 100%;
-    }
-
-    &.advertise {
-      aspect-ratio: 16 / 9;
+      height: 100%;
+      object-fit: contain;
     }
   }
 
@@ -20,7 +24,6 @@
 
     .contents {
       width: min(100%, calc((100dvh - 114px - var(--search-tag-height)) * 16 / 9));
-      aspect-ratio: 16 / 9;
     }
   }
 }

@@ -55,7 +55,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
 
   const renderVideo = (content: React.ReactNode) => (
     <div className={cx(style.media_detail_video, isTheater && style.theater)}>
-      <div className={cx(style.contents, advertise !== null && style.advertise)}>{content}</div>
+      <div className={style.contents}>{content}</div>
     </div>
   )
 
