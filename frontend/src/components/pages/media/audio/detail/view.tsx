@@ -1,4 +1,4 @@
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AudioDetailsOut } from 'api/schema/media'
 import { MediaPath, PlayerColor } from 'utils/constants/enum'
@@ -11,8 +11,8 @@ import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
-import ExImage from 'components/parts/ExImage'
 import IconPlay from 'components/parts/Icon/Play'
+import LightBox from 'components/widgets/LightBox'
 import Lyric from 'components/widgets/Lyric'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
@@ -33,8 +33,9 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
-  const { current, audioRef, play, playAt, toggle } = useAudioPlayer()
+  const { current, queue, audioRef, play, playAt, toggle } = useAudioPlayer()
   const timeRef = useRef(-1)
+  const playingRef = useRef(current?.ulid)
   const [isLyricView, setIsLyricView] = useState<boolean>(false)
 
   const isCurrent = current?.ulid === other.ulid
@@ -58,19 +59,28 @@ export default function AudioDetail(props: Props): React.JSX.Element {
 
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
   const media = { mediaPath: MediaPath.Audio, ...other }
+  const seriesIndex = series.items.findIndex((item) => item.ulid === other.ulid)
+  const tracks = seriesIndex >= 0 ? series.items : [detail]
+
+  useEffect(() => {
+    const previous = playingRef.current
+    playingRef.current = current?.ulid
+    if (previous !== other.ulid || !current || current.ulid === other.ulid) return
+    if (queue.every((track) => series.items.some((item) => item.ulid === track.ulid))) router.replace(`/media/audio/${current.ulid}`)
+  }, [current, queue, series.items, other.ulid, router])
 
   const handleLyricView = () => setIsLyricView(!isLyricView)
 
   const handlePlay = () => {
     if (isCurrent) return toggle()
     const startTime = parseStartTime(String(router.query.t ?? ''))
-    if (startTime > 0) return playAt(detail, startTime)
-    play([detail], 0)
+    if (startTime > 0) return playAt(detail, startTime, tracks)
+    play(tracks, Math.max(seriesIndex, 0))
   }
 
   const handleSeek = (time: number) => {
     const element = audioRef.current
-    if (!isCurrent || !element) return playAt(detail, time)
+    if (!isCurrent || !element) return playAt(detail, time, tracks)
     element.currentTime = time
     element.play()?.catch(() => {})
   }
@@ -80,7 +90,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
       <MediaDetail isPublished={isPublished} media={media}>
         <MediaDetailPin media={media}>
           <div className={cx(style.media_detail_audio, isLyricView && style.expand, !lyric && style.no_lyric)}>
-            <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
+            <LightBox src={thumbnail || other.channel.avatar} title={other.title} className={style.thumbnail} />
             <div className={style.actions}>
               {audio !== '' && (
                 <button

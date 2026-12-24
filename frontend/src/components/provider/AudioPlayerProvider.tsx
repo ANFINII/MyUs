@@ -20,7 +20,7 @@ export interface AudioPlayerContextValue {
   repeat: RepeatMode
   isPlayableHires: (audio: AudioTrack) => boolean
   play: (queue: AudioTrack[], index: number, playlistUlid?: string, isOnly?: boolean) => void
-  playAt: (audio: AudioTrack, time: number) => void
+  playAt: (audio: AudioTrack, time: number, queue?: AudioTrack[]) => void
   playShuffle: (queue: AudioTrack[], playlistUlid?: string, isOnly?: boolean) => void
   toggle: () => void
   next: () => void
@@ -92,8 +92,14 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
     setIndex(playable.indexOf(first))
   }
 
-  const playAt = (audio: AudioTrack, time: number) => {
-    play([audio], 0)
+  const playAt = (audio: AudioTrack, time: number, items: AudioTrack[] = [audio]) => {
+    play(
+      items,
+      Math.max(
+        items.findIndex((m) => m.ulid === audio.ulid),
+        0,
+      ),
+    )
     startTimeRef.current = time
   }
 

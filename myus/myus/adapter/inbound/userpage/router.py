@@ -1,6 +1,7 @@
 from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
+from myus.usecase.media.main.audio.core import get_member_audio_ulids
 from myus.usecase.channel.core import get_channel_data, get_user_channels
 from myus.usecase.subscribe.core import get_subscribe_channels
 from myus.usecase.user.core import get_visible_user_data
@@ -124,9 +125,17 @@ class UserpageAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         media = media_ret.ok_value
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        member_ret = get_member_audio_ulids(user_id_ret.ok_value, media.audios)
+        if member_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
         data = UserpageMediaOut(
             videos=convert_videos(media.videos),
-            audios=convert_audios(media.audios),
+            audios=convert_audios(media.audios, unlocked=frozenset(member_ret.ok_value)),
             blogs=convert_blogs(media.blogs),
             comics=convert_comics(media.comics),
             pictures=convert_pictures(media.pictures),

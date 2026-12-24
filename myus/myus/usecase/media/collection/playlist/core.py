@@ -8,7 +8,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, NotFoundError, Result
 from .convert import audio_thumbnail, audio_urls, check_playlist_limit_data, get_audio_data, get_audio_ids_data, get_hidden_audio_ids_data, get_own_playlist_data, get_playlist_data, get_playlists_data, is_visible_audio, keep_hidden_audio_ids, playlist_thumbnail
 from .dto import PlaylistCreateDTO, PlaylistDetailDTO, PlaylistDTO, PlaylistUpdateDTO
-from ....payment.membership.convert import get_channel_member_data
+from ...main.audio.core import get_member_audio_ulids
 from ....user.convert import get_author_data
 from ....user.core import get_user_data
 
@@ -79,16 +79,10 @@ def get_playlist(user_id: int | None, ulid: str) -> Result[PlaylistDetailDTO, Fi
     all_audios = audios_ret.ok_value
     audios = [m for m in all_audios if is_visible_audio(m, user_id)]
     thumbnail_ulids = [m.ulid for m in audios if obj.thumbnail and audio_thumbnail(m) == obj.thumbnail]
-    member_by_channel: dict[int, bool] = {}
-    for m in audios:
-        if m.is_limited and m.channel.id not in member_by_channel:
-            member_ret = get_channel_member_data(m.channel, user_id)
-            if member_ret.is_err:
-                return Result.err(member_ret.err_value)
+    member_ret = get_member_audio_ulids(user_id, audios)
+    if member_ret.is_err:
+        return Result.err(member_ret.err_value)
 
-            member_by_channel[m.channel.id] = member_ret.ok_value
-
-    member_audio_ulids = [m.ulid for m in audios if m.is_limited and member_by_channel[m.channel.id]]
     return Result.ok(PlaylistDetailDTO(
         ulid=obj.ulid,
         thumbnail_ulid=thumbnail_ulids[0] if len(thumbnail_ulids) > 0 else "",
@@ -100,7 +94,7 @@ def get_playlist(user_id: int | None, ulid: str) -> Result[PlaylistDetailDTO, Fi
         updated_at=obj.updated_at,
         author=author,
         audios=audio_urls(audios),
-        member_audio_ulids=member_audio_ulids,
+        member_audio_ulids=member_ret.ok_value,
     ))
 
 

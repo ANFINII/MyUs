@@ -157,6 +157,20 @@ def get_audios(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int
 
 
 @Result.shield_exception()
+def get_member_audio_ulids(user_id: int | None, objs: list[AudioData]) -> Result[list[str], FatalError]:
+    member_by_channel: dict[int, bool] = {}
+    for m in objs:
+        if m.is_limited and m.channel.id not in member_by_channel:
+            member_ret = get_channel_member_data(m.channel, user_id)
+            if member_ret.is_err:
+                return Result.err(member_ret.err_value)
+
+            member_by_channel[m.channel.id] = member_ret.ok_value
+
+    return Result.ok([m.ulid for m in objs if m.is_limited and member_by_channel[m.channel.id]])
+
+
+@Result.shield_exception()
 def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) -> Result[AudioDetailDTO, FindError]:
     repo = injector.get(AudioInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=is_published), SortOption(), PageOption(limit=1))

@@ -3,19 +3,8 @@
   text-decoration: none;
 }
 
-.thumbnail_box {
-  display: flex;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 192px;
-  height: 108px;
-  border-radius: 12px;
-  background: rgb(20, 20, 20);
-  overflow: hidden;
-}
-
-.square {
-  width: 108px;
-  height: 108px;
-  object-fit: cover;
+.info_link {
+  display: block;
+  height: 100%;
+  text-decoration: none;
 }

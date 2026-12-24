@@ -1,6 +1,7 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
+from myus.usecase.media.main.audio.core import get_member_audio_ulids
 from myus.usecase.media.metadata.relation.core import get_media_relation, get_relation_children, update_relation, delete_relation
 from myus.usecase.media.metadata.relation.dto import RelationParentDTO
 from myus.utils.common.logger import log
@@ -97,12 +98,16 @@ class RelationAPI:
                     assert_never(ret.err_value)
 
         obj = ret.ok_value
+        member_ret = get_member_audio_ulids(user_id, obj.children.audios)
+        if member_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
         data = RelationChildrenOut(
             is_owner=obj.is_owner,
             parent=RelationParentOut(media_type=obj.parent.media_type, ulid=obj.parent.ulid, title=obj.parent.title, thumbnail=obj.parent.thumbnail, channel_name=obj.parent.channel_name, channel_avatar=obj.parent.channel_avatar, published_at=obj.parent.published_at),
             children=HomeOut(
                 videos=convert_videos(obj.children.videos),
-                audios=convert_audios(obj.children.audios),
+                audios=convert_audios(obj.children.audios, unlocked=frozenset(member_ret.ok_value)),
                 blogs=convert_blogs(obj.children.blogs),
                 comics=convert_comics(obj.children.comics),
                 pictures=convert_pictures(obj.children.pictures),
