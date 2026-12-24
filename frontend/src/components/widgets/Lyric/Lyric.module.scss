@@ -77,7 +77,7 @@
 .lyric.panel {
   max-height: 344px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: none;
+  background: rgba(255, 255, 255, 0.05);
 
   &.expand {
     max-height: 528px;
