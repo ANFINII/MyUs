@@ -26,11 +26,6 @@
       border-bottom: 1px solid rgb(230, 235, 245);
     }
 
-    .mobile_toc {
-      display: none;
-      margin-bottom: 32px;
-    }
-
     .pager {
       margin-top: 40px;
     }
@@ -81,10 +76,6 @@
         margin-bottom: 24px;
         font-size: 24px;
       }
-
-      .mobile_toc {
-        display: block;
-      }
     }
 
     .side {
@@ -99,7 +90,7 @@
       h1,
       h2,
       h3 {
-        scroll-margin-top: 64px;
+        scroll-margin-top: 80px;
       }
     }
   }

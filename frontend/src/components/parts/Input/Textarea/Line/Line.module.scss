@@ -6,7 +6,8 @@
   border: none;
   border-bottom: 2px solid rgb(230, 230, 230);
   outline: none;
-  overflow-y: hidden;
+  field-sizing: content;
+  overflow-y: auto;
   resize: none;
 
   &:disabled {
