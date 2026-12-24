@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import style from './SpeedControl.module.scss'
 
-const SPEEDS = [0.25, 0.5, 0.6, 0.7, 0.75, 0.8, 0.9, 1, 1.1, 1.2, 1.25, 1.5, 1.75, 2, 3]
+const SPEEDS = [0.25, 0.5, 0.75, 0.9, 1, 1.25, 1.5, 1.75, 2]
 
 interface Props {
   value: number
