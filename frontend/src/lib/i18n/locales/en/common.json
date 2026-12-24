@@ -2354,7 +2354,11 @@
       "saleLabel_one": "{{count}} image / {{commercial}}",
       "saleLabel_other": "{{count}} images / {{commercial}}",
       "commercialAllowed": "Commercial use is allowed",
-      "commercialNotAllowed": "Personal use only"
+      "commercialNotAllowed": "Personal use only",
+      "prevConfirm": "View the previous one?",
+      "prev": "View previous",
+      "nextConfirm": "View the next one?",
+      "next": "View next"
     },
     "chat": {
       "paywallTitle": "Join this chat",

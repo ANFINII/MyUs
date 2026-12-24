@@ -2333,7 +2333,11 @@
       "originalTitle": "原寸の画像",
       "saleLabel": "{{count}}枚 / {{commercial}}",
       "commercialAllowed": "商用での利用ができます",
-      "commercialNotAllowed": "個人での利用に限ります"
+      "commercialNotAllowed": "個人での利用に限ります",
+      "prevConfirm": "前を見ますか？",
+      "prev": "前を見る",
+      "nextConfirm": "次を見ますか？",
+      "next": "次を見る"
     },
     "chat": {
       "paywallTitle": "このチャットに参加するには",
