@@ -23,7 +23,7 @@ export function useScrollDirection(): void {
       const isEnd = range < lastRange && top >= range - 1
       const isSame = e.target === lastTarget && e.target.scrollHeight === lastHeight && !isEnd
       if (range <= MIN_RANGE || top <= 0 || (isSame && top < last)) delete document.documentElement.dataset.hideSidebar
-      else if (isSame && top > last && range > (isMain ? MIN_RANGE : MIN_RANGE_CHAT)) document.documentElement.dataset.hideSidebar = ''
+      else if (isSame && top > last && (isMain || (range > MIN_RANGE_CHAT && top < range - 1))) document.documentElement.dataset.hideSidebar = ''
       last = top
       lastRange = range
       lastHeight = e.target.scrollHeight
