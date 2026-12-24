@@ -95,7 +95,7 @@
 @media screen and (max-width: 760px) {
   .media_detail_audio {
     gap: 8px;
-    grid-template-columns: 150px minmax(0, 1fr);
+    grid-template-columns: 160px minmax(0, 1fr);
     padding: 8px;
 
     &.no_lyric {
