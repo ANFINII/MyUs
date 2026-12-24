@@ -5,12 +5,11 @@ import style from './Pin.module.scss'
 
 interface Props {
   media: React.ComponentProps<typeof MemberGate>['media']
-  className?: string
   children: React.ReactNode
 }
 
 export default function MediaDetailPin(props: Props): React.JSX.Element {
-  const { media, className, children } = props
+  const { media, children } = props
 
-  return <div className={cx(!isMemberLocked(media) && style.pin, className)}>{children}</div>
+  return <div className={cx(!isMemberLocked(media) && style.pin)}>{children}</div>
 }
