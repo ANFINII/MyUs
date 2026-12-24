@@ -13,7 +13,6 @@ import MediaSeriesPager from 'components/widgets/Media/Series/Pager'
 import Paywall from 'components/widgets/Paywall'
 import Toc from 'components/widgets/Toc'
 import TocBar from 'components/widgets/Toc/Bar'
-import TocMobile from 'components/widgets/Toc/Mobile'
 import style from './BlogDetail.module.scss'
 
 interface Props {
@@ -42,7 +41,6 @@ export default function BlogDetail(props: Props): React.JSX.Element {
         <div className={style.media_detail}>
           <div className={style.main}>
             <h1 className={style.title}>{other.title}</h1>
-            {article.headings.length > 0 && <TocMobile headings={article.headings} className={style.mobile_toc} />}
             <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} isFade={isLocked} />
             {isLocked && product && <Paywall kind="read" title={t('media.blog.paywallTitle')} labels={labels} channel={other.channel} product={product} queryKey={queryKeys.mediaBlog(other.ulid)} />}
             <MediaSeriesPager
