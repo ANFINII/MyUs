@@ -25,13 +25,14 @@ interface Props {
   isFillScreen?: boolean
   isRtl?: boolean
   isPinned?: boolean
+  isTall?: boolean
   onPage?: (page: number) => void
   renderPrev?: (onClose: () => void) => React.ReactNode
   renderNext?: (onClose: () => void) => React.ReactNode
 }
 
 export default function ImageViewer(props: Props): React.JSX.Element {
-  const { pages, labels, isFillScreen = false, isRtl = false, isPinned = false, onPage, renderPrev, renderNext } = props
+  const { pages, labels, isFillScreen = false, isRtl = false, isPinned = false, isTall = false, onPage, renderPrev, renderNext } = props
 
   useFullscreenLandscape()
   const viewerRef = useRef<HTMLDivElement>(null)
@@ -73,8 +74,8 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   }, [isOverlay, isPinned])
 
   const handleZoom = () => {
-    if (isFull || isOverlay) return
-    if (isFillScreen || (isPinned && window.matchMedia(PINNED_QUERY).matches)) handleFull()
+    if (isFull || isOverlay || window.matchMedia('(pointer: coarse)').matches) return
+    if (isFillScreen) handleFull()
   }
 
   const handleIdle = useCallback(() => {
@@ -166,7 +167,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
     <>
       <div
         ref={viewerRef}
-        className={cx(style.viewer, isFull && style.full, isRtl && style.rtl, isFillScreen && style.fill, isPinned && style.pinned, isIdle && style.idle)}
+        className={cx(style.viewer, isFull && style.full, isRtl && style.rtl, isFillScreen && style.fill, isPinned && style.pinned, isTall && style.tall, isIdle && style.idle)}
         onMouseMove={isFull && isFillScreen ? handleIdle : undefined}
       >
         {content}

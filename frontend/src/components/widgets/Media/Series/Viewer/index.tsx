@@ -57,6 +57,7 @@ export default function MediaSeriesViewer(props: Props): React.JSX.Element {
       isFillScreen={isFillScreen}
       isRtl={isRtl}
       isPinned={!isLocked}
+      isTall={mediaPath === MediaPath.Comic}
       renderPrev={prev && ((onClose) => renderConfirm(prev, false, onClose))}
       renderNext={next && ((onClose) => renderConfirm(next, true, onClose))}
     />
