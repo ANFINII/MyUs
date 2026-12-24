@@ -9,11 +9,10 @@ import style from './Bar.module.scss'
 interface Props {
   title: string
   headings: TocHeading[]
-  isTablet?: boolean
 }
 
 export default function TocBar(props: Props): React.JSX.Element {
-  const { title, headings, isTablet = false } = props
+  const { title, headings } = props
 
   const { t } = useTranslation()
   const anchorRef = useRef<HTMLDivElement>(null)
@@ -65,7 +64,7 @@ export default function TocBar(props: Props): React.JSX.Element {
   }, [headings])
 
   return (
-    <div ref={anchorRef} className={cx(style.anchor, isTablet && style.tablet)}>
+    <div ref={anchorRef} className={style.anchor}>
       <nav className={cx(style.bar, isShown && style.shown)} aria-label={t('toc')}>
         <button ref={buttonRef} type="button" className={style.head} disabled={!active} aria-expanded={isMenu} onClick={handleMenu}>
           <span className={style.title}>{title}</span>

@@ -44,7 +44,7 @@ export default function Guide(): React.JSX.Element {
 
   return (
     <Main metaTitle={t('menu.guide.title')} size="l">
-      <TocBar title={t('menu.guide.title')} headings={headings} isTablet />
+      <TocBar title={t('menu.guide.title')} headings={headings} />
       <header className={style.hero} data-origin="My Idea Know Us">
         <div>
           <div className={style.eyebrow}>{t('menu.guide.eyebrow')}</div>
