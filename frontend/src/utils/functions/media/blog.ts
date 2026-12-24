@@ -4,6 +4,9 @@ import { TocArticle, TocHeading } from 'types/internal/media/common'
 
 const HEADING = 'h1, h2, h3'
 
+const ACTIVE_RATIO = 0.3
+const BOTTOM_GAP = 5
+
 export const buildToc = (richtext: string, paidText: string): TocArticle => {
   const headings: TocHeading[] = []
   const parser = new DOMParser()
@@ -21,6 +24,12 @@ export const buildToc = (richtext: string, paidText: string): TocArticle => {
   }
 
   return { richtext: addHeadingIds(richtext), paidText: addHeadingIds(paidText), headings }
+}
+
+export const findActiveHeading = (elements: HTMLElement[], scroller: HTMLElement): string | undefined => {
+  const isBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - BOTTOM_GAP
+  const passed = elements.filter((element) => element.getBoundingClientRect().top < window.innerHeight * ACTIVE_RATIO)
+  return (isBottom ? elements.at(-1) : passed.at(-1))?.id ?? elements[0]?.id
 }
 
 const COPY_ICON =

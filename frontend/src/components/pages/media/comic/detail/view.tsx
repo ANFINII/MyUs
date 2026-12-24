@@ -7,6 +7,7 @@ import { isMemberLocked } from 'utils/functions/media/common'
 import Main from 'components/layout/Main'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
+import MediaDetailPin from 'components/widgets/Media/Detail/Pin'
 import MediaSeriesViewer from 'components/widgets/Media/Series/Viewer'
 import Paywall from 'components/widgets/Paywall'
 
@@ -27,15 +28,17 @@ export default function ComicDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
       <MediaDetail isPublished={isPublished} media={media}>
-        <MediaSeriesViewer
-          series={series}
-          mediaPath={MediaPath.Comic}
-          ulid={other.ulid}
-          pages={[thumbnail, ...pages]}
-          isLocked={isMemberLocked(media)}
-          isRest={pages.length < pageCount}
-          isRtl
-        />
+        <MediaDetailPin media={media}>
+          <MediaSeriesViewer
+            series={series}
+            mediaPath={MediaPath.Comic}
+            ulid={other.ulid}
+            pages={[thumbnail, ...pages]}
+            isLocked={isMemberLocked(media)}
+            isRest={pages.length < pageCount}
+            isRtl
+          />
+        </MediaDetailPin>
         {isLocked && product && <Paywall kind="read" title={t('media.comic.paywallTitle')} labels={[t('media.comic.pageRest', { count: pageCount - pages.length })]} channel={other.channel} product={product} queryKey={queryKeys.mediaComic(other.ulid)} />}
         <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
