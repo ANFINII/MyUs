@@ -150,7 +150,7 @@ def get_pictures(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: i
 
 
 @Result.shield_exception()
-def get_picture_url(user_id: int, ulid: str) -> Result[list[str], AccessError]:
+def get_picture_download_url(user_id: int, ulid: str) -> Result[list[str], AccessError]:
     repo = injector.get(PictureInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
