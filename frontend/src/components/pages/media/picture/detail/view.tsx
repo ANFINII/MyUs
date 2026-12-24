@@ -7,16 +7,16 @@ import { PictureDetailsOut } from 'api/schema/media'
 import { FetchError, MediaPath } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
 import { downloadUrls } from 'utils/functions/file'
-import { isMemberLocked } from 'utils/functions/media/common'
+import { isMemberLocked, scrollToTop } from 'utils/functions/media/common'
 import { pictureImageLabel } from 'utils/functions/media/picture'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import ImageViewer from 'components/widgets/ImageViewer'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
+import MediaSeriesViewer from 'components/widgets/Media/Series/Viewer'
 import Paywall from 'components/widgets/Paywall'
 import style from './Detail.module.scss'
 
@@ -58,19 +58,21 @@ export default function PictureDetail(props: Props): React.JSX.Element {
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
       <MediaDetail isPublished={isPublished} media={media}>
         <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
-          <ImageViewer pages={pages} labels={labels} isFillScreen />
+          <MediaSeriesViewer series={series} mediaPath={MediaPath.Picture} ulid={other.ulid} pages={pages} labels={labels} isLocked={isMemberLocked(media)} isFillScreen />
         </div>
-        {isDownload && (
-          <section className={style.original}>
-            <p className={style.original_title}>{t('media.picture.originalTitle')}</p>
-            <p className={style.original_label}>{saleLabel}</p>
-            <Button name={t('action.download')} color="green" size="s" loading={loading} onClick={handleDownload} />
-          </section>
-        )}
-        {product && !isOwner && !isPurchased && !isMemberLocked(media) && (
-          <Paywall kind="download" title={t('media.picture.originalTitle')} labels={[saleLabel]} channel={other.channel} product={product} queryKey={queryKeys.mediaPicture(other.ulid)} />
-        )}
-        <MediaDetailCommon media={media} list={list} series={series} />
+        <div key={other.ulid} ref={scrollToTop}>
+          {isDownload && (
+            <section className={style.original}>
+              <p className={style.original_title}>{t('media.picture.originalTitle')}</p>
+              <p className={style.original_label}>{saleLabel}</p>
+              <Button name={t('action.download')} color="green" size="s" loading={loading} onClick={handleDownload} />
+            </section>
+          )}
+          {product && !isOwner && !isPurchased && !isMemberLocked(media) && (
+            <Paywall kind="download" title={t('media.picture.originalTitle')} labels={[saleLabel]} channel={other.channel} product={product} queryKey={queryKeys.mediaPicture(other.ulid)} />
+          )}
+          <MediaDetailCommon media={media} list={list} series={series} />
+        </div>
       </MediaDetail>
     </Main>
   )
