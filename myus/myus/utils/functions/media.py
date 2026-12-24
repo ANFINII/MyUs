@@ -285,7 +285,7 @@ def save_quip_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
     extension = file_extension(file.name or "upload")
     stripped, stripped_data = strip_image_upload(file)
     content, data = resize_image_upload(stripped, stripped_data, QUIP_IMAGE_MAX_SIDE)
-    path = default_storage.save(quip_image_path(ulid, extension), content)
+    path = save_thumbnail(content, quip_image_path(ulid, extension))
     return replace(data, image=path)
 
 
