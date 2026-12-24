@@ -96,6 +96,7 @@
   .media_detail_audio {
     gap: 8px;
     grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     padding: 8px;
 
     &.no_lyric {
@@ -123,6 +124,14 @@
       > svg {
         width: 18px;
         height: 18px;
+      }
+    }
+
+    .lyric {
+      min-height: 280px;
+
+      > div {
+        max-height: none;
       }
     }
 
