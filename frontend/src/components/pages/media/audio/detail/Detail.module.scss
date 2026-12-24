@@ -127,12 +127,6 @@
     }
 
     &.expand {
-      grid-template-columns: 120px minmax(0, 1fr);
-
-      .actions {
-        gap: 0;
-      }
-
       .lyric {
         min-height: 0;
 
@@ -149,6 +143,10 @@
 @media screen and (max-width: 520px) {
   .media_detail_audio.expand {
     grid-template-columns: 100px minmax(0, 1fr);
+
+    .actions {
+      gap: 0;
+    }
   }
 }
 
