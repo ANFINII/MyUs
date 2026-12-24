@@ -937,6 +937,7 @@
       "membershipPlanHint": "You need the Premium plan or higher to open a membership.",
       "membershipSubscriberHint": "You need at least {{count}} channel subscribers to open a membership.",
       "membershipSellerHint": "To open a membership, register an account to receive your earnings.",
+      "membershipCreated": "Membership opened",
       "membershipSaved": "Membership saved",
       "membershipDeleted": "Membership closed"
     },

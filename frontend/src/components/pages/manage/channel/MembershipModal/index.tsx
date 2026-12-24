@@ -62,6 +62,12 @@ export default function MembershipModal(props: Props): React.JSX.Element {
     onClose()
   }
 
+  const savedText = () => {
+    if (!isOpen) return t('setting.mypage.membershipDeleted')
+    if (!price) return t('setting.mypage.membershipCreated')
+    return t('setting.mypage.membershipSaved')
+  }
+
   const handleSave = async () => {
     if (currency === undefined) return
     handleLoading(true)
@@ -73,7 +79,7 @@ export default function MembershipModal(props: Props): React.JSX.Element {
     }
     await queryClient.invalidateQueries({ queryKey: queryKeys.paymentMembership(channelUlid) })
     onClose()
-    handleToast(t(isOpen ? 'setting.mypage.membershipSaved' : 'setting.mypage.membershipDeleted'), false)
+    handleToast(savedText(), false)
   }
 
   const membershipHint = () => {
@@ -83,8 +89,9 @@ export default function MembershipModal(props: Props): React.JSX.Element {
   }
 
   const save = { name: t('action.save'), color: 'green' as const, loading, onClick: handleSave }
+  const create = { name: t('setting.mypage.membershipCreate'), color: 'gold' as const, loading, disabled: !isOpen, onClick: handleSave }
   const cancel = { name: t('action.cancel'), color: 'white' as const, onClick: handleClose }
-  const actions = isOpenable ? [save, cancel] : [cancel]
+  const actions = isOpenable ? [price ? save : create, cancel] : [cancel]
 
   return (
     <Modal open={open} onClose={handleClose} title={t('setting.mypage.membership')} actions={actions}>
@@ -97,8 +104,7 @@ export default function MembershipModal(props: Props): React.JSX.Element {
           value={description}
           name="description"
           placeholder={t('setting.mypage.membershipDescriptionPlaceholder')}
-          height={160}
-          maxHeight="l"
+          maxHeight="m"
           maxLength={MEMBERSHIP_DESCRIPTION_MAX}
           disabled={!isOpen}
           onChange={handleDescription}

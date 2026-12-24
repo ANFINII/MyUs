@@ -11,7 +11,6 @@ interface Props {
   placeholder?: string
   error?: string
   className?: string
-  height?: number
   maxHeight?: 's' | 'm' | 'l'
   maxLength?: number
   required?: boolean
@@ -21,19 +20,19 @@ interface Props {
 }
 
 export default function Textarea(props: Props): React.JSX.Element {
-  const { label, value, error, className, height, maxHeight, maxLength, required = false, onChange, ...rest } = props
+  const { label, value, error, className, maxHeight, maxLength, required = false, onChange, ...rest } = props
 
   const ref = useRef<HTMLTextAreaElement>(null)
   const [isValue, setIsValue] = useState<boolean>(false)
 
-  const adjustHeight = (height?: number) => {
+  const adjustHeight = () => {
     if (ref.current) {
-      ref.current.style.height = height ? `${height}px` : '36px'
+      ref.current.style.height = '36px'
       ref.current.style.height = `${ref.current.scrollHeight}px`
     }
   }
 
-  useEffect(() => adjustHeight(height), [value, height])
+  useEffect(() => adjustHeight(), [value])
 
   const isError = !!error || (error === '' && required && !isValue && isEmpty(value))
 
