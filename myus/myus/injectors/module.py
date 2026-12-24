@@ -253,16 +253,16 @@ class AdvertiseLogModule(Module):
         return AdvertiseLogRepository()
 
 
-class AdvertiseShareChannelModule(Module):
-    @provider
-    def provide_advertise_share_channel_repository(self) -> AdvertiseShareChannelInterface:
-        return AdvertiseShareChannelRepository()
-
-
 class AdvertiseShareModule(Module):
     @provider
     def provide_advertise_share_repository(self) -> AdvertiseShareInterface:
         return AdvertiseShareRepository()
+
+
+class AdvertiseShareChannelModule(Module):
+    @provider
+    def provide_advertise_share_channel_repository(self) -> AdvertiseShareChannelInterface:
+        return AdvertiseShareChannelRepository()
 
 
 class AnalyticsModule(Module):

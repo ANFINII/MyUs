@@ -44,24 +44,6 @@ class Advertise(models.Model):
         indexes = [models.Index(fields=["author", "type", "is_published"], name="ix_advertise_author_type")]
 
 
-class AdvertiseShareChannel(models.Model):
-    """AdvertiseShareChannel"""
-    id         = models.BigAutoField(primary_key=True)
-    channel    = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="advertise_share_channels")
-    started_at = models.DateTimeField(blank=True, null=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self) -> str:
-        return f"{self.channel_id}:{self.started_at}"
-
-    class Meta:
-        db_table = "advertise_share_channel"
-        verbose_name_plural = "08 AdvertiseShareChannel"
-        constraints = [
-            models.UniqueConstraint(fields=["channel"], name="uq_advertise_share_channel_id"),
-        ]
-
-
 class AdvertiseShare(models.Model):
     """AdvertiseShare"""
     id              = models.BigAutoField(primary_key=True)
@@ -81,4 +63,22 @@ class AdvertiseShare(models.Model):
         verbose_name_plural = "08 AdvertiseShare"
         constraints = [
             models.UniqueConstraint(fields=["user", "month"], name="uq_advertise_share_user_id_month"),
+        ]
+
+
+class AdvertiseShareChannel(models.Model):
+    """AdvertiseShareChannel"""
+    id         = models.BigAutoField(primary_key=True)
+    channel    = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="advertise_share_channels")
+    started_at = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"{self.channel_id}:{self.started_at}"
+
+    class Meta:
+        db_table = "advertise_share_channel"
+        verbose_name_plural = "08 AdvertiseShareChannel"
+        constraints = [
+            models.UniqueConstraint(fields=["channel"], name="uq_advertise_share_channel_id"),
         ]
