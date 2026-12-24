@@ -95,7 +95,7 @@
 @media screen and (max-width: 760px) {
   .media_detail_audio {
     gap: 8px;
-    grid-template-columns: 40% minmax(0, 1fr);
+    grid-template-columns: 150px minmax(0, 1fr);
     padding: 8px;
 
     &.no_lyric {
@@ -134,8 +134,7 @@
 
         > div {
           position: static;
-          height: calc(100svh - 136px - var(--mini-player-height, 0px));
-          max-height: none;
+          height: 528px;
         }
       }
     }
@@ -146,5 +145,9 @@
   .media_detail_audio {
     margin: -12px -12px 16px -12px;
     border-radius: 0;
+  }
+
+  .media_detail_audio.expand .lyric > div {
+    height: calc(100svh - 136px - var(--mini-player-height, 0px));
   }
 }
