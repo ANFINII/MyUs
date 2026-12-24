@@ -1243,7 +1243,8 @@
     "shuffle": "Shuffle",
     "playlistAllPlay": "All playlists",
     "playlistAllSub": "{{playlists}} playlists, {{count}} songs",
-    "filterAll": "All",
+    "filterAll": "ALL",
+    "filterHires": "HR",
     "hires": "Hi-Res",
     "speed": "Speed",
     "repeat": {

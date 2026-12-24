@@ -307,7 +307,7 @@
       }
     }
 
-    @container (max-width: 419px) {
+    @container (max-width: 540px) {
       .volume {
         width: 2.5em;
 
@@ -324,11 +324,16 @@
             display: flex;
           }
         }
+
+        .skip_back,
+        .skip_forward {
+          display: none;
+        }
       }
     }
   }
 
-  @container (max-width: 419px) {
+  @container (max-width: 320px) {
     .skip_back,
     .skip_forward {
       display: none;

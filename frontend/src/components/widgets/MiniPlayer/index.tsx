@@ -11,13 +11,13 @@ import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
-import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
+import IconCross from 'components/parts/Icon/Cross'
+import IconHires from 'components/parts/Icon/Hires'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconShuffle from 'components/parts/Icon/Shuffle'
 import IconSkipTrack from 'components/parts/Icon/SkipTrack'
 import AudioPlayer from 'components/widgets/AudioPlayer'
-import HiresToggle from 'components/widgets/HiresToggle'
 import MiniPlayerButton from './Button'
 import MiniPlayerPlaylist from './Playlist'
 import MiniPlayerTitle from './Title'
@@ -28,7 +28,7 @@ export default function MiniPlayer(): React.JSX.Element {
   const { t } = useTranslation()
   const { user } = useUser()
   const { handleToast } = useToast()
-  const { current, playlistUlid, audioRef, startTimeRef, speed, isShuffle, isHires, isHiresOnly, repeat, isPlayableHires, play, next, prev, toggleShuffle, toggleRepeat, close } = useAudioPlayer()
+  const { current, playlistUlid, audioRef, startTimeRef, speed, isShuffle, isHires, isHiresOnly, repeat, isPlayableHires, play, next, prev, toggleShuffle, toggleRepeat, toggleHires, close } = useAudioPlayer()
   const miniPlayerRef = useRef<HTMLDivElement>(null)
   const [isPlaylist, setIsPlaylist] = useState<boolean>(false)
   const [playlists, setPlaylists] = useState<PlaylistOut[]>([])
@@ -78,26 +78,36 @@ export default function MiniPlayer(): React.JSX.Element {
         <MiniPlayerTitle key={current.ulid} href={`/media/audio/${current.ulid}`} title={current.title} />
         <div className={style.sub}>
           <span className={style.channel}>{current.channel.name}</span>
-          {isPlayable && <HiresToggle size="16" className={style.hires} />}
         </div>
       </div>
-      <div className={style.playlist}>
-        <MiniPlayerButton title={t('player.playlist')} isOpen={isPlaylist} isActive={!!playlistUlid} onClick={handlePlaylist}>
-          <IconPlaylist size="16" />
+      <div className={style.actions}>
+        <div className={style.playlist}>
+          <MiniPlayerButton title={t('player.playlist')} isOpen={isPlaylist} isActive={!!playlistUlid} onClick={handlePlaylist}>
+            <IconPlaylist size="18" />
+          </MiniPlayerButton>
+          {isPlaylist && <MiniPlayerPlaylist playlists={playlists} onPlaylist={handlePlaylistPlay} onAllPlay={handleAllPlay} />}
+        </div>
+        <MiniPlayerButton title={t('player.hires')} isActive={isPlayable && isHires} isPressed={isPlayable && isHires} disabled={!isPlayable} onClick={toggleHires}>
+          <IconHires size="22" type="line" />
         </MiniPlayerButton>
-        {isPlaylist && <MiniPlayerPlaylist playlists={playlists} onPlaylist={handlePlaylistPlay} onAllPlay={handleAllPlay} />}
+        <MiniPlayerButton title={t('player.shuffle')} isActive={isShuffle} onClick={toggleShuffle}>
+          <IconShuffle size="18" />
+        </MiniPlayerButton>
+        <MiniPlayerButton className={style.close} onClick={handleClose}>
+          <IconCross size="16" />
+        </MiniPlayerButton>
       </div>
-      <MiniPlayerButton title={t('player.shuffle')} isActive={isShuffle} className={style.shuffle} onClick={toggleShuffle}>
-        <IconShuffle size="16" />
-      </MiniPlayerButton>
-      <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} playbackRate={speed} autoPlay isVolumeInline isHires={isPlayable && isHires} repeat={repeat} audioRef={audioRef} startTimeRef={startTimeRef} isMain={router.pathname === `/media/audio/${current.ulid}`} className={style.player} onEnded={next} onRepeat={toggleRepeat} />
-      <MiniPlayerButton className={style.prev} onClick={prev}>
-        <IconSkipTrack size="18" type="prev" />
-      </MiniPlayerButton>
-      <MiniPlayerButton className={style.next} onClick={next}>
-        <IconSkipTrack size="18" type="next" />
-      </MiniPlayerButton>
-      <ButtonClose size="l" background="dark_gray" className={style.close} onClick={handleClose} />
+      <div className={style.controls}>
+        <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} playbackRate={speed} autoPlay isVolumeInline isHires={isPlayable && isHires} repeat={repeat} audioRef={audioRef} startTimeRef={startTimeRef} isMain={router.pathname === `/media/audio/${current.ulid}`} className={style.player} onEnded={next} onRepeat={toggleRepeat} />
+        <div className={style.track}>
+          <MiniPlayerButton className={style.prev} onClick={prev}>
+            <IconSkipTrack size="20" type="prev" />
+          </MiniPlayerButton>
+          <MiniPlayerButton className={style.next} onClick={next}>
+            <IconSkipTrack size="20" type="next" />
+          </MiniPlayerButton>
+        </div>
+      </div>
     </div>
   )
 }

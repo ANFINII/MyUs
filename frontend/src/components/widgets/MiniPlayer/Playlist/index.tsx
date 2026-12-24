@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next'
 import { PlaylistOut } from 'api/schema/media/collection/playlist'
 import { audioBarColorMap } from 'utils/constants/map'
 import { ALL_PLAYLIST } from 'utils/constants/playlist'
-import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useUser } from 'components/hooks/useUser'
 import Badge from 'components/parts/Badge'
@@ -34,7 +33,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
 
   const filterItems = [
     { key: 'all', label: t('player.filterAll') },
-    { key: 'hires', label: t('player.hires') },
+    { key: 'hires', label: t('player.filterHires') },
   ]
 
   const playlist = playlists.find((p) => p.ulid === playlistUlid)
@@ -48,7 +47,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
         <span className={style.heading}>{t('player.playlistNow')}</span>
         <span className={style.summary}>
           {hasHires && <Tabs items={filterItems} selected={isFiltered ? 'hires' : 'all'} type="pill" size="s" isDark onSelect={(key) => setIsHiresOnly(key === 'hires')} />}
-          <span className={cx(style.now, hasHires && style.narrow_hidden)}>
+          <span className={style.now}>
             <Badge label={nowLabel} color="gray" isClear />
             <span>{t('playlist.count', { count: audios.length })}</span>
           </span>

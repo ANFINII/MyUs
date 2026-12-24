@@ -31,6 +31,11 @@
     color: rgb(0, 240, 240);
   }
 
+  &:disabled {
+    color: rgb(100, 100, 100);
+    background: none;
+  }
+
   svg path {
     stroke: currentColor;
     stroke-linejoin: round;
