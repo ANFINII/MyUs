@@ -1,14 +1,14 @@
 .searchtag {
   position: fixed;
   top: 56px;
-  left: 72px;
-  width: calc(100% - 72px);
+  left: 68px;
+  width: calc(100% - 68px);
   height: 26px;
   background: rgb(240, 240, 240);
   z-index: 50;
 
   .tags {
-    width: calc(100vw - 176px);
+    width: calc(100vw - 172px);
     line-height: 1.8;
     white-space: nowrap;
     scrollbar-width: none;
