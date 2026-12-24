@@ -26,6 +26,8 @@ class ChannelRepository(ChannelInterface):
             q_list.append(Q(is_default=filter.is_default))
         if filter.is_archived is not None:
             q_list.append(Q(archived_at__isnull=not filter.is_archived))
+        if filter.is_ad_shared is not None:
+            q_list.append(Q(ad_share_started_at__isnull=not filter.is_ad_shared))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"

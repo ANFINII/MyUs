@@ -99,6 +99,11 @@ class SellerStatusError(str, Enum):
     NETWORK_ERROR = "NetworkError"
 
 
+class TransferError(str, Enum):
+    PROVIDER_REJECTED = "ProviderRejected"
+    NETWORK_ERROR = "NetworkError"
+
+
 class SubscriptionStatus(str, Enum):
     ACTIVE = "Active"
     PAST_DUE = "PastDue"
@@ -125,6 +130,7 @@ class WebhookEventType(str, Enum):
     REFUND_ISSUED = "RefundIssued"
     PAYOUT_PAID = "PayoutPaid"
     PURCHASE_SUCCEEDED = "PurchaseSucceeded"
+    AD_SHARE_PAID = "AdSharePaid"
 
 
 class WebhookVerifyError(str, Enum):
@@ -139,6 +145,7 @@ class LedgerEntryType(str, Enum):
     FEE = "Fee"
     TRANSFER = "Transfer"
     TRANSFER_REVERSAL = "TransferReversal"
+    AD_SHARE = "AdShare"
 
 
 class PayoutStatus(str, Enum):

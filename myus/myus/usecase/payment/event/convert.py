@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 from typing import assert_never
 from django.utils.timezone import localdate
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption as AdvertiseFilterOption, PageOption as AdvertisePageOption, SortOption as AdvertiseSortOption
-from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData, PaymentEventData, PaymentFailedContentData, PaymentPaidContentData, PayoutContentData, ProviderSubscriptionData, PurchasePaidContentData, RefundContentData
+from myus.domain.payment.event.data import AdSharePaidContentData, AdvertisePaidContentData, BalanceData, PaymentEventData, PaymentFailedContentData, PaymentPaidContentData, PayoutContentData, ProviderSubscriptionData, PurchasePaidContentData, RefundContentData
 from myus.domain.payment.event.interface import FilterOption as PaymentEventFilterOption, PageOption as PaymentEventPageOption, SortOption as PaymentEventSortOption, PaymentEventInterface
 from myus.domain.payment.ledger.event import LedgerEntryRecorded
 from myus.domain.payment.payout.state import PayoutDetail
@@ -91,6 +91,8 @@ def apply_payment_event(event: PaymentEventData) -> Result[None, CommandError]:
             ret = save_purchase_data(event, purchase)
         case AdvertisePaidContentData() as advertise:
             ret = save_ad_paid_data(event, advertise)
+        case AdSharePaidContentData() as share:
+            ret = save_ledger_entry_data(event, "", LedgerEntryType.AD_SHARE, [share.balance])
         case _:
             assert_never(event.content)
 
@@ -361,7 +363,7 @@ def save_ledger_entry_data(event: PaymentEventData, transaction_external_id: str
             external_id=balance.external_id,
             entry_type=entry_type,
             amount=balance.amount,
-            tax_amount=included_tax(balance.amount, TAX_RATE),
+            tax_amount=included_tax(balance.amount, TAX_RATE) if entry_type != LedgerEntryType.AD_SHARE else 0,
             occurred_at=balance.occurred_at,
         ))
         if balance.fee != 0:

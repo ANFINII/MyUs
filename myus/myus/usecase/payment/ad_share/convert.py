@@ -1,0 +1,227 @@
+from dataclasses import replace
+from datetime import date, datetime, time, timedelta, timezone
+from django.utils.timezone import localdate, make_aware
+from myus.domain.advertise.log.interface import AdvertiseLogInterface, FilterOption as LogFilterOption, PageOption as LogPageOption, SortOption as LogSortOption
+from myus.domain.advertise.price import AD_SHARE_MIN, ad_share
+from myus.domain.advertise.share.data import AdvertiseShareData
+from myus.domain.advertise.share.interface import AdvertiseShareInterface, FilterOption as ShareFilterOption, PageOption as SharePageOption, SortOption as ShareSortOption
+from myus.domain.channel.data import ChannelData
+from myus.domain.channel.interface import ChannelInterface, FilterOption as ChannelFilterOption, PageOption as ChannelPageOption, SortOption as ChannelSortOption
+from myus.domain.payment.event.data import AdSharePaidContentData, PaymentEventData
+from myus.domain.payment.provider.data import TransferData, TransferFailedData, TransferSuccessData
+from myus.domain.payment.provider.interface import PaymentInterface
+from myus.injectors.container import injector
+from myus.utils.common.logger import log
+from myus.utils.common.result import FatalError, Result, ValidateError, ValidationError
+from myus.utils.enum.i18n import Currency
+from myus.utils.enum.payment import PaymentProvider, WebhookEventType
+from myus.utils.functions.transaction import atomic_result
+from ..event.convert import save_payment_event_data
+from ..seller.convert import get_payment_seller_data
+from ...user.core import get_user_data
+
+
+LOG_BATCH_SIZE = 1000
+
+
+def month_range(month: date) -> tuple[datetime, datetime]:
+    start = month.replace(day=1)
+    end = (start + timedelta(days=31)).replace(day=1)
+    return make_aware(datetime.combine(start, time.min)), make_aware(datetime.combine(end, time.min))
+
+
+@Result.shield_exception()
+def get_shares_data(filter: ShareFilterOption) -> Result[list[AdvertiseShareData], FatalError]:
+    repo = injector.get(AdvertiseShareInterface)
+    ids_ret = repo.get_ids(filter, ShareSortOption(), SharePageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    return repo.bulk_get(ids)
+
+
+@Result.shield_exception()
+def get_channel_amount_data(channel: ChannelData, start: datetime, end: datetime) -> Result[int, FatalError]:
+    if channel.ad_share_started_at is None:
+        return Result.ok(0)
+
+    repo = injector.get(AdvertiseLogInterface)
+    filter = LogFilterOption(channel_id=channel.id, is_charged=True, created_from=max(channel.ad_share_started_at, start), created_to=end)
+    ids_ret = repo.get_ids(filter, LogSortOption(), LogPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    amount = 0
+    for i in range(0, len(ids), LOG_BATCH_SIZE):
+        logs_ret = repo.bulk_get(ids[i:i + LOG_BATCH_SIZE])
+        if logs_ret.is_err:
+            return Result.err(logs_ret.err_value)
+
+        logs = logs_ret.ok_value
+        amount += sum(o.amount for o in logs)
+
+    return Result.ok(amount)
+
+
+@Result.shield_exception()
+def get_new_shares_data(month: date) -> Result[list[AdvertiseShareData], ValidateError]:
+    start, end = month_range(month)
+    if end > datetime.now(timezone.utc):
+        return Result.err(ValidationError("Month not ended"))
+
+    channel_repo = injector.get(ChannelInterface)
+    channel_ids_ret = channel_repo.get_ids(ChannelFilterOption(is_ad_shared=True), ChannelSortOption(), ChannelPageOption())
+    if channel_ids_ret.is_err:
+        return Result.err(channel_ids_ret.err_value)
+
+    channel_ids = channel_ids_ret.ok_value
+    channels_ret = channel_repo.bulk_get(channel_ids)
+    if channels_ret.is_err:
+        return Result.err(channels_ret.err_value)
+
+    channels = channels_ret.ok_value
+    shares_ret = get_shares_data(ShareFilterOption())
+    if shares_ret.is_err:
+        return Result.err(shares_ret.err_value)
+
+    shares = shares_ret.ok_value
+    month_text = f"{start:%Y-%m}"
+    closed_ids = {s.user_id for s in shares if s.month == month_text}
+    user_ids = dict.fromkeys([c.owner.id for c in channels] + [s.user_id for s in shares])
+    objs: list[AdvertiseShareData] = []
+    for user_id in user_ids:
+        if user_id in closed_ids:
+            continue
+
+        user_ret = get_user_data(user_id=user_id)
+        if user_ret.is_err:
+            return Result.err(user_ret.err_value)
+
+        user = user_ret.ok_value
+        if user is None or user.user.banned_at is not None:
+            continue
+
+        total = 0
+        for channel in [c for c in channels if c.owner.id == user_id]:
+            amount_ret = get_channel_amount_data(channel, start, end)
+            if amount_ret.is_err:
+                return Result.err(amount_ret.err_value)
+
+            total += amount_ret.ok_value
+
+        seller_ret = get_payment_seller_data(user_id)
+        if seller_ret.is_err:
+            return Result.err(seller_ret.err_value)
+
+        seller = seller_ret.ok_value
+        amount = ad_share(total)
+        balance = amount + sum(s.amount - s.transfer_amount for s in shares if s.user_id == user_id)
+        transfer_amount = balance if balance >= AD_SHARE_MIN and seller is not None and seller.is_enabled else 0
+        if amount == 0 and transfer_amount == 0:
+            continue
+
+        objs.append(AdvertiseShareData(
+            id=0,
+            user_id=user_id,
+            external_id="",
+            month=month_text,
+            amount=amount,
+            transfer_amount=transfer_amount,
+            transferred_at=None,
+        ))
+
+    return Result.ok(objs)
+
+
+@Result.shield_exception()
+def get_waiting_shares_data() -> Result[list[AdvertiseShareData], FatalError]:
+    shares_ret = get_shares_data(ShareFilterOption(is_transferred=False))
+    if shares_ret.is_err:
+        return Result.err(shares_ret.err_value)
+
+    shares = shares_ret.ok_value
+    return Result.ok([s for s in shares if s.transfer_amount > 0])
+
+
+@Result.shield_exception()
+def save_new_shares_data(month: date) -> Result[None, ValidateError]:
+    objs_ret = get_new_shares_data(month)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    repo = injector.get(AdvertiseShareInterface)
+    save_ret = repo.bulk_save(objs)
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def save_transferred_share_data(share: AdvertiseShareData, provider: PaymentProvider, user_ulid: str, transfer: TransferSuccessData) -> Result[None, FatalError]:
+    repo = injector.get(AdvertiseShareInterface)
+    save_ret = repo.bulk_save([replace(share, external_id=transfer.external_id, transferred_at=transfer.balance.occurred_at)])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    event_ret = save_payment_event_data(PaymentEventData(
+        id=0,
+        event_type=WebhookEventType.AD_SHARE_PAID,
+        event_id=transfer.external_id,
+        external_id=transfer.external_id,
+        provider=provider,
+        payload="",
+        last_error="",
+        attempts=0,
+        occurred_at=transfer.balance.occurred_at,
+        processed_at=datetime.min.replace(tzinfo=timezone.utc),
+        content=AdSharePaidContentData(user_ulid=user_ulid, month=share.month, balance=transfer.balance),
+    ))
+    if event_ret.is_err:
+        return Result.err(event_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def transfer_share_data(share: AdvertiseShareData) -> Result[bool, FatalError]:
+    user_ret = get_user_data(user_id=share.user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    seller_ret = get_payment_seller_data(share.user_id)
+    if seller_ret.is_err:
+        return Result.err(seller_ret.err_value)
+
+    seller = seller_ret.ok_value
+    if user is None or user.user.banned_at is not None or seller is None or not seller.is_enabled:
+        log.warning("not transferable", user_id=share.user_id, month=share.month)
+        return Result.ok(False)
+
+    user_ulid = user.user.ulid
+    group = f"ad_share:{user_ulid}:{share.month}"
+    payment = injector.get(dict[PaymentProvider, PaymentInterface])[seller.provider]
+    transfer_ret = payment.create_transfer(TransferData(
+        seller_external_id=seller.external_id,
+        amount=share.transfer_amount,
+        currency=Currency.JPY,
+        group=group,
+        idempotency_key=f"{group}:{localdate()}",
+    ))
+    if transfer_ret.is_err:
+        return Result.err(transfer_ret.err_value)
+
+    transfer = transfer_ret.ok_value
+    if isinstance(transfer, TransferFailedData):
+        log.error("transfer failed", user_id=share.user_id, month=share.month, error=transfer.error.value)
+        return Result.ok(False)
+
+    save_ret = atomic_result(lambda: save_transferred_share_data(share, seller.provider, user_ulid, transfer))
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(True)

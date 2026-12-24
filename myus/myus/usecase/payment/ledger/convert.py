@@ -131,13 +131,17 @@ def project_ledger_data(provider: PaymentProvider, aggregate_id: str) -> Result[
 
 @Result.shield_exception()
 def save_ledger_entry_data(provider: PaymentProvider, entry: LedgerEntryRecorded) -> Result[None, FatalError]:
-    transaction_ret = get_transaction_data(provider, entry.transaction_external_id)
-    if transaction_ret.is_err:
-        return Result.err(transaction_ret.err_value)
+    transaction_id = 0
+    if entry.entry_type != LedgerEntryType.AD_SHARE:
+        transaction_ret = get_transaction_data(provider, entry.transaction_external_id)
+        if transaction_ret.is_err:
+            return Result.err(transaction_ret.err_value)
 
-    transaction = transaction_ret.ok_value
-    if transaction is None:
-        return Result.err(FatalError(f"Ledger transaction not found external_id={entry.transaction_external_id}"))
+        transaction = transaction_ret.ok_value
+        if transaction is None:
+            return Result.err(FatalError(f"Ledger transaction not found external_id={entry.transaction_external_id}"))
+
+        transaction_id = transaction.id
 
     event_repo = injector.get(PaymentEventInterface)
     event_ids_ret = event_repo.get_ids(PaymentEventFilterOption(provider=provider.value, event_id=entry.event_id), PaymentEventSortOption(), PaymentEventPageOption(limit=1))
@@ -150,7 +154,7 @@ def save_ledger_entry_data(provider: PaymentProvider, entry: LedgerEntryRecorded
 
     data = LedgerEntryData(
         id=0,
-        transaction_id=transaction.id,
+        transaction_id=transaction_id,
         payout_id=0,
         event_id=event_ids[0],
         external_id=entry.external_id,

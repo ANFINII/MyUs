@@ -7,7 +7,7 @@ from django.core.exceptions import ValidationError
 from django.db.models import Count, QuerySet
 from django.forms import ModelForm
 from django.http import HttpRequest
-from .models import Notification, AccessLog, Comment, Message, Quip, Follow, Advertise, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Hashtag, Category, NgWord, Video, Audio, Blog, Comic, Picture, Chat
+from .models import Notification, AccessLog, Comment, Message, Quip, Follow, Advertise, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Channel, Hashtag, Category, NgWord, Video, Audio, Blog, Comic, Picture, Chat
 
 
 ADMIN_LOGIN_FAILURE_LIMIT = 5
@@ -134,6 +134,21 @@ class UserAdmin(admin.ModelAdmin):
     fieldsets = [
         ("アカウント情報", {"fields": ("avatar", "email", "username", "nickname")}),
         ("権限情報", {"fields": ("is_active", "is_staff", "joined_at", "banned_at")}),
+    ]
+
+
+@admin.register(Channel)
+class ChannelAdmin(admin.ModelAdmin):
+    list_display = ("id", "owner", "name", "subscriber_count", "ad_share_started_at", "archived_at", "created_at")
+    list_select_related = ("owner",)
+    search_fields = ("name", "owner__nickname")
+    ordering = ("id",)
+    readonly_fields = ("owner", "name", "subscriber_count", "archived_at", "created_at")
+
+    # 詳細画面
+    fieldsets = [
+        ("編集項目", {"fields": ("ad_share_started_at",)}),
+        ("確認項目", {"fields": ("owner", "name", "subscriber_count", "archived_at", "created_at")}),
     ]
 
 

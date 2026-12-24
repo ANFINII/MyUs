@@ -41,3 +41,25 @@ class Advertise(models.Model):
         db_table = "advertise"
         verbose_name_plural = "08 Advertise"
         indexes = [models.Index(fields=["author", "type", "is_published"], name="ix_advertise_author_type")]
+
+
+class AdvertiseShare(models.Model):
+    """AdvertiseShare"""
+    id              = models.BigAutoField(primary_key=True)
+    user            = models.ForeignKey(User, on_delete=models.PROTECT, related_name="advertise_shares")
+    external_id     = models.CharField(max_length=255, blank=True)
+    month           = models.CharField(max_length=7)
+    amount          = models.IntegerField()
+    transfer_amount = models.IntegerField()
+    transferred_at  = models.DateTimeField(blank=True, null=True)
+    created_at      = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"{self.user_id}:{self.month}:{self.amount}"
+
+    class Meta:
+        db_table = "advertise_share"
+        verbose_name_plural = "08 AdvertiseShare"
+        constraints = [
+            models.UniqueConstraint(fields=["user", "month"], name="uq_advertise_share_user_id_month"),
+        ]

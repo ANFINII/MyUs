@@ -32,6 +32,7 @@ def convert_data(obj: Blog, hashtags: list[HashtagData]) -> BlogData:
             description=obj.channel.description,
             subscriber_count=obj.channel.subscriber_count,
             is_default=obj.channel.is_default,
+            ad_share_started_at=obj.channel.ad_share_started_at,
             archived_at=obj.channel.archived_at,
             created_at=obj.channel.created_at,
             owner=ChannelOwnerData(

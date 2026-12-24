@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "BalanceData": {
+      "properties": {
+        "amount": {
+          "title": "Amount",
+          "type": "integer"
+        },
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "external_id": {
+          "title": "External Id",
+          "type": "string"
+        },
+        "fee": {
+          "title": "Fee",
+          "type": "integer"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "external_id",
+        "amount",
+        "fee",
+        "currency",
+        "occurred_at"
+      ],
+      "title": "BalanceData",
+      "type": "object"
+    },
+    "Currency": {
+      "enum": [
+        "JPY",
+        "USD",
+        "EUR",
+        "GBP",
+        "CNY",
+        "KRW"
+      ],
+      "title": "Currency",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "balance": {
+      "$ref": "#/$defs/BalanceData"
+    },
+    "month": {
+      "title": "Month",
+      "type": "string"
+    },
+    "user_ulid": {
+      "title": "User Ulid",
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_ulid",
+    "month",
+    "balance"
+  ],
+  "title": "AdSharePaidContentData",
+  "type": "object"
+}

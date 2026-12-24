@@ -18,6 +18,8 @@ class AdvertiseLogRepository(AdvertiseLogInterface):
             q_list.append(Q(advertise_id=filter.advertise_id))
         if filter.analytics_id != 0:
             q_list.append(Q(analytics_id=filter.analytics_id))
+        if filter.channel_id != 0:
+            q_list.append(Q(analytics__channel_id=filter.channel_id))
         if filter.user_id != 0:
             q_list.append(Q(user_id=filter.user_id))
         if filter.type is not None:
@@ -30,6 +32,8 @@ class AdvertiseLogRepository(AdvertiseLogInterface):
             q_list.append(Q(amount__gt=0) if filter.is_charged else Q(amount=0))
         if filter.created_from is not None:
             q_list.append(Q(created_at__gte=filter.created_from))
+        if filter.created_to is not None:
+            q_list.append(Q(created_at__lt=filter.created_to))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"

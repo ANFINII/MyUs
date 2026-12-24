@@ -12,6 +12,7 @@ def convert_data(obj: Channel) -> ChannelData:
         description=obj.description,
         subscriber_count=obj.subscriber_count,
         is_default=obj.is_default,
+        ad_share_started_at=obj.ad_share_started_at,
         archived_at=obj.archived_at,
         created_at=obj.created_at,
         owner=ChannelOwnerData(
@@ -34,5 +35,6 @@ def marshal_data(data: ChannelData) -> Channel:
         description=data.description,
         subscriber_count=data.subscriber_count,
         is_default=data.is_default,
+        ad_share_started_at=data.ad_share_started_at,
         archived_at=data.archived_at,
     )
