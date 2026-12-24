@@ -114,8 +114,8 @@ flowchart TB
 ## PaymentSeller
 - 商品を売る人と、決済会社ごとの受け取り口座の対応。Stripe では Connect の Express のアカウント `acct_...`。ユーザーと決済会社の組で1つ
 - `is_enabled` は、決済会社がその口座での決済を認めているか。Stripe の `charges_enabled`
-- 登録 `POST /payment/seller/onboard`・`onboard_seller` は、プランを問わず、国/地域が `SELLER_COUNTRIES` にある人だけ。今は日本だけで、外れると `error.sellerCountryUnavailable`。口座が無ければ作り、決済会社の登録の画面の URL を返す。登録が終わるか、URL の期限が切れると決済の画面に戻る
-- 状態 `GET /payment/seller`・`get_seller` は、まだ使えない口座のときだけ決済会社から取り直し、使えるようになっていれば `is_enabled` を保存する。Connect の webhook は使わない。今のプランと国/地域で売れるか `is_available`、国/地域で口座を登録できるか `can_register`、値段に使う通貨 `currency` も返す
+- 登録 `POST /payment/seller/onboard`・`onboard_seller` は、国/地域が `SELLER_COUNTRIES` にある人だけ。今は日本だけで、外れると `error.sellerCountryUnavailable`。初めて登録するときは、`Plan.is_paid_content` が真のプランか、「広告の売上の分配」の条件を満たすチャンネルが要り、どちらも無いと `error.sellerConditionRequired`。口座を作ったあとは、この条件を確かめない。口座が無ければ作り、決済会社の登録の画面の URL を返す。登録が終わるか、URL の期限が切れると決済の画面に戻る
+- 状態 `GET /payment/seller`・`get_seller` は、まだ使えない口座のときだけ決済会社から取り直し、使えるようになっていれば `is_enabled` を保存する。Connect の webhook は使わない。今のプランと国/地域で売れるか `is_available`、口座を登録できるか `can_register`、値段に使う通貨 `currency` も返す
 
 ## Product
 - 売る物の共通のテーブル。商品のオーナー `owner`・種類 `type` を持つ。行があれば販売中
@@ -300,12 +300,14 @@ destination charge なので、全額がいったん MyUs に入る。
 全体広告の料金から引いた額の70% `AD_SHARE_RATE` を、投稿者に月ごとに送る。引き方は [myus.md](myus.md) の「予算」。
 
 - 対象は、`AdvertiseShareChannel` の `started_at` に日時が入ったチャンネル。その日時より後の `AdvertiseLog` の `amount` だけを数える
-- 始めるのは `start_ad_share_channels`。登録者100人 `AD_SHARE_SUBSCRIBER_MIN` 以上と、直近90日 `AD_SHARE_VIEW_DAYS` の6つのメディアの閲覧数の合計5,000回 `AD_SHARE_VIEW_MIN` 以上の、両方を満たしたチャンネルに行を足す。アーカイブしたチャンネルと垢バンした人のチャンネルは外す
+- 始まるのは、口座を作った時。`onboard_seller` が `PaymentSeller` を作ったときに、持ち主の条件を満たすチャンネルに行を足す
+- 口座を作ったあとで条件を満たしたチャンネルは、`start_ad_share_channels` が足す
+- 条件は、登録者100人 `AD_SHARE_SUBSCRIBER_MIN` 以上と、直近90日 `AD_SHARE_VIEW_DAYS` の6つのメディアの閲覧数の合計5,000回 `AD_SHARE_VIEW_MIN` 以上の両方。アーカイブしたチャンネルと垢バンした人のチャンネルは外す
 - 一度始めたチャンネルは、数が下回っても続ける
 - 止めるときは、Django admin で `started_at` を空にする。行が残っている間は、条件を満たしても始め直さない。止めた月の分は分配されない。前の月からの繰り越しは送る
 - 締めて送るのは `transfer_ad_shares`。毎月10日 `AD_SHARE_TRANSFER_DAY` から、前の月の分を締める。月は日本時間で区切り、終わった月だけを締められる。ユーザーごとに、全部のチャンネルの額を足してから70%を出し、1円未満を切り捨てる
 - 締めると `AdvertiseShare` に、分配の額 `amount` と送る額 `transfer_amount` を残す。残した額は、あとから変えない
-- まだ送っていない分との合計が1,000円 `AD_SHARE_MIN` に届き、口座が有効なら全額を送る。届かないか、口座が無ければ、次の月に繰り越す
+- まだ送っていない分との合計が1,000円 `AD_SHARE_MIN` に届き、口座が有効なら全額を送る。届かないか、口座がまだ有効でなければ、次の月に繰り越す
 - 垢バンした人の分は、締めも送金もしない。退会した人には、ほかの人と同じように送る
 - 送金は Stripe の Transfer を直接作る。`transfer_group` を `ad_share:ユーザーの ulid:月` にし、作る前に同じ組の送金を探して、あれば新しく作らない。冪等キーは `transfer_group` と日付
 - Stripe の残高が足りないなどで送れなかった分は、次の回にもう一度送る。冪等キーに日付が入るので、遅くとも次の日には新しい送金として試す

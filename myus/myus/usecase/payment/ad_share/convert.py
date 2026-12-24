@@ -54,9 +54,9 @@ def get_channel_view_count_data(channel_id: int) -> Result[int, FatalError]:
 
 
 @Result.shield_exception()
-def get_new_share_channels_data() -> Result[list[AdvertiseShareChannelData], FatalError]:
+def get_new_share_channels_data(owner_id: int) -> Result[list[AdvertiseShareChannelData], FatalError]:
     channel_repo = injector.get(ChannelInterface)
-    channel_ids_ret = channel_repo.get_ids(ChannelFilterOption(subscriber_min=AD_SHARE_SUBSCRIBER_MIN, is_archived=False), ChannelSortOption(), ChannelPageOption())
+    channel_ids_ret = channel_repo.get_ids(ChannelFilterOption(owner_id=owner_id, subscriber_min=AD_SHARE_SUBSCRIBER_MIN, is_archived=False), ChannelSortOption(), ChannelPageOption())
     if channel_ids_ret.is_err:
         return Result.err(channel_ids_ret.err_value)
 
@@ -96,6 +96,21 @@ def get_new_share_channels_data() -> Result[list[AdvertiseShareChannelData], Fat
             objs.append(AdvertiseShareChannelData(id=0, channel_id=channel.id, started_at=now, created_at=now))
 
     return Result.ok(objs)
+
+
+@Result.shield_exception()
+def save_new_share_channels_data(owner_id: int) -> Result[int, FatalError]:
+    objs_ret = get_new_share_channels_data(owner_id)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    repo = injector.get(AdvertiseShareChannelInterface)
+    save_ret = repo.bulk_save(objs)
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(len(objs))
 
 
 @Result.shield_exception()

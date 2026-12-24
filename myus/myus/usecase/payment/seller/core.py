@@ -17,6 +17,7 @@ from myus.utils.enum.i18n import Locale
 from myus.utils.functions.common import create_frontend_url
 from .convert import get_payment_seller_data, save_payment_seller_data
 from .dto import PaymentSellerDTO, PaymentSaleDTO
+from ..ad_share.convert import get_new_share_channels_data, save_new_share_channels_data
 from ..common import get_payment_repository, CHECKOUT_PROVIDER
 from ...user.core import get_user_data
 
@@ -32,8 +33,9 @@ def get_seller(user_id: int) -> Result[PaymentSellerDTO, FindError]:
         return Result.err(NotFoundError("error.userNotFound"))
 
     plan = get_plan(user.user_plan.plan)
+    is_paid_content = plan is not None and plan.is_paid_content
     can_register = user.profile.country in SELLER_COUNTRIES
-    is_available = plan is not None and plan.is_paid_content and can_register
+    is_available = is_paid_content and can_register
     currency = country_currency(user.profile.country)
 
     obj_ret = get_payment_seller_data(user_id)
@@ -42,6 +44,14 @@ def get_seller(user_id: int) -> Result[PaymentSellerDTO, FindError]:
 
     obj = obj_ret.ok_value
     if obj is None:
+        if can_register and not is_paid_content:
+            share_channels_ret = get_new_share_channels_data(user_id)
+            if share_channels_ret.is_err:
+                return Result.err(share_channels_ret.err_value)
+
+            share_channels = share_channels_ret.ok_value
+            can_register = len(share_channels) > 0
+
         return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, can_register=can_register, is_registered=False, is_enabled=False))
 
     if obj.is_enabled:
@@ -86,6 +96,18 @@ def onboard_seller(user_id: int, locale: Locale) -> Result[SellerOnboardResult, 
         return Result.err(obj_ret.err_value)
 
     obj = obj_ret.ok_value
+    plan = get_plan(user.user_plan.plan)
+    is_paid_content = plan is not None and plan.is_paid_content
+    if obj is None and not is_paid_content:
+        share_channels_ret = get_new_share_channels_data(user_id)
+        if share_channels_ret.is_err:
+            return Result.err(share_channels_ret.err_value)
+
+        share_channels = share_channels_ret.ok_value
+        if len(share_channels) == 0:
+            log.info("seller condition required", user_id=user_id)
+            return Result.err(ForbiddenError("error.sellerConditionRequired"))
+
     provider = obj.provider if obj is not None else CHECKOUT_PROVIDER
     return_url = f"{create_frontend_url(locale)}/setting/payment"
     data = SellerOnboardData(
@@ -107,6 +129,10 @@ def onboard_seller(user_id: int, locale: Locale) -> Result[SellerOnboardResult, 
         save_ret = save_payment_seller_data(PaymentSellerData(id=0, user_id=user_id, external_id=onboard.external_id, provider=provider, is_enabled=False))
         if save_ret.is_err:
             return Result.err(save_ret.err_value)
+
+        start_ret = save_new_share_channels_data(user_id)
+        if start_ret.is_err:
+            log.error("ad share start failed", user_id=user_id, error=start_ret.err_value.message)
 
     return Result.ok(onboard)
 

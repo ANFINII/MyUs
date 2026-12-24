@@ -3,29 +3,39 @@ from django.utils.timezone import localdate
 from myus.domain.advertise.price import AD_SHARE_TRANSFER_DAY
 from myus.domain.advertise.share.data import AdvertiseShareData
 from myus.domain.advertise.share.interface import FilterOption
-from myus.domain.advertise.share_channel.interface import AdvertiseShareChannelInterface
+from myus.domain.payment.seller.interface import FilterOption as SellerFilterOption, PageOption as SellerPageOption, SortOption as SellerSortOption, PaymentSellerInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result, ValidateError
 from myus.utils.functions.transaction import atomic_result
-from .convert import get_new_share_channels_data, get_new_shares_data, get_shares_data, get_waiting_shares_data, save_new_shares_data, transfer_share_data
+from .convert import get_new_shares_data, get_shares_data, get_waiting_shares_data, save_new_share_channels_data, save_new_shares_data, transfer_share_data
 from .dto import AdShareDTO, AdShareTransferDTO
 from ...user.convert import get_author_map_data
 
 
 @Result.shield_exception()
 def start_ad_share_channels() -> Result[int, FatalError]:
-    objs_ret = get_new_share_channels_data()
-    if objs_ret.is_err:
-        return Result.err(objs_ret.err_value)
+    repo = injector.get(PaymentSellerInterface)
+    ids_ret = repo.get_ids(SellerFilterOption(), SellerSortOption(), SellerPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
 
-    objs = objs_ret.ok_value
-    repo = injector.get(AdvertiseShareChannelInterface)
-    save_ret = repo.bulk_save(objs)
-    if save_ret.is_err:
-        return Result.err(save_ret.err_value)
+    ids = ids_ret.ok_value
+    sellers_ret = repo.bulk_get(ids)
+    if sellers_ret.is_err:
+        return Result.err(sellers_ret.err_value)
 
-    return Result.ok(len(objs))
+    sellers = sellers_ret.ok_value
+    count = 0
+    for seller in sellers:
+        save_ret = save_new_share_channels_data(seller.user_id)
+        if save_ret.is_err:
+            return Result.err(save_ret.err_value)
+
+        saved_count = save_ret.ok_value
+        count += saved_count
+
+    return Result.ok(count)
 
 
 @Result.shield_exception()

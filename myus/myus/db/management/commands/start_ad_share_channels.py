@@ -6,7 +6,7 @@ from myus.utils.common.logger import log
 
 
 class Command(BaseCommand):
-    help = "登録者数と閲覧数の条件を満たしたチャンネルで、広告の売上の分配を始める。--once が無ければ繰り返す（worker）"
+    help = "口座がある人の、登録者数と閲覧数の条件を満たしたチャンネルで、広告の売上の分配を始める。--once が無ければ繰り返す（worker）"
 
     def add_arguments(self, parser: CommandParser) -> None:
         parser.add_argument("--interval", type=int, default=43200, help="繰り返すときの間隔（秒）")

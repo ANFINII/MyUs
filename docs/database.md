@@ -14,6 +14,7 @@
 - 単数形にする: `video`。`videos` にしない
 - `Profile` に `user_profile` を付けない。`db_table` はクラス名のスネークケースにする: `PaymentLedgerEntry` は `payment_ledger_entry`
 - `t_`・`m_` のような接頭辞は付けない
+- モデルの名前は、1行が表すものの名詞にする: `AdvertiseShareChannel`。`Request` を入れない
 - 中間テーブルは、持ち主のテーブル名と中身のテーブル名をつなぐ: `playlist_audio`
 
 ## 管理画面の名前
@@ -21,6 +22,7 @@
 - `verbose_name_plural` は `"番号 クラス名"` にする: `"01 User"`・`"11 PaymentLedgerEntry"`。日本語にしない
 - 番号はファイルごとに 1 つ振る。順は user → channel → media → metadata → collection → interaction → moderation → advertise → notification → product → payment → analytics → log → es
 - クラスは、ファイルの中でも関係の深いものを隣にする。決済は起きる順: `PaymentEvent` → `PaymentCustomer` → `PaymentSeller` → `Subscription` → `PriceNotice` → `Purchase` → `PaymentTransaction` → `PaymentPayout` → `PaymentLedgerEntry`
+- 名前の頭が同じクラスは、短い名前を上にする: `AdvertiseShare` → `AdvertiseShareChannel`
 
 ## 列
 

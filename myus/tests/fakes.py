@@ -2,7 +2,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from myus.domain.payment.data import MoneyData
 from myus.domain.payment.event.data import BalanceData, ProviderSubscriptionData
-from myus.domain.payment.provider.data import PriceCreateData, PriceCreatedData, PriceCreateResult, CancelResult, CancelSuccessData, CheckoutData, CheckoutResult, PaymentMethodSessionResult, PlanChangeResult, PlanChangeSuccessData, RevokeResult, SellerOnboardData, SellerOnboardResult, SellerStatusResult, TransferData, TransferFailedData, TransferResult, TransferSuccessData, WebhookVerifyResult
+from myus.domain.payment.provider.data import PriceCreateData, PriceCreatedData, PriceCreateResult, CancelResult, CancelSuccessData, CheckoutData, CheckoutResult, PaymentMethodSessionResult, PlanChangeResult, PlanChangeSuccessData, RevokeResult, SellerOnboardCreatedData, SellerOnboardData, SellerOnboardResult, SellerStatusResult, TransferData, TransferFailedData, TransferResult, TransferSuccessData, WebhookVerifyResult
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Currency, Locale
@@ -56,7 +56,7 @@ class FakePayment(PaymentInterface):
         raise NotImplementedError
 
     def onboard_seller(self, input: SellerOnboardData) -> Result[SellerOnboardResult, FatalError]:
-        raise NotImplementedError
+        return Result.ok(SellerOnboardCreatedData(external_id=f"acct_{input.user_ulid}", redirect_url="https://example.com"))
 
     def get_seller(self, external_id: str) -> Result[SellerStatusResult, FatalError]:
         raise NotImplementedError

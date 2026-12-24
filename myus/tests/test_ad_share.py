@@ -8,12 +8,14 @@ from myus.db.models.analytics import Analytics, AnalyticsDaily
 from myus.db.models.channel import Channel
 from myus.db.models.log import AdvertiseLog
 from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentSeller
-from myus.db.models.user import User
+from myus.db.models.user import User, UserPlan
 from myus.usecase.payment.ad_share import convert, core
 from myus.usecase.payment.ad_share.core import close_ad_shares, get_ad_shares, start_ad_share_channels, transfer_ad_shares
 from myus.usecase.payment.event.core import process_payment_events
 from myus.usecase.payment.ledger.core import export_ledger, reproject_ledgers
+from myus.usecase.payment.seller.core import get_seller, onboard_seller
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import LedgerEntryType, PaymentProvider
 from tests.fakes import FakePayment
 
@@ -184,6 +186,10 @@ def test_last_month_is_transferred_from_tenth(make_user: Callable[[str], User], 
     assert [t.amount for t in fake_payment.transfers.values()] == [1400] * count
 
 
+def open_seller(owner: User) -> None:
+    PaymentSeller.objects.create(user=owner, external_id=f"acct_{owner.username}", provider=PaymentProvider.STRIPE, is_enabled=True)
+
+
 def add_views(owner: User, subscriber_count: int, view_count: int, days_ago: int) -> Channel:
     channel = Channel.objects.create(owner=owner, name="channel", subscriber_count=subscriber_count, is_default=True)
     for object_type, count in (("Video", view_count - 1), ("Blog", 1), ("Channel", 9000)):
@@ -201,6 +207,9 @@ def test_only_channels_meeting_conditions_are_started(make_user: Callable[[str],
     banned = make_user("banned")
     add_views(banned, 100, 5000, 0)
     User.objects.filter(id=banned.id).update(banned_at=datetime.now(JST))
+    for user in User.objects.all():
+        open_seller(user)
+    add_views(make_user("no_seller"), 100, 5000, 0)
 
     ret = start_ad_share_channels()
 
@@ -210,9 +219,43 @@ def test_only_channels_meeting_conditions_are_started(make_user: Callable[[str],
 
 @pytest.mark.django_db
 def test_stopped_channel_is_not_started_again(make_user: Callable[[str], User]) -> None:
-    add_views(make_user("bob"), 100, 5000, 0)
+    bob = make_user("bob")
+    add_views(bob, 100, 5000, 0)
+    open_seller(bob)
     assert start_ad_share_channels().ok_value == 1
     AdvertiseShareChannel.objects.update(started_at=None)
 
     assert start_ad_share_channels().ok_value == 0
     assert AdvertiseShareChannel.objects.get().started_at is None
+
+
+@pytest.mark.django_db
+def test_share_starts_when_seller_is_registered(make_user: Callable[[str], User], fake_payment: FakePayment) -> None:
+    bob = make_user("bob")
+    channel = add_views(bob, 100, 5000, 0)
+    assert start_ad_share_channels().ok_value == 0
+    assert get_seller(bob.id).ok_value.can_register
+
+    assert onboard_seller(bob.id, Locale.JA).is_ok
+
+    share_channel = AdvertiseShareChannel.objects.get()
+    assert share_channel.channel_id == channel.id and share_channel.started_at is not None
+
+    Channel.objects.update(subscriber_count=0)
+    assert onboard_seller(bob.id, Locale.JA).is_ok
+    assert AdvertiseShareChannel.objects.get().started_at == share_channel.started_at
+
+
+@pytest.mark.django_db
+def test_seller_needs_conditions_or_plan(make_user: Callable[[str], User], fake_payment: FakePayment) -> None:
+    bob = make_user("bob")
+    add_views(bob, 99, 5000, 0)
+
+    ret = onboard_seller(bob.id, Locale.JA)
+    assert ret.is_err and ret.err_value.message == "error.sellerConditionRequired"
+    assert not get_seller(bob.id).ok_value.can_register and PaymentSeller.objects.count() == 0
+
+    UserPlan.objects.filter(user=bob).update(plan="Standard")
+    assert get_seller(bob.id).ok_value.can_register
+    assert onboard_seller(bob.id, Locale.JA).is_ok
+    assert PaymentSeller.objects.count() == 1 and AdvertiseShareChannel.objects.count() == 0
