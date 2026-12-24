@@ -37,7 +37,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
         <h2 className={style.title}>{t('message.detail')}</h2>
         <ButtonClose size="l" onClick={onClose} />
       </div>
-      <div className={style.body}>
+      <div className={style.body} data-chat-scroll>
         <div className={style.left}>
           <MediaInfo
             mediaPath={MediaPath.Chat}
