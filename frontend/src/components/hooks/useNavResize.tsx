@@ -4,7 +4,7 @@ import { useDragResize } from 'components/hooks/useDragResize'
 
 const NAV_MIN = 56
 const NAV_MAX_RATIO = 0.5
-const SIDEBAR_LEFT = 72
+const SIDEBAR_LEFT = 68
 const NAV_BORDER = 1
 
 interface OutProps {
