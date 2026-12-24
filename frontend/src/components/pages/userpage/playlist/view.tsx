@@ -41,7 +41,7 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
 
   const filterItems = [
     { key: 'all', label: `${t('player.filterAll')} ${audios.length}` },
-    { key: 'hires', label: `${t('player.hires')} ${hiresCount}` },
+    { key: 'hires', label: `${t('player.filterHires')} ${hiresCount}` },
   ]
 
   const handleUserpage = () => router.push({ pathname: `/userpage/${author.ulid}`, query: { tab: UserpageTab.Playlist } })

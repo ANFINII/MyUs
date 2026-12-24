@@ -26,25 +26,32 @@
   }
 
   .header {
+    gap: 4px;
     height: 40px;
     font-size: 13px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
     .heading {
+      min-width: 0;
       font-weight: bold;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       color: rgb(255, 255, 255);
+      overflow: hidden;
     }
 
     .summary {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .now {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+      white-space: nowrap;
     }
   }
 
@@ -141,8 +148,8 @@
     bottom: 159px;
     left: 0;
 
-    .header .narrow_hidden {
-      display: none;
+    .header {
+      padding: 0 8px;
     }
   }
 }

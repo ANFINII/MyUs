@@ -1230,7 +1230,8 @@
     "shuffle": "シャッフル",
     "playlistAllPlay": "すべてのプレイリスト",
     "playlistAllSub": "{{playlists}}つのプレイリスト　{{count}}曲",
-    "filterAll": "すべて",
+    "filterAll": "ALL",
+    "filterHires": "HR",
     "hires": "ハイレゾ",
     "speed": "速度",
     "repeat": {
