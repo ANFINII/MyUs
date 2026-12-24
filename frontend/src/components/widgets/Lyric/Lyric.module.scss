@@ -80,8 +80,12 @@
   border-radius: 0;
   background: none;
 
+  &.expand {
+    max-height: 528px;
+  }
+
   .header {
-    display: none;
+    padding: 0 0 8px 16px;
   }
 
   .body {
@@ -96,7 +100,6 @@
     border-left: none;
 
     .header {
-      display: flex;
       padding: 8px 0 8px 4px;
     }
 

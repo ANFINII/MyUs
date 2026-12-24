@@ -50,6 +50,26 @@
     }
   }
 
+  &.expand {
+    grid-template-rows: auto 1fr;
+
+    .actions {
+      align-self: start;
+    }
+
+    .lyric {
+      min-height: 528px;
+
+      > * {
+        inset: 0;
+      }
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+
   .play {
     display: flex;
     justify-content: center;
@@ -110,9 +130,15 @@
     }
 
     &.expand {
+      grid-template-rows: none;
+
       .thumbnail,
       .actions {
         display: none;
+      }
+
+      .lyric {
+        min-height: 0;
       }
     }
   }
