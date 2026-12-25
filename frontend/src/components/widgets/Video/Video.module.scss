@@ -437,6 +437,12 @@
     opacity: 0;
   }
 
+  .tooltip_label {
+    max-width: 240px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
   .tooltip_key {
     padding: 0 4px;
     font-family: inherit;

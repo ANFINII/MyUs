@@ -14,12 +14,12 @@ interface Props {
   isTheater?: boolean
   seriesItems?: VideoOut[]
   renderBreak?: (onEnd: () => void) => React.ReactNode
-  onSkip?: (ulid: string) => void
+  onSelect?: (ulid: string) => void
   onTheater?: () => void
 }
 
 export default function VideoPlayer(props: Props): React.JSX.Element {
-  const { src, poster, ulid, scene, autoPlay, isAdvertise = false, isTheater = false, seriesItems = [], renderBreak, onSkip, onTheater } = props
+  const { src, poster, ulid, scene, autoPlay, isAdvertise = false, isTheater = false, seriesItems = [], renderBreak, onSelect, onTheater } = props
 
   const { i18n } = useTranslation()
 
@@ -36,7 +36,7 @@ export default function VideoPlayer(props: Props): React.JSX.Element {
           isTheater={isTheater}
           seriesItems={seriesItems}
           renderBreak={renderBreak}
-          onSkip={onSkip}
+          onSelect={onSelect}
           onTheater={onTheater}
         />
       </Player>

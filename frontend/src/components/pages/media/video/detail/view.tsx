@@ -23,12 +23,12 @@ loadVideoPlayer()
 
 interface Props {
   data: VideoDetailsOut
-  isSkipped: boolean
-  onSkip: (ulid: string) => void
+  isAutoPlay: boolean
+  onSelect: (ulid: string) => void
 }
 
 export default function VideoDetail(props: Props): React.JSX.Element {
-  const { data, isSkipped, onSkip } = props
+  const { data, isAutoPlay, onSelect } = props
   const { detail, list, series } = data
   const { thumbnail, video, isPublished, ...other } = detail
 
@@ -36,7 +36,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
 
   const videoAd = globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
 
-  const [isAutoplay, setIsAutoplay] = useState<boolean>(isSkipped)
+  const [isAutoplay, setIsAutoplay] = useState<boolean>(isAutoPlay)
   const [isTheater, setIsTheater] = useState<boolean>(false)
   const [advertise, setAdvertise] = useState<AdvertiseOut | null>(videoAd)
 
@@ -83,7 +83,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
                   isTheater={isTheater}
                   seriesItems={series.items}
                   renderBreak={renderBreak}
-                  onSkip={onSkip}
+                  onSelect={onSelect}
                   onTheater={handleTheater}
                 />
               </Suspense>

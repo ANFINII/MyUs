@@ -58,12 +58,12 @@ interface Props {
   isTheater: boolean
   seriesItems: VideoOut[]
   renderBreak?: (onEnd: () => void) => React.ReactNode
-  onSkip?: (ulid: string) => void
+  onSelect?: (ulid: string) => void
   onTheater?: () => void
 }
 
 export default function VideoSkin(props: Props): React.JSX.Element {
-  const { src, poster, ulid, scene, autoPlay, isAdvertise, isTheater, seriesItems, renderBreak, onSkip, onTheater } = props
+  const { src, poster, ulid, scene, autoPlay, isAdvertise, isTheater, seriesItems, renderBreak, onSelect, onTheater } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -87,11 +87,6 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const prevLabel = prev ? t('video.prev', { title: prev.title }) : undefined
   const nextLabel = next ? t('video.next', { title: next.title }) : undefined
   const handleVolumeChange = (e: SyntheticEvent<HTMLVideoElement>) => saveVolume(e.currentTarget.volume)
-
-  const handleSkip = (item: VideoOut) => () => {
-    mediaRef.current?.pause()
-    onSkip?.(item.ulid)
-  }
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 't' || e.metaKey || e.ctrlKey || e.altKey) return
@@ -148,6 +143,11 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const handleBreakEnd = async () => {
     setIsBreak(false)
     await store.play()
+  }
+
+  const handleSelect = (item: VideoOut) => () => {
+    mediaRef.current?.pause()
+    onSelect?.(item.ulid)
   }
 
   return (
@@ -236,12 +236,12 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               {hasTracks && (
                 <>
                   <VideoButtonTooltip label={prevLabel}>
-                    <button type="button" className={style.button} aria-label={prevLabel} disabled={!prev} onClick={prev && handleSkip(prev)}>
+                    <button type="button" className={style.button} aria-label={prevLabel} disabled={!prev} onClick={prev && handleSelect(prev)}>
                       <IconSkipTrackFill size="24" type="prev" className={style.track_icon} />
                     </button>
                   </VideoButtonTooltip>
                   <VideoButtonTooltip label={nextLabel}>
-                    <button type="button" className={style.button} aria-label={nextLabel} disabled={!next} onClick={next && handleSkip(next)}>
+                    <button type="button" className={style.button} aria-label={nextLabel} disabled={!next} onClick={next && handleSelect(next)}>
                       <IconSkipTrackFill size="24" type="next" className={style.track_icon} />
                     </button>
                   </VideoButtonTooltip>

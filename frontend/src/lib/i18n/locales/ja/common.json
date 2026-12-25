@@ -1587,15 +1587,15 @@
     "apply": "付ける"
   },
   "video": {
+    "prev": "前へ：{{title}}",
+    "next": "次へ：{{title}}",
     "speed": "速度",
     "quality": "画質",
     "normalSpeed": "標準",
     "autoQuality": "自動",
     "settings": "設定",
     "theater": "シアターモード",
-    "theaterExit": "シアターモードを終了",
-    "prev": "前へ：{{title}}",
-    "next": "次へ：{{title}}"
+    "theaterExit": "シアターモードを終了"
   },
   "advertise": {
     "globalLabel": "PR",

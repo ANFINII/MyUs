@@ -1604,15 +1604,15 @@
     "apply": "Apply"
   },
   "video": {
+    "prev": "Previous: {{title}}",
+    "next": "Next: {{title}}",
     "speed": "Speed",
     "quality": "Quality",
     "normalSpeed": "Normal",
     "autoQuality": "Auto",
     "settings": "Settings",
     "theater": "Theater mode",
-    "theaterExit": "Exit theater mode",
-    "prev": "Previous: {{title}}",
-    "next": "Next: {{title}}"
+    "theaterExit": "Exit theater mode"
   },
   "advertise": {
     "globalLabel": "PR",
