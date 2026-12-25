@@ -8,6 +8,7 @@ from collections.abc import Callable
 from dataclasses import replace
 from io import BytesIO
 from typing import assert_never
+from botocore.exceptions import BotoCoreError, ClientError
 from PIL import Image, UnidentifiedImageError
 from ninja import UploadedFile
 from django.core.files.base import ContentFile, File
@@ -17,7 +18,7 @@ from .file import ad_image_path, ad_video_path, audios_path, avatar_path, comic_
 from .image import convert_image
 from ..common.logger import log
 from ..common.result import Result, ValidationError
-from ..constants.image import THUMBNAIL_MAX_SIDE, QUIP_IMAGE_MAX_SIDE, IMAGE_QUALITY, SMALL_THUMBNAIL_WIDTH, SMALL_THUMBNAIL_HEIGHT, SMALL_THUMBNAIL_QUALITY, PAGE_THUMBNAIL_WIDTH, PAGE_THUMBNAIL_HEIGHT
+from ..constants.image import THUMBNAIL_MAX_SIDE, AVATAR_SIDE, QUIP_IMAGE_MAX_SIDE, IMAGE_QUALITY, SMALL_THUMBNAIL_WIDTH, SMALL_THUMBNAIL_HEIGHT, SMALL_THUMBNAIL_QUALITY, PAGE_THUMBNAIL_WIDTH, PAGE_THUMBNAIL_HEIGHT
 from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PictureUploadData, UploadRuleData
 from ..enum.upload import ImageUpload, MediaUpload
 
@@ -205,7 +206,7 @@ def save_upload(file: UploadedFile | ContentFile, upload_type: UploadType, ulid:
         case ImageUpload():
             path = image_upload_path(upload_type, ulid, extension)
             if thumbnail_path(path) != path:
-                return save_thumbnail(resize_thumbnail(file), path)
+                return save_thumbnail(resize_upload(file, THUMBNAIL_MAX_SIDE), path)
         case MediaUpload.VIDEO:
             path = video_path(upload_type, ulid, extension)
         case MediaUpload.ADVERTISE:
@@ -252,13 +253,14 @@ def strip_image_upload(file: UploadedFile | ContentFile) -> tuple[ContentFile, P
     return content, PictureUploadData(image="", width=width, height=height, format=image_format)
 
 
-def resize_image_upload(content: ContentFile, data: PictureUploadData, max_side: int) -> tuple[ContentFile, PictureUploadData]:
+def resize_image_upload(content: ContentFile, data: PictureUploadData, max_side: int, is_cover: bool = False) -> tuple[ContentFile, PictureUploadData]:
     raw = content.read()
     with Image.open(BytesIO(raw)) as image:
         is_animated = data.format != "JPEG" and getattr(image, "is_animated", False)
-        if max(data.width, data.height) <= max_side or is_animated:
+        side = min(data.width, data.height) if is_cover else max(data.width, data.height)
+        if side <= max_side or is_animated:
             return ContentFile(raw), data
-    content, width, height = convert_image(BytesIO(raw), max_side, max_side, False, data.format, IMAGE_QUALITY)
+    content, width, height = convert_image(BytesIO(raw), max_side, max_side, is_cover, data.format, IMAGE_QUALITY)
     return content, replace(data, width=width, height=height)
 
 
@@ -277,10 +279,33 @@ def save_quip_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
     return replace(data, image=path)
 
 
-def resize_thumbnail(file: UploadedFile | ContentFile) -> ContentFile:
+def resize_upload(file: UploadedFile | ContentFile, max_side: int, is_cover: bool = False) -> ContentFile:
     stripped, stripped_data = strip_image_upload(file)
-    content, _ = resize_image_upload(stripped, stripped_data, THUMBNAIL_MAX_SIDE)
+    content, _ = resize_image_upload(stripped, stripped_data, max_side, is_cover)
     return content
+
+
+def save_avatar_upload(file: UploadedFile, upload_type: ImageUpload, ulid: str) -> str:
+    extension = file_extension(file.name or "upload")
+    content = resize_upload(file, AVATAR_SIDE, is_cover=True)
+    return default_storage.save(avatar_path(upload_type, ulid, extension), content)
+
+
+def shrink_avatar(path: str) -> bool:
+    if path == "":
+        return False
+    try:
+        with default_storage.open(path) as file:
+            raw = file.read()
+        content = resize_upload(ContentFile(raw), AVATAR_SIDE, is_cover=True).read()
+        if content == raw:
+            return False
+        with default_storage.open(path, "wb") as file:
+            file.write(content)
+    except (BotoCoreError, ClientError, Image.DecompressionBombError, OSError, SyntaxError, ValueError) as e:
+        log.error("avatar failed", exc=e, path=path)
+        return False
+    return True
 
 
 def remove_image_metadata(data: bytes, image_format: str, orientation: int) -> bytes:

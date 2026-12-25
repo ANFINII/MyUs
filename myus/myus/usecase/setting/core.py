@@ -12,7 +12,7 @@ from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.crypto import encrypt_secret
 from myus.utils.functions.mail import send_template_mail
 from myus.utils.functions.map import country_locale, mail_locale
-from myus.utils.functions.media import save_upload, validate_uploads
+from myus.utils.functions.media import save_avatar_upload, save_upload, validate_uploads
 from .dto import UserProfileDTO, UserMypageDTO, UserCustomDTO, UserNotificationDTO
 from ..user.convert import get_ai_repository, save_user_data
 from ..user.core import get_user_data
@@ -54,7 +54,7 @@ def update_profile(user_id: int, input: UserProfileDTO, avatar_file: UploadedFil
         if any(id != user_id for id in ids):
             return Result.err(ValidationError(message))
 
-    avatar = save_upload(avatar_file, ImageUpload.USER, base.ulid) if avatar_file else base.avatar
+    avatar = save_avatar_upload(avatar_file, ImageUpload.USER, base.ulid) if avatar_file else base.avatar
 
     user = replace(
         base,
