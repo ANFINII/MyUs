@@ -224,7 +224,7 @@ flowchart TB
 - 月額でチャンネルを応援する仕組み。チャンネルごとに1つで、段は1つだけ。月額は `Product` に種類 `Membership`、売る物 `ProductItem` をチャンネルにして持つ
 - 開けるのは `Plan.is_membership` が真のプランで、口座の登録が済んでいるチャンネルの持ち主だけ。足りなければ `error.membershipPlanRequired`
 - 月額の範囲は [features.md](features.md) の「値段の範囲」で、外れると `error.membershipPriceRange`。通貨は「通貨」の節
-- 新しく開く、または閉じたあとにもう一度開くには、チャンネル登録者が1万人 `MEMBERSHIP_SUBSCRIBER_MIN` 以上いる必要がある。足りなければ `error.membershipSubscriberRequired`。販売中のあいだに登録者が減っても、月額は変えられる
+- 新しく開く、または閉じたあとにもう一度開くには、チャンネル登録者が1,000人 `MEMBERSHIP_SUBSCRIBER_MIN` 以上いる必要がある。足りなければ `error.membershipSubscriberRequired`。販売中のあいだに登録者が減っても、月額は変えられる
 - 設定は `POST /payment/membership`・`save_membership`、状態は `GET /payment/membership`・`get_membership` で読む。月額と、持ち主のプランが下がって新しい加入を止めているか `is_closed`、見ている人が加入中か・解約予定か・期間の終わりを返す
 - 加入は `POST /payment/membership/checkout`・`create_membership_checkout`。自分のチャンネルでなく、持ち主のプランで開けて、まだ加入しておらず、持ち主の口座が使えるときだけ決済の画面を作る。月ごとの Price は `PriceExternal` のものを使い、無ければ最初の決済のときに作る。決済の形と利用料は有料コンテンツと同じ。決済が終わるとユーザーページに戻る
 - 毎月の支払 `invoice.paid` では、売上 `Sale` に加えて、投稿者への送金を `Transfer` で記録する。送金は `PaymentPaidContentData.transfer_balances` で受け取る
