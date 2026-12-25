@@ -15,7 +15,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import create_comic_page_url, comic_storage, delete_stored_files, delete_thumbnails, create_thumbnail_url
+from myus.utils.functions.file import create_comic_page_url, comic_storage, public_storage, delete_thumbnails, create_thumbnail_url, thumbnail_path
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -202,8 +202,10 @@ def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         title=obj.title,
         content=obj.content,
         thumbnail=create_url(obj.thumbnail),
+        small_thumbnail=create_thumbnail_url(obj.thumbnail),
         page_count=len(obj.pages),
         pages=[create_comic_page_url(p) for p in pages] if is_shown else [],
+        page_thumbnails=[create_comic_page_url(thumbnail_path(p)) for p in pages] if is_shown else [],
         view_count=obj.view_count,
         like_count=obj.like_count,
         is_purchased=is_purchased,
@@ -367,7 +369,7 @@ def update_comic(user_id: int, ulid: str, input: ComicUpdateDTO, thumbnail: Uplo
         return Result.err(save_ret.err_value)
 
     if thumbnail is not None:
-        delete_thumbnails([obj.thumbnail])
+        delete_thumbnails([obj.thumbnail], public_storage())
 
     if not obj.is_published and input.is_published:
         notification_ret = create_publish_notification_data(user_id, NotificationTypeNo.COMIC, obj.id, NotificationObjectType.COMIC)
@@ -407,7 +409,7 @@ def delete_comics(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_thumbnails([obj.thumbnail for obj in objs])
-    delete_stored_files([page for obj in objs for page in obj.pages], comic_storage())
+    delete_thumbnails([obj.thumbnail for obj in objs], public_storage())
+    delete_thumbnails([page for obj in objs for page in obj.pages], comic_storage())
 
     return Result.ok(None)

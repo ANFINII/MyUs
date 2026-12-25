@@ -39,6 +39,7 @@ class PictureUrlOut(BaseModel):
 class PictureImageOut(BaseModel):
     path: str
     url: str
+    thumbnail: str
     format: str
     width: int
     height: int
@@ -58,6 +59,7 @@ class PictureListOut(BaseModel):
 
 class PictureDetailOut(MediaDetailOut):
     thumbnail: str
+    small_thumbnail: str
     is_commercial: bool
     is_purchased: bool
     images: list[PictureImageOut]

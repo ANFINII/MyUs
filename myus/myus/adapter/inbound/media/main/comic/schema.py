@@ -51,9 +51,11 @@ class ComicListOut(BaseModel):
 
 class ComicDetailOut(MediaDetailOut):
     thumbnail: str
+    small_thumbnail: str
     page_count: int
     is_purchased: bool
     pages: list[str]
+    page_thumbnails: list[str]
     comments: list[CommentOut]
     product: ProductOut | None
 

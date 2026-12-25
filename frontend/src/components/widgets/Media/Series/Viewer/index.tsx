@@ -11,6 +11,7 @@ interface Props {
   mediaPath: MediaPath.Comic | MediaPath.Picture
   ulid: string
   pages: string[]
+  thumbnails: string[]
   labels?: string[]
   isLocked: boolean
   isRest?: boolean
@@ -19,7 +20,7 @@ interface Props {
 }
 
 export default function MediaSeriesViewer(props: Props): React.JSX.Element {
-  const { series, mediaPath, ulid, pages, labels, isLocked, isRest = false, isFillScreen, isRtl } = props
+  const { series, mediaPath, ulid, pages, thumbnails, labels, isLocked, isRest = false, isFillScreen, isRtl } = props
   const { title, items } = series
 
   const router = useRouter()
@@ -53,6 +54,7 @@ export default function MediaSeriesViewer(props: Props): React.JSX.Element {
   return (
     <ImageViewer
       pages={pages}
+      thumbnails={thumbnails}
       labels={labels}
       isFillScreen={isFillScreen}
       isRtl={isRtl}

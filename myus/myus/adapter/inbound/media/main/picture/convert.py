@@ -1,5 +1,5 @@
 from myus.domain.media.picture.data import PictureData, PictureImageData
-from myus.utils.functions.file import create_picture_image_url
+from myus.utils.functions.file import create_picture_image_url, thumbnail_path
 from .schema import PictureImageOut, PictureOut
 from ...metadata.category.convert import convert_category
 from ....channel.convert import convert_channel
@@ -30,4 +30,4 @@ def convert_pictures(objs: list[PictureData], is_owner: bool = False) -> list[Pi
 
 
 def convert_picture_images(objs: list[PictureImageData]) -> list[PictureImageOut]:
-    return [PictureImageOut(path=x.image, url=create_picture_image_url(x.image), format=x.format, width=x.width, height=x.height) for x in objs]
+    return [PictureImageOut(path=x.image, url=create_picture_image_url(x.image), thumbnail=create_picture_image_url(thumbnail_path(x.image)), format=x.format, width=x.width, height=x.height) for x in objs]

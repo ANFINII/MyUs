@@ -247,8 +247,8 @@ def delete_stored_files(paths: list[str], storage: Storage) -> None:
             log.error("delete failed", exc=e, path=path)
 
 
-def delete_thumbnails(paths: list[str]) -> None:
-    delete_stored_files([p for path in paths for p in (path, thumbnail_path(path))], public_storage())
+def delete_thumbnails(paths: list[str], storage: Storage) -> None:
+    delete_stored_files([p for path in paths for p in (path, thumbnail_path(path))], storage)
 
 
 def original_video_path(path: str) -> str:

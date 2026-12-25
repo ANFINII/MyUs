@@ -162,6 +162,7 @@ class PictureAPI:
                 title=obj.title,
                 content=obj.content,
                 thumbnail=obj.thumbnail,
+                small_thumbnail=obj.small_thumbnail,
                 is_commercial=obj.is_commercial,
                 is_purchased=obj.is_purchased,
                 images=convert_picture_images(obj.images),
