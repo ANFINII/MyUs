@@ -201,7 +201,8 @@ def save_upload(file: UploadedFile | ContentFile, upload_type: UploadType, ulid:
     extension = file_extension(filename)
     match upload_type:
         case ImageUpload.COMIC_PAGE:
-            return save_page_thumbnail(file, comic_path(ulid, extension), comic_storage())
+            content, _ = strip_image_upload(file)
+            return save_page_thumbnail(content, comic_path(ulid, extension), comic_storage())
         case ImageUpload():
             path = image_upload_path(upload_type, ulid, extension)
             if thumbnail_path(path) != path:
@@ -269,7 +270,7 @@ def recreate_small_thumbnail(path: str) -> bool:
     return True
 
 
-def strip_image_upload(file: UploadedFile) -> tuple[ContentFile, PictureUploadData]:
+def strip_image_upload(file: UploadedFile | ContentFile) -> tuple[ContentFile, PictureUploadData]:
     with Image.open(file) as image:
         image_format = image.format or ""
         orientation = image.getexif().get(EXIF_ORIENTATION, 1)
