@@ -85,12 +85,12 @@ export const getMessageReplies = ...  // GET apiMessage
 - `index.tsx` はデータの取得と `view.tsx` の呼び出しだけにする。ルートが読み込む入口になる
 - `view.tsx` にページの表示と状態を置く。データは props で受け取る
 - 作品の作成と編集は `view.tsx` を作らず、`Form/index.tsx` の1つにまとめる: `manage/video/Form` の `ManageVideoForm`
-- 値を見て直す設定の画面は、表示 `/setting/xxx` と編集 `/setting/xxx/edit` にページを分ける。パスワードの変更と料金プランは分けない
-- 表示と編集で行の中身がほぼ同じなら、表を `Table/index.tsx` の1つにまとめ、`onChange` を渡したときだけ編集できるようにする: `setting/notification/Table` の `SettingNotificationTable`
   - `data?: VideoOut` があれば編集、無ければ作成にする
   - 最初の値は `initData(channels, data)` で作り、項目ごとに `data?.title ?? ''` と書く
   - 保存は `handleCreate` と `handleUpdate` に分け、入力の確認をする `handleForm` から呼ぶ
   - 保存に成功したら `Fetch.Save` のトーストを出し、編集の画面に残る。作成は、作った作品の編集の画面へ移る
+- 値を見て直す設定の画面は、表示 `/setting/xxx` と編集 `/setting/xxx/edit` にページを分ける。パスワードの変更と料金プランは分けない
+- 表示と編集で行の中身がほぼ同じなら、表を `Table/index.tsx` の1つにまとめ、`onChange` を渡したときだけ編集できるようにする: `setting/notification/Table` の `SettingNotificationTable`
 - `components/pages/manage/` の下の一覧ページは、`index.tsx` と `view.tsx` のコンポーネント名を `Manage` で始める: `ManagePicturesPage`・`ManagePictures`。管理ではない Analytics は付けない
 - そのページだけで使う scss・部品は同じフォルダに置く。近いページで共有するものは共通の親フォルダに置く
 
