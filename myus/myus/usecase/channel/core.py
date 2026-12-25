@@ -9,7 +9,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, 
 from myus.utils.enum.payment import ProductStatus, ProductType
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import new_ulid
-from myus.utils.functions.media import save_upload, validate_uploads
+from myus.utils.functions.media import save_avatar_upload, validate_uploads
 from .convert import save_channel_data
 from .dto import ChannelDTO
 from ..product.convert import get_product_data
@@ -64,7 +64,7 @@ def create_user_channel(user_id: int, input: ChannelDTO, avatar_file: UploadedFi
 
     repo = injector.get(ChannelInterface)
     ulid = new_ulid()
-    avatar = save_upload(avatar_file, ImageUpload.CHANNEL, ulid) if avatar_file else ""
+    avatar = save_avatar_upload(avatar_file, ImageUpload.CHANNEL, ulid) if avatar_file else ""
 
     data = ChannelData(
         id=0,
@@ -104,7 +104,7 @@ def update_user_channel(user_id: int, ulid: str, input: ChannelDTO, avatar_file:
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=obj.owner.id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    avatar = save_upload(avatar_file, ImageUpload.CHANNEL, obj.ulid) if avatar_file else obj.avatar
+    avatar = save_avatar_upload(avatar_file, ImageUpload.CHANNEL, obj.ulid) if avatar_file else obj.avatar
     update_data = replace(obj, avatar=avatar, name=input.name, description=input.description)
     save_ret = save_channel_data(update_data)
     if save_ret.is_err:
