@@ -28,6 +28,14 @@ class LiveStatus(str, Enum):
     ENDED = "Ended"
 
 
+class LiveStopReason(str, Enum):
+    NONE = ""
+    LIMIT = "Limit"
+    RESOLUTION = "Resolution"
+    PLAN = "Plan"
+    ADMIN = "Admin"
+
+
 class CommentTypeNo(int, Enum):
     VIDEO = 1
     AUDIO = 2
