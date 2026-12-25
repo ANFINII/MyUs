@@ -13,6 +13,10 @@ class LiveStreamInterface(ABC):
         ...
 
     @abstractmethod
+    def delete_channel(self, channel_arn: str) -> Result[None, FatalError]:
+        ...
+
+    @abstractmethod
     def get_stream_key(self, channel_arn: str) -> Result[str, FatalError]:
         ...
 
@@ -30,10 +34,6 @@ class LiveStreamInterface(ABC):
 
     @abstractmethod
     def stop_stream(self, channel_arn: str) -> Result[None, FatalError]:
-        ...
-
-    @abstractmethod
-    def delete_channel(self, channel_arn: str) -> Result[None, FatalError]:
         ...
 
     @abstractmethod
