@@ -10,6 +10,7 @@ from .convert import convert_chats
 from .schema import ChatCreateIn, ChatListOut, ChatDetailOut, ChatDetailsOut, ChatUpdateIn, ChatOut
 from ..schema import MediaCreateOut, MediaSeriesOut
 from ...interaction.message.convert import convert_messages
+from ...metadata.category.convert import convert_category
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
 from ....channel.convert import convert_channel
@@ -178,6 +179,7 @@ class ChatAPI:
                 created_at=obj.created_at,
                 updated_at=obj.updated_at,
                 channel=convert_channel(obj.channel),
+                category=convert_category(obj.category),
                 mediaUser=convert_media_user(obj.mediaUser),
             ),
             list=convert_chats(objs),

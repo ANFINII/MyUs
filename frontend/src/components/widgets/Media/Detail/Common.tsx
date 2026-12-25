@@ -2,6 +2,7 @@ import { ChannelOut } from 'api/schema/channel'
 import { VideoOut, AudioOut, BlogOut, ComicOut, PictureOut } from 'api/schema/media'
 import { MediaSeriesOut } from 'api/schema/media/common'
 import { CommentOut } from 'api/schema/media/interaction/comment'
+import { CategoryOut } from 'api/schema/media/metadata/category'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaUserOut } from 'api/schema/user'
 import { MediaPath } from 'utils/constants/enum'
@@ -17,11 +18,13 @@ interface Props {
     content: string
     viewCount: number
     likeCount: number
+    isLimited: boolean
     publishedAt: Date
     createdAt: Date
     comments: CommentOut[]
     hashtags: HashtagOut[]
     channel: ChannelOut
+    category: CategoryOut
     mediaUser: MediaUserOut
     mediaPath: MediaPath
   }

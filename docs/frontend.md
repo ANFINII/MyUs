@@ -393,7 +393,7 @@ const { t } = useTranslation()
 - 金額の表示は `utils/functions/price.ts` の `formatPrice(amount, currency, i18n.language)` を使う。通貨記号を直書きしない
 - 金額は最小単位の整数で持つ。入力の欄には通貨の単位で入れてもらい、`priceAmount(text, currency)` で最小単位にする。欄に出すときは `priceText(amount, currency)`
 - 性別は ``t(`gender.${gender}`)``、都道府県の選択肢は `prefectures` の `key` から ``t(`prefecture.${key}`)`` で作る。保存する値は日本語のまま
-- ユーザーが入れた内容や、作品のタイトル・カテゴリー名は翻訳しない
+- ユーザーが入れた内容や、作品のタイトル・カテゴリ名は翻訳しない
 
 ## 日付と日時
 

@@ -341,7 +341,7 @@
 - YouTube は、1本の動画にハッシュタグが60個より多いと、すべて無視する。タイトルの上に出るのは、説明文の最初の3つ
 - YouTube と Spotify は、楽曲の大きさを -14 LUFS にそろえる。YouTube は大きい楽曲を下げるだけで、小さい楽曲は上げない
 
-## カテゴリーの分け方
+## カテゴリの分け方
 
 調べた日：2026-11-22。確かめ方：記事と知識。YouTube は公式のヘルプでは一覧を見つけられず、API の一覧を写した記事で確かめた。
 
@@ -354,7 +354,7 @@
 
 出典：
 
-- [YouTube の動画カテゴリーの ID の一覧](https://mixedanalytics.com/youtube-video-category-id-list/)
+- [YouTube の動画カテゴリの ID の一覧](https://mixedanalytics.com/youtube-video-category-id-list/)
 - [ニコニコ大百科：ジャンル](https://dic.nicovideo.jp/a/%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%AB)
 - [ピクシブ百科事典：pixiv](https://dic.pixiv.net/a/pixiv)
 - [note ヘルプセンター](https://www.help-note.com/hc/ja/articles/360019412153)

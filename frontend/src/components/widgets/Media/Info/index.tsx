@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { ChannelOut } from 'api/schema/channel'
 import { SubscribeOut } from 'api/schema/channel/subscribe'
+import { CategoryOut } from 'api/schema/media/metadata/category'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -23,6 +24,7 @@ interface Props {
   mediaPath: MediaPath
   ulid: string
   title: string
+  isLimited: boolean
   publishedAt: Date
   createdAt: Date
   viewCount: number
@@ -35,6 +37,7 @@ interface Props {
   isSubscribeDisabled: boolean
   isOwner: boolean
   content: string
+  category: CategoryOut
   isContentExpand: boolean
   button?: React.ReactNode
   onLike: () => void
@@ -48,6 +51,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
     mediaPath,
     ulid,
     title,
+    isLimited,
     publishedAt,
     createdAt,
     viewCount,
@@ -60,6 +64,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
     isSubscribeDisabled,
     isOwner,
     content,
+    category,
     isContentExpand,
     button,
     onLike,
@@ -68,9 +73,15 @@ export default function MediaInfo(props: Props): React.JSX.Element {
     onContentExpand,
   } = props
 
-  const { t } = useTranslation()
-  const { formatDatetime } = useDatetime()
+  const { t, i18n } = useTranslation()
   const { user } = useUser()
+  const { formatDatetime } = useDatetime()
+
+  const metas = [
+    { label: t('manage.form.category'), value: i18n.language === 'ja' ? category.jpName : category.enName },
+    { label: t('mediaDetail.audience'), value: isLimited ? t('membership.limited') : t('mediaDetail.everyone') },
+    { label: t('manage.form.publishedAt'), value: formatDatetime(publishedAt) },
+  ]
 
   return (
     <VStack gap="8">
@@ -78,7 +89,6 @@ export default function MediaInfo(props: Props): React.JSX.Element {
         <h1 title={title} className={style.title}>
           {title}
         </h1>
-        <time className={style.date}>{formatDatetime(publishedAt)}</time>
         <div className={style.counts}>
           <CountView size="16" viewCount={viewCount} />
           <CountLike isLike={isLike} disable={!user.isActive} size="16" count={likeCount} onClick={onLike} />
@@ -100,7 +110,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
         <Hashtags hashtags={hashtags} mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
       </div>
       <MediaChildren mediaPath={mediaPath} mediaUlid={ulid} />
-      <MediaDescription content={content} isExpand={isContentExpand} onExpand={onContentExpand} />
+      <MediaDescription content={content} metas={metas} isExpand={isContentExpand} onExpand={onContentExpand} />
     </VStack>
   )
 }

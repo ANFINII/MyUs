@@ -12,12 +12,12 @@
     flex-shrink: 0;
     padding: 8px 12px 8px 20px;
     border-bottom: 1px solid rgb(230, 230, 230);
+  }
 
-    .title {
-      font-size: 13px;
-      font-weight: 700;
-      color: rgb(100, 100, 100);
-    }
+  .title {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgb(100, 100, 100);
   }
 
   .body {
@@ -36,6 +36,20 @@
 
     &::-webkit-scrollbar {
       display: none;
+    }
+  }
+
+  .metas {
+    display: grid;
+    align-items: center;
+    gap: 8px 16px;
+    grid-template-columns: auto 1fr;
+    margin: 0;
+
+    dd {
+      margin: 0;
+      font-size: 14px;
+      color: rgb(120, 120, 120);
     }
   }
 

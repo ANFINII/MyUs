@@ -10,6 +10,7 @@ from .convert import convert_audios, convert_hires
 from .schema import AudioCreateIn, HiresListOut, HiresUrlOut, AudioListOut, AudioDetailOut, AudioDetailsOut, AudioUpdateIn, AudioOut
 from ..schema import MediaCreateOut, MediaSeriesOut
 from ...interaction.comment.convert import convert_comments
+from ...metadata.category.convert import convert_category
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
 from ....channel.convert import convert_channel
@@ -205,6 +206,7 @@ class AudioAPI:
                 created_at=obj.created_at,
                 updated_at=obj.updated_at,
                 channel=convert_channel(obj.channel),
+                category=convert_category(obj.category),
                 mediaUser=convert_media_user(obj.mediaUser),
             ),
             list=convert_audios(objs, unlocked=unlocked),

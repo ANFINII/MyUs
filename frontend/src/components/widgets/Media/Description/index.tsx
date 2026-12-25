@@ -1,10 +1,14 @@
+import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import ButtonExpand from 'components/parts/Button/Expand'
+import Divide from 'components/parts/Divide'
+import VStack from 'components/parts/Stack/Vertical'
 import style from './Description.module.scss'
 
 interface Props {
   content: string
+  metas?: { label: string; value: string }[]
   isExpand: boolean
   title?: string
   className?: string
@@ -12,7 +16,7 @@ interface Props {
 }
 
 export default function MediaDescription(props: Props): React.JSX.Element {
-  const { content, isExpand, title, className, onExpand } = props
+  const { content, metas = [], isExpand, title, className, onExpand } = props
 
   const { t } = useTranslation()
 
@@ -22,9 +26,22 @@ export default function MediaDescription(props: Props): React.JSX.Element {
         <span className={style.title}>{title ?? t('manage.form.content')}</span>
         <ButtonExpand title={isExpand ? t('action.collapse') : t('action.expand')} isExpand={isExpand} background="gray" onClick={onExpand} />
       </div>
-      <div className={style.body}>
+      <VStack gap="10" className={style.body}>
         <p className={style.content}>{content}</p>
-      </div>
+        {metas.length > 0 && (
+          <>
+            <Divide height="thin" marginV="mv_0" />
+            <dl className={style.metas}>
+              {metas.map(({ label, value }) => (
+                <Fragment key={label}>
+                  <dt className={style.title}>{label}</dt>
+                  <dd>{value}</dd>
+                </Fragment>
+              ))}
+            </dl>
+          </>
+        )}
+      </VStack>
     </div>
   )
 }

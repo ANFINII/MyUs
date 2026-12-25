@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
+from myus.domain.category.data import CategoryData
 from myus.domain.channel.data import ChannelData
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.audio.data import AudioData
@@ -62,6 +63,7 @@ class MediaDetailDTO:
     created_at: datetime
     updated_at: datetime
     channel: ChannelData
+    category: CategoryData
     mediaUser: MediaUserDTO
     hashtags: list[HashtagData]
     series: MediaSeriesDTO

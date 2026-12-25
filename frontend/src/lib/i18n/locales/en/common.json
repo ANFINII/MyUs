@@ -1257,6 +1257,8 @@
   },
   "mediaDetail": {
     "unpublished": "This content is private.",
+    "audience": "Audience",
+    "everyone": "Everyone",
     "asideDown": "Move ads and list down",
     "asideUp": "Move ads and list up"
   },
