@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
+import { getIsSideBar, saveIsSideBar } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { usePageLoading } from 'components/hooks/usePageLoading'
 import { useRouter } from 'components/hooks/useRouter'
@@ -32,15 +33,21 @@ export default function Layout(props: Props): React.JSX.Element {
   const { loading } = usePageLoading()
   const { toast } = useToast()
   const { pip } = useVideoPip()
+  const [isSideBar, setIsSideBar] = useState<boolean>(getIsSideBar)
+
+  const handleSideBar = () => {
+    saveIsSideBar(!isSideBar)
+    setIsSideBar(!isSideBar)
+  }
 
   const isMediaDetail = MEDIA_DETAIL_PATTERN.test(router.pathname)
 
   return (
-    <div className={cx(style.layout, !user.isSearchTagShown && style.no_search_tag, isMediaDetail && style.media_detail)}>
+    <div className={cx(style.layout, !user.isSearchTagShown && style.no_search_tag, !isSideBar && style.no_sidebar, isMediaDetail && style.media_detail)}>
       <div className={style.header}>
-        <Header loading={loading} />
+        <Header loading={loading} isSideBar={isSideBar} onSideBar={handleSideBar} />
       </div>
-      <SideBar />
+      <SideBar isOpen={isSideBar} onClose={handleSideBar} />
       {user.isSearchTagShown && (
         <div className={style.search_tag}>
           <SearchTagBar />

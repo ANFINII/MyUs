@@ -1,12 +1,17 @@
 .layout {
   --header-height: 56px;
   --search-tag-height: 26px;
+  --sidebar-width: 72px;
   width: 100vw;
   height: 100dvh;
   overflow: hidden;
 
   &.no_search_tag {
     --search-tag-height: 0px;
+  }
+
+  &.no_sidebar {
+    --sidebar-width: 0px;
   }
 }
 

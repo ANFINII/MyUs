@@ -4,7 +4,6 @@ import { useDragResize } from 'components/hooks/useDragResize'
 
 const NAV_MIN = 56
 const NAV_MAX_RATIO = 0.5
-const SIDEBAR_LEFT = 72
 const NAV_BORDER = 1
 
 interface OutProps {
@@ -23,6 +22,8 @@ export function useNavResize(): OutProps {
     if (element) element.style.width = `${navWidthRef.current}px`
   }
 
+  const navLeft = (): number => navElementRef.current?.getBoundingClientRect().left ?? 0
+
   const setNavWidth = (width: number): void => {
     navWidthRef.current = width
     saveNavWidth(width)
@@ -32,14 +33,14 @@ export function useNavResize(): OutProps {
   }
 
   const handleNav = (): void => {
-    const quarter = (window.innerWidth - SIDEBAR_LEFT) / 4
+    const quarter = (window.innerWidth - navLeft()) / 4
     setNavWidth(navWidthRef.current > NAV_MIN ? NAV_MIN : quarter)
   }
 
   const handleResize = (e: MouseEvent): void => {
     handleDrag(e, (clientX) => {
       const maxWidth = window.innerWidth * NAV_MAX_RATIO
-      setNavWidth(Math.max(NAV_MIN, Math.min(clientX - SIDEBAR_LEFT + NAV_BORDER, maxWidth)))
+      setNavWidth(Math.max(NAV_MIN, Math.min(clientX - navLeft() + NAV_BORDER, maxWidth)))
     })
   }
 

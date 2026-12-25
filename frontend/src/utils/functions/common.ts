@@ -16,6 +16,24 @@ export const MEDIA_TITLE_MAX = 100
 export const MEDIA_SORTS = [MediaSort.Latest, MediaSort.Recommend]
 export const WATCH_MEDIA_TYPES = [MediaType.Video, MediaType.Audio]
 
+const SIDEBAR_KEY = 'sidebar'
+
+export const getIsSideBar = (): boolean => {
+  try {
+    return localStorage.getItem(SIDEBAR_KEY) !== 'false'
+  } catch {
+    return true
+  }
+}
+
+export const saveIsSideBar = (isSideBar: boolean): void => {
+  try {
+    localStorage.setItem(SIDEBAR_KEY, String(isSideBar))
+  } catch {
+    return
+  }
+}
+
 export const metaTitle = (title?: string, name?: string): string => [title, name].filter(Boolean).join(' | ')
 
 export const searchPathname = (pathname: string): string => pathname.match(/^\/media\/[^/]+/)?.[0] ?? pathname
