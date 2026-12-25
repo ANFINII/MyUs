@@ -277,9 +277,32 @@ def test_user_sees_only_own_shares_from_latest_month(make_user: Callable[[str], 
     run(date(2026, 9, 1))
     run(date(2026, 10, 1))
 
-    shares = get_ad_shares(bob.id).ok_value
+    shares = [s for s in get_ad_shares(bob.id).ok_value if not s.is_estimated]
 
     assert [(s.month, s.amount, s.transfer_amount, s.transferred_at is not None) for s in shares] == [("2026-10", 700, 1400, True), ("2026-09", 700, 0, False)]
+
+
+@pytest.mark.django_db
+def test_unclosed_months_are_estimated(make_user: Callable[[str], User], fake_payment: FakePayment, monkeypatch: pytest.MonkeyPatch) -> None:
+    bob = make_user("bob")
+    monkeypatch.setattr(convert, "localdate", lambda: date(2026, 10, 5))
+    assert get_ad_shares(bob.id).ok_value == []
+
+    analytics = open_channel(bob)
+    add_log(open_channel(make_user("alice")), 9000, datetime(2026, 10, 2, tzinfo=JST))
+    assert [(s.month, s.amount, s.is_estimated) for s in get_ad_shares(bob.id).ok_value] == [("2026-10", 0, True)]
+
+    add_log(analytics, 5000, STARTED_AT - timedelta(seconds=1))
+    add_log(analytics, 2000, datetime(2026, 9, 20, tzinfo=JST))
+    add_log(analytics, 601, datetime(2026, 10, 1, tzinfo=JST))
+    assert [(s.month, s.amount, s.transfer_amount, s.is_estimated) for s in get_ad_shares(bob.id).ok_value] == [("2026-10", 420, 0, True), ("2026-09", 1400, 0, True)]
+    assert AdvertiseShare.objects.count() == 0
+
+    run(date(2026, 9, 1))
+    assert [(s.month, s.amount, s.transfer_amount, s.is_estimated) for s in get_ad_shares(bob.id).ok_value] == [("2026-10", 420, 0, True), ("2026-09", 1400, 1400, False)]
+
+    AdvertiseShareChannel.objects.update(started_at=None)
+    assert [s.month for s in get_ad_shares(bob.id).ok_value] == ["2026-09"]
 
 
 @pytest.mark.django_db

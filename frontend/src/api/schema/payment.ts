@@ -97,6 +97,7 @@ export interface PaymentAdvertiseShareOut {
   month: string
   amount: number
   transferAmount: number
+  isEstimated: boolean
   transferredAt?: Date
 }
 

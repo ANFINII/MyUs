@@ -23,6 +23,7 @@ from myus.utils.enum.payment import PaymentProvider, WebhookEventType
 from myus.utils.functions.transaction import atomic_result
 from ..event.convert import save_payment_event_data
 from ..seller.convert import get_payment_seller_data
+from ...channel.core import get_user_channels
 from ...user.core import get_user_data
 
 
@@ -114,8 +115,77 @@ def get_channel_amount_data(channel_id: int, start: datetime, end: datetime) -> 
 
 
 @Result.shield_exception()
-def get_new_shares_data(month: date) -> Result[list[AdvertiseShareData], ValidateError]:
+def get_user_amount_data(channel_ids: list[int], started_at_map: dict[int, datetime], month: date) -> Result[int, FatalError]:
     start, end = month_range(month)
+    total = 0
+    for channel_id in channel_ids:
+        amount_ret = get_channel_amount_data(channel_id, max(started_at_map[channel_id], start), end)
+        if amount_ret.is_err:
+            return Result.err(amount_ret.err_value)
+
+        channel_amount = amount_ret.ok_value
+        total += channel_amount
+
+    return Result.ok(ad_share(total))
+
+
+@Result.shield_exception()
+def get_estimated_shares_data(user_id: int, closed_months: list[str]) -> Result[list[AdvertiseShareData], FatalError]:
+    channels_ret = get_user_channels(user_id)
+    if channels_ret.is_err:
+        return Result.err(channels_ret.err_value)
+
+    channels = channels_ret.ok_value
+    if len(channels) == 0:
+        return Result.ok([])
+
+    repo = injector.get(AdvertiseShareChannelInterface)
+    ids_ret = repo.get_ids(ShareChannelFilterOption(channel_ids=[c.id for c in channels], is_started=True), ShareChannelSortOption(), ShareChannelPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0:
+        return Result.ok([])
+
+    share_channels_ret = repo.bulk_get(ids)
+    if share_channels_ret.is_err:
+        return Result.err(share_channels_ret.err_value)
+
+    share_channels = share_channels_ret.ok_value
+    started_at_map = {c.channel_id: c.started_at for c in share_channels if c.started_at is not None}
+    this_month = localdate().replace(day=1)
+    last_month = (this_month - timedelta(days=1)).replace(day=1)
+    objs: list[AdvertiseShareData] = []
+    for month in [this_month, last_month]:
+        month_text = f"{month:%Y-%m}"
+        if month_text in closed_months:
+            continue
+
+        amount_ret = get_user_amount_data(list(started_at_map), started_at_map, month)
+        if amount_ret.is_err:
+            return Result.err(amount_ret.err_value)
+
+        amount = amount_ret.ok_value
+        if amount == 0 and month != this_month:
+            continue
+
+        objs.append(AdvertiseShareData(
+            id=0,
+            user_id=user_id,
+            external_id="",
+            month=month_text,
+            amount=amount,
+            transfer_amount=0,
+            transferred_at=None,
+        ))
+
+    return Result.ok(objs)
+
+
+@Result.shield_exception()
+def get_new_shares_data(month: date) -> Result[list[AdvertiseShareData], ValidateError]:
+    _, end = month_range(month)
     if end > datetime.now(timezone.utc):
         return Result.err(ValidationError("Month not ended"))
 
@@ -142,7 +212,7 @@ def get_new_shares_data(month: date) -> Result[list[AdvertiseShareData], Validat
         return Result.err(shares_ret.err_value)
 
     shares = shares_ret.ok_value
-    month_text = f"{start:%Y-%m}"
+    month_text = f"{month:%Y-%m}"
     closed_ids = {s.user_id for s in shares if s.month == month_text}
     user_ids = dict.fromkeys([c.owner.id for c in channels] + [s.user_id for s in shares])
     objs: list[AdvertiseShareData] = []
@@ -158,21 +228,16 @@ def get_new_shares_data(month: date) -> Result[list[AdvertiseShareData], Validat
         if user is None or user.user.banned_at is not None:
             continue
 
-        total = 0
-        for channel in [c for c in channels if c.owner.id == user_id]:
-            amount_ret = get_channel_amount_data(channel.id, max(started_at_map[channel.id], start), end)
-            if amount_ret.is_err:
-                return Result.err(amount_ret.err_value)
+        amount_ret = get_user_amount_data([c.id for c in channels if c.owner.id == user_id], started_at_map, month)
+        if amount_ret.is_err:
+            return Result.err(amount_ret.err_value)
 
-            channel_amount = amount_ret.ok_value
-            total += channel_amount
-
+        amount = amount_ret.ok_value
         seller_ret = get_payment_seller_data(user_id)
         if seller_ret.is_err:
             return Result.err(seller_ret.err_value)
 
         seller = seller_ret.ok_value
-        amount = ad_share(total)
         balance = amount + sum(s.amount - s.transfer_amount for s in shares if s.user_id == user_id)
         transfer_amount = balance if balance >= AD_SHARE_MIN and seller is not None and seller.is_enabled else 0
         if amount == 0 and transfer_amount == 0:

@@ -486,6 +486,7 @@
       "amount": "分配額",
       "transferAmount": "送金額",
       "transferredAt": "送金日時",
+      "estimated": "見込み",
       "transferred": "送金済み",
       "waiting": "送金待ち",
       "carriedOver": "繰り越し"

@@ -15860,6 +15860,10 @@
             "title": "Transfer Amount",
             "type": "integer"
           },
+          "is_estimated": {
+            "title": "Is Estimated",
+            "type": "boolean"
+          },
           "transferred_at": {
             "anyOf": [
               {
@@ -15877,6 +15881,7 @@
           "month",
           "amount",
           "transfer_amount",
+          "is_estimated",
           "transferred_at"
         ],
         "title": "PaymentAdvertiseShareOut",
