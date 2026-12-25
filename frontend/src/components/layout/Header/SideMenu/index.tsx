@@ -11,16 +11,19 @@ import IconHistory from 'components/parts/Icon/History'
 import IconHouse from 'components/parts/Icon/House'
 import IconInfo from 'components/parts/Icon/Info'
 import IconPerson from 'components/parts/Icon/Person'
+import IconSideBar from 'components/parts/Icon/SideBar'
 import NavItem from 'components/parts/NavItem'
 import style from './SideMenu.module.scss'
 
 interface Props {
   open: boolean
+  isSideBar: boolean
+  onSideBar: () => void
   onClose: () => void
 }
 
 export default function SideMenu(props: Props): React.JSX.Element {
-  const { open, onClose } = props
+  const { open, isSideBar, onSideBar, onClose } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -30,12 +33,23 @@ export default function SideMenu(props: Props): React.JSX.Element {
     onClose()
   }
 
+  const handleSideBar = () => {
+    onSideBar()
+    onClose()
+  }
+
   return (
     <aside className={cx(style.side_menu, open && style.active)}>
       <nav>
         <NavItem className={style.close} icon={<IconArrow size="1.5em" type="left" />} onClick={onClose}>
           <ExImage src="/favicon/myus-icon-round-15-192x192.png" alt="MyUs" size="30" />
         </NavItem>
+
+        {!isSideBar && (
+          <ul className={style.sidebar}>
+            <NavItem className={style.item} label={t('sideMenu.sidebarShow')} icon={<IconSideBar size="1.5em" />} onClick={handleSideBar} />
+          </ul>
+        )}
 
         <ul>
           <NavItem className={style.item} label={t('sideMenu.home')} icon={<IconHouse size="1.5em" />} onClick={handleClick('/')} />

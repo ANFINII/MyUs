@@ -405,6 +405,8 @@
     "unexpected": "予期せぬエラーが発生しました"
   },
   "sideMenu": {
+    "sidebarHide": "サイドバーを隠す",
+    "sidebarShow": "サイドバーを表示",
     "home": "ホーム",
     "channel": "チャンネル",
     "watchLater": "後で見る",

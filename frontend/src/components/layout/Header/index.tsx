@@ -25,10 +25,12 @@ const NOTIFICATION_STALE_MS = 60 * 1000
 
 interface Props {
   loading?: boolean
+  isSideBar: boolean
+  onSideBar: () => void
 }
 
 export default function Header(props: Props): React.JSX.Element {
-  const { loading } = props
+  const { loading, isSideBar, onSideBar } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -78,7 +80,7 @@ export default function Header(props: Props): React.JSX.Element {
 
         <div className={cx(style.nav_1, style.color)} onClick={handleSideMenu}>
           <IconList size="1.7em" />
-          <SideMenu open={isSideMenu} onClose={handleSideMenu} />
+          <SideMenu open={isSideMenu} isSideBar={isSideBar} onSideBar={onSideBar} onClose={handleSideMenu} />
         </div>
 
         <div className={cx(style.nav_2, style.color_myus)} onClick={() => handleRouter('/')}>

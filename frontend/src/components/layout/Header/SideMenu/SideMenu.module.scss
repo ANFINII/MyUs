@@ -50,6 +50,10 @@
     }
   }
 
+  .sidebar {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
   .footer {
     border-top: 1px solid rgba(0, 0, 0, 0.1);
   }
@@ -63,5 +67,13 @@
   svg {
     float: left;
     margin: 0 16px;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .side_menu {
+    .sidebar {
+      display: none;
+    }
   }
 }

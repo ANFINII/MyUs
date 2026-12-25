@@ -414,6 +414,8 @@
     "unexpected": "An unexpected error occurred"
   },
   "sideMenu": {
+    "sidebarHide": "Hide sidebar",
+    "sidebarShow": "Show sidebar",
     "home": "Home",
     "channel": "Channels",
     "watchLater": "Watch later",

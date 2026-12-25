@@ -1,11 +1,43 @@
 .sidebar {
   position: fixed;
   top: 56px;
+  display: flex;
+  flex-direction: column;
   width: 72px;
   height: calc(100% - 56px);
   background: rgb(0, 0, 50);
+  transition: transform 0.2s, visibility 0.2s;
   z-index: 60;
   user-select: none;
+
+  &.hidden {
+    visibility: hidden;
+    transform: translateX(-100%);
+  }
+
+  nav {
+    flex: 1;
+    min-height: 0;
+    scrollbar-width: none;
+    overflow-y: auto;
+  }
+
+  .toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    height: 64px;
+    padding: 0;
+    color: rgb(150, 150, 150);
+    border: none;
+    background: none;
+    cursor: pointer;
+
+    &:hover {
+      color: rgb(255, 255, 255);
+    }
+  }
 
   .sidebar_color {
     &:hover {
@@ -43,6 +75,15 @@
     width: 100%;
     height: 56px;
     transition: transform 0.2s;
+
+    &.hidden {
+      visibility: visible;
+      transform: none;
+    }
+
+    .toggle {
+      display: none;
+    }
 
     ul {
       display: flex;
