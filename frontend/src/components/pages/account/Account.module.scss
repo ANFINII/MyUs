@@ -39,6 +39,20 @@
     color: rgb(50, 50, 50);
   }
 
+  .welcome {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 24px 0 32px 0;
+    font-size: 24px;
+    color: rgb(50, 50, 50);
+
+    .logo {
+      height: 48px;
+      user-select: none;
+    }
+  }
+
   .signup_title {
     margin: 40px 0;
     font-size: 28px;
