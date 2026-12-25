@@ -34,7 +34,7 @@ export default function MediaGuide(): React.JSX.Element {
       <div className={style.media_panel}>
         <div className={style.shot}>
           <div className={style.frame}>
-            <img src={`/image/guide/${media}_${view}.jpg`} alt={`${t(`menu.guide.media.${media}.label`)} ${views.find((v) => v.key === view)?.label}`} width="1208" height="680" />
+            <img loading="lazy" src={`/image/guide/${media}_${view}.jpg`} alt={`${t(`menu.guide.media.${media}.label`)} ${views.find((v) => v.key === view)?.label}`} width="1208" height="680" />
           </div>
           <div className={style.views}>
             {views.map((v) => (

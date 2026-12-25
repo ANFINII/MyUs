@@ -24,5 +24,5 @@ export default function ExImage(props: Props): React.JSX.Element {
 
   if (!src || src === errorSrc) return <img src="/image/no_image.png" width={width || size} height={height || size} className={className} />
 
-  return <img {...rest} src={src} width={width || size} height={height || size} className={cx(style.image, className)} onError={handleError} />
+  return <img {...rest} loading="lazy" src={src} width={width || size} height={height || size} className={cx(style.image, className)} onError={handleError} />
 }
