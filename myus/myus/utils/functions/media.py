@@ -259,6 +259,21 @@ def save_missing_page_thumbnail(path: str, storage: Storage) -> bool:
     return True
 
 
+def recreate_small_thumbnail(path: str) -> bool:
+    small_path = thumbnail_path(path)
+    if small_path == path:
+        return False
+    try:
+        with default_storage.open(path) as file:
+            small = create_small_thumbnail(file)
+        default_storage.delete(small_path)
+        default_storage.save(small_path, small)
+    except (BotoCoreError, ClientError, Image.DecompressionBombError, OSError, SyntaxError, ValueError) as e:
+        log.error("thumbnail failed", exc=e, path=path)
+        return False
+    return True
+
+
 def strip_image_upload(file: UploadedFile) -> tuple[ContentFile, PictureUploadData]:
     with Image.open(file) as image:
         image_format = image.format or ""

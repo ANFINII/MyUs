@@ -16,7 +16,7 @@ from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.file import public_storage, delete_thumbnails
-from myus.utils.functions.media import save_quip_upload, validate_uploads
+from myus.utils.functions.media import recreate_small_thumbnail, save_quip_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from .convert import convert_quip_upload, delete_quip_data, extract_hashtag_names, get_quip_data, get_quips_data, get_timeline_entries_data, save_quip_data
 from .dto import QuipCreateDTO, QuipDTO, QuipRepostDTO
@@ -480,3 +480,20 @@ def like_quip(user_id: int, quip_ulid: str) -> Result[LikeDTO, FindError]:
             return Result.err(delete_ret.err_value)
 
     return Result.ok(LikeDTO(like_count=like_count, is_like=is_like))
+
+
+@Result.shield_exception()
+def recreate_small_quip_images() -> Result[int, FatalError]:
+    repo = injector.get(QuipInterface)
+    ids_ret = repo.get_ids(FilterOption(), SortOption(is_asc=True), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    count = sum(recreate_small_thumbnail(image.image) for obj in objs for image in obj.images)
+    return Result.ok(count)

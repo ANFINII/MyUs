@@ -8,7 +8,7 @@ from myus.utils.enum.analytics import AnalyticsSource
 from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.functions.file import comic_storage, picture_storage, create_thumbnail_url
 from myus.utils.functions.map import prefecture_region
-from myus.utils.functions.media import save_missing_page_thumbnail
+from myus.utils.functions.media import recreate_small_thumbnail, save_missing_page_thumbnail
 from myus.utils.functions.transaction import atomic_result
 from .common import get_media_repository, save_view_count_data
 from .dto import HomeDTO, MediaLinkDTO
@@ -153,3 +153,23 @@ def create_page_thumbnails() -> Result[int, FatalError]:
     comic_count = sum(save_missing_page_thumbnail(page, comic_storage()) for obj in comics for page in obj.pages)
     picture_count = sum(save_missing_page_thumbnail(image.image, picture_storage()) for obj in pictures for image in obj.images)
     return Result.ok(comic_count + picture_count)
+
+
+@Result.shield_exception()
+def recreate_small_thumbnails() -> Result[int, FatalError]:
+    count = 0
+    for media_type in MediaType:
+        repo = get_media_repository(media_type)
+        ids_ret = repo.get_ids(FilterOption(), SortOption(is_asc=True), PageOption(limit=0))
+        if ids_ret.is_err:
+            return Result.err(ids_ret.err_value)
+
+        ids = ids_ret.ok_value
+        objs_ret = repo.bulk_get(ids)
+        if objs_ret.is_err:
+            return Result.err(objs_ret.err_value)
+
+        objs = objs_ret.ok_value
+        count += sum(recreate_small_thumbnail(obj.thumbnail) for obj in objs)
+
+    return Result.ok(count)
