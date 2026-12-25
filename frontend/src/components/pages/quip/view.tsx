@@ -82,7 +82,7 @@ export default function Quips(props: Props): React.JSX.Element {
             {hashtag ? (
               <QuipHeader title={`#${hashtag}`} href="/quip" />
             ) : (
-              <Tabs items={tabItems} selected={tab} className={style.tabs} onSelect={handleTab} />
+              <Tabs items={tabItems} selected={tab} size="l" className={style.tabs} onSelect={handleTab} />
             )}
             {quips.length === 0 && <p className={style.empty}>{t('quip.empty')}</p>}
             {quips.map((quip) => (

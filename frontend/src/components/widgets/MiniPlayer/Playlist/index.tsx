@@ -46,7 +46,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
       <div className={style.header}>
         <span className={style.heading}>{t('player.playlistNow')}</span>
         <span className={style.summary}>
-          {hasHires && <Tabs items={filterItems} selected={isFiltered ? 'hires' : 'all'} type="pill" size="s" isDark onSelect={(key) => setIsHiresOnly(key === 'hires')} />}
+          {hasHires && <Tabs items={filterItems} selected={isFiltered ? 'hires' : 'all'} type="pill" size="xs" isDark onSelect={(key) => setIsHiresOnly(key === 'hires')} />}
           <span className={style.now}>
             <Badge label={nowLabel} color="gray" isClear />
             <span>{t('playlist.count', { count: audios.length })}</span>
