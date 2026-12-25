@@ -84,14 +84,14 @@
     stroke-linejoin: miter;
   }
 
-  .skip_icon {
-    overflow: visible;
+  .track_icon {
+    width: 24px;
+    height: 24px;
+  }
 
-    path {
-      stroke: currentColor;
-      stroke-linejoin: round;
-      stroke-width: 0.6px;
-    }
+  &:disabled {
+    color: rgb(100, 100, 100);
+    background: none;
   }
 }
 

@@ -1610,7 +1610,9 @@
     "autoQuality": "Auto",
     "settings": "Settings",
     "theater": "Theater mode",
-    "theaterExit": "Exit theater mode"
+    "theaterExit": "Exit theater mode",
+    "prev": "Previous: {{title}}",
+    "next": "Next: {{title}}"
   },
   "advertise": {
     "globalLabel": "PR",

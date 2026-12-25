@@ -1593,7 +1593,9 @@
     "autoQuality": "自動",
     "settings": "設定",
     "theater": "シアターモード",
-    "theaterExit": "シアターモードを終了"
+    "theaterExit": "シアターモードを終了",
+    "prev": "前へ：{{title}}",
+    "next": "次へ：{{title}}"
   },
   "advertise": {
     "globalLabel": "PR",

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { I18nProvider } from '@videojs/react'
+import { VideoOut } from 'api/schema/media'
 import VideoSkin from './Skin'
 import { Player } from './player'
 
@@ -11,12 +12,14 @@ interface Props {
   autoPlay: boolean
   isAdvertise?: boolean
   isTheater?: boolean
+  seriesItems?: VideoOut[]
   renderBreak?: (onEnd: () => void) => React.ReactNode
+  onSkip?: (ulid: string) => void
   onTheater?: () => void
 }
 
 export default function VideoPlayer(props: Props): React.JSX.Element {
-  const { src, poster, ulid, scene, autoPlay, isAdvertise = false, isTheater = false, renderBreak, onTheater } = props
+  const { src, poster, ulid, scene, autoPlay, isAdvertise = false, isTheater = false, seriesItems = [], renderBreak, onSkip, onTheater } = props
 
   const { i18n } = useTranslation()
 
@@ -31,7 +34,9 @@ export default function VideoPlayer(props: Props): React.JSX.Element {
           autoPlay={autoPlay}
           isAdvertise={isAdvertise}
           isTheater={isTheater}
+          seriesItems={seriesItems}
           renderBreak={renderBreak}
+          onSkip={onSkip}
           onTheater={onTheater}
         />
       </Player>
