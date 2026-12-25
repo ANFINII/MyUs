@@ -39,6 +39,7 @@ class PictureUrlOut(BaseModel):
 class PictureImageOut(BaseModel):
     path: str
     url: str
+    thumbnail: str
     format: str
     width: int
     height: int

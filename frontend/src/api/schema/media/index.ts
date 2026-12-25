@@ -326,6 +326,7 @@ export interface ComicDetailOut extends MediaDetailOut {
   pageCount: number
   isPurchased: boolean
   pages: string[]
+  pageThumbnails: string[]
   comments: CommentOut[]
   product?: ProductOut
 }
@@ -372,6 +373,7 @@ export interface PictureUrlOut {
 export interface PictureImageOut {
   path: string
   url: string
+  thumbnail: string
   format: string
   width: number
   height: number

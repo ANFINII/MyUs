@@ -464,7 +464,7 @@ def update_audio(user_id: int, ulid: str, input: AudioUpdateDTO, thumbnail: Uplo
         return Result.err(save_ret.err_value)
 
     if thumbnail is not None:
-        delete_thumbnails([obj.thumbnail])
+        delete_thumbnails([obj.thumbnail], public_storage())
 
     if audio is not None:
         delete_stored_files([obj.audio], public_storage())
@@ -511,7 +511,7 @@ def delete_audios(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_thumbnails([obj.thumbnail for obj in objs])
+    delete_thumbnails([obj.thumbnail for obj in objs], public_storage())
     delete_stored_files([obj.audio for obj in objs], public_storage())
     delete_stored_files([obj.hires.file for obj in objs if obj.hires is not None], private_storage())
 

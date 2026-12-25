@@ -165,6 +165,7 @@ class ComicAPI:
                 page_count=obj.page_count,
                 is_purchased=obj.is_purchased,
                 pages=obj.pages,
+                page_thumbnails=obj.page_thumbnails,
                 comments=convert_comments(obj.comments),
                 product=convert_product(obj.product),
                 hashtags=convert_hashtags(obj.hashtags),

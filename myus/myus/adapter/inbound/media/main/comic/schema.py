@@ -54,6 +54,7 @@ class ComicDetailOut(MediaDetailOut):
     page_count: int
     is_purchased: bool
     pages: list[str]
+    page_thumbnails: list[str]
     comments: list[CommentOut]
     product: ProductOut | None
 

@@ -14494,6 +14494,10 @@
             "title": "Url",
             "type": "string"
           },
+          "thumbnail": {
+            "title": "Thumbnail",
+            "type": "string"
+          },
           "format": {
             "title": "Format",
             "type": "string"
@@ -14510,6 +14514,7 @@
         "required": [
           "path",
           "url",
+          "thumbnail",
           "format",
           "width",
           "height"
@@ -19469,6 +19474,13 @@
             "title": "Pages",
             "type": "array"
           },
+          "page_thumbnails": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Page Thumbnails",
+            "type": "array"
+          },
           "comments": {
             "items": {
               "$ref": "#/components/schemas/CommentOut"
@@ -19506,6 +19518,7 @@
           "page_count",
           "is_purchased",
           "pages",
+          "page_thumbnails",
           "comments",
           "product"
         ],

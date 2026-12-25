@@ -36,6 +36,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
 
   const pages = [thumbnail, ...images.map((item) => item.url)]
+  const thumbnails = [thumbnail, ...images.map((item) => item.thumbnail)]
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
   const isDownload = !!product && (isOwner || isPurchased)
   const labels = ['', ...images.map((item) => (item.width > 0 ? pictureImageLabel(item) : ''))]
@@ -60,7 +61,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
       <MediaDetail isPublished={isPublished} media={media}>
         <MediaDetailPin media={media}>
           <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
-            <MediaSeriesViewer series={series} mediaPath={MediaPath.Picture} ulid={other.ulid} pages={pages} labels={labels} isLocked={isMemberLocked(media)} isFillScreen />
+            <MediaSeriesViewer series={series} mediaPath={MediaPath.Picture} ulid={other.ulid} pages={pages} thumbnails={thumbnails} labels={labels} isLocked={isMemberLocked(media)} isFillScreen />
           </div>
         </MediaDetailPin>
         {isDownload && (

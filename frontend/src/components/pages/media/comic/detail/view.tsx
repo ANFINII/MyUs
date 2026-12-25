@@ -18,7 +18,7 @@ interface Props {
 export default function ComicDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { thumbnail, pageCount, pages, isPurchased, isPublished, product, ...other } = detail
+  const { thumbnail, pageCount, pages, pageThumbnails, isPurchased, isPublished, product, ...other } = detail
 
   const { t } = useTranslation()
 
@@ -34,6 +34,7 @@ export default function ComicDetail(props: Props): React.JSX.Element {
             mediaPath={MediaPath.Comic}
             ulid={other.ulid}
             pages={[thumbnail, ...pages]}
+            thumbnails={[thumbnail, ...pageThumbnails]}
             isLocked={isMemberLocked(media)}
             isRest={pages.length < pageCount}
             isRtl

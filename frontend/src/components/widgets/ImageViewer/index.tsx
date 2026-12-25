@@ -21,6 +21,7 @@ const scrollToCenter = (element: HTMLDivElement | null) => {
 
 interface Props {
   pages: string[]
+  thumbnails?: string[]
   labels?: string[]
   isFillScreen?: boolean
   isRtl?: boolean
@@ -32,7 +33,7 @@ interface Props {
 }
 
 export default function ImageViewer(props: Props): React.JSX.Element {
-  const { pages, labels, isFillScreen = false, isRtl = false, isPinned = false, isTall = false, onPage, renderPrev, renderNext } = props
+  const { pages, thumbnails = pages, labels, isFillScreen = false, isRtl = false, isPinned = false, isTall = false, onPage, renderPrev, renderNext } = props
 
   useFullscreenLandscape()
   const viewerRef = useRef<HTMLDivElement>(null)
@@ -147,7 +148,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
         <div className={style.thumbnails}>
           {pages.map((src, index) => (
             <div key={src} ref={index === viewPage ? scrollToCenter : undefined} className={cx(style.thumbnail, index === viewPage && style.active)} onClick={() => handlePage(index)}>
-              <ExImage src={src} />
+              <ExImage src={thumbnails[index]} />
             </div>
           ))}
         </div>

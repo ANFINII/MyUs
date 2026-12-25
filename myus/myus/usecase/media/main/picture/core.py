@@ -15,7 +15,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import create_download_url, picture_storage, delete_stored_files, delete_thumbnails, create_thumbnail_url
+from myus.utils.functions.file import create_download_url, picture_storage, public_storage, delete_thumbnails, create_thumbnail_url
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_picture_thumbnail, save_picture_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -414,7 +414,7 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, thumbnail: 
         return Result.err(save_ret.err_value)
 
     if image_path != obj.thumbnail:
-        delete_thumbnails([obj.thumbnail])
+        delete_thumbnails([obj.thumbnail], public_storage())
 
     if not obj.is_published and input.is_published:
         notification_ret = create_publish_notification_data(user_id, NotificationTypeNo.PICTURE, obj.id, NotificationObjectType.PICTURE)
@@ -454,7 +454,7 @@ def delete_pictures(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_thumbnails([obj.thumbnail for obj in objs])
-    delete_stored_files([image.image for obj in objs for image in obj.images], picture_storage())
+    delete_thumbnails([obj.thumbnail for obj in objs], public_storage())
+    delete_thumbnails([image.image for obj in objs for image in obj.images], picture_storage())
 
     return Result.ok(None)

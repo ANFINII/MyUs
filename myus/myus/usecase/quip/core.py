@@ -15,7 +15,7 @@ from myus.utils.common.result import AccessError, FatalError, FindError, Forbidd
 from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.upload import ImageUpload
-from myus.utils.functions.file import delete_thumbnails
+from myus.utils.functions.file import public_storage, delete_thumbnails
 from myus.utils.functions.media import recreate_small_thumbnail, save_quip_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from .convert import convert_quip_upload, delete_quip_data, extract_hashtag_names, get_quip_data, get_quips_data, get_timeline_entries_data, save_quip_data
@@ -312,7 +312,7 @@ def delete_quip(user_id: int, quip_ulid: str) -> Result[None, AccessError]:
         return Result.err(delete_ret.err_value)
 
     image_paths = delete_ret.ok_value
-    delete_thumbnails(image_paths)
+    delete_thumbnails(image_paths, public_storage())
     return Result.ok(None)
 
 

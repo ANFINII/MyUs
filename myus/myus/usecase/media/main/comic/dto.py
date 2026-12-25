@@ -39,5 +39,6 @@ class ComicDetailDTO(MediaDetailDTO):
     page_count: int
     is_purchased: bool
     pages: list[str]
+    page_thumbnails: list[str]
     comments: list[CommentDTO]
     product: ProductData | None

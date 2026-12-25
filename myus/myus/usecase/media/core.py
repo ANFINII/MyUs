@@ -1,11 +1,14 @@
+from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.common import FilterOption, PageOption, SortOption
+from myus.domain.media.picture.interface import PictureInterface
+from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
 from myus.utils.enum.analytics import AnalyticsSource
 from myus.utils.enum.media import MediaSort, MediaType
-from myus.utils.functions.file import create_thumbnail_url
+from myus.utils.functions.file import comic_storage, picture_storage, create_thumbnail_url
 from myus.utils.functions.map import prefecture_region
-from myus.utils.functions.media import recreate_small_thumbnail
+from myus.utils.functions.media import recreate_small_thumbnail, save_missing_page_thumbnail
 from myus.utils.functions.transaction import atomic_result
 from .common import get_media_repository, save_view_count_data
 from .dto import HomeDTO, MediaLinkDTO
@@ -121,6 +124,35 @@ def increment_media_view(user_id: int | None, media_type: MediaType, ulid: str, 
 
     view_count = view_ret.ok_value
     return Result.ok(view_count)
+
+
+@Result.shield_exception()
+def create_page_thumbnails() -> Result[int, FatalError]:
+    comic_repo = injector.get(ComicInterface)
+    comic_ids_ret = comic_repo.get_ids(FilterOption(), SortOption(is_asc=True), PageOption(limit=0))
+    if comic_ids_ret.is_err:
+        return Result.err(comic_ids_ret.err_value)
+
+    comic_ids = comic_ids_ret.ok_value
+    comics_ret = comic_repo.bulk_get(comic_ids)
+    if comics_ret.is_err:
+        return Result.err(comics_ret.err_value)
+
+    picture_repo = injector.get(PictureInterface)
+    picture_ids_ret = picture_repo.get_ids(FilterOption(), SortOption(is_asc=True), PageOption(limit=0))
+    if picture_ids_ret.is_err:
+        return Result.err(picture_ids_ret.err_value)
+
+    picture_ids = picture_ids_ret.ok_value
+    pictures_ret = picture_repo.bulk_get(picture_ids)
+    if pictures_ret.is_err:
+        return Result.err(pictures_ret.err_value)
+
+    comics = comics_ret.ok_value
+    pictures = pictures_ret.ok_value
+    comic_count = sum(save_missing_page_thumbnail(page, comic_storage()) for obj in comics for page in obj.pages)
+    picture_count = sum(save_missing_page_thumbnail(image.image, picture_storage()) for obj in pictures for image in obj.images)
+    return Result.ok(comic_count + picture_count)
 
 
 @Result.shield_exception()
