@@ -3,10 +3,13 @@ import { queryKeys } from 'lib/query/keys'
 import { BlogDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
+import cx from 'utils/functions/cx'
 import { buildToc } from 'utils/functions/media/blog'
 import { isMemberLocked } from 'utils/functions/media/common'
+import { useMediaAside } from 'components/hooks/useMediaAside'
 import Main from 'components/layout/Main'
 import BlogArticle from 'components/widgets/BlogArticle'
+import MediaAsideButton from 'components/widgets/Button/MediaAside'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import MediaSeriesPager from 'components/widgets/Media/Series/Pager'
@@ -25,6 +28,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   const { richtext, paidText, paidTextCount, paidImageCount, isPromotion, isPurchased, isPublished, product, ...other } = detail
 
   const { t, i18n } = useTranslation()
+  const { isAside } = useMediaAside()
 
   const media = { mediaPath: MediaPath.Blog, ...other }
   const isLocked = !isMemberLocked(media) && !!product && paidText === '' && !isPurchased
@@ -37,10 +41,13 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
       <MediaDetail isPublished={isPublished} media={media}>
-        {!isMemberLocked(media) && <TocBar title={other.title} headings={article.headings} />}
-        <div className={style.media_detail}>
+        {!isMemberLocked(media) && <TocBar title={other.title} headings={article.headings} isAside={isAside} />}
+        <div className={cx(style.media_detail, isAside && style.aside)}>
           <div className={style.main}>
-            <h1 className={style.title}>{other.title}</h1>
+            <div className={style.head}>
+              <h1 className={style.title}>{other.title}</h1>
+              <MediaAsideButton />
+            </div>
             <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} isFade={isLocked} />
             {isLocked && product && <Paywall kind="read" title={t('media.blog.paywallTitle')} labels={labels} channel={other.channel} product={product} queryKey={queryKeys.mediaBlog(other.ulid)} />}
             <MediaSeriesPager
@@ -52,7 +59,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
               className={style.pager}
             />
           </div>
-          <aside className={style.side}>{article.headings.length > 0 && <Toc headings={article.headings} className={style.toc} />}</aside>
+          {!isAside && <aside className={style.side}>{article.headings.length > 0 && <Toc headings={article.headings} className={style.toc} />}</aside>}
         </div>
         <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>

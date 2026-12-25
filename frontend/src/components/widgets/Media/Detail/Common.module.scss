@@ -30,6 +30,31 @@
   }
 }
 
+.aside {
+  display: grid;
+  column-gap: 20px;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-rows: repeat(3, auto) 1fr;
+
+  .media_detail {
+    display: contents;
+  }
+
+  .media_detail_left {
+    grid-column: 1;
+    grid-row: 4;
+    min-width: 0;
+    margin-top: 20px;
+  }
+
+  .media_detail_right {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    width: auto;
+    margin-left: 0;
+  }
+}
+
 .comment {
   margin-top: 16px;
   border: 1px solid rgb(230, 235, 245);

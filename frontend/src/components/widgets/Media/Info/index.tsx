@@ -36,6 +36,7 @@ interface Props {
   isOwner: boolean
   content: string
   isContentExpand: boolean
+  button?: React.ReactNode
   onLike: () => void
   onSubscribe: (data: SubscribeOut) => void
   onHashtags: (hashtags: HashtagOut[]) => void
@@ -60,6 +61,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
     isOwner,
     content,
     isContentExpand,
+    button,
     onLike,
     onSubscribe,
     onHashtags,
@@ -83,6 +85,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
           <div className={style.share}>
             <MembershipButton channel={channel} isSelf={isOwner} />
             <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} name={channel.name} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />
+            {button}
           </div>
         </div>
         <HStack justify="between" gap="4" className={style.profile}>

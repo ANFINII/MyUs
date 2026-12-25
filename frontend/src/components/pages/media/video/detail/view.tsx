@@ -63,7 +63,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
 
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
-      <MediaDetail isPublished={isPublished} media={media}>
+      <MediaDetail isPublished={isPublished} isTheater={isTheater} media={media}>
         <MediaDetailPin media={media}>
           {renderVideo(
             isLocked ? (
@@ -86,7 +86,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
             ),
           )}
         </MediaDetailPin>
-        <MediaDetailCommon media={media} list={list} series={series} />
+        <MediaDetailCommon isTheater={isTheater} media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
   )

@@ -17,6 +17,7 @@ export const MEDIA_SORTS = [MediaSort.Latest, MediaSort.Recommend]
 export const WATCH_MEDIA_TYPES = [MediaType.Video, MediaType.Audio]
 
 const SIDEBAR_KEY = 'sidebar'
+const MEDIA_ASIDE_KEY = 'mediaAside'
 
 export const getIsSideBar = (): boolean => {
   try {
@@ -29,6 +30,22 @@ export const getIsSideBar = (): boolean => {
 export const saveIsSideBar = (isSideBar: boolean): void => {
   try {
     localStorage.setItem(SIDEBAR_KEY, String(isSideBar))
+  } catch {
+    return
+  }
+}
+
+export const getIsMediaAside = (): boolean => {
+  try {
+    return localStorage.getItem(MEDIA_ASIDE_KEY) !== 'false'
+  } catch {
+    return true
+  }
+}
+
+export const saveIsMediaAside = (isAside: boolean): void => {
+  try {
+    localStorage.setItem(MEDIA_ASIDE_KEY, String(isAside))
   } catch {
     return
   }

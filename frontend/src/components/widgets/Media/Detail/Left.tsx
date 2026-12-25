@@ -18,6 +18,7 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ButtonMore from 'components/parts/Button/More'
 import Select from 'components/parts/Input/Select'
+import MediaAsideButton from 'components/widgets/Button/MediaAside'
 import CommentContent from 'components/widgets/Comment/Content'
 import CommentInput from 'components/widgets/Comment/Input'
 import MediaInfo from 'components/widgets/Media/Info'
@@ -36,6 +37,7 @@ export interface MediaDetailState {
 }
 
 interface Props {
+  isTheater: boolean
   media: {
     ulid: string
     title: string
@@ -53,7 +55,7 @@ interface Props {
 }
 
 export default function MediaDetailLeft(props: Props): React.JSX.Element {
-  const { media } = props
+  const { isTheater, media } = props
   const { title, content, viewCount, publishedAt, createdAt, channel, mediaUser } = media
 
   const initFormState = {
@@ -139,6 +141,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           isOwner={isOwner}
           content={content}
           isContentExpand={isContentView}
+          button={!isTheater && <MediaAsideButton />}
           onLike={handleLike}
           onSubscribe={handleSubscribe}
           onHashtags={handleHashtags}

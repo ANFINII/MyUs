@@ -1243,7 +1243,9 @@
     }
   },
   "mediaDetail": {
-    "unpublished": "非公開に設定されています"
+    "unpublished": "非公開に設定されています",
+    "asideDown": "広告と一覧を下に移す",
+    "asideUp": "広告と一覧を上に移す"
   },
   "toc": "目次",
   "quip": {
