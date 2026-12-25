@@ -19,7 +19,7 @@
   visibility: hidden;
   width: var(--toc-width, 100%);
   margin: 0 auto;
-  background: rgb(250, 250, 250);
+  background: rgb(255, 255, 255);
 
   &.shown {
     visibility: visible;
@@ -62,7 +62,6 @@
   padding: 4px 8px 4px 12px;
   border: 1px solid rgb(200, 200, 200);
   border-radius: 6px;
-  background: rgb(255, 255, 255);
 }
 
 .heading {
