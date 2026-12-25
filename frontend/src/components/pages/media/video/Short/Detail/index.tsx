@@ -60,7 +60,7 @@ export default function ShortDetail(props: Props): React.JSX.Element {
           <IconChat size="24" />
           <span>{comments.length}</span>
         </button>
-        <ShareButton path={videoPath(ulid, VideoType.Short)} title={title} name={channel.name} />
+        <ShareButton path={videoPath(ulid, VideoType.Normal)} title={title} name={channel.name} isUp />
       </div>
       {isPanel && (
         <div className={style.panel}>
