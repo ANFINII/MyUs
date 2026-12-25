@@ -36,6 +36,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   const text = paidTextCount.toLocaleString(i18n.language)
   const textRest = paidImageCount > 0 ? t('media.blog.paidRest', { text, count: paidImageCount }) : t('media.blog.paidTextRest', { text })
   const rest = paidTextCount > 0 ? textRest : t('media.blog.paidImageRest', { count: paidImageCount })
+  const isToc = article.headings.length > 0
   const isTocBar = !isWide || isAside
   const labels = paidTextCount + paidImageCount > 0 ? [rest] : []
 
@@ -43,7 +44,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
       <MediaDetail isPublished={isPublished} media={media}>
         <div className={cx(style.body, isAside && style.aside)}>
-          {!isMemberLocked(media) && <TocBar title={other.title} headings={article.headings} isPinned={isTocBar} className={style.toc_bar} />}
+          {isToc && !isMemberLocked(media) && <TocBar title={other.title} headings={article.headings} isPinned={isTocBar} className={style.toc_bar} />}
           <div className={cx(style.media_detail, isAside && style.aside)}>
             <div className={style.main}>
               <div className={style.head}>
@@ -61,7 +62,11 @@ export default function BlogDetail(props: Props): React.JSX.Element {
                 className={style.pager}
               />
             </div>
-            {!isTocBar && <aside className={style.side}>{article.headings.length > 0 && <Toc headings={article.headings} className={style.toc} />}</aside>}
+            {isToc && !isTocBar && (
+              <aside className={style.side}>
+                <Toc headings={article.headings} className={style.toc} />
+              </aside>
+            )}
           </div>
         </div>
         <MediaDetailCommon media={media} list={list} series={series} />

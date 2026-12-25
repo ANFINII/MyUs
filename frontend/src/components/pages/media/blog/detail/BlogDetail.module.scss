@@ -11,7 +11,7 @@
   display: flex;
   justify-content: center;
   gap: 32px;
-  padding: 32px 64px;
+  padding: 24px;
   border-radius: 8px;
   background: rgb(240, 245, 255);
 
@@ -53,13 +53,12 @@
     width: 320px;
 
     .toc {
+      top: 24px;
       padding: 20px;
     }
   }
 
   &.aside {
-    padding: 24px;
-
     .main {
       h1,
       h2,
@@ -88,14 +87,14 @@
   }
 
   .media_detail {
-    padding: 32px;
+    padding: 12px;
 
-    &.aside {
-      padding: 12px;
+    .main {
+      padding: 24px;
+    }
 
-      .main {
-        padding: 24px;
-      }
+    .side .toc {
+      top: 12px;
     }
   }
 }
@@ -111,6 +110,8 @@
     padding: 16px;
 
     .main {
+      padding: 40px;
+
       h1,
       h2,
       h3 {
