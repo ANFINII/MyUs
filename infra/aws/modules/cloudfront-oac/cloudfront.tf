@@ -40,6 +40,15 @@ resource "aws_cloudfront_distribution" "main" {
         function_arn = var.viewer_request_function_arn
       }
     }
+
+    dynamic "function_association" {
+      for_each = var.viewer_response_function_arn != null ? [1] : []
+
+      content {
+        event_type   = "viewer-response"
+        function_arn = var.viewer_response_function_arn
+      }
+    }
   }
 
   dynamic "custom_error_response" {
