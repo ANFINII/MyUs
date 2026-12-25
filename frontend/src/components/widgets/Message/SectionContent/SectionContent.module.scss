@@ -4,7 +4,7 @@
   &.active {
     position: absolute;
     top: 56px;
-    bottom: anchor(--chat-footer top, var(--chat-bottom, 0));
+    bottom: calc(var(--chat-footer-height, 0px) + var(--chat-bottom, 0px));
     left: 72px;
     display: flex;
     flex-direction: column;
@@ -71,6 +71,7 @@
       left: 0;
       width: 100%;
       border-width: 1px 0 0 0;
+      transition: bottom 0.2s;
     }
 
     .header {
@@ -98,5 +99,9 @@
         display: none;
       }
     }
+  }
+
+  :global([data-hide-sidebar]) .content.active {
+    bottom: var(--chat-footer-height, 0);
   }
 }

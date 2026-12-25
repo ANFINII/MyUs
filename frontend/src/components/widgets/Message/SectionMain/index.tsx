@@ -35,7 +35,10 @@ export default function SectionMain(props: Props): React.JSX.Element {
     messageAreaRef.current = area
     let lastHeight = area.scrollHeight
 
+    const footer = area.querySelector('footer')
+
     const observer = new ResizeObserver(() => {
+      if (footer) document.documentElement.style.setProperty('--chat-footer-height', `${footer.offsetHeight}px`)
       const isEnd = lastHeight - area.clientHeight - area.scrollTop <= 1
       lastHeight = area.scrollHeight
       if (isEnd) area.scrollTop = area.scrollHeight
@@ -45,6 +48,7 @@ export default function SectionMain(props: Props): React.JSX.Element {
 
     return () => {
       observer.disconnect()
+      document.documentElement.style.removeProperty('--chat-footer-height')
       messageAreaRef.current = null
     }
   }
