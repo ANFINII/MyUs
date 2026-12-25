@@ -146,6 +146,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const joinPeriod = detail.endsOn ? t('media.chat.joinPeriod', { date: formatNumericDate(detail.endsOn) }) : t('media.chat.joinDays')
   const paywallLabels = saleEndsOn ? [joinPeriod, t('media.chat.salePeriod', { date: formatNumericDate(saleEndsOn) })] : [joinPeriod]
   const isSaleClosed = !!saleEndsOn && dateLocal(saleEndsOn) < dateLocal()
+  const isLikeDisabled = !user.isActive || isMemberLocked(media)
   const isSubscribeDisabled = !user.isActive || user.ulid === detail.channel.owner.ulid
   const headerDetail = { ...detail, likeCount, joinedCount, threadCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
   const owner: MentionUser = { ...detail.channel.owner, isOwner: true }
@@ -452,6 +453,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
               subscriberCount={subscriberCount}
               isContent={isContent}
               isContentExpand={isContentExpand}
+              isLikeDisabled={isLikeDisabled}
               isSubscribeDisabled={isSubscribeDisabled}
               isOwner={isOwner}
               onLike={handleLike}

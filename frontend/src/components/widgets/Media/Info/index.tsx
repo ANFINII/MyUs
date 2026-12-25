@@ -5,7 +5,6 @@ import { CategoryOut } from 'api/schema/media/metadata/category'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import { useDatetime } from 'components/hooks/useDatetime'
-import { useUser } from 'components/hooks/useUser'
 import CountLike from 'components/parts/Count/Like'
 import CountView from 'components/parts/Count/View'
 import HStack from 'components/parts/Stack/Horizontal'
@@ -30,6 +29,7 @@ interface Props {
   viewCount: number
   likeCount: number
   isLike: boolean
+  isLikeDisabled: boolean
   hashtags: HashtagOut[]
   channel: ChannelOut
   subscriberCount: number
@@ -57,6 +57,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
     viewCount,
     likeCount,
     isLike,
+    isLikeDisabled,
     hashtags,
     channel,
     subscriberCount,
@@ -74,7 +75,6 @@ export default function MediaInfo(props: Props): React.JSX.Element {
   } = props
 
   const { t, i18n } = useTranslation()
-  const { user } = useUser()
   const { formatDatetime } = useDatetime()
 
   const metas = [
@@ -91,7 +91,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
         </h1>
         <div className={style.counts}>
           <CountView size="16" viewCount={viewCount} />
-          <CountLike isLike={isLike} disable={!user.isActive} size="16" count={likeCount} onClick={onLike} />
+          <CountLike isLike={isLike} disable={isLikeDisabled} size="16" count={likeCount} onClick={onLike} />
           <div className={style.share}>
             <MembershipButton channel={channel} isSelf={isOwner} />
             <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} name={channel.name} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />
