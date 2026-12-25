@@ -13357,13 +13357,14 @@
         "title": "BarColor",
         "type": "string"
       },
-      "ChatSound": {
+      "NotificationSound": {
         "enum": [
           "Off",
-          "All",
-          "Mention"
+          "Mention",
+          "Notification",
+          "All"
         ],
-        "title": "ChatSound",
+        "title": "NotificationSound",
         "type": "string"
       },
       "PlayerColor": {
@@ -13417,8 +13418,8 @@
               }
             ]
           },
-          "chat_sound": {
-            "$ref": "#/components/schemas/ChatSound"
+          "sound": {
+            "$ref": "#/components/schemas/NotificationSound"
           },
           "is_search_tag_shown": {
             "title": "Is Search Tag Shown",
@@ -13452,7 +13453,7 @@
           "audio_bar_color",
           "player_color",
           "ai_provider",
-          "chat_sound",
+          "sound",
           "is_search_tag_shown",
           "is_active",
           "is_staff",
@@ -17602,8 +17603,8 @@
       },
       "UserNotificationOut": {
         "properties": {
-          "chat_sound": {
-            "$ref": "#/components/schemas/ChatSound"
+          "sound": {
+            "$ref": "#/components/schemas/NotificationSound"
           },
           "is_video": {
             "title": "Is Video",
@@ -17655,7 +17656,7 @@
           }
         },
         "required": [
-          "chat_sound",
+          "sound",
           "is_video",
           "is_audio",
           "is_blog",
@@ -17674,8 +17675,8 @@
       },
       "UserNotificationIn": {
         "properties": {
-          "chat_sound": {
-            "$ref": "#/components/schemas/ChatSound"
+          "sound": {
+            "$ref": "#/components/schemas/NotificationSound"
           },
           "is_video": {
             "title": "Is Video",
@@ -17727,7 +17728,7 @@
           }
         },
         "required": [
-          "chat_sound",
+          "sound",
           "is_video",
           "is_audio",
           "is_blog",

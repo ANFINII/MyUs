@@ -20,9 +20,3 @@ class ReactionEmoji(str, Enum):
     PLEADING = "Pleading"
     CRY = "Cry"
     THINKING = "Thinking"
-
-
-class ChatSound(str, Enum):
-    OFF = "Off"
-    ALL = "All"
-    MENTION = "Mention"

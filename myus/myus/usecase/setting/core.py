@@ -208,7 +208,7 @@ def update_notification(user_id: int, input: UserNotificationDTO) -> Result[None
         return Result.err(NotFoundError("error.saveFailed"))
 
     notification = UserNotificationData(
-        chat_sound=input.chat_sound,
+        sound=input.sound,
         is_video=input.is_video,
         is_audio=input.is_audio,
         is_blog=input.is_blog,

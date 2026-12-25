@@ -53,3 +53,10 @@ class NotificationObjectType(str, Enum):
     MESSAGE = "Message"
     QUIP = "Quip"
     PRICE = "Price"
+
+
+class NotificationSound(str, Enum):
+    OFF = "Off"
+    MENTION = "Mention"
+    NOTIFICATION = "Notification"
+    ALL = "All"

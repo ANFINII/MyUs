@@ -55,7 +55,7 @@ class UserAPI:
             audio_bar_color=custom.audio_bar_color,
             player_color=custom.player_color,
             ai_provider=custom.ai_provider,
-            chat_sound=user_data.notification.chat_sound,
+            sound=user_data.notification.sound,
             is_search_tag_shown=custom.is_search_tag_shown,
             is_active=obj.is_active,
             is_staff=obj.is_staff,

@@ -3,7 +3,7 @@ import { ExternalLinkItem, MediaLinkItem, mediaLinkItems, parseExternalLink } fr
 
 const NAV_WIDTH_KEY = 'chat_nav_width'
 const THREAD_WIDTH_KEY = 'chat_thread_width'
-const SOUND_KEY = 'chat_sound'
+const SOUND_KEY = 'sound'
 const SOUND_LOCK_MS = 5000
 
 const getWidth = (key: string): number | undefined => {
@@ -35,7 +35,7 @@ export const saveThreadWidth = (width: number): void => saveWidth(THREAD_WIDTH_K
 
 let audioContext: AudioContext | null = null
 
-export const playChatSound = (): void => {
+export const playSound = (): void => {
   try {
     audioContext ??= new AudioContext()
     const ctx = audioContext
@@ -55,12 +55,12 @@ export const playChatSound = (): void => {
   }
 }
 
-export const playMessageSound = (ulid: string): void => {
-  if (!navigator.locks) return playChatSound()
+export const playSoundOnce = (ulid: string): void => {
+  if (!navigator.locks) return playSound()
   if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return
   navigator.locks.request(`${SOUND_KEY}_${ulid}`, { ifAvailable: true }, async (lock) => {
     if (!lock) return
-    playChatSound()
+    playSound()
     await new Promise((resolve) => setTimeout(resolve, SOUND_LOCK_MS))
   })
 }

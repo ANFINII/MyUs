@@ -4,7 +4,7 @@ from myus.db.models.user import User, UserProfile, UserMypage, UserCustom, UserA
 from myus.domain.user.data import UserMypageData, UserProfileData, UserAllData, UserCustomData, UserCustomAiData, UserData, UserNotificationData, UserPlanData
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.i18n import Country
-from myus.utils.enum.message import ChatSound
+from myus.utils.enum.notification import NotificationSound
 from myus.utils.enum.user import BarColor, AudioBarColor, PlayerColor
 
 
@@ -88,7 +88,7 @@ def user_custom_ai_data(user_ai: UserAi) -> UserCustomAiData:
 
 def user_notification_data(user_notification: UserNotification) -> UserNotificationData:
     return UserNotificationData(
-        chat_sound=ChatSound(user_notification.chat_sound),
+        sound=NotificationSound(user_notification.sound),
         is_video=user_notification.is_video,
         is_audio=user_notification.is_audio,
         is_blog=user_notification.is_blog,
@@ -177,7 +177,7 @@ def marshal_user_notification_data(user: User, data: UserAllData) -> UserNotific
     notification = data.notification
     return UserNotification(
         user=user,
-        chat_sound=notification.chat_sound,
+        sound=notification.sound,
         is_video=notification.is_video,
         is_audio=notification.is_audio,
         is_blog=notification.is_blog,

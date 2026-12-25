@@ -1,14 +1,14 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { UserNotificationIn } from 'api/schema/user/setting'
-import { ChatSound } from 'utils/constants/enum'
+import { NotificationSound } from 'utils/constants/enum'
 import Select from 'components/parts/Input/Select'
 import Toggle from 'components/parts/Input/Toggle'
 import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
 
-type NotificationKey = Exclude<keyof UserNotificationIn, 'chatSound'>
+type NotificationKey = Exclude<keyof UserNotificationIn, 'sound'>
 
 const notificationKeys: NotificationKey[] = ['isVideo', 'isAudio', 'isBlog', 'isComic', 'isPicture', 'isChat', 'isFollow', 'isReply', 'isMention', 'isLike', 'isViews', 'isRelation']
 
@@ -23,9 +23,9 @@ export default function SettingNotificationTable(props: Props): React.JSX.Elemen
   const { t } = useTranslation()
 
   const isEdit = !!onChange
-  const soundOptions = Object.values(ChatSound).map((sound) => ({ label: t(`message.sound${sound}`), value: sound }))
+  const soundOptions = Object.values(NotificationSound).map((sound) => ({ label: t(`message.sound${sound}`), value: sound }))
 
-  const handleSound = (e: ChangeEvent<HTMLSelectElement>) => onChange?.({ chatSound: e.target.value as ChatSound })
+  const handleSound = (e: ChangeEvent<HTMLSelectElement>) => onChange?.({ sound: e.target.value as NotificationSound })
   const handleToggle = (key: NotificationKey) => onChange?.({ [key]: !values[key] })
 
   return (
@@ -35,9 +35,9 @@ export default function SettingNotificationTable(props: Props): React.JSX.Elemen
       </TableRow>
       <TableRow label={t('message.sound')} isIndent={!isEdit}>
         {isEdit ? (
-          <Select value={values.chatSound} name="chatSound" aria-label={t('message.sound')} options={soundOptions} full onChange={handleSound} />
+          <Select value={values.sound} name="sound" aria-label={t('message.sound')} options={soundOptions} full onChange={handleSound} />
         ) : (
-          t(`message.sound${values.chatSound}`)
+          t(`message.sound${values.sound}`)
         )}
       </TableRow>
       {notificationKeys.map((key) => (

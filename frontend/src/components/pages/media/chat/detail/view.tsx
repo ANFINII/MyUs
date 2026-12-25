@@ -12,10 +12,10 @@ import { ChatDetailsOut } from 'api/schema/media'
 import { LikeMediaIn } from 'api/schema/media/interaction/like'
 import { MessageOut, MessageCreateIn, MessageUpdateIn, MessageReactionOut, MessageReactionIn, MessagePollOut, MessagePollCreateIn } from 'api/schema/media/interaction/message'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
-import { ChatSound, FetchError, MediaPath, MediaType, ReactionEmoji } from 'utils/constants/enum'
+import { NotificationSound, FetchError, MediaPath, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
 import { dateLocal } from 'utils/functions/datetime'
-import { hasSelfMention, messageElementId, normalizeAiBlocks, playChatSound, playMessageSound, textHtml, isEmptyHtml } from 'utils/functions/media/chat'
+import { hasSelfMention, messageElementId, normalizeAiBlocks, playSound, playSoundOnce, textHtml, isEmptyHtml } from 'utils/functions/media/chat'
 import { isMemberLocked } from 'utils/functions/media/common'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -172,8 +172,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   const isSoundPlay = (authorUlid: string, text: string): boolean => {
     if (authorUlid === user.ulid) return false
-    if (user.chatSound === ChatSound.Mention) return hasSelfMention(text, user.ulid)
-    return user.chatSound === ChatSound.All
+    if (user.sound === NotificationSound.Mention) return hasSelfMention(text, user.ulid)
+    return user.sound === NotificationSound.All
   }
 
   const handleDrawer = () => setIsDrawer(!isDrawer)
@@ -185,7 +185,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
 
   const handleWsCreateMessage = (message: MessageOut) => {
-    if (isSoundPlay(message.author.ulid, message.text)) playMessageSound(message.ulid)
+    if (isSoundPlay(message.author.ulid, message.text)) playSoundOnce(message.ulid)
     setFormState((prev) => {
       if (prev.messages.some((m) => m.ulid === message.ulid)) return prev
       const joinedCount = isNewAuthor(prev, message.author.ulid) ? prev.joinedCount + 1 : prev.joinedCount
@@ -194,7 +194,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   const handleWsCreateReply = (reply: MessageReply) => {
-    if (isSoundPlay(reply.author.ulid, reply.text)) playMessageSound(reply.ulid)
+    if (isSoundPlay(reply.author.ulid, reply.text)) playSoundOnce(reply.ulid)
     setFormState((prev) => {
       const existing = prev.replies[reply.parentUlid] ?? []
       if (existing.some((r) => r.ulid === reply.ulid)) return prev
@@ -280,11 +280,11 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     scrollToBottom,
   })
 
-  const handleSound = async (chatSound: ChatSound) => {
-    if (chatSound !== ChatSound.Off) playChatSound()
+  const handleSound = async (sound: NotificationSound) => {
+    if (sound !== NotificationSound.Off) playSound()
     const settingRet = await getSettingNotification()
     if (settingRet.isErr()) return handleToast(FetchError.Get, true)
-    const ret = await putSettingNotification({ ...settingRet.value, chatSound })
+    const ret = await putSettingNotification({ ...settingRet.value, sound })
     if (ret.isErr()) return handleToast(FetchError.Put, true)
     await updateUser()
   }

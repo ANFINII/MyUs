@@ -18,7 +18,7 @@ PROFILE_FIELDS = [
 MYPAGE_FIELDS = ["banner", "email", "bio"]
 CUSTOM_FIELDS = ["bar_color", "audio_bar_color", "player_color", "ai_provider", "is_ad_shown", "is_search_tag_shown", "is_history_saved"]
 NOTIFICATION_FIELDS = [
-    "chat_sound", "is_video", "is_audio", "is_blog", "is_comic", "is_picture",
+    "sound", "is_video", "is_audio", "is_blog", "is_comic", "is_picture",
     "is_chat", "is_follow", "is_reply", "is_mention", "is_like", "is_views", "is_relation",
 ]
 USER_PLAN_FIELDS = ["plan", "is_paid", "started_at", "ends_at"]
