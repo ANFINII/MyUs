@@ -9,17 +9,18 @@ import style from './Bar.module.scss'
 interface Props {
   title: string
   headings: TocHeading[]
-  isAside?: boolean
+  isPinned?: boolean
+  className?: string
 }
 
 export default function TocBar(props: Props): React.JSX.Element {
-  const { title, headings, isAside = false } = props
+  const { title, headings, isPinned = false, className } = props
 
   const { t } = useTranslation()
   const anchorRef = useRef<HTMLDivElement>(null)
+  const barRef = useRef<HTMLElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLUListElement>(null)
-  const [scrolled, setScrolled] = useState<number>(0)
   const [isShown, setIsShown] = useState<boolean>(false)
   const [isMenu, setIsMenu] = useState<boolean>(false)
   const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? '')
@@ -30,7 +31,6 @@ export default function TocBar(props: Props): React.JSX.Element {
   )
 
   const active = headings[activeIndex]
-  const progress = active ? ((activeIndex + 1) / headings.length) * 100 : scrolled
 
   const handleMenu = () => setIsMenu(!isMenu)
 
@@ -51,12 +51,10 @@ export default function TocBar(props: Props): React.JSX.Element {
       const heading = article.querySelector('h1')
       if (!heading) return
       const top = scroller.getBoundingClientRect().top
-      const isPassed = heading.getBoundingClientRect().bottom <= top
+      const isPassed = heading.getBoundingClientRect().bottom <= top && article.getBoundingClientRect().bottom > top + (barRef.current?.offsetHeight ?? 0)
       const elements = headings.map((item) => document.getElementById(item.id)).filter((element) => element !== null)
-      const range = article.scrollHeight - scroller.clientHeight
       setIsShown(isPassed)
       if (!isPassed) setIsMenu(false)
-      setScrolled(range > 0 ? Math.min(Math.max((top - article.getBoundingClientRect().top) / range, 0), 1) * 100 : 100)
       setActiveId(findActiveHeading(elements, scroller) ?? '')
     }
 
@@ -65,8 +63,8 @@ export default function TocBar(props: Props): React.JSX.Element {
   }, [headings])
 
   return (
-    <div ref={anchorRef} className={cx(style.anchor, isAside && style.aside)}>
-      <nav className={cx(style.bar, isShown && style.shown)} aria-label={t('toc')}>
+    <div ref={anchorRef} className={cx(style.anchor, isPinned && style.pinned, className)}>
+      <nav ref={barRef} className={cx(style.bar, isShown && style.shown)} aria-label={t('toc')}>
         <button ref={buttonRef} type="button" className={style.head} disabled={!active} aria-expanded={isMenu} onClick={handleMenu}>
           <span className={style.title}>{title}</span>
           {active && (
@@ -79,9 +77,6 @@ export default function TocBar(props: Props): React.JSX.Element {
             </span>
           )}
         </button>
-        <div className={style.progress}>
-          <div className={style.progress_bar} style={{ width: `${progress}%` }} />
-        </div>
         {isMenu && (
           <ul ref={menuRef} className={style.menu}>
             {headings.map((heading, index) => (

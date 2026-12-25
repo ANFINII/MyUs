@@ -1,3 +1,12 @@
+.body {
+  min-width: 0;
+
+  &.aside {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
 .media_detail {
   display: flex;
   justify-content: center;
@@ -49,8 +58,6 @@
   }
 
   &.aside {
-    grid-column: 1;
-    grid-row: 2;
     padding: 24px;
 
     .main {
@@ -63,6 +70,11 @@
   }
 }
 
+.toc_bar {
+  --toc-width: min(100% - 48px, 800px);
+  --toc-padding: 40px;
+}
+
 :global(:root:active-view-transition) {
   .media_detail .main {
     view-transition-name: media-article;
@@ -70,12 +82,30 @@
 }
 
 @media screen and (max-width: 1280px) {
+  .toc_bar {
+    --toc-width: min(100% - 24px, 800px);
+    --toc-padding: 24px;
+  }
+
   .media_detail {
     padding: 32px;
+
+    &.aside {
+      padding: 12px;
+
+      .main {
+        padding: 24px;
+      }
+    }
   }
 }
 
 @media screen and (max-width: 960px) {
+  .toc_bar {
+    --toc-width: min(100% - 32px, 800px);
+    --toc-padding: 40px;
+  }
+
   .media_detail {
     gap: 16px;
     padding: 16px;
@@ -87,14 +117,15 @@
         scroll-margin-top: 88px;
       }
     }
-
-    .side {
-      display: none;
-    }
   }
 }
 
 @media screen and (max-width: 760px) {
+  .toc_bar {
+    --toc-width: 100%;
+    --toc-padding: 12px;
+  }
+
   .media_detail {
     padding: 12px;
     background: none;

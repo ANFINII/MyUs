@@ -3,41 +3,35 @@
   top: -$space;
   display: block;
   height: 0;
-  margin: 0 (-$space);
   z-index: 40;
 }
 
 .anchor {
   display: none;
 
-  &.aside {
+  &.pinned {
     @include pinned(20px);
-    grid-column: 1;
-    grid-row: 1 / -1;
-    margin-right: 0;
   }
 }
 
 .bar {
   position: relative;
   visibility: hidden;
-  border-bottom: 1px solid rgb(230, 235, 245);
+  width: var(--toc-width, 100%);
+  margin: 0 auto;
   background: rgb(255, 255, 255);
-  opacity: 0;
-  transition: opacity 0.2s, visibility 0.2s;
 
   &.shown {
     visibility: visible;
-    opacity: 1;
   }
 }
 
 .head {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   width: 100%;
-  padding: 8px 12px;
+  padding: 4px var(--toc-padding, 0) 0 var(--toc-padding, 0);
   text-align: left;
   color: rgb(35, 40, 60);
   border: none;
@@ -57,7 +51,7 @@
 }
 
 .title {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -89,22 +83,11 @@
   transition: transform 0.2s;
 }
 
-.progress {
-  height: 4px;
-  background: rgb(230, 235, 245);
-}
-
-.progress_bar {
-  height: 100%;
-  background: linear-gradient(to right, rgb(10, 115, 120), rgb(255, 0, 130));
-  transition: width 0.3s;
-}
-
 .menu {
   position: absolute;
   top: 100%;
-  right: 8px;
-  left: 8px;
+  right: var(--toc-padding, 0);
+  left: var(--toc-padding, 0);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -152,7 +135,8 @@
 }
 
 @media screen and (max-width: 760px) {
-  .anchor {
+  .anchor,
+  .anchor.pinned {
     @include pinned(12px);
   }
 }

@@ -2,7 +2,7 @@ import { useState, createContext, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
 import { getIsMediaAside, saveIsMediaAside } from 'utils/functions/common'
 
-const WIDE_QUERY = '(min-width: 1100px)'
+const WIDE_QUERY = '(min-width: 961px)'
 
 export interface MediaAsideContextValue {
   isWide: boolean
