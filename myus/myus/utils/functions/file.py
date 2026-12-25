@@ -21,7 +21,7 @@ def file_extension(filename: str) -> str:
     return Path(filename).suffix.lower()
 
 
-def avatar_path(type: ImageUpload, ulid: str, extension: str) -> str:
+def profile_image_path(type: ImageUpload, ulid: str, extension: str) -> str:
     return f"images/{type.value}/{ulid}/{new_ulid()}{extension}"
 
 
@@ -80,7 +80,7 @@ def avatar_upload(obj: Any, filename: str) -> str:
     }
     upload_type = type_map[type(obj).__name__]
     ulid = str(obj.ulid) if hasattr(obj, "ulid") else str(obj.user.ulid)
-    return avatar_path(upload_type, ulid, file_extension(filename))
+    return profile_image_path(upload_type, ulid, file_extension(filename))
 
 
 def thumbnail_upload(obj: Any, filename: str) -> str:

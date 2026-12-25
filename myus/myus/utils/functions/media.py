@@ -13,7 +13,7 @@ from ninja import UploadedFile
 from django.core.files.base import ContentFile, File
 from django.core.files.storage import Storage, default_storage
 from django.core.files.uploadedfile import TemporaryUploadedFile
-from .file import ad_image_path, ad_video_path, audios_path, avatar_path, comic_path, comic_storage, create_stored_file_source, file_extension, hires_path, thumbnail_path, image_path, picture_path, picture_storage, private_storage, quip_image_path, video_path
+from .file import ad_image_path, ad_video_path, audios_path, comic_path, comic_storage, create_stored_file_source, file_extension, hires_path, thumbnail_path, image_path, picture_path, picture_storage, private_storage, profile_image_path, quip_image_path, video_path
 from .image import convert_image
 from ..common.logger import log
 from ..common.result import Result, ValidationError
@@ -303,22 +303,23 @@ def resize_upload(file: UploadedFile | ContentFile, width: int, height: int, is_
     return content
 
 
+def save_resized_upload(file: UploadedFile, path: str, width: int, height: int, is_cover: bool = False) -> str:
+    return default_storage.save(path, resize_upload(file, width, height, is_cover))
+
+
 def save_avatar_upload(file: UploadedFile, upload_type: ImageUpload, ulid: str) -> str:
     extension = file_extension(file.name or "upload")
-    content = resize_upload(file, AVATAR_SIDE, AVATAR_SIDE, is_cover=True)
-    return default_storage.save(avatar_path(upload_type, ulid, extension), content)
+    return save_resized_upload(file, profile_image_path(upload_type, ulid, extension), AVATAR_SIDE, AVATAR_SIDE, is_cover=True)
 
 
 def save_banner_upload(file: UploadedFile, ulid: str) -> str:
     extension = file_extension(file.name or "upload")
-    content = resize_upload(file, BANNER_MAX_SIDE, BANNER_MAX_SIDE)
-    return default_storage.save(avatar_path(ImageUpload.USER, ulid, extension), content)
+    return save_resized_upload(file, profile_image_path(ImageUpload.USER, ulid, extension), BANNER_MAX_SIDE, BANNER_MAX_SIDE)
 
 
 def save_advertise_upload(file: UploadedFile, ulid: str) -> str:
     extension = file_extension(file.name or "upload")
-    content = resize_upload(file, ADVERTISE_IMAGE_WIDTH, ADVERTISE_IMAGE_HEIGHT, is_cover=True)
-    return default_storage.save(ad_image_path(ulid, extension), content)
+    return save_resized_upload(file, ad_image_path(ulid, extension), ADVERTISE_IMAGE_WIDTH, ADVERTISE_IMAGE_HEIGHT, is_cover=True)
 
 
 def remove_image_metadata(data: bytes, image_format: str, orientation: int) -> bytes:
