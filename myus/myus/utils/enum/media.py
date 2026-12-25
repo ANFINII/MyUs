@@ -18,6 +18,7 @@ class MediaSort(str, Enum):
 
 class VideoType(str, Enum):
     NORMAL = "Normal"
+    LIVE = "Live"
     SHORT = "Short"
 
 

@@ -115,7 +115,7 @@ def save_uploaded_video_data(token: str, user_id: int, type: VideoType) -> Resul
 
 def save_video_thumbnail(file: UploadedFile, channel_ulid: str, type: VideoType) -> str:
     match type:
-        case VideoType.NORMAL:
+        case VideoType.NORMAL | VideoType.LIVE:
             return save_upload(file, ImageUpload.VIDEO, channel_ulid)
         case VideoType.SHORT:
             return save_short_thumbnail(file, channel_ulid)

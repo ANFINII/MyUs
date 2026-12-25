@@ -6303,7 +6303,7 @@
                       "Normal",
                       "Short"
                     ],
-                    "title": "VideoType",
+                    "title": "Type",
                     "type": "string"
                   },
                   "video_upload": {
@@ -6418,17 +6418,13 @@
             "in": "query",
             "name": "type",
             "schema": {
-              "allOf": [
-                {
-                  "enum": [
-                    "Normal",
-                    "Short"
-                  ],
-                  "title": "VideoType",
-                  "type": "string"
-                }
+              "default": "Normal",
+              "enum": [
+                "Normal",
+                "Short"
               ],
-              "default": "Normal"
+              "title": "Type",
+              "type": "string"
             },
             "required": false
           }
@@ -6582,17 +6578,13 @@
             "in": "query",
             "name": "type",
             "schema": {
-              "allOf": [
-                {
-                  "enum": [
-                    "Normal",
-                    "Short"
-                  ],
-                  "title": "VideoType",
-                  "type": "string"
-                }
+              "default": "Normal",
+              "enum": [
+                "Normal",
+                "Short"
               ],
-              "default": "Normal"
+              "title": "Type",
+              "type": "string"
             },
             "required": false
           }
@@ -14973,6 +14965,7 @@
       "VideoType": {
         "enum": [
           "Normal",
+          "Live",
           "Short"
         ],
         "title": "VideoType",
@@ -18217,7 +18210,12 @@
             "type": "string"
           },
           "type": {
-            "$ref": "#/components/schemas/VideoType"
+            "enum": [
+              "Normal",
+              "Short"
+            ],
+            "title": "Type",
+            "type": "string"
           },
           "video_upload": {
             "title": "Video Upload",
@@ -18292,17 +18290,13 @@
             "type": "integer"
           },
           "type": {
-            "allOf": [
-              {
-                "enum": [
-                  "Normal",
-                  "Short"
-                ],
-                "title": "VideoType",
-                "type": "string"
-              }
+            "default": "Normal",
+            "enum": [
+              "Normal",
+              "Short"
             ],
-            "default": "Normal"
+            "title": "Type",
+            "type": "string"
           }
         },
         "title": "VideoSearchIn",

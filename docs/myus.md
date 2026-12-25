@@ -169,7 +169,7 @@
 - 動画ファイル、変換済みファイル
 - サムネイル画像
 - 変換の状態 `encode_status`。`Encoding`・`Done`・`Failed`
-- 種類 `type`。`Normal`・`Short`。作るときに決め、編集では変えない
+- 種類 `type`。`Normal`・`Live`・`Short`。作るときに決め、編集では変えない。`Live` は値だけを持ち、画面に出さず API も受け付けない
 
 ##### ショート
 
