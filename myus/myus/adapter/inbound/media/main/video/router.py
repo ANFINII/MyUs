@@ -7,14 +7,14 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from .convert import convert_videos
-from .schema import VideoCreateIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadOut, VideoUploadPartOut, VideoListOut, VideoDetailOut, VideoDetailsOut, VideoUpdateIn, VideoOut
+from .schema import VideoCreateIn, VideoSearchIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadOut, VideoUploadPartOut, VideoListOut, VideoDetailOut, VideoDetailsOut, VideoUpdateIn, VideoOut
 from ..schema import MediaCreateOut, MediaSeriesOut
 from ...interaction.comment.convert import convert_comments
 from ...metadata.category.convert import convert_category
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
 from ....channel.convert import convert_channel
-from ....common.schema import BulkDeleteIn, ErrorOut, SearchIn, SuccessOut
+from ....common.schema import BulkDeleteIn, ErrorOut, SuccessOut
 from ....user.convert import convert_media_user
 
 
@@ -62,7 +62,7 @@ class VideoAPI:
 
     @staticmethod
     @router.get("/me", response={200: VideoListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_me(request: HttpRequest, input: Query[SearchIn]):
+    def list_me(request: HttpRequest, input: Query[VideoSearchIn]):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -73,7 +73,7 @@ class VideoAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        objs_ret = get_videos_me(user_id, input.search, input.channel, input.limit, input.offset)
+        objs_ret = get_videos_me(user_id, input.type, input.search, input.channel, input.limit, input.offset)
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -109,14 +109,14 @@ class VideoAPI:
 
     @staticmethod
     @router.get("", response={200: VideoListOut, 500: ErrorOut})
-    def list(request: HttpRequest, input: Query[SearchIn]):
+    def list(request: HttpRequest, input: Query[VideoSearchIn]):
         log.info("request", input=input)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        objs_ret = get_videos(user_id=user_id, search=input.search, sort=input.sort, limit=input.limit, offset=input.offset)
+        objs_ret = get_videos(user_id=user_id, type=input.type, search=input.search, sort=input.sort, limit=input.limit, offset=input.offset)
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -147,7 +147,7 @@ class VideoAPI:
 
         obj = detail_ret.ok_value
 
-        list_ret = get_videos(id=obj.id, search=search)
+        list_ret = get_videos(id=obj.id, type=obj.type, search=search)
         if list_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -163,6 +163,7 @@ class VideoAPI:
                 ulid=obj.ulid,
                 title=obj.title,
                 content=obj.content,
+                type=obj.type,
                 thumbnail=obj.thumbnail,
                 video=obj.video,
                 convert=obj.convert,

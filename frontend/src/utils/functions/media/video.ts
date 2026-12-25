@@ -1,4 +1,5 @@
 import { SceneThumbnail } from 'types/internal/media/common'
+import { VideoType } from 'utils/constants/enum'
 
 const RESUME_KEY = 'video_resume'
 const RESUME_MAX_COUNT = 50
@@ -48,6 +49,21 @@ export const clearResumeTime = (ulid: string): void => {
 }
 
 export const sceneUrl = (video: string): string => (video.endsWith(MASTER_SUFFIX) ? video.slice(0, -MASTER_SUFFIX.length) + '_scene.jpg' : '')
+
+export const videoPath = (ulid: string, type: VideoType): string => {
+  return type === VideoType.Short ? `/media/video?type=${VideoType.Short}&video=${ulid}` : `/media/video/${ulid}`
+}
+
+export const playShort = async (media: HTMLVideoElement, onMute: (isMuted: boolean) => void): Promise<void> => {
+  try {
+    await media.play()
+  } catch (error) {
+    if (!(error instanceof DOMException) || error.name !== 'NotAllowedError') return
+    media.muted = true
+    onMute(true)
+    await media.play().catch(() => undefined)
+  }
+}
 
 const sceneInterval = (duration: number): number => Math.max(1, Math.ceil(duration / SCENE_MAX_COUNT))
 

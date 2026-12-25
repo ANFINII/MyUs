@@ -88,7 +88,7 @@ def convert_video_rest(video_path: str) -> str:
                 log.warning("encode failed", video_path=video_path, errors=stats["errors"])
 
             converted = [r for r in resolutions if r == first or r in stats["resolutions"]]
-            converter.create_master_playlist(video_name, converted, output_dir)
+            converter.create_master_playlist(input_path, video_name, converted, output_dir)
             upload_video_files(output_dir, video_dir)
 
         log.info("encoded rest", video_path=video_path, resolutions=converted, duration_sec=round(time.time() - start_time, 2))

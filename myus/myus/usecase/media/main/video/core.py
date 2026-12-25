@@ -11,16 +11,16 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidateError, ValidationError, WriteError
 from myus.utils.constants.upload import UPLOAD_MAX_PART_COUNT, UPLOAD_MAX_PART_URLS, UPLOAD_PART_SIZE, MultipartUploadData
-from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaType
+from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaType, VideoType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.encoder import start_encoder
 from myus.utils.functions.file import create_upload_part_url, create_upload_token, file_extension, read_upload_token, start_multipart_upload, video_path, delete_video_files, public_storage, delete_thumbnails, create_thumbnail_url
 from myus.utils.functions.map import comment_type_no_map
-from myus.utils.functions.media import save_upload, upload_rule, validate_uploads
+from myus.utils.functions.media import upload_rule, validate_uploads
 from myus.utils.functions.transaction import atomic_result
-from .convert import create_video_data, save_video_data, delete_video_data, save_uploaded_video_data
+from .convert import create_video_data, save_video_data, delete_video_data, save_uploaded_video_data, save_video_thumbnail
 from .dto import VideoCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoDetailDTO, VideoUploadDTO, VideoUpdateDTO
 from ...collection.series.convert import get_media_series_data
 from ...common import media_sort_type, get_media_user_data
@@ -65,7 +65,7 @@ def create_video(user_id: int, input: VideoCreateDTO, thumbnail: UploadedFile) -
         return Result.err(category_data_ret.err_value)
 
     category_data = category_data_ret.ok_value
-    uploaded_ret = save_uploaded_video_data(input.video_upload, user_id)
+    uploaded_ret = save_uploaded_video_data(input.video_upload, user_id, input.type)
     if uploaded_ret.is_err:
         return Result.err(uploaded_ret.err_value)
 
@@ -76,7 +76,8 @@ def create_video(user_id: int, input: VideoCreateDTO, thumbnail: UploadedFile) -
         ulid="",
         title=input.title,
         content=input.content,
-        thumbnail=save_upload(thumbnail, ImageUpload.VIDEO, channel.ulid),
+        type=input.type,
+        thumbnail=save_video_thumbnail(thumbnail, channel.ulid, input.type),
         video=uploaded_path,
         convert="",
         encode_status=EncodeStatus.ENCODING,
@@ -162,12 +163,12 @@ def get_video_upload_part_urls(user_id: int, input: VideoUploadPartDTO) -> Resul
 
 
 @Result.shield_exception()
-def get_videos(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int | None = None, media_ids: list[int] | None = None, search: str = "", sort: MediaSort = MediaSort.RECOMMEND, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[VideoData], int], FatalError]:
+def get_videos(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int | None = None, media_ids: list[int] | None = None, type: VideoType | None = None, search: str = "", sort: MediaSort = MediaSort.RECOMMEND, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[VideoData], int], FatalError]:
     repo = injector.get(VideoInterface)
     if media_ids is not None and len(media_ids) == 0:
         return Result.ok(([], 0))
 
-    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_trending=sort == MediaSort.TRENDING)
+    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, type=type, is_published=True, owner_id=owner_id, channel_id=channel_id, is_trending=sort == MediaSort.TRENDING)
     count_ret = repo.count(filter)
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
@@ -238,6 +239,7 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         ulid=obj.ulid,
         title=obj.title,
         content=obj.content,
+        type=obj.type,
         thumbnail=create_url(obj.thumbnail),
         video=create_url(obj.video) if is_shown else "",
         convert=create_url(obj.convert) if is_shown else "",
@@ -260,9 +262,9 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
 
 
 @Result.shield_exception()
-def get_videos_me(user_id: int, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[VideoData], int], FatalError]:
+def get_videos_me(user_id: int, type: VideoType, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[VideoData], int], FatalError]:
     repo = injector.get(VideoInterface)
-    filter = FilterOption(search=search, owner_id=user_id, channel_ulid=channel_ulid)
+    filter = FilterOption(search=search, type=type, owner_id=user_id, channel_ulid=channel_ulid)
     count_ret = repo.count(filter)
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
@@ -353,12 +355,12 @@ def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, thumbnail: Uplo
 
     update_data = replace(obj, title=input.title, content=input.content, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
     if thumbnail is not None:
-        update_data = replace(update_data, thumbnail=save_upload(thumbnail, ImageUpload.VIDEO, obj.channel.ulid))
+        update_data = replace(update_data, thumbnail=save_video_thumbnail(thumbnail, obj.channel.ulid, obj.type))
     if input.video_upload != "":
         if obj.encode_status != EncodeStatus.FAILED:
             log.warning("not encode failed", ulid=ulid)
             return Result.err(ValidationError("error.saveFailed"))
-        uploaded_ret = save_uploaded_video_data(input.video_upload, user_id)
+        uploaded_ret = save_uploaded_video_data(input.video_upload, user_id, obj.type)
         if uploaded_ret.is_err:
             return Result.err(uploaded_ret.err_value)
 

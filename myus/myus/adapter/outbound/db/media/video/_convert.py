@@ -4,7 +4,7 @@ from myus.domain.category.data import CategoryData
 from myus.domain.channel.data import ChannelData, ChannelOwnerData
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.video.data import VideoData
-from myus.utils.enum.media import EncodeStatus
+from myus.utils.enum.media import EncodeStatus, VideoType
 
 
 def convert_data(obj: Video, hashtags: list[HashtagData]) -> VideoData:
@@ -14,6 +14,7 @@ def convert_data(obj: Video, hashtags: list[HashtagData]) -> VideoData:
         ulid=obj.ulid,
         title=obj.title,
         content=obj.content,
+        type=VideoType(obj.type),
         thumbnail=obj.thumbnail.name or "",
         video=obj.video.name or "",
         convert=obj.convert.name or "",
@@ -61,6 +62,7 @@ def marshal_data(data: VideoData) -> Video:
         category_id=data.category.id,
         title=data.title,
         content=data.content,
+        type=data.type,
         thumbnail=data.thumbnail,
         video=data.video,
         convert=data.convert,

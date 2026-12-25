@@ -1,14 +1,20 @@
+import { SearchIn } from 'api/schema/common'
 import { MediaDetailOut, MediaOut, MediaSeriesOut } from 'api/schema/media/common'
 import { CommentOut } from 'api/schema/media/interaction/comment'
 import { MessageOut } from 'api/schema/media/interaction/message'
 import { ProductOut } from 'api/schema/payment'
-import { AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiProvider, EncodeStatus, SaleStatus } from 'utils/constants/enum'
+import { AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiProvider, EncodeStatus, SaleStatus, VideoType } from 'utils/constants/enum'
+
+export interface VideoSearchIn extends SearchIn {
+  type?: VideoType
+}
 
 export interface VideoCreateIn {
   channelUlid: string
   categoryUlid: string
   title: string
   content: string
+  type: VideoType
   videoUpload: string
   isLimited: boolean
   isPublished: boolean
@@ -50,6 +56,7 @@ export interface VideoUploadPartOut {
 }
 
 export interface VideoOut extends MediaOut {
+  type: VideoType
   thumbnail: string
   video: string
   convert: string
@@ -69,6 +76,7 @@ export interface VideoListOut {
 }
 
 export interface VideoDetailOut extends MediaDetailOut {
+  type: VideoType
   thumbnail: string
   video: string
   convert: string

@@ -16,6 +16,11 @@ class MediaSort(str, Enum):
     TRENDING = "Trending"
 
 
+class VideoType(str, Enum):
+    NORMAL = "Normal"
+    SHORT = "Short"
+
+
 class CommentTypeNo(int, Enum):
     VIDEO = 1
     AUDIO = 2

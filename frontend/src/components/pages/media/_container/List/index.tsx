@@ -16,10 +16,12 @@ interface Props<T extends { ulid: string }> {
   sort: MediaSort
   page: number
   Content: React.ComponentType<{ item: T; items: T[] }>
+  tabs?: React.ReactNode
+  children?: React.ReactNode
 }
 
 export default function MediaList<T extends { ulid: string }>(props: Props<T>): React.JSX.Element {
-  const { title, data, sort, page, Content } = props
+  const { title, data, sort, page, Content, tabs, children } = props
   const { items, total } = data
 
   const search = useSearch(total)
@@ -27,7 +29,8 @@ export default function MediaList<T extends { ulid: string }>(props: Props<T>): 
 
   return (
     <Main title={title} search={search} button={<SortSelect value={sort} sorts={MEDIA_SORTS} />}>
-      <CardList items={items} Content={Content} />
+      {tabs}
+      {children ?? <CardList items={items} Content={Content} />}
       <Pagination currentPage={currentPage} totalPages={totalPages} onChange={handlePage} />
     </Main>
   )

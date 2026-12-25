@@ -48,11 +48,12 @@ interface Props<T extends ManageMedia> {
   page: number
   queryKey: readonly string[]
   columns: (base: BaseColumns<T>) => Column<T>[]
+  tabs?: React.ReactNode
   onDelete: (request: BulkDeleteIn) => Promise<ApiOut<SuccessOut>>
 }
 
 export default function ManageMediaList<T extends ManageMedia>(props: Props<T>): React.JSX.Element {
-  const { title, path, channels, data, page, queryKey, columns, onDelete } = props
+  const { title, path, channels, data, page, queryKey, columns, tabs, onDelete } = props
   const { items, total } = data
 
   const router = useRouter()
@@ -164,6 +165,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
 
   return (
     <Main title={title} type="table" isFooter={false} button={button}>
+      {tabs}
       <DataListTable
         table={{ datas: items, columns: columns(base), rowKey: (m) => m.ulid }}
         selection={{ keys: selectedKeys, onChange: handleSelect }}

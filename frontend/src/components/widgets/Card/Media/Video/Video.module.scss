@@ -7,6 +7,11 @@
     opacity: 1;
   }
 
+  &.short {
+    justify-self: center;
+    width: 224px;
+  }
+
   .watch_later_add {
     position: absolute;
     top: 8px;

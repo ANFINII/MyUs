@@ -6298,6 +6298,14 @@
                     "title": "Content",
                     "type": "string"
                   },
+                  "type": {
+                    "enum": [
+                      "Normal",
+                      "Short"
+                    ],
+                    "title": "VideoType",
+                    "type": "string"
+                  },
                   "video_upload": {
                     "title": "Video Upload",
                     "type": "string"
@@ -6326,6 +6334,7 @@
                   "category_ulid",
                   "title",
                   "content",
+                  "type",
                   "video_upload",
                   "is_limited",
                   "is_published",
@@ -6402,6 +6411,24 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "allOf": [
+                {
+                  "enum": [
+                    "Normal",
+                    "Short"
+                  ],
+                  "title": "VideoType",
+                  "type": "string"
+                }
+              ],
+              "default": "Normal"
             },
             "required": false
           }
@@ -6548,6 +6575,24 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "allOf": [
+                {
+                  "enum": [
+                    "Normal",
+                    "Short"
+                  ],
+                  "title": "VideoType",
+                  "type": "string"
+                }
+              ],
+              "default": "Normal"
             },
             "required": false
           }
@@ -14879,6 +14924,9 @@
           "category": {
             "$ref": "#/components/schemas/CategoryOut"
           },
+          "type": {
+            "$ref": "#/components/schemas/VideoType"
+          },
           "thumbnail": {
             "title": "Thumbnail",
             "type": "string"
@@ -14908,6 +14956,7 @@
           "updated_at",
           "channel",
           "category",
+          "type",
           "thumbnail",
           "video",
           "convert",
@@ -14915,6 +14964,14 @@
         ],
         "title": "VideoOut",
         "type": "object"
+      },
+      "VideoType": {
+        "enum": [
+          "Normal",
+          "Short"
+        ],
+        "title": "VideoType",
+        "type": "string"
       },
       "AdFormat": {
         "enum": [
@@ -18154,6 +18211,9 @@
             "title": "Content",
             "type": "string"
           },
+          "type": {
+            "$ref": "#/components/schemas/VideoType"
+          },
           "video_upload": {
             "title": "Video Upload",
             "type": "string"
@@ -18177,12 +18237,70 @@
           "category_ulid",
           "title",
           "content",
+          "type",
           "video_upload",
           "is_limited",
           "is_published",
           "published_at"
         ],
         "title": "VideoCreateIn",
+        "type": "object"
+      },
+      "VideoSearchIn": {
+        "properties": {
+          "channel": {
+            "default": "",
+            "title": "Channel",
+            "type": "string"
+          },
+          "search": {
+            "default": "",
+            "title": "Search",
+            "type": "string"
+          },
+          "sort": {
+            "allOf": [
+              {
+                "enum": [
+                  "Latest",
+                  "Recommend",
+                  "Trending"
+                ],
+                "title": "MediaSort",
+                "type": "string"
+              }
+            ],
+            "default": "Latest"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 10000,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "type": {
+            "allOf": [
+              {
+                "enum": [
+                  "Normal",
+                  "Short"
+                ],
+                "title": "VideoType",
+                "type": "string"
+              }
+            ],
+            "default": "Normal"
+          }
+        },
+        "title": "VideoSearchIn",
         "type": "object"
       },
       "VideoListOut": {
@@ -18430,6 +18548,9 @@
             "title": "Hashtags",
             "type": "array"
           },
+          "type": {
+            "$ref": "#/components/schemas/VideoType"
+          },
           "thumbnail": {
             "title": "Thumbnail",
             "type": "string"
@@ -18465,6 +18586,7 @@
           "category",
           "mediaUser",
           "hashtags",
+          "type",
           "thumbnail",
           "video",
           "convert",

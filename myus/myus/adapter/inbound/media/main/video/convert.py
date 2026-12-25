@@ -10,6 +10,7 @@ def convert_videos(objs: list[VideoData], is_owner: bool = False) -> list[VideoO
             ulid=x.ulid,
             title=x.title,
             content=x.content,
+            type=x.type,
             thumbnail=x.thumbnail,
             video=x.video if is_owner or not x.is_limited else "",
             convert=x.convert if is_owner or not x.is_limited else "",

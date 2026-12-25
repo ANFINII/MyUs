@@ -8,11 +8,12 @@ import CardMediaLabels from '../../Labels'
 interface Props {
   item: VideoOut
   isSide?: boolean
+  isShort?: boolean
   onClick?: () => void
 }
 
 export default function VideoThumbnail(props: Props): React.JSX.Element {
-  const { item, isSide = false, onClick } = props
+  const { item, isSide = false, isShort = false, onClick } = props
   const { thumbnail, convert } = item
 
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -33,7 +34,7 @@ export default function VideoThumbnail(props: Props): React.JSX.Element {
   }
 
   return (
-    <div className={cx(style.thumbnail_box, isSide && style.side)} onClick={onClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+    <div className={cx(style.thumbnail_box, isSide && style.side, isShort && style.short)} onClick={onClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
       <video ref={videoRef} src={convert} poster={thumbnail} muted loop playsInline preload="none" className={style.video} onLoadedMetadata={handleLoadedMetadata} />
       {duration > 0 && <span className={style.duration}>{formatTime(duration)}</span>}
       <CardMediaLabels isLimited={item.isLimited} />

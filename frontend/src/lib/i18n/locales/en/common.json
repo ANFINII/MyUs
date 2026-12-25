@@ -54,6 +54,8 @@
     "publishedAtPast": "The publish date cannot be before today",
     "publishedAtAfterPeriod": "Set the publish date on or before the end of the period",
     "publishedAtPassed": "The publish date has passed and can no longer be changed",
+    "shortDurationLimit": "Shorts must be 3 minutes or less",
+    "shortPortraitRequired": "Shorts must be vertical videos",
     "channelNotFound": "Channel not found",
     "channelArchiveDefault": "You cannot archive your first channel",
     "channelArchiveMembership": "You cannot archive a channel with an open membership. Close the membership first",
@@ -405,6 +407,10 @@
     "Recommend": "Recommended",
     "Trending": "Trending"
   },
+  "videoType": {
+    "Normal": "Videos",
+    "Short": "Shorts"
+  },
   "status": {
     "back": "Back",
     "login": "Log in",
@@ -605,7 +611,10 @@
       "lowBitRate": "The audio quality is too low to publish. Upload a source of 192kbps or higher, or a WAV or FLAC file"
     },
     "video": {
-      "encodeFailedNotice": "Conversion failed. Please re-upload the video."
+      "encodeFailedNotice": "Conversion failed. Please re-upload the video.",
+      "normalType": "Any length or shape",
+      "shortType": "Vertical, up to 3 minutes",
+      "shortHint": "Upload a vertical video of up to 3 minutes."
     },
     "form": {
       "publish": "Publish",

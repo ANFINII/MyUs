@@ -75,7 +75,7 @@ import {
 import { viewSource } from 'lib/source'
 import { postMediaView } from 'api/internal/media/common'
 import { getUserMe, postUserpageView } from 'api/internal/user'
-import { MediaType } from 'utils/constants/enum'
+import { MediaType, VideoType } from 'utils/constants/enum'
 import { AD_PRICE_PARAMS } from 'utils/functions/advertise'
 import {
   analyticsCompareParams,
@@ -88,8 +88,10 @@ import {
   quipTab,
   searchParams,
   selectChannelUlid,
+  videoTypeParam,
   watchHistoryParams,
 } from 'utils/functions/common'
+import { videoPath } from 'utils/functions/media/video'
 import { hasPlanFeature } from 'utils/functions/user'
 
 export interface PageLoad<TParams> {
@@ -127,17 +129,19 @@ export const passwordResetLoader = ({ queryClient, search }: PageLoad<object>) =
 export const withdrawalLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(userQuery())
 
 export const homeLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(homeQuery(homeParams(search)))
-export const videosLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(videosQuery(mediaListParams(search)))
+export const videosLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(videosQuery({ ...mediaListParams(search), type: videoTypeParam(search) }))
 export const audiosLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(audiosQuery(mediaListParams(search)))
 export const blogsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(blogsQuery(mediaListParams(search)))
 export const comicsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(comicsQuery(mediaListParams(search)))
 export const picturesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(picturesQuery(mediaListParams(search)))
 export const chatsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(chatsQuery(mediaListParams(search)))
 
-export const videoLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
-  postMediaView({ ulid: params.ulid, mediaType: MediaType.Video, source: viewSource() })
+export const videoLoader = async ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
   const advertises = queryClient.query(globalAdvertisesQuery(true)).catch(noop)
-  return Promise.all([queryClient.query(videoQuery(params.ulid)), advertises])
+  const data = await queryClient.query(videoQuery(params.ulid))
+  if (data.detail.type === VideoType.Short) throw redirect({ href: videoPath(params.ulid, data.detail.type), replace: true })
+  postMediaView({ ulid: params.ulid, mediaType: MediaType.Video, source: viewSource() })
+  return advertises
 }
 
 export const audioLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
@@ -261,7 +265,7 @@ export const manageBlogCreateLoader = ({ queryClient }: PageLoad<object>) =>
 export const manageAdvertiseCreateLoader = ({ queryClient }: PageLoad<object>) =>
   Promise.all([queryClient.query(manageAdvertisesQuery({})), queryClient.query(paymentAdPriceQuery(AD_PRICE_PARAMS))])
 
-export const manageVideosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageVideosQuery(await manageListParams(queryClient, search)))
+export const manageVideosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageVideosQuery({ ...(await manageListParams(queryClient, search)), type: videoTypeParam(search) }))
 export const manageAudiosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageAudiosQuery(await manageListParams(queryClient, search)))
 export const manageBlogsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageBlogsQuery(await manageListParams(queryClient, search)))
 export const manageComicsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageComicsQuery(await manageListParams(queryClient, search)))

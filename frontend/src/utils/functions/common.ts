@@ -3,7 +3,7 @@ import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { ChannelOut } from 'api/schema/channel'
 import { HomeOut } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
-import { AnalyticsCompareMetric, AnalyticsPeriod, MediaSort, MediaType, QuipTab } from 'utils/constants/enum'
+import { AnalyticsCompareMetric, AnalyticsPeriod, MediaSort, MediaType, QuipTab, VideoType } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50
 export const QUIP_PAGE_SIZE = 100
@@ -105,6 +105,10 @@ export const quipTextParts = (text: string): QuipTextPart[] => {
 export const mediaParams = (query: ParsedUrlQuery): { search?: string; sort: MediaSort; limit: number; offset: number; page: number } => {
   const sort = MEDIA_SORTS.find((value) => value === query.sort) ?? MediaSort.Latest
   return { ...pageParams(query), sort }
+}
+
+export const videoTypeParam = (query: ParsedUrlQuery): VideoType => {
+  return Object.values(VideoType).find((value) => value === query.type) ?? VideoType.Normal
 }
 
 export const watchHistoryParams = (query: ParsedUrlQuery): WatchHistoryIn & { page: number } => {

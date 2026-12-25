@@ -54,6 +54,8 @@
     "publishedAtPast": "公開日時は今日より前の日付にできません",
     "publishedAtAfterPeriod": "公開日時は期間の終わりより前にしてください",
     "publishedAtPassed": "公開日時を過ぎたので、公開日時は変えられません",
+    "shortDurationLimit": "ショートは3分までの動画にしてください",
+    "shortPortraitRequired": "ショートは縦長の動画にしてください",
     "channelNotFound": "チャンネルが見つかりません",
     "channelArchiveDefault": "最初のチャンネルはアーカイブできません",
     "channelArchiveMembership": "メンバーシップを開いているチャンネルはアーカイブできません。先にメンバーシップを閉じてください",
@@ -396,6 +398,10 @@
     "Recommend": "おすすめ",
     "Trending": "急上昇"
   },
+  "videoType": {
+    "Normal": "通常",
+    "Short": "ショート"
+  },
   "status": {
     "back": "戻る",
     "login": "ログイン",
@@ -595,7 +601,10 @@
       "lowBitRate": "音質が低いため公開できません。192kbps 以上のオーディオファイルか、WAV・FLAC を上げ直してください"
     },
     "video": {
-      "encodeFailedNotice": "変換に失敗しました。動画を上げ直してください。"
+      "encodeFailedNotice": "変換に失敗しました。動画を上げ直してください。",
+      "normalType": "長さや向きは自由",
+      "shortType": "縦長で3分まで",
+      "shortHint": "縦長で3分までの動画を上げられます。"
     },
     "form": {
       "publish": "公開する",
