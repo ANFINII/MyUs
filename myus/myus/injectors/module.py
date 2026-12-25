@@ -16,6 +16,9 @@ from myus.adapter.outbound.db.es.projection.repository import ProjectionProgress
 from myus.adapter.outbound.db.es.repository import EventStoreRepository
 from myus.adapter.outbound.db.follow.repository import FollowRepository
 from myus.adapter.outbound.db.hashtag.repository import HashtagRepository
+from myus.adapter.outbound.db.live.repository import LiveRepository
+from myus.adapter.outbound.db.media.video.live.repository import VideoLiveRepository
+from myus.adapter.outbound.db.live.usage.repository import LiveUsageRepository
 from myus.adapter.outbound.db.media.audio.repository import AudioRepository
 from myus.adapter.outbound.db.media.blog.repository import BlogRepository
 from myus.adapter.outbound.db.media.chat.repository import ChatRepository
@@ -53,6 +56,7 @@ from myus.adapter.outbound.ai.claude.provider import ClaudeProvider
 from myus.adapter.outbound.ai.gemini.provider import GeminiProvider
 from myus.adapter.outbound.ai.openai.provider import OpenAiProvider
 from myus.adapter.outbound.payment.stripe.provider import StripeProvider
+from myus.adapter.outbound.live.ivs.provider import IvsProvider
 from myus.domain.access_log.interface import AccessLogInterface
 from myus.domain.ai.interface import AiInterface
 from myus.domain.advertise.interface import AdvertiseInterface
@@ -72,6 +76,10 @@ from myus.domain.es.projection.interface import ProjectionProgressInterface
 from myus.domain.follow.interface import FollowInterface
 from myus.domain.hashtag.interface import HashtagInterface
 from myus.domain.media.audio.interface import AudioInterface
+from myus.domain.live.interface import LiveInterface
+from myus.domain.media.video.live.interface import VideoLiveInterface
+from myus.domain.live.provider.interface import LiveProviderInterface
+from myus.domain.live.usage.interface import LiveUsageInterface
 from myus.domain.media.blog.interface import BlogInterface
 from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.comic.interface import ComicInterface
@@ -149,6 +157,24 @@ class MediaModule(Module):
     @provider
     def provide_chat_repository(self) -> ChatInterface:
         return ChatRepository()
+
+
+class LiveModule(Module):
+    @provider
+    def provide_live_repository(self) -> LiveInterface:
+        return LiveRepository()
+
+    @provider
+    def provide_video_live_repository(self) -> VideoLiveInterface:
+        return VideoLiveRepository()
+
+    @provider
+    def provide_live_usage_repository(self) -> LiveUsageInterface:
+        return LiveUsageRepository()
+
+    @provider
+    def provide_live_provider(self) -> LiveProviderInterface:
+        return IvsProvider()
 
 
 class CategoryModule(Module):
