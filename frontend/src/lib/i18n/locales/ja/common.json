@@ -853,9 +853,6 @@
     }
   },
   "setting": {
-    "button": {
-      "reset": "リセット"
-    },
     "profile": {
       "title": "アカウント設定",
       "avatar": "アバター画像",

@@ -863,9 +863,6 @@
     }
   },
   "setting": {
-    "button": {
-      "reset": "Reset"
-    },
     "profile": {
       "title": "Account settings",
       "avatar": "Avatar",
