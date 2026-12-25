@@ -1,6 +1,6 @@
 import { toDate } from 'utils/functions/datetime'
-import standardBlackSrc from './myus-logo-black-bg.svg'
-import midnightBlackSrc from './myus-logo-midnight-black-bg.svg'
+import standardBlackSrc from './myus-logo-black.svg'
+import midnightBlackSrc from './myus-logo-midnight-black.svg'
 import midnightSrc from './myus-logo-midnight.svg'
 import standardSrc from './myus-logo.svg'
 
