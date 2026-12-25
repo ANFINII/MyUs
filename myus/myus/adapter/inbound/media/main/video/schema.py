@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 from pydantic import BaseModel
 from myus.utils.enum.media import EncodeStatus, VideoType
 from ..schema import MediaOut, MediaDetailOut, MediaSeriesOut
@@ -6,12 +7,15 @@ from ...interaction.comment.schema import CommentOut
 from ....common.schema import SearchIn, Title
 
 
+PostableVideoType = Literal[VideoType.NORMAL, VideoType.SHORT]
+
+
 class VideoCreateIn(BaseModel):
     channel_ulid: str
     category_ulid: str
     title: Title
     content: str
-    type: VideoType
+    type: PostableVideoType
     video_upload: str
     is_limited: bool
     is_published: bool
@@ -19,7 +23,7 @@ class VideoCreateIn(BaseModel):
 
 
 class VideoSearchIn(SearchIn):
-    type: VideoType = VideoType.NORMAL
+    type: PostableVideoType = VideoType.NORMAL
 
 
 class VideoUploadCreateIn(BaseModel):

@@ -107,8 +107,10 @@ export const mediaParams = (query: ParsedUrlQuery): { search?: string; sort: Med
   return { ...pageParams(query), sort }
 }
 
+export const VIDEO_TYPES: VideoType[] = [VideoType.Normal, VideoType.Short]
+
 export const videoTypeParam = (query: ParsedUrlQuery): VideoType => {
-  return Object.values(VideoType).find((value) => value === query.type) ?? VideoType.Normal
+  return VIDEO_TYPES.find((value) => value === query.type) ?? VideoType.Normal
 }
 
 export const watchHistoryParams = (query: ParsedUrlQuery): WatchHistoryIn & { page: number } => {

@@ -349,6 +349,7 @@ export enum EncodeStatus {
 
 export enum VideoType {
   Normal = 'Normal',
+  Live = 'Live',
   Short = 'Short',
 }
 
