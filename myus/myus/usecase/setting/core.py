@@ -12,7 +12,7 @@ from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.crypto import encrypt_secret
 from myus.utils.functions.mail import send_template_mail
 from myus.utils.functions.map import country_locale, mail_locale
-from myus.utils.functions.media import save_avatar_upload, save_upload, validate_uploads
+from myus.utils.functions.media import save_avatar_upload, save_banner_upload, validate_uploads
 from .dto import UserProfileDTO, UserMypageDTO, UserCustomDTO, UserNotificationDTO
 from ..user.convert import get_ai_repository, save_user_data
 from ..user.core import get_user_data
@@ -104,7 +104,7 @@ def update_mypage(user_id: int, input: UserMypageDTO, banner_file: UploadedFile)
     if data is None:
         return Result.err(NotFoundError("error.saveFailed"))
 
-    banner = save_upload(banner_file, ImageUpload.USER, data.user.ulid) if banner_file else data.mypage.banner
+    banner = save_banner_upload(banner_file, data.user.ulid) if banner_file else data.mypage.banner
 
     mypage = replace(
         data.mypage,
