@@ -8,7 +8,6 @@ from collections.abc import Callable
 from dataclasses import replace
 from io import BytesIO
 from typing import assert_never
-from botocore.exceptions import BotoCoreError, ClientError
 from PIL import Image, UnidentifiedImageError
 from ninja import UploadedFile
 from django.core.files.base import ContentFile, File
@@ -328,31 +327,6 @@ def save_advertise_upload(file: UploadedFile, ulid: str) -> str:
     extension = file_extension(file.name or "upload")
     content = resize_upload(file, ADVERTISE_IMAGE_WIDTH, ADVERTISE_IMAGE_HEIGHT, is_cover=True)
     return default_storage.save(ad_image_path(ulid, extension), content)
-
-
-def shrink_image(path: str, width: int, height: int, is_cover: bool) -> bool:
-    if not path.startswith("images/"):
-        return False
-    try:
-        with default_storage.open(path) as file:
-            raw = file.read()
-        content = resize_upload(ContentFile(raw), width, height, is_cover).read()
-        if content == raw:
-            return False
-        with default_storage.open(path, "wb") as file:
-            file.write(content)
-    except (BotoCoreError, ClientError, Image.DecompressionBombError, OSError, SyntaxError, ValueError) as e:
-        log.error("image failed", exc=e, path=path)
-        return False
-    return True
-
-
-def shrink_banner(path: str) -> bool:
-    return shrink_image(path, BANNER_MAX_SIDE, BANNER_MAX_SIDE, is_cover=False)
-
-
-def shrink_advertise_image(path: str) -> bool:
-    return shrink_image(path, ADVERTISE_IMAGE_WIDTH, ADVERTISE_IMAGE_HEIGHT, is_cover=True)
 
 
 def remove_image_metadata(data: bytes, image_format: str, orientation: int) -> bytes:
