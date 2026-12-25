@@ -8,6 +8,7 @@ from collections.abc import Callable
 from dataclasses import replace
 from io import BytesIO
 from typing import assert_never
+from botocore.exceptions import BotoCoreError, ClientError
 from PIL import Image, ImageOps, UnidentifiedImageError
 from ninja import UploadedFile
 from django.core.files.base import ContentFile, File
@@ -234,6 +235,21 @@ def save_thumbnail(file: File, path: str) -> str:
     saved_path = default_storage.save(path, file)
     default_storage.save(thumbnail_path(saved_path), small)
     return saved_path
+
+
+def recreate_small_thumbnail(path: str) -> bool:
+    small_path = thumbnail_path(path)
+    if small_path == path:
+        return False
+    try:
+        with default_storage.open(path) as file:
+            small = create_small_thumbnail(file)
+        default_storage.delete(small_path)
+        default_storage.save(small_path, small)
+    except (BotoCoreError, ClientError, Image.DecompressionBombError, OSError, SyntaxError, ValueError) as e:
+        log.error("thumbnail failed", exc=e, path=path)
+        return False
+    return True
 
 
 def strip_image_upload(file: UploadedFile) -> tuple[ContentFile, PictureUploadData]:
