@@ -137,6 +137,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           viewCount={viewCount}
           likeCount={likeCount}
           isLike={isLike}
+          isLikeDisabled={!user.isActive}
           hashtags={hashtags}
           channel={channel}
           subscriberCount={subscriberCount}

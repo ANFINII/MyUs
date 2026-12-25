@@ -16,6 +16,7 @@ interface Props {
   subscriberCount: number
   isContent: boolean
   isContentExpand: boolean
+  isLikeDisabled: boolean
   isSubscribeDisabled: boolean
   isOwner: boolean
   onLike: () => void
@@ -26,7 +27,7 @@ interface Props {
 }
 
 export default function SectionContent(props: Props): React.JSX.Element {
-  const { detail, series, subscriberCount, isContent, isContentExpand, isSubscribeDisabled, isOwner, onLike, onSubscribe, onHashtags, onContentExpand, onClose } = props
+  const { detail, series, subscriberCount, isContent, isContentExpand, isLikeDisabled, isSubscribeDisabled, isOwner, onLike, onSubscribe, onHashtags, onContentExpand, onClose } = props
   const { ulid, title, content, viewCount, likeCount, isLimited, publishedAt, createdAt, channel, category, mediaUser, hashtags } = detail
 
   const { t } = useTranslation()
@@ -49,6 +50,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
             viewCount={viewCount}
             likeCount={likeCount}
             isLike={mediaUser.isLike}
+            isLikeDisabled={isLikeDisabled}
             hashtags={hashtags}
             channel={channel}
             subscriberCount={subscriberCount}
