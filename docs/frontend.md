@@ -439,6 +439,7 @@ const { t } = useTranslation()
 - `parts/Icon/` のアイコンは Bootstrap Icons の SVG をそのまま使い、`d` を公式と変えない。名前は https://icons.getbootstrap.jp/ で探す
 - 公式に同じ意味が無いものだけ独自にし、`scripts/check-icons.mjs` の `ORIGINAL` に部品の名前を足す: `Theater`・`Note`・`Badge`・`Layers`・`CheckBox`・`Hires`・`SkipTrack`
 - 公式と違う形は `pnpm check` が落とす
+- 塗りと線の両方があるアイコンは、引数 `isFill` で切りかえる。初期値は線
 - 閉じるは × の `ButtonClose`、削除はゴミ箱の `ButtonTrash`。貼ったリンクや画像を外すだけの × は `ButtonClose` のまま
 - 線の太さだけ、`d` を変えずに `stroke` を足して合わせている。これは特殊対応なので、勝手に直さず、そろえ直さない。変えるときは先に聞く。対象と値は [styleguide.html](styleguide.html) の「アイコン」に書く
 - 線の太さを変えたいアイコンは、数を直接渡さず、引数 `weight` を持たせる。種類は `normal`（初期値）と、`medium`・`bold`・`thin` から要るもの。数は部品の中の `STROKE` に閉じ込める。見本は `Fullscreen`

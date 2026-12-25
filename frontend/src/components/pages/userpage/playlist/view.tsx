@@ -104,7 +104,7 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
                 <div className={style.item_text}>
                   <div className={style.title_row}>
                     <div className={style.item_title}>{audio.title}</div>
-                    {isPlayableHires(audio) && <IconHires size="16" type="fill" className={style.hires} />}
+                    {isPlayableHires(audio) && <IconHires size="16" isFill className={style.hires} />}
                   </div>
                   <div className={style.item_channel}>{audio.channel.name}</div>
                 </div>

@@ -88,7 +88,7 @@ export default function MiniPlayer(): React.JSX.Element {
           {isPlaylist && <MiniPlayerPlaylist playlists={playlists} onPlaylist={handlePlaylistPlay} onAllPlay={handleAllPlay} />}
         </div>
         <MiniPlayerButton title={t('player.hires')} isActive={isPlayable && isHires} isPressed={isPlayable && isHires} disabled={!isPlayable} onClick={toggleHires}>
-          <IconHires size="22" type="line" />
+          <IconHires size="22" />
         </MiniPlayerButton>
         <MiniPlayerButton title={t('player.shuffle')} isActive={isShuffle} onClick={toggleShuffle}>
           <IconShuffle size="18" />
