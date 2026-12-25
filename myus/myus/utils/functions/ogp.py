@@ -1,9 +1,9 @@
 import re
 from html import unescape
-from io import BytesIO
-from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+from PIL import ImageEnhance, ImageFilter, ImageOps
 from django.core.files.storage import default_storage
 from django.utils.html import strip_tags
+from .image import encode_image, open_image
 from ..enum.media import MediaType
 
 
@@ -15,15 +15,14 @@ OGP_FIT_TYPES = (MediaType.AUDIO, MediaType.COMIC)
 
 def ogp_fit_image(path: str) -> bytes:
     with default_storage.open(path) as file:
-        src = ImageOps.exif_transpose(Image.open(file)).convert("RGB")
+        image, _ = open_image(file)
 
+    src = image.convert("RGB")
     back = ImageOps.fit(src, (OGP_WIDTH, OGP_HEIGHT)).filter(ImageFilter.GaussianBlur(40))
     back = ImageEnhance.Brightness(back).enhance(0.6)
     front = ImageOps.contain(src, (OGP_WIDTH, OGP_HEIGHT))
     back.paste(front, ((OGP_WIDTH - front.width) // 2, (OGP_HEIGHT - front.height) // 2))
-    buf = BytesIO()
-    back.save(buf, format="JPEG", quality=85)
-    return buf.getvalue()
+    return encode_image(back, "JPEG", 85)
 
 
 def ogp_text(html: str) -> str:

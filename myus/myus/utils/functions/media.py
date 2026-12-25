@@ -9,12 +9,13 @@ from dataclasses import replace
 from io import BytesIO
 from typing import assert_never
 from botocore.exceptions import BotoCoreError, ClientError
-from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL import Image, UnidentifiedImageError
 from ninja import UploadedFile
 from django.core.files.base import ContentFile, File
 from django.core.files.storage import Storage, default_storage
 from django.core.files.uploadedfile import TemporaryUploadedFile
 from .file import ad_image_path, ad_video_path, audios_path, avatar_path, comic_path, comic_storage, create_stored_file_source, file_extension, hires_path, thumbnail_path, image_path, picture_path, picture_storage, private_storage, quip_image_path, video_path
+from .image import convert_image
 from ..common.logger import log
 from ..common.result import Result, ValidationError
 from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_THUMBNAIL_MAX_SIDE, PICTURE_THUMBNAIL_QUALITY, PAGE_THUMBNAIL_HEIGHT, PAGE_THUMBNAIL_WIDTH, PictureUploadData, QUIP_IMAGE_MAX_SIDE, SMALL_THUMBNAIL_HEIGHT, SMALL_THUMBNAIL_QUALITY, SMALL_THUMBNAIL_WIDTH, UploadRuleData
@@ -38,7 +39,6 @@ PNG_METADATA_CHUNKS = {b"eXIf", b"tEXt", b"iTXt", b"zTXt"}
 WEBP_METADATA_CHUNKS = {b"EXIF", b"XMP "}
 WEBP_EXIF_FLAG = 0x08
 WEBP_XMP_FLAG = 0x04
-WEBP_MAX_SIDE = 16383
 
 
 def upload_rule(upload_type: UploadType) -> UploadRuleData:
@@ -219,14 +219,8 @@ def save_upload(file: UploadedFile | ContentFile, upload_type: UploadType, ulid:
 
 
 def create_small_thumbnail(file: File, width: int = SMALL_THUMBNAIL_WIDTH, height: int = SMALL_THUMBNAIL_HEIGHT) -> ContentFile:
-    with Image.open(file) as image:
-        icc_profile = image.info.get("icc_profile") if image.mode in ("RGB", "RGBA", "P") else None
-        small = ImageOps.exif_transpose(image).convert("RGBA" if image.has_transparency_data else "RGB")
-    scale = min(1, max(width / small.width, height / small.height), WEBP_MAX_SIDE / max(small.size))
-    small = small.resize((round(small.width * scale), round(small.height * scale)), Image.Resampling.LANCZOS)
-    buffer = BytesIO()
-    small.save(buffer, format="WEBP", quality=SMALL_THUMBNAIL_QUALITY, method=6, icc_profile=icc_profile)
-    return ContentFile(buffer.getvalue())
+    content, _, _ = convert_image(file, width, height, True, "WEBP", SMALL_THUMBNAIL_QUALITY)
+    return content
 
 
 def save_thumbnail(file: File, path: str) -> str:
@@ -292,9 +286,8 @@ def resize_image_upload(content: ContentFile, data: PictureUploadData, max_side:
         is_animated = data.format != "JPEG" and getattr(image, "is_animated", False)
         if max(data.width, data.height) <= max_side or is_animated:
             return ContentFile(raw), data
-        resized = ImageOps.exif_transpose(image)
-        resized.thumbnail((max_side, max_side))
-        return ContentFile(encode_image(resized, data.format)), replace(data, width=resized.width, height=resized.height)
+    content, width, height = convert_image(BytesIO(raw), max_side, max_side, False, data.format, PICTURE_THUMBNAIL_QUALITY)
+    return content, replace(data, width=width, height=height)
 
 
 def save_picture_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
@@ -317,15 +310,6 @@ def save_picture_thumbnail(file: UploadedFile, ulid: str) -> str:
     stripped, stripped_data = strip_image_upload(file)
     content, _ = resize_image_upload(stripped, stripped_data, PICTURE_THUMBNAIL_MAX_SIDE)
     return save_thumbnail(content, image_path(ImageUpload.PICTURE, ulid, extension))
-
-
-def encode_image(image: Image.Image, image_format: str) -> bytes:
-    buffer = BytesIO()
-    if image_format == "JPEG" and image.mode not in ("RGB", "L"):
-        image = image.convert("RGB")
-        image.info.pop("icc_profile", None)
-    image.save(buffer, format=image_format, quality=PICTURE_THUMBNAIL_QUALITY, icc_profile=image.info.get("icc_profile"))
-    return buffer.getvalue()
 
 
 def remove_image_metadata(data: bytes, image_format: str, orientation: int) -> bytes:
