@@ -3,6 +3,7 @@ import babel from '@rolldown/plugin-babel'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import { Plugin, UserConfig } from 'vite'
 import { defineConfig } from 'vitest/config'
+import ja from './src/lib/i18n/locales/ja/common.json'
 
 const src = (dir: string): string => fileURLToPath(new URL(`./src/${dir}`, import.meta.url))
 
@@ -13,6 +14,40 @@ const versionFile = (): Plugin => ({
   apply: 'build',
   generateBundle() {
     this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ version: appVersion }) })
+  },
+})
+
+const staticPageTitles: Record<string, string> = {
+  '/': 'Home',
+  '/media/video': 'Video',
+  '/media/audio': 'Audio',
+  '/media/blog': 'Blog',
+  '/media/comic': 'Comic',
+  '/media/picture': 'Picture',
+  '/media/chat': 'Chat',
+  '/quip': 'Quip',
+  '/menu/overview': ja.menu.overview.title,
+  '/menu/guide': ja.menu.guide.title,
+  '/menu/userpolicy': ja.menu.userpolicy.title,
+  '/menu/privacy': ja.menu.privacy.title,
+  '/menu/commerce': ja.menu.commerce.title,
+}
+
+const staticPages = (): Plugin => ({
+  name: 'static-pages',
+  apply: 'build',
+  enforce: 'post',
+  generateBundle(_, bundle) {
+    const index = bundle['index.html']
+    const ogTitle = '<meta property="og:title" content="MyUs" />'
+    if (index?.type !== 'asset' || !String(index.source).includes(ogTitle)) this.error('index.html に og:title がない')
+    Object.entries(staticPageTitles).forEach(([path, name]) => {
+      const title = `${name} | MyUs`
+      const url = `https://myus.media${path}`
+      const head = [`<title>${title}</title>`, `<link rel="canonical" href="${url}" />`, `<meta property="og:url" content="${url}" />`, `<meta property="og:title" content="${title}" />`].join('\n    ')
+      const fileName = `pages${path === '/' ? '/top' : path}.html`
+      this.emitFile({ type: 'asset', fileName, source: String(index.source).replace(ogTitle, head) })
+    })
   },
 })
 
@@ -37,7 +72,7 @@ const hoverMedia: PostcssPlugin = {
 }
 
 export default defineConfig({
-  plugins: [react(), babel({ presets: [reactCompilerPreset()] }), versionFile()],
+  plugins: [react(), babel({ presets: [reactCompilerPreset()] }), versionFile(), staticPages()],
   define: {
     'import.meta.env.VITE_APP_VERSION': JSON.stringify(appVersion),
   },

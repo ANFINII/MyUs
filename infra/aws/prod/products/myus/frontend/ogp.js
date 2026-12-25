@@ -1,6 +1,7 @@
 import cf from 'cloudfront'
 
 const BOT = /Twitterbot|facebookexternalhit|Facebot|Discordbot|Slackbot|WhatsApp|TelegramBot|Applebot|Googlebot|bingbot|Pinterest|Hatena/i
+const STATIC = /^\/(media\/(video|audio|blog|comic|picture|chat)|quip|menu\/(overview|guide|userpolicy|privacy|commerce))?$/
 const IMAGE = /^\/ogp\/(audio|comic)\/([0-9A-Za-z]+)\.jpg$/
 const PAGE = /^\/(userpage\/series|userpage\/playlist|userpage|quip)\/([0-9A-Za-z]+)$/
 const MEDIA = /^\/media\/(video|audio|blog|comic|picture|chat)\/([0-9A-Za-z]+)$/
@@ -22,6 +23,11 @@ function handler(event) {
 
   if (request.uri === '/sitemap.xml') {
     toApi(request, '/api/sitemap')
+    return request
+  }
+
+  if (STATIC.test(request.uri)) {
+    request.uri = '/pages' + (request.uri === '/' ? '/top' : request.uri) + '.html'
     return request
   }
 
