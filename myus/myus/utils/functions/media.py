@@ -17,7 +17,7 @@ from django.core.files.uploadedfile import TemporaryUploadedFile
 from .file import ad_image_path, ad_video_path, audios_path, avatar_path, comic_path, comic_storage, create_stored_file_source, file_extension, hires_path, thumbnail_path, image_path, picture_path, picture_storage, private_storage, quip_image_path, video_path
 from ..common.logger import log
 from ..common.result import Result, ValidationError
-from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_THUMBNAIL_MAX_SIDE, PICTURE_THUMBNAIL_QUALITY, PictureUploadData, QUIP_IMAGE_MAX_SIDE, QUIP_THUMBNAIL_HEIGHT, QUIP_THUMBNAIL_QUALITY, QUIP_THUMBNAIL_WIDTH, SMALL_THUMBNAIL_HEIGHT, SMALL_THUMBNAIL_QUALITY, SMALL_THUMBNAIL_WIDTH, UploadRuleData
+from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_THUMBNAIL_MAX_SIDE, PICTURE_THUMBNAIL_QUALITY, PictureUploadData, QUIP_IMAGE_MAX_SIDE, SMALL_THUMBNAIL_HEIGHT, SMALL_THUMBNAIL_QUALITY, SMALL_THUMBNAIL_WIDTH, UploadRuleData
 from ..enum.upload import ImageUpload, MediaUpload
 
 
@@ -218,19 +218,19 @@ def save_upload(file: UploadedFile | ContentFile, upload_type: UploadType, ulid:
     return default_storage.save(path, file)
 
 
-def create_small_thumbnail(file: File, width: int = SMALL_THUMBNAIL_WIDTH, height: int = SMALL_THUMBNAIL_HEIGHT, quality: int = SMALL_THUMBNAIL_QUALITY) -> ContentFile:
+def create_small_thumbnail(file: File) -> ContentFile:
     with Image.open(file) as image:
         icc_profile = image.info.get("icc_profile") if image.mode in ("RGB", "RGBA", "P") else None
         small = ImageOps.exif_transpose(image).convert("RGBA" if image.has_transparency_data else "RGB")
-    scale = min(1, max(width / small.width, height / small.height), WEBP_MAX_SIDE / max(small.size))
+    scale = min(1, max(SMALL_THUMBNAIL_WIDTH / small.width, SMALL_THUMBNAIL_HEIGHT / small.height), WEBP_MAX_SIDE / max(small.size))
     small = small.resize((round(small.width * scale), round(small.height * scale)), Image.Resampling.LANCZOS)
     buffer = BytesIO()
-    small.save(buffer, format="WEBP", quality=quality, method=6, icc_profile=icc_profile)
+    small.save(buffer, format="WEBP", quality=SMALL_THUMBNAIL_QUALITY, method=6, icc_profile=icc_profile)
     return ContentFile(buffer.getvalue())
 
 
-def save_thumbnail(file: File, path: str, width: int = SMALL_THUMBNAIL_WIDTH, height: int = SMALL_THUMBNAIL_HEIGHT, quality: int = SMALL_THUMBNAIL_QUALITY) -> str:
-    small = create_small_thumbnail(file, width, height, quality)
+def save_thumbnail(file: File, path: str) -> str:
+    small = create_small_thumbnail(file)
     file.seek(0)
     saved_path = default_storage.save(path, file)
     default_storage.save(thumbnail_path(saved_path), small)
@@ -286,7 +286,7 @@ def save_quip_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
     extension = file_extension(file.name or "upload")
     stripped, stripped_data = strip_image_upload(file)
     content, data = resize_image_upload(stripped, stripped_data, QUIP_IMAGE_MAX_SIDE)
-    path = save_thumbnail(content, quip_image_path(ulid, extension), QUIP_THUMBNAIL_WIDTH, QUIP_THUMBNAIL_HEIGHT, QUIP_THUMBNAIL_QUALITY)
+    path = save_thumbnail(content, quip_image_path(ulid, extension))
     return replace(data, image=path)
 
 
