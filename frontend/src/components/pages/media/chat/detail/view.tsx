@@ -12,7 +12,7 @@ import { ChatDetailsOut } from 'api/schema/media'
 import { LikeMediaIn } from 'api/schema/media/interaction/like'
 import { MessageOut, MessageCreateIn, MessageUpdateIn, MessageReactionOut, MessageReactionIn, MessagePollOut, MessagePollCreateIn } from 'api/schema/media/interaction/message'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
-import { NotificationSound, FetchError, MediaPath, MediaType, ReactionEmoji } from 'utils/constants/enum'
+import { SoundMode, FetchError, MediaPath, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
 import { dateLocal } from 'utils/functions/datetime'
 import { hasSelfMention, messageElementId, normalizeAiBlocks, playSound, playSoundOnce, textHtml, isEmptyHtml } from 'utils/functions/media/chat'
@@ -172,8 +172,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   const isSoundPlay = (authorUlid: string, text: string): boolean => {
     if (authorUlid === user.ulid) return false
-    if (user.sound === NotificationSound.Mention) return hasSelfMention(text, user.ulid)
-    return user.sound === NotificationSound.All
+    if (user.soundMode === SoundMode.Mention) return hasSelfMention(text, user.ulid)
+    return user.soundMode === SoundMode.All
   }
 
   const handleDrawer = () => setIsDrawer(!isDrawer)
@@ -280,11 +280,11 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     scrollToBottom,
   })
 
-  const handleSound = async (sound: NotificationSound) => {
-    if (sound !== NotificationSound.Off) playSound()
+  const handleSound = async (soundMode: SoundMode) => {
+    if (soundMode !== SoundMode.Off) playSound()
     const settingRet = await getSettingNotification()
     if (settingRet.isErr()) return handleToast(FetchError.Get, true)
-    const ret = await putSettingNotification({ ...settingRet.value, sound })
+    const ret = await putSettingNotification({ ...settingRet.value, soundMode })
     if (ret.isErr()) return handleToast(FetchError.Put, true)
     await updateUser()
   }

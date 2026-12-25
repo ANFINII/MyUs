@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.i18n import Country
-from myus.utils.enum.notification import NotificationSound
+from myus.utils.enum.notification import SoundMode
 from myus.utils.enum.user import BarColor, AudioBarColor, PlayerColor
 
 
@@ -75,7 +75,7 @@ class UserCustomAiData:
 
 @dataclass(frozen=True, slots=True)
 class UserNotificationData:
-    sound: NotificationSound
+    sound_mode: SoundMode
     is_video: bool
     is_audio: bool
     is_blog: bool

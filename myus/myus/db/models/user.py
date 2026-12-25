@@ -4,8 +4,8 @@ from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.core.validators import RegexValidator, MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
-from myus.utils.constants.choice import AI_PROVIDER_CHOICES, COUNTRY_CHOICES, GENDER_CHOICES, PLAN_CHOICES, BAR_COLOR_CHOICES, AUDIO_BAR_COLOR_CHOICES, PLAYER_COLOR_CHOICES, NOTIFICATION_SOUND_CHOICES
-from myus.utils.enum.notification import NotificationSound
+from myus.utils.constants.choice import AI_PROVIDER_CHOICES, COUNTRY_CHOICES, GENDER_CHOICES, PLAN_CHOICES, BAR_COLOR_CHOICES, AUDIO_BAR_COLOR_CHOICES, PLAYER_COLOR_CHOICES, SOUND_MODE_CHOICES
+from myus.utils.enum.notification import SoundMode
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.file import avatar_upload
 
@@ -142,7 +142,7 @@ class UserNotification(models.Model):
     """UserNotification"""
     id          = models.BigAutoField(primary_key=True)
     user        = models.OneToOneField(User, on_delete=models.CASCADE, related_name="notification")
-    sound       = models.CharField(max_length=20, choices=NOTIFICATION_SOUND_CHOICES, default=NotificationSound.OFF)
+    sound_mode  = models.CharField(max_length=20, choices=SOUND_MODE_CHOICES, default=SoundMode.OFF)
     is_video    = models.BooleanField(default=False)
     is_audio    = models.BooleanField(default=False)
     is_blog     = models.BooleanField(default=False)

@@ -326,7 +326,7 @@ class SettingNotificationAPI:
         notification = user_data.notification
 
         data = UserNotificationOut(
-            sound=notification.sound,
+            sound_mode=notification.sound_mode,
             is_video=notification.is_video,
             is_audio=notification.is_audio,
             is_blog=notification.is_blog,

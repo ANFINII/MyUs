@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from 'lib/query/keys'
 import { getNotifications } from 'api/internal/user'
 import { NotificationItemOut, NotificationOut } from 'api/schema/user/notification'
-import { NotificationSound, NotificationObjectType, NotificationType, WsCommand } from 'utils/constants/enum'
+import { SoundMode, NotificationObjectType, NotificationType, WsCommand } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { playSoundOnce } from 'utils/functions/media/chat'
 import { useNotification } from 'components/hooks/useNotification'
@@ -37,8 +37,8 @@ export default function NoticeToast(): React.JSX.Element {
   const isMessage = (item: NotificationItemOut): boolean => item.objectType === NotificationObjectType.Message
 
   const isSoundPlay = (item: NotificationItemOut): boolean => {
-    if (user.sound === NotificationSound.Mention) return item.typeName === NotificationType.Mention || (isMessage(item) && item.contentObject.text.includes(`@${user.nickname}`))
-    return user.sound !== NotificationSound.Off
+    if (user.soundMode === SoundMode.Mention) return item.typeName === NotificationType.Mention || (isMessage(item) && item.contentObject.text.includes(`@${user.nickname}`))
+    return user.soundMode !== SoundMode.Off
   }
 
   const fetchNotifications = async (): Promise<NotificationOut | undefined> => {
