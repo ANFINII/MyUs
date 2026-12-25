@@ -3,7 +3,7 @@ from myus.utils.common.result import FatalError, Result
 from .data import LiveChannelData, LiveRecordingData, LiveStreamSizeData, LiveStreamData
 
 
-class LiveInterface(ABC):
+class LiveProviderInterface(ABC):
     @abstractmethod
     def create_channel(self, name: str) -> Result[LiveChannelData, FatalError]:
         ...
