@@ -71,7 +71,8 @@
 }
 
 .toc_bar {
-  --toc-width: min(100% - 128px, 720px);
+  --toc-width: min(100% - 48px, 800px);
+  --toc-padding: 40px;
 }
 
 :global(:root:active-view-transition) {
@@ -82,7 +83,8 @@
 
 @media screen and (max-width: 1280px) {
   .toc_bar {
-    --toc-width: min(100% - 72px, 720px);
+    --toc-width: min(100% - 24px, 800px);
+    --toc-padding: 24px;
   }
 
   .media_detail {
@@ -100,7 +102,8 @@
 
 @media screen and (max-width: 960px) {
   .toc_bar {
-    --toc-width: min(100% - 112px, 720px);
+    --toc-width: min(100% - 32px, 800px);
+    --toc-padding: 40px;
   }
 
   .media_detail {
@@ -119,7 +122,8 @@
 
 @media screen and (max-width: 760px) {
   .toc_bar {
-    --toc-width: calc(100% - 24px);
+    --toc-width: 100%;
+    --toc-padding: 12px;
   }
 
   .media_detail {

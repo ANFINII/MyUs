@@ -19,7 +19,7 @@
   visibility: hidden;
   width: var(--toc-width, 100%);
   margin: 0 auto;
-  background: rgb(255, 255, 255);
+  background: rgb(250, 250, 250);
 
   &.shown {
     visibility: visible;
@@ -31,7 +31,7 @@
   flex-direction: column;
   gap: 4px;
   width: 100%;
-  padding: 4px 0 0 0;
+  padding: 4px var(--toc-padding, 0) 0 var(--toc-padding, 0);
   text-align: left;
   color: rgb(35, 40, 60);
   border: none;
@@ -62,6 +62,7 @@
   padding: 4px 8px 4px 12px;
   border: 1px solid rgb(200, 200, 200);
   border-radius: 6px;
+  background: rgb(255, 255, 255);
 }
 
 .heading {
@@ -86,8 +87,8 @@
 .menu {
   position: absolute;
   top: 100%;
-  right: 0;
-  left: 0;
+  right: var(--toc-padding, 0);
+  left: var(--toc-padding, 0);
   display: flex;
   flex-direction: column;
   gap: 4px;
