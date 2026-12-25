@@ -35,7 +35,7 @@ variable "response_headers_policy_id" {
 }
 
 variable "is_spa" {
-  description = "SPA のとき true。/ で index.html を返し、S3 に無いパスにも index.html を返す"
+  description = "SPA のとき true。/ で index.html を返し、S3 に無いパスには index.html を 404 で返す"
   type        = bool
   default     = false
 }

@@ -6,6 +6,32 @@ const IMAGE = /^\/ogp\/(audio|comic)\/([0-9A-Za-z]+)\.jpg$/
 const PAGE = /^\/(userpage\/series|userpage\/playlist|userpage|quip)\/([0-9A-Za-z]+)$/
 const MEDIA = /^\/media\/(video|audio|blog|comic|picture|chat)\/([0-9A-Za-z]+)$/
 
+const ROUTES = [
+  /^\/$/,
+  /^\/userpage\/((series|playlist)\/)?[^\/]+$/,
+  /^\/media\/(video|audio|blog|comic|picture|chat)(\/[^\/]+)?$/,
+  /^\/media\/chat\/[^\/]+\/message\/[^\/]+$/,
+  /^\/media\/chat\/[^\/]+\/thread\/[^\/]+(\/[^\/]+)?$/,
+  /^\/media\/relation\/[^\/]+\/[^\/]+$/,
+  /^\/quip(\/[^\/]+)?$/,
+  /^\/menu\/(channel|watch-later|watch-history|followee|follower|overview|guide|userpolicy|privacy|commerce)$/,
+  /^\/account\/(login|signup(\/email)?|reset(\/(confirm|done))?|withdrawal(\/confirm)?)$/,
+  /^\/manage(\/(channel|video|audio|blog|comic|picture|chat|advertise|series|playlist)(\/[^\/]+)?)?$/,
+  /^\/manage\/advertise\/[^\/]+\/report$/,
+  /^\/manage\/analytics(\/compare|\/[^\/]+\/[^\/]+)?$/,
+  /^\/manage\/purchase$/,
+  /^\/setting\/(profile|mypage|custom|notification)(\/edit)?$/,
+  /^\/setting\/password\/(change|change-done)$/,
+  /^\/setting\/payment(\/(change|success|cancel))?$/,
+]
+
+function isRoute(uri) {
+  const path = uri.replace(/^\/en(?=\/|$)/, '').replace(/\/$/, '') || '/'
+  return ROUTES.some(function (route) {
+    return route.test(path)
+  })
+}
+
 function toApi(request, uri) {
   request.uri = uri
   cf.updateRequestOrigin({
@@ -47,6 +73,11 @@ function handler(event) {
   const page = PAGE.exec(request.uri)
   if (page && BOT.test(ua)) {
     toApi(request, '/api/ogp/' + page[1].replace('userpage/', '') + '/' + page[2])
+    return request
+  }
+
+  if (isRoute(request.uri)) {
+    request.uri = '/index.html'
   }
 
   return request
