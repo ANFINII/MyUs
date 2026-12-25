@@ -1,12 +1,13 @@
 from myus.utils.functions.common import new_ulid
 from django.contrib import admin
 from django.db import models
-from myus.utils.constants.choice import ENCODE_STATUS_CHOICES, VIDEO_TYPE_CHOICES
-from myus.utils.enum.media import EncodeStatus
+from myus.utils.constants.choice import ENCODE_STATUS_CHOICES, LIVE_STOP_REASON_CHOICES, VIDEO_TYPE_CHOICES
+from myus.utils.enum.media import EncodeStatus, LiveStopReason
 from myus.utils.functions.file import audio_upload, comic_storage, comic_upload, hires_upload, thumbnail_upload, picture_storage, private_storage, video_upload
 from .base import MediaModel
 from .channel import Channel
 from .metadata import Category
+from .user import User
 
 
 # Video
@@ -36,6 +37,63 @@ class Video(MediaModel, models.Model):
         indexes = [
             models.Index(fields=["channel", "is_published"], name="ix_video_channel_published"),
             models.Index(fields=["is_published", "-created_at"], name="ix_video_published_created"),
+        ]
+
+
+class Live(models.Model):
+    """Live"""
+    id              = models.BigAutoField(primary_key=True)
+    channel         = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="lives")
+    channel_arn     = models.CharField(max_length=200)
+    ingest_endpoint = models.CharField(max_length=200)
+    playback_url    = models.CharField(max_length=500)
+    stream_id       = models.CharField(max_length=100, default="", blank=True)
+    viewer_count    = models.IntegerField(default=0)
+    stop_reason     = models.CharField(max_length=10, choices=LIVE_STOP_REASON_CHOICES, default=LiveStopReason.NONE, blank=True)
+    starts_at       = models.DateTimeField()
+    stopped_at      = models.DateTimeField(null=True, blank=True)
+    started_at      = models.DateTimeField(null=True, blank=True)
+    ended_at        = models.DateTimeField(null=True, blank=True)
+    checked_at      = models.DateTimeField(null=True, blank=True)
+    archived_at     = models.DateTimeField(null=True, blank=True)
+    created_at      = models.DateTimeField(auto_now_add=True)
+    updated_at      = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "live"
+        verbose_name_plural = "03 Live"
+        indexes = [
+            models.Index(fields=["channel_arn"], name="ix_live_channel_arn"),
+            models.Index(fields=["ended_at", "archived_at"], name="ix_live_ended_archived"),
+        ]
+
+
+class VideoLive(models.Model):
+    """VideoLive"""
+    id    = models.BigAutoField(primary_key=True)
+    video = models.OneToOneField(Video, on_delete=models.CASCADE, related_name="video_live")
+    live  = models.OneToOneField(Live, on_delete=models.CASCADE, related_name="video_live")
+
+    class Meta:
+        db_table = "video_live"
+        verbose_name_plural = "03 VideoLive"
+
+
+class LiveUsage(models.Model):
+    """LiveUsage"""
+    id                = models.BigAutoField(primary_key=True)
+    user              = models.ForeignKey(User, on_delete=models.CASCADE, related_name="live_usages")
+    month_on          = models.DateField()
+    broadcast_seconds = models.IntegerField(default=0)
+    viewer_seconds    = models.IntegerField(default=0)
+    created_at        = models.DateTimeField(auto_now_add=True)
+    updated_at        = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "live_usage"
+        verbose_name_plural = "03 LiveUsage"
+        constraints = [
+            models.UniqueConstraint(fields=["user", "month_on"], name="uq_live_usage_user_id_month_on"),
         ]
 
 
