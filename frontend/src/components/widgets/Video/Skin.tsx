@@ -138,6 +138,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const handleEnded = () => {
     handleWatchPause()
     clearResumeTime(ulid)
+    if (next) onSelect?.(next.ulid)
   }
 
   const handleBreakEnd = async () => {
