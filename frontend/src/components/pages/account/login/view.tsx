@@ -14,6 +14,7 @@ import Alert from 'components/parts/Alert'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import Password from 'components/parts/Input/Password'
+import Logo from 'components/parts/Logo'
 import VStack from 'components/parts/Stack/Vertical'
 import style from '../Account.module.scss'
 
@@ -55,7 +56,10 @@ export default function Login(): React.JSX.Element {
     <Main title={t('status.login')} size="s" isFooter>
       <article className={style.account}>
         <form method="POST" action="" className={style.form} onSubmit={handleSubmit}>
-          <h1 className={style.title}>{t('welcome')}</h1>
+          <div className={style.welcome}>
+            <Logo isWhiteBg className={style.logo} />
+            <h1 className={style.title}>{t('welcome')}</h1>
+          </div>
           <div className={style.message}>
             {message && (
               <Alert type="error" isPlain className={style.error}>{message}</Alert>
