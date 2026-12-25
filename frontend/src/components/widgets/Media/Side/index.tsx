@@ -1,6 +1,7 @@
 import { MediaOut } from 'api/schema/media/common'
 import Link from 'components/parts/Link'
 import CardMediaContentBase from 'components/widgets/Card/Media/Content/Base'
+import CardMediaLabels from 'components/widgets/Card/Media/Labels'
 import CardRow from 'components/widgets/Card/Row'
 import CardThumbnail from 'components/widgets/Card/Thumbnail'
 import style from './Side.module.scss'
@@ -27,10 +28,17 @@ export default function MediaSide(props: Props): React.JSX.Element {
     )
   }
 
+  const image = (
+    <div className={style.thumbnail_box}>
+      <CardThumbnail image={src} />
+      <CardMediaLabels isLimited={media.isLimited} />
+    </div>
+  )
+
   return (
     <section>
       <Link href={href} className={style.link}>
-        <CardRow thumbnail={<CardThumbnail image={src} />}>
+        <CardRow thumbnail={image}>
           <CardMediaContentBase media={media} isSide />
         </CardRow>
       </Link>
