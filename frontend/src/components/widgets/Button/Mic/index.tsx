@@ -1,7 +1,7 @@
 import cx from 'utils/functions/cx'
 import { useRecording } from 'components/hooks/useRecording'
 import IconMic from 'components/parts/Icon/Mic'
-import style from './MicButton.module.scss'
+import style from './Mic.module.scss'
 
 interface Props {
   disabled?: boolean
