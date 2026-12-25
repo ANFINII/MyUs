@@ -18,6 +18,7 @@ class Plan:
     is_high_price: bool
     is_membership: bool
     is_analytics: bool
+    is_live: bool
     max_playlist: int | None
 
 
@@ -34,6 +35,7 @@ PLANS = [
         is_high_price=False,
         is_membership=False,
         is_analytics=False,
+        is_live=False,
         max_playlist=3,
     ),
     Plan(
@@ -48,6 +50,7 @@ PLANS = [
         is_high_price=False,
         is_membership=False,
         is_analytics=False,
+        is_live=False,
         max_playlist=None,
     ),
     Plan(
@@ -62,6 +65,7 @@ PLANS = [
         is_high_price=False,
         is_membership=False,
         is_analytics=False,
+        is_live=False,
         max_playlist=None,
     ),
     Plan(
@@ -76,6 +80,7 @@ PLANS = [
         is_high_price=True,
         is_membership=True,
         is_analytics=True,
+        is_live=True,
         max_playlist=None,
     ),
     Plan(
@@ -90,6 +95,7 @@ PLANS = [
         is_high_price=True,
         is_membership=True,
         is_analytics=True,
+        is_live=True,
         max_playlist=None,
     ),
 ]
