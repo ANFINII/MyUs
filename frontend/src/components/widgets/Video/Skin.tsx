@@ -36,7 +36,7 @@ import { useVideoPip } from 'components/hooks/useVideoPip'
 import { useWatch } from 'components/hooks/useWatch'
 import IconFullscreen from 'components/parts/Icon/Fullscreen'
 import IconPlay from 'components/parts/Icon/Play'
-import IconSkipTrackFill from 'components/parts/Icon/SkipTrackFill'
+import IconSkipTrack from 'components/parts/Icon/SkipTrack'
 import IconTheater from 'components/parts/Icon/Theater'
 import VideoButtonTooltip from './ButtonTooltip'
 import VideoSettingsMenu from './SettingsMenu'
@@ -237,12 +237,12 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                 <>
                   <VideoButtonTooltip label={prevLabel}>
                     <button type="button" className={style.button} aria-label={prevLabel} disabled={!prev} onClick={prev && handleSelect(prev)}>
-                      <IconSkipTrackFill size="24" type="prev" className={style.track_icon} />
+                      <IconSkipTrack size="24" type="prev" isFill className={style.track_icon} />
                     </button>
                   </VideoButtonTooltip>
                   <VideoButtonTooltip label={nextLabel}>
                     <button type="button" className={style.button} aria-label={nextLabel} disabled={!next} onClick={next && handleSelect(next)}>
-                      <IconSkipTrackFill size="24" type="next" className={style.track_icon} />
+                      <IconSkipTrack size="24" type="next" isFill className={style.track_icon} />
                     </button>
                   </VideoButtonTooltip>
                 </>
