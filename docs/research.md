@@ -590,3 +590,32 @@
 - [YouTube の3分のショート](https://support.google.com/youtube/answer/15424877)
 - [YouTube のショートの作り方](https://support.google.com/youtube/answer/10059070)
 - [TikTok の解説サイト](https://riverside.com/blog/tiktok-video-size)
+
+## 配信サービスの条件と配信の料金
+
+調べた日：2026-12-25。確かめ方：公式のページ。TikTok と Instagram の条件は解説サイト。公式のページで読めなかったことは「未確認」と書く。
+
+| サービス | 配信できる人 | 長さと録画 |
+|---|---|---|
+| YouTube ライブ | 16歳以上で確認済みのチャンネル。スマホは登録者50人以上。1,000人未満は視聴者が制限されることがある | スマホの配信は録画が残り、1,000人未満は初め非公開 |
+| ツイキャス | 収益を受けるには18歳以上と本人確認 | 基本の時間を視聴者のコインで延ばす。録画は1週間以内に公開しないと消されることがある |
+| ニコニコ生放送 | 未確認 | 30分ずつ延ばし、会員の種類とレベルで最長24時間。放送後にタイムシフトで見られる |
+| TikTok LIVE・Instagram ライブ | フォロワー1,000人以上 | 未確認 |
+| Twitch・17LIVE・Pococha・SHOWROOM・ミラティブ | 未確認 | 未確認 |
+
+| 配信の仕組み | 料金 |
+|---|---|
+| Amazon IVS 低遅延 | 受信は1時間 Basic $0.20。日本の見る人1人1時間 SD $0.046・HD $0.092。Basic は画質を作り分けない |
+| Cloudflare Stream | 配信は1,000分 $1 で、画質で変わらない。受信と変換は無料。録画の保存は1,000分ごとに月 $5 |
+| CloudFront で自分で配る | 日本は1GB $0.114 から。月1TB まで無料。変換の費用は別 |
+
+出典：
+
+- [YouTube のライブ配信を始める条件](https://support.google.com/youtube/answer/2474026)
+- [YouTube のスマホからのライブ配信](https://support.google.com/youtube/answer/9228390)
+- [ツイキャスのヘルプ](https://twitcasting.tv/helpcenter.php)
+- [ニコニコ生放送の配信](https://site.live.nicovideo.jp/broadcast.html)
+- [TikTok と Instagram の解説サイト](https://www.socialcal.app/blog/how-to-go-live-on-instagram-tiktok)
+- [Amazon IVS の料金](https://aws.amazon.com/ivs/pricing/)
+- [Cloudflare Stream の料金](https://developers.cloudflare.com/stream/pricing/)
+- [CloudFront の料金](https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/)
