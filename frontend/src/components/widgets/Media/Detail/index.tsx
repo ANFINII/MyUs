@@ -16,11 +16,12 @@ export default function MediaDetail(props: Props): React.JSX.Element {
   const { isPublished, isTheater = false, media, children } = props
 
   const { t } = useTranslation()
-  const { isAside } = useMediaAside()
+  const { isWide, isAside } = useMediaAside()
 
   const isLocked = !!media && isMemberLocked(media)
-  const isGrid = isAside && isPublished && !isTheater && !!media
-  const content = media ? <MemberGate media={media} className={cx(isGrid && style.aside)}>{children}</MemberGate> : children
+  const isFit = isWide && isPublished && !isTheater && !!media
+  const layout = cx(isFit && style.wide, isFit && isAside && style.aside)
+  const content = media ? <MemberGate media={media} className={layout}>{children}</MemberGate> : children
 
-  return <article className={cx(isGrid && !isLocked && style.aside)}>{isPublished ? content : <h2 className={style.unpublished}>{t('mediaDetail.unpublished')}</h2>}</article>
+  return <article className={isLocked ? undefined : layout}>{isPublished ? content : <h2 className={style.unpublished}>{t('mediaDetail.unpublished')}</h2>}</article>
 }

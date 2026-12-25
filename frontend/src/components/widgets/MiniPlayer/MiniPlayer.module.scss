@@ -12,6 +12,7 @@
   background: rgb(20, 20, 20);
   transition: left 0.2s;
   z-index: 60;
+  view-transition-name: mini-player;
 
   .thumbnail {
     flex-shrink: 0;

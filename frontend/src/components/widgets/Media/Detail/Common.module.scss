@@ -30,6 +30,10 @@
   }
 }
 
+.wide {
+  --media-width: calc(100vw - var(--sidebar-width) - 460px);
+}
+
 .aside {
   display: grid;
   column-gap: 20px;
@@ -52,6 +56,16 @@
     grid-row: 1 / -1;
     width: auto;
     margin-left: 0;
+  }
+}
+
+:global(:root:active-view-transition) {
+  .media_detail_left {
+    view-transition-name: media-left;
+  }
+
+  .media_detail_right {
+    view-transition-name: media-right;
   }
 }
 

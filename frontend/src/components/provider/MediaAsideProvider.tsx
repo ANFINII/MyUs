@@ -1,4 +1,5 @@
 import { useState, createContext, useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
 import { getIsMediaAside, saveIsMediaAside } from 'utils/functions/common'
 
 const WIDE_QUERY = '(min-width: 1100px)'
@@ -29,7 +30,9 @@ export function MediaAsideProvider(props: Props): React.JSX.Element {
 
   const handleAside = () => {
     saveIsMediaAside(!isOpen)
-    setIsOpen(!isOpen)
+    if (!document.startViewTransition) return setIsOpen(!isOpen)
+    const transition = document.startViewTransition(() => flushSync(() => setIsOpen(!isOpen)))
+    transition.ready.catch(() => {})
   }
 
   const value = { isWide, isAside: isWide && isOpen, handleAside }

@@ -18,3 +18,20 @@ pre, code, kbd, samp {
 svg {
   vertical-align: middle;
 }
+
+::view-transition-group(*) {
+  animation-duration: 0.3s;
+}
+
+::view-transition-old(media-left),
+::view-transition-new(media-left),
+::view-transition-old(media-right),
+::view-transition-new(media-right) {
+  width: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-duration: 0s;
+  }
+}
