@@ -13375,6 +13375,16 @@
         "title": "PlayerColor",
         "type": "string"
       },
+      "SoundMode": {
+        "enum": [
+          "Off",
+          "Mention",
+          "Notification",
+          "All"
+        ],
+        "title": "SoundMode",
+        "type": "string"
+      },
       "UserOut": {
         "properties": {
           "ulid": {
@@ -13408,6 +13418,9 @@
               }
             ]
           },
+          "sound_mode": {
+            "$ref": "#/components/schemas/SoundMode"
+          },
           "is_search_tag_shown": {
             "title": "Is Search Tag Shown",
             "type": "boolean"
@@ -13440,6 +13453,7 @@
           "audio_bar_color",
           "player_color",
           "ai_provider",
+          "sound_mode",
           "is_search_tag_shown",
           "is_active",
           "is_staff",
@@ -17594,6 +17608,9 @@
       },
       "UserNotificationOut": {
         "properties": {
+          "sound_mode": {
+            "$ref": "#/components/schemas/SoundMode"
+          },
           "is_video": {
             "title": "Is Video",
             "type": "boolean"
@@ -17644,6 +17661,7 @@
           }
         },
         "required": [
+          "sound_mode",
           "is_video",
           "is_audio",
           "is_blog",
@@ -17662,6 +17680,9 @@
       },
       "UserNotificationIn": {
         "properties": {
+          "sound_mode": {
+            "$ref": "#/components/schemas/SoundMode"
+          },
           "is_video": {
             "title": "Is Video",
             "type": "boolean"
@@ -17712,6 +17733,7 @@
           }
         },
         "required": [
+          "sound_mode",
           "is_video",
           "is_audio",
           "is_blog",

@@ -4,9 +4,9 @@ import { useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from 'lib/query/keys'
 import { getNotifications } from 'api/internal/user'
 import { NotificationItemOut, NotificationOut } from 'api/schema/user/notification'
-import { ChatSound, NotificationObjectType, NotificationType, WsCommand } from 'utils/constants/enum'
+import { SoundMode, NotificationObjectType, NotificationType, WsCommand } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
-import { getChatSound, playMessageSound } from 'utils/functions/media/chat'
+import { playSoundOnce } from 'utils/functions/media/chat'
 import { useNotification } from 'components/hooks/useNotification'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
@@ -34,10 +34,11 @@ export default function NoticeToast(): React.JSX.Element {
 
   useEffect(() => () => clearTimeout(timerRef.current), [])
 
+  const isMessage = (item: NotificationItemOut): boolean => item.objectType === NotificationObjectType.Message
+
   const isSoundPlay = (item: NotificationItemOut): boolean => {
-    const sound = getChatSound()
-    if (sound === ChatSound.Mention) return item.typeName === NotificationType.Mention || item.contentObject.text.includes(`@${user.nickname}`)
-    return sound === ChatSound.All
+    if (user.soundMode === SoundMode.Mention) return item.typeName === NotificationType.Mention || (isMessage(item) && item.contentObject.text.includes(`@${user.nickname}`))
+    return user.soundMode !== SoundMode.Off
   }
 
   const fetchNotifications = async (): Promise<NotificationOut | undefined> => {
@@ -57,8 +58,9 @@ export default function NoticeToast(): React.JSX.Element {
   const handleMessage = async (data: NotificationEvent) => {
     const notifications = await fetchNotifications()
     const item = notifications?.items.find((n) => n.ulid === data.message.ulid)
-    if (item?.objectType !== NotificationObjectType.Message) return
-    if (isSoundPlay(item)) playMessageSound(item.contentObject.ulid)
+    if (!item) return
+    if (isSoundPlay(item)) playSoundOnce(isMessage(item) ? item.contentObject.ulid : item.ulid)
+    if (!isMessage(item)) return
     if (router.pathname.startsWith(`/media/chat/${item.contentObject.mediaUlid}`)) return
     setNotification(item)
     setIsOpen(true)
@@ -79,7 +81,7 @@ export default function NoticeToast(): React.JSX.Element {
         <Avatar src={sender.avatar} title={sender.nickname} size="32" />
         <span className={style.text}>{t(key, { nickname: sender.nickname, text: contentObject.text })}</span>
       </button>
-      <ButtonClose title={t('action.close')} onClick={handleClose} />
+      <ButtonClose title={t('action.close')} className={style.close} onClick={handleClose} />
     </div>
   )
 }

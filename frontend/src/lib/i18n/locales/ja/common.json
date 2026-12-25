@@ -854,9 +854,6 @@
     }
   },
   "setting": {
-    "button": {
-      "reset": "リセット"
-    },
     "profile": {
       "title": "アカウント設定",
       "avatar": "アバター画像",
@@ -1322,8 +1319,9 @@
     "chatList": "チャットの一覧",
     "sound": "通知音",
     "soundOff": "鳴らさない",
-    "soundAll": "すべてのメッセージ",
     "soundMention": "メンションのときだけ",
+    "soundNotification": "オンにしている通知",
+    "soundAll": "すべてのメッセージと通知",
     "replyCount": "返信 {{count}} 件",
     "thread": "スレッド",
     "threadReply": "スレッドで返信",

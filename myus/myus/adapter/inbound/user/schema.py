@@ -2,6 +2,7 @@ from typing import Annotated
 from pydantic import BaseModel, Field
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.media import MediaType
+from myus.utils.enum.notification import SoundMode
 from myus.utils.enum.user import BarColor, AudioBarColor, PlayerColor
 from ..payment.schema import MoneyOut
 
@@ -14,6 +15,7 @@ class UserOut(BaseModel):
     audio_bar_color: AudioBarColor
     player_color: PlayerColor
     ai_provider: AiProvider | None
+    sound_mode: SoundMode
     is_search_tag_shown: bool
     is_active: bool
     is_staff: bool

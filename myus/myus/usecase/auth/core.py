@@ -9,6 +9,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result, ValidateError, ValidationError
 from myus.utils.constants.auth import LOGIN_FAILURE_LIMIT
 from myus.utils.enum.i18n import Locale
+from myus.utils.enum.notification import SoundMode
 from myus.utils.enum.user import PlanName, BarColor, AudioBarColor, PlayerColor
 from myus.utils.functions.auth import add_failure, clear_failures, get_failure_count
 from myus.utils.functions.common import create_frontend_url
@@ -271,6 +272,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             ais=[],
         ),
         notification=UserNotificationData(
+            sound_mode=SoundMode.OFF,
             is_video=False,
             is_audio=False,
             is_blog=False,

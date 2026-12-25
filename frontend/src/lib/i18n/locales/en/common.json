@@ -864,9 +864,6 @@
     }
   },
   "setting": {
-    "button": {
-      "reset": "Reset"
-    },
     "profile": {
       "title": "Account settings",
       "avatar": "Avatar",
@@ -1336,8 +1333,9 @@
     "chatList": "Chat list",
     "sound": "Notification sound",
     "soundOff": "Off",
-    "soundAll": "All messages",
     "soundMention": "Only mentions",
+    "soundNotification": "Notifications turned on",
+    "soundAll": "All messages and notifications",
     "replyCount_one": "{{count}} reply",
     "replyCount_other": "{{count}} replies",
     "thread": "Thread",

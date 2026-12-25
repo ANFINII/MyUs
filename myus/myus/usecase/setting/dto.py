@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.i18n import Country
+from myus.utils.enum.notification import SoundMode
 from myus.utils.enum.user import GenderType, BarColor, AudioBarColor, PlayerColor
 
 
@@ -42,6 +43,7 @@ class UserCustomDTO:
 
 @dataclass(frozen=True, slots=True)
 class UserNotificationDTO:
+    sound_mode: SoundMode
     is_video: bool
     is_audio: bool
     is_blog: bool

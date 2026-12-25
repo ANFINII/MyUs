@@ -471,8 +471,9 @@ export enum ReactionEmoji {
   Thinking = 'Thinking',
 }
 
-export enum ChatSound {
-  Off = 'off',
-  All = 'all',
-  Mention = 'mention',
+export enum SoundMode {
+  Off = 'Off',
+  Mention = 'Mention',
+  Notification = 'Notification',
+  All = 'All',
 }

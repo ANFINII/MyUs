@@ -1,12 +1,14 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChatDetailOut } from 'api/schema/media'
-import { ChatSound } from 'utils/constants/enum'
+import { SoundMode } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { daysUntil } from 'utils/functions/datetime'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useDatetime } from 'components/hooks/useDatetime'
+import { useUser } from 'components/hooks/useUser'
 import ActionList from 'components/parts/Action/List'
+import IconBell from 'components/parts/Icon/Bell'
 import IconClock from 'components/parts/Icon/Clock'
 import IconInfo from 'components/parts/Icon/Info'
 import IconResize from 'components/parts/Icon/Resize'
@@ -15,16 +17,16 @@ import style from './SectionHeader.module.scss'
 
 interface Props {
   detail: ChatDetailOut
-  sound: ChatSound
   onDrawer: () => void
   onContent: () => void
-  onSound: (sound: ChatSound) => void
+  onSound: (soundMode: SoundMode) => void
 }
 
 export default function SectionHeader(props: Props): React.JSX.Element {
-  const { detail, sound, onDrawer, onContent, onSound } = props
+  const { detail, onDrawer, onContent, onSound } = props
 
   const { t } = useTranslation()
+  const { user } = useUser()
   const { formatDatetime, formatNumericDate } = useDatetime()
   const soundRef = useRef<HTMLButtonElement>(null)
   const clockRef = useRef<HTMLButtonElement>(null)
@@ -34,6 +36,7 @@ export default function SectionHeader(props: Props): React.JSX.Element {
   useClickOutside({ actionRef: periodRef, triggerRef: clockRef, isActive: isPeriod, onClick: () => setIsPeriod(false) })
 
   const { endsOn, expiresAt } = detail
+  const { soundMode } = user
   const days = endsOn ? daysUntil(endsOn) : -1
   const isUrgent = days <= 3
 
@@ -41,9 +44,10 @@ export default function SectionHeader(props: Props): React.JSX.Element {
   const handlePeriod = () => setIsPeriod(!isPeriod)
 
   const soundItems = [
-    { icon: <IconSound size="16" type="off" />, label: t('message.soundOff'), isActive: sound === ChatSound.Off, onClick: () => onSound(ChatSound.Off) },
-    { icon: <IconSound size="16" />, label: t('message.soundAll'), isActive: sound === ChatSound.All, onClick: () => onSound(ChatSound.All) },
-    { icon: <span>@</span>, label: t('message.soundMention'), isActive: sound === ChatSound.Mention, onClick: () => onSound(ChatSound.Mention) },
+    { icon: <IconSound size="16" type="off" />, label: t('message.soundOff'), isActive: soundMode === SoundMode.Off, onClick: () => onSound(SoundMode.Off) },
+    { icon: <span>@</span>, label: t('message.soundMention'), isActive: soundMode === SoundMode.Mention, onClick: () => onSound(SoundMode.Mention) },
+    { icon: <IconBell size="16" />, label: t('message.soundNotification'), isActive: soundMode === SoundMode.Notification, onClick: () => onSound(SoundMode.Notification) },
+    { icon: <IconSound size="16" />, label: t('message.soundAll'), isActive: soundMode === SoundMode.All, onClick: () => onSound(SoundMode.All) },
   ]
 
   return (
@@ -52,14 +56,16 @@ export default function SectionHeader(props: Props): React.JSX.Element {
         <IconResize size="16" />
       </button>
       <h1 title={detail.title}>{detail.title}</h1>
-      <div className={style.sound}>
-        <button ref={soundRef} type="button" className={style.button} title={t('message.sound')} onClick={handleMenu}>
-          <IconSound size="20" type={sound === ChatSound.Off ? 'off' : 'on'} />
-        </button>
-        <div className={style.sound_list}>
-          <ActionList open={isMenu} onClose={handleMenu} size="l" triggerRef={soundRef} items={soundItems} />
+      {user.isActive && (
+        <div className={style.sound}>
+          <button ref={soundRef} type="button" className={style.button} title={t('message.sound')} onClick={handleMenu}>
+            <IconSound size="20" type={soundMode === SoundMode.Off ? 'off' : 'on'} />
+          </button>
+          <div className={style.sound_list}>
+            <ActionList open={isMenu} onClose={handleMenu} size="l" triggerRef={soundRef} items={soundItems} />
+          </div>
         </div>
-      </div>
+      )}
       {endsOn && days >= 0 && (
         <div className={style.period}>
           <button ref={clockRef} type="button" className={cx(style.button, isUrgent && style.urgent)} title={t('message.endsOn', { date: formatNumericDate(endsOn) })} onClick={handlePeriod}>
