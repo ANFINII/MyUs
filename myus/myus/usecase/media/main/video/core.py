@@ -91,6 +91,7 @@ def create_video(user_id: int, input: VideoCreateDTO, thumbnail: UploadedFile) -
         channel=channel,
         category=category_data,
         hashtags=[],
+        live=None,
     )
 
     repo = injector.get(VideoInterface)

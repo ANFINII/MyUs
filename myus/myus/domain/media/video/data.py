@@ -1,9 +1,16 @@
 from dataclasses import dataclass
 from datetime import datetime
-from myus.utils.enum.media import EncodeStatus, VideoType
+from myus.utils.enum.media import EncodeStatus, LiveStatus, VideoType
 from ...category.data import CategoryData
 from ...channel.data import ChannelData
 from ...hashtag.data import HashtagData
+
+
+@dataclass(frozen=True, slots=True)
+class VideoLiveStateData:
+    status: LiveStatus
+    viewer_count: int
+    starts_at: datetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,3 +34,4 @@ class VideoData:
     channel: ChannelData
     category: CategoryData
     hashtags: list[HashtagData]
+    live: VideoLiveStateData | None

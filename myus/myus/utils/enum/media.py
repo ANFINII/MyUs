@@ -22,6 +22,12 @@ class VideoType(str, Enum):
     SHORT = "Short"
 
 
+class LiveStatus(str, Enum):
+    SCHEDULED = "Scheduled"
+    LIVE = "Live"
+    ENDED = "Ended"
+
+
 class CommentTypeNo(int, Enum):
     VIDEO = 1
     AUDIO = 2
