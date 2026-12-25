@@ -1,8 +1,10 @@
 .media_detail_video {
+  border-radius: 8px;
   background: rgb(20, 20, 20);
+  overflow: hidden;
 
   .contents {
-    width: 72%;
+    width: min(100%, calc(60dvh * 16 / 9));
     margin: 0 auto;
     cursor: pointer;
     aspect-ratio: 16 / 9;
@@ -21,9 +23,11 @@
 
   &.theater {
     margin: -20px -20px 0 -20px;
+    border-radius: 0;
+    overflow: visible;
 
     .contents {
-      width: min(100%, calc((100dvh - 114px - var(--search-tag-height)) * 16 / 9));
+      width: min(100%, calc(76dvh * 16 / 9));
     }
   }
 }
@@ -31,6 +35,8 @@
 @media screen and (max-width: 760px) {
   .media_detail_video {
     margin: -12px -12px 0 -12px;
+    border-radius: 0;
+    overflow: visible;
 
     .contents {
       width: 100%;

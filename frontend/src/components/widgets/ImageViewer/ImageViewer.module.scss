@@ -1,6 +1,17 @@
 .viewer {
   user-select: none;
 
+  &:not(.full) {
+    .display {
+      border-radius: 8px 8px 0 0;
+      overflow: hidden;
+    }
+
+    .page img {
+      max-height: 60dvh;
+    }
+  }
+
   &.full {
     display: flex;
     flex-direction: column;
@@ -170,7 +181,6 @@
       img {
         display: block;
         max-width: 100%;
-        max-height: calc(100dvh - 240px);
         cursor: default;
       }
     }
@@ -218,7 +228,7 @@
     padding: 12px;
     border: 1px solid rgb(230, 230, 230);
     border-top: none;
-    border-radius: 0 0 6px 6px;
+    border-radius: 0 0 8px 8px;
 
     .counter {
       display: flex;
@@ -299,9 +309,18 @@
 @media screen and (max-width: 760px) {
   .viewer {
     &:not(.full) {
+      .display {
+        border-radius: 0;
+        overflow: visible;
+      }
+
+      .page img {
+        max-height: calc(100dvh - 240px);
+      }
+
       .confirm {
         bottom: -57px;
-        border-radius: 0 0 6px 6px;
+        border-radius: 0 0 8px 8px;
       }
     }
   }
