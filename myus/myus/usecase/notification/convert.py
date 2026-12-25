@@ -1,4 +1,5 @@
 from functools import partial
+from myus.domain.follow.interface import FilterOption as FollowFilterOption, FollowInterface, PageOption as FollowPageOption, SortOption as FollowSortOption
 from myus.domain.notification.data import NotificationData
 from myus.domain.notification.interface import FilterOption, NotificationInterface, PageOption, SortOption
 from myus.domain.user.data import UserNotificationData
@@ -71,6 +72,28 @@ def get_user_enabled_types_data(user_id: int) -> Result[tuple[NotificationTypeNo
 
 
 @Result.shield_exception()
+def get_follower_ids_data(followee_id: int, type_no: NotificationTypeNo) -> Result[list[int], FatalError]:
+    repo = injector.get(FollowInterface)
+    ids_ret = repo.get_ids(FollowFilterOption(followee_id=followee_id, is_active=True), FollowSortOption(), FollowPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    follows_ret = repo.bulk_get(ids)
+    if follows_ret.is_err:
+        return Result.err(follows_ret.err_value)
+
+    follows = follows_ret.ok_value
+    user_repo = injector.get(UserInterface)
+    users_ret = user_repo.bulk_get([f.follower_id for f in follows])
+    if users_ret.is_err:
+        return Result.err(users_ret.err_value)
+
+    users = users_ret.ok_value
+    return Result.ok([u.user.id for u in users if type_no in get_enabled_types(u.notification)])
+
+
+@Result.shield_exception()
 def create_notification_data(sender_id: int, receiver_id: int, type_no: NotificationTypeNo, object_id: int, object_type: NotificationObjectType) -> Result[None, FatalError]:
     if receiver_id != 0:
         if receiver_id == sender_id and type_no != NotificationTypeNo.VIEWS:
@@ -99,8 +122,12 @@ def create_notification_data(sender_id: int, receiver_id: int, type_no: Notifica
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
+    receiver_ids = [receiver_id]
     if receiver_id == 0:
-        return Result.ok(None)
+        receiver_ids_ret = get_follower_ids_data(sender_id, type_no)
+        if receiver_ids_ret.is_err:
+            return Result.err(receiver_ids_ret.err_value)
+        receiver_ids = receiver_ids_ret.ok_value
 
     new_ids = save_ret.ok_value
     objs_ret = repo.bulk_get(new_ids)
@@ -109,7 +136,8 @@ def create_notification_data(sender_id: int, receiver_id: int, type_no: Notifica
 
     objs = objs_ret.ok_value
     for o in objs:
-        after_commit(partial(broadcast_create_notification, receiver_id, o.ulid))
+        for id in receiver_ids:
+            after_commit(partial(broadcast_create_notification, id, o.ulid))
 
     return Result.ok(None)
 
