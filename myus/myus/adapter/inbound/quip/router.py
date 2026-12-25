@@ -325,4 +325,3 @@ class QuipAPI:
 
         repost = repost_ret.ok_value
         return 200, QuipRepostOut(repost_count=repost.repost_count, is_repost=repost.is_repost)
-

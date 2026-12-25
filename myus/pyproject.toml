@@ -100,9 +100,13 @@ django_settings_module = "config.settings.base"
 line-length = 200
 
 [tool.ruff.lint]
+preview = true                                                   # E303・W391 は preview のルール
+explicit-preview-rules = true
 select = [
     "I",       # isort
     "F401",    # 使っていない import
+    "E303",    # 空行の空けすぎ
+    "W391",    # ファイルの末尾の空行
     "ANN001",  # 引数の型ヒント
     "ANN002",  # *args の型ヒント
     "ANN003",  # **kwargs の型ヒント

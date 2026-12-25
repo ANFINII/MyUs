@@ -335,4 +335,3 @@ class AnalyticsAPI:
 
         ai = ret.ok_value
         return 200, AnalyticsAiOut(provider=ai.provider, model=ai.model, text=ai.text)
-

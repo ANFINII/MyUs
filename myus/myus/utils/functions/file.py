@@ -275,4 +275,3 @@ def delete_video_files(path: str) -> None:
         log.error("list failed", exc=e, path=path)
         return
     delete_stored_files([posixpath.join(directory, n) for n in names if n.startswith(stem)], storage)
-
