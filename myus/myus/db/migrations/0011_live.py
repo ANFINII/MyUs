@@ -34,7 +34,7 @@ class Migration(migrations.Migration):
                 ('channel', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='lives', to='myus.channel')),
             ],
             options={
-                'verbose_name_plural': '03 Live',
+                'verbose_name_plural': '15 Live',
                 'db_table': 'live',
             },
         ),
@@ -50,7 +50,7 @@ class Migration(migrations.Migration):
                 ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='live_usages', to=settings.AUTH_USER_MODEL)),
             ],
             options={
-                'verbose_name_plural': '03 LiveUsage',
+                'verbose_name_plural': '15 LiveUsage',
                 'db_table': 'live_usage',
             },
         ),
