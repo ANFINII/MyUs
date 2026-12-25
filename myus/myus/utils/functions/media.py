@@ -8,7 +8,6 @@ from collections.abc import Callable
 from dataclasses import replace
 from io import BytesIO
 from typing import assert_never
-from botocore.exceptions import BotoCoreError, ClientError
 from PIL import Image, UnidentifiedImageError
 from ninja import UploadedFile
 from django.core.files.base import ContentFile, File
@@ -278,22 +277,6 @@ def strip_image_upload(file: UploadedFile | ContentFile) -> tuple[ContentFile, P
     file.seek(0)
     content = ContentFile(remove_image_metadata(file.read(), image_format, orientation))
     return content, PictureUploadData(image="", width=width, height=height, format=image_format)
-
-
-def strip_comic_page(path: str) -> bool:
-    try:
-        with comic_storage().open(path) as file:
-            raw = file.read()
-        content, _ = strip_image_upload(ContentFile(raw))
-        stripped = content.read()
-        if stripped == raw:
-            return False
-        with comic_storage().open(path, "wb") as file:
-            file.write(stripped)
-    except (BotoCoreError, ClientError, Image.DecompressionBombError, OSError, SyntaxError, ValueError) as e:
-        log.error("comic page failed", exc=e, path=path)
-        return False
-    return True
 
 
 def resize_image_upload(content: ContentFile, data: PictureUploadData, width: int, height: int, is_cover: bool = False) -> tuple[ContentFile, PictureUploadData]:
