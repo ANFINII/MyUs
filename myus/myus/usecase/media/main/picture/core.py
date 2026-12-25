@@ -17,7 +17,7 @@ from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import create_download_url, picture_storage, public_storage, delete_thumbnails, create_thumbnail_url
 from myus.utils.functions.map import comment_type_no_map
-from myus.utils.functions.media import save_picture_thumbnail, save_picture_upload, validate_uploads
+from myus.utils.functions.media import save_picture_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from .convert import create_picture_data, convert_picture_upload, save_picture_data, delete_picture_data
 from .dto import PictureCreateDTO, PictureDetailDTO, PictureUpdateDTO
@@ -72,7 +72,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, thumbnail: UploadedFil
         price = price_ret.ok_value
 
     picture_images = [convert_picture_upload(save_picture_upload(i, channel.ulid)) for i in images]
-    image_path = save_picture_thumbnail(thumbnail, channel.ulid)
+    image_path = save_upload(thumbnail, ImageUpload.PICTURE, channel.ulid)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -401,7 +401,7 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, thumbnail: 
     for path in input.images:
         images.append(current_images[path] if path != "" else uploaded_images.pop(0))
 
-    image_path = save_picture_thumbnail(thumbnail, obj.channel.ulid) if thumbnail is not None else obj.thumbnail
+    image_path = save_upload(thumbnail, ImageUpload.PICTURE, obj.channel.ulid) if thumbnail is not None else obj.thumbnail
     update_data = replace(obj, title=input.title, content=input.content, thumbnail=image_path, is_commercial=input.is_commercial, images=images, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:

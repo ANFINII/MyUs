@@ -8,6 +8,7 @@ from collections.abc import Callable
 from dataclasses import replace
 from io import BytesIO
 from typing import assert_never
+from botocore.exceptions import BotoCoreError, ClientError
 from PIL import Image, UnidentifiedImageError
 from ninja import UploadedFile
 from django.core.files.base import ContentFile, File
@@ -17,7 +18,7 @@ from .file import ad_image_path, ad_video_path, audios_path, avatar_path, comic_
 from .image import convert_image
 from ..common.logger import log
 from ..common.result import Result, ValidationError
-from ..constants.image import PICTURE_THUMBNAIL_MAX_SIDE, QUIP_IMAGE_MAX_SIDE, PICTURE_THUMBNAIL_QUALITY, SMALL_THUMBNAIL_WIDTH, SMALL_THUMBNAIL_HEIGHT, SMALL_THUMBNAIL_QUALITY, PAGE_THUMBNAIL_WIDTH, PAGE_THUMBNAIL_HEIGHT
+from ..constants.image import THUMBNAIL_MAX_SIDE, QUIP_IMAGE_MAX_SIDE, IMAGE_QUALITY, SMALL_THUMBNAIL_WIDTH, SMALL_THUMBNAIL_HEIGHT, SMALL_THUMBNAIL_QUALITY, PAGE_THUMBNAIL_WIDTH, PAGE_THUMBNAIL_HEIGHT
 from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PictureUploadData, UploadRuleData
 from ..enum.upload import ImageUpload, MediaUpload
 
@@ -205,7 +206,7 @@ def save_upload(file: UploadedFile | ContentFile, upload_type: UploadType, ulid:
         case ImageUpload():
             path = image_upload_path(upload_type, ulid, extension)
             if thumbnail_path(path) != path:
-                return save_thumbnail(file, path)
+                return save_thumbnail(resize_thumbnail(file), path)
         case MediaUpload.VIDEO:
             path = video_path(upload_type, ulid, extension)
         case MediaUpload.ADVERTISE:
@@ -258,7 +259,7 @@ def resize_image_upload(content: ContentFile, data: PictureUploadData, max_side:
         is_animated = data.format != "JPEG" and getattr(image, "is_animated", False)
         if max(data.width, data.height) <= max_side or is_animated:
             return ContentFile(raw), data
-    content, width, height = convert_image(BytesIO(raw), max_side, max_side, False, data.format, PICTURE_THUMBNAIL_QUALITY)
+    content, width, height = convert_image(BytesIO(raw), max_side, max_side, False, data.format, IMAGE_QUALITY)
     return content, replace(data, width=width, height=height)
 
 
@@ -277,11 +278,27 @@ def save_quip_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
     return replace(data, image=path)
 
 
-def save_picture_thumbnail(file: UploadedFile, ulid: str) -> str:
-    extension = file_extension(file.name or "upload")
+def resize_thumbnail(file: UploadedFile | ContentFile) -> ContentFile:
     stripped, stripped_data = strip_image_upload(file)
-    content, _ = resize_image_upload(stripped, stripped_data, PICTURE_THUMBNAIL_MAX_SIDE)
-    return save_thumbnail(content, image_path(ImageUpload.PICTURE, ulid, extension))
+    content, _ = resize_image_upload(stripped, stripped_data, THUMBNAIL_MAX_SIDE)
+    return content
+
+
+def shrink_thumbnail(path: str) -> bool:
+    if thumbnail_path(path) == path:
+        return False
+    try:
+        with default_storage.open(path) as file:
+            raw = file.read()
+        content = resize_thumbnail(ContentFile(raw)).read()
+        if content == raw:
+            return False
+        with default_storage.open(path, "wb") as file:
+            file.write(content)
+    except (BotoCoreError, ClientError, Image.DecompressionBombError, OSError, SyntaxError, ValueError) as e:
+        log.error("thumbnail failed", exc=e, path=path)
+        return False
+    return True
 
 
 def remove_image_metadata(data: bytes, image_format: str, orientation: int) -> bytes:
