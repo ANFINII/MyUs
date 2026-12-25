@@ -1,21 +1,28 @@
 .content {
+  position: absolute;
+  top: 40px;
+  bottom: var(--chat-bottom, 0);
+  left: 72px;
   display: none;
+  flex-direction: column;
+  width: calc(100% - 92px);
+  border: 1px solid rgb(230, 235, 245);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 -2px 10px rgba(20, 30, 60, 0.1);
+  background: rgb(255, 255, 255);
+  overflow: hidden;
+  transform: translateY(100%);
+  transition: transform 0.3s, display 0.3s allow-discrete;
+  z-index: 60;
 
   &.active {
-    position: absolute;
-    top: 56px;
-    bottom: calc(var(--chat-footer-height, 0px) + var(--chat-bottom, 0px));
-    left: 72px;
     display: flex;
-    flex-direction: column;
-    width: calc(100% - 92px);
-    border: 1px solid rgb(230, 235, 245);
-    border-bottom: none;
-    border-radius: 8px 8px 0 0;
-    box-shadow: 0 -2px 10px rgba(20, 30, 60, 0.1);
-    background: rgb(255, 255, 255);
-    overflow: hidden;
-    z-index: 60;
+    transform: none;
+
+    @starting-style {
+      transform: translateY(100%);
+    }
   }
 
   .header {
@@ -67,12 +74,12 @@
 
 @media screen and (max-width: 760px) {
   .content {
-    &.active {
-      left: 0;
-      width: 100%;
-      border-width: 1px 0 0 0;
-      transition: bottom 0.2s;
-    }
+    top: 0;
+    left: 0;
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    transition: transform 0.3s, display 0.3s allow-discrete, bottom 0.2s;
 
     .header {
       height: 40px;
@@ -101,7 +108,7 @@
     }
   }
 
-  :global([data-hide-sidebar]) .content.active {
-    bottom: var(--chat-footer-height, 0);
+  :global([data-hide-sidebar]) .content {
+    bottom: 0;
   }
 }
