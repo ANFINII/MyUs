@@ -3,12 +3,12 @@
 
   &.active {
     position: absolute;
-    bottom: anchor(--chat-footer top, 0);
+    top: 56px;
+    bottom: anchor(--chat-footer top, var(--chat-bottom, 0));
     left: 72px;
     display: flex;
     flex-direction: column;
     width: calc(100% - 92px);
-    max-height: 70%;
     border: 1px solid rgb(230, 235, 245);
     border-bottom: none;
     border-radius: 8px 8px 0 0;
