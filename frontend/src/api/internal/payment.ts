@@ -5,10 +5,6 @@ import { PaymentAdvertiseCheckoutIn, PaymentAdvertiseShareChannelIn, PaymentAdve
 import { apiPaymentAdCheckout, apiPaymentAdPrice, apiPaymentAdShareChannel, apiPaymentAdShares, apiPaymentAdShareWorks, apiPaymentMembership, apiPaymentMembershipCancel, apiPaymentMembershipCheckout, apiPaymentMembershipJoin, apiPaymentMethod, apiPaymentPlans, apiPaymentProductCheckout, apiPaymentPurchase, apiPaymentSeller, apiPaymentSellerOnboard, apiPaymentSellerPurchase, apiPaymentSellerSales, apiPaymentSubscription, apiPaymentSubscriptionCancel, apiPaymentSubscriptionCheckout } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
-export const getPaymentSubscription = async (): Promise<ApiOut<PaymentSubscriptionOut>> => {
-  return await apiOut(apiClient('json').get(apiPaymentSubscription))
-}
-
 export const getPaymentPlans = async (): Promise<ApiOut<PaymentPlanOut[]>> => {
   return await apiOut(apiClient('json').get(apiPaymentPlans))
 }
@@ -17,12 +13,12 @@ export const postPaymentSubscriptionCheckout = async (request: PaymentSubscripti
   return await apiOut(apiClient('json').post(apiPaymentSubscriptionCheckout, camelSnake(request)))
 }
 
-export const putPaymentSubscription = async (request: PaymentSubscriptionIn): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').put(apiPaymentSubscription, camelSnake(request)))
+export const getPaymentSubscription = async (): Promise<ApiOut<PaymentSubscriptionOut>> => {
+  return await apiOut(apiClient('json').get(apiPaymentSubscription))
 }
 
-export const postPaymentMethod = async (request: PaymentMethodIn): Promise<ApiOut<PaymentMethodOut>> => {
-  return await apiOut(apiClient('json').post(apiPaymentMethod, camelSnake(request)))
+export const putPaymentSubscription = async (request: PaymentSubscriptionIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').put(apiPaymentSubscription, camelSnake(request)))
 }
 
 export const postPaymentSubscriptionCancel = async (): Promise<ApiOut<PaymentCancelOut>> => {
@@ -31,6 +27,10 @@ export const postPaymentSubscriptionCancel = async (): Promise<ApiOut<PaymentCan
 
 export const deletePaymentSubscriptionCancel = async (): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').delete(apiPaymentSubscriptionCancel))
+}
+
+export const postPaymentMethod = async (request: PaymentMethodIn): Promise<ApiOut<PaymentMethodOut>> => {
+  return await apiOut(apiClient('json').post(apiPaymentMethod, camelSnake(request)))
 }
 
 export const postPaymentProductCheckout = async (request: PaymentProductCheckoutIn): Promise<ApiOut<PaymentCheckoutOut>> => {
@@ -45,20 +45,20 @@ export const getPaymentMembershipJoins = async (): Promise<ApiOut<PaymentMembers
   return await apiOut(apiClient('json').get(apiPaymentMembershipJoin))
 }
 
-export const postPaymentMembership = async (request: PaymentMembershipIn): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').post(apiPaymentMembership, camelSnake(request)))
-}
-
-export const deletePaymentMembership = async (request: PaymentMembershipChannelIn): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').delete(apiPaymentMembership, { data: camelSnake(request) }))
-}
-
 export const postPaymentMembershipCheckout = async (request: PaymentMembershipCheckoutIn): Promise<ApiOut<PaymentCheckoutOut>> => {
   return await apiOut(apiClient('json').post(apiPaymentMembershipCheckout, camelSnake(request)))
 }
 
+export const postPaymentMembership = async (request: PaymentMembershipIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').post(apiPaymentMembership, camelSnake(request)))
+}
+
 export const postPaymentMembershipCancel = async (request: PaymentMembershipChannelIn): Promise<ApiOut<PaymentCancelOut>> => {
   return await apiOut(apiClient('json').post(apiPaymentMembershipCancel, camelSnake(request)))
+}
+
+export const deletePaymentMembership = async (request: PaymentMembershipChannelIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').delete(apiPaymentMembership, { data: camelSnake(request) }))
 }
 
 export const getPaymentAdPrice = async (params: AdvertisePriceIn): Promise<ApiOut<AdvertisePriceOut>> => {
@@ -97,10 +97,10 @@ export const getPaymentSellerSales = async (year: number): Promise<ApiOut<Paymen
   return await apiOut(apiClient('json').get(apiPaymentSellerSales, { params: { year } }))
 }
 
-export const getPaymentPurchases = async (): Promise<ApiOut<PaymentPurchaseOut[]>> => {
-  return await apiOut(apiClient('json').get(apiPaymentPurchase))
-}
-
 export const getPaymentSellerPurchases = async (): Promise<ApiOut<PaymentSellerPurchaseOut[]>> => {
   return await apiOut(apiClient('json').get(apiPaymentSellerPurchase))
+}
+
+export const getPaymentPurchases = async (): Promise<ApiOut<PaymentPurchaseOut[]>> => {
+  return await apiOut(apiClient('json').get(apiPaymentPurchase))
 }
