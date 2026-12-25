@@ -56,7 +56,7 @@
 | --- | --- | --- | --- | --- |
 | SITE-01 | 高 | `https://myus.media` を開く | トップの画面が出る。証明書の警告が出ない | |
 | SITE-02 | 高 | `http://myus.media` を開く | HTTPS に移る | |
-| SITE-03 | 高 | `https://www.myus.media` を開く | 表示される。証明書の警告が出ない | |
+| SITE-03 | 高 | `https://www.myus.media` を開く | `myus.media` に移る。証明書の警告が出ない | |
 | SITE-04 | 高 | `https://api.myus.media/api/health` を開く | 200 が返る | |
 | SITE-05 | 中 | 応答ヘッダーを見る | `Strict-Transport-Security` が付いている | |
 | SITE-06 | 高 | ログインしないで、動画・オーディオ・ブログ・漫画・画像・チャットの一覧を開く | どの一覧も、作品が並ぶ | |
