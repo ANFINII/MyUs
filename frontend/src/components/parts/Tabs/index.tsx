@@ -11,7 +11,7 @@ interface Props<T extends string> {
   items: TabItem<T>[]
   selected?: T
   type?: 'line' | 'pill'
-  size?: 's' | 'm'
+  size?: 'xs' | 's' | 'm' | 'l'
   isDark?: boolean
   className?: string
   onSelect: (key: T) => void
@@ -23,7 +23,7 @@ export default function Tabs<T extends string>(props: Props<T>): React.JSX.Eleme
   const isIcon = items.some((item) => item.icon)
 
   return (
-    <div className={cx(style.tabs, isIcon && style.icon, type === 'pill' && style.pill, size === 's' && style.s, isDark && style.dark, className)}>
+    <div className={cx(style.tabs, isIcon && style.icon, type === 'pill' && style.pill, style[size], isDark && style.dark, className)}>
       {items.map((item) => (
         <a key={item.key} title={item.label} aria-label={item.label} className={cx(selected === item.key && style.active)} onClick={() => onSelect(item.key)}>
           {item.icon ?? item.label}

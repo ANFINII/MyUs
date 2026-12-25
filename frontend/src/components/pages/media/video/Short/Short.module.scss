@@ -1,5 +1,5 @@
 .feed {
-  height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 176px);
+  height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 126px);
   margin-top: 16px;
   overflow-y: auto;
   scroll-snap-type: y mandatory;
@@ -139,7 +139,7 @@
 
 @media screen and (max-width: 760px) {
   .feed {
-    height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 224px);
+    height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 174px);
   }
 
   .item {

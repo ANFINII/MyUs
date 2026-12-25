@@ -4,6 +4,7 @@ import { usePagination } from 'components/hooks/usePagination'
 import { useSearch } from 'components/hooks/useSearch'
 import Main from 'components/layout/Main'
 import Pagination from 'components/parts/Pagination'
+import HStack from 'components/parts/Stack/Horizontal'
 import CardList from 'components/widgets/Card/List'
 import SortSelect from 'components/widgets/SortSelect'
 
@@ -27,9 +28,15 @@ export default function MediaList<T extends { ulid: string }>(props: Props<T>): 
   const search = useSearch(total)
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
 
-  return (
-    <Main title={title} search={search} button={<SortSelect value={sort} sorts={MEDIA_SORTS} />}>
+  const button = (
+    <HStack justify="end" gap="4" wrap>
       {tabs}
+      <SortSelect value={sort} sorts={MEDIA_SORTS} />
+    </HStack>
+  )
+
+  return (
+    <Main title={title} search={search} button={button}>
       {children ?? <CardList items={items} Content={Content} />}
       <Pagination currentPage={currentPage} totalPages={totalPages} onChange={handlePage} />
     </Main>

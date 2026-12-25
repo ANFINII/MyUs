@@ -1,12 +1,25 @@
 .tabs {
+  --tabs-height: 36px;
   display: flex;
   justify-content: center;
+
+  &.xs {
+    --tabs-height: 24px;
+  }
+
+  &.s {
+    --tabs-height: 28px;
+  }
+
+  &.l {
+    --tabs-height: 44px;
+  }
 
   a {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 34px;
+    height: var(--tabs-height);
     padding: 0 24px;
     font-size: 14px;
     text-decoration: none;
@@ -30,13 +43,13 @@
 
   &.pill {
     gap: 4px;
-    padding: 4px;
+    padding: 2px;
     border: 1px solid rgb(230, 230, 230);
     border-radius: calc(infinity * 1px);
     background: rgb(255, 255, 255);
 
     a {
-      height: 32px;
+      height: calc(var(--tabs-height) - 6px);
       padding: 0 16px;
       font-size: 13px;
       border-bottom: none;
@@ -55,11 +68,9 @@
     }
   }
 
+  &.pill.xs,
   &.pill.s {
-    padding: 2px;
-
     a {
-      height: 22px;
       padding: 0 12px;
       font-size: 12px;
     }
@@ -83,16 +94,9 @@
     }
   }
 
-  &.pill.s.dark {
-    a {
-      height: 18px;
-    }
-  }
-
   &.icon {
     a {
-      height: auto;
-      padding: 8px 30px;
+      padding: 0 30px;
 
       &:hover {
         background: rgb(240, 240, 240);
@@ -122,7 +126,7 @@
 
     &.icon {
       a {
-        padding: 8px 0;
+        padding: 0;
       }
     }
   }
