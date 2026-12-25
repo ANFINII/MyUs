@@ -51,6 +51,7 @@ def convert_data(obj: Video, hashtags: list[HashtagData]) -> VideoData:
             en_name=obj.category.en_name,
         ),
         hashtags=hashtags,
+        live=None,
     )
 
 
