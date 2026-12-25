@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Option } from 'types/internal/common'
 import cx from 'utils/functions/cx'
 import ButtonExpand from 'components/parts/Button/Expand'
 import Divide from 'components/parts/Divide'
@@ -8,7 +9,7 @@ import style from './Description.module.scss'
 
 interface Props {
   content: string
-  metas?: { label: string; value: string }[]
+  metas?: Option[]
   isExpand: boolean
   title?: string
   className?: string
@@ -16,7 +17,7 @@ interface Props {
 }
 
 export default function MediaDescription(props: Props): React.JSX.Element {
-  const { content, metas = [], isExpand, title, className, onExpand } = props
+  const { content, metas, isExpand, title, className, onExpand } = props
 
   const { t } = useTranslation()
 
@@ -28,7 +29,7 @@ export default function MediaDescription(props: Props): React.JSX.Element {
       </div>
       <VStack gap="10" className={style.body}>
         <p className={style.content}>{content}</p>
-        {metas.length > 0 && (
+        {metas && (
           <>
             <Divide height="thin" marginV="mv_0" />
             <dl className={style.metas}>
