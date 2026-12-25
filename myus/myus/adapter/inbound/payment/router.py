@@ -541,7 +541,7 @@ class PaymentAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         shares = shares_ret.ok_value
-        return 200, [PaymentAdvertiseShareOut(month=s.month, amount=s.amount, transfer_amount=s.transfer_amount, transferred_at=s.transferred_at) for s in shares]
+        return 200, [PaymentAdvertiseShareOut(month=s.month, amount=s.amount, transfer_amount=s.transfer_amount, is_estimated=s.is_estimated, transferred_at=s.transferred_at) for s in shares]
 
     @staticmethod
     @router.get("/advertise/share/channel", response={200: PaymentAdvertiseShareChannelOut, 400: ErrorOut, 500: ErrorOut})

@@ -209,6 +209,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
   ]
 
   const shareStatus = (p: PaymentAdvertiseShareOut) => {
+    if (p.isEstimated) return <Badge label={t('manage.adShare.estimated')} color="blue" />
     if (p.transferredAt) return <Badge label={t('manage.adShare.transferred')} color="green" />
     return <Badge label={p.transferAmount > 0 ? t('manage.adShare.waiting') : t('manage.adShare.carriedOver')} color="gray" />
   }

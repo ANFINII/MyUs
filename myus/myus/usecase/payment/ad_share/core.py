@@ -10,7 +10,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result, ValidateError
 from myus.utils.enum.advertise import AdShareStatus
 from myus.utils.functions.transaction import atomic_result
-from .convert import get_channel_view_count_data, get_new_shares_data, get_share_channel_data, get_shares_data, get_waiting_shares_data, save_new_shares_data, share_status, transfer_share_data
+from .convert import get_channel_view_count_data, get_estimated_shares_data, get_new_shares_data, get_share_channel_data, get_shares_data, get_waiting_shares_data, save_new_shares_data, share_status, transfer_share_data
 from .dto import AdShareChannelDTO, AdShareDTO, AdShareMonthlyDTO, AdShareTransferDTO
 from ..seller.convert import get_payment_seller_data
 from ...channel.core import get_channel_data
@@ -30,7 +30,15 @@ def get_ad_shares(user_id: int) -> Result[list[AdShareDTO], FatalError]:
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    return Result.ok([AdShareDTO(month=o.month, amount=o.amount, transfer_amount=o.transfer_amount, transferred_at=o.transferred_at) for o in objs])
+    estimated_ret = get_estimated_shares_data(user_id, [o.month for o in objs])
+    if estimated_ret.is_err:
+        return Result.err(estimated_ret.err_value)
+
+    estimated_objs = estimated_ret.ok_value
+    return Result.ok([
+        AdShareDTO(month=o.month, amount=o.amount, transfer_amount=o.transfer_amount, is_estimated=o.id == 0, transferred_at=o.transferred_at)
+        for o in estimated_objs + objs
+    ])
 
 
 @Result.shield_exception()

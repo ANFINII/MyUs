@@ -9,6 +9,7 @@ class AdShareDTO:
     month: str
     amount: int
     transfer_amount: int
+    is_estimated: bool
     transferred_at: datetime | None
 
 
