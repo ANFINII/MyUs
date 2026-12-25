@@ -73,6 +73,10 @@
 - 空チェックは `len(items) == 0`。truthy 判定は使わない
 - リスト内包表記は単純な変換だけ。複雑なら for 文
 
+## 画像の変換
+
+- 画像を縮める・重ねる・形式を変えて書き出すのは `utils/functions/image.py` だけで行う。大きさ・縮め方・形式・画質は `convert_image` の引数で分ける
+
 ## enum の変換
 
 - 対応がずれうる変換は `utils/functions/map.py` に `match-case` の関数を書き、最後を `case _: assert_never(...)` にする: `price_create_checkout_error`・`locale_path`
