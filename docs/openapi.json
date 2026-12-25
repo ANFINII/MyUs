@@ -18135,6 +18135,9 @@
           "channel": {
             "$ref": "#/components/schemas/ChannelOut"
           },
+          "category": {
+            "$ref": "#/components/schemas/CategoryOut"
+          },
           "mediaUser": {
             "$ref": "#/components/schemas/MediaUserOut"
           },
@@ -18177,6 +18180,7 @@
           "created_at",
           "updated_at",
           "channel",
+          "category",
           "mediaUser",
           "hashtags",
           "thumbnail",
@@ -18484,6 +18488,9 @@
           "channel": {
             "$ref": "#/components/schemas/ChannelOut"
           },
+          "category": {
+            "$ref": "#/components/schemas/CategoryOut"
+          },
           "mediaUser": {
             "$ref": "#/components/schemas/MediaUserOut"
           },
@@ -18554,6 +18561,7 @@
           "created_at",
           "updated_at",
           "channel",
+          "category",
           "mediaUser",
           "hashtags",
           "lyric",
@@ -19104,6 +19112,9 @@
           "channel": {
             "$ref": "#/components/schemas/ChannelOut"
           },
+          "category": {
+            "$ref": "#/components/schemas/CategoryOut"
+          },
           "mediaUser": {
             "$ref": "#/components/schemas/MediaUserOut"
           },
@@ -19172,6 +19183,7 @@
           "created_at",
           "updated_at",
           "channel",
+          "category",
           "mediaUser",
           "hashtags",
           "richtext",
@@ -19425,6 +19437,9 @@
           "channel": {
             "$ref": "#/components/schemas/ChannelOut"
           },
+          "category": {
+            "$ref": "#/components/schemas/CategoryOut"
+          },
           "mediaUser": {
             "$ref": "#/components/schemas/MediaUserOut"
           },
@@ -19484,6 +19499,7 @@
           "created_at",
           "updated_at",
           "channel",
+          "category",
           "mediaUser",
           "hashtags",
           "thumbnail",
@@ -19758,6 +19774,9 @@
           "channel": {
             "$ref": "#/components/schemas/ChannelOut"
           },
+          "category": {
+            "$ref": "#/components/schemas/CategoryOut"
+          },
           "mediaUser": {
             "$ref": "#/components/schemas/MediaUserOut"
           },
@@ -19817,6 +19836,7 @@
           "created_at",
           "updated_at",
           "channel",
+          "category",
           "mediaUser",
           "hashtags",
           "thumbnail",
@@ -20074,6 +20094,9 @@
           "channel": {
             "$ref": "#/components/schemas/ChannelOut"
           },
+          "category": {
+            "$ref": "#/components/schemas/CategoryOut"
+          },
           "mediaUser": {
             "$ref": "#/components/schemas/MediaUserOut"
           },
@@ -20166,6 +20189,7 @@
           "created_at",
           "updated_at",
           "channel",
+          "category",
           "mediaUser",
           "hashtags",
           "thumbnail",

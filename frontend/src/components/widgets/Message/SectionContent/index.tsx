@@ -27,7 +27,7 @@ interface Props {
 
 export default function SectionContent(props: Props): React.JSX.Element {
   const { detail, series, subscriberCount, isContent, isContentExpand, isSubscribeDisabled, isOwner, onLike, onSubscribe, onHashtags, onContentExpand, onClose } = props
-  const { ulid, title, content, viewCount, likeCount, publishedAt, createdAt, channel, mediaUser, hashtags } = detail
+  const { ulid, title, content, viewCount, likeCount, isLimited, publishedAt, createdAt, channel, category, mediaUser, hashtags } = detail
 
   const { t } = useTranslation()
 
@@ -43,6 +43,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
             mediaPath={MediaPath.Chat}
             ulid={ulid}
             title={title}
+            isLimited={isLimited}
             publishedAt={publishedAt}
             createdAt={createdAt}
             viewCount={viewCount}
@@ -55,6 +56,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
             isSubscribeDisabled={isSubscribeDisabled}
             isOwner={isOwner}
             content={content}
+            category={category}
             isContentExpand={isContentExpand}
             onLike={onLike}
             onSubscribe={onSubscribe}

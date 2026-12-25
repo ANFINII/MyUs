@@ -6,6 +6,7 @@ import { ChannelOut } from 'api/schema/channel'
 import { SubscribeOut } from 'api/schema/channel/subscribe'
 import { CommentOut, CommentCreateIn } from 'api/schema/media/interaction/comment'
 import { LikeMediaIn } from 'api/schema/media/interaction/like'
+import { CategoryOut } from 'api/schema/media/metadata/category'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaUserOut } from 'api/schema/user'
 import { CommentSort, FetchError, MediaPath } from 'utils/constants/enum'
@@ -44,11 +45,13 @@ interface Props {
     content: string
     viewCount: number
     likeCount: number
+    isLimited: boolean
     publishedAt: Date
     createdAt: Date
     comments: CommentOut[]
     hashtags: HashtagOut[]
     channel: ChannelOut
+    category: CategoryOut
     mediaUser: MediaUserOut
     mediaPath: MediaPath
   }
@@ -56,7 +59,7 @@ interface Props {
 
 export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const { isTheater, media } = props
-  const { title, content, viewCount, publishedAt, createdAt, channel, mediaUser } = media
+  const { title, content, viewCount, isLimited, publishedAt, createdAt, channel, category, mediaUser } = media
 
   const initFormState = {
     isLike: mediaUser.isLike,
@@ -128,6 +131,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           mediaPath={media.mediaPath}
           ulid={media.ulid}
           title={title}
+          isLimited={isLimited}
           publishedAt={publishedAt}
           createdAt={createdAt}
           viewCount={viewCount}
@@ -140,6 +144,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           isSubscribeDisabled={isSubscribeDisabled}
           isOwner={isOwner}
           content={content}
+          category={category}
           isContentExpand={isContentView}
           button={!isTheater && <MediaAsideButton />}
           onLike={handleLike}

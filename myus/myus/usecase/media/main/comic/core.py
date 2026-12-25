@@ -213,6 +213,7 @@ def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         created_at=obj.created_at,
         updated_at=obj.updated_at,
         channel=obj.channel,
+        category=obj.category,
         hashtags=obj.hashtags,
         mediaUser=media_user,
         series=series,

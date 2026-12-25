@@ -35,6 +35,7 @@ export interface MediaDetailOut {
   createdAt: Date
   updatedAt: Date
   channel: ChannelOut
+  category: CategoryOut
   mediaUser: MediaUserOut
   hashtags: HashtagOut[]
 }

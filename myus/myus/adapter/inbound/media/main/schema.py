@@ -37,6 +37,7 @@ class MediaDetailOut(BaseModel):
     created_at: datetime
     updated_at: datetime
     channel: ChannelOut
+    category: CategoryOut
     mediaUser: MediaUserOut
     hashtags: list[HashtagOut]
 
