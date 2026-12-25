@@ -17,7 +17,7 @@ from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import create_comic_page_url, comic_storage, public_storage, delete_thumbnails, create_thumbnail_url, thumbnail_path
 from myus.utils.functions.map import comment_type_no_map
-from myus.utils.functions.media import save_upload, validate_uploads
+from myus.utils.functions.media import save_upload, validate_uploads, strip_comic_page
 from myus.utils.functions.transaction import atomic_result
 from .convert import create_comic_data, save_comic_data, delete_comic_data
 from .dto import ComicCreateDTO, ComicDetailDTO, ComicUpdateDTO
@@ -412,3 +412,19 @@ def delete_comics(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     delete_thumbnails([page for obj in objs for page in obj.pages], comic_storage())
 
     return Result.ok(None)
+
+
+@Result.shield_exception()
+def strip_comic_pages() -> Result[int, FatalError]:
+    repo = injector.get(ComicInterface)
+    ids_ret = repo.get_ids(FilterOption(), SortOption(is_asc=True), PageOption(limit=0))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(sum(strip_comic_page(path) for obj in objs for path in obj.pages))

@@ -326,6 +326,7 @@
   - 値段の範囲の外は `error.comicPriceRange`
 - サムネイルを除く全部のページは、配信しない保存先 `STORAGES["comic"]` に置く。開発は `myus/private` の `comics/`、本番は別の S3 のバケット `COMIC_BUCKET_NAME`。サムネイルは公開の保存先に置く
 - ページは縮めず作り直さず、撮った場所などの情報だけを、画素を変えずに消して置く
+- 保存済みのページの撮った場所などの情報は、`strip_comic_pages` のコマンドで消す
   - ページの URL は `create_comic_page_url` で作る、1時間 `COMIC_URL_EXPIRE` だけ使える署名付き URL
   - 管理画面の取得はページを `path`・`url` の組で返し、編集では `path` で残すページを送る。一覧ではページを返さない
 - 詳細画面では `widgets/ImageViewer` で1ページずつ切りかえる。PC では、ページの高さの上限を画面の高さの 60% にする
