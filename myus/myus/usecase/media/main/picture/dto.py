@@ -37,7 +37,6 @@ class PictureUpdateDTO:
 @dataclass(frozen=True, slots=True)
 class PictureDetailDTO(MediaDetailDTO):
     thumbnail: str
-    small_thumbnail: str
     is_commercial: bool
     is_purchased: bool
     images: list[PictureImageData]

@@ -19459,10 +19459,6 @@
             "title": "Thumbnail",
             "type": "string"
           },
-          "small_thumbnail": {
-            "title": "Small Thumbnail",
-            "type": "string"
-          },
           "page_count": {
             "title": "Page Count",
             "type": "integer"
@@ -19519,7 +19515,6 @@
           "mediaUser",
           "hashtags",
           "thumbnail",
-          "small_thumbnail",
           "page_count",
           "is_purchased",
           "pages",
@@ -19809,10 +19804,6 @@
             "title": "Thumbnail",
             "type": "string"
           },
-          "small_thumbnail": {
-            "title": "Small Thumbnail",
-            "type": "string"
-          },
           "is_commercial": {
             "title": "Is Commercial",
             "type": "boolean"
@@ -19862,7 +19853,6 @@
           "mediaUser",
           "hashtags",
           "thumbnail",
-          "small_thumbnail",
           "is_commercial",
           "is_purchased",
           "images",

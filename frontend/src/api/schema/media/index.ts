@@ -323,7 +323,6 @@ export interface ComicListOut {
 
 export interface ComicDetailOut extends MediaDetailOut {
   thumbnail: string
-  smallThumbnail: string
   pageCount: number
   isPurchased: boolean
   pages: string[]
@@ -394,7 +393,6 @@ export interface PictureListOut {
 
 export interface PictureDetailOut extends MediaDetailOut {
   thumbnail: string
-  smallThumbnail: string
   isCommercial: boolean
   isPurchased: boolean
   images: PictureImageOut[]

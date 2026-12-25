@@ -162,7 +162,6 @@ class ComicAPI:
                 title=obj.title,
                 content=obj.content,
                 thumbnail=obj.thumbnail,
-                small_thumbnail=obj.small_thumbnail,
                 page_count=obj.page_count,
                 is_purchased=obj.is_purchased,
                 pages=obj.pages,

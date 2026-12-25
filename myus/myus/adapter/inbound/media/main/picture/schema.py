@@ -59,7 +59,6 @@ class PictureListOut(BaseModel):
 
 class PictureDetailOut(MediaDetailOut):
     thumbnail: str
-    small_thumbnail: str
     is_commercial: bool
     is_purchased: bool
     images: list[PictureImageOut]

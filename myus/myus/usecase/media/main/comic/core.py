@@ -202,7 +202,6 @@ def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         title=obj.title,
         content=obj.content,
         thumbnail=create_url(obj.thumbnail),
-        small_thumbnail=create_thumbnail_url(obj.thumbnail),
         page_count=len(obj.pages),
         pages=[create_comic_page_url(p) for p in pages] if is_shown else [],
         page_thumbnails=[create_comic_page_url(thumbnail_path(p)) for p in pages] if is_shown else [],

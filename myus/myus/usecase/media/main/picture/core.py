@@ -247,7 +247,6 @@ def get_picture_detail(user_id: int | None, ulid: str, is_published: bool = True
         title=obj.title,
         content=obj.content,
         thumbnail=create_url(obj.thumbnail),
-        small_thumbnail=create_thumbnail_url(obj.thumbnail),
         is_commercial=obj.is_commercial,
         view_count=obj.view_count,
         like_count=obj.like_count,
