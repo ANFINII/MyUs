@@ -1,5 +1,5 @@
 {
-  "welcome": "Welcome to MyUs",
+  "welcome": "Welcome to <logo></logo>",
   "fetch": {
     "save": "Saved",
     "delete": "Deleted"

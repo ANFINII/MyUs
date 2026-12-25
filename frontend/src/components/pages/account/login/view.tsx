@@ -1,5 +1,5 @@
 import { ChangeEvent, FormEvent, useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { postLogin } from 'api/internal/auth'
 import { LoginIn } from 'api/schema/auth'
@@ -56,10 +56,9 @@ export default function Login(): React.JSX.Element {
     <Main title={t('status.login')} size="s" isFooter>
       <article className={style.account}>
         <form method="POST" action="" className={style.form} onSubmit={handleSubmit}>
-          <div className={style.welcome}>
-            <Logo isWhiteBg className={style.logo} />
-            <h1 className={style.title}>{t('welcome')}</h1>
-          </div>
+          <h1 className={style.welcome}>
+            <Trans i18nKey="welcome" components={{ logo: <Logo isWhiteBg className={style.logo} /> }} />
+          </h1>
           <div className={style.message}>
             {message && (
               <Alert type="error" isPlain className={style.error}>{message}</Alert>

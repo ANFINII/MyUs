@@ -1,5 +1,5 @@
 {
-  "welcome": "MyUs へようこそ",
+  "welcome": "<logo></logo>へようこそ",
   "fetch": {
     "save": "保存しました",
     "delete": "削除しました"

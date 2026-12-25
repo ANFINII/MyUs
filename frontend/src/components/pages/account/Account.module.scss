@@ -40,16 +40,16 @@
   }
 
   .welcome {
-    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 24px 0 32px 0;
+    font-size: 24px;
+    color: rgb(50, 50, 50);
 
     .logo {
-      height: 120px;
-      margin: 0 auto;
+      height: 52px;
       user-select: none;
-    }
-
-    .title {
-      margin: 0 0 32px 0;
     }
   }
 
