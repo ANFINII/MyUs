@@ -8,7 +8,6 @@ from collections.abc import Callable
 from dataclasses import replace
 from io import BytesIO
 from typing import assert_never
-from botocore.exceptions import BotoCoreError, ClientError
 from PIL import Image, UnidentifiedImageError
 from ninja import UploadedFile
 from django.core.files.base import ContentFile, File
@@ -282,23 +281,6 @@ def resize_thumbnail(file: UploadedFile | ContentFile) -> ContentFile:
     stripped, stripped_data = strip_image_upload(file)
     content, _ = resize_image_upload(stripped, stripped_data, THUMBNAIL_MAX_SIDE)
     return content
-
-
-def shrink_thumbnail(path: str) -> bool:
-    if thumbnail_path(path) == path:
-        return False
-    try:
-        with default_storage.open(path) as file:
-            raw = file.read()
-        content = resize_thumbnail(ContentFile(raw)).read()
-        if content == raw:
-            return False
-        with default_storage.open(path, "wb") as file:
-            file.write(content)
-    except (BotoCoreError, ClientError, Image.DecompressionBombError, OSError, SyntaxError, ValueError) as e:
-        log.error("thumbnail failed", exc=e, path=path)
-        return False
-    return True
 
 
 def remove_image_metadata(data: bytes, image_format: str, orientation: int) -> bytes:
