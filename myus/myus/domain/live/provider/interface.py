@@ -17,7 +17,7 @@ class LiveStreamInterface(ABC):
         ...
 
     @abstractmethod
-    def delete_stream_keys(self, channel_arn: str) -> Result[None, FatalError]:
+    def reset_stream_key(self, channel_arn: str) -> Result[None, FatalError]:
         ...
 
     @abstractmethod
