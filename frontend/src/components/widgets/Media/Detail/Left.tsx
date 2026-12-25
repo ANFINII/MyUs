@@ -125,7 +125,6 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
         <MediaInfo
           mediaPath={media.mediaPath}
           ulid={media.ulid}
-          size="l"
           title={title}
           publishedAt={publishedAt}
           createdAt={createdAt}

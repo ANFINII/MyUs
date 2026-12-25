@@ -42,7 +42,6 @@ export default function SectionContent(props: Props): React.JSX.Element {
           <MediaInfo
             mediaPath={MediaPath.Chat}
             ulid={ulid}
-            size="s"
             title={title}
             publishedAt={publishedAt}
             createdAt={createdAt}

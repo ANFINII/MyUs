@@ -3,7 +3,6 @@ import { ChannelOut } from 'api/schema/channel'
 import { SubscribeOut } from 'api/schema/channel/subscribe'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
-import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useUser } from 'components/hooks/useUser'
 import CountLike from 'components/parts/Count/Like'
@@ -23,7 +22,6 @@ import style from './Info.module.scss'
 interface Props {
   mediaPath: MediaPath
   ulid: string
-  size: 's' | 'l'
   title: string
   publishedAt: Date
   createdAt: Date
@@ -48,7 +46,6 @@ export default function MediaInfo(props: Props): React.JSX.Element {
   const {
     mediaPath,
     ulid,
-    size,
     title,
     publishedAt,
     createdAt,
@@ -73,8 +70,6 @@ export default function MediaInfo(props: Props): React.JSX.Element {
   const { formatDatetime } = useDatetime()
   const { user } = useUser()
 
-  const iconSize = size === 's' ? '14' : '16'
-
   return (
     <VStack gap="8">
       <VStack gap="4">
@@ -82,17 +77,17 @@ export default function MediaInfo(props: Props): React.JSX.Element {
           {title}
         </h1>
         <time className={style.date}>{formatDatetime(publishedAt)}</time>
-        <div className={cx(style.counts, style[size])}>
-          <CountView size={iconSize} viewCount={viewCount} />
-          <CountLike isLike={isLike} disable={!user.isActive} size={iconSize} count={likeCount} onClick={onLike} />
-          <div className={cx(style.share, style[size])}>
+        <div className={style.counts}>
+          <CountView size="16" viewCount={viewCount} />
+          <CountLike isLike={isLike} disable={!user.isActive} size="16" count={likeCount} onClick={onLike} />
+          <div className={style.share}>
             <MembershipButton channel={channel} isSelf={isOwner} />
             <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} name={channel.name} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />
           </div>
         </div>
         <HStack justify="between" gap="4" className={style.profile}>
           <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
-          <div className={cx(style.subscribe, style[size])}>
+          <div className={style.subscribe}>
             <SubscribeButton isSubscribe={isSubscribe} disabled={isSubscribeDisabled} count={subscriberCount} channel={channel} onSubscribe={onSubscribe} />
           </div>
         </HStack>
