@@ -5,15 +5,6 @@ data "aws_cloudfront_cache_policy" "caching_optimized" {
 resource "aws_cloudfront_response_headers_policy" "media" {
   name = "media-${local.p.env}"
 
-  # ファイル名は保存のたびに新しくなり、同じ URL の中身は変わらない
-  custom_headers_config {
-    items {
-      header   = "Cache-Control"
-      value    = "public, max-age=31536000, immutable"
-      override = false
-    }
-  }
-
   cors_config {
     access_control_allow_credentials = false
     origin_override                  = true
@@ -39,6 +30,13 @@ resource "aws_cloudfront_origin_access_control" "media" {
   signing_protocol                  = "sigv4"
 }
 
+resource "aws_cloudfront_function" "cache" {
+  name    = "myus-media-cache-${local.p.env}"
+  runtime = "cloudfront-js-2.0"
+  publish = true
+  code    = file("${path.module}/cache.js")
+}
+
 module "media" {
   source = "../../../../modules/cloudfront-oac"
 
@@ -49,4 +47,5 @@ module "media" {
   cache_policy_id                     = data.aws_cloudfront_cache_policy.caching_optimized.id
   response_headers_policy_id          = aws_cloudfront_response_headers_policy.media.id
   cors_allowed_origins                = local.cors_allowed_origins
+  viewer_response_function_arn        = aws_cloudfront_function.cache.arn
 }

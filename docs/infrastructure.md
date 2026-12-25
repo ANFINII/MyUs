@@ -114,7 +114,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 #### メディア配信
 
 - 有料のものは配信しないバケットに置き、署名付き URL で渡す
-- 公開のメディアには `Cache-Control: public, max-age=31536000, immutable` を付け、ブラウザに1年覚えさせる。ファイル名は保存のたびに変え、同じ URL の中身は書き換えない
+- 公開のメディアには `Cache-Control: public, max-age=31536000, immutable` を付け、ブラウザに1年覚えさせる。CloudFront Functions（`media/cache.js`）で付け、エラーの応答には付けない。ファイル名は保存のたびに変え、同じ URL の中身は書き換えない
 - 動画のプレーヤーは HLS をスクリプトで読むので、`myus.media`・`www.myus.media` からの読み込みに `Access-Control-Allow-Origin` を返す
 - 要求のヘッダーはすべて許す
 - 管理ポリシーの `Managed-SimpleCORS` は、Chrome が付ける `priority` などのヘッダーがあると返さないので使わない
