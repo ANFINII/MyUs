@@ -14569,11 +14569,16 @@
           "url": {
             "title": "Url",
             "type": "string"
+          },
+          "thumbnail": {
+            "title": "Thumbnail",
+            "type": "string"
           }
         },
         "required": [
           "path",
-          "url"
+          "url",
+          "thumbnail"
         ],
         "title": "ComicPageOut",
         "type": "object"

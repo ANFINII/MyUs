@@ -307,6 +307,7 @@ export interface ComicUpdateIn {
 export interface ComicPageOut {
   path: string
   url: string
+  thumbnail: string
 }
 
 export interface ComicOut extends MediaOut {
