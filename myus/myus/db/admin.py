@@ -8,7 +8,7 @@ from django.db.models import Count, QuerySet
 from django.forms import ModelChoiceField, ModelForm
 from django.http import HttpRequest
 from django.utils import timezone
-from .models import Notification, AccessLog, Comment, Message, Quip, Follow, Advertise, AdvertiseShareChannel, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Channel, Hashtag, Category, NgWord, Video, Audio, Blog, Comic, Picture, Chat
+from .models import Notification, AccessLog, Comment, Message, Quip, Follow, Advertise, AdvertiseShareChannel, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Channel, Hashtag, Category, NgWord, Video, Live, LiveUsage, Audio, Blog, Comic, Picture, Chat
 
 
 ADMIN_LOGIN_FAILURE_LIMIT = 5
@@ -212,6 +212,24 @@ class NgWordAdmin(admin.ModelAdmin):
     fieldsets = [
         ("編集項目", {"fields": ("word",)}),
     ]
+
+
+@admin.register(Live)
+class LiveAdmin(admin.ModelAdmin):
+    list_display = ("id", "channel", "viewer_count", "stop_reason", "starts_at", "started_at", "ended_at", "stopped_at")
+    list_select_related = ("channel",)
+    search_fields = ("channel__name", "video_live__video__title")
+    ordering = ("-id",)
+    fields = ("channel", "starts_at", "started_at", "ended_at", "stop_reason", "stopped_at")
+    readonly_fields = ("channel", "starts_at", "started_at", "ended_at", "stop_reason")
+
+
+@admin.register(LiveUsage)
+class LiveUsageAdmin(admin.ModelAdmin):
+    list_display = ("id", "user", "month_on", "broadcast_seconds", "viewer_seconds")
+    list_select_related = ("user",)
+    search_fields = ("user__nickname",)
+    ordering = ("-month_on", "-viewer_seconds")
 
 
 @admin.register(Video)

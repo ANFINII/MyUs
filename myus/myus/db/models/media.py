@@ -6,6 +6,7 @@ from myus.utils.enum.media import EncodeStatus
 from myus.utils.functions.file import audio_upload, comic_storage, comic_upload, hires_upload, thumbnail_upload, picture_storage, private_storage, video_upload
 from .base import MediaModel
 from .channel import Channel
+from .live import Live
 from .metadata import Category
 
 
@@ -39,7 +40,17 @@ class Video(MediaModel, models.Model):
         ]
 
 
-# Audio
+class VideoLive(models.Model):
+    """VideoLive"""
+    id    = models.BigAutoField(primary_key=True)
+    video = models.OneToOneField(Video, on_delete=models.CASCADE, related_name="video_live")
+    live  = models.OneToOneField(Live, on_delete=models.CASCADE, related_name="video_live")
+
+    class Meta:
+        db_table = "video_live"
+        verbose_name_plural = "03 VideoLive"
+
+
 class Audio(MediaModel, models.Model):
     """Audio"""
     id            = models.BigAutoField(primary_key=True)
