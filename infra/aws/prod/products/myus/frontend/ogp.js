@@ -44,8 +44,25 @@ function toApi(request, uri) {
   })
 }
 
+function toQuery(querystring) {
+  const pairs = []
+  Object.keys(querystring).forEach(function (key) {
+    const items = querystring[key].multiValue || [querystring[key]]
+    items.forEach(function (item) {
+      pairs.push(item.value === '' ? key : key + '=' + item.value)
+    })
+  })
+  return pairs.length > 0 ? '?' + pairs.join('&') : ''
+}
+
 function handler(event) {
   const request = event.request
+  const host = request.headers.host ? request.headers.host.value : ''
+
+  if (host.startsWith('www.')) {
+    const location = 'https://' + host.slice(4) + request.uri + toQuery(request.querystring)
+    return { statusCode: 301, statusDescription: 'Moved Permanently', headers: { location: { value: location } } }
+  }
 
   if (request.uri === '/sitemap.xml') {
     toApi(request, '/api/sitemap')
