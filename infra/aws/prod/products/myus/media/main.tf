@@ -5,6 +5,15 @@ data "aws_cloudfront_cache_policy" "caching_optimized" {
 resource "aws_cloudfront_response_headers_policy" "media" {
   name = "media-${local.p.env}"
 
+  # ファイル名は保存のたびに新しくなり、同じ URL の中身は変わらない
+  custom_headers_config {
+    items {
+      header   = "Cache-Control"
+      value    = "public, max-age=31536000, immutable"
+      override = false
+    }
+  }
+
   cors_config {
     access_control_allow_credentials = false
     origin_override                  = true
