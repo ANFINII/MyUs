@@ -11,12 +11,13 @@ interface Props {
   isFull?: boolean
   autoFocus?: boolean
   className?: string
+  action?: React.ReactNode
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void
   onSearch?: () => void
 }
 
 export default function Search(props: Props): React.JSX.Element {
-  const { value, isFull = false, autoFocus = false, className, onChange, onSearch } = props
+  const { value, isFull = false, autoFocus = false, className, action, onChange, onSearch } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -34,6 +35,7 @@ export default function Search(props: Props): React.JSX.Element {
   return (
     <div className={cx(style.searchbar, isFull && style.full, className)}>
       <input type="search" name="search" placeholder={t('input.search')} value={value} autoFocus={autoFocus} onChange={onChange} onKeyDown={handleKeyDown} className={style.input} />
+      {action && <div className={style.action}>{action}</div>}
       <button onClick={handleSearch} className={style.icon}>
         <IconSearch size="16" />
       </button>

@@ -5,9 +5,9 @@ import { MESSAGE_LINK_MAX, messageLinkUlid } from 'utils/functions/media/chat'
 import { useMessageLinks } from 'components/hooks/useMessageLinks'
 import ButtonClose from 'components/parts/Button/Close'
 import AiProviderSelect from 'components/widgets/AiProviderSelect'
+import MicButton from 'components/widgets/Button/Mic'
 import style from './AiAsk.module.scss'
 import MessageLink from '../MessageLink'
-import MicButton from '../MicButton'
 import SendButton from '../SendButton'
 
 const QUESTION_LIMIT = 1000

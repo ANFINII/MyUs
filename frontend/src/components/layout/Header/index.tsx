@@ -18,6 +18,7 @@ import IconList from 'components/parts/Icon/List'
 import IconQuip from 'components/parts/Icon/Quip'
 import Search from 'components/parts/Input/Search'
 import Logo from 'components/parts/Logo'
+import MicButton from 'components/widgets/Button/Mic'
 import NoticeBell from 'components/widgets/NoticeBell'
 import style from './Header.module.scss'
 
@@ -57,6 +58,8 @@ export default function Header(props: Props): React.JSX.Element {
   const handleSearchBar = () => setIsSearchBar(!isSearchBar)
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
 
+  const handleSpeech = (transcript: string) => setSearch((prev) => prev + transcript)
+
   const handleCoverClose = () => {
     setIsCloud(false)
     setIsNotice(false)
@@ -90,7 +93,7 @@ export default function Header(props: Props): React.JSX.Element {
         </div>
 
         <div className={cx(style.nav_3, style.search_box)}>
-          <Search value={search} onChange={handleSearch} />
+          <Search value={search} action={<MicButton onResult={handleSpeech} />} onChange={handleSearch} />
           <button type="button" title={t('input.search')} className={style.search_open} onClick={handleSearchBar}></button>
         </div>
 
@@ -114,7 +117,7 @@ export default function Header(props: Props): React.JSX.Element {
         </div>
       </nav>
 
-      {isSearchBar && <SearchBar value={search} isQuip={isQuip} onChange={handleSearch} onClose={handleSearchBar} />}
+      {isSearchBar && <SearchBar value={search} isQuip={isQuip} onChange={handleSearch} onSpeech={handleSpeech} onClose={handleSearchBar} />}
     </header>
   )
 }

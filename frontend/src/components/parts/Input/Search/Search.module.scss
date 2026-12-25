@@ -32,6 +32,11 @@
     display: none;
   }
 
+  .action {
+    display: inline-flex;
+    vertical-align: top;
+  }
+
   &.full {
     display: flex;
     flex: 1;
@@ -91,6 +96,10 @@
 @media screen and (max-width: 760px) {
   .searchbar:not(.full) {
     background: none;
+
+    .action {
+      display: none;
+    }
   }
 
   .input {
