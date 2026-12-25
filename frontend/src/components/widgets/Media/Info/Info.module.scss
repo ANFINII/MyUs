@@ -11,7 +11,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 60px;
+  gap: 8px 56px;
   font-size: 16px;
   color: rgb(100, 100, 100);
 }
@@ -41,11 +41,5 @@
 
   &:empty {
     display: none;
-  }
-}
-
-@media screen and (max-width: 760px) {
-  .counts {
-    column-gap: 40px;
   }
 }
