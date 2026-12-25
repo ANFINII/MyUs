@@ -1,14 +1,12 @@
 import { useTranslation } from 'react-i18next'
-import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
-import { queryKeys } from 'lib/query/keys'
-import { putNotification, deleteNotification } from 'api/internal/user'
+import { deleteNotification } from 'api/internal/user'
 import { NotificationItemOut, NotificationOut } from 'api/schema/user/notification'
 import { FetchError, NotificationType } from 'utils/constants/enum'
-import { mediaPathMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import { formatPrice } from 'utils/functions/price'
+import { useNotification } from 'components/hooks/useNotification'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import AvatarLink from 'components/parts/Avatar/Link'
@@ -30,13 +28,9 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
   const { open, notifications, onClose } = props
 
   const router = useRouter()
-  const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
+  const { updateNotifications, handleNotification } = useNotification()
   const { handleToast } = useToast()
-
-  const updateNotifications = (update: (prev: NotificationOut) => NotificationOut): void => {
-    queryClient.setQueryData<NotificationOut>(queryKeys.notification, (prev) => prev && update(prev))
-  }
 
   const handleRouter = (url: string) => {
     router.push(url)
@@ -56,22 +50,9 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
     )
   }
 
-  const handleClick = (notification: NotificationItemOut) => async () => {
-    const { ulid, isConfirmed, sender, contentObject } = notification
-    const { mediaType, mediaUlid, threadUlid } = contentObject
-    if (!mediaType && threadUlid) handleRouter(`/quip/${threadUlid}`)
-    else if (!mediaType) handleRouter(`/userpage/${sender.ulid}`)
-    else if (threadUlid) handleRouter(`/media/${mediaPathMap[mediaType]}/${mediaUlid}/thread/${threadUlid}`)
-    else handleRouter(`/media/${mediaPathMap[mediaType]}/${mediaUlid}`)
-    const ret = await putNotification({ ulid })
-    if (ret.isErr()) {
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
-      return
-    }
-    updateNotifications((prev) => ({
-      count: isConfirmed ? prev.count : prev.count - 1,
-      items: prev.items.map((n) => (n.ulid === ulid ? { ...n, isConfirmed: true } : n)),
-    }))
+  const handleClick = (notification: NotificationItemOut) => () => {
+    handleNotification(notification)
+    onClose()
   }
 
   const handleDelete = (notification: NotificationItemOut) => async (e: React.MouseEvent) => {

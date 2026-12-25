@@ -1,3 +1,4 @@
+from functools import partial
 from myus.domain.notification.data import NotificationData
 from myus.domain.notification.interface import FilterOption, NotificationInterface, PageOption, SortOption
 from myus.domain.user.data import UserNotificationData
@@ -6,7 +7,9 @@ from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.notification import NotificationObjectType, NotificationType, NotificationTypeNo
 from myus.utils.functions.common import create_url
+from myus.utils.functions.transaction import after_commit
 from .dto import NotificationUserDTO
+from ..broadcast.convert import broadcast_create_notification
 
 
 NOTIFICATION_LIMIT = 50
@@ -95,6 +98,18 @@ def create_notification_data(sender_id: int, receiver_id: int, type_no: Notifica
     save_ret = repo.bulk_save([obj])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
+
+    if receiver_id == 0:
+        return Result.ok(None)
+
+    new_ids = save_ret.ok_value
+    objs_ret = repo.bulk_get(new_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    for o in objs:
+        after_commit(partial(broadcast_create_notification, receiver_id, o.ulid))
 
     return Result.ok(None)
 

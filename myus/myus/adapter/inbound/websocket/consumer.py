@@ -7,11 +7,38 @@ from myus.usecase.media.main.chat.core import is_joinable_chat
 from myus.utils.common.logger import log
 
 
-class ChatConsumer(WebsocketConsumer):
+class BroadcastConsumer(WebsocketConsumer):
+    room_group_name = ""
+
+    def join_group(self, group_name: str) -> None:
+        self.room_group_name = group_name
+        async_to_sync(self.channel_layer.group_add)(group_name, self.channel_name)
+        self.accept()
+
+    def disconnect(self, code: int) -> None:
+        if len(self.room_group_name) == 0:
+            return
+        async_to_sync(self.channel_layer.group_discard)(self.room_group_name, self.channel_name)
+
+    def broadcast_message(self, event: dict[str, object]) -> None:
+        self.send(text_data=json.dumps(event["message"]))
+
+
+class NotificationConsumer(BroadcastConsumer):
+    def connect(self) -> None:
+        token = self.scope["cookies"].get("access_token", "")
+        user_id_ret = verify_token(token, "access")
+        if user_id_ret.is_err:
+            self.close()
+            return
+
+        user_id = user_id_ret.ok_value
+        self.join_group(f"notification_{user_id}")
+
+
+class ChatConsumer(BroadcastConsumer):
     def connect(self) -> None:
         ulid = self.scope["url_route"]["kwargs"]["ulid"]
-        self.room_group_name = f"chat_detail_{ulid}"
-
         token = self.scope["cookies"].get("access_token", "")
         user_id_ret = verify_token(token, "access")
         if user_id_ret.is_err:
@@ -30,16 +57,10 @@ class ChatConsumer(WebsocketConsumer):
             self.close()
             return
 
-        async_to_sync(self.channel_layer.group_add)(self.room_group_name, self.channel_name)
-        self.accept()
-
-    def disconnect(self, code: int) -> None:
-        async_to_sync(self.channel_layer.group_discard)(self.room_group_name, self.channel_name)
-
-    def chat_message(self, event: dict[str, object]) -> None:
-        self.send(text_data=json.dumps(event["message"]))
+        self.join_group(f"chat_detail_{ulid}")
 
 
 websocket_urlpatterns = [
+    path("ws/notification", NotificationConsumer.as_asgi()),
     path("ws/chat/detail/<ulid>", ChatConsumer.as_asgi()),
 ]

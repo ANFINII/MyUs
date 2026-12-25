@@ -19,3 +19,7 @@ def atomic_result[T, E: AnyError](callback: Callable[[], Result[T, E]]) -> Resul
     except _RollbackError as rollback:
         return cast(Result[T, E], rollback.result)
     return ret
+
+
+def after_commit(callback: Callable[[], None]) -> None:
+    transaction.on_commit(callback, robust=True)
