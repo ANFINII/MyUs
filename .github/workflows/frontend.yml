@@ -39,7 +39,7 @@ jobs:
       - id: diff
         uses: ./.github/actions/changed
         with:
-          pattern: '^(frontend/|\.github/actions/setup-frontend/|\.github/workflows/frontend\.yml$)'
+          pattern: '^(frontend/|infra/aws/prod/products/myus/frontend/ogp\.js$|\.github/actions/setup-frontend/|\.github/workflows/frontend\.yml$)'
 
   check:
     name: frontend

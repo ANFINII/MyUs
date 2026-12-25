@@ -284,6 +284,7 @@ const title = t('manage.analytics.weekday')
 
 - URL とページの対応は `src/lib/routes.tsx` の1ファイルにまとめ、ページを足すときは `page()` を1行足す
 - ルートは `components/pages/` の `index.tsx` を `lazyRouteComponent` で読み込むだけにする
+- ページを足したら `infra/aws/prod/products/myus/frontend/ogp.js` の `ROUTES` にも足す。足し忘れると本番で 404 になる
 - 動的なパスパラメータは `$ulid` のように `$` で始める
 - 新しい一覧の画面を足したら、BE の `adapter/inbound/sitemap/convert.py` の `STATIC_PATHS`、`vite.config.ts` の `staticPageTitles`、`infra/aws/prod/products/myus/frontend/ogp.js` の `STATIC` にも足す
 - 画面遷移では言語を付けずにパスを書く。表示中の言語が付く
@@ -450,4 +451,4 @@ const { t } = useTranslation()
 
 コードを書いたら `pnpm check` を実行し、ESLint・stylelint・`tsc --noEmit` のエラーを0件にする。
 
-- 書き方・import の並び・依存方向・CSS・翻訳ファイルのキーなどは、`eslint.config.mjs`・`stylelint.config.mjs`・`scripts/check-locales.mjs` が検出する。ここには書かない
+- 書き方・import の並び・依存方向・CSS・翻訳ファイルのキーなどは、`eslint.config.mjs`・`stylelint.config.mjs`・`scripts/check-locales.mjs`・`scripts/check-routes.mjs` が検出する。ここには書かない

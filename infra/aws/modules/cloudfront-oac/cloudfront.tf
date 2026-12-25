@@ -47,7 +47,7 @@ resource "aws_cloudfront_distribution" "main" {
 
     content {
       error_code            = custom_error_response.value
-      response_code         = 200
+      response_code         = 404
       response_page_path    = "/index.html"
       error_caching_min_ttl = 0
     }
