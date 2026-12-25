@@ -1,0 +1,45 @@
+.bar {
+  display: flex;
+  height: 28px;
+  border-radius: 6px;
+  background: rgb(240, 240, 240);
+  overflow: hidden;
+}
+
+.play {
+  background: rgb(55, 160, 235);
+}
+
+.click {
+  background: rgb(255, 160, 65);
+}
+
+.rest {
+  background: rgb(220, 220, 220);
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 0;
+  margin: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.amount {
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}

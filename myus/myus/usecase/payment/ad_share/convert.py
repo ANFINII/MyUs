@@ -1,13 +1,16 @@
 from dataclasses import replace
 from datetime import date, datetime, time, timedelta, timezone
 from django.utils.timezone import localdate, make_aware
-from myus.domain.advertise.log.interface import AdvertiseLogInterface, FilterOption as LogFilterOption, PageOption as LogPageOption, SortOption as LogSortOption
-from myus.domain.advertise.price import AD_SHARE_MIN, AD_SHARE_VIEW_DAYS, ad_share
+from myus.domain.advertise.log.data import AdvertiseLogData
+from myus.domain.advertise.log.interface import FilterOption as LogFilterOption
+from myus.domain.advertise.price import AD_SHARE_MIN, AD_SHARE_VIEW_DAYS, ad_share, ad_work_share
 from myus.domain.advertise.share.data import AdvertiseShareData
 from myus.domain.advertise.share.interface import AdvertiseShareInterface, FilterOption as ShareFilterOption, PageOption as SharePageOption, SortOption as ShareSortOption
 from myus.domain.advertise.share_channel.data import AdvertiseShareChannelData
 from myus.domain.advertise.share_channel.interface import AdvertiseShareChannelInterface, FilterOption as ShareChannelFilterOption, PageOption as ShareChannelPageOption, SortOption as ShareChannelSortOption
 from myus.domain.analytics.daily.interface import AnalyticsDailyInterface, FilterOption as DailyFilterOption
+from myus.domain.analytics.interface import AnalyticsInterface
+from myus.domain.channel.data import ChannelData
 from myus.domain.channel.interface import ChannelInterface
 from myus.domain.payment.event.data import AdSharePaidContentData, PaymentEventData
 from myus.domain.payment.provider.data import TransferData, TransferFailedData, TransferSuccessData
@@ -15,19 +18,19 @@ from myus.domain.payment.provider.interface import PaymentInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result, ValidateError, ValidationError
-from myus.utils.enum.advertise import AdShareStatus
+from myus.utils.enum.advertise import AdLogType, AdShareStatus
 from myus.utils.enum.analytics import AnalyticsMetric, AnalyticsObjectType
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import PaymentProvider, WebhookEventType
 from myus.utils.functions.transaction import atomic_result
+from .dto import AdShareWorkDTO
 from ..event.convert import save_payment_event_data
 from ..seller.convert import get_payment_seller_data
+from ...advertise.convert import get_ad_logs_data
+from ...analytics.common import get_analytics_media_map_data
 from ...channel.core import get_user_channels
 from ...user.core import get_user_data
-
-
-LOG_BATCH_SIZE = 1000
 
 
 def share_status(share_channel: AdvertiseShareChannelData | None) -> AdShareStatus:
@@ -95,23 +98,12 @@ def get_shares_data(filter: ShareFilterOption) -> Result[list[AdvertiseShareData
 
 @Result.shield_exception()
 def get_channel_amount_data(channel_id: int, start: datetime, end: datetime) -> Result[int, FatalError]:
-    repo = injector.get(AdvertiseLogInterface)
-    filter = LogFilterOption(channel_id=channel_id, is_charged=True, created_from=start, created_to=end)
-    ids_ret = repo.get_ids(filter, LogSortOption(), LogPageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+    logs_ret = get_ad_logs_data(LogFilterOption(channel_id=channel_id, is_charged=True, created_from=start, created_to=end))
+    if logs_ret.is_err:
+        return Result.err(logs_ret.err_value)
 
-    ids = ids_ret.ok_value
-    amount = 0
-    for i in range(0, len(ids), LOG_BATCH_SIZE):
-        logs_ret = repo.bulk_get(ids[i:i + LOG_BATCH_SIZE])
-        if logs_ret.is_err:
-            return Result.err(logs_ret.err_value)
-
-        logs = logs_ret.ok_value
-        amount += sum(o.amount for o in logs)
-
-    return Result.ok(amount)
+    logs = logs_ret.ok_value
+    return Result.ok(sum(o.amount for o in logs))
 
 
 @Result.shield_exception()
@@ -130,30 +122,39 @@ def get_user_amount_data(channel_ids: list[int], started_at_map: dict[int, datet
 
 
 @Result.shield_exception()
+def get_started_at_map_data(channel_ids: list[int]) -> Result[dict[int, datetime], FatalError]:
+    if len(channel_ids) == 0:
+        return Result.ok({})
+
+    repo = injector.get(AdvertiseShareChannelInterface)
+    ids_ret = repo.get_ids(ShareChannelFilterOption(channel_ids=channel_ids, is_started=True), ShareChannelSortOption(), ShareChannelPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    share_channels_ret = repo.bulk_get(ids)
+    if share_channels_ret.is_err:
+        return Result.err(share_channels_ret.err_value)
+
+    share_channels = share_channels_ret.ok_value
+    return Result.ok({c.channel_id: c.started_at for c in share_channels if c.started_at is not None})
+
+
+@Result.shield_exception()
 def get_estimated_shares_data(user_id: int, closed_months: list[str]) -> Result[list[AdvertiseShareData], FatalError]:
     channels_ret = get_user_channels(user_id)
     if channels_ret.is_err:
         return Result.err(channels_ret.err_value)
 
     channels = channels_ret.ok_value
-    if len(channels) == 0:
+    started_at_map_ret = get_started_at_map_data([c.id for c in channels])
+    if started_at_map_ret.is_err:
+        return Result.err(started_at_map_ret.err_value)
+
+    started_at_map = started_at_map_ret.ok_value
+    if len(started_at_map) == 0:
         return Result.ok([])
 
-    repo = injector.get(AdvertiseShareChannelInterface)
-    ids_ret = repo.get_ids(ShareChannelFilterOption(channel_ids=[c.id for c in channels], is_started=True), ShareChannelSortOption(), ShareChannelPageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    if len(ids) == 0:
-        return Result.ok([])
-
-    share_channels_ret = repo.bulk_get(ids)
-    if share_channels_ret.is_err:
-        return Result.err(share_channels_ret.err_value)
-
-    share_channels = share_channels_ret.ok_value
-    started_at_map = {c.channel_id: c.started_at for c in share_channels if c.started_at is not None}
     this_month = localdate().replace(day=1)
     last_month = (this_month - timedelta(days=1)).replace(day=1)
     objs: list[AdvertiseShareData] = []
@@ -181,6 +182,57 @@ def get_estimated_shares_data(user_id: int, closed_months: list[str]) -> Result[
         ))
 
     return Result.ok(objs)
+
+
+@Result.shield_exception()
+def get_share_works_data(user_id: int, month: date) -> Result[list[AdShareWorkDTO], FatalError]:
+    channels_ret = get_user_channels(user_id)
+    if channels_ret.is_err:
+        return Result.err(channels_ret.err_value)
+
+    channels = channels_ret.ok_value
+    started_at_map_ret = get_started_at_map_data([c.id for c in channels])
+    if started_at_map_ret.is_err:
+        return Result.err(started_at_map_ret.err_value)
+
+    started_at_map = started_at_map_ret.ok_value
+    start, end = month_range(month)
+    logs: list[tuple[ChannelData, AdvertiseLogData]] = []
+    for channel in [c for c in channels if c.id in started_at_map]:
+        logs_ret = get_ad_logs_data(LogFilterOption(channel_id=channel.id, is_charged=True, created_from=max(started_at_map[channel.id], start), created_to=end))
+        if logs_ret.is_err:
+            return Result.err(logs_ret.err_value)
+
+        channel_logs = logs_ret.ok_value
+        logs.extend((channel, o) for o in channel_logs)
+
+    repo = injector.get(AnalyticsInterface)
+    analytics_ret = repo.bulk_get(list({o.analytics_id for _, o in logs}))
+    if analytics_ret.is_err:
+        return Result.err(analytics_ret.err_value)
+
+    analytics = analytics_ret.ok_value
+    media_map_ret = get_analytics_media_map_data([(MediaType(a.object_type.value), a.object_id) for a in analytics])
+    if media_map_ret.is_err:
+        return Result.err(media_map_ret.err_value)
+
+    media_map = media_map_ret.ok_value
+    works: list[AdShareWorkDTO] = []
+    for obj in analytics:
+        work_logs = [(c, o) for c, o in logs if o.analytics_id == obj.id]
+        media_type = MediaType(obj.object_type.value)
+        media = media_map.get((media_type, obj.object_id))
+        works.append(AdShareWorkDTO(
+            media_type=media_type,
+            ulid=media.ulid if media is not None else "",
+            title=media.title if media is not None else "",
+            play_count=len([o for _, o in work_logs if o.type == AdLogType.PLAY]),
+            click_count=len([o for _, o in work_logs if o.type == AdLogType.CLICK]),
+            amount=ad_work_share(sum(o.amount for _, o in work_logs)),
+            channel=work_logs[0][0],
+        ))
+
+    return Result.ok(sorted(works, key=lambda w: -w.amount))
 
 
 @Result.shield_exception()

@@ -1,7 +1,7 @@
 import { queryOptions } from '@tanstack/react-query'
 import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
-import { getAdvertisesMe, getAdvertise, getGlobalAdvertises } from 'api/internal/advertise'
+import { getAdvertisesMe, getAdvertise, getAdvertiseReport, getGlobalAdvertises } from 'api/internal/advertise'
 import { getAnalytics, getAnalyticsAiHistory, getAnalyticsCompare, getAnalyticsMedia } from 'api/internal/analytics'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getChannels, getChannelSubscribe } from 'api/internal/channel'
@@ -27,7 +27,7 @@ import {
 } from 'api/internal/media/list'
 import { getCategories } from 'api/internal/media/metadata/category'
 import { getRelation, getRelationChildren } from 'api/internal/media/metadata/relation'
-import { getPaymentAdPrice, getPaymentAdShareChannel, getPaymentAdShares, getPaymentMembership, getPaymentMembershipJoins, getPaymentPlans, getPaymentPurchases, getPaymentSeller, getPaymentSellerPurchases, getPaymentSubscription } from 'api/internal/payment'
+import { getPaymentAdPrice, getPaymentAdShareChannel, getPaymentAdShares, getPaymentAdShareWorks, getPaymentMembership, getPaymentMembershipJoins, getPaymentPlans, getPaymentPurchases, getPaymentSeller, getPaymentSellerPurchases, getPaymentSubscription } from 'api/internal/payment'
 import { getQuip, getQuipHashtagTrend, getQuips, getQuipsByTab } from 'api/internal/quip'
 import { getFollowees, getFollowers, getUserMe, getUserpage, getUserpageAdvertises, getUserpageMedia } from 'api/internal/user'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/user/setting'
@@ -125,6 +125,7 @@ export const paymentMembershipJoinQuery = () =>
 export const paymentAdPriceQuery = (params: AdvertisePriceIn) =>
   queryOptions({ queryKey: queryKeys.paymentAdPrice(params), queryFn: () => toQuery(getPaymentAdPrice(params)), refetchOnMount: false })
 export const paymentAdSharesQuery = () => queryOptions({ queryKey: queryKeys.paymentAdShares, queryFn: () => toQuery(getPaymentAdShares()), refetchOnMount: false })
+export const paymentAdShareWorksQuery = (month: string) => queryOptions({ queryKey: queryKeys.paymentAdShareWorks(month), queryFn: () => toQuery(getPaymentAdShareWorks(month)) })
 export const paymentAdShareChannelQuery = (channelUlid: string) =>
   queryOptions({ queryKey: queryKeys.paymentAdShareChannel(channelUlid), queryFn: () => toQuery(getPaymentAdShareChannel(channelUlid)), refetchOnMount: false })
 
@@ -151,6 +152,7 @@ export const manageSeriesListQuery = (channelUlid: string) =>
   queryOptions({ queryKey: queryKeys.manageSeriesList(channelUlid), queryFn: () => toQuery(getSeriesListMe(channelUlid)), refetchOnMount: false })
 export const manageSeriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageSeries(ulid), queryFn: () => toQuery(getSeriesMe(ulid)), refetchOnMount: false })
 export const manageAdvertiseQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageAdvertise(ulid), queryFn: () => toQuery(getAdvertise(ulid)), refetchOnMount: false })
+export const manageAdvertiseReportQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageAdvertiseReport(ulid), queryFn: () => toQuery(getAdvertiseReport(ulid)) })
 export const manageAnalyticsQuery = (params: AnalyticsIn) =>
   queryOptions({ queryKey: queryKeys.manageAnalytics(params), queryFn: () => toQuery(getAnalytics(params)), refetchOnMount: false })
 export const manageAnalyticsCompareQuery = (params: AnalyticsCompareIn) =>

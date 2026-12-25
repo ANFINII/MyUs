@@ -57,6 +57,7 @@ export const apiPaymentMembershipCancel = base + '/payment/membership/cancel'
 export const apiPaymentAdPrice = base + '/payment/advertise/price'
 export const apiPaymentAdCheckout = base + '/payment/advertise/checkout'
 export const apiPaymentAdShares = base + '/payment/advertise/share'
+export const apiPaymentAdShareWorks = base + '/payment/advertise/share/work'
 export const apiPaymentAdShareChannel = base + '/payment/advertise/share/channel'
 export const apiPaymentSeller = base + '/payment/seller'
 export const apiPaymentSellerOnboard = base + '/payment/seller/onboard'
@@ -72,6 +73,7 @@ export const apiAdvertises = base + '/advertise'
 export const apiAdvertise = (ulid: string) => base + `/advertise/${ulid}`
 export const apiAdvertiseView = (ulid: string) => base + `/advertise/${ulid}/view`
 export const apiAdvertiseLog = (ulid: string) => base + `/advertise/${ulid}/log`
+export const apiAdvertiseReport = (ulid: string) => base + `/advertise/${ulid}/report`
 
 // Analytics
 export const apiAnalytics = base + '/analytics'

@@ -3447,6 +3447,63 @@
         ]
       }
     },
+    "/api/payment/advertise/share/work": {
+      "get": {
+        "operationId": "myus_adapter_inbound_payment_router_list_advertise_share_work",
+        "summary": "List Advertise Share Work",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "month",
+            "schema": {
+              "format": "date",
+              "title": "Month",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PaymentAdvertiseShareWorkOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Payment"
+        ]
+      }
+    },
     "/api/payment/advertise/share/channel": {
       "get": {
         "operationId": "myus_adapter_inbound_payment_router_get_advertise_share_channel",
@@ -4507,6 +4564,58 @@
           },
           "required": true
         }
+      }
+    },
+    "/api/advertise/{ulid}/report": {
+      "get": {
+        "operationId": "myus_adapter_inbound_advertise_router_get_report",
+        "summary": "Get Report",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvertiseReportOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Advertise"
+        ]
       }
     },
     "/api/analytics": {
@@ -15901,6 +16010,47 @@
         "title": "PaymentAdvertiseShareOut",
         "type": "object"
       },
+      "PaymentAdvertiseShareWorkOut": {
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "play_count": {
+            "title": "Play Count",
+            "type": "integer"
+          },
+          "click_count": {
+            "title": "Click Count",
+            "type": "integer"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/ChannelOut"
+          }
+        },
+        "required": [
+          "media_type",
+          "ulid",
+          "title",
+          "play_count",
+          "click_count",
+          "amount",
+          "channel"
+        ],
+        "title": "PaymentAdvertiseShareWorkOut",
+        "type": "object"
+      },
       "AdShareStatus": {
         "enum": [
           "Disabled",
@@ -16421,6 +16571,106 @@
           "source"
         ],
         "title": "AdvertiseLogIn",
+        "type": "object"
+      },
+      "AdvertiseReportMediaOut": {
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "media_type",
+          "count"
+        ],
+        "title": "AdvertiseReportMediaOut",
+        "type": "object"
+      },
+      "AdvertiseReportOut": {
+        "properties": {
+          "play_count": {
+            "title": "Play Count",
+            "type": "integer"
+          },
+          "charged_play_count": {
+            "title": "Charged Play Count",
+            "type": "integer"
+          },
+          "click_count": {
+            "title": "Click Count",
+            "type": "integer"
+          },
+          "charged_click_count": {
+            "title": "Charged Click Count",
+            "type": "integer"
+          },
+          "counted_from": {
+            "format": "date",
+            "title": "Counted From",
+            "type": "string"
+          },
+          "play_counts": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Play Counts",
+            "type": "array"
+          },
+          "click_counts": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Click Counts",
+            "type": "array"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/AdvertiseReportSourceOut"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "medias": {
+            "items": {
+              "$ref": "#/components/schemas/AdvertiseReportMediaOut"
+            },
+            "title": "Medias",
+            "type": "array"
+          }
+        },
+        "required": [
+          "play_count",
+          "charged_play_count",
+          "click_count",
+          "charged_click_count",
+          "counted_from",
+          "play_counts",
+          "click_counts",
+          "sources",
+          "medias"
+        ],
+        "title": "AdvertiseReportOut",
+        "type": "object"
+      },
+      "AdvertiseReportSourceOut": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/AdLogSource"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "source",
+          "count"
+        ],
+        "title": "AdvertiseReportSourceOut",
         "type": "object"
       },
       "AnalyticsIn": {

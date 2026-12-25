@@ -14,7 +14,7 @@ from myus.db.models.log import AdvertiseLog
 from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentSeller
 from myus.db.models.user import User
 from myus.usecase.payment.ad_share import convert, core
-from myus.usecase.payment.ad_share.core import close_ad_shares, enable_ad_share_channel, get_ad_share_channel, get_ad_shares, get_monthly_ad_shares, transfer_ad_shares
+from myus.usecase.payment.ad_share.core import close_ad_shares, enable_ad_share_channel, get_ad_share_channel, get_ad_share_works, get_ad_shares, get_monthly_ad_shares, transfer_ad_shares
 from myus.usecase.payment.event.core import process_payment_events
 from myus.usecase.payment.ledger.core import export_ledger, reproject_ledgers
 from myus.usecase.payment.seller.core import get_seller, onboard_seller
@@ -303,6 +303,24 @@ def test_unclosed_months_are_estimated(make_user: Callable[[str], User], fake_pa
 
     AdvertiseShareChannel.objects.update(started_at=None)
     assert [s.month for s in get_ad_shares(bob.id).ok_value] == ["2026-09"]
+
+
+@pytest.mark.django_db
+def test_work_shares_match_month_amount(make_user: Callable[[str], User]) -> None:
+    bob = make_user("bob")
+    video = open_channel(bob)
+    blog = Analytics.objects.create(owner=bob, channel=video.channel, object_type="Blog", object_id=bob.id, published_at=STARTED_AT)
+    add_log(open_channel(make_user("alice")), 9000, datetime(2026, 9, 20, tzinfo=JST))
+    add_log(video, 5000, STARTED_AT - timedelta(seconds=1))
+    add_log(video, 20, datetime(2026, 9, 20, tzinfo=JST))
+    add_log(blog, 1000, datetime(2026, 9, 21, tzinfo=JST))
+    add_log(blog, 0, datetime(2026, 9, 22, tzinfo=JST))
+    add_log(video, 7000, datetime(2026, 10, 1, tzinfo=JST))
+
+    works = get_ad_share_works(bob.id, date(2026, 9, 1)).ok_value
+
+    assert [(w.media_type.value, w.play_count, w.click_count, w.amount) for w in works] == [("Blog", 1, 0, 700), ("Video", 1, 0, 14)]
+    assert [s.amount for s in get_monthly_ad_shares(date(2026, 9, 1)).ok_value if s.author.nickname == "bob"] == [714]
 
 
 @pytest.mark.django_db

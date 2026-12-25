@@ -108,3 +108,7 @@ def ad_charge(ad: AdvertiseData, type: AdLogType) -> int:
 
 def ad_share(amount: int) -> int:
     return amount * AD_SHARE_RATE // 100
+
+
+def ad_work_share(amount: int) -> int:
+    return (amount * AD_SHARE_RATE + 50) // 100

@@ -113,6 +113,16 @@ class PaymentAdvertiseShareOut(BaseModel):
     transferred_at: datetime | None
 
 
+class PaymentAdvertiseShareWorkOut(BaseModel):
+    media_type: MediaType
+    ulid: str
+    title: str
+    play_count: int
+    click_count: int
+    amount: int
+    channel: ChannelOut
+
+
 class PaymentAdvertiseShareChannelIn(BaseModel):
     channel_ulid: str
 

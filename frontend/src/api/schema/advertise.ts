@@ -71,6 +71,28 @@ export interface AdvertiseLogIn {
   source: AdLogSource
 }
 
+export interface AdvertiseReportSourceOut {
+  source: AdLogSource
+  count: number
+}
+
+export interface AdvertiseReportMediaOut {
+  mediaType: MediaType
+  count: number
+}
+
+export interface AdvertiseReportOut {
+  playCount: number
+  chargedPlayCount: number
+  clickCount: number
+  chargedClickCount: number
+  countedFrom: Date
+  playCounts: number[]
+  clickCounts: number[]
+  sources: AdvertiseReportSourceOut[]
+  medias: AdvertiseReportMediaOut[]
+}
+
 export interface AdvertisePriceIn {
   weeks: number
   format: AdFormat

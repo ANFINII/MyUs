@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from datetime import datetime
+from myus.domain.channel.data import ChannelData
 from myus.utils.enum.advertise import AdShareStatus
+from myus.utils.enum.media import MediaType
 from ...user.dto import AuthorDTO
 
 
@@ -11,6 +13,17 @@ class AdShareDTO:
     transfer_amount: int
     is_estimated: bool
     transferred_at: datetime | None
+
+
+@dataclass(frozen=True, slots=True)
+class AdShareWorkDTO:
+    media_type: MediaType
+    ulid: str
+    title: str
+    play_count: int
+    click_count: int
+    amount: int
+    channel: ChannelData
 
 
 @dataclass(frozen=True, slots=True)

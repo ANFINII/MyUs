@@ -1,8 +1,8 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { AdvertisePriceIn, AdvertisePriceOut } from 'api/schema/advertise'
-import { PaymentAdvertiseCheckoutIn, PaymentAdvertiseShareChannelIn, PaymentAdvertiseShareChannelOut, PaymentAdvertiseShareOut, PaymentCancelOut, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipJoinOut, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentPurchaseOut, PaymentSaleOut, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSellerPurchaseOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentSubscriptionOut } from 'api/schema/payment'
-import { apiPaymentAdCheckout, apiPaymentAdPrice, apiPaymentAdShareChannel, apiPaymentAdShares, apiPaymentMembership, apiPaymentMembershipCancel, apiPaymentMembershipCheckout, apiPaymentMembershipJoin, apiPaymentMethod, apiPaymentPlans, apiPaymentProductCheckout, apiPaymentPurchase, apiPaymentSeller, apiPaymentSellerOnboard, apiPaymentSellerPurchase, apiPaymentSellerSales, apiPaymentSubscription, apiPaymentSubscriptionCancel, apiPaymentSubscriptionCheckout } from 'api/uri'
+import { PaymentAdvertiseCheckoutIn, PaymentAdvertiseShareChannelIn, PaymentAdvertiseShareChannelOut, PaymentAdvertiseShareOut, PaymentAdvertiseShareWorkOut, PaymentCancelOut, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipJoinOut, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentPurchaseOut, PaymentSaleOut, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSellerPurchaseOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentSubscriptionOut } from 'api/schema/payment'
+import { apiPaymentAdCheckout, apiPaymentAdPrice, apiPaymentAdShareChannel, apiPaymentAdShares, apiPaymentAdShareWorks, apiPaymentMembership, apiPaymentMembershipCancel, apiPaymentMembershipCheckout, apiPaymentMembershipJoin, apiPaymentMethod, apiPaymentPlans, apiPaymentProductCheckout, apiPaymentPurchase, apiPaymentSeller, apiPaymentSellerOnboard, apiPaymentSellerPurchase, apiPaymentSellerSales, apiPaymentSubscription, apiPaymentSubscriptionCancel, apiPaymentSubscriptionCheckout } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getPaymentSubscription = async (): Promise<ApiOut<PaymentSubscriptionOut>> => {
@@ -71,6 +71,10 @@ export const postPaymentAdCheckout = async (request: PaymentAdvertiseCheckoutIn)
 
 export const getPaymentAdShares = async (): Promise<ApiOut<PaymentAdvertiseShareOut[]>> => {
   return await apiOut(apiClient('json').get(apiPaymentAdShares))
+}
+
+export const getPaymentAdShareWorks = async (month: string): Promise<ApiOut<PaymentAdvertiseShareWorkOut[]>> => {
+  return await apiOut(apiClient('json').get(apiPaymentAdShareWorks, { params: { month: `${month}-01` } }))
 }
 
 export const getPaymentAdShareChannel = async (channelUlid: string): Promise<ApiOut<PaymentAdvertiseShareChannelOut>> => {

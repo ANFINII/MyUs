@@ -1,11 +1,11 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
 from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData, CheckoutCreatedData, CheckoutFailedData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PlanChangeFailedData, PlanChangeSuccessData, RevokeFailedData, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardFailedData, WebhookVerifiedData, WebhookVerifyFailedData
 from myus.domain.payment.subscription.validation import is_subscription_canceled
 from myus.usecase.advertise.core import get_ad_price
-from myus.usecase.payment.ad_share.core import enable_ad_share_channel, get_ad_share_channel, get_ad_shares
+from myus.usecase.payment.ad_share.core import enable_ad_share_channel, get_ad_share_channel, get_ad_share_works, get_ad_shares
 from myus.usecase.payment.advertise.core import create_ad_checkout
 from myus.usecase.payment.event.core import verify_webhook, receive_payment_event
 from myus.usecase.payment.purchase.core import get_purchases, get_seller_purchases
@@ -18,7 +18,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, 
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.payment import PaymentProvider, SubscriptionStatus, WebhookVerifyError
 from myus.utils.functions.common import create_url
-from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentMembershipJoinOut, PaymentMembershipMemberOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseShareOut, PaymentAdvertiseShareChannelIn, PaymentAdvertiseShareChannelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentPurchaseOut, PaymentSellerPurchaseOut, PaymentSellerOnboardOut, PaymentWebhookOut
+from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentMembershipJoinOut, PaymentMembershipMemberOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseShareOut, PaymentAdvertiseShareWorkOut, PaymentAdvertiseShareChannelIn, PaymentAdvertiseShareChannelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentPurchaseOut, PaymentSellerPurchaseOut, PaymentSellerOnboardOut, PaymentWebhookOut
 from ..advertise.schema import AdvertisePriceIn, AdvertisePriceOut
 from ..auth.router import auth_check
 from ..channel.convert import convert_channel
@@ -542,6 +542,26 @@ class PaymentAPI:
 
         shares = shares_ret.ok_value
         return 200, [PaymentAdvertiseShareOut(month=s.month, amount=s.amount, transfer_amount=s.transfer_amount, is_estimated=s.is_estimated, transferred_at=s.transferred_at) for s in shares]
+
+    @staticmethod
+    @router.get("/advertise/share/work", response={200: list[PaymentAdvertiseShareWorkOut], 400: ErrorOut, 500: ErrorOut})
+    def list_advertise_share_work(request: HttpRequest, month: date):
+        log.info("request", month=month)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        works_ret = get_ad_share_works(user_id, month)
+        if works_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        works = works_ret.ok_value
+        return 200, [PaymentAdvertiseShareWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, play_count=w.play_count, click_count=w.click_count, amount=w.amount, channel=convert_channel(w.channel)) for w in works]
 
     @staticmethod
     @router.get("/advertise/share/channel", response={200: PaymentAdvertiseShareChannelOut, 400: ErrorOut, 500: ErrorOut})

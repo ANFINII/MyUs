@@ -10,8 +10,8 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result, ValidateError
 from myus.utils.enum.advertise import AdShareStatus
 from myus.utils.functions.transaction import atomic_result
-from .convert import get_channel_view_count_data, get_estimated_shares_data, get_new_shares_data, get_share_channel_data, get_shares_data, get_waiting_shares_data, save_new_shares_data, share_status, transfer_share_data
-from .dto import AdShareChannelDTO, AdShareDTO, AdShareMonthlyDTO, AdShareTransferDTO
+from .convert import get_channel_view_count_data, get_estimated_shares_data, get_new_shares_data, get_share_channel_data, get_share_works_data, get_shares_data, get_waiting_shares_data, save_new_shares_data, share_status, transfer_share_data
+from .dto import AdShareChannelDTO, AdShareDTO, AdShareMonthlyDTO, AdShareTransferDTO, AdShareWorkDTO
 from ..seller.convert import get_payment_seller_data
 from ...channel.core import get_channel_data
 from ...user.convert import get_author_map_data
@@ -39,6 +39,15 @@ def get_ad_shares(user_id: int) -> Result[list[AdShareDTO], FatalError]:
         AdShareDTO(month=o.month, amount=o.amount, transfer_amount=o.transfer_amount, is_estimated=o.id == 0, transferred_at=o.transferred_at)
         for o in estimated_objs + objs
     ])
+
+
+@Result.shield_exception()
+def get_ad_share_works(user_id: int, month: date) -> Result[list[AdShareWorkDTO], FatalError]:
+    works_ret = get_share_works_data(user_id, month)
+    if works_ret.is_err:
+        return Result.err(works_ret.err_value)
+
+    return Result.ok(works_ret.ok_value)
 
 
 @Result.shield_exception()
