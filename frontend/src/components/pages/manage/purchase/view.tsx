@@ -22,6 +22,7 @@ import Tabs from 'components/parts/Tabs'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import TextLink from 'components/widgets/TextLink'
+import AdShareWorks from './AdShareWorks'
 import SalesCsv from './SalesCsv'
 import style from './Purchase.module.scss'
 import ManageHeader from '../_container/Header'
@@ -208,6 +209,8 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
     },
   ]
 
+  const formatMonth = (month: string): string => toDate(`${month}-01T00:00:00`).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long' })
+
   const shareStatus = (p: PaymentAdvertiseShareOut) => {
     if (p.isEstimated) return <Badge label={t('manage.adShare.estimated')} color="blue" />
     if (p.transferredAt) return <Badge label={t('manage.adShare.transferred')} color="green" />
@@ -221,7 +224,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       sortable: true,
       sortValue: (p) => p.month,
       className: table.normal,
-      cell: (p) => toDate(`${p.month}-01T00:00:00`).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long' }),
+      cell: (p) => formatMonth(p.month),
     },
     {
       key: 'amount',
@@ -305,7 +308,12 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
         <DataListTable table={{ datas: purchases, columns: purchaseColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} />
       )}
       {tab === 'sale' && <DataListTable table={{ datas: saleWorkItems(channel === '' ? sales : sales.filter((p) => p.channel.ulid === channel)), columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}` }} />}
-      {tab === 'adShare' && <DataListTable table={{ datas: shares, columns: shareColumns, rowKey: (p) => p.month }} />}
+      {tab === 'adShare' && (
+        <>
+          <DataListTable table={{ datas: shares, columns: shareColumns, rowKey: (p) => p.month }} />
+          <AdShareWorks shares={shares} formatMonth={formatMonth} />
+        </>
+      )}
       {tab === 'membership' && <DataListTable table={{ datas: joins, columns: joinColumns, rowKey: (p) => `${p.channel.ulid}-${toDate(p.startedAt).getTime()}` }} />}
     </Main>
   )

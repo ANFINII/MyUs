@@ -9,18 +9,21 @@ from myus.domain.advertise.log.data import AdvertiseLogData
 from myus.domain.advertise.log.interface import AdvertiseLogInterface, FilterOption as LogFilterOption, PageOption as LogPageOption, SortOption as LogSortOption
 from myus.domain.advertise.price import ACTIVE_USER_DAYS, ad_charge, ad_price, ad_used_days, format_rate, weekly_price
 from myus.domain.analytics.data import AnalyticsData
+from myus.domain.analytics.interface import AnalyticsInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.access_log import AccessType
 from myus.utils.enum.advertise import AdType, AdFormat, AdLogType, AdLogSource
 from myus.utils.enum.i18n import Currency, Region
-from .dto import AdvertisePriceDTO
+from myus.utils.enum.media import MediaType
+from .dto import AdvertisePriceDTO, AdvertiseReportDTO, AdvertiseReportMediaDTO, AdvertiseReportSourceDTO
 from ..access_log.convert import get_active_user_count_data, save_access_data
 from ..analytics.convert import save_analytics_ids_data
 
 
 AD_LOG_INTERVAL = timedelta(minutes=5)
 AD_PLAY_LIMIT = 3
+AD_LOG_BATCH_SIZE = 1000
 
 
 @Result.shield_exception()
@@ -40,6 +43,84 @@ def save_view_count_data(ad_id: int, view_count: int, ip_address: str) -> Result
 
     new_view_count = view_count_ret.ok_value
     return Result.ok(new_view_count)
+
+
+@Result.shield_exception()
+def get_ad_logs_data(filter: LogFilterOption) -> Result[list[AdvertiseLogData], FatalError]:
+    repo = injector.get(AdvertiseLogInterface)
+    ids_ret = repo.get_ids(filter, LogSortOption(is_asc=True), LogPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    logs: list[AdvertiseLogData] = []
+    for i in range(0, len(ids), AD_LOG_BATCH_SIZE):
+        objs_ret = repo.bulk_get(ids[i:i + AD_LOG_BATCH_SIZE])
+        if objs_ret.is_err:
+            return Result.err(objs_ret.err_value)
+
+        objs = objs_ret.ok_value
+        logs.extend(objs)
+
+    return Result.ok(logs)
+
+
+@Result.shield_exception()
+def get_ad_click_count_data(ad: AdvertiseData) -> Result[int, FatalError]:
+    if ad.type != AdType.ALL:
+        return Result.ok(ad.view_count)
+
+    repo = injector.get(AdvertiseLogInterface)
+    ids_ret = repo.get_ids(LogFilterOption(advertise_id=ad.id, type=AdLogType.CLICK), LogSortOption(), LogPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    return Result.ok(len(ids))
+
+
+def report_range(ad: AdvertiseData, logs: list[AdvertiseLogData], today: date) -> tuple[date, date]:
+    logged = [timezone.localdate(o.created_at) for o in logs]
+    ends_on = ad.ends_on if ad.ends_on is not None else today
+    starts_on = ad.ends_on - timedelta(days=ad.weeks * 7 - 1) if ad.ends_on is not None else today
+    counted_from = min([starts_on, today, *logged])
+    counted_to = min(max([ends_on, *logged]), today)
+    return counted_from, counted_to
+
+
+@Result.shield_exception()
+def get_ad_report_data(ad: AdvertiseData) -> Result[AdvertiseReportDTO, FatalError]:
+    logs_ret = get_ad_logs_data(LogFilterOption(advertise_id=ad.id))
+    if logs_ret.is_err:
+        return Result.err(logs_ret.err_value)
+
+    logs = logs_ret.ok_value
+    plays = [o for o in logs if o.type == AdLogType.PLAY]
+    clicks = [o for o in logs if o.type == AdLogType.CLICK]
+    repo = injector.get(AnalyticsInterface)
+    analytics_ret = repo.bulk_get(list({o.analytics_id for o in clicks}))
+    if analytics_ret.is_err:
+        return Result.err(analytics_ret.err_value)
+
+    analytics = analytics_ret.ok_value
+    media_type_map = {a.id: MediaType(a.object_type.value) for a in analytics}
+    counted_from, counted_to = report_range(ad, logs, timezone.localdate())
+    days = [counted_from + timedelta(days=i) for i in range((counted_to - counted_from).days + 1)]
+    play_days = Counter(timezone.localdate(o.created_at) for o in plays)
+    click_days = Counter(timezone.localdate(o.created_at) for o in clicks)
+    source_counts = Counter(o.source for o in clicks)
+    media_counts = Counter(media_type_map[o.analytics_id] for o in clicks)
+    return Result.ok(AdvertiseReportDTO(
+        play_count=len(plays),
+        charged_play_count=len([o for o in plays if o.amount > 0]),
+        click_count=len(clicks),
+        charged_click_count=len([o for o in clicks if o.amount > 0]),
+        counted_from=counted_from,
+        play_counts=[play_days[d] for d in days],
+        click_counts=[click_days[d] for d in days],
+        sources=[AdvertiseReportSourceDTO(source=source, count=count) for source, count in source_counts.most_common()],
+        medias=[AdvertiseReportMediaDTO(media_type=media_type, count=count) for media_type, count in media_counts.most_common()],
+    ))
 
 
 def viewer_filter(user_id: int | None, ip_address: str) -> LogFilterOption:

@@ -498,7 +498,10 @@
       "estimated": "Estimated",
       "transferred": "Transferred",
       "waiting": "Pending",
-      "carriedOver": "Carried over"
+      "carriedOver": "Carried over",
+      "works": "Ad earnings by work",
+      "worksNote": "Only charged plays and clicks are counted. Amounts are rounded to the nearest yen, so the total may differ slightly from the monthly share.",
+      "deleted": "Deleted work"
     },
     "salesCsv": {
       "download": "Download statement",
@@ -681,7 +684,22 @@
       "statusActive": "Running",
       "statusEnded": "Ended",
       "statusCanceled": "Canceled",
-      "refundNote": "No refunds after you buy it. If a problem on our side keeps it from running, we'll refund you."
+      "refundNote": "No refunds after you buy it. If a problem on our side keeps it from running, we'll refund you.",
+      "reportOpen": "View",
+      "play": "Plays",
+      "click": "Clicks",
+      "charged": "Charged: {{count}}",
+      "impressionNote": "Times the ad was served",
+      "rateNote": "Clicks ÷ impressions",
+      "budget": "Budget",
+      "budgetRest": "Remaining",
+      "budgetVideoNote": "Each 5-second play uses 2 yen and each click uses 20 yen. The ad runs until the budget is used up. We charge up to 3 plays a day and 1 click per person, so the counts and the cost may not match.",
+      "budgetImageNote": "Each click uses 20 yen. The ad runs until the end of its period even after the budget is used up. We charge 1 click per person, so the counts and the cost may not match.",
+      "clickSource": "Where people clicked",
+      "sourceVideo": "In videos",
+      "sourceAside": "Ad section",
+      "clickMedia": "Media people clicked on",
+      "clickEmpty": "No clicks yet"
     },
     "analytics": {
       "media": "Media",

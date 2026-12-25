@@ -61,6 +61,7 @@ export const queryKeys = {
   paymentMembershipJoin: ['payment', 'membership', 'join'] as const,
   paymentAdPrice: (params: AdvertisePriceIn) => ['payment', 'advertisePrice', params] as const,
   paymentAdShares: ['payment', 'advertiseShare'] as const,
+  paymentAdShareWorks: (month: string) => ['payment', 'advertiseShareWork', month] as const,
   paymentAdShareChannel: (channelUlid: string) => ['payment', 'advertiseShareChannel', channelUlid] as const,
 
   subscribeChannels: ['subscribe', 'channels'] as const,
@@ -93,6 +94,7 @@ export const queryKeys = {
   manageAdvertiseAll: ['manage', 'advertise'] as const,
   manageAdvertises: (params: SearchIn) => ['manage', 'advertise', params] as const,
   manageAdvertise: (ulid: string) => ['manage', 'advertise', ulid] as const,
+  manageAdvertiseReport: (ulid: string) => ['manage', 'advertise', ulid, 'report'] as const,
   manageAnalytics: (params: AnalyticsIn) => ['manage', 'analytics', params] as const,
   manageAnalyticsCompare: (params: AnalyticsCompareIn) => ['manage', 'analytics', 'compare', params] as const,
   manageAnalyticsMedia: (mediaType: string, ulid: string, period: AnalyticsPeriod) => ['manage', 'analytics', mediaType, ulid, period] as const,

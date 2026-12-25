@@ -1,0 +1,80 @@
+.buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.info_image {
+  flex-shrink: 0;
+  width: 160px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+
+  @media screen and (max-width: 760px) {
+    width: 96px;
+    height: 54px;
+  }
+}
+
+.info_text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.info_meta {
+  font-size: 12px;
+  color: rgb(100, 100, 100);
+}
+
+.info_title {
+  font-size: 20px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.cards {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+  @media screen and (max-width: 760px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid rgb(230, 230, 230);
+  border-radius: 8px;
+  background: rgb(255, 255, 255);
+}
+
+.total_label {
+  font-size: 13px;
+  color: rgb(100, 100, 100);
+}
+
+.total_value {
+  font-size: 18px;
+  font-weight: bold;
+  color: rgb(40, 40, 40);
+}
+
+.total_note {
+  font-size: 12px;
+  color: rgb(100, 100, 100);
+}

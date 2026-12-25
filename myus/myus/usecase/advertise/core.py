@@ -22,8 +22,8 @@ from myus.utils.functions.map import prefecture_region, country_currency
 from myus.utils.functions.media import convert_ad_upload, probe_duration, probe_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from myus.utils.functions.validation import has_url
-from .convert import AD_PLAY_LIMIT, ad_pace, is_active, get_ad_play_count_data, save_view_count_data, save_ad_log_data, get_ad_price_data
-from .dto import AdvertiseCreateDTO, AdvertisePriceDTO, AdvertiseUpdateDTO
+from .convert import AD_PLAY_LIMIT, ad_pace, is_active, get_ad_click_count_data, get_ad_play_count_data, get_ad_report_data, save_view_count_data, save_ad_log_data, get_ad_price_data
+from .dto import AdvertiseCreateDTO, AdvertisePriceDTO, AdvertiseReportDTO, AdvertiseUpdateDTO
 from ..analytics.convert import media_analytics_data
 from ..media.common import get_media_repository
 from ..user.convert import get_author_map_data
@@ -157,10 +157,18 @@ def get_advertises_me(user_id: int, search: str, page: PageOption = PageOption(l
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    data = [replace(o,
-        image=create_url(o.image),
-        video=create_url(o.video),
-    ) for o in objs]
+    data: list[AdvertiseData] = []
+    for obj in objs:
+        click_count_ret = get_ad_click_count_data(obj)
+        if click_count_ret.is_err:
+            return Result.err(click_count_ret.err_value)
+
+        click_count = click_count_ret.ok_value
+        data.append(replace(obj,
+            image=create_url(obj.image),
+            video=create_url(obj.video),
+            view_count=click_count,
+        ))
 
     return Result.ok((data, total))
 
@@ -287,6 +295,24 @@ def get_advertise_me(user_id: int, ulid: str) -> Result[AdvertiseData, FindError
         image=create_url(obj.image),
         video=create_url(obj.video),
     ))
+
+
+@Result.shield_exception()
+def get_advertise_report(user_id: int, ulid: str) -> Result[AdvertiseReportDTO, FindError]:
+    obj_ret = get_advertise_me(user_id, ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj.type != AdType.ALL:
+        log.info("report not supported", ulid=ulid, user_id=user_id)
+        return Result.err(NotFoundError("error.adNotFound"))
+
+    report_ret = get_ad_report_data(obj)
+    if report_ret.is_err:
+        return Result.err(report_ret.err_value)
+
+    return Result.ok(report_ret.ok_value)
 
 
 @Result.shield_exception()

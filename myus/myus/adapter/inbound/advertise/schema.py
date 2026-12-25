@@ -62,6 +62,28 @@ class AdvertiseListOut(BaseModel):
     items: list[AdvertiseOut]
 
 
+class AdvertiseReportSourceOut(BaseModel):
+    source: AdLogSource
+    count: int
+
+
+class AdvertiseReportMediaOut(BaseModel):
+    media_type: MediaType
+    count: int
+
+
+class AdvertiseReportOut(BaseModel):
+    play_count: int
+    charged_play_count: int
+    click_count: int
+    charged_click_count: int
+    counted_from: date
+    play_counts: list[int]
+    click_counts: list[int]
+    sources: list[AdvertiseReportSourceOut]
+    medias: list[AdvertiseReportMediaOut]
+
+
 class AdvertiseViewOut(BaseModel):
     view_count: int
 

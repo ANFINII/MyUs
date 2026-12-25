@@ -365,6 +365,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `list_personal` | GET | `/api/advertise/personal/{user_ulid}` | `getPersonalAdvertises`（advertise.ts） |
 | `list_global` | GET | `/api/advertise/global` | `getGlobalAdvertises`（advertise.ts） |
 | `get` | GET | `/api/advertise/{ulid}` | `getAdvertise`（advertise.ts） |
+| `get_report` | GET | `/api/advertise/{ulid}/report` | `getAdvertiseReport`（advertise.ts） |
 | `update` | PUT | `/api/advertise/{ulid}` | `putAdvertise`（advertise.ts） |
 | `delete` | DELETE | `/api/advertise` | `deleteAdvertises`（advertise.ts） |
 | `create_view` | POST | `/api/advertise/{ulid}/view` | `postAdvertiseView`（advertise.ts） |
@@ -392,6 +393,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `get_advertise_price` | GET | `/api/payment/advertise/price` | `getPaymentAdPrice`（payment.ts） |
 | `create_advertise_checkout` | POST | `/api/payment/advertise/checkout` | `postPaymentAdCheckout`（payment.ts） |
 | `list_advertise_share` | GET | `/api/payment/advertise/share` | `getPaymentAdShares`（payment.ts） |
+| `list_advertise_share_work` | GET | `/api/payment/advertise/share/work` | `getPaymentAdShareWorks`（payment.ts） |
 | `get_advertise_share_channel` | GET | `/api/payment/advertise/share/channel` | `getPaymentAdShareChannel`（payment.ts） |
 | `create_advertise_share_channel` | POST | `/api/payment/advertise/share/channel` | `postPaymentAdShareChannel`（payment.ts） |
 | `get_seller` | GET | `/api/payment/seller` | `getPaymentSeller`（payment.ts） |

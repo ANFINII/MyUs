@@ -40,6 +40,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
 
   const handleCreate = () => router.push('/manage/advertise/create')
   const handleApply = (advertise: AdvertiseOut) => router.push(`/manage/advertise/${advertise.ulid}`)
+  const handleReport = (advertise: AdvertiseOut) => router.push(`/manage/advertise/${advertise.ulid}/report`)
 
   const statusCell = (advertise: AdvertiseOut): React.ReactNode => {
     if (advertise.status === AdStatus.Pending) {
@@ -100,6 +101,13 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       className: style.normal,
       cellClass: style.number,
       cell: (a) => a.viewCount,
+    },
+    {
+      key: 'report',
+      header: t('manage.table.detail'),
+      align: 'center',
+      className: style.normal,
+      cell: (a) => (a.type === AdType.All && a.status !== AdStatus.Pending ? <Button name={t('manage.advertise.reportOpen')} size="s" onClick={() => handleReport(a)} /> : '-'),
     },
     {
       key: 'endsOn',

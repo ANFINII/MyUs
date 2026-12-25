@@ -19,7 +19,7 @@ export const isAdVideoLong = (duration: number): boolean => {
   return duration <= 0 || duration > AD_VIDEO_MAX_SECONDS
 }
 
-const adRest = (advertise: AdvertiseOut): number => {
+export const adRest = (advertise: AdvertiseOut): number => {
   const { price, playAmount, clickAmount } = advertise
   return Math.max(price.amount - playAmount - clickAmount, 0)
 }

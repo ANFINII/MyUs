@@ -489,7 +489,10 @@
       "estimated": "見込み",
       "transferred": "送金済み",
       "waiting": "送金待ち",
-      "carriedOver": "繰り越し"
+      "carriedOver": "繰り越し",
+      "works": "作品ごとの広告収益",
+      "worksNote": "料金がかかった再生とクリックだけを数えます。1円未満を四捨五入するので、合計が月の分配額と少し違うことがあります。",
+      "deleted": "削除した作品"
     },
     "salesCsv": {
       "download": "明細をダウンロード",
@@ -671,7 +674,22 @@
       "statusActive": "掲載中",
       "statusEnded": "掲載終了",
       "statusCanceled": "キャンセル済み",
-      "refundNote": "申し込んだあとの返金はできません。不具合で掲載できないときは返金します。"
+      "refundNote": "申し込んだあとの返金はできません。不具合で掲載できないときは返金します。",
+      "reportOpen": "見る",
+      "play": "再生",
+      "click": "クリック",
+      "charged": "料金がかかった回数 {{count}}",
+      "impressionNote": "広告が選ばれて出た回数",
+      "rateNote": "クリック ÷ 表示回数",
+      "budget": "予算",
+      "budgetRest": "残り",
+      "budgetVideoNote": "5秒の再生1回で2円、クリック1回で20円を使います。使い切るまで掲載します。同じ人の再生は1日3回まで、クリックは1回までしか引かないので、回数と料金が合わないことがあります。",
+      "budgetImageNote": "クリック1回で20円を使います。使い切っても、掲載期間の終わりまで掲載します。同じ人のクリックは1回までしか引かないので、回数と料金が合わないことがあります。",
+      "clickSource": "クリックされた場所",
+      "sourceVideo": "動画の中",
+      "sourceAside": "広告の欄",
+      "clickMedia": "クリックされたメディア",
+      "clickEmpty": "まだクリックはありません"
     },
     "analytics": {
       "media": "メディア",

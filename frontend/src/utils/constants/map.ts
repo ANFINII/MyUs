@@ -169,6 +169,7 @@ export const pageTitleMap: Record<string, (t: TFunction) => string> = {
   '/manage/advertise': () => 'Advertise',
   '/manage/advertise/create': () => 'Advertise',
   '/manage/advertise/$ulid': () => 'Advertise',
+  '/manage/advertise/$ulid/report': () => 'Advertise',
   '/manage/purchase': () => 'Purchase',
   '/manage/analytics': () => 'Analytics',
   '/manage/analytics/compare': () => 'Analytics',

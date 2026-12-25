@@ -101,6 +101,16 @@ export interface PaymentAdvertiseShareOut {
   transferredAt?: Date
 }
 
+export interface PaymentAdvertiseShareWorkOut {
+  mediaType: MediaType
+  ulid: string
+  title: string
+  playCount: number
+  clickCount: number
+  amount: number
+  channel: ChannelOut
+}
+
 export interface PaymentAdvertiseShareChannelIn {
   channelUlid: string
 }

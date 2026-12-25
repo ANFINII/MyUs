@@ -60,6 +60,28 @@ export interface AdvertiseListOut {
   items: AdvertiseOut[]
 }
 
+export interface AdvertiseReportSourceOut {
+  source: AdLogSource
+  count: number
+}
+
+export interface AdvertiseReportMediaOut {
+  mediaType: MediaType
+  count: number
+}
+
+export interface AdvertiseReportOut {
+  playCount: number
+  chargedPlayCount: number
+  clickCount: number
+  chargedClickCount: number
+  countedFrom: Date
+  playCounts: number[]
+  clickCounts: number[]
+  sources: AdvertiseReportSourceOut[]
+  medias: AdvertiseReportMediaOut[]
+}
+
 export interface AdvertiseViewOut {
   viewCount: number
 }
