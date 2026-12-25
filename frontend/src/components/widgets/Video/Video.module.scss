@@ -84,14 +84,14 @@
     stroke-linejoin: miter;
   }
 
-  .skip_icon {
-    overflow: visible;
+  .track_icon {
+    width: 24px;
+    height: 24px;
+  }
 
-    path {
-      stroke: currentColor;
-      stroke-linejoin: round;
-      stroke-width: 0.6px;
-    }
+  &:disabled {
+    color: rgb(100, 100, 100);
+    background: none;
   }
 }
 
@@ -437,6 +437,12 @@
     opacity: 0;
   }
 
+  .tooltip_label {
+    max-width: 240px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
   .tooltip_key {
     padding: 0 4px;
     font-family: inherit;
@@ -557,5 +563,21 @@
 @container player (max-width: 500px) {
   .optional {
     display: none;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .menu {
+    width: 100%;
+    max-width: 100%;
+    max-height: 80dvh;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.3);
+    background: rgb(20, 20, 20);
+
+    .menu_item,
+    .menu_back {
+      min-height: 40px;
+    }
   }
 }

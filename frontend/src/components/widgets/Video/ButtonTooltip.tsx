@@ -14,7 +14,7 @@ export default function VideoButtonTooltip(props: Props): React.JSX.Element {
     <Tooltip.Root side="top">
       <Tooltip.Trigger render={children} />
       <Tooltip.Popup className={style.tooltip}>
-        <Tooltip.Label>{label}</Tooltip.Label>
+        <Tooltip.Label className={style.tooltip_label}>{label}</Tooltip.Label>
         <Tooltip.Shortcut className={style.tooltip_key}>{shortcut}</Tooltip.Shortcut>
       </Tooltip.Popup>
     </Tooltip.Root>

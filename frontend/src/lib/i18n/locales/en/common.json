@@ -1604,6 +1604,8 @@
     "apply": "Apply"
   },
   "video": {
+    "prev": "Previous: {{title}}",
+    "next": "Next: {{title}}",
     "speed": "Speed",
     "quality": "Quality",
     "normalSpeed": "Normal",

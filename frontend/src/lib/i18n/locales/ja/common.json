@@ -1587,6 +1587,8 @@
     "apply": "付ける"
   },
   "video": {
+    "prev": "前へ：{{title}}",
+    "next": "次へ：{{title}}",
     "speed": "速度",
     "quality": "画質",
     "normalSpeed": "標準",

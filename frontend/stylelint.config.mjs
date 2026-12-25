@@ -29,6 +29,6 @@ export default {
   },
   overrides: [
     { files: ['src/styles/mixin/tiptap.scss'], rules: { 'declaration-property-value-disallowed-list': { cursor: ['not-allowed'], padding: [THREE_VALUES], margin: [THREE_VALUES], inset: [THREE_VALUES] } } },
-    { files: ['src/styles/reset.scss'], rules: { 'declaration-no-important': null } },
+    { files: ['src/styles/reset.scss', 'src/components/widgets/Video/SettingsMenu.module.scss'], rules: { 'declaration-no-important': null } },
   ],
 }

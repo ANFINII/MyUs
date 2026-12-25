@@ -12,7 +12,6 @@ import {
   MuteButton,
   PiPButton,
   PlayButton,
-  SeekButton,
   SeekIndicator,
   Slider,
   StatusIndicator,
@@ -24,7 +23,8 @@ import {
 } from '@videojs/react'
 import { AirPlayEnterIcon, AirPlayExitIcon, PipEnterIcon, PipExitIcon, VolumeHighIcon, VolumeLowIcon, VolumeOffIcon } from '@videojs/react/icons'
 import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
-import { MediaType } from 'utils/constants/enum'
+import { VideoOut } from 'api/schema/media'
+import { MediaType, VideoType } from 'utils/constants/enum'
 import { barColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { SKIP_SECONDS, getVolume, parseStartTime, saveVolume } from 'utils/functions/media/common'
@@ -36,7 +36,7 @@ import { useVideoPip } from 'components/hooks/useVideoPip'
 import { useWatch } from 'components/hooks/useWatch'
 import IconFullscreen from 'components/parts/Icon/Fullscreen'
 import IconPlay from 'components/parts/Icon/Play'
-import IconSkip from 'components/parts/Icon/Skip'
+import IconSkipTrack from 'components/parts/Icon/SkipTrack'
 import IconTheater from 'components/parts/Icon/Theater'
 import VideoButtonTooltip from './ButtonTooltip'
 import VideoSettingsMenu from './SettingsMenu'
@@ -56,12 +56,14 @@ interface Props {
   autoPlay: boolean
   isAdvertise: boolean
   isTheater: boolean
+  seriesItems: VideoOut[]
   renderBreak?: (onEnd: () => void) => React.ReactNode
+  onSelect?: (ulid: string) => void
   onTheater?: () => void
 }
 
 export default function VideoSkin(props: Props): React.JSX.Element {
-  const { src, poster, ulid, scene, autoPlay, isAdvertise, isTheater, renderBreak, onTheater } = props
+  const { src, poster, ulid, scene, autoPlay, isAdvertise, isTheater, seriesItems, renderBreak, onSelect, onTheater } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -77,6 +79,13 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const [isBreak, setIsBreak] = useState<boolean>(false)
 
   const thumbnails = sceneThumbnails(scene, duration)
+  const tracks = seriesItems.filter((item) => item.type !== VideoType.Short)
+  const trackIndex = tracks.findIndex((item) => item.ulid === ulid)
+  const hasTracks = trackIndex >= 0 && tracks.length > 1
+  const prev = tracks[trackIndex - 1]
+  const next = tracks[trackIndex + 1]
+  const prevLabel = prev ? t('video.prev', { title: prev.title }) : undefined
+  const nextLabel = next ? t('video.next', { title: next.title }) : undefined
   const handleVolumeChange = (e: SyntheticEvent<HTMLVideoElement>) => saveVolume(e.currentTarget.volume)
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -129,11 +138,17 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const handleEnded = () => {
     handleWatchPause()
     clearResumeTime(ulid)
+    if (next) onSelect?.(next.ulid)
   }
 
   const handleBreakEnd = async () => {
     setIsBreak(false)
     await store.play()
+  }
+
+  const handleSelect = (item: VideoOut) => () => {
+    mediaRef.current?.pause()
+    onSelect?.(item.ulid)
   }
 
   return (
@@ -219,28 +234,20 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                   )}
                 />
               </VideoButtonTooltip>
-              <VideoButtonTooltip>
-                <SeekButton
-                  seconds={-SKIP_SECONDS}
-                  className={cx(style.button, style.optional)}
-                  render={(props) => (
-                    <button {...props}>
-                      <IconSkip size="20" type="back" className={style.skip_icon} />
+              {hasTracks && (
+                <>
+                  <VideoButtonTooltip label={prevLabel}>
+                    <button type="button" className={style.button} aria-label={prevLabel} disabled={!prev} onClick={prev && handleSelect(prev)}>
+                      <IconSkipTrack size="24" type="prev" isFill className={style.track_icon} />
                     </button>
-                  )}
-                />
-              </VideoButtonTooltip>
-              <VideoButtonTooltip>
-                <SeekButton
-                  seconds={SKIP_SECONDS}
-                  className={cx(style.button, style.optional)}
-                  render={(props) => (
-                    <button {...props}>
-                      <IconSkip size="20" type="forward" className={style.skip_icon} />
+                  </VideoButtonTooltip>
+                  <VideoButtonTooltip label={nextLabel}>
+                    <button type="button" className={style.button} aria-label={nextLabel} disabled={!next} onClick={next && handleSelect(next)}>
+                      <IconSkipTrack size="24" type="next" isFill className={style.track_icon} />
                     </button>
-                  )}
-                />
-              </VideoButtonTooltip>
+                  </VideoButtonTooltip>
+                </>
+              )}
               <div className={style.volume}>
                 <VideoButtonTooltip>
                   <MuteButton
