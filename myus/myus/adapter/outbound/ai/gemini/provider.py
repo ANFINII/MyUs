@@ -17,7 +17,6 @@ BUSY_RETRY_COUNT = 2
 BUSY_RETRY_SECONDS = 3
 
 
-
 class GeminiProvider(AiInterface):
     @Result.shield_exception()
     def verify_key(self, api_key: str) -> Result[bool, FatalError]:

@@ -39,7 +39,6 @@ class Video(MediaModel, models.Model):
         ]
 
 
-
 # Audio
 class Audio(MediaModel, models.Model):
     """Audio"""

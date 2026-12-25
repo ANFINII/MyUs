@@ -80,4 +80,3 @@ def requeue_payment_events() -> Result[int, FatalError]:
 
     log.info("requeued", count=len(objs))
     return Result.ok(len(objs))
-

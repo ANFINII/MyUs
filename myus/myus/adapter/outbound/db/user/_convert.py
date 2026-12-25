@@ -104,7 +104,6 @@ def user_notification_data(user_notification: UserNotification) -> UserNotificat
     )
 
 
-
 def user_plan_data(user_plan: UserPlan) -> UserPlanData:
     return UserPlanData(
         plan=user_plan.plan,
@@ -191,7 +190,6 @@ def marshal_user_notification_data(user: User, data: UserAllData) -> UserNotific
         is_views=notification.is_views,
         is_relation=notification.is_relation,
     )
-
 
 
 def marshal_user_plan_data(user: User, data: UserAllData) -> UserPlan:

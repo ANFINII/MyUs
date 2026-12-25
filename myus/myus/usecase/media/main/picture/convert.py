@@ -56,7 +56,6 @@ def save_picture_data(data: PictureData, product: ProductData | None) -> Result[
     if analytics_ret.is_err:
         return Result.err(analytics_ret.err_value)
 
-
     product_ret = save_product_data(product) if product is not None else delete_products_data(ProductType.PICTURE, [data.id])
     if product_ret.is_err:
         return Result.err(product_ret.err_value)

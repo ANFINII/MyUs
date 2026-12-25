@@ -521,4 +521,3 @@ def close_message_poll(user_id: int, message_ulid: str) -> Result[MessagePollUpd
     poll_map = poll_map_ret.ok_value
     data = MessagePollUpdateDTO(chat_ulid=chats[0].ulid, user_ulid="", voted_option_ulids=[], poll=poll_map[obj.id])
     return Result.ok(data)
-

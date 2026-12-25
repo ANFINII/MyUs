@@ -45,7 +45,6 @@ def save_chat_data(data: ChatData, product: ProductData | None, extend_period: d
     if analytics_ret.is_err:
         return Result.err(analytics_ret.err_value)
 
-
     product_ret = save_product_data(product) if product is not None else delete_products_data(ProductType.CHAT, [data.id])
     if product_ret.is_err:
         return Result.err(product_ret.err_value)

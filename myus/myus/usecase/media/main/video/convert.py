@@ -44,7 +44,6 @@ def save_video_data(data: VideoData) -> Result[None, FatalError]:
     if analytics_ret.is_err:
         return Result.err(analytics_ret.err_value)
 
-
     return Result.ok(None)
 
 

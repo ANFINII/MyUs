@@ -14,7 +14,6 @@ TIMEOUT_SECONDS = 10
 GENERATE_TIMEOUT_SECONDS = 60
 
 
-
 class OpenAiProvider(AiInterface):
     @Result.shield_exception()
     def verify_key(self, api_key: str) -> Result[bool, FatalError]:

@@ -87,7 +87,6 @@ def convert_compare_prompt(works: list[AnalyticsCompareWorkDTO], metric: Analyti
     return "\n".join(lines)
 
 
-
 def convert_ai_json(text: str) -> dict[str, Any] | None:
     body = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
     try:
