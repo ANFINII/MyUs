@@ -60,6 +60,17 @@ export interface AdvertiseListOut {
   items: AdvertiseOut[]
 }
 
+export interface AdvertiseViewOut {
+  viewCount: number
+}
+
+export interface AdvertiseLogIn {
+  mediaType: MediaType
+  mediaUlid: string
+  type: AdLogType
+  source: AdLogSource
+}
+
 export interface AdvertiseReportSourceOut {
   source: AdLogSource
   count: number
@@ -80,17 +91,6 @@ export interface AdvertiseReportOut {
   clickCounts: number[]
   sources: AdvertiseReportSourceOut[]
   medias: AdvertiseReportMediaOut[]
-}
-
-export interface AdvertiseViewOut {
-  viewCount: number
-}
-
-export interface AdvertiseLogIn {
-  mediaType: MediaType
-  mediaUlid: string
-  type: AdLogType
-  source: AdLogSource
 }
 
 export interface AdvertisePriceIn {

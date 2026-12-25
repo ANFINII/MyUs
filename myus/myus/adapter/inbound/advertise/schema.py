@@ -62,6 +62,17 @@ class AdvertiseListOut(BaseModel):
     items: list[AdvertiseOut]
 
 
+class AdvertiseViewOut(BaseModel):
+    view_count: int
+
+
+class AdvertiseLogIn(BaseModel):
+    media_type: MediaType
+    media_ulid: str
+    type: AdLogType
+    source: AdLogSource
+
+
 class AdvertiseReportSourceOut(BaseModel):
     source: AdLogSource
     count: int
@@ -82,17 +93,6 @@ class AdvertiseReportOut(BaseModel):
     click_counts: list[int]
     sources: list[AdvertiseReportSourceOut]
     medias: list[AdvertiseReportMediaOut]
-
-
-class AdvertiseViewOut(BaseModel):
-    view_count: int
-
-
-class AdvertiseLogIn(BaseModel):
-    media_type: MediaType
-    media_ulid: str
-    type: AdLogType
-    source: AdLogSource
 
 
 class AdvertisePriceIn(BaseModel):

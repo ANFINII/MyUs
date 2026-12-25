@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import Router, File, Form, Query, UploadedFile
 from django.http import HttpRequest
 from myus.domain.advertise.interface import PageOption
-from myus.usecase.advertise.core import get_global_advertises, get_personal_advertises, increment_advertise_view, create_advertise_log, get_advertises_me, get_advertise_me, get_advertise_report, create_advertise, update_advertise, delete_advertises
+from myus.usecase.advertise.core import get_global_advertises, get_personal_advertises, increment_advertise_view, create_advertise_log, get_advertises_me, get_advertise_me, create_advertise, update_advertise, delete_advertises, get_advertise_report
 from myus.usecase.advertise.dto import AdvertiseCreateDTO, AdvertiseUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
@@ -126,43 +126,6 @@ class AdvertiseAPI:
         return 200, convert_advertises([obj], {})[0]
 
     @staticmethod
-    @router.get("/{ulid}/report", response={200: AdvertiseReportOut, 400: ErrorOut, 500: ErrorOut})
-    def get_report(request: HttpRequest, ulid: str):
-        log.info("request", ulid=ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        report_ret = get_advertise_report(user_id, ulid)
-        if report_ret.is_err:
-            message = report_ret.err_value.message
-            match report_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(report_ret.err_value)
-
-        report = report_ret.ok_value
-        return 200, AdvertiseReportOut(
-            play_count=report.play_count,
-            charged_play_count=report.charged_play_count,
-            click_count=report.click_count,
-            charged_click_count=report.charged_click_count,
-            counted_from=report.counted_from,
-            play_counts=report.play_counts,
-            click_counts=report.click_counts,
-            sources=[AdvertiseReportSourceOut(source=s.source, count=s.count) for s in report.sources],
-            medias=[AdvertiseReportMediaOut(media_type=m.media_type, count=m.count) for m in report.medias],
-        )
-
-    @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
     def update(request: HttpRequest, ulid: str, input: AdvertiseUpdateIn = Form(...), image: UploadedFile | None = File(None), video: UploadedFile | None = File(None)):
         log.info("request", ulid=ulid, input=input, image=image, video=video)
@@ -258,3 +221,40 @@ class AdvertiseAPI:
                     assert_never(ret.err_value)
 
         return 200, None
+
+    @staticmethod
+    @router.get("/{ulid}/report", response={200: AdvertiseReportOut, 400: ErrorOut, 500: ErrorOut})
+    def get_report(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        report_ret = get_advertise_report(user_id, ulid)
+        if report_ret.is_err:
+            message = report_ret.err_value.message
+            match report_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(report_ret.err_value)
+
+        report = report_ret.ok_value
+        return 200, AdvertiseReportOut(
+            play_count=report.play_count,
+            charged_play_count=report.charged_play_count,
+            click_count=report.click_count,
+            charged_click_count=report.charged_click_count,
+            counted_from=report.counted_from,
+            play_counts=report.play_counts,
+            click_counts=report.click_counts,
+            sources=[AdvertiseReportSourceOut(source=s.source, count=s.count) for s in report.sources],
+            medias=[AdvertiseReportMediaOut(media_type=m.media_type, count=m.count) for m in report.medias],
+        )

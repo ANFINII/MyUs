@@ -298,24 +298,6 @@ def get_advertise_me(user_id: int, ulid: str) -> Result[AdvertiseData, FindError
 
 
 @Result.shield_exception()
-def get_advertise_report(user_id: int, ulid: str) -> Result[AdvertiseReportDTO, FindError]:
-    obj_ret = get_advertise_me(user_id, ulid)
-    if obj_ret.is_err:
-        return Result.err(obj_ret.err_value)
-
-    obj = obj_ret.ok_value
-    if obj.type != AdType.ALL:
-        log.info("report not supported", ulid=ulid, user_id=user_id)
-        return Result.err(NotFoundError("error.adNotFound"))
-
-    report_ret = get_ad_report_data(obj)
-    if report_ret.is_err:
-        return Result.err(report_ret.err_value)
-
-    return Result.ok(report_ret.ok_value)
-
-
-@Result.shield_exception()
 def update_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, image: UploadedFile | None, video: UploadedFile | None) -> Result[None, InputError]:
     if has_url(input.url):
         return Result.err(ValidationError("error.urlInvalid"))
@@ -503,6 +485,24 @@ def create_advertise_log(user_id: int | None, ulid: str, media_type: MediaType, 
 
     log.error("save conflicted", ulid=ulid, media_ulid=media_ulid, type=type.value)
     return Result.ok(None)
+
+
+@Result.shield_exception()
+def get_advertise_report(user_id: int, ulid: str) -> Result[AdvertiseReportDTO, FindError]:
+    obj_ret = get_advertise_me(user_id, ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj.type != AdType.ALL:
+        log.info("report not supported", ulid=ulid, user_id=user_id)
+        return Result.err(NotFoundError("error.adNotFound"))
+
+    report_ret = get_ad_report_data(obj)
+    if report_ret.is_err:
+        return Result.err(report_ret.err_value)
+
+    return Result.ok(report_ret.ok_value)
 
 
 @Result.shield_exception()

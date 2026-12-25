@@ -97,5 +97,5 @@ class PaymentEvent(models.Model):
   - 閲覧や視聴の記録を作る補助の `create_view`・`create_watch` は、その API だけの操作として後ろに置く。アナリティクスは `get` → `get_compare` → `list_ai_history` → `create_ai_history` → `delete_ai_history` → `get_media` → `create_watch` → `create_impression` → `create_ai` → `create_media_ai` → `create_compare_ai`
   - その API だけの操作は、流れのあるものを起きる順 `create_upload` → `create_upload_part`、下のリソースを `get_hires` にする
   - パスが `/upload`・`/global`・`/subscribe` のように固定の語で始まる操作も、基本のメソッドの後ろに置く
-  - 例: 動画は `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → `create_upload` → `create_upload_part`、チャンネルは `create` → `list` → `update` → `archive` → `save_subscribe` → `list_subscribe`、広告は `create` → `list_me` → `list_personal` → `list_global` → `get` → `update` → `delete` → `create_view` → `create_log`
+  - 例: 動画は `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → `create_upload` → `create_upload_part`、チャンネルは `create` → `list` → `update` → `archive` → `save_subscribe` → `list_subscribe`、広告は `create` → `list_me` → `list_personal` → `list_global` → `get` → `update` → `delete` → `create_view` → `create_log` → `get_report`
 - FE の hooks と useState: [frontend.md](frontend.md) の「hooks の並び」「hooks の前後の変数」「useState」に従う
