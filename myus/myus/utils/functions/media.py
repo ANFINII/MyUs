@@ -222,11 +222,11 @@ def save_upload(file: UploadedFile | ContentFile, upload_type: UploadType, ulid:
     match upload_type:
         case ImageUpload.COMIC_PAGE:
             content, _ = strip_image_upload(file)
-            return save_page_thumbnail(content, comic_path(ulid, extension), comic_storage())
+            return save_thumbnail(content, comic_path(ulid, extension), PAGE_THUMBNAIL_WIDTH, PAGE_THUMBNAIL_HEIGHT, comic_storage())
         case ImageUpload():
-            path = image_upload_path(upload_type, ulid, extension)
-            if thumbnail_path(path) != path:
-                return save_thumbnail(resize_upload(file, THUMBNAIL_MAX_SIDE, THUMBNAIL_MAX_SIDE), path)
+            assert upload_type not in (ImageUpload.USER, ImageUpload.CHANNEL, ImageUpload.ADVERTISE, ImageUpload.QUIP), f"未対応のUploadType: {upload_type}"
+            content = resize_upload(file, THUMBNAIL_MAX_SIDE, THUMBNAIL_MAX_SIDE)
+            return save_thumbnail(content, image_path(upload_type, ulid, extension))
         case MediaUpload.VIDEO:
             path = video_path(upload_type, ulid, extension)
         case MediaUpload.ADVERTISE:
@@ -245,11 +245,11 @@ def create_small_thumbnail(file: File, width: int = SMALL_THUMBNAIL_WIDTH, heigh
     return content
 
 
-def save_thumbnail(file: File, path: str, width: int = SMALL_THUMBNAIL_WIDTH, height: int = SMALL_THUMBNAIL_HEIGHT) -> str:
+def save_thumbnail(file: File, path: str, width: int = SMALL_THUMBNAIL_WIDTH, height: int = SMALL_THUMBNAIL_HEIGHT, storage: Storage = default_storage) -> str:
     small = create_small_thumbnail(file, width, height)
     file.seek(0)
-    saved_path = default_storage.save(path, file)
-    default_storage.save(thumbnail_path(saved_path), small)
+    saved_path = storage.save(path, file)
+    storage.save(thumbnail_path(saved_path), small)
     return saved_path
 
 
@@ -257,14 +257,6 @@ def save_short_thumbnail(file: UploadedFile, ulid: str) -> str:
     extension = file_extension(file.name or "upload")
     content = resize_upload(file, THUMBNAIL_MAX_SIDE, THUMBNAIL_MAX_SIDE)
     return save_thumbnail(content, image_path(ImageUpload.VIDEO, ulid, extension), SHORT_THUMBNAIL_WIDTH, SHORT_THUMBNAIL_HEIGHT)
-
-
-def save_page_thumbnail(file: File, path: str, storage: Storage) -> str:
-    small = create_small_thumbnail(file, PAGE_THUMBNAIL_WIDTH, PAGE_THUMBNAIL_HEIGHT)
-    file.seek(0)
-    saved_path = storage.save(path, file)
-    storage.save(thumbnail_path(saved_path), small)
-    return saved_path
 
 
 def strip_image_upload(file: UploadedFile | ContentFile) -> tuple[ContentFile, PictureUploadData]:
@@ -293,7 +285,7 @@ def resize_image_upload(content: ContentFile, data: PictureUploadData, width: in
 def save_picture_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
     extension = file_extension(file.name or "upload")
     content, data = strip_image_upload(file)
-    path = save_page_thumbnail(content, picture_path(ulid, extension), picture_storage())
+    path = save_thumbnail(content, picture_path(ulid, extension), PAGE_THUMBNAIL_WIDTH, PAGE_THUMBNAIL_HEIGHT, picture_storage())
     return replace(data, image=path)
 
 
@@ -408,17 +400,3 @@ def remove_webp_metadata(data: bytes, orientation: int) -> bytes:
         chunks.append(webp_chunk(b"EXIF", orientation_exif(orientation)[6:]))
     payload = b"WEBP" + b"".join(chunks)
     return b"RIFF" + len(payload).to_bytes(4, "little") + payload
-
-
-def image_upload_path(upload_type: ImageUpload, ulid: str, extension: str) -> str:
-    match upload_type:
-        case ImageUpload.USER | ImageUpload.CHANNEL:
-            return avatar_path(upload_type, ulid, extension)
-        case ImageUpload.VIDEO | ImageUpload.AUDIO | ImageUpload.BLOG | ImageUpload.COMIC | ImageUpload.PICTURE | ImageUpload.CHAT:
-            return image_path(upload_type, ulid, extension)
-        case ImageUpload.QUIP:
-            return quip_image_path(ulid, extension)
-        case ImageUpload.ADVERTISE:
-            return ad_image_path(ulid, extension)
-        case _:
-            assert False, f"未対応のUploadType: {upload_type}"
