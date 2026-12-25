@@ -5,8 +5,6 @@ from django.core.files.base import ContentFile, File
 from ..constants.image import ICC_MODES, WEBP_MAX_SIDE, BACKGROUND_BLUR, BACKGROUND_BRIGHTNESS
 
 
-
-
 def open_image(file: File | IO[bytes]) -> tuple[Image.Image, bytes | None]:
     with Image.open(file) as image:
         mode = "RGBA" if image.has_transparency_data else "L" if image.mode == "L" else "RGB"

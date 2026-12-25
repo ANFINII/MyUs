@@ -407,4 +407,3 @@ def image_upload_path(upload_type: ImageUpload, ulid: str, extension: str) -> st
             return ad_image_path(ulid, extension)
         case _:
             assert False, f"未対応のUploadType: {upload_type}"
-
