@@ -6,6 +6,7 @@
   text-align: center;
   color: rgb(255, 255, 255);
   background: linear-gradient(60deg, rgb(0, 0, 50) 0%, rgb(10, 115, 120) 60%, rgb(255, 0, 130) 100%);
+  z-index: 40;
 }
 
 @media screen and (max-width: 760px) {
