@@ -6,7 +6,7 @@ import { getNotifications } from 'api/internal/user'
 import { NotificationItemOut, NotificationOut } from 'api/schema/user/notification'
 import { ChatSound, NotificationObjectType, NotificationType, WsCommand } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
-import { getChatSound, playMessageSound } from 'utils/functions/media/chat'
+import { playMessageSound } from 'utils/functions/media/chat'
 import { useNotification } from 'components/hooks/useNotification'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
@@ -35,9 +35,8 @@ export default function NoticeToast(): React.JSX.Element {
   useEffect(() => () => clearTimeout(timerRef.current), [])
 
   const isSoundPlay = (item: NotificationItemOut): boolean => {
-    const sound = getChatSound()
-    if (sound === ChatSound.Mention) return item.typeName === NotificationType.Mention || item.contentObject.text.includes(`@${user.nickname}`)
-    return sound === ChatSound.All
+    if (user.chatSound === ChatSound.Mention) return item.typeName === NotificationType.Mention || item.contentObject.text.includes(`@${user.nickname}`)
+    return user.chatSound === ChatSound.All
   }
 
   const fetchNotifications = async (): Promise<NotificationOut | undefined> => {
@@ -79,7 +78,7 @@ export default function NoticeToast(): React.JSX.Element {
         <Avatar src={sender.avatar} title={sender.nickname} size="32" />
         <span className={style.text}>{t(key, { nickname: sender.nickname, text: contentObject.text })}</span>
       </button>
-      <ButtonClose title={t('action.close')} onClick={handleClose} />
+      <ButtonClose title={t('action.close')} className={style.close} onClick={handleClose} />
     </div>
   )
 }

@@ -1,5 +1,4 @@
 import { getLocale } from 'lib/i18n'
-import { ChatSound } from 'utils/constants/enum'
 import { ExternalLinkItem, MediaLinkItem, mediaLinkItems, parseExternalLink } from 'utils/functions/media/common'
 
 const NAV_WIDTH_KEY = 'chat_nav_width'
@@ -33,23 +32,6 @@ export const saveNavWidth = (width: number): void => saveWidth(NAV_WIDTH_KEY, wi
 export const getThreadWidth = (): number | undefined => getWidth(THREAD_WIDTH_KEY)
 
 export const saveThreadWidth = (width: number): void => saveWidth(THREAD_WIDTH_KEY, width)
-
-export const getChatSound = (): ChatSound => {
-  try {
-    const value = localStorage.getItem(SOUND_KEY)
-    return Object.values(ChatSound).find((s) => s === value) ?? ChatSound.Off
-  } catch {
-    return ChatSound.Off
-  }
-}
-
-export const saveChatSound = (sound: ChatSound): void => {
-  try {
-    localStorage.setItem(SOUND_KEY, sound)
-  } catch {
-    return
-  }
-}
 
 let audioContext: AudioContext | null = null
 

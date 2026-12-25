@@ -472,7 +472,7 @@ export enum ReactionEmoji {
 }
 
 export enum ChatSound {
-  Off = 'off',
-  All = 'all',
-  Mention = 'mention',
+  Off = 'Off',
+  All = 'All',
+  Mention = 'Mention',
 }

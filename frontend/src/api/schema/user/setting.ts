@@ -1,4 +1,4 @@
-import { AiProvider, AudioBarColor, BarColor, Country, GenderType, PlayerColor } from 'utils/constants/enum'
+import { AiProvider, AudioBarColor, BarColor, ChatSound, Country, GenderType, PlayerColor } from 'utils/constants/enum'
 
 export interface UserProfileIn {
   email: string
@@ -93,6 +93,7 @@ export interface UserCustomOut {
 }
 
 export interface UserNotificationIn {
+  chatSound: ChatSound
   isVideo: boolean
   isAudio: boolean
   isBlog: boolean

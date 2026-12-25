@@ -6,6 +6,7 @@ import { globalAdvertisesQuery } from 'lib/query/options'
 import { MentionUser, MessageReply } from 'types/internal/message'
 import { postLikeMedia } from 'api/internal/media/interaction/like'
 import { postMessage, getMessageReplies, putMessage, deleteMessage, postMessageReaction, postMessagePollVote, putMessagePollClose } from 'api/internal/media/interaction/message'
+import { getSettingNotification, putSettingNotification } from 'api/internal/user/setting'
 import { SubscribeOut } from 'api/schema/channel/subscribe'
 import { ChatDetailsOut } from 'api/schema/media'
 import { LikeMediaIn } from 'api/schema/media/interaction/like'
@@ -14,7 +15,7 @@ import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { ChatSound, FetchError, MediaPath, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
 import { dateLocal } from 'utils/functions/datetime'
-import { getChatSound, hasSelfMention, messageElementId, normalizeAiBlocks, playChatSound, playMessageSound, saveChatSound, textHtml, isEmptyHtml } from 'utils/functions/media/chat'
+import { hasSelfMention, messageElementId, normalizeAiBlocks, playChatSound, playMessageSound, textHtml, isEmptyHtml } from 'utils/functions/media/chat'
 import { isMemberLocked } from 'utils/functions/media/common'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -78,7 +79,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
-  const { user } = useUser()
+  const { user, updateUser } = useUser()
   const { formatNumericDate } = useDatetime()
   const { navRef, handleNav, handleResize } = useNavResize()
   const { threadRef, handleThreadResize } = useThreadResize()
@@ -89,7 +90,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const [isContent, setIsContent] = useState<boolean>(!!globalAdvertises.data?.isAdvertise && globalAdvertises.data.items.length > 0)
   const [isContentExpand, setIsContentExpand] = useState<boolean>(false)
   const [isDrawer, setIsDrawer] = useState<boolean>(false)
-  const [sound, setSound] = useState<ChatSound>(getChatSound)
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
 
   const { messages, replies, message, reply, selectedUlid, likeCount, joinedCount, threadCount, subscriberCount, isLike, isSubscribe, hashtags } = formState
@@ -172,8 +172,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   const isSoundPlay = (authorUlid: string, text: string): boolean => {
     if (authorUlid === user.ulid) return false
-    if (sound === ChatSound.Mention) return hasSelfMention(text, user.ulid)
-    return sound === ChatSound.All
+    if (user.chatSound === ChatSound.Mention) return hasSelfMention(text, user.ulid)
+    return user.chatSound === ChatSound.All
   }
 
   const handleDrawer = () => setIsDrawer(!isDrawer)
@@ -280,10 +280,13 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     scrollToBottom,
   })
 
-  const handleSound = (next: ChatSound) => {
-    if (next !== ChatSound.Off) playChatSound()
-    saveChatSound(next)
-    setSound(next)
+  const handleSound = async (chatSound: ChatSound) => {
+    if (chatSound !== ChatSound.Off) playChatSound()
+    const settingRet = await getSettingNotification()
+    if (settingRet.isErr()) return handleToast(FetchError.Get, true)
+    const ret = await putSettingNotification({ ...settingRet.value, chatSound })
+    if (ret.isErr()) return handleToast(FetchError.Put, true)
+    await updateUser()
   }
 
   const handleThread = async (message: MessageOut | null = null) => {
@@ -390,7 +393,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
             <SectionNav navRef={navRef} ulid={detail.ulid} list={list} isDrawer={isDrawer} onNav={handleNav} onDrawer={handleDrawer} onResize={handleResize} />
             <div className={style.main_area}>
               <div className={style.main_column}>
-                <SectionHeader detail={headerDetail} sound={sound} onDrawer={handleDrawer} onContent={handleContent} onSound={handleSound} />
+                <SectionHeader detail={headerDetail} onDrawer={handleDrawer} onContent={handleContent} onSound={handleSound} />
                 <div className={style.main_body}>
                   <MemberGate media={media} className={style.member_area}>
                     {!isMemberLocked(media) && isLocked && product ? (

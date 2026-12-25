@@ -13357,6 +13357,15 @@
         "title": "BarColor",
         "type": "string"
       },
+      "ChatSound": {
+        "enum": [
+          "Off",
+          "All",
+          "Mention"
+        ],
+        "title": "ChatSound",
+        "type": "string"
+      },
       "PlayerColor": {
         "enum": [
           "Default",
@@ -13408,6 +13417,9 @@
               }
             ]
           },
+          "chat_sound": {
+            "$ref": "#/components/schemas/ChatSound"
+          },
           "is_search_tag_shown": {
             "title": "Is Search Tag Shown",
             "type": "boolean"
@@ -13440,6 +13452,7 @@
           "audio_bar_color",
           "player_color",
           "ai_provider",
+          "chat_sound",
           "is_search_tag_shown",
           "is_active",
           "is_staff",
@@ -17589,6 +17602,9 @@
       },
       "UserNotificationOut": {
         "properties": {
+          "chat_sound": {
+            "$ref": "#/components/schemas/ChatSound"
+          },
           "is_video": {
             "title": "Is Video",
             "type": "boolean"
@@ -17639,6 +17655,7 @@
           }
         },
         "required": [
+          "chat_sound",
           "is_video",
           "is_audio",
           "is_blog",
@@ -17657,6 +17674,9 @@
       },
       "UserNotificationIn": {
         "properties": {
+          "chat_sound": {
+            "$ref": "#/components/schemas/ChatSound"
+          },
           "is_video": {
             "title": "Is Video",
             "type": "boolean"
@@ -17707,6 +17727,7 @@
           }
         },
         "required": [
+          "chat_sound",
           "is_video",
           "is_audio",
           "is_blog",

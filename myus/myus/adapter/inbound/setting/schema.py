@@ -3,6 +3,7 @@ from typing import Annotated
 from pydantic import BaseModel, Field
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.i18n import Country
+from myus.utils.enum.message import ChatSound
 from myus.utils.enum.user import GenderType, BarColor, AudioBarColor, PlayerColor
 
 
@@ -97,6 +98,7 @@ class UserCustomOut(BaseModel):
 
 
 class UserNotificationIn(BaseModel):
+    chat_sound: ChatSound
     is_video: bool
     is_audio: bool
     is_blog: bool
@@ -112,6 +114,7 @@ class UserNotificationIn(BaseModel):
 
 
 class UserNotificationOut(BaseModel):
+    chat_sound: ChatSound
     is_video: bool
     is_audio: bool
     is_blog: bool

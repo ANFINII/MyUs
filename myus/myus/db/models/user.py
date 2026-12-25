@@ -4,7 +4,8 @@ from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.core.validators import RegexValidator, MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
-from myus.utils.constants.choice import AI_PROVIDER_CHOICES, COUNTRY_CHOICES, GENDER_CHOICES, PLAN_CHOICES, BAR_COLOR_CHOICES, AUDIO_BAR_COLOR_CHOICES, PLAYER_COLOR_CHOICES
+from myus.utils.constants.choice import AI_PROVIDER_CHOICES, COUNTRY_CHOICES, GENDER_CHOICES, PLAN_CHOICES, BAR_COLOR_CHOICES, AUDIO_BAR_COLOR_CHOICES, PLAYER_COLOR_CHOICES, CHAT_SOUND_CHOICES
+from myus.utils.enum.message import ChatSound
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.file import avatar_upload
 
@@ -141,6 +142,7 @@ class UserNotification(models.Model):
     """UserNotification"""
     id          = models.BigAutoField(primary_key=True)
     user        = models.OneToOneField(User, on_delete=models.CASCADE, related_name="notification")
+    chat_sound  = models.CharField(max_length=10, choices=CHAT_SOUND_CHOICES, default=ChatSound.OFF)
     is_video    = models.BooleanField(default=False)
     is_audio    = models.BooleanField(default=False)
     is_blog     = models.BooleanField(default=False)
