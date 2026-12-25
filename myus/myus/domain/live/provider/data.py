@@ -16,7 +16,7 @@ class LiveStreamData:
 
 
 @dataclass(frozen=True, slots=True)
-class LiveSizeData:
+class LiveStreamSizeData:
     width: int
     height: int
 

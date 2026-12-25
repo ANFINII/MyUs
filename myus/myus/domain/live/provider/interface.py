@@ -1,9 +1,9 @@
 from abc import ABC, abstractmethod
 from myus.utils.common.result import FatalError, Result
-from .data import LiveChannelData, LiveRecordingData, LiveSizeData, LiveStreamData
+from .data import LiveChannelData, LiveRecordingData, LiveStreamSizeData, LiveStreamData
 
 
-class LiveStreamInterface(ABC):
+class LiveInterface(ABC):
     @abstractmethod
     def create_channel(self, name: str) -> Result[LiveChannelData, FatalError]:
         ...
@@ -21,15 +21,15 @@ class LiveStreamInterface(ABC):
         ...
 
     @abstractmethod
-    def reset_stream_key(self, channel_arn: str) -> Result[None, FatalError]:
+    def create_stream_key(self, channel_arn: str) -> Result[None, FatalError]:
         ...
 
     @abstractmethod
-    def list_streams(self) -> Result[list[LiveStreamData], FatalError]:
+    def get_streams(self) -> Result[list[LiveStreamData], FatalError]:
         ...
 
     @abstractmethod
-    def get_stream_size(self, channel_arn: str) -> Result[LiveSizeData | None, FatalError]:
+    def get_stream_size(self, channel_arn: str) -> Result[LiveStreamSizeData | None, FatalError]:
         ...
 
     @abstractmethod
@@ -41,5 +41,5 @@ class LiveStreamInterface(ABC):
         ...
 
     @abstractmethod
-    def read_recording_file(self, path: str) -> Result[bytes, FatalError]:
+    def get_recording_file(self, path: str) -> Result[bytes, FatalError]:
         ...
