@@ -69,7 +69,7 @@ def save_payment_seller_data(data: PaymentSellerData) -> Result[None, FatalError
 
 @Result.shield_exception()
 def get_product_seller_id_data(product_code: str) -> Result[int, FatalError]:
-    if product_code in PLAN_MAP:
+    if product_code == "" or product_code in PLAN_MAP:
         return Result.ok(0)
 
     repo = injector.get(ProductInterface)
