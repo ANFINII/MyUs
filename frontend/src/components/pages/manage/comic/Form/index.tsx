@@ -71,7 +71,7 @@ export default function ManageComicForm(props: Props): React.JSX.Element {
   const [isSale, setIsSale] = useState<boolean>(!!data?.product)
   const [thumbnailSrc, setThumbnailSrc] = useState<string>(data?.thumbnail ?? '')
   const [saleStatus, setSaleStatus] = useState<SaleStatus>(initSaleStatus)
-  const [pages, setPages] = useState<ImageItem[]>(data?.pages.map((page) => ({ key: page.path, src: page.url })) ?? [])
+  const [pages, setPages] = useState<ImageItem[]>(data?.pages.map((page) => ({ key: page.path, src: page.url, thumbnail: page.thumbnail })) ?? [])
   const [values, setValues] = useState<Omit<ComicCreateIn, 'pages'>>(initData(channels, data))
 
   const isEdit = !!data

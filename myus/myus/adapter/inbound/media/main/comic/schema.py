@@ -35,6 +35,7 @@ class ComicUpdateIn(BaseModel):
 class ComicPageOut(BaseModel):
     path: str
     url: str
+    thumbnail: str
 
 
 class ComicOut(MediaOut):

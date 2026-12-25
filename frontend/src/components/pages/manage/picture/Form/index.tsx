@@ -70,7 +70,7 @@ export default function ManagePictureForm(props: Props): React.JSX.Element {
   const [isSale, setIsSale] = useState<boolean>(!!data?.product)
   const [thumbnailSrc, setThumbnailSrc] = useState<string>(data?.thumbnail ?? '')
   const [saleStatus, setSaleStatus] = useState<SaleStatus>(initSaleStatus)
-  const [images, setImages] = useState<ImageItem[]>(data?.images.map((image) => ({ key: image.path, src: image.url })) ?? [])
+  const [images, setImages] = useState<ImageItem[]>(data?.images.map((image) => ({ key: image.path, src: image.url, thumbnail: image.thumbnail })) ?? [])
   const [values, setValues] = useState<Omit<PictureCreateIn, 'images'>>(initData(channels, data))
 
   const isEdit = !!data

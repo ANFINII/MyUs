@@ -37,5 +37,6 @@ export interface SceneThumbnail {
 export interface ImageItem {
   key: string
   src: string
+  thumbnail?: string
   file?: File
 }
