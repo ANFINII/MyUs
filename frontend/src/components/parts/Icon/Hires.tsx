@@ -4,18 +4,18 @@ const LETTERS = 'M2.8 5H4v2.4h2.3V5h1.2v6H6.3V8.45H4V11H2.8zM8.7 5h2.5c1.25 0 2.
 
 interface Props {
   size: string
-  type: 'fill' | 'line'
+  isFill?: boolean
   className?: string
 }
 
 export default function IconHires(props: Props): React.JSX.Element {
-  const { size, type, className } = props
+  const { size, isFill = false, className } = props
 
   return (
     <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width={size} height={size} className={className}>
-      {type === 'fill' && <path fillRule="evenodd" d={PANEL + LETTERS} />}
-      {type === 'line' && <path d={FRAME} />}
-      {type === 'line' && <path fillRule="evenodd" d={LETTERS} />}
+      {isFill && <path fillRule="evenodd" d={PANEL + LETTERS} />}
+      {!isFill && <path d={FRAME} />}
+      {!isFill && <path fillRule="evenodd" d={LETTERS} />}
     </svg>
   )
 }

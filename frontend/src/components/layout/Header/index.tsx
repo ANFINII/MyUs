@@ -98,7 +98,7 @@ export default function Header(props: Props): React.JSX.Element {
         </div>
 
         <div className={cx(style.nav_4, style.color, isQuip && style.active)} title="Quip" onClick={() => handleRouter('/quip')}>
-          <IconQuip size="1.5em" />
+          <IconQuip size="1.5em" isFill />
         </div>
 
         <div className={cx(style.nav_5, style.color, isCloud && style.active)} onClick={handleCloud}>
