@@ -13,6 +13,7 @@ import SearchTagBar from 'components/layout/SearchTagBar'
 import SideBar from 'components/layout/SideBar'
 import Toast from 'components/parts/Toast'
 import MiniPlayer from 'components/widgets/MiniPlayer'
+import NoticeToast from 'components/widgets/NoticeToast'
 import style from './Layout.module.scss'
 
 const VideoPip = lazy(() => import('components/widgets/VideoPip'))
@@ -61,6 +62,7 @@ export default function Layout(props: Props): React.JSX.Element {
         </Suspense>
       )}
       <Toast {...toast} />
+      <NoticeToast />
     </div>
   )
 }

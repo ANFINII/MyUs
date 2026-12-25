@@ -452,9 +452,9 @@ flowchart LR
 
 **どんな技術か**：ASGI は、Python の Web サーバーとアプリをつなぐ非同期の決まり。WebSocket は、ブラウザとサーバーがつなぎっぱなしで、どちらからでもメッセージを送れる通信。
 
-**なぜ使うか**：チャットで、ほかの人のメッセージをすぐ届ける。
+**なぜ使うか**：チャットで、ほかの人のメッセージをすぐ届ける。通知も、開いている画面にすぐ届ける。
 
-**MyUs での使い方**：WebSocket は Django Channels の consumer で受け、Redis の Channel Layer で、同じチャットを開いているほかの接続にも配る。
+**MyUs での使い方**：WebSocket は Django Channels の consumer で受け、Redis の Channel Layer で、同じチャットを開いているほかの接続にも配る。通知は、受け取る人の接続だけに配る。
 
 #### Webhook
 

@@ -14,7 +14,7 @@ import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { ChatSound, FetchError, MediaPath, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
 import { dateLocal } from 'utils/functions/datetime'
-import { getChatSound, hasSelfMention, messageElementId, normalizeAiBlocks, playChatSound, saveChatSound, textHtml, isEmptyHtml } from 'utils/functions/media/chat'
+import { getChatSound, hasSelfMention, messageElementId, normalizeAiBlocks, playChatSound, playMessageSound, saveChatSound, textHtml, isEmptyHtml } from 'utils/functions/media/chat'
 import { isMemberLocked } from 'utils/functions/media/common'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -185,7 +185,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
 
   const handleWsCreateMessage = (message: MessageOut) => {
-    if (isSoundPlay(message.author.ulid, message.text)) playChatSound()
+    if (isSoundPlay(message.author.ulid, message.text)) playMessageSound(message.ulid)
     setFormState((prev) => {
       if (prev.messages.some((m) => m.ulid === message.ulid)) return prev
       const joinedCount = isNewAuthor(prev, message.author.ulid) ? prev.joinedCount + 1 : prev.joinedCount
@@ -194,7 +194,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   const handleWsCreateReply = (reply: MessageReply) => {
-    if (isSoundPlay(reply.author.ulid, reply.text)) playChatSound()
+    if (isSoundPlay(reply.author.ulid, reply.text)) playMessageSound(reply.ulid)
     setFormState((prev) => {
       const existing = prev.replies[reply.parentUlid] ?? []
       if (existing.some((r) => r.ulid === reply.ulid)) return prev

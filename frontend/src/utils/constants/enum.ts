@@ -441,6 +441,7 @@ export enum CommentType {
 }
 
 export enum WsCommand {
+  CreateNotification = 'create_notification',
   CreateMessage = 'create_message',
   CreateReplyMessage = 'create_reply_message',
   UpdateMessage = 'update_message',

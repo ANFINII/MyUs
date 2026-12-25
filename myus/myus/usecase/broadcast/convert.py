@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
 from myus.utils.common.logger import log
@@ -48,6 +48,11 @@ class MessagePayload:
     poll: PollPayload | None
 
 
+@dataclass(frozen=True, slots=True)
+class NotificationPayload:
+    ulid: str
+
+
 def send_to_group(group_name: str, command: str, message: dict[str, object]) -> None:
     channel_layer = get_channel_layer()
     if channel_layer is None:
@@ -58,7 +63,7 @@ def send_to_group(group_name: str, command: str, message: dict[str, object]) -> 
         async_to_sync(channel_layer.group_send)(
             group_name,
             {
-                "type": "chat_message",
+                "type": "broadcast_message",
                 "message": {
                     "command": command,
                     "message": message,
@@ -67,6 +72,11 @@ def send_to_group(group_name: str, command: str, message: dict[str, object]) -> 
         )
     except Exception as e:
         log.error("broadcast failed", exc=e, group_name=group_name, command=command)
+
+
+def broadcast_create_notification(receiver_id: int, notification_ulid: str) -> None:
+    payload = NotificationPayload(ulid=notification_ulid)
+    send_to_group(f"notification_{receiver_id}", "create_notification", asdict(payload))
 
 
 def build_message_payload(data: MessageDTO) -> MessagePayload:

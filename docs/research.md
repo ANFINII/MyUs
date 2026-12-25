@@ -550,3 +550,27 @@
 - [How to use hashtags - X Help](https://help.x.com/en/using-x/how-to-use-hashtags)
 - [How to use X search - X Help](https://help.x.com/using-x/x-search)
 - [Top search results FAQs - X Help](https://help.x.com/en/using-x/top-search-results-faqs)
+
+## 動画のライブ配信の技術と料金
+
+調べた日：2026-12-25。確かめ方：公式の料金のページ。技術の説明は知識。
+
+| 使う所 | 技術 |
+|---|---|
+| 配信する人 → サーバー | RTMPS か WebRTC |
+| サーバー → 見る人 | HLS。数秒遅れる。1秒より短くするなら WebRTC |
+| コメント・視聴者数・開始のお知らせ | WebSocket。映像は流さない |
+
+| | Amazon IVS（低遅延） | Cloudflare Stream |
+|---|---|---|
+| 受信と変換 | 1時間 $0.20（Basic）・$0.85（Advanced HD）・$2.00（Standard） | 無料 |
+| 見る人への配信 | 日本で見る人1人1時間 SD $0.046・HD $0.092・フル HD $0.184。月1万時間まで | 1,000分 $1 |
+| 録画の保存 | 料金のページでは確かめていない | 1,000分ごとに月 $5 |
+| 1時間を100人が最後まで見たとき | HD で約 $9〜11 | 約 $6 |
+
+- どちらも、見る人の数と時間に比例して増える
+
+出典：
+
+- [Amazon IVS の料金](https://aws.amazon.com/ivs/pricing/)
+- [Cloudflare Stream の料金](https://developers.cloudflare.com/stream/pricing/)
