@@ -1208,7 +1208,7 @@
     },
     "planChange": {
       "note": "Your plan changes as soon as you select Buy. It renews and is charged automatically every month.",
-      "notice": "The difference from your previous plan is prorated and settled on your next bill. You can cancel at any time and keep using your plan until the end of the period you paid for."
+      "notice": "The difference from your previous plan is prorated and settled on your next bill. You can cancel at any time and keep using your plan until the end of the period you paid for. No prorated refunds."
     }
   },
   "watchLater": {
