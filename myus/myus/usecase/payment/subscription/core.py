@@ -78,7 +78,7 @@ def create_checkout(user_id: int, plan_name: str, locale: Locale) -> Result[Chec
         product_code=plan.name,
         price_ulid=product.price.ulid,
         price_external_id=price_external_id,
-        description=plan.description,
+        description=plan.name,
         price=MoneyData(amount=product.price.amount, currency=product.price.currency),
         payment_type=PaymentType.SUBSCRIPTION,
         locale=locale,

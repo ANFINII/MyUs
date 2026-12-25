@@ -18,7 +18,6 @@ class Plan:
     is_high_price: bool
     is_membership: bool
     is_analytics: bool
-    description: str
     max_playlist: int | None
 
 
@@ -35,7 +34,6 @@ PLANS = [
         is_high_price=False,
         is_membership=False,
         is_analytics=False,
-        description="・有料プランを解約します\n・アップロード機能\n・コメント機能\n・プレイリスト作成 3つ\n・フォロー機能など",
         max_playlist=3,
     ),
     Plan(
@@ -50,7 +48,6 @@ PLANS = [
         is_high_price=False,
         is_membership=False,
         is_analytics=False,
-        description="・シリーズ作成\n・チャットで AI 連携\n・プレイリスト作成\n・個別広告表示 1つ",
         max_playlist=None,
     ),
     Plan(
@@ -65,7 +62,6 @@ PLANS = [
         is_high_price=False,
         is_membership=False,
         is_analytics=False,
-        description="・シリーズ作成\n・チャットで AI 連携\n・プレイリスト作成\n・個別広告表示 2つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売",
         max_playlist=None,
     ),
     Plan(
@@ -80,7 +76,6 @@ PLANS = [
         is_high_price=True,
         is_membership=True,
         is_analytics=True,
-        description="・シリーズ作成\n・チャットで AI 連携\n・プレイリスト作成\n・個別広告表示 3つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿\n・有料記事と有料チャットを5万円まで販売\n・メンバーシップの開設\n・アナリティクス",
         max_playlist=None,
     ),
     Plan(
@@ -95,7 +90,6 @@ PLANS = [
         is_high_price=True,
         is_membership=True,
         is_analytics=True,
-        description="・シリーズ作成\n・チャットで AI 連携\n・プレイリスト作成\n・個別広告表示 4つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿\n・有料記事と有料チャットを5万円まで販売\n・メンバーシップの開設\n・アナリティクス",
         max_playlist=None,
     ),
 ]
