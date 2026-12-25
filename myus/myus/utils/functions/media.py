@@ -8,7 +8,6 @@ from collections.abc import Callable
 from dataclasses import replace
 from io import BytesIO
 from typing import assert_never
-from botocore.exceptions import BotoCoreError, ClientError
 from PIL import Image, UnidentifiedImageError
 from ninja import UploadedFile
 from django.core.files.base import ContentFile, File
@@ -289,23 +288,6 @@ def save_avatar_upload(file: UploadedFile, upload_type: ImageUpload, ulid: str) 
     extension = file_extension(file.name or "upload")
     content = resize_upload(file, AVATAR_SIDE, is_cover=True)
     return default_storage.save(avatar_path(upload_type, ulid, extension), content)
-
-
-def shrink_avatar(path: str) -> bool:
-    if path == "":
-        return False
-    try:
-        with default_storage.open(path) as file:
-            raw = file.read()
-        content = resize_upload(ContentFile(raw), AVATAR_SIDE, is_cover=True).read()
-        if content == raw:
-            return False
-        with default_storage.open(path, "wb") as file:
-            file.write(content)
-    except (BotoCoreError, ClientError, Image.DecompressionBombError, OSError, SyntaxError, ValueError) as e:
-        log.error("avatar failed", exc=e, path=path)
-        return False
-    return True
 
 
 def remove_image_metadata(data: bytes, image_format: str, orientation: int) -> bytes:
