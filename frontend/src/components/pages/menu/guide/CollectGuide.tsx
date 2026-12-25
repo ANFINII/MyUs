@@ -20,7 +20,7 @@ export default function CollectGuide(): React.JSX.Element {
               <b>{t('menu.guide.collect.series.title')}</b>
               <span>{t('menu.guide.collect.series.role')}</span>
             </div>
-            <img src="/image/guide/collect_series.png" alt="" className={style.shot} />
+            <img loading="lazy" src="/image/guide/collect_series.png" alt="" className={style.shot} />
           </div>
         </div>
         <div className={style.nest_playlist}>
@@ -28,7 +28,7 @@ export default function CollectGuide(): React.JSX.Element {
             <b>{t('menu.guide.collect.playlist.title')}</b>
             <span>{t('menu.guide.collect.nest.collector')}</span>
           </div>
-          <img src="/image/guide/collect_playlist.jpg" alt="" className={style.shot} />
+          <img loading="lazy" src="/image/guide/collect_playlist.jpg" alt="" className={style.shot} />
           <p>{t('menu.guide.collect.nest.note')}</p>
         </div>
       </div>

@@ -154,7 +154,7 @@ export default function Guide(): React.JSX.Element {
                     <h3>{t(`menu.guide.connect.items.${key}.title`)}</h3>
                     <p>{t(`menu.guide.connect.items.${key}.text`)}</p>
                   </div>
-                  {key === 'quip' && <img src="/image/guide/quip_list.jpg" alt={t('menu.guide.connect.items.quip.title')} width="1208" height="680" className={style.connect_shot} />}
+                  {key === 'quip' && <img loading="lazy" src="/image/guide/quip_list.jpg" alt={t('menu.guide.connect.items.quip.title')} width="1208" height="680" className={style.connect_shot} />}
                 </div>
               ))}
             </div>
