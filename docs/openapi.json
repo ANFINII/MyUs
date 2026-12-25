@@ -4459,58 +4459,6 @@
         }
       }
     },
-    "/api/advertise/{ulid}/report": {
-      "get": {
-        "operationId": "myus_adapter_inbound_advertise_router_get_report",
-        "summary": "Get Report",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "ulid",
-            "schema": {
-              "title": "Ulid",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdvertiseReportOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Advertise"
-        ]
-      }
-    },
     "/api/advertise/{ulid}/view": {
       "post": {
         "operationId": "myus_adapter_inbound_advertise_router_create_view",
@@ -4616,6 +4564,58 @@
           },
           "required": true
         }
+      }
+    },
+    "/api/advertise/{ulid}/report": {
+      "get": {
+        "operationId": "myus_adapter_inbound_advertise_router_get_report",
+        "summary": "Get Report",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvertiseReportOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Advertise"
+        ]
       }
     },
     "/api/analytics": {
@@ -16519,6 +16519,19 @@
         "title": "AdvertiseUpdateIn",
         "type": "object"
       },
+      "AdvertiseViewOut": {
+        "properties": {
+          "view_count": {
+            "title": "View Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "view_count"
+        ],
+        "title": "AdvertiseViewOut",
+        "type": "object"
+      },
       "AdLogSource": {
         "enum": [
           "Video",
@@ -16526,6 +16539,39 @@
         ],
         "title": "AdLogSource",
         "type": "string"
+      },
+      "AdLogType": {
+        "enum": [
+          "Play",
+          "Click"
+        ],
+        "title": "AdLogType",
+        "type": "string"
+      },
+      "AdvertiseLogIn": {
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "media_ulid": {
+            "title": "Media Ulid",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/AdLogType"
+          },
+          "source": {
+            "$ref": "#/components/schemas/AdLogSource"
+          }
+        },
+        "required": [
+          "media_type",
+          "media_ulid",
+          "type",
+          "source"
+        ],
+        "title": "AdvertiseLogIn",
+        "type": "object"
       },
       "AdvertiseReportMediaOut": {
         "properties": {
@@ -16625,52 +16671,6 @@
           "count"
         ],
         "title": "AdvertiseReportSourceOut",
-        "type": "object"
-      },
-      "AdvertiseViewOut": {
-        "properties": {
-          "view_count": {
-            "title": "View Count",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "view_count"
-        ],
-        "title": "AdvertiseViewOut",
-        "type": "object"
-      },
-      "AdLogType": {
-        "enum": [
-          "Play",
-          "Click"
-        ],
-        "title": "AdLogType",
-        "type": "string"
-      },
-      "AdvertiseLogIn": {
-        "properties": {
-          "media_type": {
-            "$ref": "#/components/schemas/MediaType"
-          },
-          "media_ulid": {
-            "title": "Media Ulid",
-            "type": "string"
-          },
-          "type": {
-            "$ref": "#/components/schemas/AdLogType"
-          },
-          "source": {
-            "$ref": "#/components/schemas/AdLogSource"
-          }
-        },
-        "required": [
-          "media_type",
-          "media_ulid",
-          "type",
-          "source"
-        ],
-        "title": "AdvertiseLogIn",
         "type": "object"
       },
       "AnalyticsIn": {
