@@ -8,7 +8,6 @@ from collections.abc import Callable
 from dataclasses import replace
 from io import BytesIO
 from typing import assert_never
-from botocore.exceptions import BotoCoreError, ClientError
 from PIL import Image, UnidentifiedImageError
 from ninja import UploadedFile
 from django.core.files.base import ContentFile, File
@@ -239,35 +238,6 @@ def save_page_thumbnail(file: File, path: str, storage: Storage) -> str:
     saved_path = storage.save(path, file)
     storage.save(thumbnail_path(saved_path), small)
     return saved_path
-
-
-def save_missing_page_thumbnail(path: str, storage: Storage) -> bool:
-    small_path = thumbnail_path(path)
-    if small_path == path or storage.exists(small_path):
-        return False
-    try:
-        with storage.open(path) as file:
-            small = create_small_thumbnail(file, PAGE_THUMBNAIL_WIDTH, PAGE_THUMBNAIL_HEIGHT)
-        storage.save(small_path, small)
-    except (BotoCoreError, ClientError, Image.DecompressionBombError, OSError, SyntaxError, ValueError) as e:
-        log.error("thumbnail failed", exc=e, path=path)
-        return False
-    return True
-
-
-def recreate_small_thumbnail(path: str) -> bool:
-    small_path = thumbnail_path(path)
-    if small_path == path:
-        return False
-    try:
-        with default_storage.open(path) as file:
-            small = create_small_thumbnail(file)
-        default_storage.delete(small_path)
-        default_storage.save(small_path, small)
-    except (BotoCoreError, ClientError, Image.DecompressionBombError, OSError, SyntaxError, ValueError) as e:
-        log.error("thumbnail failed", exc=e, path=path)
-        return False
-    return True
 
 
 def strip_image_upload(file: UploadedFile | ContentFile) -> tuple[ContentFile, PictureUploadData]:
