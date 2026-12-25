@@ -19,7 +19,7 @@ from myus.utils.enum.media import MediaType
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.map import prefecture_region, country_currency
-from myus.utils.functions.media import convert_ad_upload, probe_duration, probe_upload, save_advertise_upload, save_upload, shrink_advertise_image, validate_uploads
+from myus.utils.functions.media import convert_ad_upload, probe_duration, probe_upload, save_advertise_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from myus.utils.functions.validation import has_url
 from .convert import AD_PLAY_LIMIT, ad_pace, is_active, get_ad_click_count_data, get_ad_play_count_data, get_ad_report_data, save_view_count_data, save_ad_log_data, get_ad_price_data
@@ -529,19 +529,3 @@ def get_ad_price(user_id: int, weeks: int, format: AdFormat, regions: list[Regio
 
     ad_price = price_ret.ok_value
     return Result.ok(ad_price)
-
-
-@Result.shield_exception()
-def shrink_advertises() -> Result[int, FatalError]:
-    repo = injector.get(AdvertiseInterface)
-    ids_ret = repo.get_ids(FilterOption(), SortOption(is_asc=True), PageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    objs_ret = repo.bulk_get(ids)
-    if objs_ret.is_err:
-        return Result.err(objs_ret.err_value)
-
-    objs = objs_ret.ok_value
-    return Result.ok(sum(shrink_advertise_image(obj.image) for obj in objs))
