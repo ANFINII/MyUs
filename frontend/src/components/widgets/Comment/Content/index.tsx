@@ -21,12 +21,13 @@ import CommentForm from '../Form'
 import CommentItem from '../Item'
 
 interface Props {
+  objectUlid: string
   comment: CommentOut
   setFormState: Dispatch<SetStateAction<MediaDetailState>>
 }
 
 export default function CommentContent(props: Props): React.JSX.Element {
-  const { comment, setFormState } = props
+  const { objectUlid, comment, setFormState } = props
   const { ulid } = comment
 
   const router = useRouter()
@@ -47,7 +48,6 @@ export default function CommentContent(props: Props): React.JSX.Element {
     handleLoading(true)
     const text = replyText
     const typeName = commentTypeNameEnum(pathMediaName(router.pathname))
-    const objectUlid = String(router.query.ulid ?? '')
     const parentUlid = ulid
     const request: CommentCreateIn = { typeName, objectUlid, parentUlid, text }
     const ret = await postComment(request)

@@ -34,6 +34,7 @@ import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingP
 import { AdvertisePriceIn } from 'api/schema/advertise'
 import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
+import { VideoSearchIn } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { AnalyticsPeriod, MediaSort, MediaType, QuipTab } from 'utils/constants/enum'
 import { quipParams } from 'utils/functions/common'
@@ -53,7 +54,7 @@ export const categoriesQuery = () => queryOptions({ queryKey: queryKeys.categori
 
 export const homeQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.home(params), queryFn: () => toQuery(getHome(params)), refetchOnMount: false })
 
-export const videosQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.mediaVideos(params), queryFn: () => toQuery(getVideos(params)), refetchOnMount: false })
+export const videosQuery = (params: VideoSearchIn) => queryOptions({ queryKey: queryKeys.mediaVideos(params), queryFn: () => toQuery(getVideos(params)), refetchOnMount: false })
 export const audiosQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.mediaAudios(params), queryFn: () => toQuery(getAudios(params)), refetchOnMount: false })
 export const blogsQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.mediaBlogs(params), queryFn: () => toQuery(getBlogs(params)), refetchOnMount: false })
 export const comicsQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.mediaComics(params), queryFn: () => toQuery(getComics(params)), refetchOnMount: false })
@@ -129,7 +130,7 @@ export const paymentAdShareWorksQuery = (month: string) => queryOptions({ queryK
 export const paymentAdShareChannelQuery = (channelUlid: string) =>
   queryOptions({ queryKey: queryKeys.paymentAdShareChannel(channelUlid), queryFn: () => toQuery(getPaymentAdShareChannel(channelUlid)), refetchOnMount: false })
 
-export const manageVideosQuery = (params: SearchIn) =>
+export const manageVideosQuery = (params: VideoSearchIn) =>
   queryOptions({ queryKey: queryKeys.manageVideos(params), queryFn: () => toQuery(getVideosMe(params)), refetchOnMount: false })
 export const manageAudiosQuery = (params: SearchIn) =>
   queryOptions({ queryKey: queryKeys.manageAudios(params), queryFn: () => toQuery(getAudiosMe(params)), refetchOnMount: false })

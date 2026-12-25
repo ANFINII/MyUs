@@ -5,6 +5,14 @@
     opacity: 1;
   }
 
+  &.short {
+    .video {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+    }
+  }
+
   &.side {
     flex-shrink: 0;
 

@@ -574,3 +574,19 @@
 
 - [Amazon IVS の料金](https://aws.amazon.com/ivs/pricing/)
 - [Cloudflare Stream の料金](https://developers.cloudflare.com/stream/pricing/)
+
+## ショート動画の仕様
+
+調べた日：2026-12-25。確かめ方：YouTube は公式のヘルプ。TikTok は解説サイトで、公式のページでは確かめていない。
+
+| 項目 | YouTube ショート | TikTok |
+|---|---|---|
+| 長さ | 3分まで | アプリの撮影は10分、ファイルの投稿は60分まで。解説ごとに食い違う |
+| 縦横 | 縦長か正方形 | 9:16 を推奨。横長も上げられる |
+| 画質 | 1080p まで | 1080×1920 を推奨 |
+
+出典：
+
+- [YouTube の3分のショート](https://support.google.com/youtube/answer/15424877)
+- [YouTube のショートの作り方](https://support.google.com/youtube/answer/10059070)
+- [TikTok の解説サイト](https://riverside.com/blog/tiktok-video-size)

@@ -23,7 +23,7 @@ export default function Search(props: Props): React.JSX.Element {
   const { t } = useTranslation()
 
   const handleSearch = () => {
-    const query = value ? { search: value } : {}
+    const query = { ...(value && { search: value }), ...(router.pathname === '/media/video' && router.query.type && { type: String(router.query.type) }) }
     router.push({ pathname: searchPathname(router.pathname), query })
     onSearch?.()
   }

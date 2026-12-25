@@ -1,7 +1,7 @@
 from myus.utils.functions.common import new_ulid
 from django.contrib import admin
 from django.db import models
-from myus.utils.constants.choice import ENCODE_STATUS_CHOICES
+from myus.utils.constants.choice import ENCODE_STATUS_CHOICES, VIDEO_TYPE_CHOICES
 from myus.utils.enum.media import EncodeStatus
 from myus.utils.functions.file import audio_upload, comic_storage, comic_upload, hires_upload, thumbnail_upload, picture_storage, private_storage, video_upload
 from .base import MediaModel
@@ -18,6 +18,7 @@ class Video(MediaModel, models.Model):
     category      = models.ForeignKey(Category, on_delete=models.PROTECT)
     title         = models.CharField(max_length=100)
     content       = models.TextField()
+    type          = models.CharField(max_length=6, choices=VIDEO_TYPE_CHOICES)
     thumbnail     = models.ImageField(upload_to=thumbnail_upload, max_length=255, blank=True)
     video         = models.FileField(upload_to=video_upload, max_length=255, blank=True)
     convert       = models.FileField(upload_to=video_upload, max_length=255, blank=True)

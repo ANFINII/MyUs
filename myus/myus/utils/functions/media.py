@@ -18,8 +18,8 @@ from .file import ad_image_path, ad_video_path, audios_path, avatar_path, comic_
 from .image import convert_image
 from ..common.logger import log
 from ..common.result import Result, ValidationError
-from ..constants.image import THUMBNAIL_MAX_SIDE, AVATAR_SIDE, BANNER_MAX_SIDE, ADVERTISE_IMAGE_WIDTH, ADVERTISE_IMAGE_HEIGHT, QUIP_IMAGE_MAX_SIDE, IMAGE_QUALITY, SMALL_THUMBNAIL_WIDTH, SMALL_THUMBNAIL_HEIGHT, SMALL_THUMBNAIL_QUALITY, PAGE_THUMBNAIL_WIDTH, PAGE_THUMBNAIL_HEIGHT
-from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PictureUploadData, UploadRuleData
+from ..constants.image import THUMBNAIL_MAX_SIDE, AVATAR_SIDE, BANNER_MAX_SIDE, ADVERTISE_IMAGE_WIDTH, ADVERTISE_IMAGE_HEIGHT, QUIP_IMAGE_MAX_SIDE, IMAGE_QUALITY, SMALL_THUMBNAIL_WIDTH, SMALL_THUMBNAIL_HEIGHT, SMALL_THUMBNAIL_QUALITY, SHORT_THUMBNAIL_WIDTH, SHORT_THUMBNAIL_HEIGHT, PAGE_THUMBNAIL_WIDTH, PAGE_THUMBNAIL_HEIGHT
+from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PictureUploadData, UploadRuleData, VideoProbeData
 from ..enum.upload import ImageUpload, MediaUpload
 
 
@@ -165,6 +165,27 @@ def probe_duration(path: str) -> float:
     return duration
 
 
+def probe_stored_video(path: str) -> VideoProbeData | None:
+    source = create_stored_file_source(path)
+    protocols = PROBE_URL_PROTOCOLS if source.startswith(("http://", "https://")) else PROBE_LOCAL_PROTOCOLS
+    ffprobe_path = shutil.which("ffprobe") or "ffprobe"
+    cmd = [ffprobe_path, "-v", "error", "-protocol_whitelist", protocols, "-select_streams", "v:0", "-show_entries", "stream=width,height:stream_side_data=rotation:format=duration", "-of", "json", source]
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=PROBE_TIMEOUT)
+        output = json.loads(result.stdout)
+        stream = output["streams"][0]
+        width, height = int(stream["width"]), int(stream["height"])
+        rotation = next((int(x["rotation"]) for x in stream.get("side_data_list", []) if "rotation" in x), 0)
+        duration = float(output["format"]["duration"])
+    except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError, KeyError, IndexError, TypeError, ValueError) as e:
+        log.warning("ffprobe output invalid", exc=e, path=path)
+        return None
+
+    if abs(rotation) % 180 == 90:
+        width, height = height, width
+    return VideoProbeData(width=width, height=height, duration=duration)
+
+
 def transcode_ad_video(path: str, output_path: str) -> bool:
     ffmpeg_path = shutil.which("ffmpeg") or "ffmpeg"
     cmd = [
@@ -225,12 +246,18 @@ def create_small_thumbnail(file: File, width: int = SMALL_THUMBNAIL_WIDTH, heigh
     return content
 
 
-def save_thumbnail(file: File, path: str) -> str:
-    small = create_small_thumbnail(file)
+def save_thumbnail(file: File, path: str, width: int = SMALL_THUMBNAIL_WIDTH, height: int = SMALL_THUMBNAIL_HEIGHT) -> str:
+    small = create_small_thumbnail(file, width, height)
     file.seek(0)
     saved_path = default_storage.save(path, file)
     default_storage.save(thumbnail_path(saved_path), small)
     return saved_path
+
+
+def save_short_thumbnail(file: UploadedFile, ulid: str) -> str:
+    extension = file_extension(file.name or "upload")
+    content = resize_upload(file, THUMBNAIL_MAX_SIDE, THUMBNAIL_MAX_SIDE)
+    return save_thumbnail(content, image_path(ImageUpload.VIDEO, ulid, extension), SHORT_THUMBNAIL_WIDTH, SHORT_THUMBNAIL_HEIGHT)
 
 
 def save_page_thumbnail(file: File, path: str, storage: Storage) -> str:

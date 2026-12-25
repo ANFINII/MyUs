@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { metaTitle } from 'utils/functions/common'
+import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
 import { useShare } from 'components/hooks/useShare'
 import { useToast } from 'components/hooks/useToast'
@@ -20,10 +21,11 @@ interface Props {
   title: string
   name: string
   isTime?: boolean
+  isUp?: boolean
 }
 
 export default function ShareButton(props: Props): React.JSX.Element {
-  const { path, title, name, isTime = false } = props
+  const { path, title, name, isTime = false, isUp = false } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -52,7 +54,7 @@ export default function ShareButton(props: Props): React.JSX.Element {
   return (
     <div ref={triggerRef} className={style.share}>
       <Button name={t('share.button')} size="s" onClick={handleMenu} icon={<IconShare size="1em" />} />
-      <div className={style.share_list}>
+      <div className={cx(style.share_list, isUp && style.up)}>
         <ActionList open={isMenu} onClose={handleMenu} size="m" triggerRef={triggerRef} items={actionItems} />
       </div>
       <QuipCreateModal open={isModal} text={`${title}\n${router.buildUrl(path)}`} onClose={handleModal} onCreate={handleCreate} />

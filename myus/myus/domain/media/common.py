@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from enum import Enum, auto
-from myus.utils.enum.media import EncodeStatus
+from myus.utils.enum.media import EncodeStatus, VideoType
 
 
 MEDIA_PAGE_SIZE = 50
@@ -20,6 +20,7 @@ class FilterOption:
     ids: list[int] = field(default_factory=list)
     ulids: list[str] = field(default_factory=list)
     exclude_id: int = 0
+    type: VideoType | None = None
     is_published: bool | None = None
     owner_id: int = 0
     channel_id: int = 0

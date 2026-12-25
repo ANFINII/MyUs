@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
-from myus.utils.enum.media import EncodeStatus
+from myus.utils.enum.media import EncodeStatus, VideoType
 from ...category.data import CategoryData
 from ...channel.data import ChannelData
 from ...hashtag.data import HashtagData
@@ -12,6 +12,7 @@ class VideoData:
     ulid: str
     title: str
     content: str
+    type: VideoType
     thumbnail: str
     video: str
     convert: str

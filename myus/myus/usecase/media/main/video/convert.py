@@ -1,14 +1,17 @@
+from typing import assert_never
+from ninja import UploadedFile
 from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
+from myus.domain.media.video.validation import validate_short
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result, ValidateError, ValidationError
 from myus.utils.enum.analytics import AnalyticsObjectType
-from myus.utils.enum.media import CommentTypeNo, MediaType
+from myus.utils.enum.media import CommentTypeNo, MediaType, VideoType
 from myus.utils.enum.notification import NotificationObjectType
-from myus.utils.enum.upload import MediaUpload
+from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.file import complete_multipart_upload, delete_stored_file, read_upload_token, stored_file_size
-from myus.utils.functions.media import is_stored_media
+from myus.utils.functions.media import is_stored_media, probe_stored_video, save_short_thumbnail, save_upload
 from ...collection.series.convert import delete_series_media_data
 from ...interaction.comment.convert import delete_comments_data
 from ...metadata.relation.convert import delete_media_relation_data
@@ -76,7 +79,7 @@ def delete_video_data(ids: list[int]) -> Result[None, FatalError]:
 
 
 @Result.shield_exception()
-def save_uploaded_video_data(token: str, user_id: int) -> Result[str, ValidateError]:
+def save_uploaded_video_data(token: str, user_id: int, type: VideoType) -> Result[str, ValidateError]:
     data = read_upload_token(token)
     if data is None or data.user_id != user_id:
         log.warning("invalid token", user_id=user_id)
@@ -99,4 +102,22 @@ def save_uploaded_video_data(token: str, user_id: int) -> Result[str, ValidateEr
         delete_stored_file(data.path)
         return Result.err(ValidationError("error.fileTypeInvalid"))
 
+    if type == VideoType.SHORT:
+        probe = probe_stored_video(data.path)
+        short_ret = validate_short(probe) if probe is not None else Result.err(ValidationError("error.fileTypeInvalid"))
+        if short_ret.is_err:
+            log.warning("invalid short", path=data.path, probe=probe)
+            delete_stored_file(data.path)
+            return Result.err(short_ret.err_value)
+
     return Result.ok(data.path)
+
+
+def save_video_thumbnail(file: UploadedFile, channel_ulid: str, type: VideoType) -> str:
+    match type:
+        case VideoType.NORMAL:
+            return save_upload(file, ImageUpload.VIDEO, channel_ulid)
+        case VideoType.SHORT:
+            return save_short_thumbnail(file, channel_ulid)
+        case _:
+            assert_never(type)

@@ -37,6 +37,13 @@ class PictureUploadData:
 
 
 @dataclass(frozen=True, slots=True)
+class VideoProbeData:
+    width: int
+    height: int
+    duration: float
+
+
+@dataclass(frozen=True, slots=True)
 class MultipartUploadData:
     path: str
     upload_id: str

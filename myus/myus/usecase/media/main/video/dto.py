@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
+from myus.utils.enum.media import VideoType
 from ...dto import MediaDetailDTO
 from ...interaction.comment.dto import CommentDTO
 
@@ -10,6 +11,7 @@ class VideoCreateDTO:
     category_ulid: str
     title: str
     content: str
+    type: VideoType
     video_upload: str
     is_limited: bool
     is_published: bool
@@ -43,6 +45,7 @@ class VideoUpdateDTO:
 
 @dataclass(frozen=True, slots=True)
 class VideoDetailDTO(MediaDetailDTO):
+    type: VideoType
     thumbnail: str
     video: str
     convert: str

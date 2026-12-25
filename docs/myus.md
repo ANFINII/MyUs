@@ -168,10 +168,21 @@
 - 動画ファイル、変換済みファイル
 - サムネイル画像
 - 変換の状態 `encode_status`。`Encoding`・`Done`・`Failed`
+- 種類 `type`。`Normal`・`Short`。作るときに決め、編集では変えない
+
+##### ショート
+
+- 高さが幅より大きく、180秒までの動画だけを受け付ける。`domain/media/video/validation.py` の `validate_short` が、回転を反映した大きさと長さを ffprobe の結果で確かめる。だめなら上げたファイルを消して `error.shortPortraitRequired`・`error.shortDurationLimit`
+- サムネイルの小さい画像は 360×640 を覆う大きさにする
+- 共有するリンクは `/media/video/{ulid}` にする。OGP とリンクのカードがこの形を読むため
+- 詳細画面はない。`videoPath` はショートを `/media/video?type=Short&video={ulid}` にし、`/media/video/{ulid}` を開いたときもここへ移す
+- 一覧 `components/pages/media/video/Short/` は1本ずつ縦に並べ、画面に6割以上入った1本だけを再生する。見えている1本を URL の `video` に入れ、閲覧はそのときに1回数える
+- 消音で始める。音を出したあと、ブラウザが音ありの自動再生を止めたら、消音に戻して再生を続ける
+- 全体広告は前にも途中にも流さない
 
 ##### 全体広告
 
-- 全体広告は本編の前に1本と、再生10分ごとに1本流す。途中の広告は、プレーヤーが本編を止めて上に重ね、終わるか飛ばすと続きから再生する。終わりまで10秒を切った所では流さない
+- 全体広告は通常の動画だけに流す。本編の前に1本と、再生10分ごとに1本流す。途中の広告は、プレーヤーが本編を止めて上に重ね、終わるか飛ばすと続きから再生する。終わりまで10秒を切った所では流さない
 
 ##### 再生
 
@@ -207,6 +218,7 @@
 - 動画は変換前の `Encoding` のまま保存し、worker の `encode_videos` が古い順に ffmpeg で HLS に変換する。docker-compose では `myus_encoder` で動かす
 - 処理は `utils/functions/convert/video_encoding.py` の `convert_video_first`・`convert_video_rest`
 - 1つの画質の変換の時間切れは、動画の長さの10倍で、短くても10分
+- 画質の名前は短い辺の長さで、480p は縦長の動画では幅が 480。回転を反映した向きのまま変換する
 - 変換は次の2段に分ける
   1. 先に 480p だけを HLS に変換し、そのプレイリスト `{名前}_480p.m3u8` を `video` に入れて `Upgrading` にする
      - 元の動画が 480p より小さいときは、一番低い画質を使う

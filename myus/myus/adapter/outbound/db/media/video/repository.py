@@ -14,7 +14,7 @@ from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_que
 from ...common import get_save_new_ids, like_count_expression, sort_ids
 
 
-VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "thumbnail", "video", "convert", "encode_status", "is_limited", "is_published", "published_at", "updated_at"]
+VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "type", "thumbnail", "video", "convert", "encode_status", "is_limited", "is_published", "published_at", "updated_at"]
 
 
 class VideoRepository(VideoInterface):
@@ -25,6 +25,8 @@ class VideoRepository(VideoInterface):
         qs = Video.objects.all()
         if filter.is_published:
             qs = qs.filter(encode_status__in=[EncodeStatus.UPGRADING, EncodeStatus.DONE])
+        if filter.type is not None:
+            qs = qs.filter(type=filter.type)
         if filter.encode_status is not None:
             qs = qs.filter(encode_status=filter.encode_status)
         return qs

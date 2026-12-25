@@ -1,6 +1,7 @@
 import { AdvertisePriceIn } from 'api/schema/advertise'
 import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
+import { VideoSearchIn } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { AnalyticsPeriod, MediaSort, QuipTab } from 'utils/constants/enum'
 
@@ -14,7 +15,7 @@ export const queryKeys = {
   passwordResetVerify: (token: string) => ['auth', 'reset', token] as const,
 
   home: (params: SearchIn) => ['home', params] as const,
-  mediaVideos: (params: SearchIn) => ['media', 'video', params] as const,
+  mediaVideos: (params: VideoSearchIn) => ['media', 'video', params] as const,
   mediaVideo: (ulid: string) => ['media', 'video', ulid] as const,
   mediaAudioAll: ['media', 'audio'] as const,
   mediaAudios: (params: SearchIn) => ['media', 'audio', params] as const,
@@ -71,7 +72,7 @@ export const queryKeys = {
   followers: (params: SearchIn) => ['followers', params] as const,
 
   manageVideoAll: ['manage', 'video'] as const,
-  manageVideos: (params: SearchIn) => ['manage', 'video', params] as const,
+  manageVideos: (params: VideoSearchIn) => ['manage', 'video', params] as const,
   manageVideo: (ulid: string) => ['manage', 'video', ulid] as const,
   manageAudioAll: ['manage', 'audio'] as const,
   manageAudios: (params: SearchIn) => ['manage', 'audio', params] as const,

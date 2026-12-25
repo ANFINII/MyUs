@@ -295,13 +295,31 @@ class VideoConverter:
         ])
         return cmd
 
-    def _scale_filter(self, profile: OptimizedProfile, accelerator: HardwareAccelerator | None) -> str:
+    def _is_portrait(self, input_path: str) -> bool:
+        """回転を反映した表示の形が縦長か"""
+
+        metadata = self._get_video_metadata(input_path)
+        stream = next((s for s in metadata['streams'] if s['codec_type'] == 'video'), None)
+        if not stream:
+            return False
+
+        width, height = int(stream.get('width', 0)), int(stream.get('height', 0))
+        rotation = next((int(x['rotation']) for x in stream.get('side_data_list', []) if 'rotation' in x), 0)
+        if abs(rotation) % 180 == 90:
+            width, height = height, width
+        return height > width
+
+    def _box(self, profile: OptimizedProfile, is_portrait: bool) -> tuple[int, int]:
+        return (profile.height, profile.width) if is_portrait else (profile.width, profile.height)
+
+    def _scale_filter(self, profile: OptimizedProfile, accelerator: HardwareAccelerator | None, is_portrait: bool) -> str:
+        width, height = self._box(profile, is_portrait)
         if accelerator and accelerator.scale_filter != 'scale':
-            scale_filter = f"{accelerator.scale_filter}={profile.width}:{profile.height}:force_original_aspect_ratio=decrease"
+            scale_filter = f"{accelerator.scale_filter}={width}:{height}:force_original_aspect_ratio=decrease"
             if 'cuda' in accelerator.scale_filter:
                 scale_filter += ":interp_algo=bilinear"  # より高速
             return scale_filter
-        return f"scale={profile.width}:{profile.height}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=bilinear"  # 高速
+        return f"scale={width}:{height}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=bilinear"  # 高速
 
     def _output_args(
         self,
@@ -391,7 +409,7 @@ class VideoConverter:
         cmd.extend([
             '-map', '0:v:0',  # 最初の映像ストリームのみ
             '-map', '0:a:0?',  # 最初の音声ストリーム（あれば）
-            '-vf', self._scale_filter(profile, accelerator),
+            '-vf', self._scale_filter(profile, accelerator, self._is_portrait(input_path)),
         ])
         cmd.extend(self._output_args(output_path, profile, segment_pattern, accelerator))
         cmd.extend(['-threads', '0'])
@@ -406,7 +424,7 @@ class VideoConverter:
         split_outputs = [f"[{label}_in]" for label in labels] + (["[scene_in]"] if is_scene else [])
         filters = [f"[0:v:0]split={len(split_outputs)}" + "".join(split_outputs)]
         for label, profile in zip(labels, profiles):
-            filters.append(f"[{label}_in]{self._scale_filter(profile, None)}[{label}]")
+            filters.append(f"[{label}_in]{self._scale_filter(profile, None, self._is_portrait(input_path))}[{label}]")
         if is_scene:
             interval = max(1, math.ceil(duration / self.SCENE_MAX_COUNT))
             count = min(self.SCENE_MAX_COUNT, math.ceil(duration / interval))
@@ -486,14 +504,14 @@ class VideoConverter:
                 self._cpu_semaphore.release()
 
     def target_resolutions(self, input_path: str) -> list[str]:
-        """元の動画の高さから、変換する解像度を低い順に決める"""
+        """元の動画の短い辺から、変換する解像度を低い順に決める"""
 
         metadata = self._get_video_metadata(input_path)
         video_stream = next((s for s in metadata['streams'] if s['codec_type'] == 'video'), None)
         if not video_stream:
             raise ValueError("映像ストリームが見つかりません")
 
-        original_height = int(video_stream.get('height', 0))
+        original_height = min(int(video_stream.get('width', 0)), int(video_stream.get('height', 0)))
         resolutions = []
         for res, profile in self.PROFILES.items():
             if profile.height <= original_height:
@@ -611,24 +629,26 @@ class VideoConverter:
         if result.returncode != 0:
             raise ValueError(f"MP4 remux failed: {playlist_path}")
 
-    def create_master_playlist(self, base_name: str, resolutions: list[str], output_dir: str) -> None:
+    def create_master_playlist(self, input_path: str, base_name: str, resolutions: list[str], output_dir: str) -> None:
         """マスタープレイリスト生成"""
 
         master_path = os.path.join(output_dir, f"{base_name}_master.m3u8")
         content = "#EXTM3U\n#EXT-X-VERSION:3\n\n"
 
+        is_portrait = self._is_portrait(input_path)
         for res in resolutions:
             if res not in self.PROFILES:
                 continue
 
             profile = self.PROFILES[res]
+            width, height = self._box(profile, is_portrait)
             video_bandwidth = int(profile.max_bitrate.rstrip('k')) * 1000
             audio_bandwidth = int(profile.audio_bitrate.rstrip('k')) * 1000
             total_bandwidth = video_bandwidth + audio_bandwidth
 
             content += (
                 f'#EXT-X-STREAM-INF:BANDWIDTH={total_bandwidth},'
-                f'RESOLUTION={profile.width}x{profile.height}\n'
+                f'RESOLUTION={width}x{height}\n'
                 f'{base_name}_{res}.m3u8\n\n'
             )
 

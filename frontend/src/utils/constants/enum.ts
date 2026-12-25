@@ -347,6 +347,11 @@ export enum EncodeStatus {
   LowBitRate = 'LowBitRate',
 }
 
+export enum VideoType {
+  Normal = 'Normal',
+  Short = 'Short',
+}
+
 export enum MediaPath {
   Video = 'video',
   Audio = 'audio',

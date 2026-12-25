@@ -6,7 +6,7 @@ import { putVideo } from 'api/internal/media/update'
 import { ChannelOut } from 'api/schema/channel'
 import { VideoCreateIn, VideoUpdateIn, VideoOut } from 'api/schema/media'
 import { CategoryOut } from 'api/schema/media/metadata/category'
-import { EncodeStatus, Fetch, FetchError } from 'utils/constants/enum'
+import { EncodeStatus, Fetch, FetchError, VideoType } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour, toDate } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -26,12 +26,15 @@ import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
+import style from './Form.module.scss'
+import VideoTypeSelect from '../TypeSelect'
 
 const initData = (channels: ChannelOut[], data?: VideoOut): VideoCreateIn => ({
   channelUlid: data?.channel.ulid ?? channels.find((c) => c.isDefault)!.ulid,
   categoryUlid: data?.category.ulid ?? '',
   title: data?.title ?? '',
   content: data?.content ?? '',
+  type: data?.type ?? VideoType.Normal,
   videoUpload: '',
   isLimited: data?.isLimited ?? false,
   isPublished: data?.isPublished ?? true,
@@ -64,6 +67,9 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
 
+  const isShort = values.type === VideoType.Short
+
+  const handleType = (type: VideoType) => setValues({ ...values, type })
   const handleBack = () => router.push('/manage/video')
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
@@ -127,6 +133,7 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           {isEncodeFailed && <Alert type="error">{t('manage.video.encodeFailedNotice')}</Alert>}
+          <VideoTypeSelect value={values.type} disabled={isEdit} onSelect={handleType} />
           <ToggleField label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
           <LimitedToggle channelUlid={values.channelUlid} isActive={values.isLimited} onClick={handleLimited} />
           <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" disabled={!isPublishedAtEdit} isTime onChange={handlePublishedAt} />
@@ -136,6 +143,7 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
           <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required={!isEdit} onChange={handleFile} />
           {isVideo && <InputFile label={t('manage.form.video')} accept="video/*" error={error} required onChange={handleMovie} />}
+          {isVideo && isShort && <p className={style.hint}>{t('manage.video.shortHint')}</p>}
         </VStack>
       </form>
     </Main>

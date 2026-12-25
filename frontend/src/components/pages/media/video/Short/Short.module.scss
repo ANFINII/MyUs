@@ -1,0 +1,166 @@
+.feed {
+  height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 176px);
+  margin-top: 16px;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+
+  .stage {
+    position: relative;
+    max-width: calc(100% - 92px);
+    height: 100%;
+    border-radius: 12px;
+    background: rgb(20, 20, 20);
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+  }
+}
+
+.player {
+  width: 100%;
+  height: 100%;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+  text-shadow: 0 0 4px rgb(0, 0, 0);
+  pointer-events: none;
+}
+
+.mute {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  padding: 8px;
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  width: 80px;
+
+  .action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: rgb(100, 100, 100);
+    border: none;
+    background: none;
+    cursor: pointer;
+
+    &.active {
+      color: rgb(40, 130, 250);
+    }
+  }
+}
+
+.panel {
+  width: 400px;
+  height: 100%;
+  padding: 12px;
+  border: 1px solid rgb(230, 235, 245);
+  border-radius: 12px;
+  background: rgb(255, 255, 255);
+  overflow-y: auto;
+
+  .panel_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+
+    h2 {
+      font-size: 16px;
+    }
+  }
+
+  .close {
+    display: flex;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .channel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .content {
+    margin-bottom: 12px;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .feed {
+    height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 224px);
+  }
+
+  .item {
+    gap: 4px;
+
+    .stage {
+      max-width: calc(100% - 68px);
+    }
+  }
+
+  .actions {
+    width: 64px;
+  }
+
+  .panel {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    height: 70%;
+    z-index: 20;
+  }
+}

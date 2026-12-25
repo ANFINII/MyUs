@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { SearchIn } from 'api/schema/common'
-import { HomeOut, MediaMeListOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut } from 'api/schema/media'
+import { HomeOut, MediaMeListOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut, VideoSearchIn } from 'api/schema/media'
 import {
   apiHome,
   apiVideosMe,
@@ -24,7 +24,7 @@ export const getHome = async (params: SearchIn): Promise<ApiOut<HomeOut>> => {
   return await apiOut(apiClient('json').get(apiHome, { params }))
 }
 
-export const getVideosMe = async (params: SearchIn): Promise<ApiOut<VideoListOut>> => {
+export const getVideosMe = async (params: VideoSearchIn): Promise<ApiOut<VideoListOut>> => {
   return await apiOut(apiClient('json').get(apiVideosMe, { params }))
 }
 
@@ -67,7 +67,7 @@ export const getMediasMe = async (mediaType: MediaType, params: SearchIn): Promi
   }
 }
 
-export const getVideos = async (params: SearchIn): Promise<ApiOut<VideoListOut>> => {
+export const getVideos = async (params: VideoSearchIn): Promise<ApiOut<VideoListOut>> => {
   return await apiOut(apiClient('json').get(apiVideos, { params }))
 }
 

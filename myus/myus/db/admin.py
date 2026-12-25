@@ -216,7 +216,7 @@ class NgWordAdmin(admin.ModelAdmin):
 
 @admin.register(Video)
 class VideoAdmin(admin.ModelAdmin):
-    list_display = ("id", "channel", "title", "view_count", "total_like", "comment_count", "score", "is_published", "created_at", "updated_at")
+    list_display = ("id", "channel", "title", "type", "view_count", "total_like", "comment_count", "score", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
@@ -225,7 +225,7 @@ class VideoAdmin(admin.ModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "thumbnail", "video", "convert", "view_count", "is_limited", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "type", "thumbnail", "video", "convert", "view_count", "is_limited", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 

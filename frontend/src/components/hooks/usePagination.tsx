@@ -14,7 +14,7 @@ export function usePagination(total: number, page: number): OutProps {
   const currentPage = Math.min(page, totalPages)
 
   const handlePage = (nextPage: number): void => {
-    router.push({ pathname: router.pathname, query: { ...router.query, page: nextPage } })
+    router.push({ pathname: router.pathname, query: { ...router.query, page: nextPage, video: undefined } })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
