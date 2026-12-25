@@ -1256,7 +1256,9 @@
     }
   },
   "mediaDetail": {
-    "unpublished": "This content is private."
+    "unpublished": "This content is private.",
+    "asideDown": "Move ads and list down",
+    "asideUp": "Move ads and list up"
   },
   "toc": "Contents",
   "quip": {

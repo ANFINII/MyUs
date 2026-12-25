@@ -1,5 +1,6 @@
 import { AudioPlayerProvider } from 'components/provider/AudioPlayerProvider'
 import { I18nProvider } from 'components/provider/I18nProvider'
+import { MediaAsideProvider } from 'components/provider/MediaAsideProvider'
 import { QueryProvider } from 'components/provider/QueryProvider'
 import { ToastProvider } from 'components/provider/ToastProvider'
 import { UserProvider } from 'components/provider/UserProvider'
@@ -18,7 +19,9 @@ export function AppProvider(props: Props): React.JSX.Element {
         <UserProvider>
           <ToastProvider>
             <AudioPlayerProvider>
-              <VideoPipProvider>{children}</VideoPipProvider>
+              <VideoPipProvider>
+                <MediaAsideProvider>{children}</MediaAsideProvider>
+              </VideoPipProvider>
             </AudioPlayerProvider>
           </ToastProvider>
         </UserProvider>

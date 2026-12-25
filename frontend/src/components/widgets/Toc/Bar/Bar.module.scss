@@ -9,6 +9,13 @@
 
 .anchor {
   display: none;
+
+  &.aside {
+    @include pinned(20px);
+    grid-column: 1;
+    grid-row: 1 / -1;
+    margin-right: 0;
+  }
 }
 
 .bar {

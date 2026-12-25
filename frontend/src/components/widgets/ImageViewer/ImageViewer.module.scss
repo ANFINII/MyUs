@@ -7,6 +7,10 @@
       overflow: hidden;
     }
 
+    .page {
+      max-width: calc(var(--media-width, 100vw) - 96px);
+    }
+
     .page img {
       max-height: 60dvh;
     }
@@ -312,6 +316,10 @@
       .display {
         border-radius: 0;
         overflow: visible;
+      }
+
+      .page {
+        max-width: none;
       }
 
       .page img {
