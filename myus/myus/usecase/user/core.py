@@ -4,6 +4,7 @@ from myus.domain.user.data import UserAllData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
+from myus.utils.functions.media import shrink_banner
 
 
 @Result.shield_exception()
@@ -36,3 +37,19 @@ def get_visible_user_data(ulid: str) -> Result[UserAllData | None, FatalError]:
         return Result.ok(None)
 
     return Result.ok(obj)
+
+
+@Result.shield_exception()
+def shrink_banners() -> Result[int, FatalError]:
+    repo = injector.get(UserInterface)
+    ids_ret = repo.get_ids(FilterOption(), SortOption(is_asc=True), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(sum(shrink_banner(obj.mypage.banner) for obj in objs))
