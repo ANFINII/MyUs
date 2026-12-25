@@ -75,7 +75,7 @@
 
 ## 画像の変換
 
-- 画像を開く・縮める・形式を変えて書き出すのは `utils/functions/image.py` だけで行う。大きさ・縮め方・形式・画質は `convert_image` の引数で分ける
+- 画像を縮める・重ねる・形式を変えて書き出すのは `utils/functions/image.py` だけで行う。大きさ・縮め方・形式・画質は `convert_image` の引数で分ける
 
 ## enum の変換
 
