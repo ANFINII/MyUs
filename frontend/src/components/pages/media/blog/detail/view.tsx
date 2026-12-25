@@ -28,7 +28,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   const { richtext, paidText, paidTextCount, paidImageCount, isPromotion, isPurchased, isPublished, product, ...other } = detail
 
   const { t, i18n } = useTranslation()
-  const { isAside } = useMediaAside()
+  const { isWide, isAside } = useMediaAside()
 
   const media = { mediaPath: MediaPath.Blog, ...other }
   const isLocked = !isMemberLocked(media) && !!product && paidText === '' && !isPurchased
@@ -36,30 +36,33 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   const text = paidTextCount.toLocaleString(i18n.language)
   const textRest = paidImageCount > 0 ? t('media.blog.paidRest', { text, count: paidImageCount }) : t('media.blog.paidTextRest', { text })
   const rest = paidTextCount > 0 ? textRest : t('media.blog.paidImageRest', { count: paidImageCount })
+  const isTocBar = !isWide || isAside
   const labels = paidTextCount + paidImageCount > 0 ? [rest] : []
 
   return (
     <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
       <MediaDetail isPublished={isPublished} media={media}>
-        {!isMemberLocked(media) && <TocBar title={other.title} headings={article.headings} isAside={isAside} />}
-        <div className={cx(style.media_detail, isAside && style.aside)}>
-          <div className={style.main}>
-            <div className={style.head}>
-              <h1 className={style.title}>{other.title}</h1>
-              <MediaAsideButton />
+        <div className={cx(style.body, isAside && style.aside)}>
+          {!isMemberLocked(media) && <TocBar title={other.title} headings={article.headings} isPinned={isTocBar} className={style.toc_bar} />}
+          <div className={cx(style.media_detail, isAside && style.aside)}>
+            <div className={style.main}>
+              <div className={style.head}>
+                <h1 className={style.title}>{other.title}</h1>
+                <MediaAsideButton />
+              </div>
+              <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} isFade={isLocked} />
+              {isLocked && product && <Paywall kind="read" title={t('media.blog.paywallTitle')} labels={labels} channel={other.channel} product={product} queryKey={queryKeys.mediaBlog(other.ulid)} />}
+              <MediaSeriesPager
+                series={series}
+                mediaPath={MediaPath.Blog}
+                ulid={other.ulid}
+                prevLabel={t('media.blog.prevArticle')}
+                nextLabel={t('media.blog.nextArticle')}
+                className={style.pager}
+              />
             </div>
-            <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} isFade={isLocked} />
-            {isLocked && product && <Paywall kind="read" title={t('media.blog.paywallTitle')} labels={labels} channel={other.channel} product={product} queryKey={queryKeys.mediaBlog(other.ulid)} />}
-            <MediaSeriesPager
-              series={series}
-              mediaPath={MediaPath.Blog}
-              ulid={other.ulid}
-              prevLabel={t('media.blog.prevArticle')}
-              nextLabel={t('media.blog.nextArticle')}
-              className={style.pager}
-            />
+            {!isTocBar && <aside className={style.side}>{article.headings.length > 0 && <Toc headings={article.headings} className={style.toc} />}</aside>}
           </div>
-          {!isAside && <aside className={style.side}>{article.headings.length > 0 && <Toc headings={article.headings} className={style.toc} />}</aside>}
         </div>
         <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
