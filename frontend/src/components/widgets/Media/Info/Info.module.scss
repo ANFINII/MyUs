@@ -9,40 +9,23 @@
 
 .counts {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 8px 80px;
+  font-size: 16px;
   color: rgb(100, 100, 100);
-
-  &.s {
-    gap: 8px;
-    font-size: 14px;
-  }
-
-  &.l {
-    gap: 40px;
-    font-size: 16px;
-  }
 }
 
 .share {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-right: 4px;
   margin-left: auto;
-
-  &.l {
-    margin-right: 4px;
-  }
 }
 
 .subscribe {
-  &.s {
-    display: flex;
-    align-self: flex-start;
-  }
-
-  &.l {
-    margin: 4px 4px 4px 0;
-  }
+  margin: 4px 4px 4px 0;
 }
 
 .profile {
@@ -58,5 +41,11 @@
 
   &:empty {
     display: none;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .counts {
+    column-gap: 40px;
   }
 }
