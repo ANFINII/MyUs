@@ -44,11 +44,11 @@ export const apiQuipNote = (ulid: string, noteUlid: string) => base + `/quip/${u
 export const apiQuipRepost = (ulid: string) => base + `/quip/${ulid}/repost`
 
 // Payment
-export const apiPaymentSubscription = base + '/payment/subscription'
 export const apiPaymentPlans = base + '/payment/plan'
 export const apiPaymentSubscriptionCheckout = base + '/payment/subscription/checkout'
-export const apiPaymentMethod = base + '/payment/method'
+export const apiPaymentSubscription = base + '/payment/subscription'
 export const apiPaymentSubscriptionCancel = base + '/payment/subscription/cancel'
+export const apiPaymentMethod = base + '/payment/method'
 export const apiPaymentProductCheckout = base + '/payment/product/checkout'
 export const apiPaymentMembership = base + '/payment/membership'
 export const apiPaymentMembershipJoin = base + '/payment/membership/join'
