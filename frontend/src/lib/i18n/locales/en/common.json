@@ -1071,7 +1071,6 @@
     "payment": {
       "title": "Plans",
       "currentPlan": "Current plan",
-      "current": "Current",
       "perMonth": "/ month",
       "planName": "{{name}} plan",
       "change": "Change plan",
