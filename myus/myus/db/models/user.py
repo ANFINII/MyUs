@@ -91,10 +91,9 @@ class UserProfile(models.Model):
 
 class UserMypage(models.Model):
     """UserMypage"""
-    img            = "../static/img/MyUs_banner.png"
     id             = models.BigAutoField(primary_key=True)
     user           = models.OneToOneField(User, on_delete=models.CASCADE, related_name="mypage")
-    banner         = models.ImageField(upload_to=avatar_upload, max_length=255, default=img, blank=True)
+    banner         = models.ImageField(upload_to=avatar_upload, max_length=255, blank=True)
     email          = models.EmailField(max_length=255, blank=True)
     bio            = models.TextField()
     follower_count = models.IntegerField(verbose_name="follower", default=0)
