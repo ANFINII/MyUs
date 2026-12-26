@@ -80,9 +80,6 @@ export default function SettingMypage(props: Props): React.JSX.Element {
         <TableRow label={t('setting.mypage.followers')} isIndent>
           {mypage.followerCount}
         </TableRow>
-        <TableRow label={t('setting.mypage.plan')} isIndent>
-          {mypage.plan}
-        </TableRow>
         <TableRow label={t('setting.mypage.seller')} isIndent>
           {seller.isEnabled && t('setting.mypage.sellerEnabled')}
           {!seller.isEnabled && !seller.canRegister && t('error.sellerCountryUnavailable')}
