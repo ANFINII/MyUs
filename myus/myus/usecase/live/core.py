@@ -3,6 +3,7 @@ from ninja import UploadedFile
 from django.conf import settings
 from django.utils import timezone
 from myus.domain.live.data import LiveData
+from myus.domain.live.interface import FilterOption, LiveInterface, PageOption, SortOption
 from myus.domain.live.provider.interface import LiveProviderInterface
 from myus.domain.live.validation import LIVE_BROADCAST_SECONDS_MAX, LIVE_VIEWER_SECONDS_MAX, validate_starts_at, validate_usage
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
@@ -18,7 +19,7 @@ from myus.utils.functions.file import delete_thumbnails, public_storage
 from myus.utils.functions.live import create_live_playback_url, is_live_configured, is_live_enabled, live_status
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
-from .convert import create_video_live_data, delete_live_channel_data, get_live_data, get_live_usage_data
+from .convert import check_live_data, create_video_live_data, delete_live_channel_data, get_live_data, get_live_usage_data, save_archive_data
 from .dto import LiveCreateDTO, LiveOwnerDTO, LivePlaybackDTO
 from ..channel.core import get_channel_data
 from ..media.dto import MediaCreateDTO
@@ -262,3 +263,89 @@ def get_live_playback(user_id: int | None, ulid: str) -> Result[LivePlaybackDTO,
         url = create_live_playback_url(live.playback_url, live.channel_arn)
 
     return Result.ok(LivePlaybackDTO(status=status, starts_at=live.starts_at, viewer_count=live.viewer_count, url=url))
+
+
+@Result.shield_exception()
+def is_joinable_live(user_id: int | None, ulid: str) -> Result[bool, FatalError]:
+    if not is_live_enabled():
+        return Result.ok(False)
+
+    video_ret = get_video_data(ulid, is_published=True)
+    if video_ret.is_err:
+        error = video_ret.err_value
+        return Result.err(error) if isinstance(error, FatalError) else Result.ok(False)
+
+    video = video_ret.ok_value
+    member_ret = check_member_data(video.is_limited, video.channel, user_id)
+    if member_ret.is_err:
+        error_member = member_ret.err_value
+        return Result.err(error_member) if isinstance(error_member, FatalError) else Result.ok(False)
+
+    return Result.ok(video.type == VideoType.LIVE)
+
+
+@Result.shield_exception()
+def watch_lives() -> Result[int, FatalError]:
+    if not is_live_configured():
+        return Result.ok(0)
+
+    provider = injector.get(LiveProviderInterface)
+    streams_ret = provider.get_streams()
+    if streams_ret.is_err:
+        return Result.err(streams_ret.err_value)
+
+    streams = {s.channel_arn: s for s in streams_ret.ok_value}
+    repo = injector.get(LiveInterface)
+    ids_ret = repo.get_ids(FilterOption(is_archived=False), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    lives_ret = repo.bulk_get(ids)
+    if lives_ret.is_err:
+        return Result.err(lives_ret.err_value)
+
+    lives = lives_ret.ok_value
+    for live in lives:
+        if live.ended_at is None:
+            check_ret = check_live_data(live, streams.get(live.channel_arn), timezone.localtime())
+            if check_ret.is_err:
+                log.error("check failed", error=check_ret.err_value.message, live_id=live.id)
+
+    orphan_arns = set(streams) - {live.channel_arn for live in lives}
+    for arn in orphan_arns:
+        name_ret = provider.get_channel_name(arn)
+        if name_ret.is_err:
+            return Result.err(name_ret.err_value)
+
+        if name_ret.ok_value.startswith(f"{settings.LIVE_CHANNEL_PREFIX}-"):
+            log.warning("orphan channel", channel_arn=arn)
+            delete_ret = delete_live_channel_data(arn)
+            if delete_ret.is_err:
+                return Result.err(delete_ret.err_value)
+
+    return Result.ok(len(streams))
+
+
+@Result.shield_exception()
+def archive_lives() -> Result[None, FatalError]:
+    if not is_live_configured():
+        return Result.ok(None)
+
+    repo = injector.get(LiveInterface)
+    ids_ret = repo.get_ids(FilterOption(is_ended=True, is_archived=False), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    lives_ret = repo.bulk_get(ids)
+    if lives_ret.is_err:
+        return Result.err(lives_ret.err_value)
+
+    lives = lives_ret.ok_value
+    for live in lives:
+        archive_ret = save_archive_data(live, timezone.localtime())
+        if archive_ret.is_err:
+            log.error("archive failed", error=archive_ret.err_value.message, live_id=live.id)
+
+    return Result.ok(None)

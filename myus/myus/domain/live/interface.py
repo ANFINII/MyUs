@@ -41,5 +41,5 @@ class LiveInterface(ABC):
         ...
 
     @abstractmethod
-    def save_checked_at(self, video_live_id: int, before: datetime | None, now: datetime) -> Result[bool, FatalError]:
+    def save_checked_at(self, live_id: int, before: datetime | None, now: datetime) -> Result[bool, FatalError]:
         ...
