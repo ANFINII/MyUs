@@ -147,7 +147,7 @@ def marshal_mypage_data(user: User, data: UserAllData) -> UserMypage:
     mypage = data.mypage
     return UserMypage(
         user=user,
-        banner=mypage.banner or UserMypage.img,
+        banner=mypage.banner,
         email=mypage.email,
         bio=mypage.bio,
         follower_count=mypage.follower_count,
