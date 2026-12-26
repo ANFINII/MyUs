@@ -83,6 +83,13 @@ locals {
       command = ["python", "manage.py", "process_payment_events"]
       ports   = []
     }
+    live = {
+      cpu     = 256
+      memory  = 512
+      storage = 21
+      command = ["python", "manage.py", "watch_lives"]
+      ports   = []
+    }
     encoder = {
       cpu     = 4096
       memory  = 8192

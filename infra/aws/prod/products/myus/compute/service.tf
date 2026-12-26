@@ -2,6 +2,7 @@ locals {
   services = {
     backend = { desired_count = 1, is_spot = false }
     worker  = { desired_count = 1, is_spot = false }
+    live    = { desired_count = local.live_worker_count, is_spot = false }
   }
 }
 

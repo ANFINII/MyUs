@@ -93,7 +93,8 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - `backend`・`worker`・`redis` の 3 つのサービスが常に動く。それぞれのすることは [architecture.md](architecture.md) の「worker による非同期の処理」
 - `encoder` は常には動かさず、動画かオーディオを作ったときと、編集でファイルを差し替えたときに `backend` が `RunTask` でタスクを起動する。動いているタスクがあれば起動しない
 - `notifier` は常には動かさず、EventBridge Scheduler の `myus-notifier-prod` が毎日 9 時と 21 時にタスクを起動する
-- タスクの大きさ：`backend` は 0.5 vCPU・1GB、`worker`・`redis`・`notifier` は 0.25 vCPU・0.5GB、`encoder` は 4 vCPU・8GB と作業用のディスク 100GB
+- `live` はライブの配信を調べるサービスで、公開するまでは 0 台にする
+- タスクの大きさ：`backend` は 0.5 vCPU・1GB、`worker`・`live`・`redis`・`notifier` は 0.25 vCPU・0.5GB、`encoder` は 4 vCPU・8GB と作業用のディスク 100GB
 - ログは CloudWatch Logs の `/ecs/myus-prod` に30日残す
 - `backend` だけ ECS Exec を有効にし、タスクに入るときと DB へのポート転送の踏み台に使う
 
@@ -119,6 +120,13 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - 要求のヘッダーはすべて許す
 - 管理ポリシーの `Managed-SimpleCORS` は、Chrome が付ける `priority` などのヘッダーがあると返さないので使わない
 
+#### ライブ配信
+
+- Amazon IVS の Basic。チャンネルはライブを作るたびに `backend` が作り、録画を保存したら消す。配信していない間の料金はかからない
+- 録画は非公開の `live-recording` のバケットに置き、アーカイブに写したあと7日で消える
+- 再生は、IVS に登録した公開鍵と対の秘密鍵で署名した URL を使う。秘密鍵は SSM の `/myus/prod/IVS_PLAYBACK_PRIVATE_KEY` に、改行を `\n` にした1行で入れる
+- 公開と停止の手順は [roadmap.md](roadmap.md) の「ライブ配信」
+
 #### メール
 
 - `django-ses` は使わない
@@ -137,10 +145,10 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 #### デプロイ
 
 - `.github/workflows/deploy.yml` が arm64 のイメージを buildx で作って ECR に push し、ライブラリの層は GitHub Actions のキャッシュで使い回す
-- `backend`・`worker`・`encoder`・`notifier` のタスク定義を新しいイメージで登録し直し、`backend`・`worker` のサービスを更新する。`encoder` は起動のたびに、`notifier` は定期実行のたびに最新のタスク定義を使う
+- `backend`・`worker`・`encoder`・`notifier`・`live` のタスク定義を新しいイメージで登録し直し、`backend`・`worker`・`live` のサービスを更新する。`encoder` は起動のたびに、`notifier` は定期実行のたびに最新のタスク定義を使う
 - サービスを更新する前に、新しいイメージの使い捨てのタスクで `check_schema` を流し、本番の DB がモデルと合わなければ止める
 - 新しいタスクが ALB のヘルスチェックを通ってから古いタスクを止めるので、デプロイで API は止まらない。新しいタスクが起動できなければ前のタスク定義に戻る
-- 更新のあとに、新しい版が動いていることと、`/api/health` と動画の一覧の応答を確かめる。だめなら `backend`・`worker` を前の版に戻し、`deploy` を失敗にする。`encoder`・`notifier` は、確かめたあとに登録する
+- 更新のあとに、新しい版が動いていることと、`/api/health` と動画の一覧の応答を確かめる。だめなら `backend`・`worker` を前の版に戻し、`deploy` を失敗にする。`encoder`・`notifier`・`live` は、確かめたあとに登録する
 - タスク定義とサービスは Terraform が作るが、サービスのタスク定義は `ignore_changes` にしてデプロイに任せる。タスク定義は `track_latest` で最新の版と比べるので、デプロイが登録した版が plan の差分にならない。イメージは `backend` のサービスで動いているものを使うので、確認で止めた版を `apply` が `encoder`・`notifier` に入れることはない。デプロイの途中に `apply` が重なって作り直すときも、`skip_destroy` で古い版を有効なまま残す
 - `compute` のスタックは、`backend` のサービスがあることを前提にイメージを読む。何も無い所から作るときは、`ecs.tf` のイメージに ECR の URI を直接書いて `apply` し、作ったあとに戻す
 - フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す
@@ -184,6 +192,8 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 | ECS Fargate の `backend`（0.5 vCPU・1GB） | $18 |
 | ECS Fargate の `worker`・`redis`（0.25 vCPU・0.5GB を2つ） | $18 |
 | ECS Fargate の `encoder`（4 vCPU・8GB）。変換する間だけ | 使った分 |
+| ECS Fargate の `live`（0.25 vCPU・0.5GB）。公開したあとだけ | $9 |
+| Amazon IVS。配信した時間と見られた時間で決まる | 使った分 |
 | 内部の ALB | $20 |
 | NAT インスタンス t4g.nano + EBS 4GB | $4 |
 | パブリック IPv4（1 個・NAT インスタンス） | $4 |
@@ -408,6 +418,7 @@ flowchart LR
                     encoder[encoder<br/>HLS・MP3 の変換]
                     redis[(redis)]
                     notifier[notifier<br/>1日2回]
+                    live[live<br/>ライブの監視]
                 end
             end
             subgraph datastore[datastore サブネット・外への経路なし]
@@ -426,6 +437,8 @@ flowchart LR
     worker --> RDS
     encoder --> RDS
     notifier --> RDS
+    live --> RDS
+    live -->|録画をアーカイブに写す| S3
     backend -->|アップロード| S3
     backend -->|ハイレゾの保存・署名付き URL| S3_HIRES
     User -->|署名付き URL で取得| S3_HIRES
