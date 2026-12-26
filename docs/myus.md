@@ -230,6 +230,7 @@
 
 - 動画は変換前の `Encoding` のまま保存し、worker の `encode_videos` が古い順に ffmpeg で HLS に変換する。docker-compose では `myus_encoder` で動かす
 - 処理は `utils/functions/convert/video_encoding.py` の `convert_video_first`・`convert_video_rest`
+- 保存先は `videos/video/channel_{チャンネル}/{名前}/` で、動画ごとに分ける。元の動画と変換後のファイル、ライブのアーカイブを同じディレクトリに置く
 - 1つの画質の変換の時間切れは、動画の長さの10倍で、短くても10分
 - 画質の名前は短い辺の長さで、480p は縦長の動画では幅が 480。回転を反映した向きのまま変換する
 - 変換は次の2段に分ける

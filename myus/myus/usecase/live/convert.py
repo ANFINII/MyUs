@@ -1,3 +1,4 @@
+import posixpath
 from dataclasses import replace
 from datetime import datetime
 from django.core.files.base import ContentFile
@@ -19,7 +20,6 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
 from myus.utils.enum.media import LiveStopReason
 from myus.utils.enum.upload import MediaUpload
-from myus.utils.functions.common import new_ulid
 from myus.utils.functions.file import public_storage, video_path
 from myus.utils.functions.live import is_live_enabled
 from ..media.main.video.convert import create_video_data, save_video_data
@@ -203,8 +203,8 @@ def check_live_data(data: LiveData, stream: LiveStreamData | None, now: datetime
 def save_recording_data(channel_ulid: str, recording: LiveRecordingData) -> Result[str, FatalError]:
     provider = injector.get(LiveProviderInterface)
     storage = public_storage()
-    stem = new_ulid()
-    directory = video_path(MediaUpload.VIDEO, channel_ulid, ".m3u8").rsplit("/", 1)[0]
+    directory, filename = posixpath.split(video_path(MediaUpload.VIDEO, channel_ulid, ".m3u8"))
+    stem = posixpath.splitext(filename)[0]
 
     playlist_ret = provider.get_recording_file(f"{recording.directory}/{recording.playlist}")
     if playlist_ret.is_err:
