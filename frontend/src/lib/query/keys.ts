@@ -14,6 +14,10 @@ export const queryKeys = {
   signupVerify: (token: string) => ['auth', 'signup', token] as const,
   passwordResetVerify: (token: string) => ['auth', 'reset', token] as const,
 
+  liveConfig: ['live', 'config'] as const,
+  live: (ulid: string) => ['live', ulid] as const,
+  liveMe: (ulid: string) => ['live', ulid, 'me'] as const,
+
   home: (params: SearchIn) => ['home', params] as const,
   mediaVideos: (params: VideoSearchIn) => ['media', 'video', params] as const,
   mediaVideo: (ulid: string) => ['media', 'video', ulid] as const,

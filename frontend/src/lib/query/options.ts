@@ -5,6 +5,7 @@ import { getAdvertisesMe, getAdvertise, getAdvertiseReport, getGlobalAdvertises 
 import { getAnalytics, getAnalyticsAiHistory, getAnalyticsCompare, getAnalyticsMedia } from 'api/internal/analytics'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getChannels, getChannelSubscribe } from 'api/internal/channel'
+import { getLive, getLiveConfig, getLiveMe } from 'api/internal/live'
 import { getPlaylistsMe, getPlaylists, getPlaylist } from 'api/internal/media/collection/playlist'
 import { getSeriesListMe, getSeriesMe, getSeriesList, getSeries } from 'api/internal/media/collection/series'
 import { getHiresList, getHires, getMediaLink, getWatchLater, getWatchHistory } from 'api/internal/media/common'
@@ -39,6 +40,8 @@ import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { AnalyticsPeriod, MediaSort, MediaType, QuipTab } from 'utils/constants/enum'
 import { quipParams } from 'utils/functions/common'
 
+const LIVE_REFETCH_MS = 10000
+
 export const userQuery = () => queryOptions({ queryKey: queryKeys.user, queryFn: () => toQuery(getUserMe()), refetchOnMount: false })
 export const signupQuery = (token: string) => queryOptions({ queryKey: queryKeys.signupVerify(token), queryFn: () => toQuery(getSignupVerify(token)) })
 export const passwordResetQuery = (token: string) => queryOptions({ queryKey: queryKeys.passwordResetVerify(token), queryFn: () => toQuery(getPasswordResetVerify(token)) })
@@ -61,6 +64,9 @@ export const comicsQuery = (params: SearchIn) => queryOptions({ queryKey: queryK
 export const picturesQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.mediaPictures(params), queryFn: () => toQuery(getPictures(params)), refetchOnMount: false })
 export const chatsQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.mediaChats(params), queryFn: () => toQuery(getChats(params)), refetchOnMount: false })
 
+export const liveConfigQuery = () => queryOptions({ queryKey: queryKeys.liveConfig, queryFn: () => toQuery(getLiveConfig()), refetchOnMount: false })
+export const liveQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.live(ulid), queryFn: () => toQuery(getLive(ulid)), refetchInterval: LIVE_REFETCH_MS })
+export const liveMeQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.liveMe(ulid), queryFn: () => toQuery(getLiveMe(ulid)), refetchInterval: LIVE_REFETCH_MS })
 export const videoQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaVideo(ulid), queryFn: () => toQuery(getVideo(ulid)), refetchOnMount: false })
 export const audioQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaAudio(ulid), queryFn: () => toQuery(getAudio(ulid)), refetchOnMount: false })
 export const blogQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaBlog(ulid), queryFn: () => toQuery(getBlog(ulid)), refetchOnMount: false })

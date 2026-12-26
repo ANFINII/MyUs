@@ -454,6 +454,21 @@ export enum WsCommand {
   DeleteMessage = 'delete_message',
   ToggleReaction = 'toggle_reaction',
   UpdatePoll = 'update_poll',
+  CreateComment = 'create_comment',
+}
+
+export enum LiveStatus {
+  Scheduled = 'Scheduled',
+  Live = 'Live',
+  Ended = 'Ended',
+}
+
+export enum LiveStopReason {
+  None = '',
+  Limit = 'Limit',
+  Resolution = 'Resolution',
+  Plan = 'Plan',
+  Admin = 'Admin',
 }
 
 export enum ReactionEmoji {

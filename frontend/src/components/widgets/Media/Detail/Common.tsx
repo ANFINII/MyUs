@@ -12,6 +12,7 @@ import style from './Common.module.scss'
 
 interface Props {
   isTheater?: boolean
+  liveUlid?: string
   media: {
     ulid: string
     title: string
@@ -33,11 +34,11 @@ interface Props {
 }
 
 export default function MediaDetailCommon(props: Props): React.JSX.Element {
-  const { isTheater = false, media, list, series } = props
+  const { isTheater = false, liveUlid, media, list, series } = props
 
   return (
     <div className={style.media_detail}>
-      <MediaDetailLeft key={media.ulid} isTheater={isTheater} media={media} />
+      <MediaDetailLeft key={media.ulid} isTheater={isTheater} liveUlid={liveUlid} media={media} />
       <MediaDetailRight ulid={media.ulid} list={list} series={series} mediaPath={media.mediaPath} userUlid={media.channel.owner.ulid} channel={media.channel} />
     </div>
   )

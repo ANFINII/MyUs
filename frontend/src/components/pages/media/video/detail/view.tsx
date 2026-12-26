@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { globalAdvertisesQuery } from 'lib/query/options'
 import { AdvertiseOut } from 'api/schema/advertise'
 import { VideoDetailsOut } from 'api/schema/media'
-import { MediaPath } from 'utils/constants/enum'
+import { MediaPath, VideoType } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { isMemberLocked } from 'utils/functions/media/common'
@@ -11,6 +11,7 @@ import { sceneUrl } from 'utils/functions/media/video'
 import Main from 'components/layout/Main'
 import ExImage from 'components/parts/ExImage'
 import AdvertiseVideo from 'components/widgets/AdvertiseVideo'
+import LiveScreen from 'components/widgets/Live/Screen'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import MediaDetailPin from 'components/widgets/Media/Detail/Pin'
@@ -39,6 +40,9 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const [isAutoplay, setIsAutoplay] = useState<boolean>(isAutoPlay)
   const [isTheater, setIsTheater] = useState<boolean>(false)
   const [advertise, setAdvertise] = useState<AdvertiseOut | null>(videoAd)
+
+  const isLive = detail.type === VideoType.Live
+  const isOnAir = isLive && video === ''
 
   const media = { mediaPath: MediaPath.Video, ...other }
   const isLocked = isMemberLocked(media)
@@ -70,6 +74,8 @@ export default function VideoDetail(props: Props): React.JSX.Element {
           {renderVideo(
             isLocked ? (
               <ExImage src={thumbnail} />
+            ) : isOnAir ? (
+              <LiveScreen ulid={other.ulid} poster={thumbnail} />
             ) : advertise !== null ? (
               <AdvertiseVideo item={advertise} mediaUlid={other.ulid} onEnd={handleAdEnd} />
             ) : (
@@ -90,7 +96,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
             ),
           )}
         </MediaDetailPin>
-        <MediaDetailCommon isTheater={isTheater} media={media} list={list} series={series} />
+        <MediaDetailCommon isTheater={isTheater} liveUlid={isOnAir ? other.ulid : undefined} media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
   )

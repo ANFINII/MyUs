@@ -60,7 +60,7 @@ export default function CommentSection(props: Props): React.JSX.Element {
     }
     const data = ret.value
     setText('')
-    setFormState((prev) => ({ ...prev, comments: [data, ...prev.comments] }))
+    setFormState((prev) => ({ ...prev, comments: [data, ...prev.comments.filter((c) => c.ulid !== data.ulid)] }))
     handleLoading(false)
   }
 

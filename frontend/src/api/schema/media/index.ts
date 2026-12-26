@@ -3,7 +3,7 @@ import { MediaDetailOut, MediaOut, MediaSeriesOut } from 'api/schema/media/commo
 import { CommentOut } from 'api/schema/media/interaction/comment'
 import { MessageOut } from 'api/schema/media/interaction/message'
 import { ProductOut } from 'api/schema/payment'
-import { AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiProvider, EncodeStatus, SaleStatus, VideoType } from 'utils/constants/enum'
+import { AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiProvider, EncodeStatus, SaleStatus, VideoType, LiveStatus } from 'utils/constants/enum'
 
 export interface VideoSearchIn extends SearchIn {
   type?: VideoType
@@ -55,12 +55,19 @@ export interface VideoUploadPartOut {
   urls: string[]
 }
 
+export interface VideoLiveOut {
+  status: LiveStatus
+  viewerCount: number
+  startsAt: Date
+}
+
 export interface VideoOut extends MediaOut {
   type: VideoType
   thumbnail: string
   video: string
   convert: string
   encodeStatus: EncodeStatus
+  live: VideoLiveOut | null
 }
 
 export type MediaMeOut = VideoOut | AudioOut | BlogOut | ComicOut | PictureOut | ChatOut

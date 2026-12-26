@@ -9,6 +9,7 @@ import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaUserOut } from 'api/schema/user'
 import { FetchError, MediaPath } from 'utils/constants/enum'
 import { mediaTypeMap } from 'utils/constants/map'
+import { useLiveComments } from 'components/hooks/useLiveComments'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
@@ -28,6 +29,7 @@ export interface MediaDetailState {
 
 interface Props {
   isTheater: boolean
+  liveUlid?: string
   media: {
     ulid: string
     title: string
@@ -47,7 +49,7 @@ interface Props {
 }
 
 export default function MediaDetailLeft(props: Props): React.JSX.Element {
-  const { isTheater, media } = props
+  const { isTheater, liveUlid, media } = props
   const { title, content, viewCount, isLimited, publishedAt, createdAt, channel, category, mediaUser } = media
 
   const initFormState = {
@@ -64,6 +66,8 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const [isContentView, setIsContentView] = useState<boolean>(false)
   const [formState, setFormState] = useState<MediaDetailState>(initFormState)
+
+  useLiveComments(liveUlid, setFormState)
 
   const { isLike, isSubscribe, likeCount, subscriberCount, comments, hashtags } = formState
   const isOwner = user.isActive && user.ulid === channel.owner.ulid
