@@ -15,10 +15,6 @@ class LiveCreateIn(BaseModel):
     starts_at: datetime
 
 
-class LiveConfigOut(BaseModel):
-    is_enabled: bool
-
-
 class LiveOwnerOut(BaseModel):
     status: LiveStatus
     stop_reason: LiveStopReason
@@ -36,3 +32,7 @@ class LivePlaybackOut(BaseModel):
     starts_at: datetime
     viewer_count: int
     url: str
+
+
+class LiveConfigOut(BaseModel):
+    is_enabled: bool

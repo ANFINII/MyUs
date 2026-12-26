@@ -1906,28 +1906,6 @@
         }
       }
     },
-    "/api/live/config": {
-      "get": {
-        "operationId": "myus_adapter_inbound_live_router_get_config",
-        "summary": "Get Config",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LiveConfigOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Live"
-        ]
-      }
-    },
     "/api/live/{ulid}/me": {
       "get": {
         "operationId": "myus_adapter_inbound_live_router_get_me",
@@ -1950,6 +1928,58 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LiveOwnerOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Live"
+        ]
+      }
+    },
+    "/api/live/{ulid}": {
+      "get": {
+        "operationId": "myus_adapter_inbound_live_router_get",
+        "summary": "Get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LivePlaybackOut"
                 }
               }
             }
@@ -2032,48 +2062,18 @@
         ]
       }
     },
-    "/api/live/{ulid}": {
+    "/api/live/config": {
       "get": {
-        "operationId": "myus_adapter_inbound_live_router_get",
-        "summary": "Get",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "ulid",
-            "schema": {
-              "title": "Ulid",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
+        "operationId": "myus_adapter_inbound_live_router_get_config",
+        "summary": "Get Config",
+        "parameters": [],
         "responses": {
           "200": {
             "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LivePlaybackOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
+                  "$ref": "#/components/schemas/LiveConfigOut"
                 }
               }
             }
@@ -15674,19 +15674,6 @@
         "title": "LiveCreateIn",
         "type": "object"
       },
-      "LiveConfigOut": {
-        "properties": {
-          "is_enabled": {
-            "title": "Is Enabled",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "is_enabled"
-        ],
-        "title": "LiveConfigOut",
-        "type": "object"
-      },
       "LiveOwnerOut": {
         "properties": {
           "status": {
@@ -15776,6 +15763,19 @@
           "url"
         ],
         "title": "LivePlaybackOut",
+        "type": "object"
+      },
+      "LiveConfigOut": {
+        "properties": {
+          "is_enabled": {
+            "title": "Is Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "is_enabled"
+        ],
+        "title": "LiveConfigOut",
         "type": "object"
       },
       "QuipChannelOut": {

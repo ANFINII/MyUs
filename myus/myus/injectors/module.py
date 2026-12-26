@@ -17,7 +17,6 @@ from myus.adapter.outbound.db.es.repository import EventStoreRepository
 from myus.adapter.outbound.db.follow.repository import FollowRepository
 from myus.adapter.outbound.db.hashtag.repository import HashtagRepository
 from myus.adapter.outbound.db.live.repository import LiveRepository
-from myus.adapter.outbound.db.media.video.live.repository import VideoLiveRepository
 from myus.adapter.outbound.db.live.usage.repository import LiveUsageRepository
 from myus.adapter.outbound.db.media.audio.repository import AudioRepository
 from myus.adapter.outbound.db.media.blog.repository import BlogRepository
@@ -25,6 +24,7 @@ from myus.adapter.outbound.db.media.chat.repository import ChatRepository
 from myus.adapter.outbound.db.media.comic.repository import ComicRepository
 from myus.adapter.outbound.db.media.picture.repository import PictureRepository
 from myus.adapter.outbound.db.media.video.repository import VideoRepository
+from myus.adapter.outbound.db.media.video.live.repository import VideoLiveRepository
 from myus.adapter.outbound.db.view_log.repository import ViewLogRepository
 from myus.adapter.outbound.db.message.repository import MessageRepository
 from myus.adapter.outbound.db.message.vote.repository import MessagePollVoteRepository
@@ -75,16 +75,16 @@ from myus.domain.es.ledger_index.interface import LedgerEntryIndexInterface
 from myus.domain.es.projection.interface import ProjectionProgressInterface
 from myus.domain.follow.interface import FollowInterface
 from myus.domain.hashtag.interface import HashtagInterface
-from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.live.interface import LiveInterface
-from myus.domain.media.video.live.interface import VideoLiveInterface
 from myus.domain.live.usage.interface import LiveUsageInterface
 from myus.domain.live.provider.interface import LiveProviderInterface
+from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.media.blog.interface import BlogInterface
 from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.interface import VideoInterface
+from myus.domain.media.video.live.interface import VideoLiveInterface
 from myus.domain.view_log.interface import ViewLogInterface
 from myus.domain.message.interface import MessageInterface
 from myus.domain.message.vote.interface import MessagePollVoteInterface
