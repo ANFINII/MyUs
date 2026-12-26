@@ -78,13 +78,13 @@ class LiveAPI:
         return 200, LiveOwnerOut(
             status=obj.status,
             stop_reason=obj.stop_reason,
-            starts_at=obj.starts_at,
             ingest_url=obj.ingest_url,
             stream_key=obj.stream_key,
             broadcast_seconds=obj.broadcast_seconds,
             broadcast_seconds_max=obj.broadcast_seconds_max,
             viewer_seconds=obj.viewer_seconds,
             viewer_seconds_max=obj.viewer_seconds_max,
+            starts_at=obj.starts_at,
         )
 
     @staticmethod
@@ -109,7 +109,7 @@ class LiveAPI:
                     assert_never(obj_ret.err_value)
 
         obj = obj_ret.ok_value
-        return 200, LivePlaybackOut(status=obj.status, starts_at=obj.starts_at, viewer_count=obj.viewer_count, url=obj.url)
+        return 200, LivePlaybackOut(status=obj.status, url=obj.url, viewer_count=obj.viewer_count, starts_at=obj.starts_at)
 
     @staticmethod
     @router.post("/{ulid}/key", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})

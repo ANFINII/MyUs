@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, sort_ids
 
 
-LIVE_FIELDS = ["stream_id", "viewer_count", "stop_reason", "starts_at", "started_at", "ended_at", "checked_at", "archived_at", "updated_at"]
+LIVE_FIELDS = ["stream_id", "stop_reason", "viewer_count", "starts_at", "started_at", "ended_at", "checked_at", "archived_at", "updated_at"]
 
 
 class LiveRepository(LiveInterface):

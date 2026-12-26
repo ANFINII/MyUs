@@ -56,6 +56,9 @@
     "publishedAtPassed": "公開日時を過ぎたので、公開日時は変えられません",
     "shortDurationLimit": "ショートは3分までの動画にしてください",
     "shortPortraitRequired": "ショートは縦長の動画にしてください",
+    "livePlanRequired": "ライブ配信は Premium 以上で使えます",
+    "liveStartsAtPast": "開始予定は今より後にしてください",
+    "liveLimit": "今月のライブ配信の上限に達しました",
     "channelNotFound": "チャンネルが見つかりません",
     "channelArchiveDefault": "最初のチャンネルはアーカイブできません",
     "channelArchiveMembership": "メンバーシップを開いているチャンネルはアーカイブできません。先にメンバーシップを閉じてください",
@@ -167,10 +170,7 @@
     "adVideoTooLong": "個別広告の動画は30秒まで、全体広告の動画は5分までです",
     "adFormatExceeded": "画像だけで支払った全体広告には、動画を足せません",
     "adRegionsExceeded": "支払済みの全体広告は、支払ったときより料金の高い地域に替えられません",
-    "adAlreadyPaid": "この全体広告は支払済みです",
-    "livePlanRequired": "ライブ配信は Premium 以上で使えます",
-    "liveLimit": "今月のライブ配信の上限に達しました",
-    "liveStartsAtPast": "開始予定は今より後にしてください"
+    "adAlreadyPaid": "この全体広告は支払済みです"
   },
   "gender": {
     "Male": "男性",
@@ -607,9 +607,9 @@
     "video": {
       "encodeFailedNotice": "変換に失敗しました。動画を上げ直してください。",
       "normalType": "長さや向きは自由",
+      "liveType": "配信ソフトから生配信する",
       "shortType": "縦長で3分まで",
-      "shortHint": "縦長で3分までの動画を上げられます。",
-      "liveType": "配信ソフトから生配信する"
+      "shortHint": "縦長で3分までの動画を上げられます。"
     },
     "form": {
       "publish": "公開する",

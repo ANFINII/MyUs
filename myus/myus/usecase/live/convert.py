@@ -9,6 +9,7 @@ from myus.domain.live.provider.interface import LiveProviderInterface
 from myus.domain.live.usage.data import LiveUsageData
 from myus.domain.live.usage.interface import FilterOption as UsageFilterOption, LiveUsageInterface, PageOption as UsagePageOption, SortOption as UsageSortOption
 from myus.domain.live.validation import LIVE_ARCHIVE_WAIT_SECONDS, LIVE_RECONNECT_SECONDS, LIVE_SHORT_SIDE_MAX, validate_usage
+from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
 from myus.domain.media.video.live.data import VideoLiveData
@@ -44,6 +45,26 @@ def create_video_live_data(video: VideoData, live: LiveData) -> Result[int, Fata
         return Result.err(save_ret.err_value)
 
     return Result.ok(video_id)
+
+
+@Result.shield_exception()
+def get_video_data(ulid: str, owner_id: int = 0, is_published: bool | None = None) -> Result[VideoData, FindError]:
+    repo = injector.get(VideoInterface)
+    ids_ret = repo.get_ids(MediaFilterOption(ulid=ulid, owner_id=owner_id, is_published=is_published), MediaSortOption(), MediaPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0:
+        log.info("not found", ulid=ulid)
+        return Result.err(NotFoundError("error.mediaNotFound"))
+
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0])
 
 
 @Result.shield_exception()

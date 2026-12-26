@@ -15682,11 +15682,6 @@
           "stop_reason": {
             "$ref": "#/components/schemas/LiveStopReason"
           },
-          "starts_at": {
-            "format": "date-time",
-            "title": "Starts At",
-            "type": "string"
-          },
           "ingest_url": {
             "title": "Ingest Url",
             "type": "string"
@@ -15710,18 +15705,23 @@
           "viewer_seconds_max": {
             "title": "Viewer Seconds Max",
             "type": "integer"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
+            "type": "string"
           }
         },
         "required": [
           "status",
           "stop_reason",
-          "starts_at",
           "ingest_url",
           "stream_key",
           "broadcast_seconds",
           "broadcast_seconds_max",
           "viewer_seconds",
-          "viewer_seconds_max"
+          "viewer_seconds_max",
+          "starts_at"
         ],
         "title": "LiveOwnerOut",
         "type": "object"
@@ -15742,25 +15742,25 @@
           "status": {
             "$ref": "#/components/schemas/LiveStatus"
           },
-          "starts_at": {
-            "format": "date-time",
-            "title": "Starts At",
+          "url": {
+            "title": "Url",
             "type": "string"
           },
           "viewer_count": {
             "title": "Viewer Count",
             "type": "integer"
           },
-          "url": {
-            "title": "Url",
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
             "type": "string"
           }
         },
         "required": [
           "status",
-          "starts_at",
+          "url",
           "viewer_count",
-          "url"
+          "starts_at"
         ],
         "title": "LivePlaybackOut",
         "type": "object"
