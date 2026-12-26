@@ -101,9 +101,6 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
         <TableRow label={t('setting.mypage.followers')} isIndent>
           {mypageValues.followerCount}
         </TableRow>
-        <TableRow label={t('setting.mypage.plan')} isIndent>
-          {mypageValues.plan}
-        </TableRow>
         <TableRow label={t('setting.mypage.bio')}>
           <Textarea name="bio" defaultValue={mypageValues.bio} onChange={handleMypageText} />
         </TableRow>
