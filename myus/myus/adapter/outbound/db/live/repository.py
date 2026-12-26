@@ -51,6 +51,6 @@ class LiveRepository(LiveInterface):
         return Result.ok(None)
 
     @Result.shield_exception()
-    def save_checked_at(self, video_live_id: int, before: datetime | None, now: datetime) -> Result[bool, FatalError]:
-        count = Live.objects.filter(id=video_live_id, checked_at=before).update(checked_at=now)
+    def save_checked_at(self, live_id: int, before: datetime | None, now: datetime) -> Result[bool, FatalError]:
+        count = Live.objects.filter(id=live_id, checked_at=before).update(checked_at=now)
         return Result.ok(count == 1)

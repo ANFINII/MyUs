@@ -3,6 +3,8 @@ from dataclasses import replace
 from datetime import datetime
 from ninja import UploadedFile
 from django.utils import timezone
+from myus.domain.live.interface import LiveInterface
+from myus.domain.media.video.live.interface import FilterOption as VideoLiveFilterOption
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at, update_published_at
 from myus.domain.media.video.data import VideoData
@@ -28,6 +30,7 @@ from ...dto import MediaCreateDTO
 from ...interaction.comment.convert import get_comments_data
 from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
+from ....live.convert import delete_live_channel_data, get_video_live_data
 from ....notification.convert import create_publish_notification_data
 from ....payment.membership.convert import check_limited_data
 from ....payment.subscription.convert import get_plan_data
@@ -410,6 +413,17 @@ def delete_videos(user_id: int, ulids: list[str]) -> Result[None, FindError]:
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
+    links_ret = get_video_live_data(VideoLiveFilterOption(video_ids=delete_ids))
+    if links_ret.is_err:
+        return Result.err(links_ret.err_value)
+
+    live_ids = [link.live_id for link in links_ret.ok_value]
+    live_repo = injector.get(LiveInterface)
+    lives_ret = live_repo.bulk_get(live_ids)
+    if lives_ret.is_err:
+        return Result.err(lives_ret.err_value)
+
+    lives = lives_ret.ok_value
     delete_ret = atomic_result(lambda: delete_video_data(delete_ids))
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
@@ -418,5 +432,15 @@ def delete_videos(user_id: int, ulids: list[str]) -> Result[None, FindError]:
     for obj in objs:
         delete_video_files(obj.video)
         delete_video_files(obj.convert)
+
+    for live in lives:
+        if live.archived_at is None:
+            channel_ret = delete_live_channel_data(live.channel_arn)
+            if channel_ret.is_err:
+                log.error("delete failed", error=channel_ret.err_value.message, live_id=live.id)
+
+    delete_live_ret = live_repo.bulk_delete(live_ids)
+    if delete_live_ret.is_err:
+        return Result.err(delete_live_ret.err_value)
 
     return Result.ok(None)
