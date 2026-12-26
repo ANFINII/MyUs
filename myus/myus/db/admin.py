@@ -214,24 +214,6 @@ class NgWordAdmin(admin.ModelAdmin):
     ]
 
 
-@admin.register(Live)
-class LiveAdmin(admin.ModelAdmin):
-    list_display = ("id", "channel", "viewer_count", "stop_reason", "starts_at", "started_at", "ended_at", "stopped_at")
-    list_select_related = ("channel",)
-    search_fields = ("channel__name", "video_live__video__title")
-    ordering = ("-id",)
-    fields = ("channel", "starts_at", "started_at", "ended_at", "stop_reason", "stopped_at")
-    readonly_fields = ("channel", "starts_at", "started_at", "ended_at", "stop_reason")
-
-
-@admin.register(LiveUsage)
-class LiveUsageAdmin(admin.ModelAdmin):
-    list_display = ("id", "user", "month_on", "broadcast_seconds", "viewer_seconds")
-    list_select_related = ("user",)
-    search_fields = ("user__nickname",)
-    ordering = ("-month_on", "-viewer_seconds")
-
-
 @admin.register(Video)
 class VideoAdmin(admin.ModelAdmin):
     list_display = ("id", "channel", "title", "type", "view_count", "total_like", "comment_count", "score", "is_published", "created_at", "updated_at")
@@ -326,6 +308,24 @@ class ChatAdmin(admin.ModelAdmin):
         ("編集項目", {"fields": ("channel", "title", "content", "thumbnail", "view_count", "ends_on", "sale_ends_on", "is_limited", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "thread_count", "joined_count", "created_at", "updated_at")})
     ]
+
+
+@admin.register(Live)
+class LiveAdmin(admin.ModelAdmin):
+    list_display = ("id", "channel", "stop_reason", "viewer_count", "starts_at", "started_at", "ended_at", "stopped_at")
+    list_select_related = ("channel",)
+    search_fields = ("channel__name", "video_live__video__title")
+    ordering = ("-id",)
+    fields = ("channel", "starts_at", "started_at", "ended_at", "stop_reason", "stopped_at")
+    readonly_fields = ("channel", "starts_at", "started_at", "ended_at", "stop_reason")
+
+
+@admin.register(LiveUsage)
+class LiveUsageAdmin(admin.ModelAdmin):
+    list_display = ("id", "user", "month_on", "broadcast_seconds", "viewer_seconds")
+    list_select_related = ("user",)
+    search_fields = ("user__nickname",)
+    ordering = ("-month_on", "-viewer_seconds")
 
 
 @admin.register(Follow)

@@ -6,7 +6,6 @@ from myus.domain.live.data import LiveData
 from myus.domain.live.interface import FilterOption, LiveInterface, PageOption, SortOption
 from myus.domain.live.provider.interface import LiveProviderInterface
 from myus.domain.live.validation import LIVE_BROADCAST_SECONDS_MAX, LIVE_VIEWER_SECONDS_MAX, validate_starts_at, validate_usage
-from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.media.validation import validate_published_at
 from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
@@ -19,7 +18,7 @@ from myus.utils.functions.file import delete_thumbnails, public_storage
 from myus.utils.functions.live import create_live_playback_url, is_live_configured, is_live_enabled, live_status
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
-from .convert import check_live_data, create_video_live_data, delete_live_channel_data, get_live_data, get_live_usage_data, save_archive_data
+from .convert import check_live_data, create_video_live_data, delete_live_channel_data, get_live_data, get_live_usage_data, get_video_data, save_archive_data
 from .dto import LiveCreateDTO, LiveOwnerDTO, LivePlaybackDTO
 from ..channel.core import get_channel_data
 from ..media.dto import MediaCreateDTO
@@ -119,13 +118,13 @@ def create_live(user_id: int, input: LiveCreateDTO, thumbnail: UploadedFile) -> 
         channel_id=channel.id,
         channel_ulid=channel.ulid,
         owner_id=user_id,
-        is_owner_banned=False,
         channel_arn=live_channel.arn,
         ingest_endpoint=live_channel.ingest_endpoint,
         playback_url=live_channel.playback_url,
         stream_id="",
-        viewer_count=0,
         stop_reason=LiveStopReason.NONE,
+        viewer_count=0,
+        is_owner_banned=False,
         starts_at=input.starts_at,
         stopped_at=None,
         started_at=None,
@@ -148,26 +147,6 @@ def create_live(user_id: int, input: LiveCreateDTO, thumbnail: UploadedFile) -> 
 
     videos = videos_ret.ok_value
     return Result.ok(MediaCreateDTO(ulid=videos[0].ulid))
-
-
-@Result.shield_exception()
-def get_video_data(ulid: str, owner_id: int = 0, is_published: bool | None = None) -> Result[VideoData, FindError]:
-    repo = injector.get(VideoInterface)
-    ids_ret = repo.get_ids(MediaFilterOption(ulid=ulid, owner_id=owner_id, is_published=is_published), MediaSortOption(), MediaPageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    if len(ids) == 0:
-        log.info("not found", ulid=ulid)
-        return Result.err(NotFoundError("error.mediaNotFound"))
-
-    objs_ret = repo.bulk_get(ids)
-    if objs_ret.is_err:
-        return Result.err(objs_ret.err_value)
-
-    objs = objs_ret.ok_value
-    return Result.ok(objs[0])
 
 
 @Result.shield_exception()
@@ -202,13 +181,13 @@ def get_live_me(user_id: int, ulid: str) -> Result[LiveOwnerDTO, FindError]:
     return Result.ok(LiveOwnerDTO(
         status=status,
         stop_reason=live.stop_reason,
-        starts_at=live.starts_at,
         ingest_url="" if status == LiveStatus.ENDED else f"rtmps://{live.ingest_endpoint}:443/app/",
         stream_key=stream_key,
         broadcast_seconds=usage.broadcast_seconds,
         broadcast_seconds_max=LIVE_BROADCAST_SECONDS_MAX,
         viewer_seconds=usage.viewer_seconds,
         viewer_seconds_max=LIVE_VIEWER_SECONDS_MAX,
+        starts_at=live.starts_at,
     ))
 
 
@@ -262,7 +241,7 @@ def get_live_playback(user_id: int | None, ulid: str) -> Result[LivePlaybackDTO,
     if status == LiveStatus.LIVE and member_ret.is_ok:
         url = create_live_playback_url(live.playback_url, live.channel_arn)
 
-    return Result.ok(LivePlaybackDTO(status=status, starts_at=live.starts_at, viewer_count=live.viewer_count, url=url))
+    return Result.ok(LivePlaybackDTO(status=status, url=url, viewer_count=live.viewer_count, starts_at=live.starts_at))
 
 
 @Result.shield_exception()

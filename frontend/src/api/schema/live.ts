@@ -15,20 +15,20 @@ export interface LiveCreateIn {
 export interface LiveOwnerOut {
   status: LiveStatus
   stopReason: LiveStopReason
-  startsAt: Date
   ingestUrl: string
   streamKey: string
   broadcastSeconds: number
   broadcastSecondsMax: number
   viewerSeconds: number
   viewerSecondsMax: number
+  startsAt: Date
 }
 
 export interface LivePlaybackOut {
   status: LiveStatus
-  startsAt: Date
-  viewerCount: number
   url: string
+  viewerCount: number
+  startsAt: Date
 }
 
 export interface LiveConfigOut {
