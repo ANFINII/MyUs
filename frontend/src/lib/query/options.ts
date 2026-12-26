@@ -5,7 +5,7 @@ import { getAdvertisesMe, getAdvertise, getAdvertiseReport, getGlobalAdvertises 
 import { getAnalytics, getAnalyticsAiHistory, getAnalyticsCompare, getAnalyticsMedia } from 'api/internal/analytics'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getChannels, getChannelSubscribe } from 'api/internal/channel'
-import { getLive, getLiveConfig, getLiveMe } from 'api/internal/live'
+import { getLiveMe, getLive, getLiveConfig } from 'api/internal/live'
 import { getPlaylistsMe, getPlaylists, getPlaylist } from 'api/internal/media/collection/playlist'
 import { getSeriesListMe, getSeriesMe, getSeriesList, getSeries } from 'api/internal/media/collection/series'
 import { getHiresList, getHires, getMediaLink, getWatchLater, getWatchHistory } from 'api/internal/media/common'
@@ -77,9 +77,9 @@ export const mediaLinkQuery = (mediaType: MediaType, ulid: string) =>
 export const messageLinksQuery = (ulids: string[]) =>
   queryOptions({ queryKey: queryKeys.messageLinks(ulids), queryFn: () => toQuery(getMessageLinks(ulids)), enabled: ulids.length > 0, refetchOnMount: false })
 
-export const liveConfigQuery = () => queryOptions({ queryKey: queryKeys.liveConfig, queryFn: () => toQuery(getLiveConfig()), refetchOnMount: false })
-export const liveQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.live(ulid), queryFn: () => toQuery(getLive(ulid)), refetchInterval: LIVE_REFETCH_MS })
 export const liveMeQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.liveMe(ulid), queryFn: () => toQuery(getLiveMe(ulid)), refetchInterval: LIVE_REFETCH_MS })
+export const liveQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.live(ulid), queryFn: () => toQuery(getLive(ulid)), refetchInterval: LIVE_REFETCH_MS })
+export const liveConfigQuery = () => queryOptions({ queryKey: queryKeys.liveConfig, queryFn: () => toQuery(getLiveConfig()), refetchOnMount: false })
 
 export const quipsQuery = (tab: QuipTab, hashtag: string) =>
   queryOptions({

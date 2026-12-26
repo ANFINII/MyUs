@@ -12,10 +12,6 @@ export interface LiveCreateIn {
   thumbnail?: File
 }
 
-export interface LiveConfigOut {
-  isEnabled: boolean
-}
-
 export interface LiveOwnerOut {
   status: LiveStatus
   stopReason: LiveStopReason
@@ -33,4 +29,8 @@ export interface LivePlaybackOut {
   startsAt: Date
   viewerCount: number
   url: string
+}
+
+export interface LiveConfigOut {
+  isEnabled: boolean
 }
