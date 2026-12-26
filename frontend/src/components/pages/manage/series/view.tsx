@@ -125,7 +125,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
 
   const button = (
     <ManageHeader>
-      <Button name={t('manage.button.new')} color="green" onClick={handleModal} />
+      <Button name={t('manage.button.new')} color="green" size="s" onClick={handleModal} />
     </ManageHeader>
   )
 

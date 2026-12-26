@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { queryKeys } from 'lib/query/keys'
 import { deletePictures } from 'api/internal/media/delete'
 import { ChannelOut } from 'api/schema/channel'
@@ -13,6 +14,8 @@ interface Props {
 export default function ManagePictures(props: Props): React.JSX.Element {
   const { channels, data, page } = props
 
+  const { t } = useTranslation()
+
   return (
     <ManageMediaList
       title="Picture"
@@ -21,7 +24,7 @@ export default function ManagePictures(props: Props): React.JSX.Element {
       data={data}
       page={page}
       queryKey={queryKeys.managePictureAll}
-      columns={(c) => [c.work, c.publish, c.view, c.like, c.detail]}
+      columns={(c) => [{ ...c.thumbnail, header: t('manage.table.image') }, c.title, c.content, c.view, c.like, c.detail, c.publish, c.publishedAt]}
       onDelete={deletePictures}
     />
   )

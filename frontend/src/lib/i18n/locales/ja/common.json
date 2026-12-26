@@ -499,7 +499,6 @@
     },
     "adShare": {
       "month": "月",
-      "current": "今月の分配額",
       "amount": "分配額",
       "transferAmount": "送金額",
       "transferredAt": "送金日時",
@@ -571,7 +570,6 @@
     "table": {
       "image": "画像",
       "thumbnail": "サムネイル",
-      "work": "作品",
       "title": "タイトル",
       "channel": "チャンネル",
       "download": "DL",
@@ -585,7 +583,6 @@
       "joined": "参加",
       "like": "いいね",
       "publish": "公開",
-      "private": "非公開",
       "deadline": "期限",
       "displayPeriod": "表示期限",
       "publishedAt": "公開日時",

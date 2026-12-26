@@ -45,7 +45,7 @@ export default function Main(props: Props): React.JSX.Element {
 
       {type === 'table' && (
         <>
-          <div className={cx(style.header, style.table_header, !isHeader && style.pc_only)}>
+          <div className={cx(style.header, !isHeader && style.pc_only)}>
             {title && <h1 className={style.title}>{title}</h1>}
             {button && user.isActive && <div className={style.button}>{button}</div>}
           </div>

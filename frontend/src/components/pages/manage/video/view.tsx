@@ -33,7 +33,7 @@ export default function ManageVideos(props: Props): React.JSX.Element {
       data={data}
       page={page}
       queryKey={queryKeys.manageVideoAll}
-      columns={(c) => [c.work, c.publish, c.view, c.like, c.detail]}
+      columns={(c) => [c.thumbnail, c.title, c.content, c.encodeStatus, c.view, c.like, c.detail, c.publish, c.publishedAt]}
       filters={[{ key: 'type', label: t('manage.table.type'), value: type, options: typeOptions }]}
       onDelete={deleteVideos}
     />

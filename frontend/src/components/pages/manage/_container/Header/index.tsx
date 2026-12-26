@@ -16,7 +16,7 @@ export default function ManageHeader(props: Props): React.JSX.Element {
   return (
     <div className={style.header}>
       {children}
-      <Button name={t('manage.title')} onClick={() => router.push('/manage')} />
+      <Button name={t('manage.title')} color="blue" size="s" onClick={() => router.push('/manage')} />
     </div>
   )
 }

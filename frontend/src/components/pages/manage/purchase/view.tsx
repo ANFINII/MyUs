@@ -25,7 +25,6 @@ import ListCard from 'components/widgets/ListCard'
 import TextLink from 'components/widgets/TextLink'
 import AdShareWorks from './AdShareWorks'
 import SalesCsv from './SalesCsv'
-import Stats from './Stats'
 import style from './Purchase.module.scss'
 import ManageHeader from '../_container/Header'
 
@@ -67,7 +66,6 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
   const channelOptions = [{ label: t('manage.analytics.all'), value: '' }, ...channels.map((c) => ({ label: c.name, value: c.ulid }))]
   const filterItems = tab === 'sale' && channels.length > 1 ? [{ key: 'channel', label: t('manage.table.channel'), value: channel, options: channelOptions }] : []
   const isMatch = (text: string): boolean => text.toLowerCase().includes(search.toLowerCase())
-  const saleItems = saleWorkItems(channel === '' ? sales : sales.filter((p) => p.channel.ulid === channel))
 
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
   const handleFilter = (values: Record<string, string>) => setChannel(values.channel ?? '')
@@ -315,18 +313,18 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
 
   return (
     <Main title="Purchase" type="table" isFooter={false} button={<ManageHeader />}>
-      {tab === 'sale' && <Stats sales={saleItems} />}
-      {tab === 'adShare' && <Stats shares={shares} />}
       <ListCard
-        head={<Tabs items={tabItems} selected={tab} className={style.tabs} onSelect={handleTab} />}
         search={tab === 'adShare' ? undefined : searchProps}
         filter={{ items: filterItems, onApply: handleFilter }}
         tools={tab === 'sale' ? <SalesCsv /> : undefined}
+        tabs={<Tabs items={tabItems} selected={tab} type="pill" size="s" onSelect={handleTab} />}
       >
         {tab === 'purchase' && (
           <DataListTable table={{ datas: purchases.filter((p) => isMatch(p.title)), columns: purchaseColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} isPlain />
         )}
-        {tab === 'sale' && <DataListTable table={{ datas: saleItems.filter((p) => isMatch(p.title)), columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}` }} isPlain />}
+        {tab === 'sale' && (
+          <DataListTable table={{ datas: saleWorkItems(channel === '' ? sales : sales.filter((p) => p.channel.ulid === channel)).filter((p) => isMatch(p.title)), columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}` }} isPlain />
+        )}
         {tab === 'adShare' && <DataListTable table={{ datas: shares, columns: shareColumns, rowKey: (p) => p.month }} isPlain />}
         {tab === 'membership' && (
           <DataListTable table={{ datas: joins.filter((p) => isMatch(p.channel.name)), columns: joinColumns, rowKey: (p) => `${p.channel.ulid}-${toDate(p.startedAt).getTime()}` }} isPlain />
