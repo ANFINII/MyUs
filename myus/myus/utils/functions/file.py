@@ -41,7 +41,8 @@ def create_thumbnail_url(path: str) -> str:
 
 
 def video_path(type: MediaUpload, ulid: str, extension: str) -> str:
-    return f"videos/{type.value}/channel_{ulid}/{new_ulid()}{extension}"
+    name = new_ulid()
+    return f"videos/{type.value}/channel_{ulid}/{name}/{name}{extension}"
 
 
 def audios_path(ulid: str, extension: str) -> str:
