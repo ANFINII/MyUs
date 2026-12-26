@@ -2,7 +2,7 @@ import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { AdvertiseCreateIn, AdvertiseCreateOut, AdvertiseUpdateIn, AdvertiseOut, AdvertiseListOut, AdvertiseViewOut, AdvertiseLogIn, AdvertiseReportOut } from 'api/schema/advertise'
 import { SearchIn, BulkDeleteIn, SuccessOut } from 'api/schema/common'
-import { apiAdvertisesMe, apiAdvertises, apiAdvertise, apiGlobalAdvertises, apiPersonalAdvertises, apiAdvertiseView, apiAdvertiseLog, apiAdvertiseReport } from 'api/uri'
+import { apiAdvertisesMe, apiAdvertises, apiAdvertise, apiAdvertisesGlobal, apiAdvertisesPersonal, apiAdvertiseView, apiAdvertiseLog, apiAdvertiseReport } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const postAdvertise = async (request: AdvertiseCreateIn): Promise<ApiOut<AdvertiseCreateOut>> => {
@@ -14,11 +14,11 @@ export const getAdvertisesMe = async (params: SearchIn): Promise<ApiOut<Advertis
 }
 
 export const getPersonalAdvertises = async (userUlid: string): Promise<ApiOut<AdvertiseListOut>> => {
-  return await apiOut(apiClient('json').get(apiPersonalAdvertises(userUlid)))
+  return await apiOut(apiClient('json').get(apiAdvertisesPersonal(userUlid)))
 }
 
 export const getGlobalAdvertises = async (isVideo: boolean): Promise<ApiOut<AdvertiseListOut>> => {
-  return await apiOut(apiClient('json').get(apiGlobalAdvertises, { params: camelSnake({ isVideo }) }))
+  return await apiOut(apiClient('json').get(apiAdvertisesGlobal, { params: camelSnake({ isVideo }) }))
 }
 
 export const getAdvertise = async (ulid: string): Promise<ApiOut<AdvertiseOut>> => {

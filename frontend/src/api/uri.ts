@@ -74,8 +74,8 @@ export const apiPaymentPurchase = base + '/payment/purchase'
 
 // Advertise
 export const apiAdvertisesMe = base + '/advertise/me'
-export const apiPersonalAdvertises = (ulid: string) => base + `/advertise/personal/${ulid}`
-export const apiGlobalAdvertises = base + '/advertise/global'
+export const apiAdvertisesPersonal = (ulid: string) => base + `/advertise/personal/${ulid}`
+export const apiAdvertisesGlobal = base + '/advertise/global'
 export const apiAdvertises = base + '/advertise'
 export const apiAdvertise = (ulid: string) => base + `/advertise/${ulid}`
 export const apiAdvertiseView = (ulid: string) => base + `/advertise/${ulid}/view`
