@@ -15,7 +15,7 @@
     justify-content: space-between;
     align-items: flex-start;
 
-    &:has(> .title) {
+    &.table_header {
       align-items: center;
     }
   }
