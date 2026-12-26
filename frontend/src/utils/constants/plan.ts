@@ -34,6 +34,7 @@ export const plans: Plan[] = [
       { key: 'basic', isDetailOnly: true },
       { key: 'mediaPost', isDetailOnly: true },
       { key: 'videoUpload', value: '30GB', isDetailOnly: true },
+      { key: 'live' },
       { key: 'series' },
       { key: 'aiChat' },
       { key: 'playlist', isDetailOnly: true },

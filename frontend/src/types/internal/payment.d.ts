@@ -4,7 +4,7 @@ export interface Plan {
 }
 
 export interface PlanFeature {
-  key: 'individualAds' | 'hideGlobalAds' | 'paidContent' | 'highPriced' | 'longHires' | 'playlist' | 'series' | 'aiChat' | 'basic' | 'mediaPost' | 'paidChat' | 'withAds' | 'videoUpload' | 'membership' | 'analytics'
+  key: 'individualAds' | 'hideGlobalAds' | 'paidContent' | 'highPriced' | 'longHires' | 'playlist' | 'series' | 'aiChat' | 'basic' | 'mediaPost' | 'paidChat' | 'withAds' | 'videoUpload' | 'live' | 'membership' | 'analytics'
   count?: number
   value?: string
   isDetailOnly?: boolean

@@ -6,10 +6,10 @@ import { deletePaymentSubscriptionCancel, postPaymentMethod } from 'api/internal
 import { PaymentPlanOut, PaymentSubscriptionOut } from 'api/schema/payment'
 import { UserMypageOut } from 'api/schema/user/setting'
 import { FetchError } from 'utils/constants/enum'
-import { plans } from 'utils/constants/plan'
 import { toDate } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { usePayment } from 'components/hooks/usePayment'
+import { usePlans } from 'components/hooks/usePlans'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
@@ -34,6 +34,7 @@ export default function Payment(props: Props): React.JSX.Element {
   const { loading: isMethodLoading, handlePayment: handleMethodPayment } = usePayment()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
+  const plans = usePlans()
 
   const currentPlan = mypage.plan
   const purchasable = plans.filter((plan) => plan.name !== 'Free')

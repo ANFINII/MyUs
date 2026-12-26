@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { plans } from 'utils/constants/plan'
 import cx from 'utils/functions/cx'
+import { usePlans } from 'components/hooks/usePlans'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
 import Link from 'components/parts/Link'
@@ -38,6 +38,7 @@ const HERO_IMAGES = ['hero_audio_list', 'hero_picture_detail', 'hero_video_list'
 export default function Guide(): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
+  const plans = usePlans()
 
   const comparePlans = [...plans.filter((plan) => plan.name === 'Free'), ...plans.filter((plan) => plan.name !== 'Free')]
   const headings = NAV_KEYS.map((key) => ({ id: key, level: 1, text: t(`menu.guide.${key}.nav`) }))

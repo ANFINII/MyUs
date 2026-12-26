@@ -7,8 +7,8 @@ import { postPaymentSubscriptionCancel, putPaymentSubscription, postPaymentSubsc
 import { PaymentPlanOut } from 'api/schema/payment'
 import { UserMypageOut } from 'api/schema/user/setting'
 import { FetchError } from 'utils/constants/enum'
-import { plans } from 'utils/constants/plan'
 import { usePayment } from 'components/hooks/usePayment'
+import { usePlans } from 'components/hooks/usePlans'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
@@ -34,6 +34,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading, handlePayment } = usePayment()
   const { handleToast } = useToast()
+  const plans = usePlans()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isCancelLoading, setIsCancelLoading] = useState<boolean>(false)
   const [activeName, setActiveName] = useState<string>('')
