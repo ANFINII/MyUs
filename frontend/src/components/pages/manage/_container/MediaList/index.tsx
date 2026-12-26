@@ -161,7 +161,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
   )
 
   return (
-    <Main title={title} type="table" isFooter={false} isGray button={button}>
+    <Main title={title} type="table" isFooter={false} button={button}>
       <ListCard
         search={{ value: search, placeholder: t('filter.searchTitle'), onChange: handleSearchText, onSearch: handleSearch }}
         filter={{ items: filterItems, onApply: handleFilter }}

@@ -130,7 +130,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Series" type="table" isFooter={false} isGray button={button}>
+    <Main title="Series" type="table" isFooter={false} button={button}>
       <ListCard search={{ value: search, placeholder: t('filter.searchTitle'), onChange: handleSearch }} filter={{ items: filterItems, onApply: handleFilter }}>
         <DataListTable table={{ datas: items, columns, rowKey: (s) => s.ulid }} selection={{ keys: selectedKeys, onChange: handleSelect }} isPlain />
       </ListCard>

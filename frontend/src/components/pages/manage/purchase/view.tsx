@@ -314,7 +314,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
   const searchProps = { value: search, onChange: handleSearch, placeholder: tab === 'membership' ? t('filter.searchChannel') : t('filter.searchTitle') }
 
   return (
-    <Main title="Purchase" type="table" isFooter={false} isGray button={<ManageHeader />}>
+    <Main title="Purchase" type="table" isFooter={false} button={<ManageHeader />}>
       {tab === 'sale' && <Stats sales={saleItems} />}
       {tab === 'adShare' && <Stats shares={shares} />}
       <ListCard
