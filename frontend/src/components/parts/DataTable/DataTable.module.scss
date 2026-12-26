@@ -100,3 +100,34 @@
     color: rgb(150, 150, 150);
   }
 }
+
+.data_table.plain {
+  border: none;
+  border-top: 1px solid rgb(240, 240, 240);
+  border-radius: 0 0 12px 12px;
+
+  .thead {
+    background: rgb(255, 255, 255);
+  }
+
+  .th,
+  .td {
+    padding: 12px 16px;
+  }
+
+  .th {
+    font-size: 12px;
+    color: rgb(120, 120, 120);
+  }
+
+  .tr {
+    &:hover,
+    &.selected {
+      background: rgb(245, 250, 255);
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}

@@ -1,0 +1,59 @@
+.card {
+  border: 1px solid rgb(230, 235, 245);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(20, 30, 60, 0.1);
+  background: rgb(255, 255, 255);
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 260px;
+    height: 36px;
+    padding: 0 12px;
+    color: rgb(120, 120, 120);
+    border: 1px solid rgb(200, 200, 200);
+    border-radius: 8px;
+
+    &:focus-within {
+      border-color: rgb(40, 130, 250);
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      font-size: 14px;
+      color: rgb(50, 50, 50);
+      border: none;
+      outline: none;
+      background: none;
+    }
+  }
+
+  .right {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .card {
+    .search {
+      width: 100%;
+    }
+  }
+}

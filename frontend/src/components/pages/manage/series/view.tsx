@@ -24,6 +24,7 @@ import Modal from 'components/parts/Modal'
 import VStack from 'components/parts/Stack/Vertical'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
+import ListCard from 'components/widgets/ListCard'
 import SelectionBar from 'components/widgets/SelectionBar'
 import TextLink from 'components/widgets/TextLink'
 import ManageHeader from '../_container/Header'
@@ -46,14 +47,22 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageSeriesAll, async (ulids) => Result.combine(await Promise.all(ulids.map((ulid) => deleteSeries(ulid)))))
   const [isModal, setIsModal] = useState<boolean>(false)
+  const [search, setSearch] = useState<string>('')
   const [mediaType, setMediaType] = useState<MediaType>(MediaType.Video)
   const [title, setTitle] = useState<string>('')
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-  const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => router.push({ pathname: router.pathname, query: { channel: e.target.value } })
+  const filterItems = [{ key: 'channel', label: t('manage.table.channel'), value: channel, options: channelOptions }]
+  const items = data.items.filter((s) => s.title.toLowerCase().includes(search.toLowerCase()))
+  const handleFilter = (values: Record<string, string>) => router.push({ pathname: router.pathname, query: values })
   const handleModal = () => setIsModal(!isModal)
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => setMediaType(Object.values(MediaType).find((type) => type === e.target.value) ?? MediaType.Video)
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)
+
+  const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
+    setSearch(e.target.value)
+    handleClear()
+  }
 
   const handleCreate = async () => {
     handleLoading(true)
@@ -115,17 +124,16 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   ]
 
   const button = (
-    <ManageHeader ulid={channel} options={channelOptions} onChange={handleChannel}>
-      <Button name={t('manage.button.new')} color="green" size="s" onClick={handleModal} />
+    <ManageHeader>
+      <Button name={t('manage.button.new')} color="green" onClick={handleModal} />
     </ManageHeader>
   )
 
   return (
     <Main title="Series" type="table" isFooter={false} button={button}>
-      <DataListTable
-        table={{ datas: data.items, columns, rowKey: (s) => s.ulid }}
-        selection={{ keys: selectedKeys, onChange: handleSelect }}
-      />
+      <ListCard search={{ value: search, placeholder: t('filter.searchTitle'), onChange: handleSearch }} filter={{ items: filterItems, onApply: handleFilter }}>
+        <DataListTable table={{ datas: items, columns, rowKey: (s) => s.ulid }} selection={{ keys: selectedKeys, onChange: handleSelect }} isPlain />
+      </ListCard>
       <SelectionBar count={selectedKeys.size} loading={isDeleting} onClear={handleClear} onDelete={handleDelete} />
       <Modal
         open={isModal}

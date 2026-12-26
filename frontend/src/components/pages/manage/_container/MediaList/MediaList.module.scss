@@ -1,0 +1,98 @@
+.work {
+  width: 100%;
+}
+
+.media {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  .thumbnail,
+  .square {
+    flex: none;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .thumbnail {
+    width: 128px;
+    height: 72px;
+  }
+
+  .square {
+    width: 72px;
+    height: 72px;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 180px;
+    max-width: 300px;
+    overflow: hidden;
+
+    a {
+      font-size: 14px;
+      font-weight: bold;
+      text-overflow: ellipsis;
+      color: rgb(50, 50, 50);
+      overflow: hidden;
+
+      &:hover {
+        color: rgb(30, 130, 230);
+      }
+    }
+
+    p {
+      font-size: 12px;
+      text-overflow: ellipsis;
+      color: rgb(120, 120, 120);
+      overflow: hidden;
+    }
+  }
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  svg {
+    color: rgb(150, 150, 150);
+  }
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: calc(infinity * 1px);
+    background: rgb(200, 200, 200);
+  }
+
+  &.on {
+    &::before {
+      background: rgb(30, 160, 100);
+    }
+  }
+}
+
+.date {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: rgb(120, 120, 120);
+}
