@@ -7,7 +7,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from myus.utils.functions.live import is_live_configured, is_live_enabled
-from .schema import LiveConfigOut, LiveCreateIn, LiveOwnerOut, LivePlaybackOut
+from .schema import LiveCreateIn, LiveOwnerOut, LivePlaybackOut, LiveConfigOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut, SuccessOut
 from ..media.main.schema import MediaCreateOut
@@ -51,11 +51,6 @@ class LiveAPI:
         return 200, MediaCreateOut(ulid=obj.ulid)
 
     @staticmethod
-    @router.get("/config", response={200: LiveConfigOut})
-    def get_config(request: HttpRequest):
-        return 200, LiveConfigOut(is_enabled=is_live_enabled() and is_live_configured())
-
-    @staticmethod
     @router.get("/{ulid}/me", response={200: LiveOwnerOut, 400: ErrorOut, 500: ErrorOut})
     def get_me(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
@@ -93,6 +88,30 @@ class LiveAPI:
         )
 
     @staticmethod
+    @router.get("/{ulid}", response={200: LivePlaybackOut, 400: ErrorOut, 500: ErrorOut})
+    def get(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        obj_ret = get_live_playback(user_id, ulid)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(obj_ret.err_value)
+
+        obj = obj_ret.ok_value
+        return 200, LivePlaybackOut(status=obj.status, starts_at=obj.starts_at, viewer_count=obj.viewer_count, url=obj.url)
+
+    @staticmethod
     @router.post("/{ulid}/key", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
     def create_key(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
@@ -121,25 +140,6 @@ class LiveAPI:
         return 200, SuccessOut(message="OK")
 
     @staticmethod
-    @router.get("/{ulid}", response={200: LivePlaybackOut, 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest, ulid: str):
-        log.info("request", ulid=ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        obj_ret = get_live_playback(user_id, ulid)
-        if obj_ret.is_err:
-            message = obj_ret.err_value.message
-            match obj_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(obj_ret.err_value)
-
-        obj = obj_ret.ok_value
-        return 200, LivePlaybackOut(status=obj.status, starts_at=obj.starts_at, viewer_count=obj.viewer_count, url=obj.url)
+    @router.get("/config", response={200: LiveConfigOut})
+    def get_config(request: HttpRequest):
+        return 200, LiveConfigOut(is_enabled=is_live_enabled() and is_live_configured())
