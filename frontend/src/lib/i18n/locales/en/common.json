@@ -508,7 +508,6 @@
     },
     "adShare": {
       "month": "Month",
-      "current": "This month's share",
       "amount": "Share",
       "transferAmount": "Transferred",
       "transferredAt": "Transferred at",
@@ -581,7 +580,6 @@
     "table": {
       "image": "Image",
       "thumbnail": "Thumbnail",
-      "work": "Work",
       "title": "Title",
       "channel": "Channel",
       "download": "DL",
@@ -595,7 +593,6 @@
       "joined": "Members",
       "like": "Likes",
       "publish": "Public",
-      "private": "Private",
       "deadline": "Ends",
       "displayPeriod": "Display until",
       "publishedAt": "Publish at",

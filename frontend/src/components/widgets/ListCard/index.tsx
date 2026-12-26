@@ -5,7 +5,6 @@ import ListFilter from './Filter'
 import style from './ListCard.module.scss'
 
 interface Props {
-  head?: React.ReactNode
   search?: {
     value: string
     placeholder: string
@@ -17,11 +16,12 @@ interface Props {
     onApply: (values: Record<string, string>) => void
   }
   tools?: React.ReactNode
+  tabs?: React.ReactNode
   children: React.ReactNode
 }
 
 export default function ListCard(props: Props): React.JSX.Element {
-  const { head, search, filter, tools, children } = props
+  const { search, filter, tools, tabs, children } = props
 
   const isFilter = !!filter && filter.items.length > 0
 
@@ -29,21 +29,27 @@ export default function ListCard(props: Props): React.JSX.Element {
     if (e.key === 'Enter' && !e.nativeEvent.isComposing) search?.onSearch?.()
   }
 
+  const actions = (
+    <>
+      {isFilter && <ListFilter items={filter.items} isLeft={!!tabs} onApply={filter.onApply} />}
+      {tools}
+    </>
+  )
+
   return (
     <div className={style.card}>
-      {head}
-      {(search || isFilter || tools) && (
+      {(search || isFilter || tools || tabs) && (
         <div className={style.bar}>
-          {search && (
-            <label className={style.search}>
-              <IconSearch size="14" />
-              <input type="search" value={search.value} placeholder={search.placeholder} aria-label={search.placeholder} onChange={search.onChange} onKeyDown={handleKeyDown} />
-            </label>
-          )}
-          <div className={style.right}>
-            {isFilter && <ListFilter items={filter.items} onApply={filter.onApply} />}
-            {tools}
+          <div className={style.left}>
+            {search && (
+              <label className={style.search}>
+                <IconSearch size="14" />
+                <input type="search" value={search.value} placeholder={search.placeholder} aria-label={search.placeholder} onChange={search.onChange} onKeyDown={handleKeyDown} />
+              </label>
+            )}
+            {tabs && actions}
           </div>
+          <div className={style.right}>{tabs ?? actions}</div>
         </div>
       )}
       {children}

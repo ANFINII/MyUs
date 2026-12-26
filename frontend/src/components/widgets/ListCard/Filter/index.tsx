@@ -1,6 +1,7 @@
 import { ChangeEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FilterItem } from 'types/internal/common'
+import cx from 'utils/functions/cx'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import Button from 'components/parts/Button'
 import IconFilter from 'components/parts/Icon/Filter'
@@ -9,11 +10,12 @@ import style from './Filter.module.scss'
 
 interface Props {
   items: FilterItem[]
+  isLeft: boolean
   onApply: (values: Record<string, string>) => void
 }
 
 export default function ListFilter(props: Props): React.JSX.Element {
-  const { items, onApply } = props
+  const { items, isLeft, onApply } = props
 
   const { t } = useTranslation()
   const buttonRef = useRef<HTMLDivElement>(null)
@@ -37,17 +39,11 @@ export default function ListFilter(props: Props): React.JSX.Element {
 
   return (
     <div className={style.filter}>
-      {items.map((item) => (
-        <span key={item.key} className={style.tag}>
-          <small>{item.label}</small>
-          {item.options.find((option) => option.value === item.value)?.label}
-        </span>
-      ))}
       <div ref={buttonRef}>
-        <Button name={t('filter.title')} icon={<IconFilter size="14" />} onClick={handleOpen} />
+        <Button name={t('filter.title')} size="s" icon={<IconFilter size="14" />} className={style.trigger} onClick={handleOpen} />
       </div>
       {isOpen && (
-        <div ref={panelRef} role="dialog" aria-label={t('filter.title')} className={style.panel}>
+        <div ref={panelRef} role="dialog" aria-label={t('filter.title')} className={cx(style.panel, isLeft && style.left)}>
           <p className={style.title}>{t('filter.title')}</p>
           <div className={style.content}>
             {items.map((item) => (

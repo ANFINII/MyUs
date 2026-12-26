@@ -21,7 +21,7 @@ export default function ManageBlogs(props: Props): React.JSX.Element {
       data={data}
       page={page}
       queryKey={queryKeys.manageBlogAll}
-      columns={(c) => [c.work, c.publish, c.view, c.like, c.detail]}
+      columns={(c) => [c.thumbnail, c.title, c.content, c.view, c.like, c.detail, c.publish, c.publishedAt]}
       onDelete={deleteBlogs}
     />
   )

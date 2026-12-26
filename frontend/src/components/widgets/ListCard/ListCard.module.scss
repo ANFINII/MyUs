@@ -1,7 +1,6 @@
 .card {
   border: 1px solid rgb(230, 235, 245);
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(20, 30, 60, 0.1);
+  border-radius: 8px;
   background: rgb(255, 255, 255);
 
   .bar {
@@ -10,7 +9,19 @@
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    padding: 12px 16px;
+    padding: 8px 12px;
+  }
+
+  .left,
+  .right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .right {
+    margin-left: auto;
   }
 
   .search {
@@ -18,11 +29,11 @@
     align-items: center;
     gap: 8px;
     width: 260px;
-    height: 36px;
+    height: 32px;
     padding: 0 12px;
     color: rgb(120, 120, 120);
     border: 1px solid rgb(200, 200, 200);
-    border-radius: 8px;
+    border-radius: 6px;
 
     &:focus-within {
       border-color: rgb(40, 130, 250);
@@ -32,26 +43,23 @@
       width: 100%;
       min-width: 0;
       padding: 0;
-      font-size: 14px;
+      font-size: 12px;
       color: rgb(50, 50, 50);
       border: none;
       outline: none;
       background: none;
     }
   }
-
-  .right {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 8px;
-    margin-left: auto;
-  }
 }
 
 @media screen and (max-width: 760px) {
   .card {
+    .left,
+    .right {
+      width: 100%;
+      margin-left: 0;
+    }
+
     .search {
       width: 100%;
     }
