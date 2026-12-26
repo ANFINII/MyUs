@@ -62,8 +62,11 @@ class Environment:
     ecs_security_group: str = ""
 
     # ライブ配信
+    live_enabled: bool = False
+    live_channel_prefix: str = "myus-live-local"
     ivs_recording_configuration_arn: str = ""
     ivs_recording_bucket_name: str = ""
+    ivs_playback_private_key: str = ""
 
     # Sentry 本番だけ使う
     sentry_dsn: str = ""

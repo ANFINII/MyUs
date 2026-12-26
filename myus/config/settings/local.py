@@ -14,6 +14,9 @@ MIDDLEWARE += [
     "debug_toolbar.middleware.DebugToolbarMiddleware",
 ]
 
+# Live
+LIVE_ENABLED = True
+
 # Cors headers
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_EXPOSE_HEADERS = ["ETag"]
