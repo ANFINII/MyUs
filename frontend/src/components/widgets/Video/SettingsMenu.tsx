@@ -1,8 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Menu, usePlaybackRateOptions, useQualityOptions } from '@videojs/react'
 import { GearIcon } from '@videojs/react/icons'
-import cx from 'utils/functions/cx'
-import sheetStyle from './SettingsMenu.module.scss'
 import style from './Video.module.scss'
 
 const NORMAL_SPEED = 1
@@ -27,7 +25,7 @@ export default function VideoSettingsMenu(): React.JSX.Element {
       <Menu.Trigger className={style.button} aria-label={t('video.settings')} render={<button type="button" />}>
         <GearIcon />
       </Menu.Trigger>
-      <Menu.Popup className={cx(style.menu, sheetStyle.sheet)}>
+      <Menu.Popup className={style.menu}>
         <Menu.Content className={style.menu_content}>
           <div className={style.menu_title}>{t('video.settings')}</div>
           {hasPlaybackRate && (
