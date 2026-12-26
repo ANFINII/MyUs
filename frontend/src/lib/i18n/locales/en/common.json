@@ -167,7 +167,10 @@
     "adVideoTooLong": "Personal ad videos can be up to 30 seconds, and site-wide ad videos up to 5 minutes",
     "adFormatExceeded": "You can't add a video to a site-wide ad paid for as image only",
     "adRegionsExceeded": "A paid site-wide ad can't be changed to regions that cost more than the ones you paid for",
-    "adAlreadyPaid": "This site-wide ad has already been paid for"
+    "adAlreadyPaid": "This site-wide ad has already been paid for",
+    "livePlanRequired": "Live streaming requires Premium or higher",
+    "liveLimit": "You have reached this month's live streaming limit",
+    "liveStartsAtPast": "The start time must be in the future"
   },
   "gender": {
     "Male": "Male",
@@ -615,7 +618,8 @@
       "encodeFailedNotice": "Conversion failed. Please re-upload the video.",
       "normalType": "Any length or shape",
       "shortType": "Vertical, up to 3 minutes",
-      "shortHint": "Upload a vertical video of up to 3 minutes."
+      "shortHint": "Upload a vertical video of up to 3 minutes.",
+      "liveType": "Stream live from your software"
     },
     "form": {
       "publish": "Publish",
@@ -1613,6 +1617,34 @@
     "settings": "Settings",
     "theater": "Theater mode",
     "theaterExit": "Exit theater mode"
+  },
+  "live": {
+    "status": {
+      "Scheduled": "Upcoming",
+      "Live": "Live",
+      "Ended": "Ended"
+    },
+    "startsAt": "Start time",
+    "from": "Starts at {{datetime}}",
+    "viewers": "{{count}} watching",
+    "ended": "The stream has ended. The recording will appear here when it is ready.",
+    "ingestUrl": "Stream URL",
+    "streamKey": "Stream key",
+    "keyHint": "Keep your stream key private. Use 720p and up to 3.5 Mbps.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "show": "Show",
+    "hide": "Hide",
+    "recreate": "Reset",
+    "broadcastUsage": "Broadcast time this month",
+    "viewerUsage": "Total watch time this month",
+    "usage": "{{hours}}h {{minutes}}m / {{max}}h",
+    "stopReason": {
+      "Limit": "The stream was stopped because the monthly limit was reached.",
+      "Resolution": "The stream was stopped because it exceeded 720p.",
+      "Plan": "The stream was stopped because your plan or account cannot stream.",
+      "Admin": "The stream was stopped by the operator."
+    }
   },
   "advertise": {
     "globalLabel": "PR",

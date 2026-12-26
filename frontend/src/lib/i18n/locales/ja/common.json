@@ -167,7 +167,10 @@
     "adVideoTooLong": "個別広告の動画は30秒まで、全体広告の動画は5分までです",
     "adFormatExceeded": "画像だけで支払った全体広告には、動画を足せません",
     "adRegionsExceeded": "支払済みの全体広告は、支払ったときより料金の高い地域に替えられません",
-    "adAlreadyPaid": "この全体広告は支払済みです"
+    "adAlreadyPaid": "この全体広告は支払済みです",
+    "livePlanRequired": "ライブ配信は Premium 以上で使えます",
+    "liveLimit": "今月のライブ配信の上限に達しました",
+    "liveStartsAtPast": "開始予定は今より後にしてください"
   },
   "gender": {
     "Male": "男性",
@@ -605,7 +608,8 @@
       "encodeFailedNotice": "変換に失敗しました。動画を上げ直してください。",
       "normalType": "長さや向きは自由",
       "shortType": "縦長で3分まで",
-      "shortHint": "縦長で3分までの動画を上げられます。"
+      "shortHint": "縦長で3分までの動画を上げられます。",
+      "liveType": "配信ソフトから生配信する"
     },
     "form": {
       "publish": "公開する",
@@ -1596,6 +1600,34 @@
     "settings": "設定",
     "theater": "シアターモード",
     "theaterExit": "シアターモードを終了"
+  },
+  "live": {
+    "status": {
+      "Scheduled": "配信予定",
+      "Live": "配信中",
+      "Ended": "配信終了"
+    },
+    "startsAt": "開始予定",
+    "from": "{{datetime}} から配信します",
+    "viewers": "{{count}}人が視聴中",
+    "ended": "配信は終了しました。録画の準備ができると、ここで見られます。",
+    "ingestUrl": "配信の URL",
+    "streamKey": "配信キー",
+    "keyHint": "配信キーは人に見せないでください。画質は 720p、ビットレートは 3.5Mbps までにしてください。",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "show": "表示",
+    "hide": "隠す",
+    "recreate": "作り直す",
+    "broadcastUsage": "今月の配信時間",
+    "viewerUsage": "今月の視聴時間の合計",
+    "usage": "{{hours}}時間{{minutes}}分 / {{max}}時間",
+    "stopReason": {
+      "Limit": "今月の上限に達したため、配信を止めました。",
+      "Resolution": "720p を超える画質のため、配信を止めました。",
+      "Plan": "ご利用のプランや状態では配信できないため、止めました。",
+      "Admin": "運営が配信を止めました。"
+    }
   },
   "advertise": {
     "globalLabel": "PR",

@@ -5,6 +5,7 @@ import { getAdvertisesMe, getAdvertise, getAdvertiseReport, getGlobalAdvertises 
 import { getAnalytics, getAnalyticsAiHistory, getAnalyticsCompare, getAnalyticsMedia } from 'api/internal/analytics'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getChannels, getChannelSubscribe } from 'api/internal/channel'
+import { getLiveMe, getLive, getLiveConfig } from 'api/internal/live'
 import { getPlaylistsMe, getPlaylists, getPlaylist } from 'api/internal/media/collection/playlist'
 import { getSeriesListMe, getSeriesMe, getSeriesList, getSeries } from 'api/internal/media/collection/series'
 import { getHiresList, getHires, getMediaLink, getWatchLater, getWatchHistory } from 'api/internal/media/common'
@@ -38,6 +39,8 @@ import { VideoSearchIn } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { AnalyticsPeriod, MediaSort, MediaType, QuipTab } from 'utils/constants/enum'
 import { quipParams } from 'utils/functions/common'
+
+const LIVE_REFETCH_MS = 10000
 
 export const userQuery = () => queryOptions({ queryKey: queryKeys.user, queryFn: () => toQuery(getUserMe()), refetchOnMount: false })
 export const signupQuery = (token: string) => queryOptions({ queryKey: queryKeys.signupVerify(token), queryFn: () => toQuery(getSignupVerify(token)) })
@@ -73,6 +76,10 @@ export const mediaLinkQuery = (mediaType: MediaType, ulid: string) =>
 
 export const messageLinksQuery = (ulids: string[]) =>
   queryOptions({ queryKey: queryKeys.messageLinks(ulids), queryFn: () => toQuery(getMessageLinks(ulids)), enabled: ulids.length > 0, refetchOnMount: false })
+
+export const liveMeQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.liveMe(ulid), queryFn: () => toQuery(getLiveMe(ulid)), refetchInterval: LIVE_REFETCH_MS })
+export const liveQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.live(ulid), queryFn: () => toQuery(getLive(ulid)), refetchInterval: LIVE_REFETCH_MS })
+export const liveConfigQuery = () => queryOptions({ queryKey: queryKeys.liveConfig, queryFn: () => toQuery(getLiveConfig()), refetchOnMount: false })
 
 export const quipsQuery = (tab: QuipTab, hashtag: string) =>
   queryOptions({

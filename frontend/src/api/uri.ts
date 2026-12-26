@@ -33,6 +33,13 @@ export const apiChannel = (ulid: string) => base + `/channel/${ulid}`
 export const apiChannelArchive = (ulid: string) => base + `/channel/${ulid}/archive`
 export const apiChannelSubscribe = base + '/channel/subscribe'
 
+// Live
+export const apiLives = base + '/live'
+export const apiLiveMe = (ulid: string) => base + `/live/${ulid}/me`
+export const apiLive = (ulid: string) => base + `/live/${ulid}`
+export const apiLiveKey = (ulid: string) => base + `/live/${ulid}/key`
+export const apiLiveConfig = base + '/live/config'
+
 // Quip
 export const apiQuips = base + '/quip'
 export const apiQuipTimeline = base + '/quip/timeline'
