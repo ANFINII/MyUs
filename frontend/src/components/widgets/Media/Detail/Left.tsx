@@ -66,7 +66,6 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const [isContentView, setIsContentView] = useState<boolean>(false)
   const [formState, setFormState] = useState<MediaDetailState>(initFormState)
-
   useLiveComments(liveUlid, setFormState)
 
   const { isLike, isSubscribe, likeCount, subscriberCount, comments, hashtags } = formState

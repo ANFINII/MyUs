@@ -8,7 +8,6 @@ import Tabs from 'components/parts/Tabs'
 export default function VideoTypeTabs(): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
-
   const isLiveEnabled = useLiveEnabled()
 
   const items = VIDEO_TYPES.filter((value) => isLiveEnabled || value !== VideoType.Live).map((value) => ({ key: value, label: t(`videoType.${value}`) }))

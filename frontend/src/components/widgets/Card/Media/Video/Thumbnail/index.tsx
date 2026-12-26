@@ -19,7 +19,6 @@ export default function VideoThumbnail(props: Props): React.JSX.Element {
   const { thumbnail, convert, live } = item
 
   const { t } = useTranslation()
-
   const videoRef = useRef<HTMLVideoElement>(null)
   const [duration, setDuration] = useState<number>(0)
 
