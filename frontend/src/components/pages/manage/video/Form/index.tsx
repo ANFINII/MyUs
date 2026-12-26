@@ -1,6 +1,7 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
+import { postLive } from 'api/internal/live'
 import { postVideo } from 'api/internal/media/create'
 import { putVideo } from 'api/internal/media/update'
 import { ChannelOut } from 'api/schema/channel'
@@ -27,6 +28,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
 import style from './Form.module.scss'
+import LivePrepare from '../LivePrepare'
 import VideoTypeSelect from '../TypeSelect'
 
 const initData = (channels: ChannelOut[], data?: VideoOut): VideoCreateIn => ({
@@ -57,11 +59,13 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [video, setVideo] = useState<File>()
+  const [startsAt, setStartsAt] = useState<Date>(data?.live?.startsAt ?? datetimeHour())
   const [values, setValues] = useState<VideoCreateIn>(initData(channels, data))
 
   const isEdit = !!data
   const isEncodeFailed = data?.encodeStatus === EncodeStatus.Failed
-  const isVideo = !isEdit || isEncodeFailed
+  const isLive = values.type === VideoType.Live
+  const isVideo = !isLive && (!isEdit || isEncodeFailed)
   const isPublishedAtEdit = !data || toDate(data.publishedAt) > toDate()
   const submitName = isEdit ? t('action.save') : t('action.create')
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -74,6 +78,7 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
+  const handleStartsAt = (startsAt: Date) => setStartsAt(startsAt)
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
@@ -82,6 +87,17 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
 
   const handleCreate = async (request: VideoCreateIn) => {
     const ret = await postVideo(request)
+    if (ret.isErr()) {
+      handleToast(errorMessage(ret.error, FetchError.Post), true)
+      return
+    }
+    handleToast(Fetch.Save, false)
+    router.push(`/manage/video/${ret.value.ulid}`)
+  }
+
+  const handleCreateLive = async (request: VideoCreateIn) => {
+    const { channelUlid, categoryUlid, title, content, isLimited, isPublished, publishedAt, thumbnail } = request
+    const ret = await postLive({ channelUlid, categoryUlid, title, content, isLimited, isPublished, publishedAt, startsAt, thumbnail })
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
@@ -115,6 +131,8 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
     handleLoading(true)
     if (data) {
       await handleUpdate(data.ulid, { ...request, videoUpload })
+    } else if (isLive) {
+      await handleCreateLive(values)
     } else {
       await handleCreate({ ...values, videoUpload })
     }
@@ -133,10 +151,12 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           {isEncodeFailed && <Alert type="error">{t('manage.video.encodeFailedNotice')}</Alert>}
+          {data && isLive && <LivePrepare ulid={data.ulid} />}
           <VideoTypeSelect value={values.type} disabled={isEdit} onSelect={handleType} />
           <ToggleField label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
           <LimitedToggle channelUlid={values.channelUlid} isActive={values.isLimited} onClick={handleLimited} />
           <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" disabled={!isPublishedAtEdit} isTime onChange={handlePublishedAt} />
+          {!isEdit && isLive && <DateSelect label={t('live.startsAt')} value={startsAt} mode="future" isTime onChange={handleStartsAt} />}
           <Select label={t('manage.form.channel')} value={values.channelUlid} name="channelUlid" options={channelOptions} full disabled={isEdit} onChange={handleSelect} />
           <Select label={t('manage.form.category')} value={values.categoryUlid} name="categoryUlid" error={error} options={categoryOptions} full required onChange={handleSelect} />
           <Input label={t('manage.form.title')} value={values.title} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
