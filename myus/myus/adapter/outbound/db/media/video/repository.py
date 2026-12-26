@@ -1,5 +1,5 @@
 from django.db import transaction
-from django.db.models import F
+from django.db.models import Case, F, When
 from django.db.models.query import QuerySet
 from myus.db.models.media import Video
 from myus.domain.media.common import FilterOption, PageOption, SortOption
@@ -8,10 +8,11 @@ from myus.domain.media.video.interface import VideoInterface
 from myus.domain.media.video.validation import validate
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.like import LikeObjectType
-from myus.utils.enum.media import EncodeStatus, MediaType
+from myus.utils.enum.media import EncodeStatus, MediaType, VideoType
+from myus.utils.functions.live import is_live_enabled
 from ._convert import convert_data, marshal_data
 from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, save_hashtags
-from ...common import get_save_new_ids, like_count_expression, sort_ids
+from ...common import get_save_new_ids, like_count_expression, page_queryset, sort_ids
 
 
 VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "type", "thumbnail", "video", "convert", "encode_status", "is_limited", "is_published", "published_at", "updated_at"]
@@ -19,12 +20,14 @@ VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "type", "thumbn
 
 class VideoRepository(VideoInterface):
     def queryset(self) -> QuerySet[Video]:
-        return Video.objects.select_related("channel", "channel__owner", "category").annotate(like_count=like_count_expression(LikeObjectType.VIDEO))
+        return Video.objects.select_related("channel", "channel__owner", "category", "video_live__live").annotate(like_count=like_count_expression(LikeObjectType.VIDEO))
 
     def filter_video_queryset(self, filter: FilterOption) -> QuerySet[Video]:
         qs = Video.objects.all()
         if filter.is_published:
             qs = qs.filter(encode_status__in=[EncodeStatus.UPGRADING, EncodeStatus.DONE])
+        if filter.is_published and not is_live_enabled():
+            qs = qs.exclude(type=VideoType.LIVE)
         if filter.type is not None:
             qs = qs.filter(type=filter.type)
         if filter.encode_status is not None:
@@ -34,6 +37,13 @@ class VideoRepository(VideoInterface):
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
         qs = get_ids_queryset(self.filter_video_queryset(filter), filter, sort, page)
+        if filter.type == VideoType.LIVE and filter.is_published:
+            rank = Case(
+                When(video_live__live__ended_at__isnull=True, video_live__live__started_at__isnull=False, then=0),
+                When(video_live__live__ended_at__isnull=True, then=1),
+                default=2,
+            )
+            qs = page_queryset(filter_queryset(self.filter_video_queryset(filter), filter).order_by(rank, "-id"), page)
         return Result.ok(list(qs.values_list("id", flat=True)))
 
     @Result.shield_exception()

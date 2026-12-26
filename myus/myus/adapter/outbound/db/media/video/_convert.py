@@ -3,8 +3,9 @@ from myus.db.models.media import Video
 from myus.domain.category.data import CategoryData
 from myus.domain.channel.data import ChannelData, ChannelOwnerData
 from myus.domain.hashtag.data import HashtagData
-from myus.domain.media.video.data import VideoData
+from myus.domain.media.video.data import VideoData, VideoLiveStateData
 from myus.utils.enum.media import EncodeStatus, VideoType
+from myus.utils.functions.live import live_status
 
 
 def convert_data(obj: Video, hashtags: list[HashtagData]) -> VideoData:
@@ -51,8 +52,15 @@ def convert_data(obj: Video, hashtags: list[HashtagData]) -> VideoData:
             en_name=obj.category.en_name,
         ),
         hashtags=hashtags,
-        live=None,
+        live=convert_live_state_data(obj),
     )
+
+
+def convert_live_state_data(obj: Video) -> VideoLiveStateData | None:
+    if obj.type != VideoType.LIVE or not hasattr(obj, "video_live"):
+        return None
+    live = obj.video_live.live
+    return VideoLiveStateData(status=live_status(live.started_at, live.ended_at), viewer_count=live.viewer_count, starts_at=live.starts_at)
 
 
 def marshal_data(data: VideoData) -> Video:

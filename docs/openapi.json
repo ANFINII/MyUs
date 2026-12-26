@@ -1800,6 +1800,290 @@
         ]
       }
     },
+    "/api/live": {
+      "post": {
+        "operationId": "myus_adapter_inbound_live_router_create",
+        "summary": "Create",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaCreateOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Live"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "title": "MultiPartBodyParams",
+                "type": "object",
+                "properties": {
+                  "channel_ulid": {
+                    "title": "Channel Ulid",
+                    "type": "string"
+                  },
+                  "category_ulid": {
+                    "title": "Category Ulid",
+                    "type": "string"
+                  },
+                  "title": {
+                    "maxLength": 100,
+                    "title": "Title",
+                    "type": "string"
+                  },
+                  "content": {
+                    "title": "Content",
+                    "type": "string"
+                  },
+                  "is_limited": {
+                    "title": "Is Limited",
+                    "type": "boolean"
+                  },
+                  "is_published": {
+                    "title": "Is Published",
+                    "type": "boolean"
+                  },
+                  "published_at": {
+                    "format": "date-time",
+                    "title": "Published At",
+                    "type": "string"
+                  },
+                  "starts_at": {
+                    "format": "date-time",
+                    "title": "Starts At",
+                    "type": "string"
+                  },
+                  "thumbnail": {
+                    "format": "binary",
+                    "title": "Thumbnail",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "channel_ulid",
+                  "category_ulid",
+                  "title",
+                  "content",
+                  "is_limited",
+                  "is_published",
+                  "published_at",
+                  "starts_at",
+                  "thumbnail"
+                ]
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/live/config": {
+      "get": {
+        "operationId": "myus_adapter_inbound_live_router_get_config",
+        "summary": "Get Config",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveConfigOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Live"
+        ]
+      }
+    },
+    "/api/live/{ulid}/me": {
+      "get": {
+        "operationId": "myus_adapter_inbound_live_router_get_me",
+        "summary": "Get Me",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveOwnerOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Live"
+        ]
+      }
+    },
+    "/api/live/{ulid}/key": {
+      "post": {
+        "operationId": "myus_adapter_inbound_live_router_create_key",
+        "summary": "Create Key",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Live"
+        ]
+      }
+    },
+    "/api/live/{ulid}": {
+      "get": {
+        "operationId": "myus_adapter_inbound_live_router_get",
+        "summary": "Get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LivePlaybackOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Live"
+        ]
+      }
+    },
     "/api/quip": {
       "post": {
         "operationId": "myus_adapter_inbound_quip_router_create",
@@ -6418,13 +6702,18 @@
             "in": "query",
             "name": "type",
             "schema": {
-              "default": "Normal",
-              "enum": [
-                "Normal",
-                "Short"
+              "allOf": [
+                {
+                  "enum": [
+                    "Normal",
+                    "Live",
+                    "Short"
+                  ],
+                  "title": "VideoType",
+                  "type": "string"
+                }
               ],
-              "title": "Type",
-              "type": "string"
+              "default": "Normal"
             },
             "required": false
           }
@@ -6578,13 +6867,18 @@
             "in": "query",
             "name": "type",
             "schema": {
-              "default": "Normal",
-              "enum": [
-                "Normal",
-                "Short"
+              "allOf": [
+                {
+                  "enum": [
+                    "Normal",
+                    "Live",
+                    "Short"
+                  ],
+                  "title": "VideoType",
+                  "type": "string"
+                }
               ],
-              "title": "Type",
-              "type": "string"
+              "default": "Normal"
             },
             "required": false
           }
@@ -14649,6 +14943,15 @@
         "title": "HiresOut",
         "type": "object"
       },
+      "LiveStatus": {
+        "enum": [
+          "Scheduled",
+          "Live",
+          "Ended"
+        ],
+        "title": "LiveStatus",
+        "type": "string"
+      },
       "PictureImageOut": {
         "properties": {
           "path": {
@@ -14870,6 +15173,29 @@
         "title": "UserpageMediaOut",
         "type": "object"
       },
+      "VideoLiveOut": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LiveStatus"
+          },
+          "viewer_count": {
+            "title": "Viewer Count",
+            "type": "integer"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "viewer_count",
+          "starts_at"
+        ],
+        "title": "VideoLiveOut",
+        "type": "object"
+      },
       "VideoOut": {
         "properties": {
           "ulid": {
@@ -14938,6 +15264,16 @@
           },
           "encode_status": {
             "$ref": "#/components/schemas/EncodeStatus"
+          },
+          "live": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VideoLiveOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -14957,7 +15293,8 @@
           "thumbnail",
           "video",
           "convert",
-          "encode_status"
+          "encode_status",
+          "live"
         ],
         "title": "VideoOut",
         "type": "object"
@@ -15271,6 +15608,174 @@
           "is_subscribe"
         ],
         "title": "SubscribeIn",
+        "type": "object"
+      },
+      "MediaCreateOut": {
+        "properties": {
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ulid"
+        ],
+        "title": "MediaCreateOut",
+        "type": "object"
+      },
+      "LiveCreateIn": {
+        "properties": {
+          "channel_ulid": {
+            "title": "Channel Ulid",
+            "type": "string"
+          },
+          "category_ulid": {
+            "title": "Category Ulid",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 100,
+            "title": "Title",
+            "type": "string"
+          },
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "is_limited": {
+            "title": "Is Limited",
+            "type": "boolean"
+          },
+          "is_published": {
+            "title": "Is Published",
+            "type": "boolean"
+          },
+          "published_at": {
+            "format": "date-time",
+            "title": "Published At",
+            "type": "string"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel_ulid",
+          "category_ulid",
+          "title",
+          "content",
+          "is_limited",
+          "is_published",
+          "published_at",
+          "starts_at"
+        ],
+        "title": "LiveCreateIn",
+        "type": "object"
+      },
+      "LiveConfigOut": {
+        "properties": {
+          "is_enabled": {
+            "title": "Is Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "is_enabled"
+        ],
+        "title": "LiveConfigOut",
+        "type": "object"
+      },
+      "LiveOwnerOut": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LiveStatus"
+          },
+          "stop_reason": {
+            "$ref": "#/components/schemas/LiveStopReason"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
+            "type": "string"
+          },
+          "ingest_url": {
+            "title": "Ingest Url",
+            "type": "string"
+          },
+          "stream_key": {
+            "title": "Stream Key",
+            "type": "string"
+          },
+          "broadcast_seconds": {
+            "title": "Broadcast Seconds",
+            "type": "integer"
+          },
+          "broadcast_seconds_max": {
+            "title": "Broadcast Seconds Max",
+            "type": "integer"
+          },
+          "viewer_seconds": {
+            "title": "Viewer Seconds",
+            "type": "integer"
+          },
+          "viewer_seconds_max": {
+            "title": "Viewer Seconds Max",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "stop_reason",
+          "starts_at",
+          "ingest_url",
+          "stream_key",
+          "broadcast_seconds",
+          "broadcast_seconds_max",
+          "viewer_seconds",
+          "viewer_seconds_max"
+        ],
+        "title": "LiveOwnerOut",
+        "type": "object"
+      },
+      "LiveStopReason": {
+        "enum": [
+          "",
+          "Limit",
+          "Resolution",
+          "Plan",
+          "Admin"
+        ],
+        "title": "LiveStopReason",
+        "type": "string"
+      },
+      "LivePlaybackOut": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LiveStatus"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
+            "type": "string"
+          },
+          "viewer_count": {
+            "title": "Viewer Count",
+            "type": "integer"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "starts_at",
+          "viewer_count",
+          "url"
+        ],
+        "title": "LivePlaybackOut",
         "type": "object"
       },
       "QuipChannelOut": {
@@ -18177,19 +18682,6 @@
         "title": "MediaViewIn",
         "type": "object"
       },
-      "MediaCreateOut": {
-        "properties": {
-          "ulid": {
-            "title": "Ulid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "ulid"
-        ],
-        "title": "MediaCreateOut",
-        "type": "object"
-      },
       "VideoCreateIn": {
         "properties": {
           "channel_ulid": {
@@ -18290,13 +18782,18 @@
             "type": "integer"
           },
           "type": {
-            "default": "Normal",
-            "enum": [
-              "Normal",
-              "Short"
+            "allOf": [
+              {
+                "enum": [
+                  "Normal",
+                  "Live",
+                  "Short"
+                ],
+                "title": "VideoType",
+                "type": "string"
+              }
             ],
-            "title": "Type",
-            "type": "string"
+            "default": "Normal"
           }
         },
         "title": "VideoSearchIn",
