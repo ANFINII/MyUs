@@ -117,7 +117,7 @@ def marshal_user_data(data: UserData) -> User:
     return User(
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
-        avatar=data.avatar or User.img,
+        avatar=data.avatar,
         password=make_password(data.password) if data.id == 0 else data.password,
         email=data.email,
         username=data.username,

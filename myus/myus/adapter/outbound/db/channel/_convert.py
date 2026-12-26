@@ -29,7 +29,7 @@ def marshal_data(data: ChannelData) -> Channel:
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
         owner_id=data.owner.id,
-        avatar=data.avatar or Channel.img,
+        avatar=data.avatar,
         name=data.name,
         description=data.description,
         subscriber_count=data.subscriber_count,
