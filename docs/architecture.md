@@ -92,7 +92,7 @@ docker compose exec myus_backend sh -c "python manage.py makemigrations myus --s
 # http://127.0.0.1:8000
 ```
 
-- `docker compose up -d` の1つで、BE・決済の worker・動画とオーディオの encoder・有料チャットの期限と値段の変更を知らせる notifier・MySQL・Redis が立ち上がる。止めるときは `docker compose down`
+- `docker compose up -d` の1つで、BE・決済の worker・動画とオーディオの encoder・有料チャットの期限と値段の変更を知らせ、ライブを監視する notifier・MySQL・Redis が立ち上がる。止めるときは `docker compose down`
 - イメージ `myus-local` は BE だけがビルドし、worker・encoder・notifier も同じイメージを使う
 - コンテナの中の MySQL・Redis の接続先は、`docker-compose.yml` の `environment` で `mysql`・`myus_redis` に上書きする。`django.env` は Mac で直接動かすときの `127.0.0.1` のまま
 - Mac から docker の MySQL には `127.0.0.1:3356`、Redis には `127.0.0.1:6356` でつなぐ
@@ -454,7 +454,7 @@ flowchart LR
 
 **なぜ使うか**：チャットで、ほかの人のメッセージをすぐ届ける。通知も、開いている画面にすぐ届ける。
 
-**MyUs での使い方**：WebSocket は Django Channels の consumer で受け、Redis の Channel Layer で、同じチャットを開いているほかの接続にも配る。通知は、受け取る人の接続だけに配る。
+**MyUs での使い方**：WebSocket は Django Channels の consumer で受け、Redis の Channel Layer で、同じチャットを開いているほかの接続にも配る。通知は、受け取る人の接続だけに配る。ライブのコメントは、同じライブを開いている接続に配る。
 
 #### Webhook
 
@@ -477,6 +477,7 @@ flowchart LR
 | `myus_worker` | `process_payment_events` | 決済のイベントを反映する |
 | `myus_encoder` | `encode_videos` | 動画を HLS に、オーディオを MP3 に変換する |
 | `myus_notifier` | `notify_chat_expiring`・`notify_price_changes`・`apply_price_changes`・`cancel_banned_contracts`・`transfer_ad_shares` | 有料チャットの期限を知らせる。広告の売上の分配を毎月締めて送る。垢バンした人の契約と、その人のチャンネルのメンバーの契約を解約する。値段が替わった契約の人にメールで知らせ、知らせてから30日たった契約の値段を差し替える |
+| `live` | `watch_lives` | ライブの開始と終了を調べ、上限を超えた配信を止め、録画をアーカイブにする。手元では `myus_notifier` の中で動かす |
 
 どれも DB を決まった間隔で読む形で始めている。本番の `encoder` は常には動かさず、動画かオーディオを作ったときと、編集でファイルを差し替えたときに `backend` が ECS のタスクとして起動し、変換するものが無くなったら終わる。件数が増えたら Redis Streams か SQS を考える。
 

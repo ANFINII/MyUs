@@ -19,7 +19,7 @@ resource "aws_cloudwatch_metric_alarm" "alb_healthy_host" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "ecs_memory" {
-  for_each = toset(["backend", "worker", "encoder", "redis"])
+  for_each = toset(["backend", "worker", "live", "encoder", "redis"])
 
   alarm_name          = "${local.name}-ecs-${each.key}-memory"
   alarm_description   = "ECS の ${each.key} のメモリの使用率が高い。上限を超えるとタスクが落ちて上がり直す"

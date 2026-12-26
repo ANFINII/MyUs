@@ -80,6 +80,33 @@ data "aws_iam_policy_document" "ecs_task" {
 
   statement {
     actions = [
+      "ivs:CreateChannel",
+      "ivs:GetChannel",
+      "ivs:DeleteChannel",
+      "ivs:ListStreams",
+      "ivs:GetStreamSession",
+      "ivs:StopStream",
+      "ivs:CreateStreamKey",
+      "ivs:GetStreamKey",
+      "ivs:ListStreamKeys",
+      "ivs:DeleteStreamKey",
+      "ivs:TagResource",
+    ]
+    resources = ["*"]
+  }
+
+  statement {
+    actions   = ["s3:ListBucket"]
+    resources = [aws_s3_bucket.live_recording.arn]
+  }
+
+  statement {
+    actions   = ["s3:GetObject"]
+    resources = ["${aws_s3_bucket.live_recording.arn}/*"]
+  }
+
+  statement {
+    actions = [
       "ssmmessages:CreateControlChannel",
       "ssmmessages:CreateDataChannel",
       "ssmmessages:OpenControlChannel",

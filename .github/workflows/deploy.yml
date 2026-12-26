@@ -110,3 +110,7 @@ jobs:
           .github/scripts/deploy-services.sh "$BACKEND" "$worker"
           .github/scripts/register-task-definition.sh encoder
           .github/scripts/register-task-definition.sh notifier
+          if aws ecs describe-task-definition --task-definition myus-live-prod > /dev/null 2>&1; then
+            live=$(.github/scripts/register-task-definition.sh live)
+            aws ecs update-service --cluster "$CLUSTER" --service live --task-definition "$live" > /dev/null
+          fi

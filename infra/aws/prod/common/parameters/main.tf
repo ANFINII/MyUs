@@ -21,5 +21,6 @@ module "ssm_secrets_parameters" {
     "EMAIL_PORT",
     "EMAIL_FROM",
     "SENTRY_DSN",
+    "IVS_PLAYBACK_PRIVATE_KEY",
   ]
 }

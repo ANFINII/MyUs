@@ -11,6 +11,11 @@ locals {
     COMIC_BUCKET_NAME       = local.comic.bucket_name
     AWS_S3_REGION_NAME      = local.p.region
     MEDIA_DOMAIN            = local.media.domain_name
+
+    LIVE_ENABLED                    = local.is_live_enabled ? "True" : "False"
+    LIVE_CHANNEL_PREFIX             = "myus-live-${local.p.env}"
+    IVS_RECORDING_CONFIGURATION_ARN = aws_ivs_recording_configuration.live.arn
+    IVS_RECORDING_BUCKET_NAME       = aws_s3_bucket.live_recording.id
   }
 }
 
