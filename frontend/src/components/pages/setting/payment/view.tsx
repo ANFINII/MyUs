@@ -46,7 +46,7 @@ export default function Payment(props: Props): React.JSX.Element {
   const cancelNotice = isCanceled ? t('setting.payment.cancelScheduled', { periodEnd: toDate(subscription.periodEndsAt).toLocaleDateString(i18n.language) }) : ''
   const notice = isPastDue ? t('setting.payment.pastDue') : cancelNotice
 
-  const handleChange = () => router.push('/setting/payment/change')
+  const handleChange = () => router.push('/setting/payment?mode=change')
   const handleMethod = () => handleMethodPayment((locale) => postPaymentMethod({ locale }))
 
   const handleRevoke = async () => {
