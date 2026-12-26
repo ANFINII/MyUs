@@ -18,6 +18,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import PurchaseWall from 'components/widgets/PurchaseWall'
 import TextLink from 'components/widgets/TextLink'
 import CurrentBanner from '../CurrentBanner'
+import PaymentFooter from '../Footer'
 import PlanCard from '../PlanCard'
 import style from '../Payment.module.scss'
 
@@ -114,6 +115,8 @@ export default function PaymentChange(props: Props): React.JSX.Element {
           {!activePrice && <Button name={t('action.cancel')} color="white" onClick={handleBack} />}
           {isPaid && <Button name={t('setting.payment.cancel')} color="red" onClick={handleModal} />}
         </div>
+
+        <PaymentFooter />
       </div>
 
       <Modal

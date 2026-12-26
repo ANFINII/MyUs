@@ -184,7 +184,6 @@ export const routeTree = rootRoute.addChildren([
   page('/setting/password/change', () => import('components/pages/setting/password/change'), settingPasswordLoader),
   page('/setting/password/change-done', () => import('components/pages/setting/password/change-done'), settingPasswordLoader),
   page('/setting/payment', () => import('components/pages/setting/payment'), settingPaymentLoader),
-  page('/setting/payment/change', () => import('components/pages/setting/payment/change'), settingPaymentLoader),
   page('/setting/payment/success', () => import('components/pages/setting/payment/success')),
   page('/setting/payment/cancel', () => import('components/pages/setting/payment/cancel')),
 ])

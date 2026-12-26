@@ -16,6 +16,7 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import TextLink from 'components/widgets/TextLink'
 import CurrentBanner from './CurrentBanner'
+import PaymentFooter from './Footer'
 import PlanCard from './PlanCard'
 import style from './Payment.module.scss'
 
@@ -45,7 +46,7 @@ export default function Payment(props: Props): React.JSX.Element {
   const cancelNotice = isCanceled ? t('setting.payment.cancelScheduled', { periodEnd: toDate(subscription.periodEndsAt).toLocaleDateString(i18n.language) }) : ''
   const notice = isPastDue ? t('setting.payment.pastDue') : cancelNotice
 
-  const handleChange = () => router.push('/setting/payment/change')
+  const handleChange = () => router.push('/setting/payment?mode=change')
   const handleMethod = () => handleMethodPayment((locale) => postPaymentMethod({ locale }))
 
   const handleRevoke = async () => {
@@ -95,20 +96,7 @@ export default function Payment(props: Props): React.JSX.Element {
           </div>
         )}
 
-        <footer className={style.footer}>
-          <p className={style.notice}>{t('setting.payment.renewalNotice')}</p>
-          <nav className={style.links}>
-            <TextLink href="/menu/userpolicy" className={style.link}>
-              {t('menu.userpolicy.title')}
-            </TextLink>
-            <TextLink href="/menu/privacy" className={style.link}>
-              {t('menu.privacy.title')}
-            </TextLink>
-            <TextLink href="/menu/commerce" className={style.link}>
-              {t('menu.commerce.title')}
-            </TextLink>
-          </nav>
-        </footer>
+        <PaymentFooter />
       </div>
     </Main>
   )
