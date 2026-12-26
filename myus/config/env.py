@@ -61,6 +61,10 @@ class Environment:
     ecs_subnets: str = ""
     ecs_security_group: str = ""
 
+    # ライブ配信
+    ivs_recording_configuration_arn: str = ""
+    ivs_recording_bucket_name: str = ""
+
     # Sentry 本番だけ使う
     sentry_dsn: str = ""
 

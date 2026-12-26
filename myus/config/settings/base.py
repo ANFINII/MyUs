@@ -209,6 +209,11 @@ MAILERS: dict[str, dict[str, object]] = {
     },
 }
 
+# Live
+LIVE_REGION = env.aws_s3_region_name
+IVS_RECORDING_CONFIGURATION_ARN = env.ivs_recording_configuration_arn
+IVS_RECORDING_BUCKET_NAME = env.ivs_recording_bucket_name
+
 # Encoder
 ECS_REGION = env.aws_s3_region_name
 ECS_CLUSTER = env.ecs_cluster
