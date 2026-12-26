@@ -4,6 +4,7 @@ from .analytics.router import AnalyticsAPI
 from .auth.router import AuthAPI
 from .channel.router import ChannelAPI
 from .health.router import HealthAPI
+from .live.router import LiveAPI
 from .media.collection.playlist.router import PlaylistAPI
 from .media.collection.series.router import SeriesAPI
 from .media.collection.watch_later.router import WatchLaterAPI
@@ -36,6 +37,7 @@ api.add_router("/auth", AuthAPI().router, tags=["auth"])
 api.add_router("/user", UserAPI().router, tags=["user"])
 api.add_router("/userpage", UserpageAPI().router, tags=["Userpage"])
 api.add_router("/channel", ChannelAPI().router, tags=["Channel"])
+api.add_router("/live", LiveAPI().router, tags=["Live"])
 api.add_router("/quip", QuipAPI().router, tags=["Quip"])
 api.add_router("/payment", PaymentAPI().router, tags=["Payment"])
 api.add_router("/advertise", AdvertiseAPI().router, tags=["Advertise"])
