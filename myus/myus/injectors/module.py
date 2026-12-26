@@ -56,6 +56,7 @@ from myus.adapter.outbound.ai.claude.provider import ClaudeProvider
 from myus.adapter.outbound.ai.gemini.provider import GeminiProvider
 from myus.adapter.outbound.ai.openai.provider import OpenAiProvider
 from myus.adapter.outbound.payment.stripe.provider import StripeProvider
+from myus.adapter.outbound.live.ivs.provider import IvsProvider
 from myus.domain.access_log.interface import AccessLogInterface
 from myus.domain.ai.interface import AiInterface
 from myus.domain.advertise.interface import AdvertiseInterface
@@ -78,6 +79,7 @@ from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.live.interface import LiveInterface
 from myus.domain.media.video.live.interface import VideoLiveInterface
 from myus.domain.live.usage.interface import LiveUsageInterface
+from myus.domain.live.provider.interface import LiveProviderInterface
 from myus.domain.media.blog.interface import BlogInterface
 from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.comic.interface import ComicInterface
@@ -169,6 +171,10 @@ class LiveModule(Module):
     @provider
     def provide_live_usage_repository(self) -> LiveUsageInterface:
         return LiveUsageRepository()
+
+    @provider
+    def provide_live_provider(self) -> LiveProviderInterface:
+        return IvsProvider()
 
 
 class CategoryModule(Module):
