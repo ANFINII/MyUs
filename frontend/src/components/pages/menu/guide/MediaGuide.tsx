@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLiveEnabled } from 'components/hooks/useLiveEnabled'
 import Tabs from 'components/parts/Tabs'
 import style from './Guide.module.scss'
 
@@ -10,13 +11,17 @@ const MEDIA_KEYS: MediaKey[] = ['video', 'audio', 'blog', 'comic', 'picture', 'c
 
 export default function MediaGuide(): React.JSX.Element {
   const { t } = useTranslation()
+  const isLiveEnabled = useLiveEnabled()
   const [media, setMedia] = useState<MediaKey>('video')
   const [view, setView] = useState<ViewKey>('detail')
 
   const items = MEDIA_KEYS.map((key) => ({ key, label: t(`menu.guide.media.${key}.label`) }))
   const facts = Object.values(t(`menu.guide.media.${media}.facts`, { returnObjects: true }))
-  const howto = Object.values(t(`menu.guide.media.${media}.howto`, { returnObjects: true }))
-  const spec = Object.values(t(`menu.guide.media.${media}.spec`, { returnObjects: true }))
+  const isLive = isLiveEnabled && media === 'video'
+  const liveHowto = isLive ? Object.values(t('menu.guide.media.video.liveHowto', { returnObjects: true })) : []
+  const liveSpec = isLive ? Object.values(t('menu.guide.media.video.liveSpec', { returnObjects: true })) : []
+  const howto = [...Object.values(t(`menu.guide.media.${media}.howto`, { returnObjects: true })), ...liveHowto]
+  const spec = [...Object.values(t(`menu.guide.media.${media}.spec`, { returnObjects: true })), ...liveSpec]
 
   const views: { key: ViewKey; label: string }[] = [
     { key: 'detail', label: t('menu.guide.media.detailView') },

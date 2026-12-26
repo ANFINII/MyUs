@@ -1116,7 +1116,8 @@
         "basic": "Basic features",
         "mediaPost": "Post all media",
         "withAds": "Includes ads",
-        "videoUpload": "Video upload"
+        "videoUpload": "Video upload",
+        "live": "Live streaming"
       },
       "detail": {
         "open": "Detailed plan comparison",
@@ -1124,6 +1125,7 @@
           "basic": "Comments, follows, likes, notifications, and more.",
           "mediaPost": "Post videos, audio, blogs, comics, pictures, and chats.",
           "videoUpload": "The maximum file size you can upload for one video.",
+          "live": "Choose Live as the video type to stream in real time. The monthly limit per person is 5 hours of broadcasting and 30 hours of total watch time.",
           "series": "Group posts of the same type in a channel into a series, so viewers can watch them in your order.",
           "playlist": "Collect your favorite audio into playlists and play them in a row. The Free plan allows up to 3 playlists, and Basic and above have no limit.",
           "aiChat": "Add your own AI API key to use AI. In chat, the AI answer goes into the input box and you can edit it before posting. In the blog editor, you can proofread the text, tidy the format, design it, and rewrite selected text. In analytics, you can have the AI analyze the numbers for a period. Analytics is available on Premium and above. Payments to the AI provider are paid by the person who added the API key.",
@@ -2016,11 +2018,23 @@
             "h2": "Large files are sent in parts, so uploads rarely stop midway. Do not close or reload the tab until the upload finishes.",
             "h3": "After upload, the video is first published at up to 480p. Higher qualities are added as soon as they finish converting."
           },
+          "liveHowto": {
+            "h1": "To go live, open Video in Manage, choose the Live type, and set a start time and a thumbnail. No video file is needed.",
+            "h2": "Enter the stream URL and stream key shown after creation into streaming software such as OBS to start.",
+            "h3": "When the stream ends, the recording becomes the archive of the same video."
+          },
           "spec": {
             "s1": "← → or J and L skip 10 seconds, Space or K plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, I opens picture-in-picture, and T toggles theater mode.",
             "s2": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
             "s3": "Hover over the progress bar to see a small preview of that scene.",
             "s4": "You can choose the quality, and AirPlay is supported."
+          },
+          "liveSpec": {
+            "s1": "Live quality is up to 720 on the short side. A higher quality stops the stream.",
+            "s2": "Each broadcaster can stream up to 5 hours a month, with up to 30 hours of total watch time. The stream stops beyond that.",
+            "s3": "Viewers see the stream about 5 seconds behind. Comments appear right away during the stream.",
+            "s4": "If the connection drops, the stream continues when you reconnect within 60 seconds.",
+            "s5": "If your plan changes during a stream, such as by canceling, the stream stops."
           }
         },
         "audio": {

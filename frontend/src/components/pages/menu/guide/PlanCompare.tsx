@@ -6,7 +6,7 @@ import style from './Guide.module.scss'
 type FeatureKey = Exclude<Plan['features'][number]['key'], 'withAds'>
 
 const FEATURE_GROUPS: { key: 'post' | 'advertise' | 'sale' | 'analytics'; features: FeatureKey[] }[] = [
-  { key: 'post', features: ['basic', 'mediaPost', 'videoUpload', 'playlist', 'series', 'aiChat'] },
+  { key: 'post', features: ['basic', 'mediaPost', 'videoUpload', 'live', 'playlist', 'series', 'aiChat'] },
   { key: 'advertise', features: ['individualAds', 'hideGlobalAds'] },
   { key: 'sale', features: ['paidContent', 'paidChat', 'highPriced', 'longHires', 'membership'] },
   { key: 'analytics', features: ['analytics'] },
@@ -20,6 +20,9 @@ export default function PlanCompare(props: Props): React.JSX.Element {
   const { plans } = props
 
   const { t } = useTranslation()
+
+  const keys = new Set(plans.flatMap((plan) => plan.features.map((f) => f.key)))
+  const groups = FEATURE_GROUPS.map((group) => ({ ...group, features: group.features.filter((key) => keys.has(key)) }))
 
   const cellValue = (plan: Plan, key: FeatureKey): string => {
     const feature = plan.features.find((f) => f.key === key)
@@ -43,7 +46,7 @@ export default function PlanCompare(props: Props): React.JSX.Element {
             </tr>
           </thead>
           <tbody>
-            {FEATURE_GROUPS.map((group) => (
+            {groups.map((group) => (
               <Fragment key={group.key}>
                 <tr className={style.group}>
                   <th colSpan={plans.length + 1} scope="rowgroup">
@@ -66,7 +69,7 @@ export default function PlanCompare(props: Props): React.JSX.Element {
         </table>
       </div>
       <div className={style.notes}>
-        {FEATURE_GROUPS.map((group) => (
+        {groups.map((group) => (
           <details key={group.key} className={style.note}>
             <summary>{t('menu.guide.plan.groupDetail', { group: t(`menu.guide.plan.groups.${group.key}`) })}</summary>
             <dl>
