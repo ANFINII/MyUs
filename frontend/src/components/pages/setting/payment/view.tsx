@@ -16,6 +16,7 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import TextLink from 'components/widgets/TextLink'
 import CurrentBanner from './CurrentBanner'
+import PaymentFooter from './Footer'
 import PlanCard from './PlanCard'
 import style from './Payment.module.scss'
 
@@ -95,20 +96,7 @@ export default function Payment(props: Props): React.JSX.Element {
           </div>
         )}
 
-        <footer className={style.footer}>
-          <p className={style.notice}>{t('setting.payment.renewalNotice')}</p>
-          <nav className={style.links}>
-            <TextLink href="/menu/userpolicy" className={style.link}>
-              {t('menu.userpolicy.title')}
-            </TextLink>
-            <TextLink href="/menu/privacy" className={style.link}>
-              {t('menu.privacy.title')}
-            </TextLink>
-            <TextLink href="/menu/commerce" className={style.link}>
-              {t('menu.commerce.title')}
-            </TextLink>
-          </nav>
-        </footer>
+        <PaymentFooter />
       </div>
     </Main>
   )
