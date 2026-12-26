@@ -33,16 +33,18 @@ export const apiChannel = (ulid: string) => base + `/channel/${ulid}`
 export const apiChannelArchive = (ulid: string) => base + `/channel/${ulid}/archive`
 export const apiChannelSubscribe = base + '/channel/subscribe'
 
-// Quip
-export const apiQuips = base + '/quip'
-export const apiQuipTimeline = base + '/quip/timeline'
-export const apiQuipTrend = base + '/quip/trend'
-export const apiQuipHashtagTrend = base + '/quip/hashtag/trend'
+// Live
 export const apiLives = base + '/live'
 export const apiLiveConfig = base + '/live/config'
 export const apiLive = (ulid: string) => base + `/live/${ulid}`
 export const apiLiveMe = (ulid: string) => base + `/live/${ulid}/me`
 export const apiLiveKey = (ulid: string) => base + `/live/${ulid}/key`
+
+// Quip
+export const apiQuips = base + '/quip'
+export const apiQuipTimeline = base + '/quip/timeline'
+export const apiQuipTrend = base + '/quip/trend'
+export const apiQuipHashtagTrend = base + '/quip/hashtag/trend'
 export const apiQuip = (ulid: string) => base + `/quip/${ulid}`
 export const apiQuipNotes = (ulid: string) => base + `/quip/${ulid}/note`
 export const apiQuipNote = (ulid: string, noteUlid: string) => base + `/quip/${ulid}/note/${noteUlid}`

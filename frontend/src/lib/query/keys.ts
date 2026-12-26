@@ -14,10 +14,6 @@ export const queryKeys = {
   signupVerify: (token: string) => ['auth', 'signup', token] as const,
   passwordResetVerify: (token: string) => ['auth', 'reset', token] as const,
 
-  liveConfig: ['live', 'config'] as const,
-  live: (ulid: string) => ['live', ulid] as const,
-  liveMe: (ulid: string) => ['live', ulid, 'me'] as const,
-
   home: (params: SearchIn) => ['home', params] as const,
   mediaVideos: (params: VideoSearchIn) => ['media', 'video', params] as const,
   mediaVideo: (ulid: string) => ['media', 'video', ulid] as const,
@@ -41,6 +37,9 @@ export const queryKeys = {
   mediaChat: (ulid: string) => ['media', 'chat', ulid] as const,
   mediaLink: (mediaType: string, ulid: string) => ['media', 'link', mediaType, ulid] as const,
   messageLinks: (ulids: string[]) => ['message', 'link', ulids] as const,
+  liveConfig: ['live', 'config'] as const,
+  live: (ulid: string) => ['live', ulid] as const,
+  liveMe: (ulid: string) => ['live', ulid, 'me'] as const,
   quips: (tab: QuipTab, hashtag: string) => ['quip', tab, hashtag] as const,
   quipHashtagTrend: ['quip', 'hashtag', 'trend'] as const,
   quip: (ulid: string) => ['quip', 'item', ulid] as const,

@@ -64,9 +64,6 @@ export const comicsQuery = (params: SearchIn) => queryOptions({ queryKey: queryK
 export const picturesQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.mediaPictures(params), queryFn: () => toQuery(getPictures(params)), refetchOnMount: false })
 export const chatsQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.mediaChats(params), queryFn: () => toQuery(getChats(params)), refetchOnMount: false })
 
-export const liveConfigQuery = () => queryOptions({ queryKey: queryKeys.liveConfig, queryFn: () => toQuery(getLiveConfig()), refetchOnMount: false })
-export const liveQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.live(ulid), queryFn: () => toQuery(getLive(ulid)), refetchInterval: LIVE_REFETCH_MS })
-export const liveMeQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.liveMe(ulid), queryFn: () => toQuery(getLiveMe(ulid)), refetchInterval: LIVE_REFETCH_MS })
 export const videoQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaVideo(ulid), queryFn: () => toQuery(getVideo(ulid)), refetchOnMount: false })
 export const audioQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaAudio(ulid), queryFn: () => toQuery(getAudio(ulid)), refetchOnMount: false })
 export const blogQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaBlog(ulid), queryFn: () => toQuery(getBlog(ulid)), refetchOnMount: false })
@@ -79,6 +76,10 @@ export const mediaLinkQuery = (mediaType: MediaType, ulid: string) =>
 
 export const messageLinksQuery = (ulids: string[]) =>
   queryOptions({ queryKey: queryKeys.messageLinks(ulids), queryFn: () => toQuery(getMessageLinks(ulids)), enabled: ulids.length > 0, refetchOnMount: false })
+
+export const liveConfigQuery = () => queryOptions({ queryKey: queryKeys.liveConfig, queryFn: () => toQuery(getLiveConfig()), refetchOnMount: false })
+export const liveQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.live(ulid), queryFn: () => toQuery(getLive(ulid)), refetchInterval: LIVE_REFETCH_MS })
+export const liveMeQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.liveMe(ulid), queryFn: () => toQuery(getLiveMe(ulid)), refetchInterval: LIVE_REFETCH_MS })
 
 export const quipsQuery = (tab: QuipTab, hashtag: string) =>
   queryOptions({
