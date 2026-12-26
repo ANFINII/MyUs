@@ -3,11 +3,12 @@ from datetime import datetime
 from myus.domain.comment.data import CommentData
 from myus.domain.comment.interface import CommentInterface, FilterOption, PageOption, SortOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
+from myus.domain.media.video.data import VideoData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.analytics import AnalyticsMetric
-from myus.utils.enum.media import MediaType
+from myus.utils.enum.media import LiveStatus, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.transaction import atomic_result
@@ -15,6 +16,7 @@ from .convert import get_comment_data, save_comment_data, delete_comment_data
 from .dto import CommentCreateDTO, CommentDTO
 from ...common import get_media_repository
 from ....analytics.convert import media_analytics_data, save_analytics_daily_data
+from ....broadcast.convert import broadcast_create_comment
 from ....notification.convert import create_notification_data
 from ....payment.membership.convert import check_member_data
 from ....user.convert import get_author_data
@@ -113,6 +115,10 @@ def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, 
         author=author,
         replys=[],
     )
+
+    media = medias[0]
+    if parent is None and isinstance(media, VideoData) and media.live is not None and media.live.status != LiveStatus.ENDED:
+        broadcast_create_comment(media.ulid, data)
 
     return Result.ok(data)
 
