@@ -3,6 +3,7 @@ from asgiref.sync import async_to_sync
 from channels.generic.websocket import WebsocketConsumer
 from django.urls import path
 from myus.usecase.auth.core import verify_token
+from myus.usecase.live.core import is_joinable_live
 from myus.usecase.media.main.chat.core import is_joinable_chat
 from myus.utils.common.logger import log
 
@@ -60,7 +61,28 @@ class ChatConsumer(BroadcastConsumer):
         self.join_group(f"chat_detail_{ulid}")
 
 
+class LiveConsumer(BroadcastConsumer):
+    def connect(self) -> None:
+        ulid = self.scope["url_route"]["kwargs"]["ulid"]
+        token = self.scope["cookies"].get("access_token", "")
+        user_id_ret = verify_token(token, "access")
+        user_id = None if user_id_ret.is_err else user_id_ret.ok_value
+        joinable_ret = is_joinable_live(user_id, ulid)
+        if joinable_ret.is_err:
+            self.close()
+            return
+
+        is_joinable = joinable_ret.ok_value
+        if not is_joinable:
+            log.warning("not joinable", ulid=ulid, user_id=user_id)
+            self.close()
+            return
+
+        self.join_group(f"live_{ulid}")
+
+
 websocket_urlpatterns = [
     path("ws/notification", NotificationConsumer.as_asgi()),
     path("ws/chat/detail/<ulid>", ChatConsumer.as_asgi()),
+    path("ws/live/<ulid>", LiveConsumer.as_asgi()),
 ]

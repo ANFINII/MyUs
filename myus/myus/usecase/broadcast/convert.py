@@ -2,6 +2,7 @@ from dataclasses import asdict, dataclass
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
 from myus.utils.common.logger import log
+from ..media.interaction.comment.dto import CommentDTO
 from ..media.interaction.message.dto import MessageDTO, MessagePollDTO
 
 
@@ -51,6 +52,15 @@ class MessagePayload:
 @dataclass(frozen=True, slots=True)
 class NotificationPayload:
     ulid: str
+
+
+@dataclass(frozen=True, slots=True)
+class CommentPayload:
+    ulid: str
+    text: str
+    created_at: str
+    updated_at: str
+    author: AuthorPayload
 
 
 def send_to_group(group_name: str, command: str, message: dict[str, object]) -> None:
@@ -104,3 +114,19 @@ def build_poll_payload(data: MessagePollDTO) -> PollPayload:
         ends_at=data.ends_at.isoformat() if data.ends_at else None,
         options=[PollOptionPayload(ulid=o.ulid, text=o.text, vote_count=o.vote_count, is_voted=False) for o in data.options],
     )
+
+
+def broadcast_create_comment(video_ulid: str, data: CommentDTO) -> None:
+    payload = CommentPayload(
+        ulid=data.ulid,
+        text=data.text,
+        created_at=data.created_at.isoformat(),
+        updated_at=data.updated_at.isoformat(),
+        author=AuthorPayload(
+            avatar=data.author.avatar,
+            ulid=data.author.ulid,
+            nickname=data.author.nickname,
+            follower_count=data.author.follower_count,
+        ),
+    )
+    send_to_group(f"live_{video_ulid}", "create_comment", asdict(payload))
