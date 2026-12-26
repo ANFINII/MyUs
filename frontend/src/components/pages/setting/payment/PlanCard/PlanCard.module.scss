@@ -31,21 +31,9 @@
   }
 
   .name {
-    display: flex;
-    align-items: center;
-    gap: 8px;
     font-size: 18px;
     font-weight: 600;
     color: rgb(0, 80, 180);
-  }
-
-  .current_label {
-    padding: 2px 8px;
-    font-size: 11px;
-    font-weight: 500;
-    color: rgb(120, 120, 120);
-    border-radius: calc(infinity * 1px);
-    background: rgb(240, 240, 240);
   }
 
   .price {

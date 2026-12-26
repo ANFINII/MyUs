@@ -1060,7 +1060,6 @@
     "payment": {
       "title": "料金プラン",
       "currentPlan": "現在のプラン",
-      "current": "現在",
       "perMonth": "/ 月",
       "planName": "{{name}} プラン",
       "change": "プランを変更",

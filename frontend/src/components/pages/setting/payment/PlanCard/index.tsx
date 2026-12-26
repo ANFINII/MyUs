@@ -25,10 +25,7 @@ export default function PlanCard(props: Props): React.JSX.Element {
   return (
     <div className={cx(style.plan, active && style.active, handleClick && style.clickable, current && style.current)} onClick={handleClick}>
       <div className={style.header}>
-        <div className={style.name}>
-          {name}
-          {current && <span className={style.current_label}>{t('setting.payment.current')}</span>}
-        </div>
+        <div className={style.name}>{name}</div>
         {price && (
           <div className={style.price}>
             <span>{formatPrice(price.amount, price.currency, i18n.language)}</span>
