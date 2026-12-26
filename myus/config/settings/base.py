@@ -210,9 +210,12 @@ MAILERS: dict[str, dict[str, object]] = {
 }
 
 # Live
+LIVE_ENABLED = env.live_enabled
 LIVE_REGION = env.aws_s3_region_name
+LIVE_CHANNEL_PREFIX = env.live_channel_prefix
 IVS_RECORDING_CONFIGURATION_ARN = env.ivs_recording_configuration_arn
 IVS_RECORDING_BUCKET_NAME = env.ivs_recording_bucket_name
+IVS_PLAYBACK_PRIVATE_KEY = env.ivs_playback_private_key.replace("\\n", "\n")
 
 # Encoder
 ECS_REGION = env.aws_s3_region_name
