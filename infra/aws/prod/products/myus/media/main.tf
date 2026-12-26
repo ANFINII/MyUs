@@ -49,3 +49,13 @@ module "media" {
   cors_allowed_origins                = local.cors_allowed_origins
   viewer_response_function_arn        = aws_cloudfront_function.cache.arn
 }
+
+resource "aws_s3_object" "default_image" {
+  for_each = toset(["MyUs_banner.png", "user_icon.png"])
+
+  bucket       = module.media.s3.bucket
+  key          = "static/img/${each.key}"
+  source       = "${path.module}/../../../../../../myus/static/img/${each.key}"
+  source_hash  = filemd5("${path.module}/../../../../../../myus/static/img/${each.key}")
+  content_type = "image/png"
+}
