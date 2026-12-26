@@ -914,7 +914,7 @@
       "addressNotFound": "住所の取得に失敗しました",
       "address": "住所",
       "city": "市区町村",
-      "street": "町名番地"
+      "street": "町名"
     },
     "password": {
       "title": "パスワード変更",
