@@ -619,3 +619,18 @@
 - [Amazon IVS の料金](https://aws.amazon.com/ivs/pricing/)
 - [Cloudflare Stream の料金](https://developers.cloudflare.com/stream/pricing/)
 - [CloudFront の料金](https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/)
+
+## ライブの録画を残すか
+
+2026-12-26 に Web 検索で調べた。公式の記述を確かめられたのは YouTube だけで、ほかは解説サイトの情報。
+
+| サービス | 録画の残り方 |
+| --- | --- |
+| YouTube | 12時間未満の配信は自動で残る |
+| Twitch | 事前に設定をオンにしたときだけ残り、7日・14日・60日で消える |
+| Instagram | 事前に設定をオンにしたときだけ残り、30日で消える |
+| TikTok | 約30日 |
+| ツイキャス・ニコニコ生放送 | 配信者の設定や番組の種類で違う |
+| Pococha・SHOWROOM・17LIVE | 確認できず |
+
+出典：[YouTube](https://support.google.com/youtube/answer/6247592)・[Twitch](https://streamlabs.com/content-hub/post/how-to-watch-old-twitch-streams)・[Instagram](https://support.restream.io/en/articles/9056317-archive-your-instagram-streams)・[TikTok](https://dev.to/bulkdl/how-to-download-tiktok-live-replays-before-they-disappear-2026-step-by-step-3n1k)

@@ -5,7 +5,7 @@ BE の router と FE の `api/internal` の関数の対応。
 - API を押すと `docs/openapi.json` のスキーマが開く。router・schema を変えたら `python manage.py export_openapi` で書き出し直す
 - 並びは [order.md](order.md)、メソッドの名前は [backend.md](backend.md)、FE の型は [frontend.md](frontend.md)
 - FE が「なし」のメソッドは要らない。理由を書いたものは除く
-- WebSocket `ws/notification`・`ws/chat/detail/<ulid>` は載せない
+- WebSocket `ws/notification`・`ws/chat/detail/<ulid>`・`ws/live/<ulid>` は載せない
 
 ## AuthAPI
 
@@ -223,6 +223,18 @@ BE の router と FE の `api/internal` の関数の対応。
 | `get` | GET | `/api/media/chat/{ulid}` | `getChat`（media/detail.ts） |
 | `update` | PUT | `/api/media/chat/{ulid}` | `putChat`（media/update.ts） |
 | `delete` | DELETE | `/api/media/chat` | `deleteChats`（media/delete.ts） |
+
+## LiveAPI
+
+`adapter/inbound/live/router.py`
+
+| メソッド | HTTP | URL | FE の関数 |
+|---|---|---|---|
+| `create` | POST | `/api/live` | `postLive`（live.ts） |
+| `get_me` | GET | `/api/live/{ulid}/me` | `getLiveMe`（live.ts） |
+| `get` | GET | `/api/live/{ulid}` | `getLive`（live.ts） |
+| `create_key` | POST | `/api/live/{ulid}/key` | `postLiveKey`（live.ts） |
+| `get_config` | GET | `/api/live/config` | `getLiveConfig`（live.ts） |
 
 ## CategoryAPI
 
