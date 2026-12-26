@@ -17,10 +17,11 @@ interface Props<T> {
     total: number
     onChange: (page: number) => void
   }
+  isPlain?: boolean
 }
 
 export default function DataListTable<T>(props: Props<T>): React.JSX.Element {
-  const { table, selection, pagination } = props
+  const { table, selection, pagination, isPlain } = props
 
   return (
     <DataTable
@@ -32,6 +33,7 @@ export default function DataListTable<T>(props: Props<T>): React.JSX.Element {
       canSelect={selection?.canSelect}
       onSelection={selection?.onChange}
       footer={pagination && <Pagination currentPage={pagination.current} totalPages={pagination.total} margin="mv_16" onChange={pagination.onChange} />}
+      isPlain={isPlain}
     />
   )
 }

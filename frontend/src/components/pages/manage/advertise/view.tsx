@@ -157,7 +157,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
 
   const button = (
     <ManageHeader>
-      <Button name={t('manage.button.new')} color="green" size="s" onClick={handleCreate} />
+      <Button name={t('manage.button.new')} color="green" onClick={handleCreate} />
     </ManageHeader>
   )
 

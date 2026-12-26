@@ -1,0 +1,75 @@
+.filter {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 12px;
+    font-size: 12px;
+    white-space: nowrap;
+    border-radius: calc(infinity * 1px);
+    background: rgb(240, 240, 240);
+
+    small {
+      color: rgb(120, 120, 120);
+    }
+  }
+
+  .panel {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 280px;
+    text-align: left;
+    border: 1px solid rgb(230, 230, 230);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(20, 30, 60, 0.1);
+    background: rgb(255, 255, 255);
+    z-index: 30;
+  }
+
+  .title {
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    border-bottom: 1px solid rgb(240, 240, 240);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .footer {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 16px;
+    border-top: 1px solid rgb(240, 240, 240);
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .filter {
+    .panel {
+      position: fixed;
+      top: auto;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      max-height: 80dvh;
+      border-radius: 16px 16px 0 0;
+      overflow-y: auto;
+      z-index: 80;
+    }
+  }
+}

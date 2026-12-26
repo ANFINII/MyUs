@@ -62,6 +62,14 @@
   p textarea {
     height: 38px;
   }
+
+  &.gray {
+    background: rgb(245, 245, 250);
+
+    .header {
+      align-items: center;
+    }
+  }
 }
 
 @media screen and (max-width: 760px) {

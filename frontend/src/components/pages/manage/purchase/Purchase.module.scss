@@ -1,10 +1,7 @@
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
+.tabs.tabs {
+  justify-content: flex-start;
+  padding: 0 8px;
+  border-bottom: 1px solid rgb(240, 240, 240);
 }
 
 .download {

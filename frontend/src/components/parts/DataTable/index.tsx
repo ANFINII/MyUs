@@ -25,10 +25,11 @@ interface Props<T> {
   canSelect?: (row: T) => boolean
   onSelection?: (selectedKeys: Set<string>) => void
   footer?: React.ReactNode
+  isPlain?: boolean
 }
 
 export default function DataTable<T>(props: Props<T>): React.JSX.Element {
-  const { datas, columns, rowKey, selectable, selectedKeys, canSelect, onSelection, footer } = props
+  const { datas, columns, rowKey, selectable, selectedKeys, canSelect, onSelection, footer, isPlain } = props
 
   const { t } = useTranslation()
   const [sortKey, setSortKey] = useState<string | null>(null)
@@ -89,7 +90,7 @@ export default function DataTable<T>(props: Props<T>): React.JSX.Element {
   }
 
   return (
-    <div className={style.data_table}>
+    <div className={cx(style.data_table, isPlain && style.plain)}>
       <table className={style.table}>
         <thead className={style.thead}>
           <tr>

@@ -1,20 +1,14 @@
-import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Option } from 'types/internal/common'
 import { useRouter } from 'components/hooks/useRouter'
 import Button from 'components/parts/Button'
-import Select from 'components/parts/Input/Select'
 import style from './Header.module.scss'
 
 interface Props {
-  ulid?: string
-  options?: Option[]
-  onChange?: (e: ChangeEvent<HTMLSelectElement>) => void
   children?: React.ReactNode
 }
 
 export default function ManageHeader(props: Props): React.JSX.Element {
-  const { ulid = '', options, onChange, children } = props
+  const { children } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -22,8 +16,7 @@ export default function ManageHeader(props: Props): React.JSX.Element {
   return (
     <div className={style.header}>
       {children}
-      <Button name={t('manage.title')} color="blue" size="s" onClick={() => router.push('/manage')} />
-      {options && onChange && <Select value={ulid} className={style.select_box} size="s" options={options} onChange={onChange} />}
+      <Button name={t('manage.title')} onClick={() => router.push('/manage')} />
     </div>
   )
 }
