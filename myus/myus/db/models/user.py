@@ -32,10 +32,9 @@ class UserManager(BaseUserManager["User"]):
 
 class User(AbstractBaseUser):
     """User"""
-    img       = "../static/img/user_icon.png"
     id        = models.BigAutoField(primary_key=True)
     ulid      = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
-    avatar    = models.ImageField(upload_to=avatar_upload, max_length=255, default=img, blank=True)
+    avatar    = models.ImageField(upload_to=avatar_upload, max_length=255, blank=True)
     password  = models.CharField(max_length=255)
     email     = models.EmailField(max_length=255, unique=True)
     username  = models.CharField(max_length=20, unique=True)
