@@ -126,6 +126,14 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - 署名は `{期限}/{ディレクトリ}/{ファイル名の _ と . より前}` の HMAC-SHA256 を、パディングの無い base64url にしたもの。同じ作品の分割ファイルと場面の画像は、同じトークンで読める
 - 鍵は SSM の `/myus/prod/MEDIA_TOKEN_SECRET` と、CloudFront の KeyValueStore `myus-media-prod` の `media_token_secret` に同じ値を入れる
 
+```sh
+SECRET=$(openssl rand -hex 32)
+aws ssm put-parameter --profile myus-prod --type SecureString --overwrite --name /myus/prod/MEDIA_TOKEN_SECRET --value "$SECRET"
+ARN=$(aws cloudfront list-key-value-stores --profile myus-prod --query "KeyValueStoreList.Items[?Name=='myus-media-prod'].ARN" --output text)
+ETAG=$(aws cloudfront-keyvaluestore describe-key-value-store --profile myus-prod --kvs-arn "$ARN" --query ETag --output text)
+aws cloudfront-keyvaluestore put-key --profile myus-prod --kvs-arn "$ARN" --if-match "$ETAG" --key media_token_secret --value "$SECRET"
+```
+
 #### ライブ配信
 
 - Amazon IVS の Basic。チャンネルはライブを作るたびに `backend` が作り、録画を保存したら消す。配信していない間の料金はかからない
