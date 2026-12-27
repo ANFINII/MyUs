@@ -294,7 +294,10 @@ flowchart LR
 
 ### あとで足すこと
 
-- 有料のメディアを CloudFront の署名付き Cookie で守る仕組みは、有料のメディアを出すときに `prod/products/myus/media` に足す
+- メンバー限定の動画・オーディオを URL のトークンで守る。CloudFront の受け口は作ったので、次の順に進める。仕組みは [infrastructure.md](infrastructure.md) の「動画とオーディオのトークン」
+  1. `common/parameters`・`media` の順に `apply` し、鍵を SSM と KeyValueStore に入れてから、`compute` を `apply` してバックエンドをデプロイし直す。`media` は、先に関数と KeyValueStore だけを `-target` で作り、`aws cloudfront test-function` で確かめてから全体を `apply` する
+  2. API が `videos/video/`・`audios/` の URL にトークンを付ける。期限は24〜48時間にし、日の区切りに丸めて URL が変わりにくいようにする
+  3. 2 のデプロイから48時間より後に、トークンを必須にする。守るパスではなく、`images/`・`videos/advertise/`・`static/` をトークン無しで通すパスとして書く
 - HSTS の `SECURE_HSTS_SECONDS` は、問題なく動いたら1日 → 1週間 → 1年と延ばす
 
 ### 本番を始めるときの設定
