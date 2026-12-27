@@ -19,6 +19,8 @@ UPLOAD_MAX_PART_URLS = 50
 UPLOAD_URL_EXPIRE = 60 * 60
 HIRES_STREAM_EXPIRE = 60 * 60
 UPLOAD_TOKEN_EXPIRE = 24 * 60 * 60
+MEDIA_TOKEN_STEP_SECONDS = 24 * 60 * 60
+MEDIA_TOKEN_PATHS = ("videos/video/", "audios/")
 
 
 @dataclass(frozen=True, slots=True)
