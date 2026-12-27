@@ -36,8 +36,8 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<ChannelIn>({ name: channel.name, description: channel.description })
   const [isModal, setIsModal] = useState<boolean>(false)
+  const [values, setValues] = useState<ChannelIn>({ name: channel.name, description: channel.description })
 
   const price = membership.price
   const handleBack = () => router.push('/manage/channel')

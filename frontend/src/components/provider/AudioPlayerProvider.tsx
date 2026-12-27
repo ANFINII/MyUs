@@ -57,9 +57,9 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
   const [isHires, setIsHires] = useState<boolean>(getIsHires)
   const [isHiresOnly, setIsHiresOnly] = useState<boolean>(false)
   const [repeat, setRepeat] = useState<RepeatMode>('off')
+  const [playlistUlid, setPlaylistUlid] = useState<string>('')
   const [original, setOriginal] = useState<AudioTrack[]>([])
   const [queue, setQueue] = useState<AudioTrack[]>([])
-  const [playlistUlid, setPlaylistUlid] = useState<string>('')
 
   const close = () => {
     setQueue([])

@@ -19,8 +19,8 @@ interface Props {
 export default function AnalyticsAi(props: Props): React.JSX.Element {
   const { target } = props
 
-  const { t } = useTranslation()
   const router = useRouter()
+  const { t } = useTranslation()
   const { user } = useUser()
   const { isAsking, aiProvider, aiProviders, aiAnalytics, isAiSaved, handleAiProvider, handleAiAnalytics, handleAiHistorySave, handleAiHistoryDelete } = useAi()
   const { data: histories = [] } = useQuery(manageAnalyticsAiHistoryQuery(aiHistoryParams(target)))
