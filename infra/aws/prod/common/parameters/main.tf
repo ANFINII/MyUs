@@ -22,5 +22,6 @@ module "ssm_secrets_parameters" {
     "EMAIL_FROM",
     "SENTRY_DSN",
     "IVS_PLAYBACK_PRIVATE_KEY",
+    "MEDIA_TOKEN_SECRET",
   ]
 }

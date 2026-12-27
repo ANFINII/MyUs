@@ -37,6 +37,18 @@ resource "aws_cloudfront_function" "cache" {
   code    = file("${path.module}/cache.js")
 }
 
+resource "aws_cloudfront_key_value_store" "media" {
+  name = "myus-media-${local.p.env}"
+}
+
+resource "aws_cloudfront_function" "token" {
+  name                         = "myus-media-token-${local.p.env}"
+  runtime                      = "cloudfront-js-2.0"
+  publish                      = true
+  code                         = file("${path.module}/token.js")
+  key_value_store_associations = [aws_cloudfront_key_value_store.media.arn]
+}
+
 module "media" {
   source = "../../../../modules/cloudfront-oac"
 
@@ -47,6 +59,7 @@ module "media" {
   cache_policy_id                     = data.aws_cloudfront_cache_policy.caching_optimized.id
   response_headers_policy_id          = aws_cloudfront_response_headers_policy.media.id
   cors_allowed_origins                = local.cors_allowed_origins
+  viewer_request_function_arn         = aws_cloudfront_function.token.arn
   viewer_response_function_arn        = aws_cloudfront_function.cache.arn
 }
 
