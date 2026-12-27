@@ -46,8 +46,8 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
-  const { handleToast } = useToast()
   const { formatDatetime, formatNumericDate } = useDatetime()
+  const { handleToast } = useToast()
   const [search, setSearch] = useState<string>('')
   const [tab, setTab] = useState<TabKey>('purchase')
   const [channel, setChannel] = useState<string>('')

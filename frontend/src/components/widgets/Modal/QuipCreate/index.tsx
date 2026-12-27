@@ -36,24 +36,24 @@ interface Props {
 export default function QuipCreateModal(props: Props): React.JSX.Element {
   const { open, channels = [], text: initText = '', onClose, onCreate } = props
 
+  const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
   const { handleToast } = useToast()
-  const router = useRouter()
   const { loading, handleLoading } = useLoading()
   const { loading: isMediaLoading, handleLoading: handleMediaLoading } = useLoading()
+  const mediaRequestRef = useRef<number>(0)
   const [channelUlid, setChannelUlid] = useState<string>('')
   const [text, setText] = useState<string>(initText)
-  const [images, setImages] = useState<ImageItem[]>([])
   const [editorKey, setEditorKey] = useState<number>(0)
   const [isMediaModal, setIsMediaModal] = useState<boolean>(false)
   const [mediaType, setMediaType] = useState<MediaType>(MediaType.Video)
-  const [mediaItems, setMediaItems] = useState<MediaMeOut[]>([])
-  const mediaRequestRef = useRef<number>(0)
   const [mediaSearch, setMediaSearch] = useState<string>('')
   const [mediaQuery, setMediaQuery] = useState<string>('')
   const [mediaOffset, setMediaOffset] = useState<number>(0)
   const [isMediaMore, setIsMediaMore] = useState<boolean>(false)
+  const [images, setImages] = useState<ImageItem[]>([])
+  const [mediaItems, setMediaItems] = useState<MediaMeOut[]>([])
 
   const channelOptions = [{ label: t('quip.channel.personal', { nickname: user.nickname }), value: '' }, ...channels.map((c) => ({ label: c.name, value: c.ulid }))]
   const isEmpty = !text.trim() && images.length === 0

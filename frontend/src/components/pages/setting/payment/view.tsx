@@ -33,9 +33,9 @@ export default function Payment(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
   const { loading: isMethodLoading, handlePayment: handleMethodPayment } = usePayment()
+  const plans = usePlans()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
-  const plans = usePlans()
 
   const currentPlan = mypage.plan
   const purchasable = plans.filter((plan) => plan.name !== 'Free')
