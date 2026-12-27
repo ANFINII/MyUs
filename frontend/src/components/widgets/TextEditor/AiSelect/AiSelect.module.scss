@@ -60,7 +60,7 @@
     font-size: 12px;
     color: rgb(115, 40, 205);
     border: 1px solid rgb(210, 195, 250);
-    border-radius: 14px;
+    border-radius: calc(infinity * 1px);
     background: rgb(245, 240, 255);
     cursor: pointer;
   }
