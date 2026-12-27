@@ -217,6 +217,8 @@ IVS_RECORDING_CONFIGURATION_ARN = env.ivs_recording_configuration_arn
 IVS_RECORDING_BUCKET_NAME = env.ivs_recording_bucket_name
 IVS_PLAYBACK_PRIVATE_KEY = env.ivs_playback_private_key.replace("\\n", "\n")
 
+MEDIA_TOKEN_SECRET = "" if env.media_token_secret == "FIXME" else env.media_token_secret
+
 # Encoder
 ECS_REGION = env.aws_s3_region_name
 ECS_CLUSTER = env.ecs_cluster

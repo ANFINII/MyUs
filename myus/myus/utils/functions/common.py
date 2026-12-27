@@ -1,9 +1,15 @@
+import base64
+import hashlib
+import hmac
 import html
+import posixpath
 import re
+import time
 from django_ulid.models import ulid
 from django.conf import settings
 from django.http import HttpRequest
 from .map import locale_path
+from ..constants.upload import MEDIA_TOKEN_PATHS, MEDIA_TOKEN_STEP_SECONDS
 from ..enum.i18n import Locale
 
 
@@ -11,8 +17,22 @@ def new_ulid() -> str:
     return str(ulid.new())
 
 
+def create_media_token(path: str) -> str:
+    expires = (int(time.time()) // MEDIA_TOKEN_STEP_SECONDS + 2) * MEDIA_TOKEN_STEP_SECONDS
+    directory, name = posixpath.split(path)
+    scope = posixpath.join(directory, re.split(r"[_.]", name)[0])
+    digest = hmac.new(settings.MEDIA_TOKEN_SECRET.encode(), f"{expires}/{scope}".encode(), hashlib.sha256).digest()
+    return f"{expires}.{base64.urlsafe_b64encode(digest).decode().rstrip('=')}"
+
+
 def create_url(path: str) -> str:
-    return f"{settings.MEDIA_BASE_URL}{path}" if path else ""
+    if path == "":
+        return ""
+
+    if settings.MEDIA_TOKEN_SECRET == "" or not path.startswith(MEDIA_TOKEN_PATHS):
+        return f"{settings.MEDIA_BASE_URL}{path}"
+
+    return f"{settings.MEDIA_BASE_URL}{create_media_token(path)}/{path}"
 
 
 def create_frontend_url(locale: Locale) -> str:

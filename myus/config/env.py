@@ -68,6 +68,9 @@ class Environment:
     ivs_recording_bucket_name: str = ""
     ivs_playback_private_key: str = ""
 
+    # Media
+    media_token_secret: str = ""
+
     # Sentry 本番だけ使う
     sentry_dsn: str = ""
 
