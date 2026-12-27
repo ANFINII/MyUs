@@ -21,6 +21,7 @@ import { useSearch } from 'components/hooks/useSearch'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
+import Avatar from 'components/parts/Avatar'
 import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
 import IconAdvertise from 'components/parts/Icon/Advertise'
@@ -169,7 +170,7 @@ export default function Userpage(props: Props): React.JSX.Element {
         </figure>
 
         <div className={style.profile}>
-          <ExImage src={avatar} title={nickname} className={style.avatar} />
+          <Avatar src={avatar} title={nickname} size="80" className={style.avatar} />
           <div>
             <p className={style.nickname} title={nickname}>
               {nickname}
@@ -198,7 +199,7 @@ export default function Userpage(props: Props): React.JSX.Element {
             <div className={style.channels}>
               {channels.map((c) => (
                 <a key={c.ulid} className={cx(c.ulid === channelUlid && style.active)} onClick={() => handleChannel(c.ulid)}>
-                  <ExImage src={c.avatar} title={c.name} className={style.channel_avatar} />
+                  <Avatar src={c.avatar} title={c.name} size="22" className={style.channel_avatar} />
                   {c.name}
                 </a>
               ))}
@@ -245,7 +246,7 @@ export default function Userpage(props: Props): React.JSX.Element {
               </div>
               {selectedChannel && (
                 <div className={style.channel_info}>
-                  <ExImage src={selectedChannel.avatar} title={selectedChannel.name} className={style.channel_info_avatar} />
+                  <Avatar src={selectedChannel.avatar} title={selectedChannel.name} size="50" className={style.channel_info_avatar} />
                   <div className={style.channel_detail}>
                     <span className={style.channel_name}>{selectedChannel.name}</span>
                     <span className={style.channel_count}>{t('media.userpage.subscriber', { count: selectedChannel.subscriberCount })}</span>

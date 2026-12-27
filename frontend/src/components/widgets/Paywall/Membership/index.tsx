@@ -4,6 +4,7 @@ import { formatPrice } from 'utils/functions/price'
 import { useMembership } from 'components/hooks/useMembership'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
+import Avatar from 'components/parts/Avatar'
 import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
@@ -37,7 +38,7 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
       <div className={style.banner}>{!isLoading && <ExImage src={data?.banner} title={channelName} />}</div>
       <div className={style.head}>
         <Link href={`/userpage/${ownerUlid}`} className={style.avatar_link}>
-          <ExImage src={channelAvatar} title={channelName} className={style.avatar} />
+          <Avatar src={channelAvatar} title={channelName} size="88" className={style.avatar} />
         </Link>
         <h3 className={style.title}>{t('membership.bannerTitle', { name: channelName })}</h3>
       </div>

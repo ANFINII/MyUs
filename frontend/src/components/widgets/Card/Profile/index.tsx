@@ -1,5 +1,5 @@
+import Avatar from 'components/parts/Avatar'
 import Card from 'components/parts/Card'
-import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
 import HStack from 'components/parts/Stack/Horizontal'
 import style from './Profile.module.scss'
@@ -19,7 +19,7 @@ export default function ProfileCard(props: Props): React.JSX.Element {
     <Card className={style.card}>
       <Link href={href} className={style.box}>
         <HStack gap="6">
-          <ExImage src={avatar} title={name} className={style.image} />
+          <Avatar src={avatar} title={name} size="50" color="grey" className={style.image} />
           <div className={style.info}>
             <span title={name} className={style.name}>
               {name}

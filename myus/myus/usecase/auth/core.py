@@ -8,6 +8,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result, ValidateError, ValidationError
 from myus.utils.constants.auth import LOGIN_FAILURE_LIMIT
+from myus.utils.constants.image import DEFAULT_BANNER
 from myus.utils.enum.i18n import Locale
 from myus.utils.enum.notification import SoundMode
 from myus.utils.enum.user import PlanName, BarColor, AudioBarColor, PlayerColor
@@ -255,7 +256,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             street="",
         ),
         mypage=UserMypageData(
-            banner="",
+            banner=DEFAULT_BANNER,
             email="",
             bio="",
             follower_count=0,

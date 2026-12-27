@@ -51,7 +51,7 @@ module "media" {
 }
 
 resource "aws_s3_object" "default_image" {
-  for_each = toset(["MyUs_banner.png", "user_icon.png"])
+  for_each = toset(["myus-banner.png", "user_icon.png"])
 
   bucket       = module.media.s3.bucket
   key          = "static/img/${each.key}"
