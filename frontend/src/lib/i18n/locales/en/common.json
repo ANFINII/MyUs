@@ -2187,12 +2187,11 @@
             "s3": "Use the switch to choose whether commercial use is allowed."
           },
           "tips": {
-            "t1": "Images are stored as is without resizing. Data such as the shooting location is removed, and only the orientation is kept.",
+            "t1": "Uploaded images are saved as they are, without conversion. Details such as the shooting location are removed, and only the orientation is kept. Thumbnails, including the row under the image on the detail page, are resized so they load quickly.",
             "t2": "On the detail page you can switch between images and see their width and height.",
             "t3": "People who get them can download all the images at once.",
             "t4": "In a series, you can move to the previous or next post from the first and last image.",
-            "t5": "Uploaded images are saved as they are, without conversion. Details such as the shooting location are removed, and only the orientation is kept. Thumbnails, including the row under the image on the detail page, are resized so they load quickly.",
-            "t6": "You can upload JPEG or PNG images. For images you sell, we recommend PNG, which keeps full quality."
+            "t5": "You can upload JPEG or PNG images. For images you sell, we recommend PNG, which keeps full quality."
           }
         },
         "chat": {
