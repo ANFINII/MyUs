@@ -2061,6 +2061,9 @@
             "s2": "Update your avatar, username, display name, name, and other details.",
             "s3": "For a Japanese address, enter the “Postal code” and select “Fill in address” to fill in the prefecture, city, and town.",
             "s4": "Select “Save”."
+          },
+          "tips": {
+            "t1": "The recommended avatar is a square of 360×360 or larger. JPEG, PNG, GIF, or WebP, up to 20MB."
           }
         },
         "mypage": {
@@ -2073,7 +2076,8 @@
             "s4": "Select “User page” to check how it looks."
           },
           "tips": {
-            "t1": "The email address you enter here is shown on your user page."
+            "t1": "The recommended banner is 1920×318, landscape. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t2": "The email address you enter here is shown on your user page."
           }
         },
         "password": {
@@ -2150,14 +2154,17 @@
             "s4": "When you create a video, choose Videos or Shorts. Shorts must be portrait and up to 3 minutes. You can’t change the type later."
           },
           "tips": {
-            "t1": "← → or J and L skip 10 seconds, Space or K plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, I opens picture-in-picture, and T toggles theater mode.",
-            "t2": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
-            "t3": "Hover over the progress bar to see a small preview of that scene.",
-            "t4": "You can choose the quality, and AirPlay is supported.",
-            "t5": "In a series, use the previous and next buttons to move between videos. The next one plays when a video ends.",
-            "t6": "Shorts appear one at a time in a vertical feed under the Shorts tab and play right there. The controls above are for regular videos.",
-            "t7": "After upload, your file is converted for smooth playback. A video appears in lists and on its detail page as soon as a version at up to 480p is ready, and higher qualities are added later. Audio appears once its conversion finishes. You can check the progress under Conversion status in the Manage list.",
-            "t8": "Your browser remembers where you stopped, and the next time you open the video, it continues from there automatically. Up to 50 videos are remembered."
+            "t1": "You can upload MP4, MOV, M4V, WebM, MKV, and AVI videos. The size limit depends on your plan.",
+            "t2": "The recommended resolution is 1920×1080 for regular videos and 1080×1920 for Shorts. Videos with a higher resolution are published at up to 1080p.",
+            "t3": "The recommended thumbnail is 1280×720 for regular videos and 720×1280 for Shorts. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t4": "← → or J and L skip 10 seconds, Space or K plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, I opens picture-in-picture, and T toggles theater mode.",
+            "t5": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
+            "t6": "Hover over the progress bar to see a small preview of that scene.",
+            "t7": "You can choose the quality, and AirPlay is supported.",
+            "t8": "In a series, use the previous and next buttons to move between videos. The next one plays when a video ends.",
+            "t9": "Shorts appear one at a time in a vertical feed under the Shorts tab and play right there. The controls above are for regular videos.",
+            "t10": "After upload, your file is converted for smooth playback. A video appears in lists and on its detail page as soon as a version at up to 480p is ready, and higher qualities are added later. Audio appears once its conversion finishes. You can check the progress under Conversion status in the Manage list.",
+            "t11": "Your browser remembers where you stopped, and the next time you open the video, it continues from there automatically. Up to 50 videos are remembered."
           },
           "liveSteps": {
             "s1": "To go live, open Video in Manage, choose the Live type, and set a start time and a thumbnail. No video file is needed.",
@@ -2181,13 +2188,15 @@
             "s3": "To offer hi-res audio, upload a 24bit FLAC on the create or edit page and set a price."
           },
           "tips": {
-            "t1": "MP3 files are used as is. WAV, FLAC, AAC, and others are converted to 320kbps MP3 for playback.",
-            "t2": "Audio below 192kbps is not accepted.",
-            "t3": "Click a cover in the list, or the play button on the detail page, to play in the mini player. When it ends, the next song plays.",
-            "t4": "Click a timed lyric line to play from there.",
-            "t5": "Hi-Res audio supports 48kHz to 192kHz.",
-            "t6": "Audio below 192kbps isn't accepted because conversion can't improve its sound. Upload the original source, such as WAV or FLAC, or a file with a higher bitrate.",
-            "t7": "We measure each song's loudness on upload and lower the volume of songs that are too loud during playback. The file itself is not changed."
+            "t1": "You can upload MP3, WAV, FLAC, OGG, M4A, AAC, WMA, and AIFF audio up to 500MB. Hi-res FLAC files can be up to 1GB.",
+            "t2": "The recommended jacket is a 1280×1280 square. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t3": "MP3 files are used as is. WAV, FLAC, AAC, and others are converted to 320kbps MP3 for playback.",
+            "t4": "Audio below 192kbps is not accepted.",
+            "t5": "Click a cover in the list, or the play button on the detail page, to play in the mini player. When it ends, the next song plays.",
+            "t6": "Click a timed lyric line to play from there.",
+            "t7": "Hi-Res audio supports 48kHz to 192kHz.",
+            "t8": "Audio below 192kbps isn't accepted because conversion can't improve its sound. Upload the original source, such as WAV or FLAC, or a file with a higher bitrate.",
+            "t9": "We measure each song's loudness on upload and lower the volume of songs that are too loud during playback. The file itself is not changed."
           }
         },
         "blog": {
@@ -2199,8 +2208,9 @@
             "s3": "If you have set up AI, the AI button in the editor offers writing, proofreading, formatting, and design. With writing, the result goes straight into the text, and you can keep it or undo it. You can also have AI rewrite the text you select."
           },
           "tips": {
-            "t1": "The paid part is shown only to the author and to people who have it.",
-            "t2": "Everyone else sees a box for getting it."
+            "t1": "The recommended thumbnail is 1280×720. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t2": "The paid part is shown only to the author and to people who have it.",
+            "t3": "Everyone else sees a box for getting it."
           }
         },
         "comic": {
@@ -2212,10 +2222,12 @@
             "s3": "To make it paid, choose how many pages to preview and set a price."
           },
           "tips": {
-            "t1": "Pages other than the cover are stored where they can't be opened directly.",
-            "t2": "Page URLs expire after an hour, so they can't be read if they leak.",
-            "t3": "Put episodes into a series so readers can follow them in order. At the first and last page, you can choose to read the previous or next comic.",
-            "t4": "You can upload pages as JPEG or PNG."
+            "t1": "The recommended cover is 1280×720, landscape. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t2": "Each page can be up to 20MB.",
+            "t3": "Pages other than the cover are stored where they can't be opened directly.",
+            "t4": "Page URLs expire after an hour, so they can't be read if they leak.",
+            "t5": "Put episodes into a series so readers can follow them in order. At the first and last page, you can choose to read the previous or next comic.",
+            "t6": "You can upload pages as JPEG or PNG."
           }
         },
         "picture": {
@@ -2227,11 +2239,12 @@
             "s3": "Use the switch to choose whether commercial use is allowed."
           },
           "tips": {
-            "t1": "Uploaded images are saved as they are, without conversion. Details such as the shooting location are removed, and only the orientation is kept. Thumbnails, including the row under the image on the detail page, are resized so they load quickly.",
-            "t2": "On the detail page you can switch between images and see their width and height.",
-            "t3": "People who get them can download all the images in one zip.",
-            "t4": "In a series, you can move to the previous or next post from the first and last image.",
-            "t5": "You can upload JPEG or PNG images. For images you sell, we recommend PNG, which keeps full quality."
+            "t1": "The recommended thumbnail is 1280×720. Each image can be up to 30MB.",
+            "t2": "Uploaded images are saved as they are, without conversion. Details such as the shooting location are removed, and only the orientation is kept. Thumbnails, including the row under the image on the detail page, are resized so they load quickly.",
+            "t3": "On the detail page you can switch between images and see their width and height.",
+            "t4": "People who get them can download all the images in one zip.",
+            "t5": "In a series, you can move to the previous or next post from the first and last image.",
+            "t6": "You can upload JPEG or PNG images. For images you sell, we recommend PNG, which keeps full quality."
           }
         },
         "chat": {
@@ -2244,13 +2257,14 @@
             "s4": "To make it paid, set a price on the create or edit page. If the chat has a deadline, also set when sales close, at least 30 days before it."
           },
           "tips": {
-            "t1": "Messages reach everyone in the room right away.",
-            "t2": "You can write messages with bold, lists, and more.",
-            "t3": "After the deadline, the room can still be read but not posted to.",
-            "t4": "Only buyers and the creator can join a paid chat. Buyers can join until the chat's end date. For chats without an end date, buyers can join for 30 days after purchase.",
-            "t5": "Paste a link to a message and the original message appears as a card. People who are not in the chat cannot see its contents.",
-            "t6": "With voice input, what you say turns into text in the input box.",
-            "t7": "Ask AI and the reply goes into the input box. If you paste a chat message URL into your question, the text of that message is read too. You can edit it before posting, and the posted message gets an \"AI reply\" mark. You need to set up AI first."
+            "t1": "The recommended thumbnail is 1280×720. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t2": "Messages reach everyone in the room right away.",
+            "t3": "You can write messages with bold, lists, and more.",
+            "t4": "After the deadline, the room can still be read but not posted to.",
+            "t5": "Only buyers and the creator can join a paid chat. Buyers can join until the chat's end date. For chats without an end date, buyers can join for 30 days after purchase.",
+            "t6": "Paste a link to a message and the original message appears as a card. People who are not in the chat cannot see its contents.",
+            "t7": "With voice input, what you say turns into text in the input box.",
+            "t8": "Ask AI and the reply goes into the input box. If you paste a chat message URL into your question, the text of that message is read too. You can edit it before posting, and the posted message gets an \"AI reply\" mark. You need to set up AI first."
           }
         },
         "channel": {
@@ -2262,8 +2276,9 @@
             "s3": "Select “Create”."
           },
           "tips": {
-            "t1": "Your first channel is created when you sign up.",
-            "t2": "To edit a channel later, select its name in the list."
+            "t1": "The recommended avatar is a square of 360×360 or larger. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t2": "Your first channel is created when you sign up.",
+            "t3": "To edit a channel later, select its name in the list."
           }
         },
         "series": {
@@ -2793,16 +2808,20 @@
             "s6": "Pay on the payment page. The ad starts running that day."
           },
           "tips": {
-            "t1": "From ¥100 per week, based on the number of active users, the number of weeks, the regions, and whether it is an image or a video.",
-            "t2": "If you come back without paying, the ad is listed as “Unpaid”. Select its title to open the edit page, then select “Buy” to continue, or “Cancel application” to stop.",
-            "t3": "Once the ad is running, open its details from the ad list to see plays and clicks.",
-            "t4": "The fee for a site-wide ad is paid to MyUs and is separate from the 85% that creators receive. Part of it is shared with channels that have turned on ad earnings.",
-            "t5": "The price in the image is an example. Check the actual price on the order screen."
+            "t1": "The recommended image is 16:9, 960×540 or larger. JPEG, PNG, GIF, or WebP, up to 20MB. Videos can be up to 5 minutes.",
+            "t2": "From ¥100 per week, based on the number of active users, the number of weeks, the regions, and whether it is an image or a video.",
+            "t3": "If you come back without paying, the ad is listed as “Unpaid”. Select its title to open the edit page, then select “Buy” to continue, or “Cancel application” to stop.",
+            "t4": "Once the ad is running, open its details from the ad list to see plays and clicks.",
+            "t5": "The fee for a site-wide ad is paid to MyUs and is separate from the 85% that creators receive. Part of it is shared with channels that have turned on ad earnings.",
+            "t6": "The price in the image is an example. Check the actual price on the order screen."
           }
         },
         "advertiseOne": {
           "title": "Channel ads and site-wide ads",
-          "lead": "Show your other works or announcements as ads beside your own detail pages. You can make up to 5, and the number shown depends on your plan. One is shown first and the rest open with \"Show more\". When you turn site-wide ads off in Custom settings, the ad before a video is skipped and the others are shown small. On the chat detail page, site-wide ads start open when on and closed when off."
+          "lead": "Show your other works or announcements as ads beside your own detail pages. You can make up to 5, and the number shown depends on your plan. One is shown first and the rest open with \"Show more\". When you turn site-wide ads off in Custom settings, the ad before a video is skipped and the others are shown small. On the chat detail page, site-wide ads start open when on and closed when off.",
+          "tips": {
+            "t1": "The recommended ad image is 16:9, 960×540 or larger. JPEG, PNG, GIF, or WebP, up to 20MB. Videos can be up to 30 seconds."
+          }
         },
         "seller": {
           "title": "Register a payout account",
