@@ -1,6 +1,8 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { ApiOut } from 'lib/error'
+import { categoriesQuery } from 'lib/query/options'
 import { FilterItem } from 'types/internal/common'
 import { ChannelOut } from 'api/schema/channel'
 import { BulkDeleteIn, SuccessOut } from 'api/schema/common'
@@ -59,20 +61,36 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
   const { items, total } = data
 
   const router = useRouter()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { formatDatetime } = useDatetime()
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKey, (ulids) => onDelete({ ulids }))
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
+  const { data: categories } = useSuspenseQuery(categoriesQuery())
   const [search, setSearch] = useState<string>(String(router.query.search ?? ''))
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const channelUlid = String(router.query.channel ?? '') || channels[0]!.ulid
-  const filterItems = [...filters, { key: 'channel', label: t('manage.table.channel'), value: channelUlid, options: channelOptions }]
+  const all = { label: t('filter.all'), value: '' }
+  const publishOptions = [all, { label: t('filter.public'), value: 'true' }, { label: t('filter.private'), value: 'false' }]
+  const limitOptions = [all, { label: t('mediaDetail.everyone'), value: 'false' }, { label: t('membership.limited'), value: 'true' }]
+  const categoryOptions = [all, ...categories.map((c) => ({ label: i18n.language === 'ja' ? c.jpName : c.enName, value: c.ulid }))]
+
+  const filterItems = [
+    { key: 'channel', label: t('manage.table.channel'), value: channelUlid, options: channelOptions },
+    { key: 'published', label: t('filter.publishStatus'), value: String(router.query.published ?? ''), options: publishOptions },
+    { key: 'limited', label: t('filter.publishScope'), value: String(router.query.limited ?? ''), options: limitOptions },
+    { key: 'category', label: t('manage.form.category'), value: String(router.query.category ?? ''), options: categoryOptions },
+    ...filters,
+  ]
 
   const handleCreate = () => router.push(`/manage/${path}/create`)
   const handleSearchText = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
   const handleSearch = () => router.push({ pathname: router.pathname, query: { ...router.query, search: search || undefined, page: 1 } })
-  const handleFilter = (values: Record<string, string>) => router.push({ pathname: router.pathname, query: { ...router.query, ...values, page: 1, video: undefined } })
+
+  const handleFilter = (values: Record<string, string>) => {
+    const selected = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, value || undefined]))
+    router.push({ pathname: router.pathname, query: { ...router.query, ...selected, page: 1, video: undefined } })
+  }
 
   const base: BaseColumns<T> = {
     thumbnail: {

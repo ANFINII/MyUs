@@ -394,7 +394,12 @@
     "title": "絞り込み",
     "apply": "適用",
     "searchTitle": "タイトルで検索",
-    "searchChannel": "チャンネル名で検索"
+    "searchChannel": "チャンネル名で検索",
+    "all": "すべて",
+    "publishStatus": "公開状態",
+    "publishScope": "公開範囲",
+    "public": "公開",
+    "private": "非公開"
   },
   "table": {
     "empty": "データがありません"

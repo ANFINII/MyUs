@@ -403,7 +403,12 @@
     "title": "Filter",
     "apply": "Apply",
     "searchTitle": "Search by title",
-    "searchChannel": "Search by channel name"
+    "searchChannel": "Search by channel name",
+    "all": "All",
+    "publishStatus": "Status",
+    "publishScope": "Audience",
+    "public": "Public",
+    "private": "Private"
   },
   "table": {
     "empty": "No data"

@@ -19,33 +19,34 @@ import {
 } from 'api/uri'
 import { MediaType } from 'utils/constants/enum'
 import { assertUnexpected } from 'utils/functions/common'
+import { camelSnake } from 'utils/functions/convert'
 
 export const getHome = async (params: SearchIn): Promise<ApiOut<HomeOut>> => {
   return await apiOut(apiClient('json').get(apiHome, { params }))
 }
 
 export const getVideosMe = async (params: VideoSearchIn): Promise<ApiOut<VideoListOut>> => {
-  return await apiOut(apiClient('json').get(apiVideosMe, { params }))
+  return await apiOut(apiClient('json').get(apiVideosMe, { params: camelSnake(params) }))
 }
 
 export const getAudiosMe = async (params: SearchIn): Promise<ApiOut<AudioListOut>> => {
-  return await apiOut(apiClient('json').get(apiAudiosMe, { params }))
+  return await apiOut(apiClient('json').get(apiAudiosMe, { params: camelSnake(params) }))
 }
 
 export const getBlogsMe = async (params: SearchIn): Promise<ApiOut<BlogListOut>> => {
-  return await apiOut(apiClient('json').get(apiBlogsMe, { params }))
+  return await apiOut(apiClient('json').get(apiBlogsMe, { params: camelSnake(params) }))
 }
 
 export const getComicsMe = async (params: SearchIn): Promise<ApiOut<ComicListOut>> => {
-  return await apiOut(apiClient('json').get(apiComicsMe, { params }))
+  return await apiOut(apiClient('json').get(apiComicsMe, { params: camelSnake(params) }))
 }
 
 export const getPicturesMe = async (params: SearchIn): Promise<ApiOut<PictureListOut>> => {
-  return await apiOut(apiClient('json').get(apiPicturesMe, { params }))
+  return await apiOut(apiClient('json').get(apiPicturesMe, { params: camelSnake(params) }))
 }
 
 export const getChatsMe = async (params: SearchIn): Promise<ApiOut<ChatListOut>> => {
-  return await apiOut(apiClient('json').get(apiChatsMe, { params }))
+  return await apiOut(apiClient('json').get(apiChatsMe, { params: camelSnake(params) }))
 }
 
 export const getMediasMe = async (mediaType: MediaType, params: SearchIn): Promise<ApiOut<MediaMeListOut>> => {

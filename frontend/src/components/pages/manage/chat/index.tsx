@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { channelsQuery, manageChatsQuery } from 'lib/query/options'
-import { pageParams } from 'utils/functions/common'
+import { meParams, pageParams } from 'utils/functions/common'
 import { useRouter } from 'components/hooks/useRouter'
 import ManageChats from './view'
 
@@ -10,8 +10,9 @@ export default function ManageChatsPage(): React.JSX.Element {
 
   const { data: channels } = useSuspenseQuery(channelsQuery())
   const channel = String(router.query.channel ?? '') || channels[0]?.ulid
-  const params = { search, channel, limit, offset }
+  const filters = meParams(router.query)
+  const params = { search, channel, limit, offset, ...filters }
   const { data } = useSuspenseQuery(manageChatsQuery(params))
 
-  return <ManageChats key={`${channel}-${search}-${page}`} channels={channels} data={data} page={page} />
+  return <ManageChats key={JSON.stringify(params)} channels={channels} data={data} page={page} />
 }

@@ -88,6 +88,8 @@ import {
   quipTab,
   searchParams,
   selectChannelUlid,
+  meParams,
+  meVideoTypeParam,
   videoTypeParam,
   watchHistoryParams,
 } from 'utils/functions/common'
@@ -112,7 +114,8 @@ const mediaListParams = (query: Record<string, string>) => {
 
 const manageListParams = async (queryClient: QueryClient, search: Record<string, string>) => {
   const channels = await queryClient.query(channelsQuery())
-  return { ...listParams(search), channel: search.channel || channels[0]?.ulid }
+  await queryClient.query(categoriesQuery())
+  return { ...listParams(search), ...meParams(search), channel: search.channel || channels[0]?.ulid }
 }
 
 const verifyLoader = async <T>(token: string | undefined, load: (token: string) => Promise<T>): Promise<T> => {
@@ -265,7 +268,7 @@ export const manageBlogCreateLoader = ({ queryClient }: PageLoad<object>) =>
 export const manageAdvertiseCreateLoader = ({ queryClient }: PageLoad<object>) =>
   Promise.all([queryClient.query(manageAdvertisesQuery({})), queryClient.query(paymentAdPriceQuery(AD_PRICE_PARAMS))])
 
-export const manageVideosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageVideosQuery({ ...(await manageListParams(queryClient, search)), type: videoTypeParam(search) }))
+export const manageVideosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageVideosQuery({ ...(await manageListParams(queryClient, search)), type: meVideoTypeParam(search) }))
 export const manageAudiosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageAudiosQuery(await manageListParams(queryClient, search)))
 export const manageBlogsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageBlogsQuery(await manageListParams(queryClient, search)))
 export const manageComicsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageComicsQuery(await manageListParams(queryClient, search)))

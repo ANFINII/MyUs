@@ -195,7 +195,7 @@ class BlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        objs_ret = get_blogs_me(user_id, input.search, input.channel, input.limit, input.offset)
+        objs_ret = get_blogs_me(user_id, input.search, input.channel, input.category, input.is_limited, input.is_published, input.limit, input.offset)
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

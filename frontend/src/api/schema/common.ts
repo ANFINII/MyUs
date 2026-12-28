@@ -2,10 +2,13 @@ import { ErrorType, MediaSort } from 'utils/constants/enum'
 
 export interface SearchIn {
   channel?: string
+  category?: string
   search?: string
   sort?: MediaSort
   limit?: number
   offset?: number
+  isLimited?: boolean
+  isPublished?: boolean
 }
 
 export interface BulkDeleteIn {

@@ -23,7 +23,7 @@ class VideoCreateIn(BaseModel):
 
 
 class VideoSearchIn(SearchIn):
-    type: VideoType = VideoType.NORMAL
+    type: VideoType | None = None
 
 
 class VideoUploadCreateIn(BaseModel):

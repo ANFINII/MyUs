@@ -770,6 +770,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -818,6 +828,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -880,6 +922,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -928,6 +980,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -1193,6 +1277,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -1241,6 +1335,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -1308,6 +1434,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -1356,6 +1492,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -4376,6 +4544,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -4424,6 +4602,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -6318,6 +6528,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -6366,6 +6586,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -6647,6 +6899,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -6700,20 +6962,48 @@
           },
           {
             "in": "query",
-            "name": "type",
+            "name": "is_limited",
             "schema": {
-              "allOf": [
+              "anyOf": [
                 {
-                  "enum": [
-                    "Normal",
-                    "Live",
-                    "Short"
-                  ],
-                  "title": "VideoType",
-                  "type": "string"
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
                 }
               ],
-              "default": "Normal"
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/VideoType"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "required": false
           }
@@ -6812,6 +7102,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -6865,20 +7165,48 @@
           },
           {
             "in": "query",
-            "name": "type",
+            "name": "is_limited",
             "schema": {
-              "allOf": [
+              "anyOf": [
                 {
-                  "enum": [
-                    "Normal",
-                    "Live",
-                    "Short"
-                  ],
-                  "title": "VideoType",
-                  "type": "string"
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
                 }
               ],
-              "default": "Normal"
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/VideoType"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "required": false
           }
@@ -7395,6 +7723,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -7443,6 +7781,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -7541,6 +7911,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -7589,6 +7969,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -8178,6 +8590,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -8226,6 +8648,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -8532,6 +8986,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -8580,6 +9044,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -9008,6 +9504,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -9056,6 +9562,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -9154,6 +9692,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -9202,6 +9750,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -9643,6 +10223,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -9691,6 +10281,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -9789,6 +10411,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -9837,6 +10469,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -10340,6 +11004,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -10388,6 +11062,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -10486,6 +11192,16 @@
           },
           {
             "in": "query",
+            "name": "category",
+            "schema": {
+              "default": "",
+              "title": "Category",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -10534,6 +11250,38 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_limited",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Limited"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_published",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Published"
             },
             "required": false
           }
@@ -13992,6 +14740,11 @@
             "title": "Channel",
             "type": "string"
           },
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          },
           "search": {
             "default": "",
             "title": "Search",
@@ -14024,6 +14777,28 @@
             "minimum": 0,
             "title": "Offset",
             "type": "integer"
+          },
+          "is_limited": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Limited"
+          },
+          "is_published": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Published"
           }
         },
         "title": "SearchIn",
@@ -18748,6 +19523,11 @@
             "title": "Channel",
             "type": "string"
           },
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          },
           "search": {
             "default": "",
             "title": "Search",
@@ -18781,19 +19561,37 @@
             "title": "Offset",
             "type": "integer"
           },
-          "type": {
-            "allOf": [
+          "is_limited": {
+            "anyOf": [
               {
-                "enum": [
-                  "Normal",
-                  "Live",
-                  "Short"
-                ],
-                "title": "VideoType",
-                "type": "string"
+                "type": "boolean"
+              },
+              {
+                "type": "null"
               }
             ],
-            "default": "Normal"
+            "title": "Is Limited"
+          },
+          "is_published": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Published"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VideoType"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "title": "VideoSearchIn",

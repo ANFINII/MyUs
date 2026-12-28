@@ -109,6 +109,15 @@ export const mediaParams = (query: ParsedUrlQuery): { search?: string; sort: Med
 
 export const VIDEO_TYPES: VideoType[] = [VideoType.Normal, VideoType.Live, VideoType.Short]
 
+const boolParam = (value: unknown): boolean | undefined => (value === 'true' ? true : value === 'false' ? false : undefined)
+
+export const meParams = (query: ParsedUrlQuery): { category?: string; isLimited?: boolean; isPublished?: boolean } => {
+  const category = typeof query.category === 'string' && query.category ? query.category : undefined
+  return { category, isLimited: boolParam(query.limited), isPublished: boolParam(query.published) }
+}
+
+export const meVideoTypeParam = (query: ParsedUrlQuery): VideoType | undefined => VIDEO_TYPES.find((value) => value === query.type)
+
 export const videoTypeParam = (query: ParsedUrlQuery): VideoType => {
   return VIDEO_TYPES.find((value) => value === query.type) ?? VideoType.Normal
 }

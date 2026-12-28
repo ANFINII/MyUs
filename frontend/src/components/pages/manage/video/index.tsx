@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { channelsQuery, manageVideosQuery } from 'lib/query/options'
-import { pageParams, videoTypeParam } from 'utils/functions/common'
+import { meParams, meVideoTypeParam, pageParams } from 'utils/functions/common'
 import { useRouter } from 'components/hooks/useRouter'
 import ManageVideos from './view'
 
@@ -10,9 +10,10 @@ export default function ManageVideosPage(): React.JSX.Element {
 
   const { data: channels } = useSuspenseQuery(channelsQuery())
   const channel = String(router.query.channel ?? '') || channels[0]?.ulid
-  const type = videoTypeParam(router.query)
-  const params = { search, channel, limit, offset, type }
+  const type = meVideoTypeParam(router.query)
+  const filters = meParams(router.query)
+  const params = { search, channel, limit, offset, type, ...filters }
   const { data } = useSuspenseQuery(manageVideosQuery(params))
 
-  return <ManageVideos key={`${channel}-${type}-${search}-${page}`} channels={channels} data={data} page={page} />
+  return <ManageVideos key={JSON.stringify(params)} channels={channels} data={data} page={page} />
 }
