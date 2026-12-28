@@ -1,9 +1,10 @@
-import { RefObject, SyntheticEvent } from 'react'
+import { RefObject, SyntheticEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Container, PlayButton, Time, TimeSlider } from '@videojs/react'
 import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
 import { MediaType } from 'utils/constants/enum'
 import { barColorMap } from 'utils/constants/map'
+import cx from 'utils/functions/cx'
 import { playShort } from 'utils/functions/media/video'
 import { useUser } from 'components/hooks/useUser'
 import { useWatch } from 'components/hooks/useWatch'
@@ -12,6 +13,8 @@ import IconSound from 'components/parts/Icon/Sound'
 import videoStyle from 'components/widgets/Video/Video.module.scss'
 import { Player } from 'components/widgets/Video/player'
 import style from '../Short.module.scss'
+
+const BAR_HIDE_MS = 2000
 
 interface Props {
   ulid: string
@@ -28,11 +31,23 @@ export default function ShortPlayer(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { user } = useUser()
   const { handleWatchPlay, handleWatchPause, handleWatchTimeUpdate } = useWatch(MediaType.Video, ulid)
+  const hideRef = useRef<number>(0)
+  const [isBar, setIsBar] = useState<boolean>(false)
 
   const handleMute = () => onMute(!isMuted)
   const handleTimeUpdate = (e: SyntheticEvent<HTMLVideoElement>) => handleWatchTimeUpdate(e.currentTarget.currentTime, e.currentTarget.duration)
 
   const handleLoadedData = (e: SyntheticEvent<HTMLVideoElement>) => playShort(e.currentTarget, onMute)
+
+  const handleShow = () => {
+    window.clearTimeout(hideRef.current)
+    setIsBar(true)
+  }
+
+  const handleHide = () => {
+    window.clearTimeout(hideRef.current)
+    hideRef.current = window.setTimeout(() => setIsBar(false), BAR_HIDE_MS)
+  }
 
   const handlePlay = () => {
     const media = videoRef.current
@@ -43,7 +58,13 @@ export default function ShortPlayer(props: Props): React.JSX.Element {
 
   return (
     <Player>
-      <Container className={style.player} style={{ '--bar-color': barColorMap[user.barColor] } as React.CSSProperties}>
+      <Container
+        className={cx(style.player, isBar && style.bar)}
+        style={{ '--bar-color': barColorMap[user.barColor] } as React.CSSProperties}
+        onPointerEnter={handleShow}
+        onPointerMove={handleShow}
+        onPointerLeave={handleHide}
+      >
         <HlsJsVideo
           ref={videoRef}
           src={src}
