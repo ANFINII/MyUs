@@ -1,4 +1,3 @@
-import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { ApiOut } from 'lib/error'
@@ -9,6 +8,7 @@ import { MediaOut } from 'api/schema/media/common'
 import { EncodeStatus } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
+import { useListQuery } from 'components/hooks/useListQuery'
 import { usePagination } from 'components/hooks/usePagination'
 import { useRouter } from 'components/hooks/useRouter'
 import { useSelectDelete } from 'components/hooks/useSelectDelete'
@@ -62,10 +62,10 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const { formatDatetime } = useDatetime()
+  const { searchProps, handleFilter } = useListQuery()
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKey, (ulids) => onDelete({ ulids }))
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { data: categories } = useSuspenseQuery(categoriesQuery())
-  const [search, setSearch] = useState<string>(String(router.query.search ?? ''))
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const channelUlid = String(router.query.channel ?? '') || channels[0]!.ulid
@@ -82,13 +82,6 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
   ]
 
   const handleCreate = () => router.push(`/manage/${path}/create`)
-  const handleSearchText = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
-  const handleSearch = () => router.push({ pathname: router.pathname, query: { ...router.query, search: search || undefined, page: 1 } })
-
-  const handleFilter = (values: Record<string, string>) => {
-    const selected = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, value || undefined]))
-    router.push({ pathname: router.pathname, query: { ...router.query, ...selected, page: 1, video: undefined } })
-  }
 
   const base: BaseColumns<T> = {
     thumbnail: {
@@ -185,7 +178,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
   return (
     <Main title={title} type="table" isFooter={false} tabs={tabs} button={button}>
       <ListCard
-        search={{ value: search, placeholder: t('filter.searchTitle'), onChange: handleSearchText, onSearch: handleSearch }}
+        search={searchProps}
         filter={{ items: filterItems, onApply: handleFilter }}
       >
         <DataListTable
