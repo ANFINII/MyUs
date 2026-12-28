@@ -14,6 +14,8 @@ export const toDate = (value: Date | string = new Date()): Date => {
   return new Date(value)
 }
 
+export const daysBefore = (date: Date | string, days: number): Date => new Date(new Date(date).getTime() - days * 86400000)
+
 export const daysUntil = (date: Date | string): number => Math.round((Date.parse(dateLocal(date)) - Date.parse(dateLocal())) / 86400000)
 
 export const datetimeLocal = (datetime: Date | string): string => {
