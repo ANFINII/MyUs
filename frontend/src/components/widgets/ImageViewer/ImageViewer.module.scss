@@ -396,6 +396,25 @@
       -webkit-touch-callout: none;
     }
 
+    &.rotated {
+      top: 0;
+      right: auto;
+      bottom: auto;
+      left: 0;
+      width: 100dvh;
+      height: 100dvw;
+      transform: translateY(100dvh) rotate(-90deg);
+      transform-origin: top left;
+
+      .display {
+        height: 100%;
+
+        .page img {
+          max-width: 100dvh;
+          max-height: 100dvw;
+        }
+      }
+    }
   }
 }
 

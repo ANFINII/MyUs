@@ -1,6 +1,7 @@
-import { useState, useCallback, useEffect, useRef } from 'react'
+import { useState, useCallback, useEffect, useRef, SyntheticEvent } from 'react'
 import { createPortal } from 'react-dom'
 import cx from 'utils/functions/cx'
+import { usePhonePortrait } from 'components/hooks/usePhonePortrait'
 import ExImage from 'components/parts/ExImage'
 import IconChevron from 'components/parts/Icon/Chevron'
 import IconFullscreen from 'components/parts/Icon/Fullscreen'
@@ -12,9 +13,7 @@ const IDLE_MS = 2500
 const scrollToCenter = (element: HTMLDivElement | null) => {
   const list = element?.parentElement
   if (!element || !list) return
-  const item = element.getBoundingClientRect()
-  const area = list.getBoundingClientRect()
-  list.scrollBy({ left: item.left + item.width / 2 - (area.left + area.width / 2), behavior: 'smooth' })
+  list.scrollTo({ left: element.offsetLeft - list.offsetLeft - (list.clientWidth - element.offsetWidth) / 2, behavior: 'smooth' })
 }
 
 interface Props {
@@ -33,10 +32,12 @@ interface Props {
 export default function ImageViewer(props: Props): React.JSX.Element {
   const { pages, thumbnails = pages, labels, isFillScreen = false, isRtl = false, isPinned = false, isTall = false, onPage, renderPrev, renderNext } = props
 
+  const isPhonePortrait = usePhonePortrait()
   const idleRef = useRef<number>(0)
   const [page, setPage] = useState<number>(0)
   const [isFull, setIsFull] = useState<boolean>(false)
   const [isIdle, setIsIdle] = useState<boolean>(false)
+  const [isLandscape, setIsLandscape] = useState<boolean>(false)
 
   const firstPage = renderPrev ? -1 : 0
   const lastPage = renderNext ? pages.length : pages.length - 1
@@ -44,6 +45,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   const isNext = page > viewPage
   const renderConfirm = isNext ? renderNext : renderPrev
   const isConfirm = page !== viewPage && !!renderConfirm
+  const isRotate = isPhonePortrait && isLandscape && !isTall
 
   const handlePage = useCallback(
     (next: number) => {
@@ -56,6 +58,11 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   const handleClose = () => handlePage(viewPage)
   const handlePrev = useCallback(() => handlePage(Math.max(page - 1, firstPage)), [handlePage, page, firstPage])
   const handleNext = useCallback(() => handlePage(Math.min(page + 1, lastPage)), [handlePage, page, lastPage])
+
+  const handleLoad = (e: SyntheticEvent<HTMLImageElement>) => {
+    const image = e.currentTarget
+    setIsLandscape(image.naturalWidth > image.naturalHeight)
+  }
 
   const handleIdle = useCallback(() => {
     setIsIdle(false)
@@ -99,7 +106,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
           <IconChevron size="32" type="left" />
         </div>
         <div className={style.page}>
-          <ExImage src={pages[viewPage]} />
+          <ExImage src={pages[viewPage]} onLoad={handleLoad} />
         </div>
         <div className={style.next} onClick={isRtl ? handlePrev : handleNext}>
           <IconChevron size="32" type="right" />
@@ -142,7 +149,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
       {isFull &&
         createPortal(
           <div
-            className={cx(style.viewer, style.full, style.overlay, isRtl && style.rtl, isFillScreen && style.fill, isPinned && style.pinned, isIdle && style.idle)}
+            className={cx(style.viewer, style.full, style.overlay, isRtl && style.rtl, isFillScreen && style.fill, isPinned && !isRotate && style.pinned, isRotate && style.rotated, isIdle && style.idle)}
             onClick={isFillScreen ? handleIdle : undefined}
             onMouseMove={isFillScreen ? handleIdle : undefined}
           >

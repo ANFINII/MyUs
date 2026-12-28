@@ -442,6 +442,7 @@ const { t } = useTranslation()
 ## 全画面
 
 - 全画面はブラウザの Fullscreen API を使わず、画面いっぱいに重ねて出す。見本は `widgets/ImageViewer` と `widgets/Video/Skin`
+- スマホの縦向きでは、横長の動画と画像を90度回して出す。縦長のものと漫画は回さない
 
 ## アイコン
 
