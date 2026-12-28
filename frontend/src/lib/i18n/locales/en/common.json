@@ -132,7 +132,8 @@
     "chatPriceRange": "Enter a price between 500 and 50,000",
     "salePeriodRequired": "To sell a chat with an end date, enter when sales close",
     "salePeriodAfterPeriod": "Set the sales close date at least 30 days before the end date",
-    "salePeriodTooShort": "To make a chat paid, set its end date at least 30 days from today",
+    "salePeriodTooShort": "To make a chat paid, set its end date at least 30 days after both today and the publish date",
+    "salePeriodBeforePublished": "Set the sales close date on or after the publish date",
     "salePeriodShortened": "You cannot move the sales close date earlier because someone has bought it",
     "periodShortened": "Someone has bought it, so you can only extend the end date",
     "saleStopPurchased": "People have bought this, so it cannot be made free. You can stop selling it instead",
@@ -1734,7 +1735,7 @@
       "article8": {
         "title": "Article 8. Paid Chat",
         "p1": "Users who have registered an account to receive earnings can make joining a chat paid. Whether you can do so depends on your plan.",
-        "p2": "The poster sets the price and the sales deadline. For a chat with an end date, the deadline is at least 30 days before it. The chat cannot be bought after the deadline.",
+        "p2": "The poster sets the price and the sales deadline. The deadline is on or after the publish date and, for a chat with an end date, at least 30 days before it. The chat cannot be bought after the deadline.",
         "p3": "Buyers can join the chat until its end date. For a chat without an end date, buyers can join for 30 days after buying.",
         "p4": "At the time of payment, the sale price minus 15%, rounded down to the nearest yen, is sent to the poster. The operator pays the payment processing fees.",
         "p5": "You pay once, when you buy. Refunds are not accepted after purchase. However, we will refund it if you cannot join because of a defect.",
@@ -2545,7 +2546,7 @@
             "blog": "For a blog, write the part only buyers can read in “Paid section”.",
             "comic": "For a comic, enter how many pages can be previewed in “Free pages”.",
             "picture": "For pictures, decide whether to turn on “Allow buyers to use it commercially”. For images you sell, we recommend PNG, which keeps full quality.",
-            "chat": "For a chat, only if you set an “End date”, set “Sales close” to a date at least 30 days before it."
+            "chat": "For a chat, only if you set an “End date”, set “Sales close” to a date at least 30 days before it. “Sales close” must be on or after the publish date."
           }
         },
         "saleStop": {

@@ -131,7 +131,7 @@ export default function ManageChatForm(props: Props): React.JSX.Element {
     const { channelUlid, ...request } = values
     const { categoryUlid, title, content, thumbnail } = request
     if (!validate({ channelUlid, categoryUlid, title, content, ...(!isEdit && { thumbnail }) })) return
-    const priceError = isSale ? chatPriceError(values.price, values.endsOn, values.saleEndsOn) : ''
+    const priceError = isSale ? chatPriceError(values.price, values.publishedAt, values.endsOn, values.saleEndsOn) : ''
     if (priceError !== '') {
       handleToast(priceError, true)
       return
