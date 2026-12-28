@@ -1133,7 +1133,7 @@
           "live": "Choose Live as the video type to stream in real time. The monthly limit per person is 5 hours of broadcasting and 30 hours of total watch time.",
           "series": "Group posts of the same type in a channel into a series, so viewers can watch them in your order.",
           "playlist": "Collect your favorite audio into playlists and play them in a row. The Free plan allows up to 3 playlists, and Basic and above have no limit.",
-          "aiChat": "Add your own AI API key to use AI. In chat, the AI answer goes into the input box and you can edit it before posting. In the blog editor, you can proofread the text, tidy the format, design it, and rewrite selected text. In analytics, you can have the AI analyze the numbers for a period. Analytics is available on Premium and above. Payments to the AI provider are paid by the person who added the API key.",
+          "aiChat": "Add your own AI API key to use AI. In chat, the AI answer goes into the input box and you can edit it before posting. In the blog editor, you can have AI continue your text, proofread it, tidy the format, design it, and rewrite selected text. In analytics, you can have the AI analyze the numbers for a period. Analytics is available on Premium and above. Payments to the AI provider are paid by the person who added the API key.",
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "You can turn off site-wide ads in your custom settings. Ads no longer play before videos, and other site-wide ads are shown in a small size.",
           "paidContent": "Sell hi-res audio, paid parts of blogs, comics, and pictures. Blog and picture prices go up to ¥5,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
@@ -1482,7 +1482,7 @@
   },
   "textEditor": {
     "ai": {
-      "title": "AI proofreading and formatting",
+      "title": "Write and edit with AI",
       "proofread": "Proofread",
       "retry": "Proofread again",
       "apply": "Apply",
@@ -1579,7 +1579,27 @@
         "Notation": "Notation",
         "Clarity": "Clarity",
         "Structure": "Structure"
-      }
+      },
+      "tabWrite": "Write",
+      "writeAll": "Body",
+      "writeSelection": "Selection",
+      "writeChip": {
+        "continue": "Continue",
+        "readable": "Make it readable",
+        "summary": "Add a summary"
+      },
+      "writeInstruction": {
+        "continue": "Continue the text in the same tone",
+        "readable": "Rewrite the whole text so it is easier to read",
+        "summary": "Add a short summary after the text"
+      },
+      "writeGuide": "The result goes straight into the text. You can keep it or undo it. Your text is sent to the AI provider you connected.",
+      "writeAppended": "AI added text",
+      "writeReplaced": "AI rewrote the text",
+      "writeConfirm": "Keep",
+      "writeRetry": "Try again",
+      "writeRevert": "Undo",
+      "notePlaceholder": "Add instructions or notes"
     },
     "bold": "Bold",
     "italic": "Italic",
@@ -1778,8 +1798,8 @@
       },
       "article12": {
         "title": "Article 12. AI Integration",
-        "p1": "If you register your own AI API key in custom settings, you can write chat messages based on answers from the AI. In the blog editor, you can proofread the text, tidy the format, and rewrite selected text. Availability depends on your plan.",
-        "p2": "When you ask the AI, your question, the chat's title and description, and the latest 50 messages with their posters' names are sent to the AI provider you registered. When you paste a message URL into your question, the text of that message is sent as well. When you have the AI analyze your analytics, the numbers for that period and the titles of your most viewed and newly posted works are sent to the AI provider you registered. When you use the AI in the blog editor, the whole text you are editing is sent for proofreading and formatting, and the selected text is sent for rewriting, together with your instruction, to the AI provider you registered. The same applies to the paid-text editor.",
+        "p1": "If you register your own AI API key in custom settings, you can write chat messages based on answers from the AI. In the blog editor, you can have AI continue your text, proofread it, tidy the format, and rewrite selected text. Availability depends on your plan.",
+        "p2": "When you ask the AI, your question, the chat's title and description, and the latest 50 messages with their posters' names are sent to the AI provider you registered. When you paste a message URL into your question, the text of that message is sent as well. When you have the AI analyze your analytics, the numbers for that period and the titles of your most viewed and newly posted works are sent to the AI provider you registered. When you use the AI in the blog editor, the whole text you are editing, or the selected text when you rewrite a selection, is sent to the AI provider you registered together with your instructions and notes. The same applies to the paid-text editor, and the free part is also sent when the AI writes more there.",
         "p3": "Paying the AI provider and following its terms are the responsibility of the person who registered the API key.",
         "p4": "The operator does not guarantee that AI answers are correct. Check the content before posting.",
         "p5": "API keys are stored encrypted and are deleted when you stop the AI integration."
@@ -2169,7 +2189,7 @@
           "steps": {
             "s1": "In Manage, open Blog and write in the editor. You can use headings, bold, lists, images, and more.",
             "s2": "Write the part you want to make paid in the paid section, and set a price.",
-            "s3": "If you have set up AI, the AI button in the editor offers proofreading, formatting, and design. You can also have AI rewrite the text you select."
+            "s3": "If you have set up AI, the AI button in the editor offers writing, proofreading, formatting, and design. With writing, the result goes straight into the text, and you can keep it or undo it. You can also have AI rewrite the text you select."
           },
           "tips": {
             "t1": "The paid part is shown only to the author and to people who have it.",

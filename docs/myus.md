@@ -324,6 +324,8 @@
   - 詳細は、有料部分の文字数 `paid_text_count` と画像の枚数 `paid_image_count` も返す。空白とリンクのカードは文字数に入れない。買っていない人には、無料部分の終わりを薄くし、その下に購入の枠 `widgets/Paywall` を出す。「購入する」で開くモーダルに、残りの文字数と画像の枚数を出す
   - 買う：`POST /payment/product/checkout` に `product.ulid` を送る。[payment.md](payment.md) の「Product」
 - 作成と編集の画面のエディタ `widgets/TextEditor` に、AI 連携を設定した人向けの AI がある。本文と有料部分のどちらのエディタにも付く。鍵と `Plan.is_ai` の条件は、チャットの AI と同じ。FE の状態と handler は `useAi` にまとめる
+  - 書く `POST /media/blog/ai/write`・`ask_blog_write_ai`：本文の HTML と指示を送ると、後に足す `Append` か書き直す `Replace` と、その HTML を返す。文章を選んでいるときは選んだ範囲を送る。有料部分のエディタは、本文を `context` に入れて送り、AI は読むだけにする。FE は右のパネル `AiPanel/Write` から送り、本文に直接入れて色を付け、エディタの下の `AiPending` で確定・もう一度・元に戻すを選ぶ。本文の書き換えと範囲の追跡は `TextEditor/AiWrite.ts`
+  - 添削・整える・デザインは、任意の補足 `instruction` を送れる。AI には `<note>` で渡し、決まりに反する補足には従わせない
   - 添削 `POST /media/blog/ai/proofread`・`ask_blog_proofread_ai`：誤字 `Typo`・表記ゆれ `Notation`・わかりやすさ `Clarity`・構成 `Structure` の提案を10件まで返す。AI の返事は JSON だけ受け、本文にない文字を指す提案は捨てる。FE は本文から `before` を探して、`after` に書き換える。構成の提案は読むだけ
   - 整える `POST /media/blog/ai/format`・`ask_blog_format_ai`：見出し・箇条書き・段落・強調・区切り線から種類を選び、整えた HTML と変えた所を返す。`is_text_keep` が真のときは、本文の文字が変わっていれば結果を捨てる。FE は前後を並べたモーダルで見せ、適用は本文を差し替える 1 回の操作にする
   - デザイン `POST /media/blog/ai/design`・`ask_blog_design_ai`：基調の色 `color`・雰囲気 `mood`（`Calm`・`Bold`・`Soft`）・つける所 `kinds`（段落の左の線・見出しの下の線・蛍光ペン・区切り線・引用・文字の色）を送ると、色と線を付けた HTML と変えた所を返す。色は基調の色から BE が濃い・薄い・とても薄いの 3 つを作って AI に渡し、文章が変わった結果と、渡していない色を使った結果は捨てる。エディタが持つ線・蛍光ペン・文字の色・引用の見た目だけを使う。FE は「整える」と同じ前後のモーダル `AiPanel/Compare` で見せる

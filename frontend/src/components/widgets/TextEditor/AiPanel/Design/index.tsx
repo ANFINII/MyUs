@@ -9,6 +9,7 @@ import Button from 'components/parts/Button'
 import CheckBox from 'components/parts/Input/CheckBox'
 import style from './Design.module.scss'
 import Compare from '../Compare'
+import Note from '../Note'
 import { COLORS } from '../../ColorMenu'
 
 const MOODS = [AiBlogDesignMood.Calm, AiBlogDesignMood.Bold, AiBlogDesignMood.Soft]
@@ -28,9 +29,10 @@ export default function Design(props: Props): React.JSX.Element {
   const [color, setColor] = useState<string>(COLORS[7].value)
   const [mood, setMood] = useState<AiBlogDesignMood>(AiBlogDesignMood.Calm)
   const [before, setBefore] = useState<string>('')
+  const [note, setNote] = useState<string>('')
   const [kinds, setKinds] = useState<AiBlogDesignKind[]>([AiBlogDesignKind.LeftLine, AiBlogDesignKind.HeadingLine, AiBlogDesignKind.Marker, AiBlogDesignKind.Divider])
 
-  const handleRun = async () => await handleAiBlogDesign(before, color, mood, kinds)
+  const handleRun = async () => await handleAiBlogDesign(before, color, mood, kinds, note.trim())
   const handleCustom = (e: ChangeEvent<HTMLInputElement>) => setColor(e.target.value)
   const handleKind = (kind: AiBlogDesignKind) => setKinds(kinds.includes(kind) ? kinds.filter((k) => k !== kind) : [...kinds, kind])
 
@@ -38,7 +40,7 @@ export default function Design(props: Props): React.JSX.Element {
     const html = editor.getHTML()
     setBefore(html)
     setIsModal(true)
-    await handleAiBlogDesign(html, color, mood, kinds)
+    await handleAiBlogDesign(html, color, mood, kinds, note.trim())
   }
 
   const handleClose = () => {
@@ -100,6 +102,7 @@ export default function Design(props: Props): React.JSX.Element {
           ))}
         </div>
       </div>
+      <Note value={note} onChange={setNote} />
       <Button name={t('textEditor.ai.design')} color="purple" size="s" className={style.open} disabled={kinds.length === 0} onClick={handleOpen} />
       <Compare
         open={isModal}
@@ -111,6 +114,7 @@ export default function Design(props: Props): React.JSX.Element {
         actions={actions}
         side={
           <>
+            <Note value={note} onChange={setNote} />
             <span className={style.caption}>{t('textEditor.ai.designUsedColor')}</span>
             <span className={style.swatch_used} style={{ background: color }} />
             {aiBlogDesign && aiBlogDesign.changes.length > 0 && (

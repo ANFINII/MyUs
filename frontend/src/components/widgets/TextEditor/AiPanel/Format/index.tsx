@@ -8,6 +8,7 @@ import CheckBox from 'components/parts/Input/CheckBox'
 import ToggleField from 'components/parts/Input/ToggleField'
 import style from './Format.module.scss'
 import Compare from '../Compare'
+import Note from '../Note'
 
 const KINDS = [AiBlogFormatKind.Heading, AiBlogFormatKind.List, AiBlogFormatKind.Paragraph, AiBlogFormatKind.Emphasis, AiBlogFormatKind.Line]
 
@@ -24,10 +25,11 @@ export default function Format(props: Props): React.JSX.Element {
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isTextKeep, setIsTextKeep] = useState<boolean>(true)
   const [before, setBefore] = useState<string>('')
+  const [note, setNote] = useState<string>('')
   const [kinds, setKinds] = useState<AiBlogFormatKind[]>([AiBlogFormatKind.Heading, AiBlogFormatKind.List, AiBlogFormatKind.Paragraph, AiBlogFormatKind.Emphasis])
 
   const handleKeep = () => setIsTextKeep(!isTextKeep)
-  const handleFormat = async () => await handleAiBlogFormat(before, kinds, isTextKeep)
+  const handleFormat = async () => await handleAiBlogFormat(before, kinds, isTextKeep, note.trim())
   const handleKind = (kind: AiBlogFormatKind) => setKinds(kinds.includes(kind) ? kinds.filter((k) => k !== kind) : [...kinds, kind])
 
   const handleModal = () => {
@@ -61,6 +63,7 @@ export default function Format(props: Props): React.JSX.Element {
   return (
     <div className={style.format}>
       <p className={style.note}>{t('textEditor.ai.formatGuide')}</p>
+      <Note value={note} onChange={setNote} />
       <Button name={t('textEditor.ai.formatTitle')} color="purple" size="s" className={style.open} onClick={handleModal} />
       <Compare
         open={isModal}
@@ -73,6 +76,7 @@ export default function Format(props: Props): React.JSX.Element {
         actions={actions}
         side={
           <>
+            <Note value={note} onChange={setNote} />
             <span className={style.caption}>{t('textEditor.ai.formatKinds')}</span>
             {KINDS.map((kind) => (
               <div key={kind} className={style.kind}>

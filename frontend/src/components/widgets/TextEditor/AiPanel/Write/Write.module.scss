@@ -1,0 +1,42 @@
+.write {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .scope {
+    font-size: 11px;
+    font-weight: bold;
+    color: rgb(115, 40, 205);
+  }
+
+  .chip {
+    height: 28px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 12px;
+    color: rgb(115, 40, 205);
+    border: 1px solid rgb(210, 195, 250);
+    border-radius: calc(infinity * 1px);
+    background: rgb(245, 240, 255);
+    cursor: pointer;
+  }
+
+  .send {
+    align-self: flex-end;
+  }
+
+  .guide {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: rgb(100, 100, 100);
+  }
+}

@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 from myus.domain.product.data import ProductData
-from myus.utils.enum.ai import AiBlogEditKind, AiProvider
+from myus.utils.enum.ai import AiBlogEditKind, AiBlogWriteMode, AiProvider
 from myus.utils.enum.payment import SaleStatus
 from ...dto import MediaDetailDTO
 from ...interaction.comment.dto import CommentDTO
@@ -85,4 +85,12 @@ class BlogAiDesignDTO:
 class BlogAiFixDTO:
     provider: AiProvider
     model: str
+    html: str
+
+
+@dataclass(frozen=True, slots=True)
+class BlogAiWriteDTO:
+    provider: AiProvider
+    model: str
+    mode: AiBlogWriteMode
     html: str
