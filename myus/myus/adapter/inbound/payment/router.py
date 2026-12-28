@@ -31,16 +31,8 @@ class PaymentAPI:
     router = Router()
 
     @staticmethod
-    @router.get("/plan", response={200: list[PaymentPlanOut], 400: ErrorOut, 500: ErrorOut})
+    @router.get("/plan", response={200: list[PaymentPlanOut], 500: ErrorOut})
     def list_plan(request: HttpRequest):
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
         plans_ret = get_plan_prices()
         if plans_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
