@@ -2494,7 +2494,7 @@
           "steps": {
             "s1": "In Manage, open “Analytics”.",
             "s2": "Switch between “Overview”, “Viewers”, “Sources”, “Works”, and “Earnings”.",
-            "s3": "Select “Compare works” to compare your last 5 works from their publish dates."
+            "s3": "In “Works”, select “Compare works” to compare your last 5 works from their publish dates."
           }
         },
         "analyticsRange": {

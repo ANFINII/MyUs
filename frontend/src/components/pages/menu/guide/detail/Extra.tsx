@@ -41,6 +41,20 @@ export default function GuideExtra(props: Props): React.JSX.Element {
       return <ScreenShot name="manage_sort" alt={title} />
     case 'manageEdit':
       return <ScreenShot name="manage_edit" alt={title} />
+    case 'analytics':
+      return <ScreenShot name="analytics" alt={title} />
+    case 'analyticsRange':
+      return <ScreenShot name="analytics_range" alt={title} />
+    case 'analyticsAi':
+      return <ScreenShot name="analytics_ai" alt={title} />
+    case 'sale':
+      return <ScreenShot name="sale" alt={title} />
+    case 'membershipOpen':
+      return <ScreenShot name="membership_open" alt={title} />
+    case 'membershipLimited':
+      return <ScreenShot name="membership_limited" alt={title} />
+    case 'adShare':
+      return <ScreenShot name="ad_share" alt={title} />
     case 'seller':
       return <ScreenShot name="seller" alt={title} />
     case 'planCompare':
