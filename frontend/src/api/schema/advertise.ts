@@ -1,3 +1,4 @@
+import { SearchIn } from 'api/schema/common'
 import { MoneyOut } from 'api/schema/payment'
 import { AuthorOut } from 'api/schema/user'
 import { AdFormat, AdLogSource, AdLogType, AdStatus, AdType, MediaType, Region } from 'utils/constants/enum'
@@ -52,6 +53,10 @@ export interface AdvertiseOut {
   updatedAt: Date
   regions: Region[]
   author: AuthorOut | null
+}
+
+export interface AdvertiseSearchIn extends SearchIn {
+  type?: AdType
 }
 
 export interface AdvertiseListOut {

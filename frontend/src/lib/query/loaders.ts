@@ -90,6 +90,7 @@ import {
   selectChannelUlid,
   meParams,
   meVideoTypeParam,
+  adTypeParam,
   videoTypeParam,
   watchHistoryParams,
 } from 'utils/functions/common'
@@ -274,7 +275,7 @@ export const manageBlogsLoader = async ({ queryClient, search }: PageLoad<object
 export const manageComicsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageComicsQuery(await manageListParams(queryClient, search)))
 export const managePicturesLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(managePicturesQuery(await manageListParams(queryClient, search)))
 export const manageChatsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageChatsQuery(await manageListParams(queryClient, search)))
-export const manageAdvertisesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageAdvertisesQuery(listParams(search)))
+export const manageAdvertisesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageAdvertisesQuery({ ...listParams(search), type: adTypeParam(search) }))
 export const manageAnalyticsLoader = async ({ queryClient, search }: PageLoad<object>) => {
   const mypage = await queryClient.query(settingMypageQuery())
   if (!hasPlanFeature(mypage.plan, 'analytics')) return mypage

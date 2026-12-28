@@ -3,7 +3,7 @@ from pydantic import BaseModel
 from myus.utils.enum.advertise import AdType, AdStatus, AdFormat, AdLogType, AdLogSource
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import MediaType
-from ..common.schema import FormDate, Title, Url
+from ..common.schema import SearchIn, FormDate, Title, Url
 from ..payment.schema import MoneyOut
 from ..user.schema import AuthorOut
 
@@ -54,6 +54,10 @@ class AdvertiseOut(BaseModel):
     updated_at: datetime
     regions: list[Region]
     author: AuthorOut | None
+
+
+class AdvertiseSearchIn(SearchIn):
+    type: AdType | None = None
 
 
 class AdvertiseListOut(BaseModel):

@@ -3,7 +3,7 @@ import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { ChannelOut } from 'api/schema/channel'
 import { HomeOut } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
-import { AnalyticsCompareMetric, AnalyticsPeriod, MediaSort, MediaType, QuipTab, VideoType } from 'utils/constants/enum'
+import { AdType, AnalyticsCompareMetric, AnalyticsPeriod, MediaSort, MediaType, QuipTab, VideoType } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50
 export const QUIP_PAGE_SIZE = 100
@@ -117,6 +117,8 @@ export const meParams = (query: ParsedUrlQuery): { category?: string; isLimited?
 }
 
 export const meVideoTypeParam = (query: ParsedUrlQuery): VideoType | undefined => VIDEO_TYPES.find((value) => value === query.type)
+
+export const adTypeParam = (query: ParsedUrlQuery): AdType | undefined => Object.values(AdType).find((value) => value === query.type)
 
 export const videoTypeParam = (query: ParsedUrlQuery): VideoType => {
   return VIDEO_TYPES.find((value) => value === query.type) ?? VideoType.Normal

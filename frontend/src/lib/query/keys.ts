@@ -1,4 +1,4 @@
-import { AdvertisePriceIn } from 'api/schema/advertise'
+import { AdvertisePriceIn, AdvertiseSearchIn } from 'api/schema/advertise'
 import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
 import { VideoSearchIn } from 'api/schema/media'
@@ -96,7 +96,7 @@ export const queryKeys = {
   manageSeriesList: (channelUlid: string) => ['manage', 'series', 'list', channelUlid] as const,
   manageSeries: (ulid: string) => ['manage', 'series', ulid] as const,
   manageAdvertiseAll: ['manage', 'advertise'] as const,
-  manageAdvertises: (params: SearchIn) => ['manage', 'advertise', params] as const,
+  manageAdvertises: (params: AdvertiseSearchIn) => ['manage', 'advertise', params] as const,
   manageAdvertise: (ulid: string) => ['manage', 'advertise', ulid] as const,
   manageAdvertiseReport: (ulid: string) => ['manage', 'advertise', ulid, 'report'] as const,
   manageAnalytics: (params: AnalyticsIn) => ['manage', 'analytics', params] as const,

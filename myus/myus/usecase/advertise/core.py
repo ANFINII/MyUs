@@ -139,9 +139,9 @@ def create_advertise(user_id: int, input: AdvertiseCreateDTO, image: UploadedFil
 
 
 @Result.shield_exception()
-def get_advertises_me(user_id: int, search: str, page: PageOption = PageOption(limit=AD_PAGE_SIZE)) -> Result[tuple[list[AdvertiseData], int], FatalError]:
+def get_advertises_me(user_id: int, search: str, advertise_type: AdType | None = None, page: PageOption = PageOption(limit=AD_PAGE_SIZE)) -> Result[tuple[list[AdvertiseData], int], FatalError]:
     repo = injector.get(AdvertiseInterface)
-    filter = FilterOption(search=search, owner_id=user_id)
+    filter = FilterOption(search=search, owner_id=user_id, advertise_type=advertise_type)
     total_ret = repo.count(filter)
     if total_ret.is_err:
         return Result.err(total_ret.err_value)
