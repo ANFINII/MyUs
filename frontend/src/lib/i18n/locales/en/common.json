@@ -1743,10 +1743,9 @@
       },
       "article6": {
         "title": "Article 6. Paid Plans",
-        "p1": "Prices are shown on the plans page.",
-        "p2": "You pay on the day you subscribe, and the plan renews automatically every month.",
-        "p3": "You can cancel at any time. You can use the plan until the end of the paid period, and no prorated refund is given.",
-        "p4": "When you change plans, the new plan takes effect immediately. The difference is prorated and settled on your next bill."
+        "p1": "You pay on the day you subscribe, and the plan renews automatically every month.",
+        "p2": "You can cancel at any time. You can use the plan until the end of the paid period, and no prorated refund is given.",
+        "p3": "When you change plans, the new plan takes effect immediately. The difference is prorated and settled on your next bill."
       },
       "article7": {
         "title": "Article 7. Paid Content",
@@ -1778,7 +1777,7 @@
       "article10": {
         "title": "Article 10. Site-wide Ads",
         "p1": "Site-wide ads are paid ads shown across the Service.",
-        "p2": "The price depends on the selected regions, the number of weeks, whether the ad has a video, and the number of people using the Service. It is shown on the application page.",
+        "p2": "The price is shown on the application page.",
         "p3": "You pay when you apply, and the ad starts running on the day you pay. An image-only ad runs until the end of its period. A video ad uses ¥2 of its price for each 5-second play and ¥20 for each click, and ends when the price is used up, even before the end of its period. If some remains after the period, the ad runs until it is used up.",
         "p4": "No refund is given after you buy a site-wide ad. However, if it cannot run because of a defect, we will refund it after you contact us.",
         "p5": "The ad is shown to people in the selected regions. People who are not logged in and others see only ads that selected all regions. The number of impressions is not guaranteed.",
@@ -1787,7 +1786,7 @@
       },
       "article11": {
         "title": "Article 11. Ad Revenue Sharing",
-        "p1": "We share part of the revenue from site-wide ads with channels that meet the conditions and have ad earnings turned on. The conditions are at least 100 subscribers and at least 5,000 views in the last 90 days. These conditions may change without notice. You also need to register an account to receive earnings. Sharing starts when you turn it on from the channel edit page. Once started, sharing continues even if the numbers fall below the conditions.",
+        "p1": "We share part of the revenue from site-wide ads with channels that meet the conditions and have ad earnings turned on. The conditions are at least 100 subscribers and at least 5,000 views in the last 90 days. These conditions may change without notice. You also need to register an account to receive earnings. Sharing starts when you turn it on. Once started, sharing continues even if the numbers fall below the conditions.",
         "p2": "The share is 70% of the site-wide ad price used on the channel's works. This is ¥1.4 for each 5-second play of a video ad and ¥14 for each click. Plays and clicks that did not use the ad's price, and any price left unused, are not shared. Nothing is shared for the time before sharing starts.",
         "p3": "The share is totaled each month, rounded down to the nearest yen, and sent on or after the 10th of the following month to the account registered to receive earnings. If the total is less than ¥1,000, or the account registration is not finished, it is carried over to the next month.",
         "p4": "Increasing plays or clicks yourself, through people you know, or with programs is prohibited. If this or another violation of these terms is found, the operator may cancel that part of the share and stop ad earnings. Nothing is shared for the period while it is stopped.",
@@ -1804,7 +1803,7 @@
       },
       "article13": {
         "title": "Article 13. Withdrawal",
-        "p1": "You can withdraw from Withdraw in the menu. After you withdraw, your account can no longer be used, and this cannot be undone.",
+        "p1": "After you withdraw, your account can no longer be used, and this cannot be undone.",
         "p2": "Your paid plan and memberships you have joined are canceled, and future billing stops. You can no longer use the remaining period, and no prorated refund is given.",
         "p3": "Content you posted and your user page stay public after you withdraw. If you want to remove them, delete them before you withdraw."
       },
