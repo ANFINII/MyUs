@@ -1828,18 +1828,21 @@
         "p1": "Account and profile: email address, username, nickname, name, date of birth, gender, country/region, phone number, and address",
         "p2": "Usage records: actions such as views, likes, and follows, ad plays and clicks, IP address, and cookies",
         "p3": "Payments: records of payments and earnings. Credit card numbers are handled by Stripe, and the operator does not receive them",
-        "p4": "Posts: content you post and its title, description, and so on",
-        "p5": "AI integration: the AI provider you registered and your encrypted API key"
+        "p4": "Posts: the content you post and its title and description, comments, chat messages, and images such as your icon",
+        "p5": "AI integration: the AI provider you registered and your encrypted API key",
+        "p6": "Inquiries: your email address and what you wrote"
       },
       "purpose": {
         "title": "Purpose of Use",
         "p1": "To provide the Service, verify identity, and handle logins. Cookies are used to keep you logged in",
         "p2": "To process payments for paid plans and paid content, and to send earnings to posters",
         "p3": "To send notices and emails",
-        "p4": "To prevent misuse and improve the Service",
-        "p5": "To provide the AI features in chat, the blog editor, and analytics",
-        "p6": "IP addresses are used to count views and ad plays and clicks, and set the price of site-wide ads",
-        "p7": "Country and prefecture are used to choose where site-wide ads are shown and for regional statistics"
+        "p4": "To respond to inquiries",
+        "p5": "To prevent misuse and improve the Service",
+        "p6": "To provide the AI features in chat, the blog editor, and analytics",
+        "p7": "IP addresses are used to count views and ad plays and clicks, and set the price of site-wide ads",
+        "p8": "Country and prefecture are used to choose where site-wide ads are shown and for regional statistics",
+        "p9": "To show creators the age distribution of the people who viewed their works, as head counts"
       },
       "thirdParty": {
         "title": "Disclosure to Third Parties",
@@ -1848,12 +1851,12 @@
       },
       "external": {
         "title": "Use of External Services",
-        "p1": "Stripe: payments, identity verification of posters, and sending earnings to posters",
+        "p1": "Stripe: payments, creator identity verification, and sales payouts. Your email address is sent when you pay or register a payout account",
         "p2": "Amazon Web Services: storing and delivering data, and sending emails",
         "p3": "ImprovMX, Gmail: forwarding and receiving contact emails",
-        "p4": "zipcloud: looking up addresses from postal codes",
-        "p5": "Google Fonts: displaying text",
-        "p6": "Sentry: when an error occurs, the error details and the page and browser where it occurred are sent",
+        "p4": "zipcloud: your postal code, IP address, and browser information are sent to look up addresses from postal codes",
+        "p5": "Google Fonts: your IP address and browser information are sent to display fonts",
+        "p6": "Sentry: to fix defects, when an error occurs, the error details and information about the screen and browser are sent",
         "p7": "Google, OpenAI, Anthropic: when a user with AI integration uses the AI, the question, the chat content, the blog text, and analytics numbers and work titles are sent to the provider that user chose",
         "p8": "The companies other than zipcloud are based in the United States, and personal information may be handled outside Japan."
       },
@@ -1869,7 +1872,9 @@
       },
       "change": {
         "title": "Changes to This Policy",
-        "p1": "The operator may change this Privacy Policy. Changes take effect when they are posted on this page."
+        "p1": "The operator may change this Privacy Policy. Changes take effect when they are posted on this page.",
+        "p2": "Established: November 19, 2026",
+        "p3": "Last revised: December 29, 2026"
       },
       "contact": {
         "title": "Contact",
