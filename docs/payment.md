@@ -59,7 +59,7 @@ flowchart TB
     Apply -->|広告の支払| AdProj["save_ad_paid_data"]
     AdProj --> AdTables[(Advertise)]
 
-    SubTables --> Screen[マイページ・料金プランの画面]
+    SubTables --> Screen[料金プランの画面]
     TxTables --> Ledger[export_ledger<br/>帳簿の CSV]
     PoTables --> Ledger
     LeTables --> Ledger
@@ -139,7 +139,7 @@ flowchart TB
 - 値段を付けられるのは `Plan.is_paid_content` が真のプランで、口座の登録が済んでいる人だけ。メンバーシップは「メンバーシップ」の節
 - 通貨と値段の単位は「通貨」の節
 - 売る物を増やすときは、`ProductType` に値を足し、`utils/functions/map.py` の `product_media_type`・`product_item_type` と、`domain/product/validation.py` の値段の範囲・払い方に1か所ずつ足す。新しい種類の対象なら、`ProductItem` に外部キーを、`ProductItemType` に値を足す。checkout・webhook は変えない
-- 買う `POST /payment/product/checkout`・`create_product_checkout`：`Product` があり、売る物が公開中で、自分が売る物でなく、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。決済の形と利用料は「商品の責任の所在」。決済が終わると売る物の詳細に戻る
+- 買う `POST /payment/product/checkout`・`create_product_checkout`：`Product` があり、売る物が公開中で、自分が売る物でなく、売る人が垢バンされておらず、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。決済の形と利用料は「商品の責任の所在」。決済が終わると売る物の詳細に戻る
 - 決済の metadata に、`product_code` として `Product` の ulid と、`price_ulid` として今の値段の ulid を入れる。webhook はこの2つで `Product` と `Price` を引いて `Purchase` を作る
 
 有料コンテンツに共通の決まり：
@@ -298,6 +298,8 @@ destination charge なので、全額がいったん MyUs に入る。
 
 ## 広告の売上の分配
 全体広告の料金から引いた額の70% `AD_SHARE_RATE` を、投稿者に月ごとに送る。引き方は [myus.md](myus.md) の「予算」。
+
+再生1回で1.4円、クリック1回で14円になる。残りの30%が MyUs の分で、決済手数料はそこから出す。画像だけの広告の残った予算は MyUs の売上にする。口座の登録も分配も、プランを問わない。
 
 - 対象は、`AdvertiseShareChannel` の `started_at` に日時が入ったチャンネル。その日時より後の `AdvertiseLog` の `amount` だけを数える
 - 始まるのは、持ち主がチャンネルの編集画面で「有効にする」を押した時。`POST /payment/advertise/share/channel`・`enable_ad_share_channel` が行を足す。条件を満たし、口座が有効なことが要る。足りなければ `error.adShareConditionRequired`・`error.sellerNotEnabled`

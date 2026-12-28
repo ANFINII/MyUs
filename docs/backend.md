@@ -135,6 +135,7 @@
 | adapter/outbound/db | Repository の実装 | Django ORM, interface |
 | adapter/outbound/payment | 決済会社の Interface の実装。Stripe は `stripe/` | interface, 外部の SDK |
 | adapter/outbound/ai | AI の Interface の実装。`claude/`・`gemini/`・`openai/` | interface, 外部の SDK |
+| adapter/outbound/live | ライブの配信サービスの Interface の実装。Amazon IVS は `ivs/` | interface, 外部の SDK |
 | utils | どの層からも使う関数・定数・enum | なし。domain・injector・usecase を import しない |
 
 - adapter → usecase → interface の方向にだけ依存する
@@ -149,7 +150,7 @@
   - `core.py` が `convert.py` を使う向きだけにする
   - adapter からも呼ぶ関数は、ほかの usecase から使っていても `core.py` に置く: `get_user_data`・`get_channel_data`
   - `convert.py` の頭に `_` を付けない。`_convert.py` は adapter/outbound で同じディレクトリの中だけで読むもの
-  - いくつかで使う補助は `usecase/media/common.py`・`usecase/payment/common.py` に置く
+  - いくつかで使う補助は `usecase/media/common.py`・`usecase/payment/common.py`・`usecase/analytics/common.py` に置く
 - 大きい `media/`・`payment/` は種類ごとのディレクトリに分ける: `usecase/media/main/video/`・`usecase/payment/subscription/`
 - `media/` の下は次のように分け、adapter/inbound も同じにする
 
@@ -257,12 +258,12 @@
 
 雛形と違う形を認めるのは次の場合だけ。
 
-- `bulk_save` で表せない更新: `save_view_count`・`save_subscriber_count`・`save_follow_count`・`save_impression`・`save_amount`、通知の `delete_by_user`・`confirm`
+- `bulk_save` で表せない更新: `save_view_count`・`save_subscriber_count`・`save_follow_count`・`save_impression`・`save_amount`、ライブの `save_checked_at`、通知の `delete_by_user`・`confirm`
 - 集約の履歴: `EventStoreInterface` は `get_aggregate_ids`・`load`・`append`
 - 認証: `UserInterface.authenticate`
 - メディアの `SortOption`・`FilterOption`: `user_id`・`exclude_id`
 - 広告の検索の条件: `domain/advertise/interface.py` に広告用を置く。`SortType` は `ID`・`CREATED_AT` だけで、`FilterOption` に `advertise_type` を持つ
-- 外部サービスの窓口 `PaymentInterface`・`AiInterface`: `get_ids`・`bulk_get` を持たない
+- 外部サービスの窓口 `PaymentInterface`・`AiInterface`・`LiveProviderInterface`: `get_ids`・`bulk_get` を持たない
 
 ### ルール
 
@@ -462,7 +463,7 @@ if update_ret.is_err:
 ## テスト
 
 - pytest を使う
-- 書くのは決済など失敗できない所だけ: webhook・Stripe の署名の検証・決済のイベントの反映・退会時と垢バン時のサブスク解約・メンバーシップを閉じたときの解約・値段の変更の知らせと差し替え・止めた商品を売らないこと・広告の売上の分配
+- 書くのは決済など失敗できない所だけ: webhook・Stripe の署名の検証・決済のイベントの反映・退会時と垢バン時のサブスク解約・メンバーシップを閉じたときの解約・値段の変更の知らせと差し替え・止めた商品を売らないこと・広告の売上の分配・投稿者への送金の額・ライブを上限とプランと解像度で止めること
 - `@pytest.mark.django_db` で DB につなぐ。実行は `uv run pytest`。CI でも実行する
 - テスト用 DB は `--nomigrations` でモデルから作る。DB を作る権限のあるユーザーで実行する
 - 共通の fixture は `tests/conftest.py`

@@ -382,6 +382,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `create_view` | POST | `/api/advertise/{ulid}/view` | `postAdvertiseView`（advertise.ts） |
 | `create_log` | POST | `/api/advertise/{ulid}/log` | `postAdvertiseLog`（advertise.ts） |
 | `get_report` | GET | `/api/advertise/{ulid}/report` | `getAdvertiseReport`（advertise.ts） |
+| `cancel` | POST | `/api/advertise/{ulid}/cancel` | `postAdvertiseCancel`（advertise.ts） |
 
 ## PaymentAPI
 
