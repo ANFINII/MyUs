@@ -242,3 +242,10 @@
 .file_hidden {
   display: none;
 }
+
+@media screen and (max-width: 760px) {
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

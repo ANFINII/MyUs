@@ -74,6 +74,7 @@ class BlogDetailsOut(BaseModel):
 class BlogAiProofreadIn(BaseModel):
     html: Annotated[str, Field(min_length=1, max_length=BLOG_AI_HTML_MAX)]
     instruction: Annotated[str, Field(max_length=500)]
+    provider: AiProvider | None = None
 
 
 class BlogAiEditOut(BaseModel):
@@ -94,6 +95,7 @@ class BlogAiFormatIn(BaseModel):
     kinds: Annotated[list[AiBlogFormatKind], Field(min_length=1)]
     is_text_keep: bool
     instruction: Annotated[str, Field(max_length=500)]
+    provider: AiProvider | None = None
 
 
 class BlogAiFormatOut(BaseModel):
@@ -109,6 +111,7 @@ class BlogAiDesignIn(BaseModel):
     mood: AiBlogDesignMood
     kinds: Annotated[list[AiBlogDesignKind], Field(min_length=1)]
     instruction: Annotated[str, Field(max_length=500)]
+    provider: AiProvider | None = None
 
 
 class BlogAiDesignOut(BaseModel):
@@ -121,6 +124,7 @@ class BlogAiDesignOut(BaseModel):
 class BlogAiFixIn(BaseModel):
     html: Annotated[str, Field(min_length=1, max_length=BLOG_AI_HTML_MAX)]
     instruction: Annotated[str, Field(min_length=1, max_length=500)]
+    provider: AiProvider | None = None
 
 
 class BlogAiFixOut(BaseModel):
@@ -133,6 +137,7 @@ class BlogAiWriteIn(BaseModel):
     html: Annotated[str, Field(max_length=BLOG_AI_HTML_MAX)]
     context: Annotated[str, Field(max_length=BLOG_AI_HTML_MAX)]
     instruction: Annotated[str, Field(min_length=1, max_length=500)]
+    provider: AiProvider | None = None
 
 
 class BlogAiWriteOut(BaseModel):

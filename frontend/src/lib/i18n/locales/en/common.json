@@ -1599,7 +1599,12 @@
       "writeConfirm": "Keep",
       "writeRetry": "Try again",
       "writeRevert": "Undo",
-      "notePlaceholder": "Add instructions or notes"
+      "notePlaceholder": "Add instructions or notes",
+      "writeCompare": "Compare",
+      "writeAfter": "After. Green marks changes",
+      "followAppended": "Added text",
+      "followReplaced": "Rewritten text",
+      "writeBefore": "Before"
     },
     "bold": "Bold",
     "italic": "Italic",

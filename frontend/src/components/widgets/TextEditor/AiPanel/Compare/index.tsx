@@ -10,18 +10,19 @@ interface Props {
   open: boolean
   title: string
   before: string
+  beforeCaption?: string
   after?: string
   afterCaption: string
   emptyText: string
   isMark?: boolean
   actions: ComponentProps<typeof Modal>['actions']
-  side: React.ReactNode
-  footer: React.ReactNode
+  side?: React.ReactNode
+  footer?: React.ReactNode
   onClose: () => void
 }
 
 export default function Compare(props: Props): React.JSX.Element {
-  const { open, title, before, after, afterCaption, emptyText, isMark = false, actions, side, footer, onClose } = props
+  const { open, title, before, beforeCaption, after, afterCaption, emptyText, isMark = false, actions, side, footer, onClose } = props
 
   const { t } = useTranslation()
 
@@ -30,7 +31,7 @@ export default function Compare(props: Props): React.JSX.Element {
       <div className={style.compare}>
         <div className={style.columns}>
           <div className={style.column}>
-            <span className={style.caption}>{t('textEditor.ai.formatBefore')}</span>
+            <span className={style.caption}>{beforeCaption ?? t('textEditor.ai.formatBefore')}</span>
             <div className={style.preview} dangerouslySetInnerHTML={{ __html: sanitizeHtml(before) }} />
           </div>
           <div className={style.column}>
@@ -41,7 +42,7 @@ export default function Compare(props: Props): React.JSX.Element {
               <div className={cx(style.preview, style.preview_after, style.preview_empty)}>{emptyText}</div>
             )}
           </div>
-          <div className={style.side}>{side}</div>
+          {side && <div className={style.side}>{side}</div>}
         </div>
         <div className={style.footer}>{footer}</div>
       </div>

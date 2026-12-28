@@ -10,7 +10,7 @@ from myus.domain.message.interface import FilterOption, MessageInterface, PageOp
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, Result, ValidationError, WriteError
-from myus.utils.enum.ai import AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiBlogWriteMode
+from myus.utils.enum.ai import AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiBlogWriteMode, AiProvider
 from myus.utils.enum.analytics import AnalyticsAiTarget, AnalyticsCompareMetric, AnalyticsPeriod
 from myus.utils.enum.media import MediaType
 from myus.utils.functions.common import remove_ai_heads, html_text
@@ -113,8 +113,8 @@ BLOG_AI_COLOR_PATTERN = re.compile(r"rgb\(\d+, \d+, \d+\)")
 
 
 @Result.shield_exception()
-def ask_chat_ai(user_id: int, chat_ulid: str, question: str, message_ulids: list[str]) -> Result[MessageAiDTO, WriteError]:
-    ai_ret = get_ai_data(user_id)
+def ask_chat_ai(user_id: int, chat_ulid: str, question: str, message_ulids: list[str], provider: AiProvider | None) -> Result[MessageAiDTO, WriteError]:
+    ai_ret = get_ai_data(user_id, provider)
     if ai_ret.is_err:
         return Result.err(ai_ret.err_value)
 
@@ -203,8 +203,8 @@ def ask_chat_ai(user_id: int, chat_ulid: str, question: str, message_ulids: list
 
 
 @Result.shield_exception()
-def ask_analytics_ai(user_id: int, period: AnalyticsPeriod, media_type: MediaType | None, counted_from: date | None, counted_to: date | None) -> Result[AnalyticsAiDTO, WriteError]:
-    ai_ret = get_ai_data(user_id)
+def ask_analytics_ai(user_id: int, period: AnalyticsPeriod, media_type: MediaType | None, counted_from: date | None, counted_to: date | None, provider: AiProvider | None) -> Result[AnalyticsAiDTO, WriteError]:
+    ai_ret = get_ai_data(user_id, provider)
     if ai_ret.is_err:
         return Result.err(ai_ret.err_value)
 
@@ -226,8 +226,8 @@ def ask_analytics_ai(user_id: int, period: AnalyticsPeriod, media_type: MediaTyp
 
 
 @Result.shield_exception()
-def ask_media_analytics_ai(user_id: int, media_type: MediaType, ulid: str, period: AnalyticsPeriod) -> Result[AnalyticsAiDTO, WriteError]:
-    ai_ret = get_ai_data(user_id)
+def ask_media_analytics_ai(user_id: int, media_type: MediaType, ulid: str, period: AnalyticsPeriod, provider: AiProvider | None) -> Result[AnalyticsAiDTO, WriteError]:
+    ai_ret = get_ai_data(user_id, provider)
     if ai_ret.is_err:
         return Result.err(ai_ret.err_value)
 
@@ -249,8 +249,8 @@ def ask_media_analytics_ai(user_id: int, media_type: MediaType, ulid: str, perio
 
 
 @Result.shield_exception()
-def ask_compare_analytics_ai(user_id: int, metric: AnalyticsCompareMetric) -> Result[AnalyticsAiDTO, WriteError]:
-    ai_ret = get_ai_data(user_id)
+def ask_compare_analytics_ai(user_id: int, metric: AnalyticsCompareMetric, provider: AiProvider | None) -> Result[AnalyticsAiDTO, WriteError]:
+    ai_ret = get_ai_data(user_id, provider)
     if ai_ret.is_err:
         return Result.err(ai_ret.err_value)
 
@@ -276,8 +276,8 @@ def _blog_text(html: str) -> str:
 
 
 @Result.shield_exception()
-def ask_blog_proofread_ai(user_id: int, html: str, instruction: str) -> Result[BlogAiProofreadDTO, WriteError]:
-    ai_ret = get_ai_data(user_id)
+def ask_blog_proofread_ai(user_id: int, html: str, instruction: str, provider: AiProvider | None) -> Result[BlogAiProofreadDTO, WriteError]:
+    ai_ret = get_ai_data(user_id, provider)
     if ai_ret.is_err:
         return Result.err(ai_ret.err_value)
 
@@ -321,8 +321,8 @@ def ask_blog_proofread_ai(user_id: int, html: str, instruction: str) -> Result[B
 
 
 @Result.shield_exception()
-def ask_blog_format_ai(user_id: int, html: str, kinds: list[AiBlogFormatKind], is_text_keep: bool, instruction: str) -> Result[BlogAiFormatDTO, WriteError]:
-    ai_ret = get_ai_data(user_id)
+def ask_blog_format_ai(user_id: int, html: str, kinds: list[AiBlogFormatKind], is_text_keep: bool, instruction: str, provider: AiProvider | None) -> Result[BlogAiFormatDTO, WriteError]:
+    ai_ret = get_ai_data(user_id, provider)
     if ai_ret.is_err:
         return Result.err(ai_ret.err_value)
 
@@ -357,8 +357,8 @@ def ask_blog_format_ai(user_id: int, html: str, kinds: list[AiBlogFormatKind], i
 
 
 @Result.shield_exception()
-def ask_blog_design_ai(user_id: int, html: str, color: str, mood: AiBlogDesignMood, kinds: list[AiBlogDesignKind], instruction: str) -> Result[BlogAiDesignDTO, WriteError]:
-    ai_ret = get_ai_data(user_id)
+def ask_blog_design_ai(user_id: int, html: str, color: str, mood: AiBlogDesignMood, kinds: list[AiBlogDesignKind], instruction: str, provider: AiProvider | None) -> Result[BlogAiDesignDTO, WriteError]:
+    ai_ret = get_ai_data(user_id, provider)
     if ai_ret.is_err:
         return Result.err(ai_ret.err_value)
 
@@ -398,8 +398,8 @@ def ask_blog_design_ai(user_id: int, html: str, color: str, mood: AiBlogDesignMo
 
 
 @Result.shield_exception()
-def ask_blog_fix_ai(user_id: int, html: str, instruction: str) -> Result[BlogAiFixDTO, WriteError]:
-    ai_ret = get_ai_data(user_id)
+def ask_blog_fix_ai(user_id: int, html: str, instruction: str, provider: AiProvider | None) -> Result[BlogAiFixDTO, WriteError]:
+    ai_ret = get_ai_data(user_id, provider)
     if ai_ret.is_err:
         return Result.err(ai_ret.err_value)
 
@@ -432,8 +432,8 @@ def ask_blog_fix_ai(user_id: int, html: str, instruction: str) -> Result[BlogAiF
 
 
 @Result.shield_exception()
-def ask_blog_write_ai(user_id: int, html: str, context: str, instruction: str) -> Result[BlogAiWriteDTO, WriteError]:
-    ai_ret = get_ai_data(user_id)
+def ask_blog_write_ai(user_id: int, html: str, context: str, instruction: str, provider: AiProvider | None) -> Result[BlogAiWriteDTO, WriteError]:
+    ai_ret = get_ai_data(user_id, provider)
     if ai_ret.is_err:
         return Result.err(ai_ret.err_value)
 

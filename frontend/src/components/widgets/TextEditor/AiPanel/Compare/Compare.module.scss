@@ -87,3 +87,9 @@
     color: rgb(100, 100, 100);
   }
 }
+
+@media screen and (max-width: 760px) {
+  .compare .columns {
+    flex-direction: column;
+  }
+}

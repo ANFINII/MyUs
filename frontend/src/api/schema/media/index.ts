@@ -272,6 +272,7 @@ export interface BlogAiDesignIn {
   mood: AiBlogDesignMood
   kinds: AiBlogDesignKind[]
   instruction: string
+  provider?: AiProvider
 }
 
 export interface BlogAiDesignOut {
