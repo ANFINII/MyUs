@@ -11,7 +11,7 @@
   display: flex;
   justify-content: center;
   gap: 12px;
-  height: calc(100% - 64px);
+  height: calc(100% - 36px);
   margin-bottom: 16px;
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -120,6 +120,7 @@
     align-items: center;
     gap: 4px;
     font-size: 12px;
+    line-height: 16px;
     color: rgb(100, 100, 100);
 
     &.like {
@@ -143,6 +144,7 @@
 
   .avatar {
     padding: 0;
+    margin-bottom: 20px;
     overflow: hidden;
 
     &[aria-pressed='true'] {
@@ -166,12 +168,20 @@
 
   .close {
     position: absolute;
-    top: 8px;
+    top: 16px;
     right: 8px;
   }
 
   .info h1 {
-    padding-right: 36px;
+    padding: 16px 48px 16px 16px;
+    margin: -12px -12px 8px -12px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 32px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-bottom: 1px solid rgb(230, 235, 245);
+    overflow: hidden;
   }
 
   &.comment_panel {
