@@ -1141,7 +1141,7 @@
           "highPriced": "Set prices up to 50,000 yen for the paid part of a blog, the original size of a picture, and paid chats.",
           "longHires": "Also post and sell hi-res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour.",
           "membership": "Open a monthly membership for each channel. Set a price from ¥300 to ¥10,000 and make posts and chats that only members can see. You need to register a payout account, and 15% of sales is charged as a system fee.",
-          "analytics": "See trends in views, likes, comments, subscriber and follower changes, and earnings, plus your most viewed works, by period and media."
+          "analytics": "See how views, watch time, subscribers, and earnings change compared with the previous period. You can also see viewer age groups, where viewers came from, how your works rank, and which ones sold best. Choose the period and media. If you connect an AI, it can explain the numbers for you."
         }
       }
     }
@@ -2495,7 +2495,8 @@
             "s3": "To save your sales statement as a CSV file, choose the year under “Sales” and select “Download statement”."
           },
           "tips": {
-            "t1": "“Sales” and “Ad earnings” appear only if you registered a payout account."
+            "t1": "Under “Purchases”, select the “Download” icon to save hi-res audio and pictures as a zip file.",
+            "t2": "“Sales” and “Ad earnings” appear only if you registered a payout account."
           }
         },
         "analytics": {
@@ -2508,6 +2509,33 @@
             "s1": "In Manage, open “Analytics”.",
             "s2": "Switch between “Overview”, “Viewers”, “Sources”, “Works”, and “Earnings”.",
             "s3": "In “Works”, select “Compare works” to compare your last 5 works from their publish dates."
+          },
+          "termsTitle": "What each tab shows",
+          "terms": {
+            "d1": {
+              "name": "Overview",
+              "text": "A summary of the period, with trends in views, watch time, subscribers, earnings, and more compared with the previous period. It also shows the rate at each stage, from a work being shown to someone subscribing."
+            },
+            "d2": {
+              "name": "Viewers",
+              "text": "New and returning viewers, subscribes and unsubscribes, how often people come back, age groups, and views by day of the week and time of day."
+            },
+            "d3": {
+              "name": "Sources",
+              "text": "Where viewers came from, such as search, user pages, and other sites, and how that changes over time."
+            },
+            "d4": {
+              "name": "Works",
+              "text": "Your works ranked by views, and how views changed before and after you posted."
+            },
+            "d5": {
+              "name": "Earnings",
+              "text": "Your best-selling works, with the number sold and earnings. Available once you register a payout account."
+            }
+          },
+          "tips": {
+            "t1": "Viewer types and age groups count only people who are logged in.",
+            "t2": "Trends start from the day recording began."
           }
         },
         "analyticsRange": {
@@ -2887,14 +2915,16 @@
         }
       },
       "plan": {
-        "link": "See monthly prices on the plans page",
+        "link": "Open the plans page",
+        "price": "Monthly (tax included)",
         "groups": {
           "post": "Posting",
           "advertise": "Ads",
           "sale": "Selling",
           "analytics": "Analytics"
         },
-        "groupDetail": "About {{group}} features"
+        "groupDetail": "About {{group}} features",
+        "page": "See “{{title}}”"
       },
       "external": {
         "label": "Reference",

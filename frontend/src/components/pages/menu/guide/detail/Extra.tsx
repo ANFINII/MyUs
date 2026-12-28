@@ -17,18 +17,10 @@ export default function GuideExtra(props: Props): React.JSX.Element {
   const title = t(`menu.guide.pages.${guideKey}.title`)
 
   switch (guideKey) {
-    case 'signup':
-      return <ScreenShot name="signup" alt={title} />
-    case 'login':
-      return <ScreenShot name="login" alt={title} />
     case 'profile':
       return <ScreenShot name="profile" alt={title} />
     case 'mypage':
       return <ScreenShot name="mypage" alt={title} />
-    case 'password':
-      return <ScreenShot name="password" alt={title} />
-    case 'withdrawal':
-      return <ScreenShot name="withdrawal" alt={title} />
     case 'custom':
       return <ScreenShot name="custom" alt={title} />
     case 'notification':
@@ -48,16 +40,6 @@ export default function GuideExtra(props: Props): React.JSX.Element {
       return <ScreenShot name="quip_list" alt={title} />
     case 'aiConnect':
       return <ScreenShot name="ai_connect" alt={title} />
-    case 'planApply':
-      return <ScreenShot name="plan_apply" alt={title} />
-    case 'planChange':
-      return <ScreenShot name="plan_change" alt={title} />
-    case 'planPayment':
-      return <ScreenShot name="plan_payment" alt={title} />
-    case 'planCancel':
-      return <ScreenShot name="plan_cancel" alt={title} />
-    case 'planResume':
-      return <ScreenShot name="plan_resume" alt={title} />
     case 'firstPost':
       return <ScreenShot name="first_post" alt={title} />
     case 'publish':
@@ -82,10 +64,6 @@ export default function GuideExtra(props: Props): React.JSX.Element {
       return <ScreenShot name="analytics_range" alt={title} />
     case 'analyticsAi':
       return <ScreenShot name="analytics_ai" alt={title} />
-    case 'sale':
-      return <ScreenShot name="sale" alt={title} />
-    case 'saleStop':
-      return <ScreenShot name="sale_stop" alt={title} />
     case 'membershipOpen':
       return <ScreenShot name="membership_open" alt={title} />
     case 'membershipLimited':
@@ -94,8 +72,6 @@ export default function GuideExtra(props: Props): React.JSX.Element {
       return <ScreenShot name="membership_edit" alt={title} />
     case 'adShare':
       return <ScreenShot name="ad_share" alt={title} />
-    case 'advertiseApply':
-      return <ScreenShot name="advertise_apply" alt={title} />
     case 'seller':
       return <ScreenShot name="seller" alt={title} />
     case 'planCompare':
