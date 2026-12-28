@@ -1,3 +1,4 @@
+import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { queryKeys } from 'lib/query/keys'
 import { deleteAdvertises } from 'api/internal/advertise'
@@ -40,6 +41,8 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageAdvertiseAll, (ulids) => deleteAdvertises({ ulids }))
 
+  const [search, setSearch] = useState<string>(String(router.query.search ?? ''))
+
   const typeOptions = [
     { label: t('filter.all'), value: '' },
     { label: t('manage.advertise.allShort'), value: AdType.All },
@@ -49,6 +52,8 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const filterItems = [{ key: 'type', label: t('manage.table.type'), value: adTypeParam(router.query) ?? '', options: typeOptions }]
 
   const handleFilter = (values: Record<string, string>) => router.push({ pathname: router.pathname, query: { ...router.query, type: values.type || undefined, page: 1 } })
+  const handleSearchText = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
+  const handleSearch = () => router.push({ pathname: router.pathname, query: { ...router.query, search: search || undefined, page: 1 } })
   const handleCreate = () => router.push('/manage/advertise/create')
   const handleApply = (advertise: AdvertiseOut) => router.push(`/manage/advertise/${advertise.ulid}`)
   const handleReport = (advertise: AdvertiseOut) => router.push(`/manage/advertise/${advertise.ulid}/report`)
@@ -174,7 +179,10 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
 
   return (
     <Main title="Advertise" type="table" isFooter={false} button={button}>
-      <ListCard filter={{ items: filterItems, onApply: handleFilter }}>
+      <ListCard
+        search={{ value: search, placeholder: t('filter.searchTitle'), onChange: handleSearchText, onSearch: handleSearch }}
+        filter={{ items: filterItems, onApply: handleFilter }}
+      >
         <DataListTable
           table={{ datas: items, columns, rowKey: (a) => a.ulid }}
           selection={{ keys: selectedKeys, onChange: handleSelect }}
