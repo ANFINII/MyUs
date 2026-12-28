@@ -82,10 +82,11 @@ class BlogAiDesignDTO:
 
 
 @dataclass(frozen=True, slots=True)
-class BlogAiFixDTO:
+class BlogAiTitleDTO:
     provider: AiProvider
     model: str
-    html: str
+    titles: list[str]
+    content: str
 
 
 @dataclass(frozen=True, slots=True)

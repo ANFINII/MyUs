@@ -173,7 +173,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `create_ai_proofread` | POST | `/api/media/blog/ai/proofread` | `postBlogAiProofread`（media/ai.ts） |
 | `create_ai_format` | POST | `/api/media/blog/ai/format` | `postBlogAiFormat`（media/ai.ts） |
 | `create_ai_design` | POST | `/api/media/blog/ai/design` | `postBlogAiDesign`（media/ai.ts） |
-| `create_ai_fix` | POST | `/api/media/blog/ai/fix` | `postBlogAiFix`（media/ai.ts） |
+| `create_ai_title` | POST | `/api/media/blog/ai/title` | `postBlogAiTitle`（media/ai.ts） |
 | `list_me` | GET | `/api/media/blog/me` | `getBlogsMe`（media/list.ts） |
 | `get_me` | GET | `/api/media/blog/me/{ulid}` | `getBlogMe`（media/detail.ts） |
 | `list` | GET | `/api/media/blog` | `getBlogs`（media/list.ts） |

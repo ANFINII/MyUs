@@ -9,7 +9,7 @@ import Note from '../Note'
 import { aiWriteHtml, aiWriteRange, applyAiWrite, confirmAiWrite } from '../../AiWrite'
 
 const CHIPS = ['continue', 'readable', 'summary'] as const
-const SELECTION_CHIPS = ['short', 'detail', 'polite'] as const
+const SELECTION_CHIPS = ['easy', 'short', 'detail', 'polite', 'casual', 'typo'] as const
 
 interface Props {
   editor: Editor
@@ -40,7 +40,7 @@ export default function Write(props: Props): React.JSX.Element {
   }
 
   return (
-    <div className={style.write}>
+    <div className={style.write} data-ai-write="">
       <div className={style.chips}>
         <span className={style.scope}>{t(isSelection ? 'textEditor.ai.writeSelection' : 'textEditor.ai.writeAll')}</span>
         {isSelection

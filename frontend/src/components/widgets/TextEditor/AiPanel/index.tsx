@@ -16,7 +16,7 @@ import Write from './Write'
 import style from './AiPanel.module.scss'
 import { setAiHighlight } from '../AiHighlight'
 
-type TabType = 'write' | 'proofread' | 'format' | 'design'
+export type TabType = 'write' | 'proofread' | 'format' | 'design'
 type ScopeType = 'all' | 'selection'
 type FilterType = 'all' | AiBlogEditKind
 
@@ -27,17 +27,18 @@ interface Props {
   context: string
   provider?: AiProvider
   providers: AiProvider[]
+  tab: TabType
+  onTab: (tab: TabType) => void
   onProvider: (provider: AiProvider) => void
 }
 
 export default function AiPanel(props: Props): React.JSX.Element {
-  const { editor, context, provider, providers, onProvider } = props
+  const { editor, context, provider, providers, tab, onProvider, onTab } = props
 
   const { t } = useTranslation()
   const { handleToast } = useToast()
   const { isAsking, aiBlogProvider, aiBlogEdits, handleAiBlogProofread, handleAiBlogEditClear, handleAiBlogEditRemove } = useAi({ provider })
   const [selected, setSelected] = useState<number>(-1)
-  const [tab, setTab] = useState<TabType>('write')
   const [scope, setScope] = useState<ScopeType>('all')
   const [filter, setFilter] = useState<FilterType>('all')
   const [note, setNote] = useState<string>('')
@@ -92,16 +93,16 @@ export default function AiPanel(props: Props): React.JSX.Element {
         </div>
       )}
       <div className={style.tabs}>
-        <button type="button" className={cx(style.tab, tab === 'write' && style.tab_active)} onClick={() => setTab('write')}>
+        <button type="button" className={cx(style.tab, tab === 'write' && style.tab_active)} onClick={() => onTab('write')}>
           {t('textEditor.ai.tabWrite')}
         </button>
-        <button type="button" className={cx(style.tab, tab === 'proofread' && style.tab_active)} onClick={() => setTab('proofread')}>
+        <button type="button" className={cx(style.tab, tab === 'proofread' && style.tab_active)} onClick={() => onTab('proofread')}>
           {t('textEditor.ai.tabProofread')}
         </button>
-        <button type="button" className={cx(style.tab, tab === 'format' && style.tab_active)} onClick={() => setTab('format')}>
+        <button type="button" className={cx(style.tab, tab === 'format' && style.tab_active)} onClick={() => onTab('format')}>
           {t('textEditor.ai.tabFormat')}
         </button>
-        <button type="button" className={cx(style.tab, tab === 'design' && style.tab_active)} onClick={() => setTab('design')}>
+        <button type="button" className={cx(style.tab, tab === 'design' && style.tab_active)} onClick={() => onTab('design')}>
           {t('textEditor.ai.tabDesign')}
         </button>
       </div>

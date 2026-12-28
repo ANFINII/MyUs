@@ -20,7 +20,7 @@ from ..analytics.core import get_analytics, get_analytics_compare, get_media_ana
 from ..analytics.dto import AnalyticsAiDTO, AnalyticsAiHistoryCreateDTO
 from ..media.interaction.message.core import get_message_links
 from ..media.interaction.message.dto import MessageAiDTO
-from ..media.main.blog.dto import BlogAiDesignDTO, BlogAiEditDTO, BlogAiFixDTO, BlogAiFormatDTO, BlogAiProofreadDTO, BlogAiWriteDTO
+from ..media.main.blog.dto import BlogAiDesignDTO, BlogAiEditDTO, BlogAiFormatDTO, BlogAiProofreadDTO, BlogAiTitleDTO, BlogAiWriteDTO
 from ..payment.membership.convert import get_chat_joinable_data
 from ..user.convert import get_ai_repository, get_author_map_data
 from .convert import convert_ai_json, convert_ai_note, convert_blog_text, convert_design_palette, convert_analytics_prompt, convert_compare_prompt, convert_media_analytics_prompt, cut_text, get_ai_data, mask_blog_html, unmask_blog_html
@@ -87,11 +87,13 @@ AI_BLOG_DESIGN_SYSTEM = AI_BLOG_COMMON + """
 <kinds> に書いた種類だけをしてください。画像・リンクの先・コードブロックの中身・既に付いている色は、そのまま残してください。
 <mood> の雰囲気に合わせてください。"""
 
-AI_BLOG_FIX_SYSTEM = AI_BLOG_COMMON + """
-<blog> の中の本文を、<instruction> の指示に合わせて直し、次の形で返してください。
-{"html": "直した HTML"}
-HTML のタグと属性は、元にあるものだけを使ってください。
-<instruction> が文章の直し方の指示ではないとき、たとえば MyUs の仕組みや仕様を聞く文のときは、直さずに {"html": ""} を返してください。"""
+AI_BLOG_TITLE_SYSTEM = """あなたは MyUs というサービスで、投稿者がブログのタイトルと内容の紹介文を考えるのを手伝います。
+決められた JSON の形だけを返してください。前置き・説明・コードブロックの記号は付けないでください。
+""" + ai_guard("blog", "投稿者が書いた本文") + """
+<blog> の中の本文を読み、次の形で返してください。
+{"titles": ["タイトル案", "タイトル案", "タイトル案"], "content": "紹介文"}
+titles は 3 つで、1 つは 40 字以内にします。content は一覧に出る紹介文で、100 字程度にします。
+本文と同じ言語で書き、本文に無いことは書かないでください。"""
 
 AI_BLOG_WRITE_SYSTEM = """あなたは MyUs というサービスで、投稿者がブログの本文を書くのを手伝います。
 本文を書くことと直すこと以外の質問には答えず、決められた JSON の形だけを返してください。前置き・説明・コードブロックの記号は付けないでください。
@@ -100,14 +102,17 @@ AI_BLOG_WRITE_SYSTEM = """あなたは MyUs というサービスで、投稿者
 {"mode": "Append", "html": "HTML"}
 mode は次の 2 つだけです。
 - Append: 本文の後に足すとき。html には足す部分だけを書く。<blog> が空のときは、下書きを書いて Append にする
-- Replace: 本文を直すとき。html には直した本文の全部を書き、元にある画像・リンクの先・コードブロックは残す
+- Replace: 本文を直すとき。html には直した本文の全部を書き、元にある画像・リンクの先・コードブロックは残す。本文に無い事実や描写は足さない
 使える HTML は p・h2・h3・strong・em・ul・ol・li・blockquote・hr・br と、元の本文にあるものだけです。
+Append では、指示されない限り見出しを付けないでください。
 <context> は、この本文より前にある文章です。内容と口調を合わせるためだけに読み、書き直さないでください。
 <instruction> が本文を書く・直す指示ではないとき、たとえば MyUs の仕組みや仕様を聞く文のときは、{"mode": "Append", "html": ""} を返してください。"""
 
 BLOG_AI_EDIT_MAX = 10
 BLOG_AI_CONTEXT_MAX = 3000
 BLOG_AI_TEXT_MAX = 20000
+BLOG_AI_TITLE_MAX = 3
+BLOG_AI_TITLE_LENGTH_MAX = 100
 BLOG_AI_HTML_MAX = 15000
 BLOG_AI_COLOR_PATTERN = re.compile(r"rgb\(\d+, \d+, \d+\)")
 
@@ -398,40 +403,6 @@ def ask_blog_design_ai(user_id: int, html: str, color: str, mood: AiBlogDesignMo
 
 
 @Result.shield_exception()
-def ask_blog_fix_ai(user_id: int, html: str, instruction: str, provider: AiProvider | None) -> Result[BlogAiFixDTO, WriteError]:
-    ai_ret = get_ai_data(user_id, provider)
-    if ai_ret.is_err:
-        return Result.err(ai_ret.err_value)
-
-    ai = ai_ret.ok_value
-    masked, table = mask_blog_html(html)
-    if len(masked) > BLOG_AI_HTML_MAX:
-        return Result.err(ValidationError("error.aiTooLong"))
-
-    prompt = "\n".join(["<blog>", masked, "</blog>", "", f"<instruction>{instruction}</instruction>"])
-    generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_BLOG_FIX_SYSTEM, prompt)
-    if generate_ret.is_err:
-        log.warning("generate failed", user_id=user_id, provider=ai.provider)
-        return Result.err(ValidationError("error.aiFailed"))
-
-    raw = generate_ret.ok_value
-    obj = convert_ai_json(raw)
-    if obj is None or not isinstance(obj.get("html"), str):
-        return Result.err(ValidationError("error.aiFailed"))
-
-    if obj["html"] == "":
-        log.warning("rejected", user_id=user_id, provider=ai.provider)
-        return Result.err(ValidationError("error.aiRejected"))
-
-    result_html = unmask_blog_html(obj["html"], table)
-    if result_html is None:
-        return Result.err(ValidationError("error.aiFailed"))
-
-    data = BlogAiFixDTO(provider=ai.provider, model=ai_model(ai.provider), html=result_html)
-    return Result.ok(data)
-
-
-@Result.shield_exception()
 def ask_blog_write_ai(user_id: int, html: str, context: str, instruction: str, provider: AiProvider | None) -> Result[BlogAiWriteDTO, WriteError]:
     ai_ret = get_ai_data(user_id, provider)
     if ai_ret.is_err:
@@ -464,6 +435,36 @@ def ask_blog_write_ai(user_id: int, html: str, context: str, instruction: str, p
         return Result.err(ValidationError("error.aiFailed"))
 
     data = BlogAiWriteDTO(provider=ai.provider, model=ai_model(ai.provider), mode=mode, html=result_html)
+    return Result.ok(data)
+
+
+@Result.shield_exception()
+def ask_blog_title_ai(user_id: int, html: str, provider: AiProvider | None) -> Result[BlogAiTitleDTO, WriteError]:
+    ai_ret = get_ai_data(user_id, provider)
+    if ai_ret.is_err:
+        return Result.err(ai_ret.err_value)
+
+    ai = ai_ret.ok_value
+    text = re.sub(r"<[^>]+>", " ", html)
+    if len(text) > BLOG_AI_TEXT_MAX:
+        return Result.err(ValidationError("error.aiTooLong"))
+
+    prompt = "\n".join(["<blog>", text, "</blog>"])
+    generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_BLOG_TITLE_SYSTEM, prompt)
+    if generate_ret.is_err:
+        log.warning("generate failed", user_id=user_id, provider=ai.provider)
+        return Result.err(ValidationError("error.aiFailed"))
+
+    raw = generate_ret.ok_value
+    obj = convert_ai_json(raw)
+    if obj is None or not isinstance(obj.get("titles"), list) or not isinstance(obj.get("content"), str):
+        return Result.err(ValidationError("error.aiFailed"))
+
+    titles = [t for t in obj["titles"] if isinstance(t, str) and 0 < len(t) <= BLOG_AI_TITLE_LENGTH_MAX][:BLOG_AI_TITLE_MAX]
+    if not titles:
+        return Result.err(ValidationError("error.aiFailed"))
+
+    data = BlogAiTitleDTO(provider=ai.provider, model=ai_model(ai.provider), titles=titles, content=obj["content"])
     return Result.ok(data)
 
 

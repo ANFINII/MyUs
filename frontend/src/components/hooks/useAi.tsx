@@ -4,11 +4,11 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { deleteAnalyticsAiHistory, postAnalyticsAi, postAnalyticsAiHistory, postAnalyticsCompareAi, postAnalyticsMediaAi } from 'api/internal/analytics'
-import { postBlogAiDesign, postBlogAiFix, postBlogAiFormat, postBlogAiProofread, postBlogAiWrite } from 'api/internal/media/ai'
+import { postBlogAiDesign, postBlogAiFormat, postBlogAiProofread, postBlogAiTitle, postBlogAiWrite } from 'api/internal/media/ai'
 import { postMessageAi } from 'api/internal/media/interaction/message'
 import { deleteSettingCustomAi, getSettingCustom, putSettingCustomAi } from 'api/internal/user/setting'
 import { AnalyticsAiHistoryIn, AnalyticsAiOut, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
-import { BlogAiDesignOut, BlogAiEditOut, BlogAiFixOut, BlogAiFormatOut, BlogAiWriteOut } from 'api/schema/media'
+import { BlogAiDesignOut, BlogAiEditOut, BlogAiTitleOut, BlogAiFormatOut, BlogAiWriteOut } from 'api/schema/media'
 import { MessageAiOut } from 'api/schema/media/interaction/message'
 import { UserCustomOut } from 'api/schema/user/setting'
 import { AiBlogDesignKind, AiBlogDesignMood, AiBlogFormatKind, AiProvider, AnalyticsAiTarget, Fetch, FetchError } from 'utils/constants/enum'
@@ -46,7 +46,7 @@ interface OutProps {
   aiBlogEdits: BlogAiEditOut[]
   aiBlogFormat?: BlogAiFormatOut
   aiBlogDesign?: BlogAiDesignOut
-  aiBlogFix?: BlogAiFixOut
+  aiBlogTitle?: BlogAiTitleOut
   handleAiProvider: (provider: AiProvider) => void
   handleAiKey: (provider: AiProvider, e: ChangeEvent<HTMLInputElement>) => void
   handleAiConnect: (provider: AiProvider) => Promise<void>
@@ -62,8 +62,7 @@ interface OutProps {
   handleAiBlogFormatClear: () => void
   handleAiBlogDesign: (html: string, color: string, mood: AiBlogDesignMood, kinds: AiBlogDesignKind[], instruction: string) => Promise<void>
   handleAiBlogDesignClear: () => void
-  handleAiBlogFix: (html: string, instruction: string) => Promise<void>
-  handleAiBlogFixClear: () => void
+  handleAiBlogTitle: (html: string) => Promise<void>
   handleAiBlogWrite: (html: string, context: string, instruction: string) => Promise<BlogAiWriteOut | undefined>
 }
 
@@ -95,7 +94,7 @@ export function useAi(props: Props = {}): OutProps {
   const [aiBlogEdits, setAiBlogEdits] = useState<BlogAiEditOut[]>([])
   const [aiBlogFormat, setAiBlogFormat] = useState<BlogAiFormatOut>()
   const [aiBlogDesign, setAiBlogDesign] = useState<BlogAiDesignOut>()
-  const [aiBlogFix, setAiBlogFix] = useState<BlogAiFixOut>()
+  const [aiBlogTitle, setAiBlogTitle] = useState<BlogAiTitleOut>()
 
   const aiProvider = provider ?? selectedProvider ?? user.aiProvider
   const aiProviders = user.aiProviders
@@ -105,7 +104,6 @@ export function useAi(props: Props = {}): OutProps {
   const handleAiBlogEditClear = () => setAiBlogEdits([])
   const handleAiBlogFormatClear = () => setAiBlogFormat(undefined)
   const handleAiBlogDesignClear = () => setAiBlogDesign(undefined)
-  const handleAiBlogFixClear = () => setAiBlogFix(undefined)
   const handleAiBlogEditRemove = (index: number) => setAiBlogEdits((edits) => edits.filter((_, i) => i !== index))
 
   const handleAiCustom = async () => {
@@ -200,12 +198,12 @@ export function useAi(props: Props = {}): OutProps {
     setAiBlogDesign(ret.value)
   }
 
-  const handleAiBlogFix = async (html: string, instruction: string) => {
+  const handleAiBlogTitle = async (html: string) => {
     handleAsking(true)
-    const ret = await postBlogAiFix({ html, instruction, provider: aiProvider })
+    const ret = await postBlogAiTitle({ html, provider: aiProvider })
     handleAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
-    setAiBlogFix(ret.value)
+    setAiBlogTitle(ret.value)
   }
 
   const handleAiBlogWrite = async (html: string, context: string, instruction: string): Promise<BlogAiWriteOut | undefined> => {
@@ -231,7 +229,7 @@ export function useAi(props: Props = {}): OutProps {
     aiBlogEdits,
     aiBlogFormat,
     aiBlogDesign,
-    aiBlogFix,
+    aiBlogTitle,
     handleAiProvider,
     handleAiKey,
     handleAiConnect,
@@ -247,8 +245,7 @@ export function useAi(props: Props = {}): OutProps {
     handleAiBlogFormatClear,
     handleAiBlogDesign,
     handleAiBlogDesignClear,
-    handleAiBlogFix,
-    handleAiBlogFixClear,
+    handleAiBlogTitle,
     handleAiBlogWrite,
   }
 }

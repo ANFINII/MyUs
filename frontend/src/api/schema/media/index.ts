@@ -282,16 +282,16 @@ export interface BlogAiDesignOut {
   changes: string[]
 }
 
-export interface BlogAiFixIn {
+export interface BlogAiTitleIn {
   html: string
-  instruction: string
   provider?: AiProvider
 }
 
-export interface BlogAiFixOut {
+export interface BlogAiTitleOut {
   provider: AiProvider
   model: string
-  html: string
+  titles: string[]
+  content: string
 }
 
 export interface BlogAiWriteIn {
