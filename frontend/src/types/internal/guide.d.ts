@@ -3,6 +3,7 @@ export interface GuideText {
   lead: string
   need?: Record<string, string>
   steps?: Record<string, string>
+  termsTitle?: string
   terms?: Record<string, { name: string; text: string }>
   tips?: Record<string, string>
   media?: Record<string, string>

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { GuideKey, guideNeeds, guideNexts, guideSections, guideStepLinks } from 'utils/constants/guide'
+import { GuideKey, guideNeeds, guideNexts, guideSections, guideStepLinks, guideStepShots } from 'utils/constants/guide'
 import { guidePath } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { useGuide } from 'components/hooks/useGuide'
@@ -9,6 +9,7 @@ import TextLink from 'components/widgets/TextLink'
 import GuideExtra from './Extra'
 import PriceTable from './PriceTable'
 import SaleMedia from './SaleMedia'
+import ScreenShot from './ScreenShot'
 import GuideStepLinks from './StepLinks'
 import style from './Detail.module.scss'
 
@@ -26,9 +27,10 @@ export default function GuideDetail(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const pages = useGuide()
 
-  const { title, lead, need = {}, steps = {}, terms = {}, tips = {}, media, liveSteps = {}, liveTips = {} } = pages[guideKey]
+  const { title, lead, need = {}, steps = {}, termsTitle, terms = {}, tips = {}, media, liveSteps = {}, liveTips = {} } = pages[guideKey]
   const needLinks = guideNeeds[guideKey]
   const stepLinks = guideStepLinks[guideKey]
+  const stepShots = guideStepShots[guideKey]
   const stepItems = [...Object.entries(steps), ...Object.entries(liveSteps).map(([key, text]) => [`live_${key}`, text] as const)]
   const tipItems = [...Object.values(tips), ...Object.values(liveTips)]
 
@@ -86,12 +88,20 @@ export default function GuideDetail(props: Props): React.JSX.Element {
                     {text}
                     {stepLinks?.[key] && <GuideStepLinks links={stepLinks[key]} />}
                     {media && key === 's4' && <SaleMedia texts={media} />}
+                    {stepShots?.[key] && (
+                      <div className={style.shots}>
+                        {stepShots[key].map((name) => (
+                          <ScreenShot key={name} name={name} alt={title} />
+                        ))}
+                      </div>
+                    )}
                   </li>
                 ))}
               </ol>
             </>
           )}
 
+          {termsTitle && <h2>{termsTitle}</h2>}
           {Object.keys(terms).length > 0 && (
             <dl className={cx(style.terms, guideKey === 'manageView' && style.numbered)}>
               {Object.entries(terms).map(([key, { name, text }]) => (

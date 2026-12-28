@@ -115,6 +115,21 @@ export const guideStepLinks: Partial<Record<GuideKey, Partial<Record<string, rea
   claude: { s1: ['claudeKey'], s2: ['claudeBilling'], s3: ['claudeKeyHelp'] },
 }
 
+export const guideStepShots: Partial<Record<GuideKey, Partial<Record<string, readonly string[]>>>> = {
+  signup: { s1: ['signup_start'], s2: ['signup_email'], s4: ['signup_name', 'signup_birthday'] },
+  login: { s1: ['login'] },
+  password: { s2: ['password'] },
+  withdrawal: { s3: ['withdrawal'] },
+  planApply: { s1: ['plan_apply_card'], s2: ['plan_apply'] },
+  planChange: { s1: ['plan_change_card'], s2: ['plan_change'] },
+  planPayment: { s1: ['plan_payment'] },
+  planCancel: { s2: ['plan_cancel'] },
+  planResume: { s1: ['plan_resume'] },
+  sale: { s2: ['sale_price'], s5: ['sale_create'] },
+  saleStop: { s2: ['sale_stop'], s3: ['sale_stop_save'] },
+  advertiseApply: { s2: ['advertise_type'], s3: ['advertise_form'], s4: ['advertise_region'], s5: ['advertise_total', 'advertise_apply'] },
+}
+
 export const guideNexts: Record<GuideKey, readonly GuideKey[]> = {
   signup: ['profile', 'mypage'],
   login: ['password', 'profile'],
