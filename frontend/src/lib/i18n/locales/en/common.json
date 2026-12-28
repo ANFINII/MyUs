@@ -637,6 +637,7 @@
       "publishedAt": "Publish at",
       "limited": "Members only",
       "limitedHint": "Open a membership to use this.",
+      "limitedChannel": "Edit channel",
       "limitedSetting": "Go to My page settings",
       "channel": "Channel",
       "category": "Category",
@@ -2061,7 +2062,7 @@
           "howto": {
             "h1": "In Manage, open Audio and choose an audio file and a cover image.",
             "h2": "Use Add lyric timing to record a time for each line while the song plays.",
-            "h3": "To offer hi-res audio, upload a 24bit FLAC on the edit page and set a price."
+            "h3": "To offer hi-res audio, upload a 24bit FLAC on the create or edit page and set a price."
           },
           "spec": {
             "s1": "MP3 files are used as is. WAV, FLAC, AAC, and others are converted to 320kbps MP3 for playback.",
@@ -2148,7 +2149,7 @@
           },
           "howto": {
             "h1": "In Manage, open Picture, choose up to 5 images and the thumbnail shown in lists.",
-            "h2": "Set a price on the edit page to offer the originals.",
+            "h2": "Set a price on the create or edit page to offer the originals.",
             "h3": "Use the switch to choose whether commercial use is allowed."
           },
           "spec": {
@@ -2180,7 +2181,7 @@
             "h1": "In Manage, open Chat and choose a topic, description, and thumbnail to open a room.",
             "h2": "You can set a deadline for posting. Without one, there is no deadline.",
             "h3": "Reply to a message to start a thread.",
-            "h4": "To make it paid, set a price on the edit page. If the chat has a deadline, also set when sales close."
+            "h4": "To make it paid, set a price on the create or edit page. If the chat has a deadline, also set when sales close."
           },
           "spec": {
             "s1": "Messages reach everyone in the room right away.",
@@ -2308,6 +2309,22 @@
             "i9": "Review and submit to return to MyUs. You're done when Payout account in My page settings shows Registered. If you stop partway, you can continue from Register account."
           }
         },
+        "sale": {
+          "title": "How to sell paid content",
+          "items": {
+            "i1": "Register an account by following “How to register a payout account”.",
+            "i2": "In Manage, choose Audio, Blog, Comic, Picture, or Chat, and open the create or edit page.",
+            "i3": "Turn on “Sell this”. If you can’t, follow the message below it to check your plan or payout account.",
+            "i4": "Enter a “Price” in steps of 10 yen. The allowed range is in the table at the top of this section.",
+            "i5": "For audio, choose a 24-bit FLAC file at 48kHz to 192kHz under “Hi-Res audio (FLAC)”.",
+            "i6": "For a blog, write the part only buyers can read in “Paid section”.",
+            "i7": "For a comic, enter how many pages can be previewed in “Free pages”.",
+            "i8": "For pictures, decide whether to turn on “Allow buyers to use it commercially”.",
+            "i9": "For a chat, only if you set a “Period”, set “Sales close” to a date before the period ends.",
+            "i10": "Select “Create” for a new work, or “Save” for one you have already posted.",
+            "i11": "To stop selling, turn on “Stop selling” on the edit page and select “Save”. People who bought it keep access."
+          }
+        },
         "currency": {
           "title": "Currency and prices",
           "items": {
@@ -2320,6 +2337,18 @@
           "items": {
             "i1": "If even one person has a work, you can't make it free or delete it. This keeps it available to the people who have it.",
             "i2": "For pictures, the creator decides whether supporters may use them commercially."
+          }
+        },
+        "membershipOpen": {
+          "title": "How to open a membership",
+          "items": {
+            "i1": "Register an account by following “How to register a payout account”.",
+            "i2": "In Manage, open Channel and select the channel name to open its edit page.",
+            "i3": "Select “Open” in the “Membership” field.",
+            "i4": "Turn on “Open a membership”. If you can’t, the message below it tells you what is missing.",
+            "i5": "Enter the “Monthly price” and “Introduction”, then select “Open”.",
+            "i6": "To show a work only to members, turn on “Members only” on its create or edit page.",
+            "i7": "To change the price or introduction, select “Edit” in the same field. To close the membership, turn off “Open a membership” and select “Save”."
           }
         },
         "membership": {
@@ -2339,13 +2368,28 @@
           "price": "From ¥100 per week, based on the number of active users, the number of weeks, the regions, and whether it is an image or a video.",
           "note": "The fee for a site-wide ad is paid to MyUs and is separate from the 85% that creators receive. Part of it is shared with channels that have turned on ad earnings."
         },
+        "advertiseApply": {
+          "title": "How to apply for a site-wide ad",
+          "items": {
+            "i1": "In Manage, open Advertise and select “New”.",
+            "i2": "Under “Ad type”, choose “Site-wide ad”.",
+            "i3": "Enter the “Title”, “Link URL”, “Description”, and “Image”. Add a video only if you want one.",
+            "i4": "Choose the “Regions” and “Period”.",
+            "i5": "Check the “Total” and the notes below it, then select “Buy”. No refunds after you buy it.",
+            "i6": "Pay on the payment page. The ad starts running that day.",
+            "i7": "If you come back without paying, the ad is listed as “Unpaid”. Select its title to open the edit page, then select “Buy” to continue, or “Cancel application” to stop.",
+            "i8": "Once the ad is running, open its details from the ad list to see plays and clicks."
+          }
+        },
         "adShare": {
           "title": "Receiving ad earnings",
           "items": {
             "i1": "Channels with at least 100 subscribers and 5,000 views in the last 90 days are eligible. These conditions may change without notice.",
-            "i2": "Register a bank account, then turn on ad earnings on the channel edit page under Channel in Manage. Sharing starts from that moment.",
-            "i3": "You receive 70% of the site-wide ad fees spent on that channel’s posts.",
-            "i4": "Earnings are sent to your account on or after the 10th of the following month. Amounts under ¥1,000 are carried over."
+            "i2": "Register an account by following “How to register a payout account”.",
+            "i3": "In Manage, open Channel and select the channel name to open its edit page.",
+            "i4": "Select “Turn on” in the “Ad earnings” field. Sharing starts from that moment.",
+            "i5": "You receive 70% of the site-wide ad fees spent on that channel’s posts.",
+            "i6": "Earnings are sent to your account on or after the 10th of the following month. Amounts under ¥1,000 are carried over."
           }
         }
       },
@@ -2397,6 +2441,52 @@
           }
         }
       },
+      "ai": {
+        "nav": "AI",
+        "eyebrow": "AI",
+        "title": "Connect your own AI",
+        "lead": "Add an API key from Gemini, OpenAI, or Claude to use AI in chats, the blog editor, and analytics. You pay each AI company directly.",
+        "gemini": {
+          "title": "How to get a Gemini API key",
+          "items": {
+            "i1": "Open the API keys page in Google AI Studio and sign in with your Google account.",
+            "i2": "Check the pricing and what you can use for free in the official guide.",
+            "i3": "Create an API key and copy it. If you are new, a key is created automatically after you accept the terms.",
+            "i4": "Never share your key with anyone."
+          }
+        },
+        "openai": {
+          "title": "How to get an OpenAI API key",
+          "items": {
+            "i1": "Open the API keys page on OpenAI and log in.",
+            "i2": "Set up payment for the API. It is billed separately from ChatGPT.",
+            "i3": "Create an API key and copy it. The full key is shown only when you create it. If you lose it, create a new one.",
+            "i4": "Never share your key with anyone."
+          }
+        },
+        "claude": {
+          "title": "How to get a Claude API key",
+          "items": {
+            "i1": "Open the API keys page in the Claude Console and log in.",
+            "i2": "Buy credits for the API. They are separate from paid Claude plans.",
+            "i3": "Create an API key and copy it. The full key is shown only when you create it. If you lose it, create a new one.",
+            "i4": "For the key’s scope, choose a workspace, not “Organization”. “Organization” keys don’t work on MyUs.",
+            "i5": "If you give the key an expiration date, it stops working on MyUs after that date. Connect again with a new key.",
+            "i6": "Never share your key with anyone."
+          }
+        },
+        "connect": {
+          "title": "How to set it up on MyUs",
+          "items": {
+            "i1": "Open Custom settings and select “Edit”.",
+            "i2": "Under “AI”, paste the key into the “API key” field for the company you use, then select “Connect”. If you can’t type in the field, check the plan table for plans that include AI.",
+            "i3": "You’re done when it shows “Connected”. The connection is kept even if you don’t select “Save”.",
+            "i4": "If you connect two or more, choose the one you usually use and select “Save”. It is marked “Default”.",
+            "i5": "Even when connected, AI may fail if you haven’t set up payment with the AI company.",
+            "i6": "To stop, select “Disconnect”. The key saved on MyUs is deleted too."
+          }
+        }
+      },
       "plan": {
         "nav": "Plans",
         "eyebrow": "PLANS",
@@ -2409,7 +2499,18 @@
           "analytics": "Analytics"
         },
         "link": "See monthly prices on the plans page",
-        "groupDetail": "About {{group}} features"
+        "groupDetail": "About {{group}} features",
+        "apply": {
+          "title": "How to buy, change, or cancel a plan",
+          "items": {
+            "i1": "On the Plans page, select “Change plan” and choose a plan.",
+            "i2": "Check the price and select “Buy”. The first time, you go to the payment page.",
+            "i3": "If you are already on a paid plan, it changes right away. The difference is prorated and settled on your next bill.",
+            "i4": "To change your card, select “Update payment method” on the Plans page.",
+            "i5": "To cancel, select “Change plan”, then “Cancel subscription” on the next page. You can keep using your plan until the next renewal date.",
+            "i6": "Until the next renewal date, you can select “Undo cancellation” on the Plans page to keep your plan."
+          }
+        }
       },
       "faq": {
         "nav": "FAQ",
@@ -2440,6 +2541,25 @@
             "q": "If I cancel, are my series and playlists deleted?",
             "a": "No. They stay visible and playable. You can still add songs to playlists and edit them. To create or edit a series, switch back to a paid plan."
           }
+        }
+      },
+      "external": {
+        "label": "Reference",
+        "notice": "Screens, steps, and links on external services may change. If they differ from this guide, follow the official instructions of that service.",
+        "links": {
+          "stripeStart": "Getting started with Stripe",
+          "stripeBank": "Add a bank account",
+          "stripePostBank": "Payouts to Japan Post Bank",
+          "stripeDocument": "Accepted documents",
+          "geminiKey": "API keys page",
+          "geminiKeyHelp": "About API keys",
+          "geminiBilling": "About billing",
+          "openaiKey": "API keys page",
+          "openaiKeyHelp": "About API keys",
+          "openaiBilling": "Billing page",
+          "claudeKey": "API keys page",
+          "claudeKeyHelp": "About API keys",
+          "claudeBilling": "About billing"
         }
       }
     },

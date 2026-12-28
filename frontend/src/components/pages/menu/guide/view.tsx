@@ -1,18 +1,19 @@
 import { useTranslation } from 'react-i18next'
+import { GuideLinkKey } from 'utils/constants/guide'
 import cx from 'utils/functions/cx'
 import { usePlans } from 'components/hooks/usePlans'
-import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
 import Link from 'components/parts/Link'
 import Toc from 'components/widgets/Toc'
 import TocBar from 'components/widgets/Toc/Bar'
 import CollectGuide from './CollectGuide'
+import GuideDetails from './Details'
 import MediaGuide from './MediaGuide'
 import PlanCompare from './PlanCompare'
 import GuideSection from './Section'
 import style from './Guide.module.scss'
 
-const NAV_KEYS = ['start', 'media', 'collect', 'support', 'connect', 'plan', 'faq'] as const
+const NAV_KEYS = ['start', 'media', 'collect', 'support', 'connect', 'ai', 'plan', 'faq'] as const
 
 const STEPS = [
   { key: 'signup', href: '/account/signup' },
@@ -30,13 +31,22 @@ const SUPPORT_ROWS = [
   { key: 'membership', media: 'all' },
 ] as const
 
-const SUPPORT_NOTES = ['begin', 'seller', 'currency', 'after', 'membership', 'adShare'] as const
+const SUPPORT_NOTES = ['begin', 'seller', 'sale', 'currency', 'after', 'membershipOpen', 'membership', 'advertiseApply', 'adShare'] as const
+const SUPPORT_NUMBERED: readonly string[] = ['seller', 'sale', 'membershipOpen', 'advertiseApply', 'adShare']
 const CONNECT_KEYS = ['follow', 'subscribe', 'comment', 'share', 'notice', 'searchTag', 'quip', 'related', 'watch', 'advertise'] as const
+const AI_KEYS = ['gemini', 'openai', 'claude', 'connect'] as const
 const FAQ_KEYS = ['encode', 'bitrate', 'loudness', 'picture', 'resume', 'cancel'] as const
 const HERO_IMAGES = ['hero_audio_list', 'hero_picture_detail', 'hero_video_list'] as const
 
+const SELLER_LINKS: Record<string, readonly GuideLinkKey[]> = { i1: ['stripeStart'], i7: ['stripeBank', 'stripePostBank'], i8: ['stripeDocument'] }
+
+const AI_LINKS: Partial<Record<(typeof AI_KEYS)[number], Record<string, readonly GuideLinkKey[]>>> = {
+  gemini: { i1: ['geminiKey'], i2: ['geminiBilling'], i3: ['geminiKeyHelp'] },
+  openai: { i1: ['openaiKey'], i2: ['openaiBilling'], i3: ['openaiKeyHelp'] },
+  claude: { i1: ['claudeKey'], i2: ['claudeBilling'], i3: ['claudeKeyHelp'] },
+}
+
 export default function Guide(): React.JSX.Element {
-  const router = useRouter()
   const { t } = useTranslation()
   const plans = usePlans()
 
@@ -134,14 +144,14 @@ export default function Guide(): React.JSX.Element {
                   <p className={style.advertise_note}>{t('menu.guide.support.advertise.note')}</p>
                 </div>
                 {SUPPORT_NOTES.map((key) => (
-                  <details key={key} id={`support_${key}`} open={router.hash === `support_${key}`} className={style.details}>
-                    <summary>{t(`menu.guide.support.${key}.title`)}</summary>
-                    <ul className={cx(key === 'seller' && style.numbered)}>
-                      {Object.values(t(`menu.guide.support.${key}.items`, { returnObjects: true })).map((text) => (
-                        <li key={text}>{text}</li>
-                      ))}
-                    </ul>
-                  </details>
+                  <GuideDetails
+                    key={key}
+                    id={`support_${key}`}
+                    title={t(`menu.guide.support.${key}.title`)}
+                    items={t(`menu.guide.support.${key}.items`, { returnObjects: true })}
+                    links={key === 'seller' ? SELLER_LINKS : undefined}
+                    isNumbered={SUPPORT_NUMBERED.includes(key)}
+                  />
                 ))}
               </div>
             </div>
@@ -161,6 +171,12 @@ export default function Guide(): React.JSX.Element {
             </div>
           </GuideSection>
 
+          <GuideSection id="ai" eyebrow={t('menu.guide.ai.eyebrow')} title={t('menu.guide.ai.title')} lead={t('menu.guide.ai.lead')} isExpand>
+            {AI_KEYS.map((key) => (
+              <GuideDetails key={key} id={`ai_${key}`} title={t(`menu.guide.ai.${key}.title`)} items={t(`menu.guide.ai.${key}.items`, { returnObjects: true })} links={AI_LINKS[key]} isNumbered />
+            ))}
+          </GuideSection>
+
           <GuideSection
             id="plan"
             eyebrow={t('menu.guide.plan.eyebrow')}
@@ -173,6 +189,9 @@ export default function Guide(): React.JSX.Element {
             }
           >
             <PlanCompare plans={comparePlans} />
+            <div className={style.plan_apply}>
+              <GuideDetails id="plan_apply" title={t('menu.guide.plan.apply.title')} items={t('menu.guide.plan.apply.items', { returnObjects: true })} isNumbered />
+            </div>
           </GuideSection>
 
           <GuideSection id="faq" eyebrow={t('menu.guide.faq.eyebrow')} title={t('menu.guide.faq.title')} isExpand>

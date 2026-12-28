@@ -21,7 +21,7 @@ export default function LimitedToggle(props: Props): React.JSX.Element {
   return (
     <>
       <ToggleField label={t('manage.form.limited')} isActive={isActive} disable={!isOpen} onClick={isOpen ? onClick : undefined} />
-      {!isOpen && <PlanHint text={t('manage.form.limitedHint')} href="/setting/mypage" linkText={t('manage.form.limitedSetting')} />}
+      {!isOpen && <PlanHint text={t('manage.form.limitedHint')} href={`/manage/channel/${channelUlid}`} linkText={t('manage.form.limitedChannel')} />}
     </>
   )
 }

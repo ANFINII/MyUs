@@ -231,6 +231,17 @@
     list-style: decimal;
   }
 
+  .refs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    font-size: 12px;
+
+    span {
+      color: rgb(110, 115, 140);
+    }
+  }
+
   li + li {
     margin-top: 4px;
   }
@@ -813,6 +824,10 @@
       color: rgb(110, 115, 140);
     }
   }
+}
+
+.plan_apply {
+  margin-top: 8px;
 }
 
 .faq {
