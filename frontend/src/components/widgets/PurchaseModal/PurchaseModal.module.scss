@@ -1,0 +1,9 @@
+.purchase {
+  section {
+    border: none;
+
+    > :first-child {
+      padding-right: 48px;
+    }
+  }
+}

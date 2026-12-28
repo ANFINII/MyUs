@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 800px;
+  max-width: 600px;
   margin: 0 auto;
   border: 1px solid rgb(230, 230, 230);
   border-radius: 12px;
@@ -35,6 +35,24 @@
     margin: 0;
     font-size: 14px;
     color: rgb(80, 80, 80);
+  }
+
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 8px 0 0 0;
+    font-size: 14px;
+
+    .data {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+
+      dd {
+        margin: 0;
+      }
+    }
   }
 
   .band {
@@ -110,20 +128,6 @@
     }
   }
 
-  &.compact {
-    .head {
-      padding: 16px;
-    }
-
-    .title {
-      font-size: 15px;
-    }
-
-    .band {
-      gap: 12px;
-      padding: 16px;
-    }
-  }
 }
 
 @media screen and (max-width: 760px) {

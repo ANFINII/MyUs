@@ -52,7 +52,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
                 <MediaAsideButton />
               </div>
               <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} isFade={isLocked} />
-              {isLocked && product && <Paywall kind="read" title={t('media.blog.paywallTitle')} labels={labels} channel={other.channel} product={product} queryKey={queryKeys.mediaBlog(other.ulid)} />}
+              {isLocked && product && <Paywall kind="read" heading={t('media.blog.paywallTitle')} title={other.title} labels={labels} isCenter channel={other.channel} product={product} queryKey={queryKeys.mediaBlog(other.ulid)} />}
               <MediaSeriesPager
                 series={series}
                 mediaPath={MediaPath.Blog}

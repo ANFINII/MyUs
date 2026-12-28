@@ -10,6 +10,11 @@ export const AD_REGIONS = regionList.map((r) => r.value)
 export const AD_PRICE_PARAMS: AdvertisePriceIn = { weeks: AD_WEEKS_MIN, format: AdFormat.Image, regions: AD_REGIONS }
 const AD_VIDEO_MAX_SECONDS = 300
 
+export const AD_FORMAT_KEYS = {
+  [AdFormat.Image]: 'manage.advertise.formatImage',
+  [AdFormat.Video]: 'manage.advertise.formatVideo',
+} as const
+
 export const adFormat = (duration: number): AdFormat => {
   if (duration <= 0) return AdFormat.Image
   return AdFormat.Video

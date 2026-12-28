@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
+import { Option } from 'types/internal/common'
 import { PurchaseKind } from 'types/internal/payment'
 import { ChannelOut } from 'api/schema/channel'
 import { MoneyOut } from 'api/schema/payment'
-import cx from 'utils/functions/cx'
 import { formatPrice } from 'utils/functions/price'
 import { useUser } from 'components/hooks/useUser'
 import Avatar from 'components/parts/Avatar'
@@ -13,16 +13,16 @@ interface Props {
   kind: PurchaseKind
   title: string
   labels?: string[]
+  rows?: Option[]
   channel?: ChannelOut
   price: MoneyOut
   isClosed?: boolean
   isReflecting?: boolean
-  isCompact?: boolean
   button?: React.ReactNode
 }
 
 export default function PurchaseWall(props: Props): React.JSX.Element {
-  const { kind, title, labels = [], channel, price, isClosed, isReflecting, isCompact, button } = props
+  const { kind, title, labels = [], rows = [], channel, price, isClosed, isReflecting, button } = props
 
   const { t, i18n } = useTranslation()
   const { user } = useUser()
@@ -30,7 +30,7 @@ export default function PurchaseWall(props: Props): React.JSX.Element {
   const isMonthly = kind === 'plan' || kind === 'planChange'
 
   return (
-    <section className={cx(style.wall, isCompact && style.compact)}>
+    <section className={style.wall}>
       <div className={style.head}>
         {channel && (
           <div className={style.channel}>
@@ -40,6 +40,16 @@ export default function PurchaseWall(props: Props): React.JSX.Element {
         )}
         <h3 className={style.title}>{title}</h3>
         {!isClosed && labels.map((label) => <p key={label} className={style.label}>{label}</p>)}
+        {rows.length > 0 && (
+          <dl className={style.rows}>
+            {rows.map((row) => (
+              <div key={row.label} className={style.data}>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
       <div className={style.band}>
         {isReflecting || isClosed ? (

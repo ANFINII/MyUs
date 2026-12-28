@@ -8,7 +8,7 @@ import { getPaymentAdPrice, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdvertiseOut, AdvertiseUpdateIn } from 'api/schema/advertise'
 import { MoneyOut } from 'api/schema/payment'
 import { AdFormat, AdStatus, AdType, Fetch, FetchError, Region } from 'utils/constants/enum'
-import { adFormat, isAdVideoLong } from 'utils/functions/advertise'
+import { AD_FORMAT_KEYS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
 import { videoDuration } from 'utils/functions/file'
 import { usePayment } from 'components/hooks/usePayment'
 import { useRequired } from 'components/hooks/useRequired'
@@ -24,6 +24,7 @@ import ToggleField from 'components/parts/Input/ToggleField'
 import Modal from 'components/parts/Modal'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
+import PurchaseModal from 'components/widgets/PurchaseModal'
 import PriceSummary from '../PriceSummary'
 import RegionSelect from '../RegionSelect'
 import TypeSelect from '../TypeSelect'
@@ -43,7 +44,8 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { error, validate } = useRequired()
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
-  const [isModal, setIsModal] = useState<boolean>(false)
+  const [isCancelModal, setIsCancelModal] = useState<boolean>(false)
+  const [isPayModal, setIsPayModal] = useState<boolean>(false)
   const [isCanceling, setIsCanceling] = useState<boolean>(false)
   const [estimateFormat, setEstimateFormat] = useState<AdFormat>(format)
   const [estimate, setEstimate] = useState<MoneyOut>(price)
@@ -54,7 +56,8 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const isUnpaidCanceled = status === AdStatus.Canceled && !endsOn
 
   const handleBack = () => router.push('/manage/advertise')
-  const handleModal = () => setIsModal(!isModal)
+  const handleCancelModal = () => setIsCancelModal(!isCancelModal)
+  const handlePayModal = () => setIsPayModal(!isPayModal)
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
@@ -106,6 +109,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
     const isSaved = await handleSave()
     if (!isSaved) {
       handleLoading(false)
+      setIsPayModal(false)
       return
     }
     await handlePayment((locale) => postPaymentAdCheckout({ advertiseUlid: data.ulid, locale }))
@@ -119,7 +123,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
-    setIsModal(false)
+    setIsCancelModal(false)
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdvertiseAll })
   }
 
@@ -132,8 +136,8 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      {isPending && <Button name={t('action.apply')} color="purple" size="s" loading={loading} onClick={handlePay} />}
-      {isPending && <Button name={t('manage.advertise.cancelApply')} color="red" size="s" disabled={loading} onClick={handleModal} />}
+      {isPending && <Button name={t('action.apply')} color="purple" size="s" onClick={handlePayModal} />}
+      {isPending && <Button name={t('manage.advertise.cancelApply')} color="red" size="s" disabled={loading} onClick={handleCancelModal} />}
       <Button name={t('action.save')} color="green" size="s" loading={loading} onClick={handleForm} />
       <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
@@ -166,13 +170,27 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
           )}
         </VStack>
       </form>
+      {isPending && isAll && (
+        <PurchaseModal
+          open={isPayModal}
+          onClose={handlePayModal}
+          kind="advertise"
+          title={values.title}
+          rows={[
+            { label: t('manage.advertise.weeks'), value: t('manage.advertise.weeksOption', { count: weeks }) },
+            { label: t('manage.advertise.format'), value: t(AD_FORMAT_KEYS[estimateFormat]) },
+          ]}
+          price={estimate}
+          button={<Button name={t('action.apply')} color="purple" loading={loading} onClick={handlePay} />}
+        />
+      )}
       <Modal
-        open={isModal}
-        onClose={handleModal}
+        open={isCancelModal}
+        onClose={handleCancelModal}
         title={t('manage.advertise.cancelApply')}
         actions={[
           { name: t('manage.advertise.cancelApply'), color: 'red', loading: isCanceling, onClick: handleCancel },
-          { name: t('status.back'), color: 'white', disabled: isCanceling, onClick: handleModal },
+          { name: t('status.back'), color: 'white', disabled: isCanceling, onClick: handleCancelModal },
         ]}
         size="s"
       >

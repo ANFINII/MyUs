@@ -5,9 +5,10 @@ import { postAdvertise } from 'api/internal/advertise'
 import { getPaymentAdPrice, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdvertiseCreateIn, AdvertiseListOut, AdvertisePriceOut } from 'api/schema/advertise'
 import { AdFormat, AdType, FetchError, Region } from 'utils/constants/enum'
-import { AD_LIMIT, AD_PRICE_PARAMS, AD_WEEKS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
+import { AD_FORMAT_KEYS, AD_LIMIT, AD_PRICE_PARAMS, AD_WEEKS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
 import { videoDuration } from 'utils/functions/file'
+import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -22,6 +23,7 @@ import Textarea from 'components/parts/Input/Textarea'
 import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
+import PurchaseModal from 'components/widgets/PurchaseModal'
 import PriceSummary from '../PriceSummary'
 import RegionSelect from '../RegionSelect'
 import TypeSelect from '../TypeSelect'
@@ -37,10 +39,11 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const isOneLimit = advertises.items.filter((a) => a.type === AdType.One).length >= AD_LIMIT
 
   const router = useRouter()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
+  const [isModal, setIsModal] = useState<boolean>(false)
   const [format, setFormat] = useState<AdFormat>(AdFormat.Image)
   const [duration, setDuration] = useState<number>(0)
   const [estimate, setEstimate] = useState<AdvertisePriceOut>(price)
@@ -51,6 +54,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const weekOptions = AD_WEEKS.map((weeks) => ({ label: t('manage.advertise.weeksOption', { count: weeks }), value: String(weeks) }))
 
   const handleBack = () => router.push('/manage/advertise')
+  const handleModal = () => setIsModal(!isModal)
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
@@ -91,17 +95,12 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
     if (isAll && !isAdVideoLong(nextDuration)) await handlePrice(values.weeks, nextFormat, values.regions)
   }
 
-  const handleForm = async () => {
-    const { title, url, content, endsOn, image } = values
-    if (!validate(isAll ? { title, url, content, image } : { title, url, content, image, endsOn })) return
-    if (isVideoLong) {
-      handleToast('error.adVideoTooLong', true)
-      return
-    }
+  const handleCreate = async () => {
     handleLoading(true)
     const ret = await postAdvertise(values)
     if (ret.isErr()) {
       handleLoading(false)
+      setIsModal(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
@@ -119,9 +118,20 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
     router.push(checkoutRet.value.url)
   }
 
+  const handleForm = async () => {
+    const { title, url, content, endsOn, image } = values
+    if (!validate(isAll ? { title, url, content, image } : { title, url, content, image, endsOn })) return
+    if (isVideoLong) {
+      handleToast('error.adVideoTooLong', true)
+      return
+    }
+    if (isAll) return handleModal()
+    await handleCreate()
+  }
+
   const button = (
     <HStack gap="4">
-      <Button name={isAll ? t('action.apply') : t('action.create')} color={isAll ? 'purple' : 'green'} size="s" loading={loading} onClick={handleForm} />
+      <Button name={isAll ? t('action.apply') : t('action.create')} color={isAll ? 'purple' : 'green'} size="s" loading={!isAll && loading} onClick={handleForm} />
       <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
   )
@@ -156,6 +166,19 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
           )}
         </VStack>
       </form>
+      <PurchaseModal
+        open={isModal}
+        onClose={handleModal}
+        kind="advertise"
+        title={values.title}
+        rows={[
+          { label: t('manage.advertise.weekly'), value: formatPrice(estimate.weekly.amount, estimate.weekly.currency, i18n.language) },
+          { label: t('manage.advertise.weeks'), value: t('manage.advertise.weeksOption', { count: values.weeks }) },
+          { label: t('manage.advertise.format'), value: t(AD_FORMAT_KEYS[format]) },
+        ]}
+        price={estimate.price}
+        button={<Button name={t('action.apply')} color="purple" loading={loading} onClick={handleCreate} />}
+      />
     </Main>
   )
 }

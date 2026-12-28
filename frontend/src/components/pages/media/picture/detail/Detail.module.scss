@@ -6,25 +6,3 @@
     -webkit-touch-callout: none;
   }
 }
-
-.original {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 12px;
-  margin-top: 16px;
-  border: 1px solid rgb(230, 230, 230);
-  border-radius: 8px;
-
-  .original_title {
-    font-size: 15px;
-    font-weight: bold;
-  }
-
-  .original_label {
-    flex: 1;
-    font-size: 13px;
-    color: rgb(120, 120, 120);
-  }
-}

@@ -435,6 +435,10 @@ const { t } = useTranslation()
 - 待っている間は、文字を変えず、`Button` の `loading` で見せる
 - 置き換えないもの: 文字のリンクの形・全幅の「もっと見る」の帯・アイコンだけのボタン・動画の上のボタン・チップ。迷ったら聞く
 
+## 購入の確認
+
+- 支払の確認は、どれも `widgets/PurchaseModal` で出す。画面に置くボタンに値段は書かず、値段はモーダルに出す。メンバーシップは `widgets/Paywall/Membership` のままにする
+
 ## アイコン
 
 - `parts/Icon/` のアイコンは Bootstrap Icons の SVG をそのまま使い、`d` を公式と変えない。名前は https://icons.getbootstrap.jp/ で探す

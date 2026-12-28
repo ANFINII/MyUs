@@ -400,8 +400,10 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                       <div className={style.paywall_area} data-chat-scroll>
                         <Paywall
                           kind="chat"
-                          title={t('media.chat.paywallTitle')}
+                          heading={t('media.chat.paywallTitle')}
+                          title={detail.title}
                           labels={paywallLabels}
+                          isCenter
                           channel={detail.channel}
                           product={product}
                           isSaleClosed={isSaleClosed}

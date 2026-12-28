@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { QueryKey } from '@tanstack/react-query'
 import { PurchaseKind } from 'types/internal/payment'
@@ -10,31 +11,37 @@ import { useReflect } from 'components/hooks/useReflect'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
-import PurchaseWall from 'components/widgets/PurchaseWall'
+import PurchaseBar from 'components/widgets/PurchaseBar'
+import PurchaseModal from 'components/widgets/PurchaseModal'
 import style from './Paywall.module.scss'
 
 interface Props {
   kind: PurchaseKind
+  heading: string
   title: string
   labels?: string[]
+  modalLabels?: string[]
   channel: ChannelOut
   product: ProductOut
   isSaleClosed?: boolean
+  isCenter?: boolean
   queryKey: QueryKey
 }
 
 export default function Paywall(props: Props): React.JSX.Element {
-  const { kind, title, labels, channel, product, isSaleClosed = false, queryKey } = props
+  const { kind, heading, title, labels, modalLabels = labels, channel, product, isSaleClosed = false, isCenter, queryKey } = props
 
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
   const { loading, handlePayment } = usePayment()
   const isReflecting = useReflect(router.query.paid === product.ulid, queryKey)
+  const [isModal, setIsModal] = useState<boolean>(false)
 
   const isClosed = isSaleClosed || product.status === ProductStatus.Stopped
 
   const handleLogin = () => router.push('/account/login')
+  const handleModal = () => setIsModal(!isModal)
   const handlePurchase = () => handlePayment((locale) => postPaymentProductCheckout({ productUlid: product.ulid, locale }))
 
   const button = user.isActive ? (
@@ -44,8 +51,15 @@ export default function Paywall(props: Props): React.JSX.Element {
   )
 
   return (
-    <div className={style.paywall}>
-      <PurchaseWall kind={kind} title={title} labels={labels} channel={channel} price={product.price} isClosed={isClosed} isReflecting={isReflecting} button={button} />
-    </div>
+    <>
+      <PurchaseBar title={heading} labels={isClosed ? [] : labels} isCenter={isCenter}>
+        {isReflecting || isClosed ? (
+          <p className={style.state}>{t(isReflecting ? 'purchase.reflecting' : 'media.saleClosed')}</p>
+        ) : (
+          <Button name={t('action.purchase')} color="purple" size={isCenter ? 'm' : 's'} onClick={handleModal} />
+        )}
+      </PurchaseBar>
+      <PurchaseModal open={isModal} onClose={handleModal} kind={kind} title={title} labels={modalLabels} channel={channel} price={product.price} isClosed={isClosed} isReflecting={isReflecting} button={button} />
+    </>
   )
 }

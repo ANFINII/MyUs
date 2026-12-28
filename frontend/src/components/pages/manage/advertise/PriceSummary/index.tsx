@@ -1,14 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { MoneyOut } from 'api/schema/payment'
 import { AdFormat } from 'utils/constants/enum'
+import { AD_FORMAT_KEYS } from 'utils/functions/advertise'
 import { formatPrice } from 'utils/functions/price'
 import TextLink from 'components/widgets/TextLink'
 import style from './PriceSummary.module.scss'
-
-const formatKeys = {
-  [AdFormat.Image]: 'manage.advertise.formatImage',
-  [AdFormat.Video]: 'manage.advertise.formatVideo',
-} as const
 
 interface Props {
   weeks: number
@@ -43,7 +39,7 @@ export default function PriceSummary(props: Props): React.JSX.Element {
           <div className={style.row}>
             <dt>{t('manage.advertise.format')}</dt>
             <dd>
-              {t(formatKeys[format])}
+              {t(AD_FORMAT_KEYS[format])}
               {rate !== undefined && <span className={style.rate}>{t('manage.advertise.rate', { rate: rate / 100 })}</span>}
             </dd>
           </div>

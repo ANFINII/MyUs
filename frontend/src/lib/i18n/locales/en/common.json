@@ -1160,6 +1160,7 @@
     "download": "Download",
     "purchase": "Buy",
     "apply": "Buy",
+    "change": "Change",
     "reply": "Reply",
     "close": "Close",
     "more": "Show more",
@@ -1205,6 +1206,7 @@
     "login": "Log in to buy.",
     "reflecting": "Updating your purchase",
     "delayed": "This is taking longer than usual. Please don't pay again. Wait a moment, then reload the page.",
+    "rest": "The rest",
     "read": {
       "note": "You can read it as soon as you buy it. It may take a moment to update.",
       "notice": "You pay once, when you buy. No returns or refunds after purchase. If a problem on our side keeps you from reading it, we'll refund you."
@@ -1214,7 +1216,7 @@
       "notice": "You pay once, when you buy. No returns or refunds after purchase. If a problem on our side keeps you from downloading it, we'll refund you."
     },
     "hires": {
-      "note": "You can listen in hi-res and download it after you buy it. It may take a moment to update.",
+      "note": "After you buy it, you can listen in hi-res and also download the FLAC. It may take a moment to take effect.",
       "notice": "You pay once, when you buy. No returns or refunds after purchase. If a problem on our side keeps you from both listening to and downloading it, we'll refund you."
     },
     "chat": {
@@ -1228,6 +1230,10 @@
     "planChange": {
       "note": "Your plan changes as soon as you select Buy. It renews and is charged automatically every month.",
       "notice": "The difference from your previous plan is prorated and settled on your next bill. You can cancel at any time and keep using your plan until the end of the period you paid for. No prorated refunds."
+    },
+    "advertise": {
+      "note": "After you select Buy, you'll go to the payment page. The ad starts running on the day you pay.",
+      "notice": "You pay once for the whole period when you buy. It doesn't renew automatically. No refunds after you buy it. If a problem on our side keeps it from running, we'll refund you."
     }
   },
   "watchLater": {
@@ -2934,7 +2940,8 @@
       "removeList": "Remove relations"
     },
     "audio": {
-      "hiresTitle": "Hi-Res audio"
+      "hiresTitle": "Hi-Res audio",
+      "hiresLabel": "Hi-Res audio · {{label}}"
     },
     "blog": {
       "promotion": "This post contains promotions",
@@ -2960,6 +2967,7 @@
     },
     "picture": {
       "originalTitle": "Original images",
+      "originalLabel": "Original images · {{label}}",
       "saleLabel_one": "{{count}} image / {{commercial}}",
       "saleLabel_other": "{{count}} images / {{commercial}}",
       "commercialAllowed": "Commercial use is allowed",
