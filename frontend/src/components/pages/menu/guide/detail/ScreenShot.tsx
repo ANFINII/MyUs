@@ -1,7 +1,6 @@
 import { Locale } from 'utils/constants/enum'
-import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
-import style from './Detail.module.scss'
+import GuideShot from './Shot'
 
 interface Props {
   name: string
@@ -15,5 +14,5 @@ export default function ScreenShot(props: Props): React.JSX.Element {
 
   const locale = router.locale === Locale.En ? Locale.En : Locale.Ja
 
-  return <img src={`/image/guide/${name}_${locale}.jpg`} alt={alt} className={cx(style.shot, style.wide)} />
+  return <GuideShot src={`/image/guide/${name}_${locale}.jpg`} alt={alt} isWide />
 }
