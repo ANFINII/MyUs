@@ -265,9 +265,9 @@ def is_joinable_chat(user_id: int | None, ulid: str) -> Result[bool, FatalError]
 
 
 @Result.shield_exception()
-def get_chats_me(user_id: int, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[ChatData], int], FatalError]:
+def get_chats_me(user_id: int, search: str, channel_ulid: str = "", category_ulid: str = "", is_limited: bool | None = None, is_published: bool | None = None, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[ChatData], int], FatalError]:
     repo = injector.get(ChatInterface)
-    filter = FilterOption(search=search, owner_id=user_id, channel_ulid=channel_ulid)
+    filter = FilterOption(search=search, owner_id=user_id, channel_ulid=channel_ulid, category_ulid=category_ulid, is_limited=is_limited, is_published_setting=is_published)
     count_ret = repo.count(filter)
     if count_ret.is_err:
         return Result.err(count_ret.err_value)

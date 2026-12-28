@@ -27,6 +27,12 @@ class SearchIn(BaseModel):
     offset: Offset = 0
 
 
+class MeSearchIn(SearchIn):
+    category: str = ""
+    is_limited: bool | None = None
+    is_published: bool | None = None
+
+
 class BulkDeleteIn(BaseModel):
     ulids: list[str]
 

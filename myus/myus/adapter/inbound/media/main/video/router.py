@@ -7,7 +7,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from .convert import convert_videos
-from .schema import VideoCreateIn, VideoSearchIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadOut, VideoUploadPartOut, VideoListOut, VideoDetailOut, VideoDetailsOut, VideoUpdateIn, VideoOut
+from .schema import VideoCreateIn, VideoSearchIn, VideoMeSearchIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadOut, VideoUploadPartOut, VideoListOut, VideoDetailOut, VideoDetailsOut, VideoUpdateIn, VideoOut
 from ..schema import MediaCreateOut, MediaSeriesOut
 from ...interaction.comment.convert import convert_comments
 from ...metadata.category.convert import convert_category
@@ -62,7 +62,7 @@ class VideoAPI:
 
     @staticmethod
     @router.get("/me", response={200: VideoListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_me(request: HttpRequest, input: Query[VideoSearchIn]):
+    def list_me(request: HttpRequest, input: Query[VideoMeSearchIn]):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -73,7 +73,7 @@ class VideoAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        objs_ret = get_videos_me(user_id, input.type, input.search, input.channel, input.limit, input.offset)
+        objs_ret = get_videos_me(user_id, input.type, input.search, input.channel, input.category, input.is_limited, input.is_published, input.limit, input.offset)
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

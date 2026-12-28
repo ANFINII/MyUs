@@ -24,6 +24,7 @@ export default function ListFilter(props: Props): React.JSX.Element {
   const [values, setValues] = useState<Record<string, string>>({})
   useClickOutside({ actionRef: panelRef, triggerRef: buttonRef, isActive: isOpen, onClick: () => setIsOpen(false) })
 
+  const isWide = items.length > 1
   const handleClose = () => setIsOpen(false)
   const handleSelect = (key: string) => (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [key]: e.target.value })
 
@@ -43,9 +44,9 @@ export default function ListFilter(props: Props): React.JSX.Element {
         <Button name={t('filter.title')} size="s" icon={<IconFilter size="14" />} className={style.trigger} onClick={handleOpen} />
       </div>
       {isOpen && (
-        <div ref={panelRef} role="dialog" aria-label={t('filter.title')} className={cx(style.panel, isLeft && style.left)}>
+        <div ref={panelRef} role="dialog" aria-label={t('filter.title')} className={cx(style.panel, isWide && style.wide, isLeft && style.left)}>
           <p className={style.title}>{t('filter.title')}</p>
-          <div className={style.content}>
+          <div className={cx(style.content, isWide && style.columns)}>
             {items.map((item) => (
               <Select key={item.key} label={item.label} value={values[item.key] ?? item.value} options={item.options} full onChange={handleSelect(item.key)} />
             ))}

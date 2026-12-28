@@ -8,6 +8,12 @@ export interface SearchIn {
   offset?: number
 }
 
+export interface MeSearchIn extends SearchIn {
+  category?: string
+  isLimited?: boolean
+  isPublished?: boolean
+}
+
 export interface BulkDeleteIn {
   ulids: string[]
 }

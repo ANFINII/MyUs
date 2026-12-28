@@ -1,7 +1,7 @@
 import { AdvertisePriceIn } from 'api/schema/advertise'
 import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
-import { SearchIn } from 'api/schema/common'
-import { VideoSearchIn } from 'api/schema/media'
+import { MeSearchIn, SearchIn } from 'api/schema/common'
+import { VideoSearchIn, VideoMeSearchIn } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { AnalyticsPeriod, MediaSort, QuipTab } from 'utils/constants/enum'
 
@@ -75,22 +75,22 @@ export const queryKeys = {
   followers: (params: SearchIn) => ['followers', params] as const,
 
   manageVideoAll: ['manage', 'video'] as const,
-  manageVideos: (params: VideoSearchIn) => ['manage', 'video', params] as const,
+  manageVideos: (params: VideoMeSearchIn) => ['manage', 'video', params] as const,
   manageVideo: (ulid: string) => ['manage', 'video', ulid] as const,
   manageAudioAll: ['manage', 'audio'] as const,
-  manageAudios: (params: SearchIn) => ['manage', 'audio', params] as const,
+  manageAudios: (params: MeSearchIn) => ['manage', 'audio', params] as const,
   manageAudio: (ulid: string) => ['manage', 'audio', ulid] as const,
   manageBlogAll: ['manage', 'blog'] as const,
-  manageBlogs: (params: SearchIn) => ['manage', 'blog', params] as const,
+  manageBlogs: (params: MeSearchIn) => ['manage', 'blog', params] as const,
   manageBlog: (ulid: string) => ['manage', 'blog', ulid] as const,
   manageComicAll: ['manage', 'comic'] as const,
-  manageComics: (params: SearchIn) => ['manage', 'comic', params] as const,
+  manageComics: (params: MeSearchIn) => ['manage', 'comic', params] as const,
   manageComic: (ulid: string) => ['manage', 'comic', ulid] as const,
   managePictureAll: ['manage', 'picture'] as const,
-  managePictures: (params: SearchIn) => ['manage', 'picture', params] as const,
+  managePictures: (params: MeSearchIn) => ['manage', 'picture', params] as const,
   managePicture: (ulid: string) => ['manage', 'picture', ulid] as const,
   manageChatAll: ['manage', 'chat'] as const,
-  manageChats: (params: SearchIn) => ['manage', 'chat', params] as const,
+  manageChats: (params: MeSearchIn) => ['manage', 'chat', params] as const,
   manageChat: (ulid: string) => ['manage', 'chat', ulid] as const,
   manageSeriesAll: ['manage', 'series'] as const,
   manageSeriesList: (channelUlid: string) => ['manage', 'series', 'list', channelUlid] as const,

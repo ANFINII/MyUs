@@ -57,6 +57,10 @@ def filter_q_list(filter: FilterOption, media_type: MediaType) -> list[Q]:
         q_list.append(Q(id__in=filter.ids))
     if len(filter.ulids) > 0:
         q_list.append(Q(ulid__in=filter.ulids))
+    if filter.is_limited is not None:
+        q_list.append(Q(is_limited=filter.is_limited))
+    if filter.is_published_setting is not None:
+        q_list.append(Q(is_published=filter.is_published_setting))
     if filter.is_published is not None:
         q_list.append(Q(is_published=filter.is_published))
     if filter.is_published:
@@ -71,6 +75,8 @@ def filter_q_list(filter: FilterOption, media_type: MediaType) -> list[Q]:
         q_list.append(Q(channel__ulid=filter.channel_ulid))
     if filter.category_id:
         q_list.append(Q(category__id=filter.category_id))
+    if filter.category_ulid:
+        q_list.append(Q(category__ulid=filter.category_ulid))
     if filter.is_trending:
         q_list.append(filter_trending(media_type))
     if filter.search:

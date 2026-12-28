@@ -319,9 +319,9 @@ def get_hires_url(user_id: int, ulid: str, is_stream: bool) -> Result[str, Acces
 
 
 @Result.shield_exception()
-def get_audios_me(user_id: int, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[AudioData], int], FatalError]:
+def get_audios_me(user_id: int, search: str, channel_ulid: str = "", category_ulid: str = "", is_limited: bool | None = None, is_published: bool | None = None, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[AudioData], int], FatalError]:
     repo = injector.get(AudioInterface)
-    filter = FilterOption(search=search, owner_id=user_id, channel_ulid=channel_ulid)
+    filter = FilterOption(search=search, owner_id=user_id, channel_ulid=channel_ulid, category_ulid=category_ulid, is_limited=is_limited, is_published_setting=is_published)
     count_ret = repo.count(filter)
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
