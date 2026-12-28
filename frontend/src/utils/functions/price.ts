@@ -1,6 +1,6 @@
 import { PaymentSellerPurchaseOut } from 'api/schema/payment'
 import { Currency } from 'utils/constants/enum'
-import { toDate } from 'utils/functions/datetime'
+import { daysBefore, daysUntil, toDate } from 'utils/functions/datetime'
 
 const priceDigits = (currency: Currency): number => new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions().maximumFractionDigits ?? 0
 
@@ -23,6 +23,7 @@ const PICTURE_PRICE_MIN = 300
 const PICTURE_PRICE_MAX = 50000
 const CHAT_PRICE_MIN = 500
 const CHAT_PRICE_MAX = 50000
+export const CHAT_SALE_GAP_DAYS = 30
 export const PRICE_UNIT = 10
 
 export const paidTextError = (paidText: string, price: number): string => {
@@ -48,9 +49,10 @@ export const picturePriceError = (price: number): string => {
 export const chatPriceError = (price: number, endsOn?: Date, saleEndsOn?: Date): string => {
   if (price < CHAT_PRICE_MIN || price > CHAT_PRICE_MAX) return 'error.chatPriceRange'
   if (price % PRICE_UNIT !== 0) return 'error.priceUnit'
-  if (endsOn && !saleEndsOn) return 'error.salePeriodRequired'
-  if (endsOn && saleEndsOn && saleEndsOn.getTime() >= endsOn.getTime()) return 'error.salePeriodAfterPeriod'
-  return ''
+  if (!endsOn) return ''
+  if (saleEndsOn && saleEndsOn.getTime() <= daysBefore(endsOn, CHAT_SALE_GAP_DAYS).getTime()) return ''
+  if (daysUntil(endsOn) < CHAT_SALE_GAP_DAYS) return 'error.salePeriodTooShort'
+  return saleEndsOn ? 'error.salePeriodAfterPeriod' : 'error.salePeriodRequired'
 }
 
 export interface SaleWorkItem extends Omit<PaymentSellerPurchaseOut, 'amount'> {

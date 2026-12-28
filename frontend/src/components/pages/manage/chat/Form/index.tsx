@@ -11,8 +11,8 @@ import { CategoryOut } from 'api/schema/media/metadata/category'
 import { PaymentSellerOut } from 'api/schema/payment'
 import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
-import { datetimeHour, daysUntil, previousDate, toDate } from 'utils/functions/datetime'
-import { chatPriceError } from 'utils/functions/price'
+import { datetimeHour, daysBefore, daysUntil, toDate } from 'utils/functions/datetime'
+import { CHAT_SALE_GAP_DAYS, chatPriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -150,7 +150,7 @@ export default function ManageChatForm(props: Props): React.JSX.Element {
     </HStack>
   )
 
-  const saleMaxDate = values.endsOn && daysUntil(values.endsOn) > 0 ? previousDate(values.endsOn) : values.endsOn
+  const saleMaxDate = values.endsOn && daysUntil(values.endsOn) >= CHAT_SALE_GAP_DAYS ? daysBefore(values.endsOn, CHAT_SALE_GAP_DAYS) : values.endsOn
 
   return (
     <Main title="Chat" type="table" size="l" isFooter={false} button={button}>
