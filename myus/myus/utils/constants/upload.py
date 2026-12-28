@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from django.core.files.storage import Storage
 
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
@@ -46,6 +47,13 @@ class VideoProbeData:
     width: int
     height: int
     duration: float
+
+
+@dataclass(frozen=True, slots=True)
+class ZipFileData:
+    storage: Storage
+    path: str
+    name: str
 
 
 @dataclass(frozen=True, slots=True)

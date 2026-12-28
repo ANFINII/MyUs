@@ -22312,16 +22312,13 @@
       },
       "PictureUrlOut": {
         "properties": {
-          "urls": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Urls",
-            "type": "array"
+          "url": {
+            "title": "Url",
+            "type": "string"
           }
         },
         "required": [
-          "urls"
+          "url"
         ],
         "title": "PictureUrlOut",
         "type": "object"

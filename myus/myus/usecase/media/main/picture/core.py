@@ -13,9 +13,10 @@ from myus.utils.common.result import AccessError, FatalError, FindError, Forbidd
 from myus.utils.enum.media import CommentType, MediaColumn, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
+from myus.utils.constants.upload import ZipFileData
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import create_download_url, picture_storage, public_storage, delete_thumbnails, create_thumbnail_url
+from myus.utils.functions.file import create_download_url, create_zip, file_extension, picture_storage, public_storage, delete_thumbnails, create_thumbnail_url
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_picture_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -150,7 +151,7 @@ def get_pictures(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: i
 
 
 @Result.shield_exception()
-def get_picture_download_url(user_id: int, ulid: str) -> Result[list[str], AccessError]:
+def get_picture_download_url(user_id: int, ulid: str) -> Result[str, AccessError]:
     repo = injector.get(PictureInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
@@ -187,7 +188,8 @@ def get_picture_download_url(user_id: int, ulid: str) -> Result[list[str], Acces
             return Result.err(ForbiddenError("error.pictureNotPurchased"))
 
     storage = picture_storage()
-    return Result.ok([create_download_url(storage, i.image) for i in obj.images])
+    files = [ZipFileData(storage=storage, path=i.image, name=f"{n:02}{file_extension(i.image)}") for n, i in enumerate(obj.images, 1)]
+    return Result.ok(create_download_url(storage, create_zip(storage, obj.title, files)))
 
 
 @Result.shield_exception()

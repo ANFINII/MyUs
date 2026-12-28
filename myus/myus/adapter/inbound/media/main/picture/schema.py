@@ -33,7 +33,7 @@ class PictureUpdateIn(BaseModel):
 
 
 class PictureUrlOut(BaseModel):
-    urls: list[str]
+    url: str
 
 
 class PictureImageOut(BaseModel):

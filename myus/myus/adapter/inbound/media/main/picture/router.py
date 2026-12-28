@@ -257,10 +257,10 @@ class PictureAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        urls_ret = get_picture_download_url(user_id, ulid)
-        if urls_ret.is_err:
-            message = urls_ret.err_value.message
-            match urls_ret.err_value:
+        url_ret = get_picture_download_url(user_id, ulid)
+        if url_ret.is_err:
+            message = url_ret.err_value.message
+            match url_ret.err_value:
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case ForbiddenError():
@@ -268,7 +268,7 @@ class PictureAPI:
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(urls_ret.err_value)
+                    assert_never(url_ret.err_value)
 
-        urls = urls_ret.ok_value
-        return 200, PictureUrlOut(urls=urls)
+        url = url_ret.ok_value
+        return 200, PictureUrlOut(url=url)

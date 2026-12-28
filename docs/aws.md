@@ -114,8 +114,8 @@
 |---|---|---|
 | `myus-prod-frontend` | フロントのビルド | CloudFront `myus.media`・`www.myus.media` |
 | `myus-prod-media` | 公開のメディア。動画の HLS・画像・標準のバナーとアイコン | CloudFront `media.myus.media` |
-| `myus-prod-hires` | 販売するハイレゾ音源 | 配信しない。署名付き URL で、ダウンロードは 5 分、再生は 1 時間 |
-| `myus-prod-picture` | 販売する画像の原寸 | 配信しない。1 時間の署名付き URL |
+| `myus-prod-hires` | 販売するハイレゾ音源 | 配信しない。署名付き URL で、ダウンロードは 5 分、再生は 1 時間。ダウンロードの zip は `download/` に作り、1日で消す |
+| `myus-prod-picture` | 販売する画像の原寸 | 配信しない。1 時間の署名付き URL。ダウンロードの zip は `download/` に作り、1日で消す |
 | `myus-prod-comic` | 漫画のページ | 配信しない。1 時間の署名付き URL |
 | `myus-prod-live-recording` | ライブの録画。7 日で消す | 配信しない |
 
