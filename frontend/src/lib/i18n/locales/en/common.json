@@ -2159,7 +2159,7 @@
           "steps": {
             "s1": "Open a media type from the left menu. To search across all media, open Home.",
             "s2": "Enter words in the search box at the top and press Enter.",
-            "s3": "Choose “Newest”, “Recommended”, or “Trending” at the top right."
+            "s3": "Choose the order at the top right. Media lists have “Newest” and “Recommended”, and Home also has “Trending”."
           },
           "tips": {
             "t1": "“Recommended” puts popular works first. When you are logged in, works with categories and hashtags close to what you viewed also move up.",
@@ -2190,8 +2190,9 @@
           "lead": "Audio plays in the mini player, so you can listen while you look at other pages.",
           "steps": {
             "s1": "Select a cover in the list, or the play button on the detail page. The mini player appears at the bottom.",
-            "s2": "In the mini player, change “Shuffle”, repeat, and speed.",
-            "s3": "Select “Playlist” to play one of your playlists or “All playlists”."
+            "s2": "Use the buttons in the mini player for “Shuffle” and repeat.",
+            "s3": "Select “Playlist” to play one of your playlists or “All playlists”.",
+            "s4": "In the same panel, move the “Speed” slider to change how fast it plays."
           },
           "tips": {
             "t1": "When a song ends, the next one plays.",
