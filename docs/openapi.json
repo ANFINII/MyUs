@@ -7011,14 +7011,18 @@
             "in": "query",
             "name": "type",
             "schema": {
-              "anyOf": [
+              "allOf": [
                 {
-                  "$ref": "#/components/schemas/VideoType"
-                },
-                {
-                  "type": "null"
+                  "enum": [
+                    "Normal",
+                    "Live",
+                    "Short"
+                  ],
+                  "title": "VideoType",
+                  "type": "string"
                 }
-              ]
+              ],
+              "default": "Normal"
             },
             "required": false
           }
@@ -7214,14 +7218,18 @@
             "in": "query",
             "name": "type",
             "schema": {
-              "anyOf": [
+              "allOf": [
                 {
-                  "$ref": "#/components/schemas/VideoType"
-                },
-                {
-                  "type": "null"
+                  "enum": [
+                    "Normal",
+                    "Live",
+                    "Short"
+                  ],
+                  "title": "VideoType",
+                  "type": "string"
                 }
-              ]
+              ],
+              "default": "Normal"
             },
             "required": false
           }
@@ -19680,14 +19688,18 @@
             "title": "Is Published"
           },
           "type": {
-            "anyOf": [
+            "allOf": [
               {
-                "$ref": "#/components/schemas/VideoType"
-              },
-              {
-                "type": "null"
+                "enum": [
+                  "Normal",
+                  "Live",
+                  "Short"
+                ],
+                "title": "VideoType",
+                "type": "string"
               }
-            ]
+            ],
+            "default": "Normal"
           }
         },
         "title": "VideoSearchIn",

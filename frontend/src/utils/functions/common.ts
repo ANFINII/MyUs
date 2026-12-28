@@ -116,8 +116,6 @@ export const meParams = (query: ParsedUrlQuery): { category?: string; isLimited?
   return { category, isLimited: boolParam(query.limited), isPublished: boolParam(query.published) }
 }
 
-export const meVideoTypeParam = (query: ParsedUrlQuery): VideoType | undefined => VIDEO_TYPES.find((value) => value === query.type)
-
 export const adTypeParam = (query: ParsedUrlQuery): AdType | undefined => Object.values(AdType).find((value) => value === query.type)
 
 export const videoTypeParam = (query: ParsedUrlQuery): VideoType => {
