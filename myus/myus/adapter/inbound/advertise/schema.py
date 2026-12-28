@@ -1,6 +1,6 @@
 from datetime import date, datetime
 from pydantic import BaseModel
-from myus.utils.enum.advertise import AdType, AdStatus, AdFormat, AdLogType, AdLogSource, AdGender
+from myus.utils.enum.advertise import AdType, AdStatus, AdFormat, AdGender, AdLogType, AdLogSource
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.user import AgeGroup
