@@ -1,10 +1,11 @@
 import { RefObject, SyntheticEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Container, PlayButton, Time, TimeSlider } from '@videojs/react'
+import { Container, PlayButton, Time, TimeSlider, VolumeSlider } from '@videojs/react'
 import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
 import { MediaType } from 'utils/constants/enum'
 import { barColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
+import { getVolume, saveVolume } from 'utils/functions/media/common'
 import { playShort } from 'utils/functions/media/video'
 import { useUser } from 'components/hooks/useUser'
 import { useWatch } from 'components/hooks/useWatch'
@@ -37,7 +38,15 @@ export default function ShortPlayer(props: Props): React.JSX.Element {
   const handleMute = () => onMute(!isMuted)
   const handleTimeUpdate = (e: SyntheticEvent<HTMLVideoElement>) => handleWatchTimeUpdate(e.currentTarget.currentTime, e.currentTarget.duration)
 
-  const handleLoadedData = (e: SyntheticEvent<HTMLVideoElement>) => playShort(e.currentTarget, onMute)
+  const handleLoadedData = (e: SyntheticEvent<HTMLVideoElement>) => {
+    e.currentTarget.volume = getVolume()
+    playShort(e.currentTarget, onMute)
+  }
+
+  const handleVolumeChange = (e: SyntheticEvent<HTMLVideoElement>) => {
+    saveVolume(e.currentTarget.volume)
+    onMute(e.currentTarget.muted)
+  }
 
   const handleShow = () => {
     window.clearTimeout(hideRef.current)
@@ -80,6 +89,7 @@ export default function ShortPlayer(props: Props): React.JSX.Element {
           onPause={handleWatchPause}
           onTimeUpdate={handleTimeUpdate}
           onLoadedData={handleLoadedData}
+          onVolumeChange={handleVolumeChange}
         />
         <div className={style.controls}>
           <TimeSlider.Root className={videoStyle.time_slider}>
@@ -98,9 +108,16 @@ export default function ShortPlayer(props: Props): React.JSX.Element {
                 </button>
               )}
             />
-            <button type="button" aria-label={isMuted ? t('advertise.unmute') : t('advertise.mute')} title={isMuted ? t('advertise.unmute') : t('advertise.mute')} className={videoStyle.button} onClick={handleMute}>
-              <IconSound size="20" type={isMuted ? 'off' : 'on'} />
-            </button>
+            <div className={videoStyle.volume}>
+              <button type="button" aria-label={isMuted ? t('advertise.unmute') : t('advertise.mute')} title={isMuted ? t('advertise.unmute') : t('advertise.mute')} className={videoStyle.button} onClick={handleMute}>
+                <IconSound size="20" type={isMuted ? 'off' : 'on'} />
+              </button>
+              <VolumeSlider.Root className={videoStyle.volume_slider}>
+                <VolumeSlider.Track className={videoStyle.volume_track}>
+                  <VolumeSlider.Fill className={videoStyle.volume_fill} />
+                </VolumeSlider.Track>
+              </VolumeSlider.Root>
+            </div>
             <span className={videoStyle.time}>
               <Time.Value type="current" />
               <span>/</span>

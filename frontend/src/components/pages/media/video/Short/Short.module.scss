@@ -190,6 +190,13 @@
 }
 
 @media screen and (max-width: 760px) {
+  .controls .row {
+    div:hover ~ span,
+    div:focus-within ~ span {
+      display: none;
+    }
+  }
+
   .feed {
     height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 174px);
   }
