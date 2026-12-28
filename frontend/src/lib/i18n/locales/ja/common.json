@@ -2972,7 +2972,7 @@
       "paidImageRest": "残り画像{{count}}枚",
       "prevArticle": "前の記事",
       "nextArticle": "次の記事",
-      "rest": "ブログの続き"
+      "rest": "有料の続き"
     },
     "comic": {
       "paywallTitle": "この続きを読むには",
@@ -2981,7 +2981,7 @@
       "prev": "前を読む",
       "nextConfirm": "次を読みますか？",
       "next": "次を読む",
-      "rest": "漫画の続き"
+      "rest": "有料の続き"
     },
     "picture": {
       "originalTitle": "原寸画像",
