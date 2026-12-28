@@ -2,13 +2,14 @@ import crypto from 'crypto';
 import cf from 'cloudfront';
 
 var TOKEN = /^\/(\d+)\.([A-Za-z0-9_-]{43})(\/.+)$/;
+var OPEN = /^\/(images|videos\/advertise|static)\//;
 
 async function handler(event) {
   var request = event.request;
   var match = request.uri.match(TOKEN);
 
   if (!match) {
-    return request;
+    return OPEN.test(request.uri) ? request : { statusCode: 403, statusDescription: 'Forbidden' };
   }
 
   var expires = match[1];

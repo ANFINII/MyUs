@@ -123,7 +123,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 #### 動画とオーディオのトークン
 
-- URL の先頭の `/{期限}.{署名}/` を、CloudFront Functions（`media/token.js`）が確かめて外してから S3 を読む。期限切れと署名の違うものは 403。今はトークンの無い URL も通す
+- URL の先頭の `/{期限}.{署名}/` を、CloudFront Functions（`media/token.js`）が確かめて外してから S3 を読む。期限切れと署名の違うものは 403。トークンの無い URL は、`images/`・`videos/advertise/`・`static/` だけを通し、ほかは 403
 - API は `videos/video/`・`audios/` の URL を返すときに、`create_url` でトークンを付ける。期限は24〜48時間で、UTC の日の区切りにそろえる。`MEDIA_TOKEN_SECRET` が空か `FIXME` のときは付けない
 - 署名は `{期限}/{ディレクトリ}/{ファイル名の _ と . より前}` の HMAC-SHA256 を、パディングの無い base64url にしたもの。同じ作品の分割ファイルと場面の画像は、同じトークンで読める
 - 鍵は SSM の `/myus/prod/MEDIA_TOKEN_SECRET` と、CloudFront の KeyValueStore `myus-media-prod` の `media_token_secret` に同じ値を入れる

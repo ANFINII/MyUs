@@ -144,7 +144,7 @@ section { scroll-margin-top: 16px; }
 
 <div class="wrap">
 <header class="hero">
-  <span class="eyebrow">myus.media · ap-northeast-1 · 2026-12-28</span>
+  <span class="eyebrow">myus.media · ap-northeast-1 · 2026-12-29</span>
   <h1>MyUs <span class="grad">本番構成</span></h1>
   <p class="lead">AWS の本番アカウント 996601532051 で動いている構成。Terraform は <code>infra/aws/prod</code> の 15 スタック。構成を変えたら、このページと <code>docs/infrastructure.md</code> を同じ PR で直す。</p>
   <ul class="stats">
@@ -388,6 +388,7 @@ section { scroll-margin-top: 16px; }
   <div class="sh"><h2>変更の記録</h2><span class="k">changelog</span></div>
   <p class="sub">本番の構成を変えた日と内容。新しい順</p>
   <ul class="log">
+    <li><span class="d">2026-12-29</span><ul class="items"><li>公開のメディアの動画とオーディオは、トークンの無い URL を通さないようにした</li></ul></li>
     <li><span class="d">2026-12-27</span><ul class="items"><li>公開のメディアの CloudFront で、動画とオーディオのトークンを受け付けるようにした。標準のバナーとアイコンを S3 に置いた</li></ul></li>
     <li><span class="d">2026-12-26</span><ul class="items"><li>ライブ配信の土台を作った。Amazon IVS の録画の設定と再生の鍵、録画のバケット、監視の live サービス。公開するまで画面に出さず、live は 0 台</li><li>公開のメディアを、ブラウザに 1 年覚えさせるようにした</li></ul></li>
     <li><span class="d">2026-12-25</span><ul class="items"><li>無い URL には 404 を返し、<code>www.myus.media</code> は <code>myus.media</code> に移すようにした</li></ul></li>
