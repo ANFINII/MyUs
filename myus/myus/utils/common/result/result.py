@@ -13,6 +13,18 @@ class _Nil:
     """
 
 
+def mark_logged(error: FatalError) -> None:
+    object.__setattr__(error, "_is_logged", True)
+
+
+def log_fatal_error(error: AnyError, target: str) -> None:
+    if not isinstance(error, FatalError) or getattr(error, "_is_logged", False):
+        return
+
+    log.warning("failed", target=target, error=error.message)
+    mark_logged(error)
+
+
 class Result[T, E: AnyError]:
     """Rust の Result<T, E> 相当の公開クラス。
     E は AnyError 派生に限定する。
@@ -46,10 +58,16 @@ class Result[T, E: AnyError]:
             @wraps(func)
             def wrapper(*args: P.args, **kwargs: P.kwargs) -> Result[R, F | FatalError]:
                 try:
-                    return cast(Result[R, F | FatalError], func(*args, **kwargs))
+                    result = cast(Result[R, F | FatalError], func(*args, **kwargs))
                 except Exception as err:
                     log.error("unhandled exception", exc=err)
-                    return Result.err(FatalError.from_exception(err))
+                    error = FatalError.from_exception(err)
+                    mark_logged(error)
+                    return Result.err(error)
+
+                if result.is_err:
+                    log_fatal_error(result.err_value, func.__qualname__)
+                return result
 
             return wrapper
 

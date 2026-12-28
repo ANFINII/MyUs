@@ -88,9 +88,9 @@ def log_error_response(request: HttpRequest, response: HttpResponse) -> None:
 
     error_type = response_error_type(response)
     if response.status_code >= 500:
-        log.error("API error response", path=request.path, status=response.status_code, type=error_type)
+        log.error("API error response", method=request.method, path=request.path, status=response.status_code, type=error_type)
     else:
-        log.warning("API error response", path=request.path, status=response.status_code, type=error_type)
+        log.warning("API error response", method=request.method, path=request.path, status=response.status_code, type=error_type)
 
 
 def response_error_type(response: HttpResponse) -> str:
