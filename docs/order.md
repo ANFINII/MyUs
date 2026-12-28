@@ -16,7 +16,7 @@
 
 - 対象：Data・DTO・In・Out・FE の型の項目、作るときの引数、`const { title, content } = data` の取り出し、関数の引数。FE のコンポーネントの Props は対象外
 - 対応するモデルがある型は、モデルの列の並びを一番の基準にする
-- 関数の引数で絞り込みに使う ID のリストは、ID の後ろに置く: `get_videos(id, owner_id, channel_id, user_id, media_ids, search, sort, limit, offset)`
+- 関数の引数で絞り込みに使う ID のリストは、ID の後ろに置く: `get_videos(id, owner_id, channel_id, user_id, media_ids, type, search, sort, limit, offset)`
 - FE の `api/schema` の型は、BE の同じ名前の In・Out と同じ並びにし、画面から送るファイル `thumbnail?: File` などは一番下に置く
 - それ以外は次の順にする
 
@@ -65,7 +65,7 @@ ID → 関係 → 値 → 数 → ManyToMany → 状態 → 日時 → `created_
 - 数: 金額・回数・数・順番。通貨と金額のように組になる値は離さない
 - 状態: `is_` で始まる真偽値
 - JSON や一覧の値は、状態の後ろ、日時の前に置く
-- メディアの6つのモデルは、共通の列をどれも同じ並びにする: `id`・`ulid`・`channel`・`category`・`title`・`content` → メディアごとの列 → `view_count`・`is_limited`・`is_published`・`published_at`・`created_at`・`updated_at`。メディアごとの列は `content` の後ろにまとめ、共通の列の間には入れない。その中は値 → 状態 → 日付の順にする: 動画は `thumbnail`・`video`・`convert`・`encode_status`、チャットは `ends_on`・`sale_ends_on`
+- メディアの6つのモデルは、共通の列をどれも同じ並びにする: `id`・`ulid`・`channel`・`category`・`title`・`content` → メディアごとの列 → `view_count`・`is_limited`・`is_published`・`published_at`・`created_at`・`updated_at`。メディアごとの列は `content` の後ろにまとめ、共通の列の間には入れない。その中は値 → 状態 → 日付の順にする: 動画は `type`・`thumbnail`・`video`・`convert`・`encode_status`、チャットは `ends_on`・`sale_ends_on`
 - 種類と ID の組は離さず、種類を ID のすぐ前に置く: `object_type`・`object_id`、`event_type`・`event_id`。外の ID の `external_id` は関係に置く
 - 日時の中は、日付 → `None` になりうる日付の順にする: `published_at`・`ends_on`
 
@@ -92,7 +92,7 @@ class PaymentEvent(models.Model):
 - 定義: 汎用のもの → 一覧 → 詳細。`lib/query/options.ts` などでは `user` を先頭に置く
 - 変換の関数: `convert` 系 → `marshal` 系 → それ以外。`convert` 系は Model → Data の `convert_data`・`xxx_data`・`convert_content`、`marshal` 系は Data → Model、それ以外は `get_media_model` など
 - Interface と Repository のメソッド: `get_ids` → `bulk_get` → `bulk_save` → `bulk_delete` → `count` → 加算の `save_view_count` など。集約の子のテーブルのメソッドは、親のメソッドの後ろに子ごとにまとめる
-- API の節: [api.md](api.md) の節は、モデルの番号の順に近づける。Auth → User → Setting → Channel → Userpage → Home・MediaView → Video・Audio・Blog・Comic・Picture・Chat → Category・Hashtag・Relation → Series・Playlist・WatchLater・WatchHistory → Like・Comment・Message → Quip → Advertise → Payment → Analytics。`routers.py` の `add_router` は、先頭の Auth・User・Userpage・Channel・Payment・Advertise・Analytics を変えない
+- API の節: [api.md](api.md) の節は、モデルの番号の順に近づける。Auth → User → Setting → Channel → Userpage → Home・MediaView → Video・Audio・Blog・Comic・Picture・Chat → Live → Category・Hashtag・Relation → Series・Playlist・WatchLater・WatchHistory → Like・Comment・Message → Quip → Advertise → Payment → Analytics。`routers.py` の `add_router` は、先頭の Auth・User・Userpage・Channel・Live・Quip・Payment・Advertise・Analytics を変えない
 - API の class のメソッド: `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → その API だけの操作。無いものは飛ばす
   - 閲覧や視聴の記録を作る補助の `create_view`・`create_watch` は、その API だけの操作として後ろに置く。アナリティクスは `get` → `get_compare` → `list_ai_history` → `create_ai_history` → `delete_ai_history` → `get_media` → `create_watch` → `create_impression` → `create_ai` → `create_media_ai` → `create_compare_ai`
   - その API だけの操作は、流れのあるものを起きる順 `create_upload` → `create_upload_part`、下のリソースを `get_hires` にする
