@@ -13,7 +13,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidateError, ValidationError, WriteError
 from myus.utils.constants.upload import UPLOAD_MAX_PART_COUNT, UPLOAD_MAX_PART_URLS, UPLOAD_PART_SIZE, MultipartUploadData
-from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaType, VideoType
+from myus.utils.enum.media import CommentType, EncodeStatus, MediaColumn, MediaSort, MediaType, VideoType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
@@ -25,7 +25,7 @@ from myus.utils.functions.transaction import atomic_result
 from .convert import create_video_data, save_video_data, delete_video_data, save_uploaded_video_data, save_video_thumbnail
 from .dto import VideoCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoDetailDTO, VideoUploadDTO, VideoUpdateDTO
 from ...collection.series.convert import get_media_series_data
-from ...common import media_sort_type, get_media_user_data
+from ...common import media_sort_option, media_sort_type, get_media_user_data
 from ...dto import MediaCreateDTO
 from ...interaction.comment.convert import get_comments_data
 from ...metadata.category.convert import get_category_data
@@ -266,7 +266,7 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
 
 
 @Result.shield_exception()
-def get_videos_me(user_id: int, type: VideoType, search: str, channel_ulid: str = "", category_ulid: str = "", is_limited: bool | None = None, is_published: bool | None = None, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[VideoData], int], FatalError]:
+def get_videos_me(user_id: int, type: VideoType, search: str, channel_ulid: str = "", category_ulid: str = "", is_limited: bool | None = None, is_published: bool | None = None, column: MediaColumn | None = None, is_asc: bool = False, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[VideoData], int], FatalError]:
     repo = injector.get(VideoInterface)
     filter = FilterOption(search=search, type=type, owner_id=user_id, channel_ulid=channel_ulid, category_ulid=category_ulid, is_limited=is_limited, is_published_setting=is_published)
     count_ret = repo.count(filter)
@@ -274,7 +274,7 @@ def get_videos_me(user_id: int, type: VideoType, search: str, channel_ulid: str 
         return Result.err(count_ret.err_value)
 
     total = count_ret.ok_value
-    ids_ret = repo.get_ids(filter, SortOption(), PageOption(limit=limit, offset=offset))
+    ids_ret = repo.get_ids(filter, media_sort_option(column, is_asc), PageOption(limit=limit, offset=offset))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

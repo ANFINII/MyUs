@@ -73,7 +73,7 @@ class VideoAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        objs_ret = get_videos_me(user_id, input.type, input.search, input.channel, input.category, input.is_limited, input.is_published, input.limit, input.offset)
+        objs_ret = get_videos_me(user_id, input.type, input.search, input.channel, input.category, input.is_limited, input.is_published, input.column, input.is_asc, input.limit, input.offset)
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

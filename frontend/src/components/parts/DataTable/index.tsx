@@ -16,10 +16,17 @@ export interface Column<T> {
   cellClass?: string
 }
 
+export interface TableSort {
+  key?: string
+  isAsc: boolean
+  onChange: (key: string) => void
+}
+
 interface Props<T> {
   datas: T[]
   columns: Column<T>[]
   rowKey: (row: T) => string
+  sort?: TableSort
   selectable?: boolean
   selectedKeys?: Set<string>
   canSelect?: (row: T) => boolean
@@ -29,13 +36,20 @@ interface Props<T> {
 }
 
 export default function DataTable<T>(props: Props<T>): React.JSX.Element {
-  const { datas, columns, rowKey, selectable, selectedKeys, canSelect, onSelection, footer, isPlain } = props
+  const { datas, columns, rowKey, sort, selectable, selectedKeys, canSelect, onSelection, footer, isPlain } = props
 
   const { t } = useTranslation()
   const [sortKey, setSortKey] = useState<string | null>(null)
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc')
 
+  const activeKey = sort ? sort.key : sortKey
+  const isAsc = sort ? sort.isAsc : sortOrder === 'asc'
+
   const handleSort = (key: string) => {
+    if (sort) {
+      sort.onChange(key)
+      return
+    }
     if (sortKey === key) {
       setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')
       return
@@ -45,7 +59,7 @@ export default function DataTable<T>(props: Props<T>): React.JSX.Element {
   }
 
   const sortedDatas = (() => {
-    if (sortKey === null) return datas
+    if (sort || sortKey === null) return datas
     const column = columns.find((c) => c.key === sortKey)
     if (!column || !column.sortValue) return datas
     const sortValue = column.sortValue
@@ -61,8 +75,8 @@ export default function DataTable<T>(props: Props<T>): React.JSX.Element {
   })()
 
   const sortMark = (key: string): string => {
-    if (sortKey !== key) return ''
-    return sortOrder === 'asc' ? '↑' : '↓'
+    if (activeKey !== key) return ''
+    return isAsc ? '↑' : '↓'
   }
 
   const selectableDatas = canSelect ? datas.filter(canSelect) : datas

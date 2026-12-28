@@ -1,4 +1,4 @@
-import DataTable, { Column } from 'components/parts/DataTable'
+import DataTable, { Column, TableSort } from 'components/parts/DataTable'
 import Pagination from 'components/parts/Pagination'
 
 interface Props<T> {
@@ -6,6 +6,7 @@ interface Props<T> {
     datas: T[]
     columns: Column<T>[]
     rowKey: (row: T) => string
+    sort?: TableSort
   }
   selection?: {
     keys: Set<string>
@@ -28,6 +29,7 @@ export default function DataListTable<T>(props: Props<T>): React.JSX.Element {
       datas={table.datas}
       columns={table.columns}
       rowKey={table.rowKey}
+      sort={table.sort}
       selectable={!!selection}
       selectedKeys={selection?.keys}
       canSelect={selection?.canSelect}

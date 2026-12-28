@@ -3,7 +3,7 @@ import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { ChannelOut } from 'api/schema/channel'
 import { HomeOut } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
-import { AdType, AnalyticsCompareMetric, AnalyticsPeriod, MediaSort, MediaType, QuipTab, VideoType } from 'utils/constants/enum'
+import { AdType, AnalyticsCompareMetric, AnalyticsPeriod, MediaColumn, MediaSort, MediaType, QuipTab, VideoType } from 'utils/constants/enum'
 import { GuideKey } from 'utils/constants/guide'
 
 export const PAGE_SIZE = 50
@@ -112,9 +112,10 @@ export const VIDEO_TYPES: VideoType[] = [VideoType.Normal, VideoType.Live, Video
 
 const boolParam = (value: unknown): boolean | undefined => (value === 'true' ? true : value === 'false' ? false : undefined)
 
-export const meParams = (query: ParsedUrlQuery): { category?: string; isLimited?: boolean; isPublished?: boolean } => {
+export const meParams = (query: ParsedUrlQuery): { category?: string; column?: MediaColumn; isAsc?: boolean; isLimited?: boolean; isPublished?: boolean } => {
   const category = typeof query.category === 'string' && query.category ? query.category : undefined
-  return { category, isLimited: boolParam(query.limited), isPublished: boolParam(query.published) }
+  const column = Object.values(MediaColumn).find((value) => value === query.column)
+  return { category, column, isAsc: boolParam(query.asc), isLimited: boolParam(query.limited), isPublished: boolParam(query.published) }
 }
 
 export const adTypeParam = (query: ParsedUrlQuery): AdType | undefined => Object.values(AdType).find((value) => value === query.type)

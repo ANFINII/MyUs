@@ -5,8 +5,7 @@ import { categoriesQuery } from 'lib/query/options'
 import { ChannelOut } from 'api/schema/channel'
 import { BulkDeleteIn, SuccessOut } from 'api/schema/common'
 import { MediaOut } from 'api/schema/media/common'
-import { EncodeStatus } from 'utils/constants/enum'
-import { toDate } from 'utils/functions/datetime'
+import { EncodeStatus, MediaColumn } from 'utils/constants/enum'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useListQuery } from 'components/hooks/useListQuery'
 import { usePagination } from 'components/hooks/usePagination'
@@ -62,7 +61,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const { formatDatetime } = useDatetime()
-  const { searchProps, handleFilter } = useListQuery()
+  const { searchProps, sort, handleFilter } = useListQuery()
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKey, (ulids) => onDelete({ ulids }))
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { data: categories } = useSuspenseQuery(categoriesQuery())
@@ -91,10 +90,9 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
       cell: (m) => <ExImage src={m.thumbnail} width="96" height="54" />,
     },
     title: {
-      key: 'title',
+      key: MediaColumn.Title,
       header: t('manage.table.title'),
       sortable: true,
-      sortValue: (m) => m.title,
       className: style.title,
       cell: (m) => (
         <TextLink href={`/manage/${path}/${m.ulid}`}>
@@ -115,21 +113,19 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
       cell: (m) => m.encodeStatus && <ManageEncodeStatus status={m.encodeStatus} />,
     },
     view: {
-      key: 'viewCount',
+      key: MediaColumn.ViewCount,
       header: t('manage.table.view'),
       align: 'right',
       sortable: true,
-      sortValue: (m) => m.viewCount,
       className: style.normal,
       cellClass: style.number,
       cell: (m) => m.viewCount,
     },
     like: {
-      key: 'likeCount',
+      key: MediaColumn.LikeCount,
       header: t('manage.table.like'),
       align: 'right',
       sortable: true,
-      sortValue: (m) => m.likeCount,
       className: style.normal,
       cellClass: style.number,
       cell: (m) => m.likeCount,
@@ -146,11 +142,10 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
         ),
     },
     publish: {
-      key: 'isPublished',
+      key: MediaColumn.IsPublished,
       header: t('manage.table.publish'),
       align: 'center',
       sortable: true,
-      sortValue: (m) => (m.isPublished ? 1 : 0),
       className: style.narrow,
       cellClass: style.publish,
       cell: (m) => (
@@ -160,10 +155,9 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
       ),
     },
     publishedAt: {
-      key: 'publishedAt',
+      key: MediaColumn.PublishedAt,
       header: t('manage.table.publishedAt'),
       sortable: true,
-      sortValue: (m) => toDate(m.publishedAt).getTime(),
       className: style.datetime,
       cell: (m) => formatDatetime(m.publishedAt),
     },
@@ -182,7 +176,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
         filter={{ items: filterItems, onApply: handleFilter }}
       >
         <DataListTable
-          table={{ datas: items, columns: columns(base), rowKey: (m) => m.ulid }}
+          table={{ datas: items, columns: columns(base), rowKey: (m) => m.ulid, sort }}
           selection={{ keys: selectedKeys, onChange: handleSelect }}
           pagination={{ current: currentPage, total: totalPages, onChange: handlePage }}
           isPlain
