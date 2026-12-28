@@ -128,6 +128,14 @@ export const guideStepShots: Partial<Record<GuideKey, Partial<Record<string, rea
   login: { s1: ['login'] },
   password: { s2: ['password'] },
   withdrawal: { s3: ['withdrawal'] },
+  search: { s3: ['search'] },
+  videoPlay: { s3: ['video_play'] },
+  audioPlay: { s2: ['audio_player'], s4: ['audio_playlist'] },
+  viewer: { s4: ['viewer'] },
+  chatTalk: { s4: ['chat_talk'] },
+  buy: { s1: ['buy'], s2: ['buy_confirm'] },
+  membershipJoin: { s1: ['membership_join'], s2: ['membership_confirm'] },
+  membershipLeave: { s1: ['membership_member'], s2: ['membership_leave'] },
   channel: { s2: ['channel_create'] },
   series: { s2: ['series_new'], s4: ['series_edit'], s6: ['series_save'] },
   playlist: { s1: ['playlist_plus'], s2: ['playlist_add'] },
@@ -148,6 +156,7 @@ export const guideStepShots: Partial<Record<GuideKey, Partial<Record<string, rea
   sale: { s2: ['sale_price'], s5: ['sale_create'] },
   saleStop: { s2: ['sale_stop'], s3: ['sale_stop_save'] },
   advertiseApply: { s2: ['advertise_type'], s3: ['advertise_form'], s4: ['advertise_region'], s5: ['advertise_total', 'advertise_apply'] },
+  advertiseOne: { s5: ['advertise_one'] },
 }
 
 export const guideNexts: Record<GuideKey, readonly GuideKey[]> = {
