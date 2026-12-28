@@ -4,6 +4,7 @@ import { Editor, useEditorState } from '@tiptap/react'
 import { AiBlogWriteMode, AiProvider } from 'utils/constants/enum'
 import { selectionHtml } from 'utils/functions/media/blog'
 import { useAi } from 'components/hooks/useAi'
+import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
 import IconAi from 'components/parts/Icon/Ai'
 import style from './AiPending.module.scss'
@@ -24,6 +25,7 @@ export default function AiPending(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const { isAsking, handleAiBlogWrite } = useAi({ provider })
+  const { handleToast } = useToast()
 
   const [instruction, setInstruction] = useState<string>('')
   const [before, setBefore] = useState<string>('')
@@ -40,7 +42,8 @@ export default function AiPending(props: Props): React.JSX.Element {
     editor.setEditable(false, false)
     const out = await handleAiBlogWrite(html, context, reverted.instruction)
     editor.setEditable(true, false)
-    if (out) applyAiWrite(editor, range, reverted.instruction, out)
+    if (!out) return
+    if (!applyAiWrite(editor, range, reverted.instruction, out)) handleToast(t('textEditor.ai.empty'), false)
   }
 
   const handleConfirm = () => {
@@ -61,7 +64,7 @@ export default function AiPending(props: Props): React.JSX.Element {
     const out = await handleAiBlogWrite(html, context, text.trim())
     editor.setEditable(true, false)
     if (!out) return
-    followAiWrite(editor, pending, out)
+    if (!followAiWrite(editor, pending, out)) return handleToast(t('textEditor.ai.empty'), false)
     setInstruction('')
   }
 

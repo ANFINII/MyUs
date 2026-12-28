@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Editor, useEditorState } from '@tiptap/react'
 import { AiProvider } from 'utils/constants/enum'
 import { useAi } from 'components/hooks/useAi'
+import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
 import style from './Write.module.scss'
 import Note from '../Note'
@@ -22,6 +23,7 @@ export default function Write(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const { isAsking, handleAiBlogWrite } = useAi({ provider })
+  const { handleToast } = useToast()
   const [instruction, setInstruction] = useState<string>('')
 
   const isSelection = useEditorState({ editor, selector: ({ editor: e }) => !e.state.selection.empty })
@@ -35,7 +37,7 @@ export default function Write(props: Props): React.JSX.Element {
     const out = await handleAiBlogWrite(html, context, text.trim())
     editor.setEditable(true, false)
     if (!out) return
-    applyAiWrite(editor, range, text.trim(), out)
+    if (!applyAiWrite(editor, range, text.trim(), out)) return handleToast(t('textEditor.ai.empty'), false)
     setInstruction('')
   }
 
