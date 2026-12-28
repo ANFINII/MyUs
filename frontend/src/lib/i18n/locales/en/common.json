@@ -1151,7 +1151,7 @@
           "paidChat": "Open chats that require a paid ticket to join. Buyers can join until the chat's end date. For chats without an end date, buyers can join for 30 days after purchase. You decide when sales close, at least 30 days before the end date if there is one. Prices go up to ¥10,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "highPriced": "Set prices up to 50,000 yen for the paid part of a blog, the original size of a picture, and paid chats.",
           "longHires": "Also post and sell hi-res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour.",
-          "membership": "Open a monthly membership for each channel. Set a price from ¥300 to ¥10,000 and make posts and chats that only members can see. You need to register a payout account, and 15% of sales is charged as a system fee.",
+          "membership": "Open a monthly membership for each channel. It can be opened on channels with 1,000 or more subscribers. Set a price from ¥300 to ¥10,000 and make posts and chats that only members can see. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "analytics": "See how views, watch time, subscribers, and earnings change compared with the previous period. You can also see viewer age groups, where viewers came from, how your works rank, and which ones sold best. Choose the period and media. If you connect an AI, it can explain the numbers for you."
         }
       }
@@ -3067,7 +3067,7 @@
             "t1": "You can open it on a channel with 1,000 or more subscribers. If the count drops later, you can still change the monthly price.",
             "t2": "If you raise it, current members are notified by email and pay the new price from their first bill 30 days later. A lower price applies from the next bill.",
             "t3": "After closing, current members keep access until the end of their period.",
-            "t4": "To stop only new joins, change your plan to one below Premium."
+            "t4": "To stop only new joins and keep current members, change your plan to one below Premium. Current members continue until they cancel. Other features also stop with a lower plan, so check “Change your plan” first."
           }
         },
         "adShare": {
@@ -3302,7 +3302,7 @@
         }
       },
       "support": {
-        "share": "85% of every support goes to the creator. MyUs covers the card processing fees, so nothing more is taken out.",
+        "share": "85% of the tax-included price goes to the creator. The amount, rounded down to the yen, is sent to the creator at the time of payment. MyUs covers the card processing fees, so nothing more is taken out.",
         "creator": "Creator 85%",
         "platform": "MyUs 15%",
         "table": {
