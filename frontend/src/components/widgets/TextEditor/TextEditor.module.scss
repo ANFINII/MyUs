@@ -48,6 +48,16 @@
       margin-top: 0;
     }
 
+    [data-ai-write='block'] {
+      padding: 4px 12px;
+      border-left: 3px solid rgb(115, 40, 205);
+      background: rgb(245, 240, 255);
+    }
+
+    [data-ai-write='inline'] {
+      background: rgb(245, 240, 255);
+    }
+
     :global([data-resize-container]):hover :global([data-resize-handle]),
     :global([data-resize-state='true']) :global([data-resize-handle]) {
       opacity: 1;

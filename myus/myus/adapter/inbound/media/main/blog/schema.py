@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Annotated
 from pydantic import BaseModel, Field
-from myus.utils.enum.ai import AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiProvider
+from myus.utils.enum.ai import AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiBlogWriteMode, AiProvider
 from myus.utils.enum.payment import SaleStatus
 from ..schema import MediaOut, MediaDetailOut, MediaSeriesOut
 from ...interaction.comment.schema import CommentOut
@@ -73,6 +73,7 @@ class BlogDetailsOut(BaseModel):
 
 class BlogAiProofreadIn(BaseModel):
     html: Annotated[str, Field(min_length=1, max_length=BLOG_AI_HTML_MAX)]
+    instruction: Annotated[str, Field(max_length=500)]
 
 
 class BlogAiEditOut(BaseModel):
@@ -92,6 +93,7 @@ class BlogAiFormatIn(BaseModel):
     html: Annotated[str, Field(min_length=1, max_length=BLOG_AI_HTML_MAX)]
     kinds: Annotated[list[AiBlogFormatKind], Field(min_length=1)]
     is_text_keep: bool
+    instruction: Annotated[str, Field(max_length=500)]
 
 
 class BlogAiFormatOut(BaseModel):
@@ -106,6 +108,7 @@ class BlogAiDesignIn(BaseModel):
     color: Annotated[str, Field(pattern=r"^(#[0-9a-fA-F]{6}|rgb\(\d{1,3}, \d{1,3}, \d{1,3}\))$")]
     mood: AiBlogDesignMood
     kinds: Annotated[list[AiBlogDesignKind], Field(min_length=1)]
+    instruction: Annotated[str, Field(max_length=500)]
 
 
 class BlogAiDesignOut(BaseModel):
@@ -123,4 +126,17 @@ class BlogAiFixIn(BaseModel):
 class BlogAiFixOut(BaseModel):
     provider: AiProvider
     model: str
+    html: str
+
+
+class BlogAiWriteIn(BaseModel):
+    html: Annotated[str, Field(max_length=BLOG_AI_HTML_MAX)]
+    context: Annotated[str, Field(max_length=BLOG_AI_HTML_MAX)]
+    instruction: Annotated[str, Field(min_length=1, max_length=500)]
+
+
+class BlogAiWriteOut(BaseModel):
+    provider: AiProvider
+    model: str
+    mode: AiBlogWriteMode
     html: str

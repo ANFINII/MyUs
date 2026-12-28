@@ -17,7 +17,9 @@ import VStack from 'components/parts/Stack/Vertical'
 import LinkCardNode from 'components/widgets/Link/Node'
 import { AiHighlight } from './AiHighlight'
 import AiPanel from './AiPanel'
+import AiPending from './AiPending'
 import AiSelect from './AiSelect'
+import { AiWrite } from './AiWrite'
 import Toolbar from './Toolbar'
 import style from './TextEditor.module.scss'
 
@@ -95,11 +97,13 @@ const extensions = [
   Superscript,
   LinkCardNode,
   AiHighlight,
+  AiWrite,
 ]
 
 interface Props {
   label?: string
   value?: string
+  context?: string
   error?: string
   className?: string
   required?: boolean
@@ -108,7 +112,7 @@ interface Props {
 }
 
 export default function TextEditor(props: Props): React.JSX.Element {
-  const { label, value, error, className, required = false, isAi = false, onChange } = props
+  const { label, value, context = '', error, className, required = false, isAi = false, onChange } = props
 
   const { user } = useUser()
   const { aiProvider, aiProviders, handleAiProvider } = useAi()
@@ -169,8 +173,9 @@ export default function TextEditor(props: Props): React.JSX.Element {
           <div className={cx(style.editor, isError && style.error)}>
             <Toolbar editor={editor} isAi={isAi} isAiOpen={isAiOpen} isAiDisabled={!user.isAiConnected} onAi={handleAi} />
             <EditorContent editor={editor} />
+            {isAi && <AiPending editor={editor} context={context} provider={aiProvider} />}
           </div>
-          {isAi && isAiOpen && <AiPanel editor={editor} provider={aiProvider} providers={aiProviders} onProvider={handleAiProvider} />}
+          {isAi && isAiOpen && <AiPanel editor={editor} context={context} provider={aiProvider} providers={aiProviders} onProvider={handleAiProvider} />}
           {isAi && isAiOpen && user.isAiConnected && <AiSelect editor={editor} provider={aiProvider} />}
         </div>
       )}

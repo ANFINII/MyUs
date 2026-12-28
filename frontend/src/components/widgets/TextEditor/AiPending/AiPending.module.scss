@@ -1,0 +1,19 @@
+.pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: rgb(115, 40, 205);
+  border-top: 1px solid rgb(210, 195, 250);
+  background: rgb(245, 240, 255);
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    font-weight: bold;
+  }
+}

@@ -119,6 +119,10 @@ def convert_blog_text(html: str) -> str:
     return re.sub(r"\n{2,}", "\n", text).strip()
 
 
+def convert_ai_note(instruction: str) -> list[str]:
+    return ["", f"<note>{instruction}</note>"] if instruction else []
+
+
 def mask_blog_html(html: str) -> tuple[str, dict[str, str]]:
     table: dict[str, str] = {}
 

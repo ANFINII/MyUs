@@ -181,7 +181,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
             onPrice={handlePrice}
             onStop={data?.product ? handleStop : undefined}
           >
-            <TextEditor label={t('manage.form.paidText')} value={values.paidText} isAi onChange={handlePaidText} />
+            <TextEditor label={t('manage.form.paidText')} value={values.paidText} context={values.richtext} isAi onChange={handlePaidText} />
           </SaleInput>
         </VStack>
       </form>

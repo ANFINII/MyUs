@@ -11,10 +11,12 @@ import Button from 'components/parts/Button'
 import AiProviderSelect from 'components/widgets/AiProviderSelect'
 import Design from './Design'
 import Format from './Format'
+import Note from './Note'
+import Write from './Write'
 import style from './AiPanel.module.scss'
 import { setAiHighlight } from '../AiHighlight'
 
-type TabType = 'proofread' | 'format' | 'design'
+type TabType = 'write' | 'proofread' | 'format' | 'design'
 type ScopeType = 'all' | 'selection'
 type FilterType = 'all' | AiBlogEditKind
 
@@ -22,21 +24,23 @@ const KINDS = [AiBlogEditKind.Typo, AiBlogEditKind.Notation, AiBlogEditKind.Clar
 
 interface Props {
   editor: Editor
+  context: string
   provider?: AiProvider
   providers: AiProvider[]
   onProvider: (provider: AiProvider) => void
 }
 
 export default function AiPanel(props: Props): React.JSX.Element {
-  const { editor, provider, providers, onProvider } = props
+  const { editor, context, provider, providers, onProvider } = props
 
   const { t } = useTranslation()
   const { handleToast } = useToast()
   const { isAsking, aiBlogProvider, aiBlogEdits, handleAiBlogProofread, handleAiBlogEditClear, handleAiBlogEditRemove } = useAi({ provider })
   const [selected, setSelected] = useState<number>(-1)
-  const [tab, setTab] = useState<TabType>('proofread')
+  const [tab, setTab] = useState<TabType>('write')
   const [scope, setScope] = useState<ScopeType>('all')
   const [filter, setFilter] = useState<FilterType>('all')
+  const [note, setNote] = useState<string>('')
 
   const applicableEdits = aiBlogEdits.filter((e) => e.kind !== AiBlogEditKind.Structure)
   const items = aiBlogEdits.map((edit, index) => ({ edit, index })).filter((item) => filter === 'all' || item.edit.kind === filter)
@@ -52,7 +56,7 @@ export default function AiPanel(props: Props): React.JSX.Element {
     const html = scope === 'selection' ? selectionHtml(editor) : editor.getHTML()
     if (html === '') return handleToast(t('textEditor.ai.selectionEmpty'), true)
     setSelected(-1)
-    await handleAiBlogProofread(html)
+    await handleAiBlogProofread(html, note.trim())
   }
 
   const handleSelect = (edit: BlogAiEditOut, index: number) => {
@@ -88,6 +92,9 @@ export default function AiPanel(props: Props): React.JSX.Element {
         </div>
       )}
       <div className={style.tabs}>
+        <button type="button" className={cx(style.tab, tab === 'write' && style.tab_active)} onClick={() => setTab('write')}>
+          {t('textEditor.ai.tabWrite')}
+        </button>
         <button type="button" className={cx(style.tab, tab === 'proofread' && style.tab_active)} onClick={() => setTab('proofread')}>
           {t('textEditor.ai.tabProofread')}
         </button>
@@ -98,6 +105,7 @@ export default function AiPanel(props: Props): React.JSX.Element {
           {t('textEditor.ai.tabDesign')}
         </button>
       </div>
+      {tab === 'write' && <Write editor={editor} context={context} provider={provider} />}
       {tab === 'format' && <Format editor={editor} provider={provider} />}
       {tab === 'design' && <Design editor={editor} provider={provider} />}
       {tab === 'proofread' && (
@@ -113,6 +121,7 @@ export default function AiPanel(props: Props): React.JSX.Element {
             <span className={style.space} />
             <Button name={t(aiBlogEdits.length > 0 ? 'textEditor.ai.retry' : 'textEditor.ai.proofread')} color="purple" size="s" loading={isAsking} onClick={handleProofread} />
           </div>
+          <Note value={note} onChange={setNote} />
           {aiBlogEdits.length > 0 && (
             <div className={style.filters}>
               <button type="button" className={cx(style.filter, filter === 'all' && style.filter_active)} onClick={() => setFilter('all')}>

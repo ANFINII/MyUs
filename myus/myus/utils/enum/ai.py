@@ -14,6 +14,11 @@ class AiBlogEditKind(str, Enum):
     STRUCTURE = "Structure"
 
 
+class AiBlogWriteMode(str, Enum):
+    APPEND = "Append"
+    REPLACE = "Replace"
+
+
 class AiBlogFormatKind(str, Enum):
     HEADING = "Heading"
     LIST = "List"

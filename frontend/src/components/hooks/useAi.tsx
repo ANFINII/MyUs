@@ -4,11 +4,11 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { deleteAnalyticsAiHistory, postAnalyticsAi, postAnalyticsAiHistory, postAnalyticsCompareAi, postAnalyticsMediaAi } from 'api/internal/analytics'
-import { postBlogAiDesign, postBlogAiFix, postBlogAiFormat, postBlogAiProofread } from 'api/internal/media/ai'
+import { postBlogAiDesign, postBlogAiFix, postBlogAiFormat, postBlogAiProofread, postBlogAiWrite } from 'api/internal/media/ai'
 import { postMessageAi } from 'api/internal/media/interaction/message'
 import { deleteSettingCustomAi, getSettingCustom, putSettingCustomAi } from 'api/internal/user/setting'
 import { AnalyticsAiHistoryIn, AnalyticsAiOut, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
-import { BlogAiDesignOut, BlogAiEditOut, BlogAiFixOut, BlogAiFormatOut } from 'api/schema/media'
+import { BlogAiDesignOut, BlogAiEditOut, BlogAiFixOut, BlogAiFormatOut, BlogAiWriteOut } from 'api/schema/media'
 import { MessageAiOut } from 'api/schema/media/interaction/message'
 import { UserCustomOut } from 'api/schema/user/setting'
 import { AiBlogDesignKind, AiBlogDesignMood, AiBlogFormatKind, AiProvider, AnalyticsAiTarget, Fetch, FetchError } from 'utils/constants/enum'
@@ -55,15 +55,16 @@ interface OutProps {
   handleAiAnalytics: (target: AiAnalyticsTarget) => Promise<void>
   handleAiHistorySave: (target: AiAnalyticsTarget) => Promise<void>
   handleAiHistoryDelete: (target: AiAnalyticsTarget, ulid: string) => Promise<void>
-  handleAiBlogProofread: (html: string) => Promise<void>
+  handleAiBlogProofread: (html: string, instruction: string) => Promise<void>
   handleAiBlogEditClear: () => void
   handleAiBlogEditRemove: (index: number) => void
-  handleAiBlogFormat: (html: string, kinds: AiBlogFormatKind[], isTextKeep: boolean) => Promise<void>
+  handleAiBlogFormat: (html: string, kinds: AiBlogFormatKind[], isTextKeep: boolean, instruction: string) => Promise<void>
   handleAiBlogFormatClear: () => void
-  handleAiBlogDesign: (html: string, color: string, mood: AiBlogDesignMood, kinds: AiBlogDesignKind[]) => Promise<void>
+  handleAiBlogDesign: (html: string, color: string, mood: AiBlogDesignMood, kinds: AiBlogDesignKind[], instruction: string) => Promise<void>
   handleAiBlogDesignClear: () => void
   handleAiBlogFix: (html: string, instruction: string) => Promise<void>
   handleAiBlogFixClear: () => void
+  handleAiBlogWrite: (html: string, context: string, instruction: string) => Promise<BlogAiWriteOut | undefined>
 }
 
 const postAiAnalytics = async (target: AiAnalyticsTarget, provider?: AiProvider) => {
@@ -173,9 +174,9 @@ export function useAi(props: Props = {}): OutProps {
     handleToast(Fetch.Delete, false)
   }
 
-  const handleAiBlogProofread = async (html: string) => {
+  const handleAiBlogProofread = async (html: string, instruction: string) => {
     handleAsking(true)
-    const ret = await postBlogAiProofread({ html, provider: aiProvider })
+    const ret = await postBlogAiProofread({ html, instruction, provider: aiProvider })
     handleAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiBlogProvider(ret.value.provider)
@@ -183,17 +184,17 @@ export function useAi(props: Props = {}): OutProps {
     if (ret.value.edits.length === 0) handleToast(t('textEditor.ai.empty'), false)
   }
 
-  const handleAiBlogFormat = async (html: string, kinds: AiBlogFormatKind[], isTextKeep: boolean) => {
+  const handleAiBlogFormat = async (html: string, kinds: AiBlogFormatKind[], isTextKeep: boolean, instruction: string) => {
     handleAsking(true)
-    const ret = await postBlogAiFormat({ html, kinds, isTextKeep, provider: aiProvider })
+    const ret = await postBlogAiFormat({ html, kinds, isTextKeep, instruction, provider: aiProvider })
     handleAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiBlogFormat(ret.value)
   }
 
-  const handleAiBlogDesign = async (html: string, color: string, mood: AiBlogDesignMood, kinds: AiBlogDesignKind[]) => {
+  const handleAiBlogDesign = async (html: string, color: string, mood: AiBlogDesignMood, kinds: AiBlogDesignKind[], instruction: string) => {
     handleAsking(true)
-    const ret = await postBlogAiDesign({ html, color, mood, kinds })
+    const ret = await postBlogAiDesign({ html, color, mood, kinds, instruction })
     handleAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiBlogDesign(ret.value)
@@ -205,6 +206,17 @@ export function useAi(props: Props = {}): OutProps {
     handleAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiBlogFix(ret.value)
+  }
+
+  const handleAiBlogWrite = async (html: string, context: string, instruction: string): Promise<BlogAiWriteOut | undefined> => {
+    handleAsking(true)
+    const ret = await postBlogAiWrite({ html, context, instruction, provider: aiProvider })
+    handleAsking(false)
+    if (ret.isErr()) {
+      handleToast(errorMessage(ret.error, FetchError.Post), true)
+      return undefined
+    }
+    return ret.value
   }
 
   return {
@@ -237,5 +249,6 @@ export function useAi(props: Props = {}): OutProps {
     handleAiBlogDesignClear,
     handleAiBlogFix,
     handleAiBlogFixClear,
+    handleAiBlogWrite,
   }
 }

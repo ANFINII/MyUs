@@ -3,7 +3,7 @@ import { MediaDetailOut, MediaOut, MediaSeriesOut } from 'api/schema/media/commo
 import { CommentOut } from 'api/schema/media/interaction/comment'
 import { MessageOut } from 'api/schema/media/interaction/message'
 import { ProductOut } from 'api/schema/payment'
-import { AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiProvider, EncodeStatus, SaleStatus, VideoType, LiveStatus } from 'utils/constants/enum'
+import { AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiBlogWriteMode, AiProvider, EncodeStatus, SaleStatus, VideoType, LiveStatus } from 'utils/constants/enum'
 
 export interface VideoSearchIn extends SearchIn {
   type?: VideoType
@@ -234,6 +234,7 @@ export interface BlogDetailsOut {
 
 export interface BlogAiProofreadIn {
   html: string
+  instruction: string
   provider?: AiProvider
 }
 
@@ -254,6 +255,7 @@ export interface BlogAiFormatIn {
   html: string
   kinds: AiBlogFormatKind[]
   isTextKeep: boolean
+  instruction: string
   provider?: AiProvider
 }
 
@@ -269,6 +271,7 @@ export interface BlogAiDesignIn {
   color: string
   mood: AiBlogDesignMood
   kinds: AiBlogDesignKind[]
+  instruction: string
 }
 
 export interface BlogAiDesignOut {
@@ -287,6 +290,20 @@ export interface BlogAiFixIn {
 export interface BlogAiFixOut {
   provider: AiProvider
   model: string
+  html: string
+}
+
+export interface BlogAiWriteIn {
+  html: string
+  context: string
+  instruction: string
+  provider?: AiProvider
+}
+
+export interface BlogAiWriteOut {
+  provider: AiProvider
+  model: string
+  mode: AiBlogWriteMode
   html: string
 }
 

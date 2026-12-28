@@ -38,6 +38,11 @@ export enum AiBlogEditKind {
   Structure = 'Structure',
 }
 
+export enum AiBlogWriteMode {
+  Append = 'Append',
+  Replace = 'Replace',
+}
+
 export enum AiBlogFormatKind {
   Heading = 'Heading',
   List = 'List',

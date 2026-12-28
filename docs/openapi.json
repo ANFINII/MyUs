@@ -9309,6 +9309,58 @@
         }
       }
     },
+    "/api/media/blog/ai/write": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_main_blog_router_create_ai_write",
+        "summary": "Create Ai Write",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlogAiWriteOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Blog"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlogAiWriteIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/media/blog/me": {
       "get": {
         "operationId": "myus_adapter_inbound_media_main_blog_router_list_me",
@@ -21214,10 +21266,16 @@
             "minLength": 1,
             "title": "Html",
             "type": "string"
+          },
+          "instruction": {
+            "maxLength": 500,
+            "title": "Instruction",
+            "type": "string"
           }
         },
         "required": [
-          "html"
+          "html",
+          "instruction"
         ],
         "title": "BlogAiProofreadIn",
         "type": "object"
@@ -21282,12 +21340,18 @@
           "is_text_keep": {
             "title": "Is Text Keep",
             "type": "boolean"
+          },
+          "instruction": {
+            "maxLength": 500,
+            "title": "Instruction",
+            "type": "string"
           }
         },
         "required": [
           "html",
           "kinds",
-          "is_text_keep"
+          "is_text_keep",
+          "instruction"
         ],
         "title": "BlogAiFormatIn",
         "type": "object"
@@ -21366,13 +21430,19 @@
             "minItems": 1,
             "title": "Kinds",
             "type": "array"
+          },
+          "instruction": {
+            "maxLength": 500,
+            "title": "Instruction",
+            "type": "string"
           }
         },
         "required": [
           "html",
           "color",
           "mood",
-          "kinds"
+          "kinds",
+          "instruction"
         ],
         "title": "BlogAiDesignIn",
         "type": "object"
@@ -21419,6 +21489,67 @@
           "instruction"
         ],
         "title": "BlogAiFixIn",
+        "type": "object"
+      },
+      "AiBlogWriteMode": {
+        "enum": [
+          "Append",
+          "Replace"
+        ],
+        "title": "AiBlogWriteMode",
+        "type": "string"
+      },
+      "BlogAiWriteOut": {
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/AiProvider"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/AiBlogWriteMode"
+          },
+          "html": {
+            "title": "Html",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "model",
+          "mode",
+          "html"
+        ],
+        "title": "BlogAiWriteOut",
+        "type": "object"
+      },
+      "BlogAiWriteIn": {
+        "properties": {
+          "html": {
+            "maxLength": 100000,
+            "title": "Html",
+            "type": "string"
+          },
+          "context": {
+            "maxLength": 100000,
+            "title": "Context",
+            "type": "string"
+          },
+          "instruction": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Instruction",
+            "type": "string"
+          }
+        },
+        "required": [
+          "html",
+          "context",
+          "instruction"
+        ],
+        "title": "BlogAiWriteIn",
         "type": "object"
       },
       "BlogDetailOut": {
