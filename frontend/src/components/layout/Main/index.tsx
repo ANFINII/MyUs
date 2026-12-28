@@ -14,12 +14,13 @@ interface Props {
   search?: Search
   isHeader?: boolean
   isFooter?: boolean
+  tabs?: React.ReactNode
   button?: React.ReactNode
   children: React.ReactNode
 }
 
 export default function Main(props: Props): React.JSX.Element {
-  const { title, metaTitle, type = 'defalt', size, search, isHeader = true, isFooter = type === 'table', button, children } = props
+  const { title, metaTitle, type = 'defalt', size, search, isHeader = true, isFooter = type === 'table', tabs, button, children } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -45,8 +46,9 @@ export default function Main(props: Props): React.JSX.Element {
 
       {type === 'table' && (
         <>
-          <div className={cx(style.header, !isHeader && style.pc_only)}>
+          <div className={cx(style.header, !!tabs && style.with_tabs, !isHeader && style.pc_only)}>
             {title && <h1 className={style.title}>{title}</h1>}
+            {tabs && <div className={style.tabs}>{tabs}</div>}
             {button && user.isActive && <div className={style.button}>{button}</div>}
           </div>
           <article className={style.article}>{content}</article>

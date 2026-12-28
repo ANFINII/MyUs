@@ -16,6 +16,16 @@
     align-items: flex-start;
   }
 
+  .header.with_tabs {
+    align-items: center;
+  }
+
+  .tabs {
+    display: flex;
+    min-width: 0;
+    margin: 0 auto 0 16px;
+  }
+
   .title {
     display: inline-block;
     height: 30px;
@@ -70,8 +80,18 @@
     width: 100%;
     padding: 12px 12px 68px 12px;
 
+    .header.with_tabs {
+      flex-wrap: wrap;
+    }
+
     .header.pc_only {
       display: none;
+    }
+
+    .tabs {
+      order: 1;
+      width: 100%;
+      margin: 8px 0 0 0;
     }
   }
 }

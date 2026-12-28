@@ -325,12 +325,11 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
   const searchProps = { value: search, onChange: handleSearch, placeholder: tab === 'membership' ? t('filter.searchChannel') : t('filter.searchTitle') }
 
   return (
-    <Main title="Purchase" type="table" isFooter={false} button={<ManageHeader />}>
+    <Main title="Purchase" type="table" isFooter={false} tabs={<Tabs items={tabItems} selected={tab} type="pill" size="s" onSelect={handleTab} />} button={<ManageHeader />}>
       <ListCard
         search={tab === 'adShare' ? undefined : searchProps}
         filter={{ items: filterItems, onApply: handleFilter }}
         tools={tab === 'sale' ? <SalesCsv /> : undefined}
-        tabs={<Tabs items={tabItems} selected={tab} type="pill" size="s" onSelect={handleTab} />}
       >
         {tab === 'purchase' && (
           <DataListTable table={{ datas: purchases.filter((p) => isType(p.mediaType) && isMatch(p.title)), columns: purchaseColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} isPlain />
