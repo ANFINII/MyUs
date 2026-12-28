@@ -700,7 +700,6 @@
       "statusEnded": "掲載終了",
       "statusCanceled": "キャンセル済み",
       "refundNote": "申し込んだあとの返金はできません。不具合で掲載できないときは返金します。",
-      "reportOpen": "見る",
       "play": "再生",
       "click": "クリック",
       "charged": "料金がかかった回数 {{count}}",

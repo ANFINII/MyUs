@@ -15,6 +15,7 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useSelectDelete } from 'components/hooks/useSelectDelete'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
+import ButtonLink from 'components/parts/Button/Link'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import Toggle from 'components/parts/Input/Toggle'
@@ -56,7 +57,6 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const handleSearch = () => router.push({ pathname: router.pathname, query: { ...router.query, search: search || undefined, page: 1 } })
   const handleCreate = () => router.push('/manage/advertise/create')
   const handleApply = (advertise: AdvertiseOut) => router.push(`/manage/advertise/${advertise.ulid}`)
-  const handleReport = (advertise: AdvertiseOut) => router.push(`/manage/advertise/${advertise.ulid}/report`)
 
   const statusCell = (advertise: AdvertiseOut): React.ReactNode => {
     if (advertise.status === AdStatus.Pending) {
@@ -122,8 +122,9 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       key: 'report',
       header: t('manage.table.detail'),
       align: 'center',
-      className: style.normal,
-      cell: (a) => (a.type === AdType.All && a.status !== AdStatus.Pending ? <Button name={t('manage.advertise.reportOpen')} size="s" onClick={() => handleReport(a)} /> : '-'),
+      className: style.narrow,
+      cellClass: style.detail,
+      cell: (a) => (a.type === AdType.All && a.status !== AdStatus.Pending ? <ButtonLink href={`/manage/advertise/${a.ulid}/report`} background="row_gray" /> : '-'),
     },
     {
       key: 'endsOn',
