@@ -350,8 +350,9 @@
 ##### 保存と配信
 
 - 1回の投稿に5枚まで上げられる。1枚は30MBまで。行は `PictureImage` に持つ
+- 画像とサムネイル、漫画のページは JPEG と PNG だけを受け付ける。ほかの画像は GIF と WebP も受け付ける
 - 上げた画像は変換しない。縮めず、作り直さず、配信しない保存先 `STORAGES["picture"]` にそのまま置く。開発は `myus/private` の `pictures/`、本番は別の S3 のバケット `PICTURE_BUCKET_NAME`
-  - 撮った場所などの情報だけを消す。JPEG・PNG・WebP の EXIF・XMP・IPTC・テキストを外し、画素はそのまま残す。向きだけの EXIF は入れ直す。GIF はそのまま
+  - 撮った場所などの情報だけを消す。JPEG・PNG の EXIF・XMP・IPTC・テキストを外し、画素はそのまま残す。向きだけの EXIF は入れ直す
   - Pillow でファイルの頭だけを読み、画面に出る向きでの幅・高さと形式を保存する
   - 見せる URL は `create_picture_image_url` で作る、1時間 `PICTURE_URL_EXPIRE` だけ使える署名付き URL。漫画のページと同じく、取得は画像を `path`・`url` の組で返す
 - サムネイル `Picture.thumbnail` は、投稿者が作成と編集の画面で選ぶ。作成では必須で、編集では選んだときだけ差し替える。公開の保存先に置く。一覧のカードと、詳細の先頭に出す

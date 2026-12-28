@@ -18,13 +18,14 @@ interface Props {
   thumbnail?: string
   items: ImageItem[]
   max?: number
+  accept?: string
   error?: string
   required?: boolean
   onChange: (items: ImageItem[]) => void
 }
 
 export default function ImageListEditor(props: Props): React.JSX.Element {
-  const { label, addLabel, hint, thumbnail, items, max = Infinity, error, required = false, onChange } = props
+  const { label, addLabel, hint, thumbnail, items, max = Infinity, accept = 'image/*', error, required = false, onChange } = props
 
   const { t } = useTranslation()
   const inputEl = useRef<HTMLInputElement>(null)
@@ -85,7 +86,7 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
           </li>
         ))}
       </ul>
-      <input ref={inputEl} type="file" accept="image/*" multiple hidden onChange={handleAdd} />
+      <input ref={inputEl} type="file" accept={accept} multiple hidden onChange={handleAdd} />
       <div className={style.add}>
         {items.length < max && <Button name={addLabel} color="white" size="s" onClick={handleAddClick} />}
         <p className={style.hint}>{hint}</p>

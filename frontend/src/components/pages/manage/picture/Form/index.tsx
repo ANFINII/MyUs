@@ -14,7 +14,7 @@ import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/en
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour, toDate } from 'utils/functions/datetime'
 import { previewUrl } from 'utils/functions/file'
-import { PICTURE_IMAGE_MAX } from 'utils/functions/media/picture'
+import { PICTURE_ACCEPT, PICTURE_IMAGE_MAX } from 'utils/functions/media/picture'
 import { picturePriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -169,8 +169,8 @@ export default function ManagePictureForm(props: Props): React.JSX.Element {
           <Select label={t('manage.form.category')} value={values.categoryUlid} name="categoryUlid" error={error} options={categoryOptions} full required onChange={handleSelect} />
           <Input label={t('manage.form.title')} value={values.title} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
           <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
-          <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required={!isEdit} onChange={handleFile} />
-          <ImageListEditor label={t('manage.form.image')} addLabel={t('manage.form.imageAdd')} hint={t('manage.form.imageHint')} thumbnail={thumbnailSrc} items={images} max={PICTURE_IMAGE_MAX} error={error} required onChange={setImages} />
+          <InputFile label={t('manage.form.thumbnail')} accept={PICTURE_ACCEPT} error={error} required={!isEdit} onChange={handleFile} />
+          <ImageListEditor label={t('manage.form.image')} addLabel={t('manage.form.imageAdd')} hint={t('manage.form.imageHint')} thumbnail={thumbnailSrc} accept={PICTURE_ACCEPT} items={images} max={PICTURE_IMAGE_MAX} error={error} required onChange={setImages} />
           <SaleInput
             isSale={isSale}
             isStopped={saleStatus === SaleStatus.Stopped}

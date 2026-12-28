@@ -18,7 +18,7 @@ from .image import convert_image
 from ..common.logger import log
 from ..common.result import Result, ValidationError
 from ..constants.image import THUMBNAIL_MAX_SIDE, AVATAR_SIDE, BANNER_MAX_SIDE, ADVERTISE_IMAGE_WIDTH, ADVERTISE_IMAGE_HEIGHT, QUIP_IMAGE_MAX_SIDE, IMAGE_QUALITY, SMALL_THUMBNAIL_WIDTH, SMALL_THUMBNAIL_HEIGHT, SMALL_THUMBNAIL_QUALITY, SHORT_THUMBNAIL_WIDTH, SHORT_THUMBNAIL_HEIGHT, PAGE_THUMBNAIL_WIDTH, PAGE_THUMBNAIL_HEIGHT
-from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, PICTURE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PictureUploadData, UploadRuleData, VideoProbeData
+from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, PICTURE_EXTENSIONS, PICTURE_FORMATS, PICTURE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PictureUploadData, UploadRuleData, VideoProbeData
 from ..enum.upload import ImageUpload, MediaUpload
 
 
@@ -43,8 +43,10 @@ WEBP_XMP_FLAG = 0x04
 
 def upload_rule(upload_type: UploadType) -> UploadRuleData:
     match upload_type:
+        case ImageUpload.COMIC_PAGE:
+            return UploadRuleData(extensions=PICTURE_EXTENSIONS, content_type_prefix="image/", max_size=IMAGE_MAX_SIZE)
         case ImageUpload.PICTURE:
-            return UploadRuleData(extensions=IMAGE_EXTENSIONS, content_type_prefix="image/", max_size=PICTURE_MAX_SIZE)
+            return UploadRuleData(extensions=PICTURE_EXTENSIONS, content_type_prefix="image/", max_size=PICTURE_MAX_SIZE)
         case ImageUpload():
             return UploadRuleData(extensions=IMAGE_EXTENSIONS, content_type_prefix="image/", max_size=IMAGE_MAX_SIZE)
         case MediaUpload.VIDEO | MediaUpload.ADVERTISE:
@@ -73,7 +75,7 @@ def validate_uploads(files: list[tuple[UploadedFile | None, UploadType]]) -> Res
             log.warning("too large", upload_type=upload_type.value, size=file.size)
             return Result.err(ValidationError("error.fileTooLarge"))
 
-        if isinstance(upload_type, ImageUpload) and not is_image(file):
+        if isinstance(upload_type, ImageUpload) and not is_image(file, image_formats(upload_type)):
             log.warning("not an image", upload_type=upload_type.value, extension=extension, content_type=content_type)
             return Result.err(ValidationError("error.fileTypeInvalid"))
 
@@ -84,7 +86,15 @@ def validate_uploads(files: list[tuple[UploadedFile | None, UploadType]]) -> Res
     return Result.ok(None)
 
 
-def is_image(file: UploadedFile) -> bool:
+def image_formats(upload_type: ImageUpload) -> set[str]:
+    match upload_type:
+        case ImageUpload.COMIC_PAGE | ImageUpload.PICTURE:
+            return PICTURE_FORMATS
+        case _:
+            return IMAGE_FORMATS
+
+
+def is_image(file: UploadedFile, formats: set[str]) -> bool:
     try:
         with Image.open(file) as image:
             image_format = image.format
@@ -93,7 +103,7 @@ def is_image(file: UploadedFile) -> bool:
         return False
     finally:
         file.seek(0)
-    return image_format in IMAGE_FORMATS
+    return image_format in formats
 
 
 def media_formats(upload_type: MediaUpload) -> set[str]:

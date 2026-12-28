@@ -652,9 +652,9 @@
       "pageAdd": "Add pages",
       "pagePrev": "Move earlier",
       "pageNext": "Move later",
-      "pageHint": "Drag or use the arrows to reorder. The cover is not counted as a page.",
+      "pageHint": "Upload JPEG or PNG. Drag or use the arrows to reorder. The cover is not counted as a page.",
       "imageAdd": "Add images",
-      "imageHint": "Drag or use the arrows to reorder. The first image becomes the thumbnail. You can upload up to 5 images.",
+      "imageHint": "You can upload up to 5 JPEG or PNG images. Drag or use the arrows to reorder. The first image becomes the thumbnail.",
       "video": "Video",
       "audio": "Audio",
       "richtext": "Body",
@@ -2174,7 +2174,8 @@
           "tips": {
             "t1": "Pages other than the cover are stored where they can't be opened directly.",
             "t2": "Page URLs expire after an hour, so they can't be read if they leak.",
-            "t3": "Put episodes into a series so readers can follow them in order. At the first and last page, you can choose to read the previous or next comic."
+            "t3": "Put episodes into a series so readers can follow them in order. At the first and last page, you can choose to read the previous or next comic.",
+            "t4": "You can upload pages as JPEG or PNG."
           }
         },
         "picture": {
@@ -2190,7 +2191,8 @@
             "t2": "On the detail page you can switch between images and see their width and height.",
             "t3": "People who get them can download all the images at once.",
             "t4": "In a series, you can move to the previous or next post from the first and last image.",
-            "t5": "Uploaded images are saved as they are, without conversion. Details such as the shooting location are removed, and only the orientation is kept. Thumbnails, including the row under the image on the detail page, are resized so they load quickly."
+            "t5": "Uploaded images are saved as they are, without conversion. Details such as the shooting location are removed, and only the orientation is kept. Thumbnails, including the row under the image on the detail page, are resized so they load quickly.",
+            "t6": "You can upload JPEG or PNG images. For images you sell, we recommend PNG, which keeps full quality."
           }
         },
         "chat": {
@@ -2542,7 +2544,7 @@
             "audio": "For audio, choose a 24-bit FLAC file at 48kHz to 192kHz under “Hi-Res audio (FLAC)”.",
             "blog": "For a blog, write the part only buyers can read in “Paid section”.",
             "comic": "For a comic, enter how many pages can be previewed in “Free pages”.",
-            "picture": "For pictures, decide whether to turn on “Allow buyers to use it commercially”.",
+            "picture": "For pictures, decide whether to turn on “Allow buyers to use it commercially”. For images you sell, we recommend PNG, which keeps full quality.",
             "chat": "For a chat, only if you set a “Period”, set “Sales close” to a date before the period ends."
           }
         },
