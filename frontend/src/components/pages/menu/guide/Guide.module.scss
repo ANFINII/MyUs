@@ -1,5 +1,5 @@
 .hero {
-  padding: 48px 32px;
+  padding: 32px;
   text-align: center;
   color: rgb(35, 40, 60);
   border-radius: 12px;
@@ -18,37 +18,14 @@
   }
 
   .search {
-    display: flex;
-    align-items: center;
-    gap: 8px;
     max-width: 560px;
-    height: 48px;
-    padding: 0 20px;
     margin: 0 auto;
-    color: rgb(110, 115, 140);
-    border: 1px solid rgb(200, 200, 200);
-    border-radius: calc(infinity * 1px);
-    background: rgb(255, 255, 255);
-
-    &:focus-within {
-      border-color: rgb(40, 130, 250);
-    }
-
-    input {
-      width: 100%;
-      min-width: 0;
-      padding: 0;
-      font-size: 16px;
-      color: rgb(35, 40, 60);
-      border: none;
-      outline: none;
-      background: none;
-    }
   }
 }
 
 .section {
   margin-top: 40px;
+  scroll-margin-top: 20px;
 
   h2 {
     margin: 0 0 16px 0;
@@ -71,10 +48,23 @@
   background: rgb(255, 255, 255);
 
   h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     margin: 0 0 8px 0;
     font-size: 17px;
     font-weight: bold;
     color: rgb(40, 60, 130);
+  }
+
+  .icon {
+    display: grid;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgb(230, 240, 255);
+    place-items: center;
   }
 
   ul {
@@ -139,7 +129,7 @@
 
 @media screen and (max-width: 760px) {
   .hero {
-    padding: 32px 16px;
+    padding: 24px 16px;
   }
 
   .card.wide ul,

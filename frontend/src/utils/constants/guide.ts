@@ -92,6 +92,8 @@ export const guideSections = [
   },
 ] as const
 
+export type GuideSectionKey = (typeof guideSections)[number]['key']
+export type GuideGroupKey = (typeof guideSections)[number]['groups'][number]['key']
 export type GuideKey = (typeof guideSections)[number]['groups'][number]['pages'][number]
 
 export const guideNeeds: Partial<Record<GuideKey, Partial<Record<string, GuideKey>>>> = {

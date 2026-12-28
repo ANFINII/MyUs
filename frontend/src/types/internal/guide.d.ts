@@ -1,3 +1,5 @@
+import { GuideGroupKey } from 'utils/constants/guide'
+
 export interface GuideText {
   title: string
   lead: string
@@ -10,3 +12,5 @@ export interface GuideText {
   liveSteps?: Record<string, string>
   liveTips?: Record<string, string>
 }
+
+export type GuideFolds = Partial<Record<GuideGroupKey, boolean>>

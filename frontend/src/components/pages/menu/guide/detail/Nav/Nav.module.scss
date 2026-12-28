@@ -1,0 +1,231 @@
+.bar {
+  display: none;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 40px);
+  border-right: 1px solid rgb(230, 235, 245);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 16px;
+
+  .search {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .close {
+    display: none;
+  }
+}
+
+.list {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 0 16px 16px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  h2 {
+    padding-left: 8px;
+    margin: 16px 0 4px 0;
+    font-size: 12px;
+    font-weight: bold;
+    color: rgb(110, 115, 140);
+  }
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 36px;
+  padding: 0 8px;
+  font-size: 14px;
+  text-align: left;
+  color: rgb(35, 40, 60);
+  border: none;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+
+  &:hover {
+    background: rgb(245, 245, 250);
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: rgb(110, 115, 140);
+  }
+
+  .name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .count {
+    font-size: 12px;
+    color: rgb(110, 115, 140);
+  }
+
+  .chevron {
+    transition: transform 0.2s;
+  }
+
+  &[aria-expanded='true'] .chevron {
+    transform: rotate(90deg);
+  }
+
+  &.current {
+    font-weight: bold;
+    color: rgb(40, 60, 130);
+
+    svg:first-child {
+      color: rgb(40, 60, 130);
+    }
+  }
+}
+
+.pages {
+  padding: 0 0 0 12px;
+  margin: 0 0 4px 16px;
+  list-style: none;
+  border-left: 1px solid rgb(230, 235, 245);
+
+  .page {
+    display: block;
+    padding: 4px 12px;
+    font-size: 13px;
+    line-height: 24px;
+    text-decoration: none;
+    color: rgb(35, 40, 60);
+    border-radius: 8px;
+
+    &:hover {
+      color: rgb(30, 130, 230);
+      background: rgb(245, 245, 250);
+    }
+
+    &.active {
+      font-weight: bold;
+      color: rgb(255, 255, 255);
+      background: rgb(40, 130, 255);
+    }
+  }
+
+  .mark {
+    color: inherit;
+    background: rgb(255, 230, 200);
+  }
+
+  .active .mark {
+    background: none;
+  }
+}
+
+.empty {
+  padding: 16px 8px;
+  margin: 0;
+  font-size: 13px;
+  color: rgb(110, 115, 140);
+}
+
+@media screen and (max-width: 960px) {
+  .bar {
+    position: sticky;
+    top: -20px;
+    display: block;
+    margin: -20px -20px 0 -20px;
+    border-bottom: 1px solid rgb(230, 235, 245);
+    background: rgb(255, 255, 255);
+    z-index: 40;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      height: 48px;
+      padding: 0 20px;
+      font-size: 14px;
+      color: rgb(35, 40, 60);
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    span {
+      font-size: 12px;
+      color: rgb(110, 115, 140);
+    }
+
+    .chevron {
+      margin-left: auto;
+    }
+  }
+
+  .nav {
+    display: none;
+
+    &.open {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      max-height: none;
+      padding: 16px;
+      border-right: none;
+      background: rgb(255, 255, 255);
+      z-index: 80;
+    }
+  }
+
+  .head {
+    padding-right: 0;
+
+    .close {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      color: rgb(35, 40, 60);
+      border: none;
+      background: none;
+      cursor: pointer;
+      place-items: center;
+    }
+  }
+
+  .list {
+    padding-right: 0;
+  }
+
+  .group {
+    height: 44px;
+  }
+
+  .pages .page {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .bar {
+    top: -12px;
+    margin: -12px -12px 0 -12px;
+
+    button {
+      padding: 0 12px;
+    }
+  }
+}

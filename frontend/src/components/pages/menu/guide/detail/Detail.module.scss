@@ -2,35 +2,7 @@
   display: grid;
   align-items: start;
   gap: 40px;
-  grid-template-columns: 220px minmax(0, 1fr);
-}
-
-.nav {
-  h2 {
-    margin: 20px 0 4px 0;
-    font-size: 13px;
-    font-weight: bold;
-    color: rgb(110, 115, 140);
-  }
-
-  .nav_link {
-    display: block;
-    padding: 4px 12px;
-    font-size: 13px;
-    text-decoration: none;
-    color: rgb(35, 40, 60);
-    border-radius: 4px;
-
-    &:hover {
-      color: rgb(30, 130, 230);
-    }
-
-    &.active {
-      font-weight: bold;
-      color: rgb(40, 60, 130);
-      background: rgb(240, 245, 255);
-    }
-  }
+  grid-template-columns: 264px minmax(0, 1fr);
 }
 
 .article {
@@ -40,7 +12,7 @@
   color: rgb(35, 40, 60);
 
   h1 {
-    margin: 8px 0;
+    margin: 0;
     font-size: 26px;
     font-weight: 700;
     line-height: 1.4;
@@ -57,18 +29,41 @@
   .crumb {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    font-size: 13px;
-    color: rgb(110, 115, 140);
+    align-items: center;
+    gap: 4px 8px;
 
-    span::before {
-      content: '›';
-      margin-right: 4px;
+    svg {
+      color: rgb(110, 115, 140);
+    }
+
+    span {
+      font-weight: bold;
     }
   }
 
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0 8px 0;
+  }
+
+  .icon {
+    display: grid;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    color: rgb(40, 60, 130);
+    border-radius: 8px;
+    background: rgb(230, 240, 255);
+    place-items: center;
+  }
+
   .lead {
+    padding-bottom: 20px;
     margin: 0;
+    font-size: 15px;
+    border-bottom: 1px solid rgb(230, 235, 245);
   }
 
   .shot {
@@ -543,11 +538,8 @@
 
 @media screen and (max-width: 960px) {
   .detail {
+    gap: 20px;
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .nav {
-    display: none;
   }
 }
 
