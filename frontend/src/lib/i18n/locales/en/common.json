@@ -1927,13 +1927,25 @@
         "label": "Chat",
         "content": "Post chats and talk with people from all over the world. You can also charge for joining."
       },
+      "quip": {
+        "label": "Quip",
+        "content": "Share short posts with text and images. Reposts and hashtags help them spread."
+      },
       "channel": {
         "label": "Channels",
         "content": "Create channels to organize your posts. You can also subscribe to channels you like."
       },
+      "series": {
+        "label": "Series",
+        "content": "Group your works and enjoy them one after another in the order you set."
+      },
       "playlist": {
         "label": "Playlists",
         "content": "Collect and arrange your favorite audio, and share it on your user page."
+      },
+      "membership": {
+        "label": "Membership",
+        "content": "Offer a monthly membership on your channel and share members-only works."
       },
       "mypage": {
         "label": "My page",
