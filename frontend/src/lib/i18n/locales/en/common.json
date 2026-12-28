@@ -2398,7 +2398,7 @@
             "s4": "When you create a video, choose Videos or Shorts. Shorts must be portrait and up to 3 minutes. You can’t change the type later."
           },
           "tips": {
-            "t1": "You can upload MP4, MOV, M4V, WebM, MKV, and AVI videos. The size limit depends on your plan.",
+            "t1": "You can upload MP4, MOV, WebM, and MKV videos. The size limit depends on your plan.",
             "t2": "The recommended resolution is 1920×1080 for regular videos and 1080×1920 for Shorts. Videos with a higher resolution are published at up to 1080p.",
             "t3": "The recommended thumbnail is 1280×720 for regular videos and 720×1280 for Shorts. JPEG, PNG, GIF, or WebP, up to 20MB.",
             "t4": "After upload, your file is converted for smooth playback. A video appears in lists and on its detail page as soon as a version at up to 480p is ready, and higher qualities are added later. Audio appears once its conversion finishes. You can check the progress under Conversion status in the Manage list."
@@ -2425,7 +2425,7 @@
             "s3": "To offer hi-res audio, upload a 24bit FLAC on the create or edit page and set a price."
           },
           "tips": {
-            "t1": "You can upload MP3, WAV, FLAC, OGG, M4A, AAC, WMA, and AIFF audio up to 500MB. Hi-res FLAC files can be up to 1GB.",
+            "t1": "You can upload MP3, WAV, FLAC, M4A, AAC, and AIFF audio up to 500MB. Hi-res FLAC files can be up to 1GB.",
             "t2": "The recommended jacket is a 1280×1280 square. JPEG, PNG, GIF, or WebP, up to 20MB.",
             "t3": "MP3 files are used as is. WAV, FLAC, AAC, and others are converted to 320kbps MP3 for playback.",
             "t4": "Audio below 192kbps is not accepted.",
