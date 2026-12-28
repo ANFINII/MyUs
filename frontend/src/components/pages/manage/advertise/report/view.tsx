@@ -25,7 +25,7 @@ interface Props {
 
 export default function ManageAdvertiseReport(props: Props): React.JSX.Element {
   const { data, report } = props
-  const { ulid, title, image, format, price, weeks, impression } = data
+  const { title, image, format, price, weeks, impression } = data
   const { playCount, chargedPlayCount, clickCount, chargedClickCount, countedFrom, playCounts, clickCounts, sources, medias } = report
 
   const isVideo = format === AdFormat.Video
@@ -36,7 +36,6 @@ export default function ManageAdvertiseReport(props: Props): React.JSX.Element {
   const { formatCount, dateLabels } = useAnalytics()
   const [type, setType] = useState<AdLogType>(isVideo ? AdLogType.Play : AdLogType.Click)
 
-  const handleEdit = () => router.push(`/manage/advertise/${ulid}`)
   const handleBack = () => router.push('/manage/advertise')
 
   const isPlay = type === AdLogType.Play
@@ -44,12 +43,7 @@ export default function ManageAdvertiseReport(props: Props): React.JSX.Element {
   const trend = t('manage.analytics.trend', { name: isPlay ? t('manage.advertise.play') : t('manage.advertise.click') })
   const rate = impression > 0 ? `${((clickCount / impression) * 100).toFixed(1)}%` : '-'
 
-  const button = (
-    <div className={style.buttons}>
-      <Button name={t('action.edit')} size="s" onClick={handleEdit} />
-      <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
-    </div>
-  )
+  const button = <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
 
   const countCard = (key: AdLogType, label: string, count: number, charged: number) => (
     <button type="button" className={cx(analytics.card, key === type && analytics.active)} onClick={() => setType(key)}>
