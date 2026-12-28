@@ -13,11 +13,11 @@ from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result, InputError, ValidationError
-from myus.utils.enum.advertise import AdType, AdStatus, AdFormat, AdLogType, AdLogSource, AdGender
+from myus.utils.enum.advertise import AdType, AdStatus, AdFormat, AdGender, AdLogType, AdLogSource
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.upload import ImageUpload, MediaUpload
-from myus.utils.enum.user import GenderType, AgeGroup
+from myus.utils.enum.user import AgeGroup
 from myus.utils.functions.common import create_url
 from myus.utils.functions.map import prefecture_region, country_currency, gender_ad_gender, born_on_age_group
 from myus.utils.functions.media import convert_ad_upload, probe_duration, probe_upload, save_advertise_upload, save_upload, validate_uploads
@@ -240,7 +240,7 @@ def get_global_advertises(user_id: int | None, is_video: bool, ip_address: str) 
             is_advertise = False
         if user is not None:
             region = prefecture_region(user.profile.country, user.profile.prefecture)
-            gender = gender_ad_gender(GenderType(user.profile.gender))
+            gender = gender_ad_gender(user.profile.gender)
             age = born_on_age_group(user.profile.born_on, today)
 
     repo = injector.get(AdvertiseInterface)

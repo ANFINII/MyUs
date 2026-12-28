@@ -6,7 +6,7 @@ from ..enum.analytics import AnalyticsCompareMetric, AnalyticsMetric
 from ..enum.i18n import Country, Currency, Locale, Region
 from ..enum.media import CommentType, CommentTypeNo, MediaType
 from ..enum.payment import CheckoutError, PlanChangeError, PriceCreateError, ProductItemType, ProductType
-from ..enum.user import AgeGroup, GenderType
+from ..enum.user import GenderType, AgeGroup
 
 
 AGE_GROUP_BOUNDS = [18, 25, 35, 45, 55]
@@ -44,16 +44,14 @@ def country_currency(country: Country) -> Currency:
     return Currency.JPY
 
 
-def gender_ad_gender(gender: GenderType) -> AdGender:
+def gender_ad_gender(gender: str) -> AdGender:
     match gender:
         case GenderType.MALE:
             return AdGender.MALE
         case GenderType.FEMALE:
             return AdGender.FEMALE
-        case GenderType.SECRET:
-            return AdGender.ALL
         case _:
-            assert_never(gender)
+            return AdGender.ALL
 
 
 def born_on_age_group(born_on: date, today: date) -> AgeGroup:

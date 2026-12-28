@@ -1,4 +1,4 @@
-from ..enum.advertise import AdType, AdStatus, AdFormat, AdLogType, AdLogSource, AdGender
+from ..enum.advertise import AdType, AdStatus, AdFormat, AdGender, AdLogType, AdLogSource
 from ..enum.ai import AiProvider
 from ..enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource, AnalyticsAiTarget
 from ..enum.es import ProjectorName
