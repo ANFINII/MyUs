@@ -2800,7 +2800,7 @@
               "label": "Images per post"
             },
             "f2": {
-              "value": "20MB",
+              "value": "30MB",
               "label": "Max per image"
             },
             "f3": {

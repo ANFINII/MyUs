@@ -18,7 +18,7 @@ from .image import convert_image
 from ..common.logger import log
 from ..common.result import Result, ValidationError
 from ..constants.image import THUMBNAIL_MAX_SIDE, AVATAR_SIDE, BANNER_MAX_SIDE, ADVERTISE_IMAGE_WIDTH, ADVERTISE_IMAGE_HEIGHT, QUIP_IMAGE_MAX_SIDE, IMAGE_QUALITY, SMALL_THUMBNAIL_WIDTH, SMALL_THUMBNAIL_HEIGHT, SMALL_THUMBNAIL_QUALITY, SHORT_THUMBNAIL_WIDTH, SHORT_THUMBNAIL_HEIGHT, PAGE_THUMBNAIL_WIDTH, PAGE_THUMBNAIL_HEIGHT
-from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PictureUploadData, UploadRuleData, VideoProbeData
+from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, PICTURE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PictureUploadData, UploadRuleData, VideoProbeData
 from ..enum.upload import ImageUpload, MediaUpload
 
 
@@ -43,6 +43,8 @@ WEBP_XMP_FLAG = 0x04
 
 def upload_rule(upload_type: UploadType) -> UploadRuleData:
     match upload_type:
+        case ImageUpload.PICTURE:
+            return UploadRuleData(extensions=IMAGE_EXTENSIONS, content_type_prefix="image/", max_size=PICTURE_MAX_SIZE)
         case ImageUpload():
             return UploadRuleData(extensions=IMAGE_EXTENSIONS, content_type_prefix="image/", max_size=IMAGE_MAX_SIZE)
         case MediaUpload.VIDEO | MediaUpload.ADVERTISE:

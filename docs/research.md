@@ -637,16 +637,19 @@
 
 ## 画像の販売
 
-調べた日：2026-12-28。確かめ方：PIXTA と BOOTH の上限は公式のページ。Adobe Stock と note はページを開けず、検索の結果で見た。
+調べた日：2026-12-28。確かめ方：PIXTA と BOOTH の上限は公式のページ。ほかは検索の結果で見た。
 
 | サイト | 形式 | 1ファイルの上限 | 画素数・大きさ |
 |---|---|---|---|
 | PIXTA | 写真は JPEG。イラストは JPEG・PNG・ベクター | JPEG・EPS は50MB、PNG は30MB | 長辺と短辺の合計が1301〜35000px。元の大きさを上限に、小さいサイズを自動で作って分けて売る |
 | Adobe Stock | 写真は JPEG | 45MB | 400万〜1億画素 |
+| Shutterstock | 写真は JPEG・TIFF | ブラウザでは50MB | 400万画素以上 |
+| DLsite | 作品は ZIP・RAR・7z | 10GB。公式では確かめていない | 漫画は JPEG を推奨 |
 | BOOTH | ダウンロード販売のファイル | 1.2GB。ショップの合計は10GB、追加で100GB | 記載を確かめていない |
 | note | 画像・ファイル | ファイルは50MB | 画像は横1280pxまでに縮むという個人の記述がある。公式では確かめていない |
 
 - どのサイトも非圧縮の形式は求めていない
+- 素材サイトは GIF も WebP も受け付けない。BOOTH と DLsite は、売る作品を ZIP などのファイルにまとめて渡せる
 
 出典：
 
@@ -656,3 +659,6 @@
 - [アップロードできるデータ容量の制限 - BOOTH ヘルプ](https://booth.pixiv.help/hc/ja/articles/230690347)
 - [ファイルアップロード機能について - note ヘルプ](https://www.help-note.com/hc/ja/articles/360016349894)
 - [漫画の描き手の note と BOOTH の比較](https://note.com/tagawa/n/nc8849647fcf5)
+- [What are the technical requirements for images? - Shutterstock](https://submit.shutterstock.com/help/en/articles/10617390-what-are-the-technical-requirements-for-images)
+- [DLsite の体験版の容量上限の引き上げ](https://info.eisys.co.jp/dlsite/6a81fa92b485c613?locale=default)
+- [DLsite と FANZA の作品登録をまとめた記事](https://suihei.net/preparing-to-register-manga-on-dlsite-and-fanza/)
