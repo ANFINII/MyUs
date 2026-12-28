@@ -19,8 +19,9 @@ interface Props {
   kind: PurchaseKind
   heading: string
   title: string
+  thumbnail: string
+  name?: string
   labels?: string[]
-  modalLabels?: string[]
   channel: ChannelOut
   product: ProductOut
   isSaleClosed?: boolean
@@ -29,7 +30,7 @@ interface Props {
 }
 
 export default function Paywall(props: Props): React.JSX.Element {
-  const { kind, heading, title, labels, modalLabels = labels, channel, product, isSaleClosed = false, isCenter, queryKey } = props
+  const { kind, heading, title, thumbnail, name = heading, labels, channel, product, isSaleClosed = false, isCenter, queryKey } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -44,11 +45,8 @@ export default function Paywall(props: Props): React.JSX.Element {
   const handleModal = () => setIsModal(!isModal)
   const handlePurchase = () => handlePayment((locale) => postPaymentProductCheckout({ productUlid: product.ulid, locale }))
 
-  const button = user.isActive ? (
-    <Button name={t('action.purchase')} color="purple" loading={loading} onClick={handlePurchase} />
-  ) : (
-    <Button name={t('status.login')} color="blue" onClick={handleLogin} />
-  )
+  const purchase = { name: t('action.purchase'), color: 'purple' as const, loading, onClick: handlePurchase }
+  const login = { name: t('status.login'), color: 'blue' as const, onClick: handleLogin }
 
   return (
     <>
@@ -59,7 +57,7 @@ export default function Paywall(props: Props): React.JSX.Element {
           <Button name={t('action.purchase')} color="purple" size={isCenter ? 'm' : 's'} onClick={handleModal} />
         )}
       </PurchaseBar>
-      <PurchaseModal open={isModal} onClose={handleModal} kind={kind} title={title} labels={modalLabels} channel={channel} price={product.price} isClosed={isClosed} isReflecting={isReflecting} button={button} />
+      <PurchaseModal open={isModal} onClose={handleModal} kind={kind} title={title} thumbnail={thumbnail} name={name} labels={labels} channel={channel} price={product.price} isClosed={isClosed} isReflecting={isReflecting} action={user.isActive ? purchase : login} />
     </>
   )
 }

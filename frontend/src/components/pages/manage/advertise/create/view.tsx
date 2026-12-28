@@ -7,7 +7,7 @@ import { AdvertiseCreateIn, AdvertiseListOut, AdvertisePriceOut } from 'api/sche
 import { AdFormat, AdType, FetchError, Region } from 'utils/constants/enum'
 import { AD_FORMAT_KEYS, AD_LIMIT, AD_PRICE_PARAMS, AD_WEEKS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
-import { videoDuration } from 'utils/functions/file'
+import { previewUrl, videoDuration } from 'utils/functions/file'
 import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -44,6 +44,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
+  const [thumbnail, setThumbnail] = useState<string>('')
   const [format, setFormat] = useState<AdFormat>(AdFormat.Image)
   const [duration, setDuration] = useState<number>(0)
   const [estimate, setEstimate] = useState<AdvertisePriceOut>(price)
@@ -125,7 +126,10 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
       handleToast('error.adVideoTooLong', true)
       return
     }
-    if (isAll) return handleModal()
+    if (isAll) {
+      if (image) setThumbnail(previewUrl(image, thumbnail))
+      return handleModal()
+    }
     await handleCreate()
   }
 
@@ -171,13 +175,15 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
         onClose={handleModal}
         kind="advertise"
         title={values.title}
+        thumbnail={thumbnail}
+        name={t('purchase.advertise.name')}
+        labels={[t(AD_FORMAT_KEYS[format])]}
         rows={[
           { label: t('manage.advertise.weekly'), value: formatPrice(estimate.weekly.amount, estimate.weekly.currency, i18n.language) },
           { label: t('manage.advertise.weeks'), value: t('manage.advertise.weeksOption', { count: values.weeks }) },
-          { label: t('manage.advertise.format'), value: t(AD_FORMAT_KEYS[format]) },
         ]}
         price={estimate.price}
-        button={<Button name={t('action.apply')} color="purple" loading={loading} onClick={handleCreate} />}
+        action={{ name: t('action.apply'), color: 'purple', loading, onClick: handleCreate }}
       />
     </Main>
   )

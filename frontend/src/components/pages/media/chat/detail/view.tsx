@@ -402,6 +402,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                           kind="chat"
                           heading={t('media.chat.paywallTitle')}
                           title={detail.title}
+                          thumbnail={detail.thumbnail}
+                          name={t('purchase.paidChat')}
                           labels={paywallLabels}
                           isCenter
                           channel={detail.channel}

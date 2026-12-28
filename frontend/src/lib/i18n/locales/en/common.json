@@ -1208,32 +1208,31 @@
     "login": "Log in to buy.",
     "reflecting": "Updating your purchase",
     "delayed": "This is taking longer than usual. Please don't pay again. Wait a moment, then reload the page.",
-    "rest": "The rest",
+    "total": "Total",
+    "paidChat": "Paid chat",
+    "contentNotice": "You pay once when you buy. No returns or refunds after purchase. We refund you if a problem stops you from using it.",
     "read": {
-      "note": "You can read it as soon as you buy it. It may take a moment to update.",
-      "notice": "You pay once, when you buy. No returns or refunds after purchase. If a problem on our side keeps you from reading it, we'll refund you."
+      "note": "You can read it as soon as you buy it. It may take a moment to update."
     },
     "download": {
-      "note": "You can download it after you buy it. It may take a moment to update.",
-      "notice": "You pay once, when you buy. No returns or refunds after purchase. If a problem on our side keeps you from downloading it, we'll refund you."
+      "note": "You can download it after you buy it. It may take a moment to update."
     },
     "hires": {
-      "note": "After you buy it, you can listen in hi-res and also download the FLAC. It may take a moment to take effect.",
-      "notice": "You pay once, when you buy. No returns or refunds after purchase. If a problem on our side keeps you from both listening to and downloading it, we'll refund you."
+      "note": "After you buy it, you can listen in hi-res and also download the FLAC. It may take a moment to take effect."
     },
     "chat": {
-      "note": "You can join as soon as you buy it. It may take a moment to update.",
-      "notice": "You pay once, when you buy. It doesn't renew automatically. No returns or refunds after purchase. If a problem on our side keeps you from joining, we'll refund you."
+      "note": "You can join as soon as you buy it. It may take a moment to update."
     },
     "plan": {
-      "note": "You can use it as soon as you pay. It renews and is charged automatically every month.",
+      "note": "You can use your plan as soon as the payment is complete. It renews every month and is charged automatically.",
       "notice": "The first payment is made when you subscribe. You can cancel at any time and keep using your plan until the end of the period you paid for. No prorated refunds."
     },
     "planChange": {
-      "note": "Your plan changes as soon as you select Change. It renews and is charged automatically every month.",
+      "note": "Your new plan is available as soon as you make the change. It renews every month and is charged automatically.",
       "notice": "The difference from your previous plan is prorated and settled on your next bill. You can cancel at any time and keep using your plan until the end of the period you paid for. No prorated refunds."
     },
     "advertise": {
+      "name": "Site-wide ad",
       "note": "After you select Buy, you'll go to the payment page. The ad starts running on the day you pay.",
       "notice": "You pay once for the whole period when you buy. It doesn't renew automatically. No refunds after you buy it. If a problem on our side keeps it from running, we'll refund you."
     }
@@ -2979,8 +2978,7 @@
       "removeList": "Remove relations"
     },
     "audio": {
-      "hiresTitle": "Hi-Res audio",
-      "hiresLabel": "Hi-Res audio · {{label}}"
+      "hiresTitle": "Hi-Res audio"
     },
     "blog": {
       "promotion": "This post contains promotions",
@@ -2993,7 +2991,8 @@
       "paidImageRest_one": "{{count}} image left",
       "paidImageRest_other": "{{count}} images left",
       "prevArticle": "Previous article",
-      "nextArticle": "Next article"
+      "nextArticle": "Next article",
+      "rest": "The rest of the blog post"
     },
     "comic": {
       "paywallTitle": "Read the rest of this comic",
@@ -3002,11 +3001,11 @@
       "prevConfirm": "Read the previous one?",
       "prev": "Read previous",
       "nextConfirm": "Read the next one?",
-      "next": "Read next"
+      "next": "Read next",
+      "rest": "The rest of the comic"
     },
     "picture": {
       "originalTitle": "Original images",
-      "originalLabel": "Original images · {{label}}",
       "saleLabel_one": "{{count}} image / {{commercial}}",
       "saleLabel_other": "{{count}} images / {{commercial}}",
       "commercialAllowed": "Commercial use is allowed",
