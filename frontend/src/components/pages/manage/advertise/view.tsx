@@ -112,12 +112,6 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       cell: (a) => (a.type === AdType.All ? formatPrice(a.price.amount, a.price.currency, i18n.language) : '-'),
     },
     {
-      key: 'endsOn',
-      header: t('manage.table.displayPeriod'),
-      className: style.normal,
-      cell: (a) => (a.endsOn ? dateLocal(a.endsOn) : '-'),
-    },
-    {
       key: 'impression',
       header: t('manage.table.impression'),
       align: 'right',
@@ -158,6 +152,12 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
           <Toggle isActive={a.isPublished} disable />
         </div>
       ),
+    },
+    {
+      key: 'endsOn',
+      header: t('manage.table.displayPeriod'),
+      className: style.normal,
+      cell: (a) => (a.endsOn ? dateLocal(a.endsOn) : '-'),
     },
     {
       key: 'createdAt',
