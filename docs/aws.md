@@ -123,7 +123,7 @@
 - 途中でやめた分割のアップロードは 7 日で消す。古い版は 30 日で消す
 - 公開のメディアは、`myus.media`・`www.myus.media` からの PUT と読み込みを CORS で許す
 - 公開のメディアには 1 年の `Cache-Control` を CloudFront Functions の `media/cache.js` で付ける
-- 動画とオーディオのトークンは、`media/token.js` が KeyValueStore の `myus-media-prod` の鍵で確かめる。今はトークンの無い URL も通す
+- 動画とオーディオのトークンは、`media/token.js` が KeyValueStore の `myus-media-prod` の鍵で確かめる。トークンの無い URL は、`images/`・`videos/advertise/`・`static/` だけを通す
 - フロントは `frontend/ogp.js` が `www.myus.media` を 301 で移し、クローラーを OGP の API に向ける。無いパスは 404
 
 ## イメージ `common/ecr`

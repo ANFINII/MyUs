@@ -279,10 +279,6 @@ flowchart LR
 
 ### あとで足すこと
 
-- メンバー限定の動画・オーディオを URL のトークンで守る。CloudFront の受け口は作ったので、次の順に進める。仕組みは [infrastructure.md](infrastructure.md) の「動画とオーディオのトークン」
-  1. 鍵を SSM と KeyValueStore に入れ、バックエンドをデプロイし直す。`apply` は main へのマージで済んでいる
-  2. 本番の再生で、動画とオーディオの URL にトークンが付き、読めることを確かめる
-  3. 鍵を入れたデプロイから48時間より後に、トークンを必須にする。守るパスではなく、`images/`・`videos/advertise/`・`static/` をトークン無しで通すパスとして書く
 - HSTS の `SECURE_HSTS_SECONDS` は、問題なく動いたら1日 → 1週間 → 1年と延ばす
 
 ### 本番を始めるときの設定
