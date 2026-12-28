@@ -439,6 +439,10 @@ const { t } = useTranslation()
 
 - 支払の確認は、どれも `widgets/PurchaseModal` で出す。画面に置くボタンに値段は書かず、値段はモーダルに出す。メンバーシップは `widgets/Paywall/Membership` のままにする
 
+## 全画面
+
+- 全画面はブラウザの Fullscreen API を使わず、画面いっぱいに重ねて出す。見本は `widgets/ImageViewer` と `widgets/Video/Skin`
+
 ## アイコン
 
 - `parts/Icon/` のアイコンは Bootstrap Icons の SVG をそのまま使い、`d` を公式と変えない。名前は https://icons.getbootstrap.jp/ で探す
