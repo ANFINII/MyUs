@@ -19,7 +19,7 @@ import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import MediaDetailPin from 'components/widgets/Media/Detail/Pin'
 import PlaylistAdd from 'components/widgets/PlaylistAdd'
 import style from './Detail.module.scss'
-import HiresDownload from '../HiresDownload'
+import Hires from '../Hires'
 
 interface Props {
   data: AudioDetailsOut
@@ -104,7 +104,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
                   <IconPlay size="22" type={isPlaying ? 'pause' : 'play'} className={cx(!isPlaying && style.triangle)} />
                 </button>
               )}
-              {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} channel={other.channel} product={product} isPurchased={isOwner || isPurchased} className={style.icon} />}
+              {hires && product && <Hires audioUlid={other.ulid} title={other.title} hires={hires} channel={other.channel} product={product} isPurchased={isOwner || isPurchased} className={style.icon} activeClassName={style.icon_on} />}
               <PlaylistAdd audioUlid={other.ulid} className={style.icon} />
             </div>
             {lyric && (

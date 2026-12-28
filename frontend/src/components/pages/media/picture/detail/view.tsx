@@ -19,6 +19,7 @@ import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import MediaDetailPin from 'components/widgets/Media/Detail/Pin'
 import MediaSeriesViewer from 'components/widgets/Media/Series/Viewer'
 import Paywall from 'components/widgets/Paywall'
+import PurchaseBar from 'components/widgets/PurchaseBar'
 import style from './Detail.module.scss'
 
 interface Props {
@@ -65,14 +66,21 @@ export default function PictureDetail(props: Props): React.JSX.Element {
           </div>
         </MediaDetailPin>
         {isDownload && (
-          <section className={style.original}>
-            <p className={style.original_title}>{t('media.picture.originalTitle')}</p>
-            <p className={style.original_label}>{saleLabel}</p>
+          <PurchaseBar title={t('media.picture.originalTitle')} labels={[saleLabel]}>
             <Button name={t('action.download')} color="green" size="s" loading={loading} onClick={handleDownload} />
-          </section>
+          </PurchaseBar>
         )}
         {product && !isOwner && !isPurchased && !isMemberLocked(media) && (
-          <Paywall kind="download" title={t('media.picture.originalTitle')} labels={[saleLabel]} channel={other.channel} product={product} queryKey={queryKeys.mediaPicture(other.ulid)} />
+          <Paywall
+            kind="download"
+            heading={t('media.picture.originalTitle')}
+            title={other.title}
+            labels={[saleLabel]}
+            modalLabels={[t('media.picture.originalLabel', { label: saleLabel })]}
+            channel={other.channel}
+            product={product}
+            queryKey={queryKeys.mediaPicture(other.ulid)}
+          />
         )}
         <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
