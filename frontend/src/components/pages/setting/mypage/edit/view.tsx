@@ -1,7 +1,6 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { putSettingMypage } from 'api/internal/user/setting'
-import { PaymentSellerOut } from 'api/schema/payment'
 import { UserMypageIn, UserMypageOut } from 'api/schema/user/setting'
 import { FetchError } from 'utils/constants/enum'
 import { previewUrl } from 'utils/functions/file'
@@ -19,16 +18,14 @@ import Textarea from 'components/parts/Input/Textarea'
 import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
-import SellerRow from '../SellerRow'
 import style from '../../Setting.module.scss'
 
 interface Props {
   mypage: UserMypageOut
-  seller: PaymentSellerOut
 }
 
 export default function SettingMypageEdit(props: Props): React.JSX.Element {
-  const { mypage, seller } = props
+  const { mypage } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -104,7 +101,6 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
         <TableRow label={t('setting.mypage.followers')} isIndent>
           {mypageValues.followerCount}
         </TableRow>
-        <SellerRow seller={seller} />
         <TableRow label={t('setting.mypage.bio')}>
           <Textarea name="bio" defaultValue={mypageValues.bio} onChange={handleMypageText} />
         </TableRow>
