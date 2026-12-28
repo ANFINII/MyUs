@@ -10,10 +10,10 @@ from myus.domain.product.data import PriceData, ProductData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError
+from myus.utils.constants.upload import ZipFileData
 from myus.utils.enum.media import CommentType, MediaColumn, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
-from myus.utils.constants.upload import ZipFileData
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import create_download_url, create_zip, file_extension, picture_storage, public_storage, delete_thumbnails, create_thumbnail_url

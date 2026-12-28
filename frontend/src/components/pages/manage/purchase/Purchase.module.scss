@@ -2,3 +2,9 @@
   display: inline-flex;
   vertical-align: middle;
 }
+
+button.download:disabled,
+button.download:disabled:hover {
+  color: rgb(200, 200, 200);
+  cursor: initial;
+}

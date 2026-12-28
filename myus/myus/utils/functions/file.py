@@ -3,6 +3,7 @@ import posixpath
 import re
 import shutil
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 from typing import IO, Any
@@ -169,7 +170,8 @@ def create_zip(storage: Storage, title: str, files: list[ZipFileData]) -> str:
     with tempfile.TemporaryFile() as tmp:
         with zipfile.ZipFile(tmp, "w", zipfile.ZIP_STORED) as archive:
             for f in files:
-                with archive.open(f.name, "w") as target:
+                info = zipfile.ZipInfo(f.name, date_time=time.localtime()[:6])
+                with archive.open(info, "w") as target:
                     copy_stored_file(f.storage, f.path, target)
         return storage.save(path, File(tmp))
 
