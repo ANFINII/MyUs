@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
+import { queryKeys } from 'lib/query/keys'
 import { AudioDetailsOut } from 'api/schema/media'
 import { MediaPath, PlayerColor } from 'utils/constants/enum'
 import { playerColorMap } from 'utils/constants/map'
 import { metaTitle } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
-import { isLightPlayer } from 'utils/functions/media/audio'
-import { parseStartTime } from 'utils/functions/media/common'
+import { hiresLabel, isLightPlayer } from 'utils/functions/media/audio'
+import { isMemberLocked, parseStartTime } from 'utils/functions/media/common'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
@@ -17,6 +18,7 @@ import Lyric from 'components/widgets/Lyric'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import MediaDetailPin from 'components/widgets/Media/Detail/Pin'
+import Paywall from 'components/widgets/Paywall'
 import PlaylistAdd from 'components/widgets/PlaylistAdd'
 import style from './Detail.module.scss'
 import Hires from '../Hires'
@@ -104,7 +106,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
                   <IconPlay size="22" type={isPlaying ? 'pause' : 'play'} className={cx(!isPlaying && style.triangle)} />
                 </button>
               )}
-              {hires && product && <Hires audioUlid={other.ulid} title={other.title} hires={hires} channel={other.channel} product={product} isPurchased={isOwner || isPurchased} className={style.icon} activeClassName={style.icon_on} />}
+              {hires && product && <Hires audioUlid={other.ulid} hires={hires} isPurchased={isOwner || isPurchased} className={style.icon} activeClassName={style.icon_on} />}
               <PlaylistAdd audioUlid={other.ulid} className={style.icon} />
             </div>
             {lyric && (
@@ -114,6 +116,18 @@ export default function AudioDetail(props: Props): React.JSX.Element {
             )}
           </div>
         </MediaDetailPin>
+        {hires && product && !isOwner && !isPurchased && !isMemberLocked(media) && (
+          <Paywall
+            kind="hires"
+            heading={t('media.audio.hiresTitle')}
+            title={other.title}
+            labels={[hiresLabel(hires)]}
+            modalLabels={[t('media.audio.hiresLabel', { label: hiresLabel(hires) })]}
+            channel={other.channel}
+            product={product}
+            queryKey={queryKeys.mediaAudioAll}
+          />
+        )}
         <MediaDetailCommon media={media} list={list} series={series} />
       </MediaDetail>
     </Main>
