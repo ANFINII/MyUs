@@ -16,6 +16,10 @@
   scroll-snap-align: start;
   scroll-snap-stop: always;
 
+  &:last-child {
+    margin-bottom: 36px;
+  }
+
   &::before {
     content: '';
     flex-shrink: 0;
