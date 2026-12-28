@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import cx from 'utils/functions/cx'
 import { useFullscreenLandscape } from 'components/hooks/useFullscreenLandscape'
 import { usePhonePortrait } from 'components/hooks/usePhonePortrait'
+import { useRouter } from 'components/hooks/useRouter'
 import ExImage from 'components/parts/ExImage'
 import IconChevron from 'components/parts/Icon/Chevron'
 import IconFullscreen from 'components/parts/Icon/Fullscreen'
@@ -34,6 +35,7 @@ interface Props {
 export default function ImageViewer(props: Props): React.JSX.Element {
   const { pages, thumbnails = pages, labels, isFillScreen = false, isRtl = false, isPinned = false, isTall = false, onPage, renderPrev, renderNext } = props
 
+  const { pushOverlay, popOverlay, watchOverlay } = useRouter()
   const isPhonePortrait = usePhonePortrait()
   const viewerRef = useRef<HTMLDivElement>(null)
   const idleRef = useRef<number>(0)
@@ -80,7 +82,8 @@ export default function ImageViewer(props: Props): React.JSX.Element {
     window.clearTimeout(idleRef.current)
     setIsIdle(false)
     setIsOverlay(false)
-  }, [])
+    popOverlay()
+  }, [popOverlay])
 
   const handleFull = () => {
     const viewer = viewerRef.current
@@ -88,6 +91,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
     if (isOverlay) return handleExit()
     if (document.fullscreenElement) return document.exitFullscreen()
     if (viewer.requestFullscreen && !(isPinned && window.matchMedia(PINNED_QUERY).matches)) return viewer.requestFullscreen()
+    pushOverlay()
     setIsOverlay(true)
     if (isFillScreen) handleIdle()
   }
@@ -104,6 +108,11 @@ export default function ImageViewer(props: Props): React.JSX.Element {
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [handlePrev, handleNext, handleExit, isRtl])
+
+  useEffect(() => {
+    if (!isOverlay) return
+    return watchOverlay(handleExit)
+  }, [isOverlay, watchOverlay, handleExit])
 
   useEffect(() => {
     const handleChange = () => {
