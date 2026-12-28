@@ -43,7 +43,7 @@
 | 8 | `products/myus/media` | メディアのバケットと配信 |
 | 9 | `products/myus/frontend` | フロントのバケットと配信 |
 | 10 | `products/myus/database` | RDS・バックアップ |
-| 11 | `products/myus/compute` | ECS・ALB・API の配信 |
+| 11 | `products/myus/compute` | ECS・ALB・API の配信・IVS の録画の設定と再生の鍵・録画のバケット |
 | 12 | `products/myus/dns` | Route 53 のレコード |
 | 13 | `products/myus/mail` | SES とメールの DNS |
 | 14 | `products/myus/monitoring` | アラームと通知の SNS |
@@ -73,9 +73,10 @@
 |---|---|---|---|
 | `backend` | 0.5 vCPU・1GB | 1 | API と WebSocket。uvicorn :8000 |
 | `worker` | 0.25 vCPU・0.5GB | 1 | 決済のイベントを処理する |
-| `encoder` | 4 vCPU・8GB・ディスク 100GB | 要るとき | 動画の HLS とオーディオの MP3 への変換。動画かオーディオを作ったときに `backend` がタスクを起動し、変換するものが無くなったら終わる |
+| `encoder` | 4 vCPU・8GB・ディスク 100GB | 要るとき | 動画の HLS とオーディオの MP3 への変換。動画かオーディオを作ったときと、編集でファイルを差し替えたときに `backend` がタスクを起動し、変換するものが無くなったら終わる |
 | `redis` | 0.25 vCPU・0.5GB | 1 | キャッシュと WebSocket の Channel Layer |
 | `notifier` | 0.25 vCPU・0.5GB | 毎日 9 時・21 時 | 期限と値段の変更のお知らせと、垢バンした人の契約の解約と、広告の売上の分配。EventBridge Scheduler が起動する |
+| `live` | 0.25 vCPU・0.5GB | 公開するまで 0 | ライブの開始と終了を調べ、上限を超えた配信を止め、録画をアーカイブにする |
 
 | 項目 | 値 |
 |---|---|
@@ -84,7 +85,7 @@
 | 入口 | CloudFront `api.myus.media` → VPC オリジン → 内部の ALB `myus-api-prod` :80 → `backend` :8000 |
 | 待ち時間 | CloudFront 120秒・ALB 120秒・uvicorn の keep-alive 130秒 |
 | ヘルスチェック | `/` が 200〜499 なら正常 |
-| デプロイ | 新しいタスクがヘルスチェックを通ってから古いものを止める。起動できなければ前の版に戻す |
+| デプロイ | 新しいタスクがヘルスチェックを通ってから古いものを止める。起動できないときや、更新のあとに API が応答しないときは前の版に戻す |
 | 環境変数 | タスク定義の `secrets` で `/myus/prod/` を渡す。値を変えたらデプロイし直す |
 | ログ | CloudWatch Logs の `/ecs/myus-prod` に 30 日 |
 | 入る | `backend` だけ ECS Exec を有効にしている |
@@ -112,20 +113,24 @@
 | バケット | 中身 | 配信 |
 |---|---|---|
 | `myus-prod-frontend` | フロントのビルド | CloudFront `myus.media`・`www.myus.media` |
-| `myus-prod-media` | 公開のメディア。動画の HLS・画像 | CloudFront `media.myus.media` |
-| `myus-prod-hires` | 販売するハイレゾ音源 | 配信しない。5 分の署名付き URL |
+| `myus-prod-media` | 公開のメディア。動画の HLS・画像・標準のバナーとアイコン | CloudFront `media.myus.media` |
+| `myus-prod-hires` | 販売するハイレゾ音源 | 配信しない。署名付き URL で、ダウンロードは 5 分、再生は 1 時間 |
 | `myus-prod-picture` | 販売する画像の原寸 | 配信しない。1 時間の署名付き URL |
 | `myus-prod-comic` | 漫画のページ | 配信しない。1 時間の署名付き URL |
+| `myus-prod-live-recording` | ライブの録画。7 日で消す | 配信しない |
 
 - どのバケットも公開を止め、CloudFront からは OAC だけで読む
 - 途中でやめた分割のアップロードは 7 日で消す。古い版は 30 日で消す
 - 公開のメディアは、`myus.media`・`www.myus.media` からの PUT と読み込みを CORS で許す
+- 公開のメディアには 1 年の `Cache-Control` を CloudFront Functions の `media/cache.js` で付ける
+- 動画とオーディオのトークンは、`media/token.js` が KeyValueStore の `myus-media-prod` の鍵で確かめる。今はトークンの無い URL も通す
+- フロントは `frontend/ogp.js` が `www.myus.media` を 301 で移し、クローラーを OGP の API に向ける。無いパスは 404
 
 ## イメージ `common/ecr`
 
 | 項目 | 値 |
 |---|---|
-| リポジトリ | `myus-backend`。backend・worker・encoder・notifier が同じイメージを使う |
+| リポジトリ | `myus-backend`。backend・worker・encoder・notifier・live が同じイメージを使う |
 | タグ | コミットの SHA。上書きできない |
 | 検査 | push のたびに脆弱性を調べる |
 | 掃除 | タグの無いイメージは 1 日で消し、古いものは決めた数だけ残す |
