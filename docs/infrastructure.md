@@ -15,7 +15,7 @@
 |---|---|
 | バックエンド | 本番は uvicorn で動かす。daphne は受け取ったファイルを丸ごとメモリに載せ、大きいファイルでメモリの上限を超えるため。uvicorn は少しずつ渡し、Django がディスクの一時ファイルに書く |
 | メディア | 本番は `config/settings/prod.py` で `django-storages` を使って S3 に保存し、CloudFront の `MEDIA_DOMAIN` から配信する。接続先は `AWS_STORAGE_BUCKET_NAME`・`AWS_S3_REGION_NAME`・`MEDIA_DOMAIN`。S3 へは ECS のタスクロールで書くのでキーは要らない |
-| 配信しないメディア | 販売するハイレゾの FLAC は `HIRES_BUCKET_NAME` のバケットに置き、5分だけ使える署名付き URL で渡す。`STORAGES["private"]` を使う。画像の投稿の画像は変換せずに `PICTURE_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で見せる。原寸を買った人にも同じファイルを渡し、投稿者が選んだサムネイルだけは縮めて公開のバケットに置く。漫画のページは `COMIC_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で渡す |
+| 配信しないメディア | 販売するハイレゾの FLAC は `HIRES_BUCKET_NAME` のバケットに置き、署名付き URL で渡す。使える時間は、ダウンロードが5分、再生が1時間。`STORAGES["private"]` を使う。画像の投稿の画像は変換せずに `PICTURE_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で見せる。原寸を買った人にも同じファイルを渡し、投稿者が選んだサムネイルだけは縮めて公開のバケットに置く。漫画のページは `COMIC_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で渡す |
 | メール | 本番（`config/settings/prod.py`）は SMTP で送る。接続先は `EMAIL_HOST`・`EMAIL_PORT`・`EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD`、送信元は `EMAIL_FROM`。開発は `console.EmailBackend` で送らない |
 
 CI のワークフローは [architecture.md](architecture.md) の「静的解析・CI」、デプロイと Terraform のワークフローはこのページの「デプロイ」と「運用ルール」にある。
@@ -51,6 +51,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 | DB | **RDS for MySQL db.t4g.micro**。シングル AZ・gp3 20GB | 容量は 50GB まで自動で増える |
 | メディア保存 | **S3** | `django-storages[s3]` の `S3Storage`（`config/settings/prod.py` の `STORAGES`） |
 | メディア配信 | **CloudFront**（OAC） | HLS（`.m3u8`・`.ts`）と画像を配信する |
+| ライブ配信 | **Amazon IVS**（Basic） | `prod/products/myus/compute` の `live.tf`。公開するまでオフ |
 | メール | **SES** | SMTP の設定のまま、接続先を SES の SMTP（`email-smtp.ap-northeast-1.amazonaws.com`）にしている |
 | シークレット | **SSM Parameter Store**（SecureString） | Stripe キー・JWT シークレットなど |
 | デプロイ | **GitHub Actions** → **ECR** → ECS のサービスの更新 | 認証は OIDC で行う（アクセスキーを使わない） |
@@ -60,7 +61,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 #### フロント配信
 
-- `www.myus.media` は同じ Function が、パスとクエリを保ったまま `myus.media` に 301 で移す
+- `www.myus.media` は CloudFront Functions の `frontend/ogp.js` が、パスとクエリを保ったまま `myus.media` に 301 で移す
 - SPA なので、画面のルートは `frontend/ogp.js` が `index.html` に向けて 200 で返す。ルートにも S3 にも無いパスには `index.html` を 404 で返す
 - トップ・一覧・ガイドなどの静的ページは、ビルドのときに `<title>`・canonical・`og:url` を入れた `pages/` 以下の HTML を作り、同じ Function がだれに対してもそれを返す。`index.html` には canonical と `og:url` を入れない
 - 作品の詳細 `/media/{種類}/{ulid}`・ユーザーページ `/userpage/{ulid}`・シリーズ `/userpage/series/{ulid}`・プレイリスト `/userpage/playlist/{ulid}`・Quip `/quip/{ulid}` へ X・LINE・Google などのクローラーが来たら、CloudFront Functions（`frontend/ogp.js`）が `api.myus.media` の `/api/ogp/` 以下に向け直し、OGP の meta タグ・JSON-LD と、ブログの無料の本文だけの HTML を返す。ふつうのブラウザは今までどおり `index.html`
@@ -82,7 +83,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 #### ネットワーク
 
-- 外への通信は、パブリックサブネットの NAT インスタンスを通る。相手は Stripe API・SES の SMTP・ECR・SSM・CloudWatch・Docker Hub・dnf・GitHub。NAT インスタンスは fck-nat の AMI の t4g.nano
+- 外への通信は、パブリックサブネットの NAT インスタンスを通る。相手は Stripe API・Amazon IVS・SES の SMTP・ECR・SSM・CloudWatch・Docker Hub・dnf・GitHub。NAT インスタンスは fck-nat の AMI の t4g.nano
 - NAT Gateway は月 $45 以上かかるので使わない
 - S3 への通信と ECR のイメージの層は、無料の Gateway エンドポイントで NAT を通らずに S3 に行く
 - NAT インスタンスは 1 台なので、止まるとタスクから外に出られなくなる。API は CloudFront から届くので受け付けは続く
@@ -115,7 +116,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 #### メディア配信
 
 - 有料のものは配信しないバケットに置き、署名付き URL で渡す
-- 公開のメディアには `Cache-Control: public, max-age=31536000, immutable` を付け、ブラウザに1年覚えさせる。CloudFront Functions（`media/cache.js`）で付け、エラーの応答には付けない。ファイル名は保存のたびに変え、同じ URL の中身は書き換えない
+- 公開のメディアには `Cache-Control: public, max-age=31536000, immutable` を付け、ブラウザに1年覚えさせる。CloudFront Functions（`media/cache.js`）で付け、エラーの応答には付けない。アプリが保存するファイルは、名前を保存のたびに変え、同じ URL の中身は書き換えない。標準のバナーとアイコンの `static/img/` は名前が固定で、Terraform が置く
 - 動画のプレーヤーは HLS をスクリプトで読むので、`myus.media`・`www.myus.media` からの読み込みに `Access-Control-Allow-Origin` を返す
 - 要求のヘッダーはすべて許す
 - 管理ポリシーの `Managed-SimpleCORS` は、Chrome が付ける `priority` などのヘッダーがあると返さないので使わない
@@ -138,7 +139,7 @@ aws cloudfront-keyvaluestore put-key --profile myus-prod --kvs-arn "$ARN" --if-m
 #### ライブ配信
 
 - Amazon IVS の Basic。チャンネルはライブを作るたびに `backend` が作り、録画を保存したら消す。配信していない間の料金はかからない
-- 録画は非公開の `live-recording` のバケットに置き、アーカイブに写したあと7日で消える
+- 録画は非公開の `live-recording` のバケットに置き、アーカイブに写したかに関係なく、置いてから7日で消える
 - 再生は、IVS に登録した公開鍵と対の秘密鍵で署名した URL を使う。秘密鍵は SSM の `/myus/prod/IVS_PLAYBACK_PRIVATE_KEY` に、改行を `\n` にした1行で入れる
 - 公開と停止の手順は [roadmap.md](roadmap.md) の「ライブ配信」
 
@@ -268,11 +269,11 @@ flowchart LR
 
 | 項目 | フェーズ 1 | フェーズ 2 |
 |---|---|---|
-| 実行環境 | ECS Fargate（`backend`・`worker`・`encoder`・`redis`） | **ECS Fargate**（`api` / `ws` / `worker` の 3 サービス、オートスケール） |
+| 実行環境 | ECS Fargate（`backend`・`worker`・`encoder`・`redis`・`live`） | **ECS Fargate**（`api` / `ws` / `worker` の 3 サービス、オートスケール） |
 | 入口 | CloudFront → 内部の ALB | CloudFront + **WAF** → **ALB**（パスで `api` / `ws` に振り分け） |
 | DB | RDS シングル AZ | RDS **Multi-AZ**（さらに伸びたら Aurora MySQL Serverless v2） |
 | Redis | ECS のタスク | **ElastiCache for Valkey** |
-| 非同期処理 | `worker`・`encoder`・`notifier` が DB を定期的に読む | **SQS** と DLQ → `worker` |
+| 非同期処理 | `worker`・`encoder`・`notifier`・`live` が DB を定期的に読む | **SQS** と DLQ → `worker` |
 | 動画変換 | ffmpeg（`encoder` コンテナ） | **MediaConvert**（S3 へのアップロードをきっかけに実行、ABR 対応） |
 | 有料のメディア | 配信しないバケットと署名付き URL | CloudFront の **署名付き Cookie** |
 | 予約公開（`published_at`） | 定期処理は持たない。一覧・詳細・通知を取るときに `published_at` が今より前のものだけに絞る | **EventBridge Scheduler**（公開の瞬間に通知を送るなど、その時点で処理が要るようになったら） |
@@ -400,7 +401,7 @@ flowchart LR
     monitoring --> chatbot
 ```
 
-`ecr`・`cost`・`iam-role`・`audit`・`mail` はほかのスタックの outputs を読まない。`chatbot` は監視と費用の SNS を読むので、`common` にあるが最後に apply する。`iam-role` のデプロイ用のロールは、ECR のリポジトリ・ECS のサービス・タスクのロール・フロントのバケットを名前の `myus-backend`・`myus-prod`・`myus-ecs-*-prod`・`myus-prod-frontend` で指している。
+`ecr`・`cost`・`iam-role`・`audit`・`mail` はほかのスタックの outputs を読まない。`chatbot` は監視と費用の SNS を読むので、`common` にあるが最後に apply する。`iam-role` のデプロイ用のロールは、ECR のリポジトリ・ECS のサービス・タスクのロール・フロントのバケット・タスク定義・ロググループを名前の `myus-backend`・`myus-prod`・`myus-ecs-*-prod`・`myus-prod-frontend`・`myus-backend-prod`・`/ecs/myus-prod` で指している。
 
 ### リクエストの流れ
 
@@ -411,7 +412,7 @@ flowchart LR
     Internet[インターネット<br/>Stripe API・SES の SMTP・ECR・SSM など]
 
     subgraph aws[AWS ap-northeast-1]
-        CF_FRONT[CloudFront フロント<br/>CachingOptimized<br/>無いパスは index.html]
+        CF_FRONT[CloudFront フロント<br/>CachingOptimized<br/>無いパスは 404 で index.html]
         S3_FRONT[(S3<br/>myus-prod-frontend)]
         CF_API[CloudFront API<br/>キャッシュなし<br/>CloudFront-Forwarded-Proto を付ける]
         CF_MEDIA[CloudFront メディア<br/>CachingOptimized]
@@ -419,6 +420,8 @@ flowchart LR
         S3_HIRES[(S3<br/>myus-prod-hires<br/>配信しない)]
         S3_PICTURE[(S3<br/>myus-prod-picture<br/>配信しない)]
         S3_COMIC[(S3<br/>myus-prod-comic<br/>配信しない)]
+        S3_LIVE[(S3<br/>myus-prod-live-recording<br/>配信しない)]
+        IVS[Amazon IVS]
         SSM[SSM Parameter Store<br/>/myus/prod/]
 
         subgraph vpc[VPC 10.0.0.0/16]
@@ -448,6 +451,14 @@ flowchart LR
     CF_API -->|VPC オリジン・HTTP :80<br/>CloudFront のプレフィックスリストだけ許可| ALB -->|:8000| backend
     User -->|HTTPS| CF_MEDIA -->|OAC| S3
     backend --> redis
+    worker --> redis
+    encoder --> redis
+    notifier --> redis
+    backend -->|チャンネルと配信キー| IVS
+    live -->|配信を調べる・止める| IVS
+    IVS -->|録画| S3_LIVE
+    live -->|録画を読む| S3_LIVE
+    User -->|署名付き URL で再生| IVS
     backend -->|:3306<br/>SG task からだけ許可| RDS
     worker --> RDS
     encoder --> RDS
@@ -485,10 +496,13 @@ sequenceDiagram
     Note over GH: BE が変わったら deploy.yml・github-actions-deploy
     GH->>GH: arm64 のイメージを作る
     GH->>ECR: コミットの SHA のタグで push
-    GH->>ECS: 新しいイメージでタスク定義を登録し直す
-    GH->>ECS: backend・worker のサービスを更新する
+    GH->>ECS: backend のタスク定義を登録し直す
+    GH->>ECS: 使い捨てのタスクで check_schema を流す
+    GH->>ECS: worker のタスク定義を登録し直し、backend・worker のサービスを更新する
     ECS->>ECR: 新しいタスクがイメージを取る
     GH->>ECS: services-stable になるまで待つ
+    GH->>ECS: /api/health と動画の一覧の応答を確かめ、だめなら前の版に戻す
+    GH->>ECS: encoder・notifier・live のタスク定義を登録し直し、live のサービスを更新する
     Note over GH: FE が変わったら frontend.yml・github-actions-deploy
     GH->>GH: vite build
     GH->>S3F: assets/ と、それ以外を分けて sync

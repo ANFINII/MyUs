@@ -8,6 +8,7 @@
 | フロントエンド | React 19 / TypeScript / Vite / TanStack Router / TanStack Query / React Compiler |
 | データベース・キャッシュ | MySQL 9.7 / Redis 8 |
 | 決済 | Stripe |
+| ライブ配信 | Amazon IVS |
 | AI | Gemini / OpenAI / Claude |
 | メディア | ffmpeg（HLS 変換） / video.js 10 / Tiptap |
 | 開発環境 | Docker Compose / uv / pnpm |
@@ -25,7 +26,7 @@ flowchart LR
         Inbound[adapter/inbound<br/>HTTP・WebSocket]
         Usecase[usecase]
         Domain[domain<br/>data・interface・集約]
-        Outbound[adapter/outbound<br/>db・payment・ai]
+        Outbound[adapter/outbound<br/>db・payment・ai・live]
     end
     MySQL[(MySQL)]
     Redis[(Redis<br/>Channel Layer)]
@@ -41,6 +42,7 @@ flowchart LR
     Stripe -->|webhook| Inbound
     Outbound -->|PaymentInterface の実装| Stripe
     Outbound -->|AiInterface の実装| AI
+    Outbound -->|LiveProviderInterface の実装| IVS[Amazon IVS]
 ```
 
 - フロントエンドは SPA として S3 と CloudFront から配信し、バックエンドの REST API を呼ぶ
@@ -73,7 +75,7 @@ flowchart LR
 
 | 対象 | 内容 |
 |---|---|
-| バックエンド | mypy（strict）・ruff・`manage.py check --tag myus_db`・`makemigrations --check`・pytest（`.github/workflows/backend.yml`） |
+| バックエンド | mypy（strict）・ruff・`manage.py check --tag myus_db`・`makemigrations --check`・`migrate` と `check_schema`・pytest（`.github/workflows/backend.yml`） |
 | フロントエンド | ESLint・Stylelint・tsc・Vitest・ビルド・main では S3 へのデプロイ（`.github/workflows/frontend.yml`） |
 | ワークフロー | actionlint・zizmor でワークフロー自体を検査する。`.github/workflows/github-actions.yml` |
 | 依存の脆弱性 | pip-audit・`pnpm audit` で本番の依存を調べる。毎週月曜 9:00 JST と、ロックファイルを変えた PR で動く。修正版の無いものは `IGNORE` に書き、直ったら消す。`.github/workflows/audit.yml` |
@@ -92,7 +94,7 @@ docker compose exec myus_backend sh -c "python manage.py makemigrations myus --s
 # http://127.0.0.1:8000
 ```
 
-- `docker compose up -d` の1つで、BE・決済の worker・動画とオーディオの encoder・有料チャットの期限と値段の変更を知らせ、ライブを監視する notifier・MySQL・Redis が立ち上がる。止めるときは `docker compose down`
+- `docker compose up -d` の1つで、BE・決済の worker・動画とオーディオの encoder・有料チャットの期限と値段の変更を知らせ、値段の差し替え・垢バンした人の契約の解約・広告の売上の分配をし、ライブを監視する notifier・MySQL・Redis が立ち上がる。止めるときは `docker compose down`
 - イメージ `myus-local` は BE だけがビルドし、worker・encoder・notifier も同じイメージを使う
 - コンテナの中の MySQL・Redis の接続先は、`docker-compose.yml` の `environment` で `mysql`・`myus_redis` に上書きする。`django.env` は Mac で直接動かすときの `127.0.0.1` のまま
 - Mac から docker の MySQL には `127.0.0.1:3356`、Redis には `127.0.0.1:6356` でつなぐ
@@ -186,8 +188,8 @@ flowchart LR
 **MyUs での使い方**：
 
 - 入ってくる側は `adapter/inbound/`。django-ninja の router と WebSocket の consumer
-- 出ていく側は `adapter/outbound/`。DB の `db/`、決済の `payment/`、AI の `ai/` に分ける
-- 窓口は domain の `interface.py`。決済は `PaymentInterface`、AI は `AiInterface`
+- 出ていく側は `adapter/outbound/`。DB の `db/`、決済の `payment/`、AI の `ai/`、ライブ配信の `live/` に分ける
+- 窓口は domain の `interface.py`。決済は `PaymentInterface`、AI は `AiInterface`、ライブの配信サービスは `LiveProviderInterface`
 
 詳しくは [backend.md](backend.md) の「層の責務」。
 
