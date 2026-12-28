@@ -61,8 +61,6 @@
     }
 
     &.fill {
-      position: relative;
-
       .display {
         justify-content: center;
         height: 100dvh;
@@ -398,6 +396,9 @@
       -webkit-touch-callout: none;
     }
 
+  }
+
+  &.float {
     .display {
       @include float_pages;
     }

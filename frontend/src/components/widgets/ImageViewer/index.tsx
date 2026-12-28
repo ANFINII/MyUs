@@ -1,7 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import cx from 'utils/functions/cx'
-import { useFullscreenLandscape } from 'components/hooks/useFullscreenLandscape'
 import ExImage from 'components/parts/ExImage'
 import IconChevron from 'components/parts/Icon/Chevron'
 import IconFullscreen from 'components/parts/Icon/Fullscreen'
@@ -19,6 +18,8 @@ const scrollToCenter = (element: HTMLDivElement | null) => {
   list.scrollBy({ left: item.left + item.width / 2 - (area.left + area.width / 2), behavior: 'smooth' })
 }
 
+type FullType = 'fit' | 'float'
+
 interface Props {
   pages: string[]
   thumbnails?: string[]
@@ -35,13 +36,10 @@ interface Props {
 export default function ImageViewer(props: Props): React.JSX.Element {
   const { pages, thumbnails = pages, labels, isFillScreen = false, isRtl = false, isPinned = false, isTall = false, onPage, renderPrev, renderNext } = props
 
-  useFullscreenLandscape()
-  const viewerRef = useRef<HTMLDivElement>(null)
   const idleRef = useRef<number>(0)
   const [page, setPage] = useState<number>(0)
-  const [isFull, setIsFull] = useState<boolean>(false)
+  const [fullType, setFullType] = useState<FullType>()
   const [isIdle, setIsIdle] = useState<boolean>(false)
-  const [isOverlay, setIsOverlay] = useState<boolean>(false)
 
   const firstPage = renderPrev ? -1 : 0
   const lastPage = renderNext ? pages.length : pages.length - 1
@@ -62,23 +60,24 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   const handlePrev = useCallback(() => handlePage(Math.max(page - 1, firstPage)), [handlePage, page, firstPage])
   const handleNext = useCallback(() => handlePage(Math.min(page + 1, lastPage)), [handlePage, page, lastPage])
 
-  const handleFull = useCallback(() => {
-    const viewer = viewerRef.current
-    if (!viewer) return
-    if (isOverlay || (isPinned && window.matchMedia(PINNED_QUERY).matches)) {
-      setIsOverlay(!isOverlay)
-    } else if (document.fullscreenElement) {
-      document.exitFullscreen()
-    } else {
-      viewer.requestFullscreen()
-    }
-  }, [isOverlay, isPinned])
-
   const handleIdle = useCallback(() => {
     setIsIdle(false)
     window.clearTimeout(idleRef.current)
     idleRef.current = window.setTimeout(() => setIsIdle(true), IDLE_MS)
   }, [])
+
+  const handleExit = useCallback(() => {
+    window.clearTimeout(idleRef.current)
+    setIsIdle(false)
+    setFullType(undefined)
+  }, [])
+
+  const handleFull = () => {
+    if (fullType) return handleExit()
+    const next = isPinned && window.matchMedia(PINNED_QUERY).matches ? 'float' : 'fit'
+    setFullType(next)
+    if (next === 'fit' && isFillScreen) handleIdle()
+  }
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -86,32 +85,14 @@ export default function ImageViewer(props: Props): React.JSX.Element {
       if (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return
       if (e.key === 'ArrowLeft') (isRtl ? handleNext : handlePrev)()
       if (e.key === 'ArrowRight') (isRtl ? handlePrev : handleNext)()
-      if (e.key === 'Escape' && isFull) setIsFull(false)
-      if (e.key === 'Escape') setIsOverlay(false)
+      if (e.key === 'Escape') handleExit()
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [handlePrev, handleNext, isFull, isRtl])
+  }, [handlePrev, handleNext, handleExit, isRtl])
 
-  useEffect(() => {
-    const handleChange = () => {
-      const isFullscreen = !!document.fullscreenElement
-      setIsFull(isFullscreen)
-      if (isFullscreen && isFillScreen) {
-        handleIdle()
-        return
-      }
-      window.clearTimeout(idleRef.current)
-      setIsIdle(false)
-    }
-
-    document.addEventListener('fullscreenchange', handleChange)
-    return () => {
-      document.removeEventListener('fullscreenchange', handleChange)
-      window.clearTimeout(idleRef.current)
-    }
-  }, [isFillScreen, handleIdle])
+  useEffect(() => () => window.clearTimeout(idleRef.current), [])
 
   if (pages.length === 0) return <></>
 
@@ -153,22 +134,24 @@ export default function ImageViewer(props: Props): React.JSX.Element {
           ))}
         </div>
         <div className={style.full_icon} onClick={handleFull}>
-          <IconFullscreen size="16" type={isFull || isOverlay ? 'exit' : 'enter'} />
+          <IconFullscreen size="16" type={fullType ? 'exit' : 'enter'} />
         </div>
       </div>
     </>
   )
 
+  const isFit = fullType === 'fit' && isFillScreen
+
   return (
     <>
-      <div
-        ref={viewerRef}
-        className={cx(style.viewer, isFull && style.full, isRtl && style.rtl, isFillScreen && style.fill, isPinned && style.pinned, isTall && style.tall, isIdle && style.idle)}
-        onMouseMove={isFull && isFillScreen ? handleIdle : undefined}
-      >
-        {content}
-      </div>
-      {isOverlay && createPortal(<div className={cx(style.viewer, style.full, style.overlay, isRtl && style.rtl)}>{content}</div>, document.body)}
+      <div className={cx(style.viewer, isRtl && style.rtl, isFillScreen && style.fill, isPinned && style.pinned, isTall && style.tall)}>{content}</div>
+      {fullType &&
+        createPortal(
+          <div className={cx(style.viewer, style.full, style.overlay, fullType === 'float' && style.float, isRtl && style.rtl, isFit && style.fill, isIdle && style.idle)} onMouseMove={isFit ? handleIdle : undefined}>
+            {content}
+          </div>,
+          document.body,
+        )}
     </>
   )
 }

@@ -1621,7 +1621,9 @@
     "autoQuality": "自動",
     "settings": "設定",
     "theater": "シアターモード",
-    "theaterExit": "シアターモードを終了"
+    "theaterExit": "シアターモードを終了",
+    "fullscreen": "全画面",
+    "fullscreenExit": "全画面を終了"
   },
   "live": {
     "status": {
