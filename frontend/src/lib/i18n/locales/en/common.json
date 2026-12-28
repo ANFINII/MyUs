@@ -1376,7 +1376,7 @@
   "message": {
     "detail": "Details",
     "chatList": "Chat list",
-    "sound": "Notification sound",
+    "sound": "Notification sound range",
     "soundOff": "Off",
     "soundMention": "Only mentions",
     "soundNotification": "Notifications turned on",

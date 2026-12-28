@@ -1362,7 +1362,7 @@
   "message": {
     "detail": "詳細",
     "chatList": "チャットの一覧",
-    "sound": "通知音",
+    "sound": "通知音の範囲",
     "soundOff": "鳴らさない",
     "soundMention": "メンションのときだけ",
     "soundNotification": "オンにしている通知",
