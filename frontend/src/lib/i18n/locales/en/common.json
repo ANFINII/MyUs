@@ -1912,7 +1912,7 @@
       },
       "video": {
         "label": "Video",
-        "content": "Post videos."
+        "content": "Post videos, including vertical Shorts."
       },
       "audio": {
         "label": "Audio",
