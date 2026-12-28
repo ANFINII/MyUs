@@ -12,7 +12,8 @@
     }
 
     .page img {
-      max-height: 60dvh;
+      height: 60dvh;
+      object-fit: contain;
     }
   }
 
@@ -70,11 +71,13 @@
         .next {
           position: absolute;
           top: 50%;
+          justify-content: center;
           align-self: auto;
           flex: none;
           width: 55px;
           min-width: 0;
           height: 55px;
+          padding: 0;
           border-radius: calc(infinity * 1px);
           background: rgba(0, 0, 0, 0.6);
           transform: translateY(-50%);
@@ -177,6 +180,16 @@
       &:hover {
         color: rgb(255, 255, 255);
       }
+    }
+
+    .prev {
+      justify-content: flex-start;
+      padding-left: 8px;
+    }
+
+    .next {
+      justify-content: flex-end;
+      padding-right: 8px;
     }
 
     .page {
@@ -323,7 +336,7 @@
       }
 
       .page img {
-        max-height: calc(100dvh - 240px);
+        height: calc(100dvh - 240px);
       }
 
       .confirm {
@@ -339,11 +352,13 @@
   .next {
     position: absolute;
     top: 50%;
+    justify-content: center;
     align-self: auto;
     flex: none;
     width: 36px;
     min-width: 0;
     height: 36px;
+    padding: 0;
     color: rgba(255, 255, 255, 0.9);
     border-radius: calc(infinity * 1px);
     background: rgba(0, 0, 0, 0.6);
