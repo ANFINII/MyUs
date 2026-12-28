@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { MeSearchIn, SearchIn } from 'api/schema/common'
-import { HomeOut, MediaMeListOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut, VideoSearchIn, VideoMeSearchIn } from 'api/schema/media'
+import { SearchIn } from 'api/schema/common'
+import { HomeOut, MediaMeListOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut, VideoSearchIn } from 'api/schema/media'
 import {
   apiHome,
   apiVideosMe,
@@ -25,27 +25,27 @@ export const getHome = async (params: SearchIn): Promise<ApiOut<HomeOut>> => {
   return await apiOut(apiClient('json').get(apiHome, { params }))
 }
 
-export const getVideosMe = async (params: VideoMeSearchIn): Promise<ApiOut<VideoListOut>> => {
+export const getVideosMe = async (params: VideoSearchIn): Promise<ApiOut<VideoListOut>> => {
   return await apiOut(apiClient('json').get(apiVideosMe, { params: camelSnake(params) }))
 }
 
-export const getAudiosMe = async (params: MeSearchIn): Promise<ApiOut<AudioListOut>> => {
+export const getAudiosMe = async (params: SearchIn): Promise<ApiOut<AudioListOut>> => {
   return await apiOut(apiClient('json').get(apiAudiosMe, { params: camelSnake(params) }))
 }
 
-export const getBlogsMe = async (params: MeSearchIn): Promise<ApiOut<BlogListOut>> => {
+export const getBlogsMe = async (params: SearchIn): Promise<ApiOut<BlogListOut>> => {
   return await apiOut(apiClient('json').get(apiBlogsMe, { params: camelSnake(params) }))
 }
 
-export const getComicsMe = async (params: MeSearchIn): Promise<ApiOut<ComicListOut>> => {
+export const getComicsMe = async (params: SearchIn): Promise<ApiOut<ComicListOut>> => {
   return await apiOut(apiClient('json').get(apiComicsMe, { params: camelSnake(params) }))
 }
 
-export const getPicturesMe = async (params: MeSearchIn): Promise<ApiOut<PictureListOut>> => {
+export const getPicturesMe = async (params: SearchIn): Promise<ApiOut<PictureListOut>> => {
   return await apiOut(apiClient('json').get(apiPicturesMe, { params: camelSnake(params) }))
 }
 
-export const getChatsMe = async (params: MeSearchIn): Promise<ApiOut<ChatListOut>> => {
+export const getChatsMe = async (params: SearchIn): Promise<ApiOut<ChatListOut>> => {
   return await apiOut(apiClient('json').get(apiChatsMe, { params: camelSnake(params) }))
 }
 

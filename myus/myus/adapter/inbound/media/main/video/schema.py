@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from myus.utils.enum.media import EncodeStatus, LiveStatus, VideoType
 from ..schema import MediaOut, MediaDetailOut, MediaSeriesOut
 from ...interaction.comment.schema import CommentOut
-from ....common.schema import MeSearchIn, SearchIn, Title
+from ....common.schema import SearchIn, Title
 
 
 PostableVideoType = Literal[VideoType.NORMAL, VideoType.SHORT]
@@ -23,10 +23,6 @@ class VideoCreateIn(BaseModel):
 
 
 class VideoSearchIn(SearchIn):
-    type: VideoType = VideoType.NORMAL
-
-
-class VideoMeSearchIn(MeSearchIn):
     type: VideoType | None = None
 
 

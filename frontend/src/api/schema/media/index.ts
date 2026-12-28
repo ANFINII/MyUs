@@ -1,4 +1,4 @@
-import { MeSearchIn, SearchIn } from 'api/schema/common'
+import { SearchIn } from 'api/schema/common'
 import { MediaDetailOut, MediaOut, MediaSeriesOut } from 'api/schema/media/common'
 import { CommentOut } from 'api/schema/media/interaction/comment'
 import { MessageOut } from 'api/schema/media/interaction/message'
@@ -6,10 +6,6 @@ import { ProductOut } from 'api/schema/payment'
 import { AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiProvider, EncodeStatus, SaleStatus, VideoType, LiveStatus } from 'utils/constants/enum'
 
 export interface VideoSearchIn extends SearchIn {
-  type?: VideoType
-}
-
-export interface VideoMeSearchIn extends MeSearchIn {
   type?: VideoType
 }
 

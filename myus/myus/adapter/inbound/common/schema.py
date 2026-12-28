@@ -21,14 +21,11 @@ UploadedFiles = list[UploadedFile]
 
 class SearchIn(BaseModel):
     channel: str = ""
+    category: str = ""
     search: str = ""
     sort: MediaSort = MediaSort.LATEST
     limit: Limit = MEDIA_PAGE_SIZE
     offset: Offset = 0
-
-
-class MeSearchIn(SearchIn):
-    category: str = ""
     is_limited: bool | None = None
     is_published: bool | None = None
 

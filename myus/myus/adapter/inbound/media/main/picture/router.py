@@ -14,7 +14,7 @@ from ...metadata.category.convert import convert_category
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
 from ....channel.convert import convert_channel
-from ....common.schema import BulkDeleteIn, ErrorOut, MeSearchIn, SearchIn, SuccessOut, UploadedFiles
+from ....common.schema import BulkDeleteIn, ErrorOut, SearchIn, SuccessOut, UploadedFiles
 from ....payment.convert import convert_product
 from ....user.convert import convert_media_user
 
@@ -59,7 +59,7 @@ class PictureAPI:
 
     @staticmethod
     @router.get("/me", response={200: PictureListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_me(request: HttpRequest, input: Query[MeSearchIn]):
+    def list_me(request: HttpRequest, input: Query[SearchIn]):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)

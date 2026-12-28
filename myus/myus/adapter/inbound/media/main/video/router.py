@@ -6,8 +6,9 @@ from myus.usecase.media.main.video.dto import VideoCreateDTO, VideoUploadCreateD
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
+from myus.utils.enum.media import VideoType
 from .convert import convert_videos
-from .schema import VideoCreateIn, VideoSearchIn, VideoMeSearchIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadOut, VideoUploadPartOut, VideoListOut, VideoDetailOut, VideoDetailsOut, VideoUpdateIn, VideoOut
+from .schema import VideoCreateIn, VideoSearchIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadOut, VideoUploadPartOut, VideoListOut, VideoDetailOut, VideoDetailsOut, VideoUpdateIn, VideoOut
 from ..schema import MediaCreateOut, MediaSeriesOut
 from ...interaction.comment.convert import convert_comments
 from ...metadata.category.convert import convert_category
@@ -62,7 +63,7 @@ class VideoAPI:
 
     @staticmethod
     @router.get("/me", response={200: VideoListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_me(request: HttpRequest, input: Query[VideoMeSearchIn]):
+    def list_me(request: HttpRequest, input: Query[VideoSearchIn]):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -116,7 +117,7 @@ class VideoAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        objs_ret = get_videos(user_id=user_id, type=input.type, search=input.search, sort=input.sort, limit=input.limit, offset=input.offset)
+        objs_ret = get_videos(user_id=user_id, type=input.type or VideoType.NORMAL, search=input.search, sort=input.sort, limit=input.limit, offset=input.offset)
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
