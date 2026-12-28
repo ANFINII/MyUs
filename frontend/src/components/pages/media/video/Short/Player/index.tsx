@@ -1,11 +1,15 @@
 import { RefObject, SyntheticEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Container } from '@videojs/react'
+import { Container, PlayButton, Time, TimeSlider } from '@videojs/react'
 import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
 import { MediaType } from 'utils/constants/enum'
+import { barColorMap } from 'utils/constants/map'
 import { playShort } from 'utils/functions/media/video'
+import { useUser } from 'components/hooks/useUser'
 import { useWatch } from 'components/hooks/useWatch'
+import IconPlay from 'components/parts/Icon/Play'
 import IconSound from 'components/parts/Icon/Sound'
+import videoStyle from 'components/widgets/Video/Video.module.scss'
 import { Player } from 'components/widgets/Video/player'
 import style from '../Short.module.scss'
 
@@ -22,6 +26,7 @@ export default function ShortPlayer(props: Props): React.JSX.Element {
   const { ulid, src, poster, isMuted, videoRef, onMute } = props
 
   const { t } = useTranslation()
+  const { user } = useUser()
   const { handleWatchPlay, handleWatchPause, handleWatchTimeUpdate } = useWatch(MediaType.Video, ulid)
 
   const handleMute = () => onMute(!isMuted)
@@ -38,7 +43,7 @@ export default function ShortPlayer(props: Props): React.JSX.Element {
 
   return (
     <Player>
-      <Container className={style.player}>
+      <Container className={style.player} style={{ '--bar-color': barColorMap[user.barColor] } as React.CSSProperties}>
         <HlsJsVideo
           ref={videoRef}
           src={src}
@@ -55,6 +60,30 @@ export default function ShortPlayer(props: Props): React.JSX.Element {
           onTimeUpdate={handleTimeUpdate}
           onLoadedData={handleLoadedData}
         />
+        <div className={style.controls}>
+          <TimeSlider.Root className={videoStyle.time_slider}>
+            <TimeSlider.Track className={videoStyle.track}>
+              <TimeSlider.Buffer className={videoStyle.buffer} />
+              <TimeSlider.Fill className={videoStyle.fill} />
+            </TimeSlider.Track>
+            <TimeSlider.Thumb className={videoStyle.thumb} />
+          </TimeSlider.Root>
+          <div className={style.row}>
+            <PlayButton
+              className={videoStyle.play}
+              render={(props, state) => (
+                <button {...props}>
+                  <IconPlay size="26" type={state.paused || state.ended ? 'play' : 'pause'} className={videoStyle.play_icon} />
+                </button>
+              )}
+            />
+            <span className={videoStyle.time}>
+              <Time.Value type="current" />
+              <span>/</span>
+              <Time.Value type="duration" />
+            </span>
+          </div>
+        </div>
       </Container>
       <button type="button" title={isMuted ? t('advertise.unmute') : t('advertise.mute')} className={style.mute} onClick={handleMute}>
         <IconSound size="20" type={isMuted ? 'off' : 'on'} />
