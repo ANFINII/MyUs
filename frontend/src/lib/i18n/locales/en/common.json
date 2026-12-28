@@ -2249,68 +2249,152 @@
         "channel": {
           "title": "Channel",
           "lead": "Keep a separate channel for each activity. Viewers can subscribe to channels they like.",
+          "steps": {
+            "s1": "In Manage, open Channel and select “New”.",
+            "s2": "Enter the “Channel name” and “Description”. Choose an “Avatar” only if you want one.",
+            "s3": "Select “Create”."
+          },
           "tips": {
             "t1": "Your first channel is created when you sign up.",
-            "t2": "Create new channels from Channel in Manage."
+            "t2": "To edit a channel later, select its name in the list."
           }
         },
         "series": {
           "title": "Series",
           "lead": "Line up a serialized comic or the songs of an album in the order you choose. The next parts appear in order beside the detail page.",
+          "need": {
+            "n1": "A plan that lets you create series"
+          },
+          "steps": {
+            "s1": "In Manage, open Series and select “New”.",
+            "s2": "Choose the “Type”, enter a “Title”, then select “Create”.",
+            "s3": "Select the series title in the list to open its edit page.",
+            "s4": "Choose a post in “Select post”, then select “Add”.",
+            "s5": "Use the arrows to change the order.",
+            "s6": "Select “Save”."
+          },
           "tips": {
-            "t1": "On the Series page in Manage, you can create, rename, add posts, and reorder.",
-            "t2": "A post can belong to only one series.",
-            "t3": "Posts in the same series appear in order beside the detail page.",
-            "t4": "Series also appear in the Series tab of your user page.",
-            "t5": "Series you made stay visible after you cancel."
+            "t1": "A post can belong to only one series.",
+            "t2": "Posts in the same series appear in order beside the detail page.",
+            "t3": "Series also appear in the Series tab of your user page.",
+            "t4": "Series you made stay visible after you cancel."
           }
         },
         "playlist": {
           "title": "Playlist",
           "lead": "Viewers collect their favorite audio and play it back to back. Make it public to show it on their user page.",
+          "steps": {
+            "s1": "Select the + on the audio detail page. On a card in a list, the + appears when you hover over it.",
+            "s2": "Choose a “Playlist”, then select “Add”.",
+            "s3": "To make a new one, enter a name in “New playlist” and select “Create and add”. Check “Make public” to show it to others."
+          },
           "tips": {
-            "t1": "Add songs with the + on the audio detail page, or the + that appears when you hover over a card. You can create a new playlist on the spot.",
-            "t2": "A playlist holds up to 200 songs. Each song can be added once.",
-            "t3": "Play all to hear them in order in the mini player.",
-            "t4": "Songs from other people's channels can be gathered into one and played in a row.",
-            "t5": "After you cancel, you can still view, play, add songs to, edit, and delete them."
+            "t1": "A playlist holds up to 200 songs. Each song can be added once.",
+            "t2": "Play all to hear them in order in the mini player.",
+            "t3": "Songs from other people's channels can be gathered into one and played in a row.",
+            "t4": "After you cancel, you can still view, play, add songs to, edit, and delete them."
           }
         },
         "follow": {
           "title": "Follow",
-          "lead": "Follow people you like to get notified of their new posts. See who you follow from the side menu, and your followers from that page."
+          "lead": "Follow people you like to get notified of their new posts. See who you follow from the side menu, and your followers from that page.",
+          "steps": {
+            "s1": "Select a creator’s avatar to open their user page.",
+            "s2": "Select “Follow”. You are done when it changes to “Followed”."
+          },
+          "tips": {
+            "t1": "To stop following, select “Followed”.",
+            "t2": "You are notified of new posts from people you follow. Choose which media to receive in notification settings."
+          }
         },
         "subscribe": {
           "title": "Subscribe",
-          "lead": "Subscribe to a channel rather than a person, to follow one activity at a time."
+          "lead": "Subscribe to a channel rather than a person, to follow one activity at a time.",
+          "steps": {
+            "s1": "On a work’s detail page, select “Subscribe” next to the channel name. You are done when it changes to “Subscribed”."
+          },
+          "tips": {
+            "t1": "To unsubscribe, select “Subscribed”."
+          }
         },
         "comment": {
           "title": "Comments and likes",
-          "lead": "Comment on works and reply to comments. You can like both works and comments."
+          "lead": "Comment on works and reply to comments. You can like both works and comments.",
+          "steps": {
+            "s1": "On a work’s detail page, write in the comment field and select “Comment”.",
+            "s2": "To reply to a comment, select “Reply”."
+          },
+          "tips": {
+            "t1": "To like a work or a comment, select its heart.",
+            "t2": "Edit or delete your own comment from the three-dot button on its right."
+          }
         },
         "share": {
           "title": "Sharing",
-          "lead": "Copy a link from Share on a work's detail page. For videos and audio, you can also copy a link that starts at the current position. Quip share posts the work's title and URL to Quip."
+          "lead": "Copy a link from Share on a work's detail page. For videos and audio, you can also copy a link that starts at the current position. Quip share posts the work's title and URL to Quip.",
+          "steps": {
+            "s1": "On a work’s detail page, select “Share”.",
+            "s2": "Choose “Copy link”, “Title and link”, or “Share on Quip”. For videos and audio, you can also choose “Link at this time”."
+          }
         },
         "quip": {
           "title": "Quip",
-          "lead": "Post short text and images apart from your works. Open it from the entrance in the header and browse Following, Trending, and Latest. A post can have up to 300 characters and 4 images."
+          "lead": "Post short text and images apart from your works. Open it from the entrance in the header and browse Following, Trending, and Latest. A post can have up to 300 characters and 4 images.",
+          "steps": {
+            "s1": "Select the Quip icon in the header.",
+            "s2": "Select “Quip”.",
+            "s3": "Write in “Content”. You can also attach works and images.",
+            "s4": "Select “Quip” to post."
+          },
+          "tips": {
+            "t1": "A post can have up to 300 characters, 4 images, and 3 works.",
+            "t2": "After posting, you can edit the text, add an update, or delete it."
+          }
         },
         "related": {
           "title": "Parent and related works",
-          "lead": "Link up to 10 parent works to your own work. A parent must be public and made before your work. Works linked to a work appear in its related works list from the detail page."
+          "lead": "Link up to 10 parent works to your own work. A parent must be public and made before your work. Works linked to a work appear in its related works list from the detail page.",
+          "steps": {
+            "s1": "Open the detail page of your own work.",
+            "s2": "Select “Link parents”.",
+            "s3": "Enter a work’s name and select “Search”, then select “Add” for the work you want to link.",
+            "s4": "Select “Save”.",
+            "s5": "See the works linked to a work from “View related works”."
+          }
         },
         "notice": {
           "title": "Notifications",
-          "lead": "See posts, follows, likes, replies, mentions, reposts, related works, and view counts together under the bell at the top right. Choose what you receive in notification settings. Chat replies and mentions pop up at the top right on any screen. You can also choose the notification sound range in notification settings."
+          "lead": "See posts, follows, likes, replies, mentions, reposts, related works, and view counts together under the bell at the top right. Choose what you receive in notification settings. Chat replies and mentions pop up at the top right on any screen. You can also choose the notification sound range in notification settings.",
+          "steps": {
+            "s1": "Select the bell at the top right.",
+            "s2": "Select a notification to open the work, quip, or person it is about.",
+            "s3": "To choose what you receive, select “Notification settings”."
+          }
         },
         "searchTag": {
           "title": "Search tags",
-          "lead": "Save up to 20 words you search often. Search in one click from the tag bar, and reorder them as you like. You can hide the tag bar in custom settings."
+          "lead": "Save up to 20 words you search often. Search in one click from the tag bar, and reorder them as you like. You can hide the tag bar in custom settings.",
+          "steps": {
+            "s1": "Select “Tags” in the tag bar at the top.",
+            "s2": "Enter a word in “Tag name” and select “Add”.",
+            "s3": "Use the arrows to change the order.",
+            "s4": "Select “Save”."
+          },
+          "tips": {
+            "t1": "Select a word in the tag bar to search for it."
+          }
         },
         "watch": {
           "title": "Watch later and history",
-          "lead": "Add a video to Watch later from its card. Works you viewed stay in your history, newest first, and shape the Recommended order. You can stop recording in custom settings."
+          "lead": "Add a video to Watch later from its card. Works you viewed stay in your history, newest first, and shape the Recommended order. You can stop recording in custom settings.",
+          "steps": {
+            "s1": "In a list of videos, hover over a card and select the + at its top right.",
+            "s2": "Open the videos you added from “Watch later” in the side menu.",
+            "s3": "Works you viewed stay in “History” in the side menu, newest first."
+          },
+          "tips": {
+            "t1": "To remove a video from Watch later, select the button again."
+          }
         },
         "planCompare": {
           "title": "Compare plans",
