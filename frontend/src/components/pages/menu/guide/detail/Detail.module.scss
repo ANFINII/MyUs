@@ -74,14 +74,13 @@
   .shot {
     display: block;
     width: 100%;
-    max-width: 720px;
     height: auto;
     margin-top: 24px;
     border: 1px solid rgb(230, 235, 245);
     border-radius: 8px;
 
-    &.wide {
-      max-width: none;
+    &.narrow {
+      max-width: 720px;
     }
   }
 
@@ -258,8 +257,6 @@
 }
 
 .media {
-  max-width: 720px;
-
   .views {
     display: flex;
     gap: 4px;
