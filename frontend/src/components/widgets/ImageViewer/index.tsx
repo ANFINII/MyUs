@@ -8,7 +8,6 @@ import HStack from 'components/parts/Stack/Horizontal'
 import style from './ImageViewer.module.scss'
 
 const IDLE_MS = 2500
-const PINNED_QUERY = '(max-width: 760px) and (orientation: portrait)'
 
 const scrollToCenter = (element: HTMLDivElement | null) => {
   const list = element?.parentElement
@@ -17,8 +16,6 @@ const scrollToCenter = (element: HTMLDivElement | null) => {
   const area = list.getBoundingClientRect()
   list.scrollBy({ left: item.left + item.width / 2 - (area.left + area.width / 2), behavior: 'smooth' })
 }
-
-type FullType = 'fit' | 'float'
 
 interface Props {
   pages: string[]
@@ -38,7 +35,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
 
   const idleRef = useRef<number>(0)
   const [page, setPage] = useState<number>(0)
-  const [fullType, setFullType] = useState<FullType>()
+  const [isFull, setIsFull] = useState<boolean>(false)
   const [isIdle, setIsIdle] = useState<boolean>(false)
 
   const firstPage = renderPrev ? -1 : 0
@@ -69,14 +66,13 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   const handleExit = useCallback(() => {
     window.clearTimeout(idleRef.current)
     setIsIdle(false)
-    setFullType(undefined)
+    setIsFull(false)
   }, [])
 
   const handleFull = () => {
-    if (fullType) return handleExit()
-    const next = isPinned && window.matchMedia(PINNED_QUERY).matches ? 'float' : 'fit'
-    setFullType(next)
-    if (next === 'fit' && isFillScreen) handleIdle()
+    if (isFull) return handleExit()
+    setIsFull(true)
+    if (isFillScreen) handleIdle()
   }
 
   useEffect(() => {
@@ -134,20 +130,22 @@ export default function ImageViewer(props: Props): React.JSX.Element {
           ))}
         </div>
         <div className={style.full_icon} onClick={handleFull}>
-          <IconFullscreen size="16" type={fullType ? 'exit' : 'enter'} />
+          <IconFullscreen size="16" type={isFull ? 'exit' : 'enter'} />
         </div>
       </div>
     </>
   )
 
-  const isFit = fullType === 'fit' && isFillScreen
-
   return (
     <>
       <div className={cx(style.viewer, isRtl && style.rtl, isFillScreen && style.fill, isPinned && style.pinned, isTall && style.tall)}>{content}</div>
-      {fullType &&
+      {isFull &&
         createPortal(
-          <div className={cx(style.viewer, style.full, style.overlay, fullType === 'float' && style.float, isRtl && style.rtl, isFit && style.fill, isIdle && style.idle)} onMouseMove={isFit ? handleIdle : undefined}>
+          <div
+            className={cx(style.viewer, style.full, style.overlay, isRtl && style.rtl, isFillScreen && style.fill, isPinned && style.pinned, isIdle && style.idle)}
+            onClick={isFillScreen ? handleIdle : undefined}
+            onMouseMove={isFillScreen ? handleIdle : undefined}
+          >
             {content}
           </div>,
           document.body,

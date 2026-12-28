@@ -397,16 +397,16 @@
     }
 
   }
-
-  &.float {
-    .display {
-      @include float_pages;
-    }
-  }
 }
 
 @media screen and (max-width: 760px) and (orientation: portrait) {
   .viewer {
+    &.overlay.pinned {
+      .display {
+        @include float_pages;
+      }
+    }
+
     &.pinned:not(.full) {
       margin: -12px -12px 0 -12px;
 
