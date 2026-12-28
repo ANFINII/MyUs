@@ -51,6 +51,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
   const [search, setSearch] = useState<string>('')
   const [tab, setTab] = useState<TabKey>('purchase')
   const [channel, setChannel] = useState<string>('')
+  const [mediaType, setMediaType] = useState<string>('')
 
   const tabItems = [
     { key: 'purchase' as const, label: t('manage.purchaseTab.purchase') },
@@ -64,15 +65,26 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
   ]
 
   const channelOptions = [{ label: t('manage.analytics.all'), value: '' }, ...channels.map((c) => ({ label: c.name, value: c.ulid }))]
-  const filterItems = tab === 'sale' && channels.length > 1 ? [{ key: 'channel', label: t('manage.table.channel'), value: channel, options: channelOptions }] : []
+  const typeOptions = [{ label: t('filter.all'), value: '' }, ...Object.values(MediaType).map((value) => ({ label: value, value }))]
+
+  const filterItems = [
+    ...(tab === 'sale' && channels.length > 1 ? [{ key: 'channel', label: t('manage.table.channel'), value: channel, options: channelOptions }] : []),
+    ...(tab === 'purchase' || tab === 'sale' ? [{ key: 'type', label: t('manage.table.type'), value: mediaType, options: typeOptions }] : []),
+  ]
+
   const isMatch = (text: string): boolean => text.toLowerCase().includes(search.toLowerCase())
+  const isType = (value: MediaType): boolean => mediaType === '' || value === mediaType
 
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
-  const handleFilter = (values: Record<string, string>) => setChannel(values.channel ?? '')
+  const handleFilter = (values: Record<string, string>) => {
+    setChannel(values.channel ?? channel)
+    setMediaType(values.type ?? '')
+  }
 
   const handleTab = (key: TabKey) => {
     setTab(key)
     setSearch('')
+    setMediaType('')
   }
 
   const handleDownload = async (p: PaymentPurchaseOut) => {
@@ -320,10 +332,10 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
         tabs={<Tabs items={tabItems} selected={tab} type="pill" size="s" onSelect={handleTab} />}
       >
         {tab === 'purchase' && (
-          <DataListTable table={{ datas: purchases.filter((p) => isMatch(p.title)), columns: purchaseColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} isPlain />
+          <DataListTable table={{ datas: purchases.filter((p) => isType(p.mediaType) && isMatch(p.title)), columns: purchaseColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}-${toDate(p.createdAt).getTime()}` }} isPlain />
         )}
         {tab === 'sale' && (
-          <DataListTable table={{ datas: saleWorkItems(channel === '' ? sales : sales.filter((p) => p.channel.ulid === channel)).filter((p) => isMatch(p.title)), columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}` }} isPlain />
+          <DataListTable table={{ datas: saleWorkItems(channel === '' ? sales : sales.filter((p) => p.channel.ulid === channel)).filter((p) => isType(p.mediaType) && isMatch(p.title)), columns: saleColumns, rowKey: (p) => `${p.mediaType}-${p.ulid}` }} isPlain />
         )}
         {tab === 'adShare' && <DataListTable table={{ datas: shares, columns: shareColumns, rowKey: (p) => p.month }} isPlain />}
         {tab === 'membership' && (
