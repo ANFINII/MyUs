@@ -89,7 +89,6 @@ import {
   searchParams,
   selectChannelUlid,
   meParams,
-  meVideoTypeParam,
   adTypeParam,
   videoTypeParam,
   watchHistoryParams,
@@ -269,7 +268,7 @@ export const manageBlogCreateLoader = ({ queryClient }: PageLoad<object>) =>
 export const manageAdvertiseCreateLoader = ({ queryClient }: PageLoad<object>) =>
   Promise.all([queryClient.query(manageAdvertisesQuery({})), queryClient.query(paymentAdPriceQuery(AD_PRICE_PARAMS))])
 
-export const manageVideosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageVideosQuery({ ...(await manageListParams(queryClient, search)), type: meVideoTypeParam(search) }))
+export const manageVideosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageVideosQuery({ ...(await manageListParams(queryClient, search)), type: videoTypeParam(search) }))
 export const manageAudiosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageAudiosQuery(await manageListParams(queryClient, search)))
 export const manageBlogsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageBlogsQuery(await manageListParams(queryClient, search)))
 export const manageComicsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageComicsQuery(await manageListParams(queryClient, search)))

@@ -4,7 +4,7 @@ import { deleteVideos } from 'api/internal/media/delete'
 import { ChannelOut } from 'api/schema/channel'
 import { VideoListOut } from 'api/schema/media'
 import { VideoType } from 'utils/constants/enum'
-import { meVideoTypeParam, VIDEO_TYPES } from 'utils/functions/common'
+import { VIDEO_TYPES, videoTypeParam } from 'utils/functions/common'
 import { useLiveEnabled } from 'components/hooks/useLiveEnabled'
 import { useRouter } from 'components/hooks/useRouter'
 import Tabs from 'components/parts/Tabs'
@@ -23,11 +23,11 @@ export default function ManageVideos(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const isLiveEnabled = useLiveEnabled()
 
-  const type = meVideoTypeParam(router.query)
+  const type = videoTypeParam(router.query)
   const types = VIDEO_TYPES.filter((value) => isLiveEnabled || value === type || value !== VideoType.Live)
-  const tabItems = [{ key: '', label: t('filter.all') }, ...types.map((value) => ({ key: value, label: t(`videoType.${value}`) }))]
+  const tabItems = types.map((value) => ({ key: value, label: t(`videoType.${value}`) }))
 
-  const handleType = (value: string) => router.push({ pathname: router.pathname, query: { ...router.query, type: value || undefined, page: 1, video: undefined } })
+  const handleType = (value: VideoType) => router.push({ pathname: router.pathname, query: { ...router.query, type: value, page: 1, video: undefined } })
 
   return (
     <ManageMediaList
@@ -38,7 +38,7 @@ export default function ManageVideos(props: Props): React.JSX.Element {
       page={page}
       queryKey={queryKeys.manageVideoAll}
       columns={(c) => [c.thumbnail, c.title, c.content, c.encodeStatus, c.view, c.like, c.detail, c.publish, c.publishedAt]}
-      tabs={<Tabs items={tabItems} selected={type ?? ''} type="pill" size="s" onSelect={handleType} />}
+      tabs={<Tabs items={tabItems} selected={type} type="pill" size="s" onSelect={handleType} />}
       onDelete={deleteVideos}
     />
   )
