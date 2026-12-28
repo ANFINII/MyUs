@@ -865,6 +865,12 @@
       "rank": "Rank",
       "periodView": "Views in period",
       "viewMedia": "View work"
+    },
+    "blog": {
+      "aiTitle": "Title and summary ideas",
+      "aiTitleSuggest": "Suggest from body",
+      "aiContentApply": "Use as summary",
+      "aiTitleNote": "Your free body text is sent to the connected AI company. Click an idea to use it."
     }
   },
   "account": {
@@ -1133,7 +1139,7 @@
           "live": "Choose Live as the video type to stream in real time. The monthly limit per person is 5 hours of broadcasting and 30 hours of total watch time.",
           "series": "Group posts of the same type in a channel into a series, so viewers can watch them in your order.",
           "playlist": "Collect your favorite audio into playlists and play them in a row. The Free plan allows up to 3 playlists, and Basic and above have no limit.",
-          "aiChat": "Add your own AI API key to use AI. In chat, the AI answer goes into the input box and you can edit it before posting. In the blog editor, you can have AI continue your text, proofread it, tidy the format, design it, and rewrite selected text. In analytics, you can have the AI analyze the numbers for a period. Analytics is available on Premium and above. Payments to the AI provider are paid by the person who added the API key.",
+          "aiChat": "Add your own AI API key to use AI. In chat, the AI answer goes into the input box and you can edit it before posting. In the blog editor, you can have AI continue your text, proofread it, tidy the format, design it, rewrite selected text, and suggest titles and summaries. In analytics, you can have the AI analyze the numbers for a period. Analytics is available on Premium and above. Payments to the AI provider are paid by the person who added the API key.",
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "You can turn off site-wide ads in your custom settings. Ads no longer play before videos, and other site-wide ads are shown in a small size.",
           "paidContent": "Sell hi-res audio, paid parts of blogs, comics, and pictures. Blog and picture prices go up to ¥5,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
@@ -1516,10 +1522,7 @@
         "casual": "Rewrite it in a more casual tone",
         "typo": "Fix only typos and missing words"
       },
-      "fixPlaceholder": "How should it be fixed? e.g. more concise",
       "fixSend": "Send",
-      "fixResult": "AI suggestion",
-      "fixApply": "Replace",
       "tabDesign": "Design",
       "design": "Design",
       "designTitle": "Design with AI",
@@ -2196,7 +2199,7 @@
           "steps": {
             "s1": "In Manage, open Blog and write in the editor. You can use headings, bold, lists, images, and more.",
             "s2": "Write the part you want to make paid in the paid section, and set a price.",
-            "s3": "If you have set up AI, the AI button in the editor offers writing, proofreading, formatting, and design. With writing, the result goes straight into the text, and you can keep it or undo it. You can also have AI rewrite the text you select."
+            "s3": "If you have set up AI, the AI button in the editor offers writing, proofreading, formatting, and design. With writing, the result goes straight into the text, and you can keep it or undo it. Select text and press the AI edit button to open Write and fix that part. It can also suggest a title and summary from the body."
           },
           "tips": {
             "t1": "The paid part is shown only to the author and to people who have it.",

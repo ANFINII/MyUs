@@ -95,7 +95,7 @@ export const revertAiWrite = (editor: Editor): AiWritePending | null => {
   return pending
 }
 
-export const applyAiWrite = (editor: Editor, range: AiWriteRange, instruction: string, out: BlogAiWriteOut): void => {
+export const applyAiWrite = (editor: Editor, range: AiWriteRange, instruction: string, out: BlogAiWriteOut): boolean => {
   const oldDoc = editor.state.doc
   const isAppend = out.mode === AiBlogWriteMode.Append && !editor.isEmpty
   const at = isAppend ? { from: range.to, to: range.to } : { from: range.from, to: range.to }
@@ -106,14 +106,15 @@ export const applyAiWrite = (editor: Editor, range: AiWriteRange, instruction: s
   const newDoc = editor.state.doc
   const start = oldDoc.content.findDiffStart(newDoc.content)
   const end = oldDoc.content.findDiffEnd(newDoc.content)
-  if (start === null || !end) return
+  if (start === null || !end) return false
 
   const overlap = Math.max(0, start - Math.min(end.a, end.b))
   const pending: AiWritePending = { from: start, to: end.b + overlap, start, range, original: oldDoc.slice(start, end.a + overlap), instruction, mode: out.mode }
   editor.view.dispatch(editor.state.tr.setMeta(key, pending))
+  return true
 }
 
-export const followAiWrite = (editor: Editor, pending: AiWritePending, out: BlogAiWriteOut): void => {
+export const followAiWrite = (editor: Editor, pending: AiWritePending, out: BlogAiWriteOut): boolean => {
   const oldDoc = editor.state.doc
   const isAppend = out.mode === AiBlogWriteMode.Append
   const at = isAppend ? { from: pending.to, to: pending.to } : { from: pending.from, to: pending.to }
@@ -121,9 +122,13 @@ export const followAiWrite = (editor: Editor, pending: AiWritePending, out: Blog
   editor.chain().focus().insertContentAt(at, inlineHtml(oldDoc, at, out.html)).run()
 
   const newDoc = editor.state.doc
-  const from = Math.min(pending.from, oldDoc.content.findDiffStart(newDoc.content) ?? pending.from)
+  const start = oldDoc.content.findDiffStart(newDoc.content)
+  if (start === null) return false
+
+  const from = Math.min(pending.from, start)
   const to = pending.to + newDoc.content.size - oldDoc.content.size
   editor.view.dispatch(editor.state.tr.setMeta(key, { ...pending, from, to }))
+  return true
 }
 
 export const aiWriteBefore = (editor: Editor, pending: AiWritePending): string => {

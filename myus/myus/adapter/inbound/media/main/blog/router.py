@@ -1,14 +1,14 @@
 from typing import assert_never
 from ninja import File, Form, Query, Router, UploadedFile
 from django.http import HttpRequest
-from myus.usecase.ai.core import ask_blog_design_ai, ask_blog_fix_ai, ask_blog_format_ai, ask_blog_proofread_ai, ask_blog_write_ai
+from myus.usecase.ai.core import ask_blog_design_ai, ask_blog_format_ai, ask_blog_proofread_ai, ask_blog_title_ai, ask_blog_write_ai
 from myus.usecase.media.main.blog.core import get_blogs_me, get_blog_me, update_blog, delete_blogs, create_blog, get_blogs, get_blog_detail
 from myus.usecase.media.main.blog.dto import BlogCreateDTO, BlogUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from .convert import convert_blogs
-from .schema import BlogAiDesignIn, BlogAiDesignOut, BlogAiEditOut, BlogAiFixIn, BlogAiFixOut, BlogAiFormatIn, BlogAiFormatOut, BlogAiProofreadIn, BlogAiWriteIn, BlogAiWriteOut, BlogAiProofreadOut, BlogCreateIn, BlogListOut, BlogDetailOut, BlogDetailsOut, BlogUpdateIn, BlogOut
+from .schema import BlogAiDesignIn, BlogAiDesignOut, BlogAiEditOut, BlogAiFormatIn, BlogAiFormatOut, BlogAiProofreadIn, BlogAiWriteIn, BlogAiWriteOut, BlogAiProofreadOut, BlogAiTitleIn, BlogAiTitleOut, BlogCreateIn, BlogListOut, BlogDetailOut, BlogDetailsOut, BlogUpdateIn, BlogOut
 from ..schema import MediaCreateOut, MediaSeriesOut
 from ...interaction.comment.convert import convert_comments
 from ...metadata.category.convert import convert_category
@@ -152,8 +152,8 @@ class BlogAPI:
         return 200, BlogAiDesignOut(provider=ai.provider, model=ai.model, html=ai.html, changes=ai.changes)
 
     @staticmethod
-    @router.post("/ai/fix", response={200: BlogAiFixOut, 400: ErrorOut, 500: ErrorOut})
-    def create_ai_fix(request: HttpRequest, input: BlogAiFixIn):
+    @router.post("/ai/title", response={200: BlogAiTitleOut, 400: ErrorOut, 500: ErrorOut})
+    def create_ai_title(request: HttpRequest, input: BlogAiTitleIn):
         log.info("request")
 
         user_id_ret = auth_check(request)
@@ -164,7 +164,7 @@ class BlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ask_ret = ask_blog_fix_ai(user_id, input.html, input.instruction, input.provider)
+        ask_ret = ask_blog_title_ai(user_id, input.html, input.provider)
         if ask_ret.is_err:
             message = ask_ret.err_value.message
             match ask_ret.err_value:
@@ -180,7 +180,7 @@ class BlogAPI:
                     assert_never(ask_ret.err_value)
 
         ai = ask_ret.ok_value
-        return 200, BlogAiFixOut(provider=ai.provider, model=ai.model, html=ai.html)
+        return 200, BlogAiTitleOut(provider=ai.provider, model=ai.model, titles=ai.titles, content=ai.content)
 
     @staticmethod
     @router.post("/ai/write", response={200: BlogAiWriteOut, 400: ErrorOut, 500: ErrorOut})

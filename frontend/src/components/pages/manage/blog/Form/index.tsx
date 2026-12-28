@@ -14,10 +14,12 @@ import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour, toDate } from 'utils/functions/datetime'
 import { normalizeRichtext } from 'utils/functions/media/blog'
 import { paidTextError } from 'utils/functions/price'
+import { useAi } from 'components/hooks/useAi'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
+import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
@@ -33,6 +35,7 @@ import BlogModal from 'components/widgets/Modal/Blog'
 import SaleOffModal from 'components/widgets/Modal/SaleOff'
 import SaleInput from 'components/widgets/SaleInput'
 import TextEditor from 'components/widgets/TextEditor'
+import AiTitle from '../AiTitle'
 
 const initData = (channels: ChannelOut[], data?: BlogOut): BlogCreateIn => ({
   channelUlid: data?.channel.ulid ?? channels.find((c) => c.isDefault)!.ulid,
@@ -65,6 +68,8 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
   const { handleToast } = useToast()
+  const { user } = useUser()
+  const { aiProvider, handleAiProvider } = useAi()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isPreviewModal, setIsPreviewModal] = useState<boolean>(false)
@@ -91,6 +96,8 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handleTitle = (title: string) => setValues((prev) => ({ ...prev, title }))
+  const handleContent = (content: string) => setValues((prev) => ({ ...prev, content }))
   const handleFile = (file: File) => setValues({ ...values, thumbnail: file })
   const handleRichtext = (html: string) => setValues({ ...values, richtext: normalizeRichtext(html) })
   const handlePrice = (price: number) => setValues({ ...values, price })
@@ -166,10 +173,11 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
           <ToggleField label={t('manage.form.promotion')} isActive={values.isPromotion} onClick={handlePromotion} />
           <Select label={t('manage.form.channel')} value={values.channelUlid} name="channelUlid" options={channelOptions} full disabled={isEdit} onChange={handleSelect} />
           <Select label={t('manage.form.category')} value={values.categoryUlid} name="categoryUlid" error={error} options={categoryOptions} full required onChange={handleSelect} />
+          {user.isAiConnected && <AiTitle richtext={values.richtext} provider={aiProvider} onTitle={handleTitle} onContent={handleContent} />}
           <Input label={t('manage.form.title')} value={values.title} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
           <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required={!isEdit} onChange={handleFile} />
-          <TextEditor label={t('manage.form.richtext')} value={values.richtext} error={error} required isAi onChange={handleRichtext} />
+          <TextEditor label={t('manage.form.richtext')} value={values.richtext} error={error} required isAi provider={aiProvider} onChange={handleRichtext} onProvider={handleAiProvider} />
           <SaleInput
             isSale={isSale}
             isStopped={saleStatus === SaleStatus.Stopped}
@@ -181,7 +189,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
             onPrice={handlePrice}
             onStop={data?.product ? handleStop : undefined}
           >
-            <TextEditor label={t('manage.form.paidText')} value={values.paidText} context={values.richtext} isAi onChange={handlePaidText} />
+            <TextEditor label={t('manage.form.paidText')} value={values.paidText} context={values.richtext} isAi provider={aiProvider} onChange={handlePaidText} onProvider={handleAiProvider} />
           </SaleInput>
         </VStack>
       </form>

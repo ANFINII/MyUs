@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Color } from '@tiptap/extension-color'
 import Highlight from '@tiptap/extension-highlight'
 import Image from '@tiptap/extension-image'
@@ -10,13 +11,14 @@ import Underline from '@tiptap/extension-underline'
 import { EditorView } from '@tiptap/pm/view'
 import { EditorContent, Extension, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
+import { AiProvider } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useAi } from 'components/hooks/useAi'
 import { useUser } from 'components/hooks/useUser'
 import VStack from 'components/parts/Stack/Vertical'
 import LinkCardNode from 'components/widgets/Link/Node'
 import { AiHighlight } from './AiHighlight'
-import AiPanel from './AiPanel'
+import AiPanel, { TabType } from './AiPanel'
 import AiPending from './AiPending'
 import AiSelect from './AiSelect'
 import { AiWrite } from './AiWrite'
@@ -108,15 +110,18 @@ interface Props {
   className?: string
   required?: boolean
   isAi?: boolean
+  provider?: AiProvider
+  onProvider?: (provider: AiProvider) => void
   onChange?: (html: string) => void
 }
 
 export default function TextEditor(props: Props): React.JSX.Element {
-  const { label, value, context = '', error, className, required = false, isAi = false, onChange } = props
+  const { label, value, context = '', error, className, required = false, isAi = false, provider, onChange, onProvider } = props
 
   const { user } = useUser()
-  const { aiProvider, aiProviders, handleAiProvider } = useAi()
+  const { aiProvider, aiProviders, handleAiProvider } = useAi({ provider })
   const [isAiOpen, setIsAiOpen] = useState<boolean>(false)
+  const [aiTab, setAiTab] = useState<TabType>('write')
   const onChangeRef = useRef(onChange)
   const suppressRef = useRef(false)
 
@@ -157,6 +162,15 @@ export default function TextEditor(props: Props): React.JSX.Element {
   }, [editor, value])
 
   const handleAi = () => setIsAiOpen(!isAiOpen)
+
+  const handleAiWrite = () => {
+    flushSync(() => {
+      setIsAiOpen(true)
+      setAiTab('write')
+    })
+    editor?.view.dom.closest('[data-editor-row]')?.querySelector<HTMLTextAreaElement>('[data-ai-write] textarea')?.focus()
+  }
+
   const handleLabel = () => editor?.commands.focus()
   const isError = !!error || (error === '' && required && !value)
 
@@ -175,8 +189,8 @@ export default function TextEditor(props: Props): React.JSX.Element {
             <EditorContent editor={editor} />
             {isAi && <AiPending editor={editor} context={context} provider={aiProvider} />}
           </div>
-          {isAi && isAiOpen && <AiPanel editor={editor} context={context} provider={aiProvider} providers={aiProviders} onProvider={handleAiProvider} />}
-          {isAi && isAiOpen && user.isAiConnected && <AiSelect editor={editor} provider={aiProvider} />}
+          {isAi && isAiOpen && <AiPanel editor={editor} context={context} provider={aiProvider} providers={aiProviders} tab={aiTab} onProvider={onProvider ?? handleAiProvider} onTab={setAiTab} />}
+          {isAi && user.isAiConnected && <AiSelect editor={editor} onWrite={handleAiWrite} />}
         </div>
       )}
       {error && <p className={style.error_text}>{error}</p>}

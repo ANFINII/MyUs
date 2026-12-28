@@ -121,16 +121,16 @@ class BlogAiDesignOut(BaseModel):
     changes: list[str]
 
 
-class BlogAiFixIn(BaseModel):
+class BlogAiTitleIn(BaseModel):
     html: Annotated[str, Field(min_length=1, max_length=BLOG_AI_HTML_MAX)]
-    instruction: Annotated[str, Field(min_length=1, max_length=500)]
     provider: AiProvider | None = None
 
 
-class BlogAiFixOut(BaseModel):
+class BlogAiTitleOut(BaseModel):
     provider: AiProvider
     model: str
-    html: str
+    titles: list[str]
+    content: str
 
 
 class BlogAiWriteIn(BaseModel):
