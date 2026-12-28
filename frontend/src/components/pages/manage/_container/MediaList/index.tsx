@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { ApiOut } from 'lib/error'
 import { categoriesQuery } from 'lib/query/options'
-import { FilterItem } from 'types/internal/common'
 import { ChannelOut } from 'api/schema/channel'
 import { BulkDeleteIn, SuccessOut } from 'api/schema/common'
 import { MediaOut } from 'api/schema/media/common'
@@ -52,12 +51,12 @@ interface Props<T extends ManageMedia> {
   page: number
   queryKey: readonly string[]
   columns: (base: BaseColumns<T>) => Column<T>[]
-  filters?: FilterItem[]
+  tabs?: React.ReactNode
   onDelete: (request: BulkDeleteIn) => Promise<ApiOut<SuccessOut>>
 }
 
 export default function ManageMediaList<T extends ManageMedia>(props: Props<T>): React.JSX.Element {
-  const { title, path, channels, data, page, queryKey, columns, filters = [], onDelete } = props
+  const { title, path, channels, data, page, queryKey, columns, tabs, onDelete } = props
   const { items, total } = data
 
   const router = useRouter()
@@ -80,7 +79,6 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
     { key: 'published', label: t('filter.publishStatus'), value: String(router.query.published ?? ''), options: publishOptions },
     { key: 'limited', label: t('filter.publishScope'), value: String(router.query.limited ?? ''), options: limitOptions },
     { key: 'category', label: t('manage.form.category'), value: String(router.query.category ?? ''), options: categoryOptions },
-    ...filters,
   ]
 
   const handleCreate = () => router.push(`/manage/${path}/create`)
@@ -185,7 +183,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
   )
 
   return (
-    <Main title={title} type="table" isFooter={false} button={button}>
+    <Main title={title} type="table" isFooter={false} tabs={tabs} button={button}>
       <ListCard
         search={{ value: search, placeholder: t('filter.searchTitle'), onChange: handleSearchText, onSearch: handleSearch }}
         filter={{ items: filterItems, onApply: handleFilter }}
