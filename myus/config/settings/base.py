@@ -133,9 +133,11 @@ LOGGING = {
     },
     "handlers": {
         "console": {"class": "logging.StreamHandler"} if DEBUG else {"class": "logging.StreamHandler", "formatter": "json"},
+        "null": {"class": "logging.NullHandler"},
     },
     "loggers": {
         "django": {"handlers": ["console"], "level": "ERROR"},
+        "django.security.DisallowedHost": {"handlers": ["null"], "propagate": False},
     },
 }
 
