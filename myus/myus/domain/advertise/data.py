@@ -1,7 +1,8 @@
 from dataclasses import dataclass
 from datetime import date, datetime
-from myus.utils.enum.advertise import AdType, AdStatus, AdFormat
+from myus.utils.enum.advertise import AdType, AdStatus, AdFormat, AdGender
 from myus.utils.enum.i18n import Region
+from myus.utils.enum.user import AgeGroup
 from ..payment.data import MoneyData
 
 
@@ -18,6 +19,7 @@ class AdvertiseData:
     video: str
     type: AdType
     format: AdFormat
+    gender: AdGender
     status: AdStatus
     price: MoneyData
     weeks: int
@@ -31,3 +33,4 @@ class AdvertiseData:
     created_at: datetime
     updated_at: datetime
     regions: list[Region]
+    ages: list[AgeGroup]

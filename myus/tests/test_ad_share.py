@@ -37,7 +37,7 @@ def open_channel(owner: User, is_enabled: bool = True) -> Analytics:
 
 
 def add_log(analytics: Analytics, amount: int, created_at: datetime) -> None:
-    ad = Advertise.objects.create(author=analytics.owner, title="ad", url="https://example.com", content="", type="All", format="Video", status="Active", currency="JPY", price=amount, weeks=1, impression=0, is_published=True, regions=[])
+    ad = Advertise.objects.create(author=analytics.owner, title="ad", url="https://example.com", content="", type="All", format="Video", gender="All", status="Active", currency="JPY", price=amount, weeks=1, impression=0, is_published=True, regions=[], ages=[])
     AdvertiseLog.objects.create(advertise=ad, analytics=analytics, type="Play", source="Video", ip_address="127.0.0.1", amount=amount, created_at=created_at)
 
 

@@ -17,6 +17,12 @@ class AdFormat(str, Enum):
     VIDEO = "Video"
 
 
+class AdGender(str, Enum):
+    ALL = "All"
+    MALE = "Male"
+    FEMALE = "Female"
+
+
 class AdShareStatus(str, Enum):
     DISABLED = "Disabled"
     ENABLED = "Enabled"

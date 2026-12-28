@@ -25,6 +25,15 @@ export enum GenderType {
   Secret = 'Secret',
 }
 
+export enum AgeGroup {
+  Under18 = 'Under18',
+  Age18 = 'Age18',
+  Age25 = 'Age25',
+  Age35 = 'Age35',
+  Age45 = 'Age45',
+  Over55 = 'Over55',
+}
+
 export enum AiProvider {
   Gemini = 'Gemini',
   OpenAI = 'OpenAI',
@@ -439,6 +448,12 @@ export enum AdStatus {
 export enum AdFormat {
   Image = 'Image',
   Video = 'Video',
+}
+
+export enum AdGender {
+  All = 'All',
+  Male = 'Male',
+  Female = 'Female',
 }
 
 export enum AdShareStatus {

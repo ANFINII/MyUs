@@ -13,12 +13,13 @@ from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result, InputError, ValidationError
-from myus.utils.enum.advertise import AdType, AdStatus, AdFormat, AdLogType, AdLogSource
+from myus.utils.enum.advertise import AdType, AdStatus, AdFormat, AdLogType, AdLogSource, AdGender
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.upload import ImageUpload, MediaUpload
+from myus.utils.enum.user import GenderType, AgeGroup
 from myus.utils.functions.common import create_url
-from myus.utils.functions.map import prefecture_region, country_currency
+from myus.utils.functions.map import prefecture_region, country_currency, gender_ad_gender, born_on_age_group
 from myus.utils.functions.media import convert_ad_upload, probe_duration, probe_upload, save_advertise_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from myus.utils.functions.validation import has_url
@@ -108,6 +109,7 @@ def create_advertise(user_id: int, input: AdvertiseCreateDTO, image: UploadedFil
         video=save_upload(video_content, MediaUpload.ADVERTISE, user.user.ulid) if video_content is not None else "",
         type=input.type,
         format=format,
+        gender=input.gender if is_all else AdGender.ALL,
         status=AdStatus.PENDING if is_all else AdStatus.ACTIVE,
         price=price,
         weeks=input.weeks if is_all else 0,
@@ -121,6 +123,7 @@ def create_advertise(user_id: int, input: AdvertiseCreateDTO, image: UploadedFil
         created_at=datetime.min,
         updated_at=datetime.min,
         regions=input.regions if is_all else [],
+        ages=input.ages if is_all else [],
     )
 
     new_ids_ret = repo.bulk_save([new_data])
@@ -223,6 +226,9 @@ def get_personal_advertises(user_ulid: str) -> Result[tuple[list[AdvertiseData],
 def get_global_advertises(user_id: int | None, is_video: bool, ip_address: str) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO], bool], FatalError]:
     is_advertise = True
     region = None
+    gender = AdGender.ALL
+    age = None
+    today = timezone.localdate()
     if user_id is not None:
         user_ret = get_user_data(user_id=user_id)
         if user_ret.is_err:
@@ -234,8 +240,9 @@ def get_global_advertises(user_id: int | None, is_video: bool, ip_address: str) 
             is_advertise = False
         if user is not None:
             region = prefecture_region(user.profile.country, user.profile.prefecture)
+            gender = gender_ad_gender(GenderType(user.profile.gender))
+            age = born_on_age_group(user.profile.born_on, today)
 
-    today = timezone.localdate()
     repo = injector.get(AdvertiseInterface)
     ids_ret = repo.get_ids(FilterOption(is_published=True, advertise_type=AdType.ALL, status=AdStatus.ACTIVE, ends_on=today), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -251,6 +258,8 @@ def get_global_advertises(user_id: int | None, is_video: bool, ip_address: str) 
 
     objs = objs_ret.ok_value
     targets = [a for a in objs if region in a.regions] if region is not None else [a for a in objs if set(a.regions) == set(Region)]
+    targets = [a for a in targets if a.gender in (AdGender.ALL, gender)]
+    targets = [a for a in targets if age in a.ages] if age is not None else [a for a in targets if set(a.ages) == set(AgeGroup)]
     if is_video:
         play_count_ret = get_ad_play_count_data(user_id, ip_address)
         if play_count_ret.is_err:
@@ -371,8 +380,10 @@ def update_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, image: 
         url=input.url,
         content=input.content,
         format=format,
+        gender=input.gender if obj.type == AdType.ALL else AdGender.ALL,
         price=price,
         regions=input.regions if obj.type == AdType.ALL else [],
+        ages=input.ages if obj.type == AdType.ALL else [],
         is_published=input.is_published,
         ends_on=input.ends_on if obj.type == AdType.ONE else obj.ends_on,
     )

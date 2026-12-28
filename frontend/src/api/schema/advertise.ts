@@ -1,17 +1,19 @@
 import { SearchIn } from 'api/schema/common'
 import { MoneyOut } from 'api/schema/payment'
 import { AuthorOut } from 'api/schema/user'
-import { AdFormat, AdLogSource, AdLogType, AdStatus, AdType, MediaType, Region } from 'utils/constants/enum'
+import { AdFormat, AdGender, AdLogSource, AdLogType, AdStatus, AdType, AgeGroup, MediaType, Region } from 'utils/constants/enum'
 
 export interface AdvertiseCreateIn {
   title: string
   url: string
   content: string
   type: AdType
+  gender: AdGender
   weeks: number
   isPublished: boolean
   endsOn?: Date
   regions: Region[]
+  ages: AgeGroup[]
   image?: File
   video?: File
 }
@@ -20,9 +22,11 @@ export interface AdvertiseUpdateIn {
   title: string
   url: string
   content: string
+  gender: AdGender
   isPublished: boolean
   endsOn?: Date
   regions: Region[]
+  ages: AgeGroup[]
   image?: File
   video?: File
 }
@@ -40,6 +44,7 @@ export interface AdvertiseOut {
   video: string
   type: AdType
   format: AdFormat
+  gender: AdGender
   status: AdStatus
   price: MoneyOut
   weeks: number
@@ -52,6 +57,7 @@ export interface AdvertiseOut {
   createdAt: Date
   updatedAt: Date
   regions: Region[]
+  ages: AgeGroup[]
   author: AuthorOut | null
 }
 

@@ -1,14 +1,30 @@
 import { AdvertisePriceIn, AdvertiseOut } from 'api/schema/advertise'
 import { regionList } from 'utils/constants/address'
-import { AdFormat, AdStatus, AdType } from 'utils/constants/enum'
+import { AdFormat, AdGender, AdStatus, AdType, AgeGroup } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
 
 const AD_WEEKS_MIN = 1
 export const AD_WEEKS = [AD_WEEKS_MIN, 2, 4]
 export const AD_LIMIT = 5
 export const AD_REGIONS = regionList.map((r) => r.value)
+export const AD_AGES = Object.values(AgeGroup)
 export const AD_PRICE_PARAMS: AdvertisePriceIn = { weeks: AD_WEEKS_MIN, format: AdFormat.Image, regions: AD_REGIONS }
 const AD_VIDEO_MAX_SECONDS = { [AdType.One]: 30, [AdType.All]: 300 }
+
+export const AD_GENDER_KEYS = {
+  [AdGender.All]: 'filter.all',
+  [AdGender.Male]: 'gender.Male',
+  [AdGender.Female]: 'gender.Female',
+} as const
+
+export const AD_AGE_KEYS = {
+  [AgeGroup.Under18]: 'manage.analytics.ageType.under18',
+  [AgeGroup.Age18]: 'manage.analytics.ageType.age18',
+  [AgeGroup.Age25]: 'manage.analytics.ageType.age25',
+  [AgeGroup.Age35]: 'manage.analytics.ageType.age35',
+  [AgeGroup.Age45]: 'manage.analytics.ageType.age45',
+  [AgeGroup.Over55]: 'manage.analytics.ageType.over55',
+} as const
 
 export const AD_FORMAT_KEYS = {
   [AdFormat.Image]: 'manage.advertise.formatImage',

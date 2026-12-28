@@ -4,8 +4,9 @@ import { errorMessage } from 'lib/error'
 import { postAdvertise } from 'api/internal/advertise'
 import { getPaymentAdPrice, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdvertiseCreateIn, AdvertiseListOut, AdvertisePriceOut } from 'api/schema/advertise'
-import { AdFormat, AdType, FetchError, Region } from 'utils/constants/enum'
-import { AD_FORMAT_KEYS, AD_LIMIT, AD_PRICE_PARAMS, AD_VIDEO_KEYS, AD_WEEKS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
+import { regionList } from 'utils/constants/address'
+import { AdFormat, AdGender, AdType, AgeGroup, FetchError, Region } from 'utils/constants/enum'
+import { AD_AGES, AD_AGE_KEYS, AD_FORMAT_KEYS, AD_GENDER_KEYS, AD_LIMIT, AD_PRICE_PARAMS, AD_VIDEO_KEYS, AD_WEEKS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
 import { previewUrl, videoDuration } from 'utils/functions/file'
 import { formatPrice } from 'utils/functions/price'
@@ -24,8 +25,8 @@ import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import PurchaseModal from 'components/widgets/PurchaseModal'
+import CheckGroup from '../CheckGroup'
 import PriceSummary from '../PriceSummary'
-import RegionSelect from '../RegionSelect'
 import TypeSelect from '../TypeSelect'
 
 interface Props {
@@ -48,11 +49,15 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const [format, setFormat] = useState<AdFormat>(AdFormat.Image)
   const [duration, setDuration] = useState<number>(0)
   const [estimate, setEstimate] = useState<AdvertisePriceOut>(price)
-  const [values, setValues] = useState<AdvertiseCreateIn>({ title: '', url: '', content: '', type: isOneLimit ? AdType.All : AdType.One, weeks: AD_PRICE_PARAMS.weeks, isPublished: true, regions: AD_PRICE_PARAMS.regions })
+  const [values, setValues] = useState<AdvertiseCreateIn>({ title: '', url: '', content: '', type: isOneLimit ? AdType.All : AdType.One, gender: AdGender.All, weeks: AD_PRICE_PARAMS.weeks, isPublished: true, regions: AD_PRICE_PARAMS.regions, ages: AD_AGES })
 
   const isAll = values.type === AdType.All
   const isVideoLong = values.video !== undefined && isAdVideoLong(values.type, duration)
   const weekOptions = AD_WEEKS.map((weeks) => ({ label: t('manage.advertise.weeksOption', { count: weeks }), value: String(weeks) }))
+
+  const regionOptions = regionList.map((r) => ({ label: t(`region.${r.key}`), value: r.value }))
+  const genderOptions = Object.values(AdGender).map((gender) => ({ label: t(AD_GENDER_KEYS[gender]), value: gender }))
+  const ageOptions = AD_AGES.map((age) => ({ label: t(AD_AGE_KEYS[age]), value: age }))
 
   const handleBack = () => router.push('/manage/advertise')
   const handleModal = () => setIsModal(!isModal)
@@ -86,6 +91,9 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
     setValues({ ...values, regions })
     await handlePrice(values.weeks, format, regions)
   }
+
+  const handleGender = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, gender: e.target.value as AdGender })
+  const handleAges = (ages: AgeGroup[]) => setValues({ ...values, ages })
 
   const handleVideo = async (file: File) => {
     setValues((prev) => ({ ...prev, video: file }))
@@ -153,7 +161,9 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
           <InputFile label={t(AD_VIDEO_KEYS[values.type])} accept="video/*" error={isVideoLong ? t('error.adVideoTooLong') : undefined} onChange={handleVideo} />
           {isAll ? (
             <>
-              <RegionSelect regions={values.regions} onChange={handleRegions} />
+              <CheckGroup label={t('manage.advertise.regions')} note={t('manage.advertise.regionNote')} options={regionOptions} values={values.regions} onChange={handleRegions} />
+              <Select label={t('manage.advertise.gender')} value={values.gender} name="gender" options={genderOptions} full onChange={handleGender} />
+              <CheckGroup label={t('manage.advertise.ages')} note={t('manage.advertise.targetNote')} options={ageOptions} values={values.ages} onChange={handleAges} />
               <Select label={t('manage.advertise.weeks')} value={String(values.weeks)} name="weeks" options={weekOptions} full onChange={handleWeeks} />
               <PriceSummary
                 weeks={values.weeks}

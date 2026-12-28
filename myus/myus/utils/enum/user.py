@@ -7,6 +7,15 @@ class GenderType(str, Enum):
     SECRET = "Secret"
 
 
+class AgeGroup(str, Enum):
+    UNDER18 = "Under18"
+    AGE18 = "Age18"
+    AGE25 = "Age25"
+    AGE35 = "Age35"
+    AGE45 = "Age45"
+    OVER55 = "Over55"
+
+
 class PlanName(str, Enum):
     FREE = "Free"
     BASIC = "Basic"

@@ -3,7 +3,7 @@ from django.utils.timezone import localdate, make_aware
 from myus.domain.analytics.daily.data import AnalyticsDailyData, AnalyticsSourceDayTotalData
 from myus.domain.analytics.daily.interface import AnalyticsDailyInterface, FilterOption as DailyFilterOption, PageOption as DailyPageOption
 from myus.domain.analytics.data import AnalyticsData, AnalyticsDayTotalData
-from myus.domain.analytics.interface import ANALYTICS_POST_LIMIT, ANALYTICS_VIEWER_AGE_MIN, ANALYTICS_VIEWER_AGES, ANALYTICS_VIEWER_FREQUENT_DAYS, ANALYTICS_VIEWER_OCCASIONAL_DAYS, ANALYTICS_WORK_LIMIT, AnalyticsInterface, FilterOption, PageOption, SortOption, SortType
+from myus.domain.analytics.interface import ANALYTICS_POST_LIMIT, ANALYTICS_VIEWER_AGE_MIN, ANALYTICS_VIEWER_FREQUENT_DAYS, ANALYTICS_VIEWER_OCCASIONAL_DAYS, ANALYTICS_WORK_LIMIT, AnalyticsInterface, FilterOption, PageOption, SortOption, SortType
 from myus.domain.analytics.viewer.interface import AnalyticsViewerInterface, FilterOption as ViewerFilterOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
@@ -17,6 +17,7 @@ from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType, ProductItemType
 from myus.utils.functions.file import create_thumbnail_url
+from myus.utils.functions.map import AGE_GROUP_BOUNDS
 from .convert import media_analytics_data, save_analytics_ids_data
 from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsSaleDTO, AnalyticsPostDTO, AnalyticsViewerLayerDTO
 from ..media.collection.series.convert import MediaDataType
@@ -138,10 +139,10 @@ def get_analytics_viewer_age_data(owner_id: int, viewed_from: date, viewed_to: d
     if totals_ret.is_err:
         return Result.err(totals_ret.err_value)
 
-    counts = [0] * (len(ANALYTICS_VIEWER_AGES) + 1)
+    counts = [0] * (len(AGE_GROUP_BOUNDS) + 1)
     for total in totals_ret.ok_value:
         age = viewed_to.year - total.born_on.year - ((viewed_to.month, viewed_to.day) < (total.born_on.month, total.born_on.day))
-        counts[sum(age >= bound for bound in ANALYTICS_VIEWER_AGES)] += total.count
+        counts[sum(age >= bound for bound in AGE_GROUP_BOUNDS)] += total.count
 
     if sum(counts) < ANALYTICS_VIEWER_AGE_MIN:
         return Result.ok([0] * len(counts))
