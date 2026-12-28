@@ -1948,17 +1948,9 @@
         "label": "Membership",
         "content": "Offer a monthly membership on your channel and share members-only works."
       },
-      "mypage": {
-        "label": "My page",
-        "content": "Check and change your information in one place. Build up your user page and grow your followers."
-      },
-      "follow": {
-        "label": "Followee",
-        "content": "See the people you follow and your followers."
-      },
-      "searchTag": {
-        "label": "Search tags",
-        "content": "Save up to 20 words you search for often. You can also reorder and delete them with the Tags button."
+      "userpage": {
+        "label": "User page",
+        "content": "Your own page that brings your works, Quips, series and playlists together. You can also follow people from their pages."
       },
       "manage": {
         "label": "Manage posts",
