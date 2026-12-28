@@ -109,7 +109,7 @@ export default function MembershipModal(props: Props): React.JSX.Element {
           disabled={!isOpen}
           onChange={handleDescription}
         />
-        <PlanHint text={t('setting.mypage.membershipHint')} href="/menu/guide#support_membership" linkText={t('setting.mypage.membershipRule')} />
+        <PlanHint text={t('setting.mypage.membershipHint')} href="/menu/guide/membership-edit" linkText={t('setting.mypage.membershipRule')} />
       </VStack>
     </Modal>
   )
