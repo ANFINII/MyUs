@@ -18,6 +18,22 @@ export default function GuideExtra(props: Props): React.JSX.Element {
   const title = t(`menu.guide.pages.${guideKey}.title`)
 
   switch (guideKey) {
+    case 'signup':
+      return <ScreenShot name="signup" alt={title} />
+    case 'login':
+      return <ScreenShot name="login" alt={title} />
+    case 'profile':
+      return <ScreenShot name="profile" alt={title} />
+    case 'mypage':
+      return <ScreenShot name="mypage" alt={title} />
+    case 'password':
+      return <ScreenShot name="password" alt={title} />
+    case 'withdrawal':
+      return <ScreenShot name="withdrawal" alt={title} />
+    case 'custom':
+      return <ScreenShot name="custom" alt={title} />
+    case 'notification':
+      return <ScreenShot name="notification" alt={title} />
     case 'video':
     case 'audio':
     case 'blog':
@@ -41,6 +57,8 @@ export default function GuideExtra(props: Props): React.JSX.Element {
       return <ScreenShot name="manage_sort" alt={title} />
     case 'manageEdit':
       return <ScreenShot name="manage_edit" alt={title} />
+    case 'purchase':
+      return <ScreenShot name="purchase" alt={title} />
     case 'analytics':
       return <ScreenShot name="analytics" alt={title} />
     case 'analyticsRange':
@@ -55,6 +73,8 @@ export default function GuideExtra(props: Props): React.JSX.Element {
       return <ScreenShot name="membership_limited" alt={title} />
     case 'adShare':
       return <ScreenShot name="ad_share" alt={title} />
+    case 'advertiseApply':
+      return <ScreenShot name="advertise_apply" alt={title} />
     case 'seller':
       return <ScreenShot name="seller" alt={title} />
     case 'planCompare':
