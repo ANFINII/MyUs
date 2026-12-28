@@ -52,8 +52,8 @@ export default function ListFilter(props: Props): React.JSX.Element {
             ))}
           </div>
           <div className={style.footer}>
-            <Button name={t('action.cancel')} className={style.button} onClick={handleClose} />
-            <Button name={t('filter.apply')} color="blue" className={style.button} onClick={handleApply} />
+            <Button name={t('action.cancel')} onClick={handleClose} />
+            <Button name={t('filter.apply')} color="blue" onClick={handleApply} />
           </div>
         </div>
       )}
