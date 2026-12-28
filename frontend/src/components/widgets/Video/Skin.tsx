@@ -92,6 +92,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const nextLabel = next ? t('video.next', { title: next.title }) : undefined
   const fullLabel = isFull ? t('video.fullscreenExit') : t('video.fullscreen')
   const isRotate = isFull && isPhonePortrait && isLandscape
+  const sliderOrientation = isRotate ? 'vertical' : 'horizontal'
   const handleResize = (e: SyntheticEvent<HTMLVideoElement>) => setIsLandscape(e.currentTarget.videoWidth > e.currentTarget.videoHeight)
   const handleVolumeChange = (e: SyntheticEvent<HTMLVideoElement>) => saveVolume(e.currentTarget.volume)
 
@@ -116,12 +117,17 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   }
 
   const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
-    if (!isRotate || e.pointerType !== 'touch' || (e.target as Element).closest('button, [role="slider"], [role="menu"]')) return
+    if (!isRotate || e.pointerType !== 'touch' || (e.target as Element).closest(`button, [role="menu"], .${style.content}`)) return
     const isDouble = e.timeStamp - lastTapRef.current < DOUBLE_TAP_MS
     lastTapRef.current = isDouble ? 0 : e.timeStamp
     if (!isDouble) return
     const key = e.clientY > window.innerHeight / 2 ? 'ArrowLeft' : 'ArrowRight'
     e.currentTarget.dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true }))
+  }
+
+  const sliderStyle = (state: { value: number; dragging: boolean; pointerPercent: number }) => {
+    const percent = state.dragging ? state.pointerPercent : (state.value / duration) * 100
+    return { '--media-slider-fill': `${percent}%` } as React.CSSProperties
   }
 
   const handleContainer = (el: HTMLDivElement | null) => {
@@ -240,7 +246,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
       <Controls.Root>
         <Controls.Content className={style.content}>
-          <TimeSlider.Root orientation={isRotate ? 'vertical' : 'horizontal'} className={style.time_slider}>
+          <TimeSlider.Root orientation={sliderOrientation} className={style.time_slider} style={isRotate ? sliderStyle : undefined}>
             <TimeSlider.Track className={style.track}>
               <TimeSlider.Buffer className={style.buffer} />
               <TimeSlider.Fill className={style.fill} />
@@ -295,7 +301,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                     )}
                   />
                 </VideoButtonTooltip>
-                <VolumeSlider.Root className={style.volume_slider}>
+                <VolumeSlider.Root orientation={sliderOrientation} className={style.volume_slider}>
                   <VolumeSlider.Track className={style.volume_track}>
                     <VolumeSlider.Fill className={style.volume_fill} />
                   </VolumeSlider.Track>
