@@ -4494,6 +4494,15 @@
                     "title": "AdType",
                     "type": "string"
                   },
+                  "gender": {
+                    "enum": [
+                      "All",
+                      "Male",
+                      "Female"
+                    ],
+                    "title": "AdGender",
+                    "type": "string"
+                  },
                   "weeks": {
                     "title": "Weeks",
                     "type": "integer"
@@ -4533,6 +4542,23 @@
                     "title": "Regions",
                     "type": "array"
                   },
+                  "ages": {
+                    "default": [],
+                    "items": {
+                      "enum": [
+                        "Under18",
+                        "Age18",
+                        "Age25",
+                        "Age35",
+                        "Age45",
+                        "Over55"
+                      ],
+                      "title": "AgeGroup",
+                      "type": "string"
+                    },
+                    "title": "Ages",
+                    "type": "array"
+                  },
                   "image": {
                     "format": "binary",
                     "title": "Image",
@@ -4556,6 +4582,7 @@
                   "url",
                   "content",
                   "type",
+                  "gender",
                   "weeks",
                   "is_published",
                   "image"
@@ -5010,6 +5037,15 @@
                     "title": "Content",
                     "type": "string"
                   },
+                  "gender": {
+                    "enum": [
+                      "All",
+                      "Male",
+                      "Female"
+                    ],
+                    "title": "AdGender",
+                    "type": "string"
+                  },
                   "is_published": {
                     "title": "Is Published",
                     "type": "boolean"
@@ -5045,6 +5081,23 @@
                     "title": "Regions",
                     "type": "array"
                   },
+                  "ages": {
+                    "default": [],
+                    "items": {
+                      "enum": [
+                        "Under18",
+                        "Age18",
+                        "Age25",
+                        "Age35",
+                        "Age45",
+                        "Over55"
+                      ],
+                      "title": "AgeGroup",
+                      "type": "string"
+                    },
+                    "title": "Ages",
+                    "type": "array"
+                  },
                   "image": {
                     "anyOf": [
                       {
@@ -5074,6 +5127,7 @@
                   "title",
                   "url",
                   "content",
+                  "gender",
                   "is_published"
                 ]
               }
@@ -16732,6 +16786,15 @@
         "title": "AdFormat",
         "type": "string"
       },
+      "AdGender": {
+        "enum": [
+          "All",
+          "Male",
+          "Female"
+        ],
+        "title": "AdGender",
+        "type": "string"
+      },
       "AdStatus": {
         "enum": [
           "Pending",
@@ -16807,6 +16870,9 @@
           "format": {
             "$ref": "#/components/schemas/AdFormat"
           },
+          "gender": {
+            "$ref": "#/components/schemas/AdGender"
+          },
           "status": {
             "$ref": "#/components/schemas/AdStatus"
           },
@@ -16866,6 +16932,13 @@
             "title": "Regions",
             "type": "array"
           },
+          "ages": {
+            "items": {
+              "$ref": "#/components/schemas/AgeGroup"
+            },
+            "title": "Ages",
+            "type": "array"
+          },
           "author": {
             "anyOf": [
               {
@@ -16886,6 +16959,7 @@
           "video",
           "type",
           "format",
+          "gender",
           "status",
           "price",
           "weeks",
@@ -16898,10 +16972,23 @@
           "created_at",
           "updated_at",
           "regions",
+          "ages",
           "author"
         ],
         "title": "AdvertiseOut",
         "type": "object"
+      },
+      "AgeGroup": {
+        "enum": [
+          "Under18",
+          "Age18",
+          "Age25",
+          "Age35",
+          "Age45",
+          "Over55"
+        ],
+        "title": "AgeGroup",
+        "type": "string"
       },
       "AuthorOut": {
         "properties": {
@@ -18367,6 +18454,9 @@
           "type": {
             "$ref": "#/components/schemas/AdType"
           },
+          "gender": {
+            "$ref": "#/components/schemas/AdGender"
+          },
           "weeks": {
             "title": "Weeks",
             "type": "integer"
@@ -18405,6 +18495,23 @@
             },
             "title": "Regions",
             "type": "array"
+          },
+          "ages": {
+            "default": [],
+            "items": {
+              "enum": [
+                "Under18",
+                "Age18",
+                "Age25",
+                "Age35",
+                "Age45",
+                "Over55"
+              ],
+              "title": "AgeGroup",
+              "type": "string"
+            },
+            "title": "Ages",
+            "type": "array"
           }
         },
         "required": [
@@ -18412,6 +18519,7 @@
           "url",
           "content",
           "type",
+          "gender",
           "weeks",
           "is_published"
         ],
@@ -18546,6 +18654,9 @@
             "title": "Content",
             "type": "string"
           },
+          "gender": {
+            "$ref": "#/components/schemas/AdGender"
+          },
           "is_published": {
             "title": "Is Published",
             "type": "boolean"
@@ -18580,12 +18691,30 @@
             },
             "title": "Regions",
             "type": "array"
+          },
+          "ages": {
+            "default": [],
+            "items": {
+              "enum": [
+                "Under18",
+                "Age18",
+                "Age25",
+                "Age35",
+                "Age45",
+                "Over55"
+              ],
+              "title": "AgeGroup",
+              "type": "string"
+            },
+            "title": "Ages",
+            "type": "array"
           }
         },
         "required": [
           "title",
           "url",
           "content",
+          "gender",
           "is_published"
         ],
         "title": "AdvertiseUpdateIn",

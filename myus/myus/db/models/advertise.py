@@ -1,6 +1,6 @@
 from myus.utils.functions.common import new_ulid
 from django.db import models
-from myus.utils.constants.choice import AD_TYPE_CHOICES, AD_FORMAT_CHOICES, AD_STATUS_CHOICES, CURRENCY_CHOICES
+from myus.utils.constants.choice import AD_TYPE_CHOICES, AD_FORMAT_CHOICES, AD_GENDER_CHOICES, AD_STATUS_CHOICES, CURRENCY_CHOICES
 from myus.utils.functions.file import ad_image_upload, ad_video_upload
 from .channel import Channel
 from .payment import PaymentTransaction
@@ -20,6 +20,7 @@ class Advertise(models.Model):
     video        = models.FileField(upload_to=ad_video_upload, max_length=255, blank=True)
     type         = models.CharField(choices=AD_TYPE_CHOICES, max_length=3)
     format       = models.CharField(choices=AD_FORMAT_CHOICES, max_length=10)
+    gender       = models.CharField(choices=AD_GENDER_CHOICES, max_length=10)
     status       = models.CharField(choices=AD_STATUS_CHOICES, max_length=10)
     currency     = models.CharField(choices=CURRENCY_CHOICES, max_length=3)
     price        = models.IntegerField()
@@ -30,6 +31,7 @@ class Advertise(models.Model):
     view_count   = models.IntegerField(default=0)
     is_published = models.BooleanField()
     regions      = models.JSONField()
+    ages         = models.JSONField()
     ends_on      = models.DateField(blank=True, null=True)
     deleted_at   = models.DateTimeField(blank=True, null=True)
     created_at   = models.DateTimeField(auto_now_add=True)

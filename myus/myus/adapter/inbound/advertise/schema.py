@@ -1,8 +1,9 @@
 from datetime import date, datetime
 from pydantic import BaseModel
-from myus.utils.enum.advertise import AdType, AdStatus, AdFormat, AdLogType, AdLogSource
+from myus.utils.enum.advertise import AdType, AdStatus, AdFormat, AdLogType, AdLogSource, AdGender
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import MediaType
+from myus.utils.enum.user import AgeGroup
 from ..common.schema import SearchIn, FormDate, Title, Url
 from ..payment.schema import MoneyOut
 from ..user.schema import AuthorOut
@@ -13,19 +14,23 @@ class AdvertiseCreateIn(BaseModel):
     url: Url
     content: str
     type: AdType
+    gender: AdGender
     weeks: int
     is_published: bool
     ends_on: FormDate
     regions: list[Region] = []
+    ages: list[AgeGroup] = []
 
 
 class AdvertiseUpdateIn(BaseModel):
     title: Title
     url: Url
     content: str
+    gender: AdGender
     is_published: bool
     ends_on: FormDate
     regions: list[Region] = []
+    ages: list[AgeGroup] = []
 
 
 class AdvertiseCreateOut(BaseModel):
@@ -41,6 +46,7 @@ class AdvertiseOut(BaseModel):
     video: str
     type: AdType
     format: AdFormat
+    gender: AdGender
     status: AdStatus
     price: MoneyOut
     weeks: int
@@ -53,6 +59,7 @@ class AdvertiseOut(BaseModel):
     created_at: datetime
     updated_at: datetime
     regions: list[Region]
+    ages: list[AgeGroup]
     author: AuthorOut | None
 
 

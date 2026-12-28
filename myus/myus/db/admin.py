@@ -376,7 +376,7 @@ class AdvertiseAdmin(admin.ModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("author", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "ends_on", "is_published")}),
+        ("編集項目", {"fields": ("author", "title", "url", "content", "image", "video", "type", "status", "format", "gender", "weeks", "price", "currency", "regions", "ages", "ends_on", "is_published")}),
         ("確認項目", {"fields": ("play_amount", "click_amount", "view_count", "impression", "deleted_at", "created_at", "updated_at")})
     ]
 

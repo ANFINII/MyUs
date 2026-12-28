@@ -24,10 +24,10 @@ from myus.usecase.payment.transaction.core import reproject_transactions
 from myus.usecase.payment.event.core import process_payment_events, receive_payment_event, requeue_payment_events
 from myus.usecase.payment.ledger.core import export_ledger
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.advertise import AdType, AdStatus, AdFormat
+from myus.utils.enum.advertise import AdType, AdStatus, AdFormat, AdGender
 from myus.utils.enum.i18n import Currency, Region
 from myus.utils.enum.payment import LedgerEntryType, PaymentProvider, PaymentStatus, PayoutStatus, ProductType, PriceType, PriceInterval, SubscriptionStatus, WebhookEventType
-from myus.utils.enum.user import PlanName
+from myus.utils.enum.user import PlanName, AgeGroup
 from tests.fakes import provider_subscription
 
 
@@ -138,10 +138,12 @@ def make_ad(author: User) -> Advertise:
         type=AdType.ALL,
         status=AdStatus.PENDING,
         format=AdFormat.VIDEO,
+        gender=AdGender.ALL,
         weeks=2,
         price=600,
         currency=Currency.JPY,
         regions=[Region.KANTO.value],
+        ages=[a.value for a in AgeGroup],
         is_published=True,
     )
     advertise = Advertise.objects.get(id=created.id)

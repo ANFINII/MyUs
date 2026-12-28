@@ -10,7 +10,7 @@ from ._convert import convert_data, marshal_data
 from ..common import filter_ban_visible, get_save_new_ids, page_queryset, sort_ids
 
 
-AD_FIELDS = ["author_id", "transaction_id", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "ends_on", "deleted_at", "is_published", "updated_at"]
+AD_FIELDS = ["author_id", "transaction_id", "title", "url", "content", "image", "video", "type", "status", "format", "gender", "weeks", "price", "currency", "regions", "ages", "ends_on", "deleted_at", "is_published", "updated_at"]
 
 
 def _filter_q_list(filter: FilterOption) -> list[Q]:

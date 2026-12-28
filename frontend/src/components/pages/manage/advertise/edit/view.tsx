@@ -7,8 +7,9 @@ import { postAdvertiseCancel, putAdvertise } from 'api/internal/advertise'
 import { getPaymentAdPrice, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdvertiseOut, AdvertiseUpdateIn } from 'api/schema/advertise'
 import { MoneyOut } from 'api/schema/payment'
-import { AdFormat, AdStatus, AdType, Fetch, FetchError, Region } from 'utils/constants/enum'
-import { AD_FORMAT_KEYS, AD_VIDEO_KEYS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
+import { regionList } from 'utils/constants/address'
+import { AdFormat, AdGender, AdStatus, AdType, AgeGroup, Fetch, FetchError, Region } from 'utils/constants/enum'
+import { AD_AGES, AD_AGE_KEYS, AD_FORMAT_KEYS, AD_GENDER_KEYS, AD_VIDEO_KEYS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
 import { videoDuration } from 'utils/functions/file'
 import { usePayment } from 'components/hooks/usePayment'
 import { useRequired } from 'components/hooks/useRequired'
@@ -19,14 +20,15 @@ import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
+import Select from 'components/parts/Input/Select'
 import Textarea from 'components/parts/Input/Textarea'
 import ToggleField from 'components/parts/Input/ToggleField'
 import Modal from 'components/parts/Modal'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import PurchaseModal from 'components/widgets/PurchaseModal'
+import CheckGroup from '../CheckGroup'
 import PriceSummary from '../PriceSummary'
-import RegionSelect from '../RegionSelect'
 import TypeSelect from '../TypeSelect'
 
 interface Props {
@@ -35,7 +37,7 @@ interface Props {
 
 export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { data } = props
-  const { title, url, content, type, format, status, price, weeks, isPublished, endsOn, regions } = data
+  const { title, url, content, type, format, gender, status, price, weeks, isPublished, endsOn, regions, ages } = data
 
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -49,11 +51,15 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const [isCanceling, setIsCanceling] = useState<boolean>(false)
   const [estimateFormat, setEstimateFormat] = useState<AdFormat>(format)
   const [estimate, setEstimate] = useState<MoneyOut>(price)
-  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, endsOn, regions })
+  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, gender, isPublished, endsOn, regions, ages })
 
   const isAll = type === AdType.All
   const isPending = status === AdStatus.Pending
   const isUnpaidCanceled = status === AdStatus.Canceled && !endsOn
+
+  const regionOptions = regionList.map((r) => ({ label: t(`region.${r.key}`), value: r.value }))
+  const genderOptions = Object.values(AdGender).map((gender) => ({ label: t(AD_GENDER_KEYS[gender]), value: gender }))
+  const ageOptions = AD_AGES.map((age) => ({ label: t(AD_AGE_KEYS[age]), value: age }))
 
   const handleBack = () => router.push('/manage/advertise')
   const handleCancelModal = () => setIsCancelModal(!isCancelModal)
@@ -77,6 +83,9 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
     setValues({ ...values, regions })
     if (isPending) await handlePrice(estimateFormat, regions)
   }
+
+  const handleGender = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, gender: e.target.value as AdGender })
+  const handleAges = (ages: AgeGroup[]) => setValues({ ...values, ages })
 
   const handleVideo = async (file: File) => {
     setValues((prev) => ({ ...prev, video: file }))
@@ -156,7 +165,9 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
           <InputFile label={t(AD_VIDEO_KEYS[type])} accept="video/*" error={isVideoLong ? t('error.adVideoTooLong') : undefined} onChange={handleVideo} />
           {isAll ? (
             <>
-              <RegionSelect regions={values.regions} onChange={handleRegions} />
+              <CheckGroup label={t('manage.advertise.regions')} note={t('manage.advertise.regionNote')} options={regionOptions} values={values.regions} onChange={handleRegions} />
+              <Select label={t('manage.advertise.gender')} value={values.gender} name="gender" options={genderOptions} full onChange={handleGender} />
+              <CheckGroup label={t('manage.advertise.ages')} note={t('manage.advertise.targetNote')} options={ageOptions} values={values.ages} onChange={handleAges} />
               {!isUnpaidCanceled && <PriceSummary
                 weeks={weeks}
                 format={estimateFormat}

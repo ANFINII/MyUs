@@ -16,6 +16,7 @@ def convert_advertises(objs: list[AdvertiseData], author_map: dict[int, AuthorDT
             video=o.video,
             type=o.type,
             format=o.format,
+            gender=o.gender,
             status=o.status,
             price=MoneyOut(amount=o.price.amount, currency=o.price.currency),
             weeks=o.weeks,
@@ -28,6 +29,7 @@ def convert_advertises(objs: list[AdvertiseData], author_map: dict[int, AuthorDT
             created_at=o.created_at,
             updated_at=o.updated_at,
             regions=o.regions,
+            ages=o.ages,
             author=convert_author(author_map[o.author_id]) if o.author_id in author_map else None,
         )
         for o in objs

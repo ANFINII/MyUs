@@ -1,9 +1,15 @@
+from datetime import date
 from typing import assert_never
+from ..enum.advertise import AdGender
 from ..enum.ai import AiBlogDesignKind, AiBlogDesignMood, AiProvider
 from ..enum.analytics import AnalyticsCompareMetric, AnalyticsMetric
 from ..enum.i18n import Country, Currency, Locale, Region
 from ..enum.media import CommentType, CommentTypeNo, MediaType
 from ..enum.payment import CheckoutError, PlanChangeError, PriceCreateError, ProductItemType, ProductType
+from ..enum.user import AgeGroup, GenderType
+
+
+AGE_GROUP_BOUNDS = [18, 25, 35, 45, 55]
 
 
 def locale_path(locale: Locale) -> str:
@@ -36,6 +42,23 @@ def country_locale(country: Country) -> Locale:
 
 def country_currency(country: Country) -> Currency:
     return Currency.JPY
+
+
+def gender_ad_gender(gender: GenderType) -> AdGender:
+    match gender:
+        case GenderType.MALE:
+            return AdGender.MALE
+        case GenderType.FEMALE:
+            return AdGender.FEMALE
+        case GenderType.SECRET:
+            return AdGender.ALL
+        case _:
+            assert_never(gender)
+
+
+def born_on_age_group(born_on: date, today: date) -> AgeGroup:
+    age = today.year - born_on.year - ((today.month, today.day) < (born_on.month, born_on.day))
+    return list(AgeGroup)[sum(age >= bound for bound in AGE_GROUP_BOUNDS)]
 
 
 def prefecture_region(country: Country, prefecture: str) -> Region | None:

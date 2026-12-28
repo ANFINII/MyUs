@@ -168,6 +168,7 @@
     "adPeriodRequired": "Please choose a period",
     "adWeeksInvalid": "Choose 1, 2, or 4 weeks for a site-wide ad",
     "adRegionsRequired": "Select at least one region",
+    "adAgesRequired": "Select an age group",
     "adPriceFailed": "We couldn't calculate the price of the site-wide ad",
     "adVideoTooLong": "Personal ad videos can be up to 30 seconds, and site-wide ad videos up to 5 minutes",
     "adFormatExceeded": "You can't add a video to a site-wide ad paid for as image only",
@@ -702,6 +703,9 @@
       "formatVideo": "Video",
       "regions": "Regions",
       "regionNote": "Your ad is shown only to people in the selected regions. Select at least one. Each region has its own weekly price, and the prices of the selected regions are added up.",
+      "gender": "Gender",
+      "ages": "Age groups",
+      "targetNote": "If you narrow the gender, the ad is not shown to people whose gender is set to Secret. If you narrow the gender or age groups, it is not shown to people who are not logged in. The price does not change.",
       "rate": "×{{rate}}",
       "total": "Total",
       "paid": "Amount paid",
@@ -1789,7 +1793,7 @@
         "p2": "The price is shown on the application page.",
         "p3": "You pay when you apply, and the ad starts running on the day you pay. An image-only ad runs until the end of its period. A video ad uses ¥2 of its price for each 5-second play and ¥20 for each click, and ends when the price is used up, even before the end of its period. If some remains after the period, the ad runs until it is used up.",
         "p4": "No refund is given after you buy a site-wide ad. However, if it cannot run because of a defect, we will refund it after you contact us.",
-        "p5": "The ad is shown to people in the selected regions. People who are not logged in and others see only ads that selected all regions. The number of impressions is not guaranteed.",
+        "p5": "The ad is shown to people in the selected regions, gender, and age groups. People who are not logged in and others see only ads that are not narrowed by region, gender, or age group. The number of impressions is not guaranteed.",
         "p6": "Ads shall follow the prohibited acts in Article 4. The operator may stop an ad that violates them without notice, and no refund is given in that case.",
         "p7": "The operator is not responsible for the content of the ad's link or for any dealings between the advertiser and people who see the ad."
       },
@@ -1847,7 +1851,7 @@
         "p5": "To prevent misuse and improve the Service",
         "p6": "To provide the AI features in chat, the blog editor, and analytics",
         "p7": "IP addresses are used to count views and ad plays and clicks, and set the price of site-wide ads",
-        "p8": "Country and prefecture are used to choose where site-wide ads are shown and for regional statistics",
+        "p8": "Country and prefecture are used to choose where site-wide ads are shown and for regional statistics. Gender and date of birth are used to decide who sees site-wide ads",
         "p9": "To show creators the age distribution of the people who viewed their works, as head counts"
       },
       "thirdParty": {
@@ -3085,12 +3089,12 @@
         },
         "advertiseApply": {
           "title": "Buy a site-wide ad",
-          "lead": "Anyone can apply for a site-wide ad. It appears across the site, only to people in the regions you choose. With a video, it also plays before and during videos. A video ad spends ¥2 per 5-second play and ¥20 per click from the fee. It keeps running after the chosen period until the fee is used up, and ends early if the fee runs out first.",
+          "lead": "Anyone can apply for a site-wide ad. It appears across the site, only to people in the regions, gender, and age groups you choose. With a video, it also plays before and during videos. A video ad spends ¥2 per 5-second play and ¥20 per click from the fee. It keeps running after the chosen period until the fee is used up, and ends early if the fee runs out first.",
           "steps": {
             "s1": "In Manage, open Advertise and select “New”.",
             "s2": "Under “Ad type”, choose “Site-wide ad”.",
             "s3": "Enter the “Title”, “Link URL”, “Description”, and “Image”. Add a video only if you want one.",
-            "s4": "Choose the “Regions” and “Period”.",
+            "s4": "Choose the “Regions”, “Gender”, “Age groups”, and “Period”.",
             "s5": "Check the “Total” and the notes below it, select “Buy”, then select “Buy” again on the confirmation screen. No refunds after you buy it.",
             "s6": "Pay on the payment page. The ad starts running that day."
           },
@@ -3100,7 +3104,8 @@
             "t3": "If you come back without paying, the ad is listed as “Unpaid”. Select its title to open the edit page, then select “Buy” to continue, or “Cancel application” to stop.",
             "t4": "Once the ad is running, open its details from the ad list to see plays and clicks.",
             "t5": "The fee for a site-wide ad is paid to MyUs and is separate from the 85% that creators receive. Part of it is shared with channels that have turned on ad earnings.",
-            "t6": "The price in the image is an example. Check the actual price on the order screen."
+            "t6": "The price in the image is an example. Check the actual price on the order screen.",
+            "t7": "Narrowing the gender or age groups does not change the price. A narrowed ad is not shown to people who are not logged in."
           }
         },
         "advertiseOne": {

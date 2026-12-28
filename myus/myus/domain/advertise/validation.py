@@ -26,6 +26,9 @@ def validate(obj: AdvertiseData) -> Result[None, ValidationError]:
     if obj.type == AdType.ALL and len(obj.regions) == 0:
         return Result.err(ValidationError("error.adRegionsRequired"))
 
+    if obj.type == AdType.ALL and len(obj.ages) == 0:
+        return Result.err(ValidationError("error.adAgesRequired"))
+
     if obj.type == AdType.ALL and obj.price.amount <= 0:
         return Result.err(ValidationError("error.adPriceFailed"))
 
