@@ -97,19 +97,6 @@
   pointer-events: none;
 }
 
-.mute {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: flex;
-  padding: 8px;
-  color: rgb(255, 255, 255);
-  border: none;
-  border-radius: calc(infinity * 1px);
-  background: rgba(0, 0, 0, 0.6);
-  cursor: pointer;
-}
-
 .actions {
   display: flex;
   flex-direction: column;

@@ -98,6 +98,9 @@ export default function ShortPlayer(props: Props): React.JSX.Element {
                 </button>
               )}
             />
+            <button type="button" aria-label={isMuted ? t('advertise.unmute') : t('advertise.mute')} title={isMuted ? t('advertise.unmute') : t('advertise.mute')} className={videoStyle.button} onClick={handleMute}>
+              <IconSound size="20" type={isMuted ? 'off' : 'on'} />
+            </button>
             <span className={videoStyle.time}>
               <Time.Value type="current" />
               <span>/</span>
@@ -106,9 +109,6 @@ export default function ShortPlayer(props: Props): React.JSX.Element {
           </div>
         </div>
       </Container>
-      <button type="button" title={isMuted ? t('advertise.unmute') : t('advertise.mute')} className={style.mute} onClick={handleMute}>
-        <IconSound size="20" type={isMuted ? 'off' : 'on'} />
-      </button>
     </Player>
   )
 }
