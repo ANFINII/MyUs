@@ -121,8 +121,8 @@ export default function AudioDetail(props: Props): React.JSX.Element {
             kind="hires"
             heading={t('media.audio.hiresTitle')}
             title={other.title}
+            thumbnail={thumbnail || other.channel.avatar}
             labels={[hiresLabel(hires)]}
-            modalLabels={[t('media.audio.hiresLabel', { label: hiresLabel(hires) })]}
             channel={other.channel}
             product={product}
             queryKey={queryKeys.mediaAudioAll}

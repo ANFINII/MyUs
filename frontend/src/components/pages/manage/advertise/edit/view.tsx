@@ -176,12 +176,14 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
           onClose={handlePayModal}
           kind="advertise"
           title={values.title}
+          thumbnail={data.image}
+          name={t('purchase.advertise.name')}
+          labels={[t(AD_FORMAT_KEYS[estimateFormat])]}
           rows={[
             { label: t('manage.advertise.weeks'), value: t('manage.advertise.weeksOption', { count: weeks }) },
-            { label: t('manage.advertise.format'), value: t(AD_FORMAT_KEYS[estimateFormat]) },
           ]}
           price={estimate}
-          button={<Button name={t('action.apply')} color="purple" loading={loading} onClick={handlePay} />}
+          action={{ name: t('action.apply'), color: 'purple', loading, onClick: handlePay }}
         />
       )}
       <Modal

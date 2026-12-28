@@ -75,8 +75,8 @@ export default function PictureDetail(props: Props): React.JSX.Element {
             kind="download"
             heading={t('media.picture.originalTitle')}
             title={other.title}
+            thumbnail={thumbnail}
             labels={[saleLabel]}
-            modalLabels={[t('media.picture.originalLabel', { label: saleLabel })]}
             channel={other.channel}
             product={product}
             queryKey={queryKeys.mediaPicture(other.ulid)}

@@ -124,7 +124,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
           kind={isPaid ? 'planChange' : 'plan'}
           title={t('setting.payment.planName', { name: activeName })}
           price={activePrice}
-          button={<Button name={applyName} color="purple" loading={loading} onClick={isPaid ? handleSubmit : handleCheckout} />}
+          action={{ name: applyName, color: 'purple', loading, onClick: isPaid ? handleSubmit : handleCheckout }}
         />
       )}
 
