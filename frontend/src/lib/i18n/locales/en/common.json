@@ -1210,7 +1210,7 @@
     "delayed": "This is taking longer than usual. Please don't pay again. Wait a moment, then reload the page.",
     "total": "Total",
     "paidChat": "Paid chat",
-    "contentNotice": "You pay once when you buy. No returns or refunds after purchase. We refund you if a problem stops you from using it.",
+    "contentNotice": "You pay once when you buy. No returns or refunds after purchase.\nWe refund you if a problem stops you from using it.",
     "read": {
       "note": "You can read it as soon as you buy it. It may take a moment to update."
     },
@@ -1234,7 +1234,7 @@
     "advertise": {
       "name": "Site-wide ad",
       "note": "After you select Buy, you'll go to the payment page. The ad starts running on the day you pay.",
-      "notice": "You pay once for the whole period when you buy. It doesn't renew automatically. No refunds after you buy it. If a problem on our side keeps it from running, we'll refund you."
+      "notice": "You pay once for the whole period when you buy. It doesn't renew automatically. No refunds after you buy it.\nIf a problem on our side keeps it from running, we'll refund you."
     }
   },
   "watchLater": {
