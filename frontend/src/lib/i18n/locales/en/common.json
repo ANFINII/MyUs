@@ -2992,7 +2992,7 @@
       "paidImageRest_other": "{{count}} images left",
       "prevArticle": "Previous article",
       "nextArticle": "Next article",
-      "rest": "The rest of the blog post"
+      "rest": "Paid content"
     },
     "comic": {
       "paywallTitle": "Read the rest of this comic",
@@ -3002,7 +3002,7 @@
       "prev": "Read previous",
       "nextConfirm": "Read the next one?",
       "next": "Read next",
-      "rest": "The rest of the comic"
+      "rest": "Paid content"
     },
     "picture": {
       "originalTitle": "Original images",
