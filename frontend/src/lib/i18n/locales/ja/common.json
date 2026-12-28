@@ -371,7 +371,7 @@
     "ago": "{{time}}前"
   },
   "input": {
-    "search": "検索...",
+    "search": "検索",
     "file": "ファイル選択...",
     "date": "日付を選択",
     "datetime": "日時を選択",

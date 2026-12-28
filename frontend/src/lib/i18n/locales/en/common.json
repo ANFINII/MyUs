@@ -376,7 +376,7 @@
     "ago": "{{time}} ago"
   },
   "input": {
-    "search": "Search...",
+    "search": "Search",
     "file": "Choose a file...",
     "date": "Select a date",
     "datetime": "Select date and time",
