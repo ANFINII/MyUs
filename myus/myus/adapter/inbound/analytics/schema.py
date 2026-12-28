@@ -14,6 +14,7 @@ class AnalyticsIn(BaseModel):
     media_type: MediaType | None = None
     counted_from: date | None = None
     counted_to: date | None = None
+    provider: AiProvider | None = None
 
 
 class AnalyticsWatchIn(BaseModel):
@@ -71,6 +72,7 @@ class AnalyticsSaleOut(BaseModel):
 
 class AnalyticsCompareIn(BaseModel):
     metric: AnalyticsCompareMetric
+    provider: AiProvider | None = None
 
 
 class AnalyticsPostOut(BaseModel):

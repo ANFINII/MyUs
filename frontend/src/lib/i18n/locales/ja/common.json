@@ -1582,7 +1582,12 @@
       "writeConfirm": "確定する",
       "writeRetry": "もう一度",
       "writeRevert": "元に戻す",
-      "notePlaceholder": "指示や補足を入力できます"
+      "notePlaceholder": "指示や補足を入力できます",
+      "writeCompare": "前と比べる",
+      "writeAfter": "直したあと　緑は変わった所",
+      "followAppended": "足した文",
+      "followReplaced": "直した文",
+      "writeBefore": "直す前"
     },
     "bold": "太字",
     "italic": "斜体",

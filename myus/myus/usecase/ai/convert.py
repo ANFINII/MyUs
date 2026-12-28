@@ -7,12 +7,13 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.analytics import AnalyticsCompareMetric
 from myus.utils.functions.common import html_text
+from myus.utils.enum.ai import AiProvider
 from ..analytics.dto import AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..user.core import get_user_data
 
 
 @Result.shield_exception()
-def get_ai_data(user_id: int) -> Result[UserCustomAiData, NotFoundError | ForbiddenError | FatalError]:
+def get_ai_data(user_id: int, provider: AiProvider | None) -> Result[UserCustomAiData, NotFoundError | ForbiddenError | FatalError]:
     user_ret = get_user_data(user_id)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -26,7 +27,8 @@ def get_ai_data(user_id: int) -> Result[UserCustomAiData, NotFoundError | Forbid
         log.info("plan required", user_id=user_id)
         return Result.err(ForbiddenError("error.aiPlanRequired"))
 
-    ai = next((a for a in user.custom.ais if a.provider == user.custom.ai_provider), None)
+    target = provider or user.custom.ai_provider
+    ai = next((a for a in user.custom.ais if a.provider == target), None)
     if ai is None or ai.encrypted_key == "":
         return Result.err(ForbiddenError("error.aiNotConnected"))
 

@@ -71,7 +71,7 @@ class BlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ask_ret = ask_blog_proofread_ai(user_id, input.html, input.instruction)
+        ask_ret = ask_blog_proofread_ai(user_id, input.html, input.instruction, input.provider)
         if ask_ret.is_err:
             message = ask_ret.err_value.message
             match ask_ret.err_value:
@@ -102,7 +102,7 @@ class BlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ask_ret = ask_blog_format_ai(user_id, input.html, input.kinds, input.is_text_keep, input.instruction)
+        ask_ret = ask_blog_format_ai(user_id, input.html, input.kinds, input.is_text_keep, input.instruction, input.provider)
         if ask_ret.is_err:
             message = ask_ret.err_value.message
             match ask_ret.err_value:
@@ -133,7 +133,7 @@ class BlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ask_ret = ask_blog_design_ai(user_id, input.html, input.color, input.mood, input.kinds, input.instruction)
+        ask_ret = ask_blog_design_ai(user_id, input.html, input.color, input.mood, input.kinds, input.instruction, input.provider)
         if ask_ret.is_err:
             message = ask_ret.err_value.message
             match ask_ret.err_value:
@@ -164,7 +164,7 @@ class BlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ask_ret = ask_blog_fix_ai(user_id, input.html, input.instruction)
+        ask_ret = ask_blog_fix_ai(user_id, input.html, input.instruction, input.provider)
         if ask_ret.is_err:
             message = ask_ret.err_value.message
             match ask_ret.err_value:
@@ -195,7 +195,7 @@ class BlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ask_ret = ask_blog_write_ai(user_id, input.html, input.context, input.instruction)
+        ask_ret = ask_blog_write_ai(user_id, input.html, input.context, input.instruction, input.provider)
         if ask_ret.is_err:
             message = ask_ret.err_value.message
             match ask_ret.err_value:

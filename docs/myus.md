@@ -324,7 +324,9 @@
   - 詳細は、有料部分の文字数 `paid_text_count` と画像の枚数 `paid_image_count` も返す。空白とリンクのカードは文字数に入れない。買っていない人には、無料部分の終わりを薄くし、その下に購入の枠 `widgets/Paywall` を出す。「購入する」で開くモーダルに、残りの文字数と画像の枚数を出す
   - 買う：`POST /payment/product/checkout` に `product.ulid` を送る。[payment.md](payment.md) の「Product」
 - 作成と編集の画面のエディタ `widgets/TextEditor` に、AI 連携を設定した人向けの AI がある。本文と有料部分のどちらのエディタにも付く。鍵と `Plan.is_ai` の条件は、チャットの AI と同じ。FE の状態と handler は `useAi` にまとめる
-  - 書く `POST /media/blog/ai/write`・`ask_blog_write_ai`：本文の HTML と指示を送ると、後に足す `Append` か書き直す `Replace` と、その HTML を返す。文章を選んでいるときは選んだ範囲を送る。有料部分のエディタは、本文を `context` に入れて送り、AI は読むだけにする。FE は右のパネル `AiPanel/Write` から送り、本文に直接入れて色を付け、エディタの下の `AiPending` で確定・もう一度・元に戻すを選ぶ。本文の書き換えと範囲の追跡は `TextEditor/AiWrite.ts`
+  - 書く `POST /media/blog/ai/write`・`ask_blog_write_ai`：本文の HTML と指示を送ると、後に足す `Append` か書き直す `Replace` と、その HTML を返す。文章を選んでいるときは選んだ範囲を送る。有料部分のエディタは、本文を `context` に入れて送り、AI は読むだけにする。FE は右のパネル `AiPanel/Write` から送り、本文に直接入れて色を付け、エディタの下の `AiPending` で確定・もう一度・元に戻すを選ぶ。本文の書き換えと範囲の追跡は `TextEditor/AiWrite.ts`。確定の前は、AI が足した文や直した文だけに続けて指示でき、直したときは前後を `AiPanel/Compare` で比べられる
+  - どの AI の機能も、画面で選んだ会社 `provider` を受け、無いときは `UserCustom.ai_provider` を使う
+  - 幅 760px 以下では、AI のパネルを本文の下に出す
   - 添削・整える・デザインは、任意の補足 `instruction` を送れる。AI には `<note>` で渡し、決まりに反する補足には従わせない
   - 添削 `POST /media/blog/ai/proofread`・`ask_blog_proofread_ai`：誤字 `Typo`・表記ゆれ `Notation`・わかりやすさ `Clarity`・構成 `Structure` の提案を10件まで返す。AI の返事は JSON だけ受け、本文にない文字を指す提案は捨てる。FE は本文から `before` を探して、`after` に書き換える。構成の提案は読むだけ
   - 整える `POST /media/blog/ai/format`・`ask_blog_format_ai`：見出し・箇条書き・段落・強調・区切り線から種類を選び、整えた HTML と変えた所を返す。`is_text_keep` が真のときは、本文の文字が変わっていれば結果を捨てる。FE は前後を並べたモーダルで見せ、適用は本文を差し替える 1 回の操作にする

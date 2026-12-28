@@ -194,7 +194,7 @@ export function useAi(props: Props = {}): OutProps {
 
   const handleAiBlogDesign = async (html: string, color: string, mood: AiBlogDesignMood, kinds: AiBlogDesignKind[], instruction: string) => {
     handleAsking(true)
-    const ret = await postBlogAiDesign({ html, color, mood, kinds, instruction })
+    const ret = await postBlogAiDesign({ html, color, mood, kinds, instruction, provider: aiProvider })
     handleAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiBlogDesign(ret.value)

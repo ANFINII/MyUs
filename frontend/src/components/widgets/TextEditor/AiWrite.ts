@@ -1,7 +1,7 @@
-import { Slice } from '@tiptap/pm/model'
+import { Node, Slice } from '@tiptap/pm/model'
 import { Plugin, PluginKey, EditorState } from '@tiptap/pm/state'
 import { Decoration, DecorationSet } from '@tiptap/pm/view'
-import { Editor, Extension } from '@tiptap/react'
+import { Editor, Extension, getHTMLFromFragment } from '@tiptap/react'
 import { BlogAiWriteOut } from 'api/schema/media'
 import { AiBlogWriteMode } from 'utils/constants/enum'
 import { selectionHtml } from 'utils/functions/media/blog'
@@ -78,6 +78,12 @@ export const aiWriteHtml = (editor: Editor, range: AiWriteRange): string => {
   return editor.isEmpty ? '' : editor.getHTML()
 }
 
+const inlineHtml = (doc: Node, at: { from: number; to: number }, html: string): string => {
+  if (at.from === at.to || !doc.resolve(at.from).sameParent(doc.resolve(at.to))) return html
+  const single = /^<p[^>]*>((?:(?!<\/p>).)*)<\/p>$/s.exec(html.trim())
+  return single ? (single[1] ?? '') : html
+}
+
 export const confirmAiWrite = (editor: Editor): void => {
   editor.view.dispatch(editor.state.tr.setMeta(key, null))
 }
@@ -93,14 +99,9 @@ export const applyAiWrite = (editor: Editor, range: AiWriteRange, instruction: s
   const oldDoc = editor.state.doc
   const isAppend = out.mode === AiBlogWriteMode.Append && !editor.isEmpty
   const at = isAppend ? { from: range.to, to: range.to } : { from: range.from, to: range.to }
-  const single = /^<p[^>]*>((?:(?!<\/p>).)*)<\/p>$/s.exec(out.html.trim())
-  const isInline = !isAppend && range.isSelection && oldDoc.resolve(range.from).sameParent(oldDoc.resolve(range.to))
+  const content = range.isSelection ? inlineHtml(oldDoc, at, out.html) : out.html
 
-  editor
-    .chain()
-    .focus()
-    .insertContentAt(at, isInline && single ? (single[1] ?? '') : out.html)
-    .run()
+  editor.chain().focus().insertContentAt(at, content).run()
 
   const newDoc = editor.state.doc
   const start = oldDoc.content.findDiffStart(newDoc.content)
@@ -110,4 +111,22 @@ export const applyAiWrite = (editor: Editor, range: AiWriteRange, instruction: s
   const overlap = Math.max(0, start - Math.min(end.a, end.b))
   const pending: AiWritePending = { from: start, to: end.b + overlap, start, range, original: oldDoc.slice(start, end.a + overlap), instruction, mode: out.mode }
   editor.view.dispatch(editor.state.tr.setMeta(key, pending))
+}
+
+export const followAiWrite = (editor: Editor, pending: AiWritePending, out: BlogAiWriteOut): void => {
+  const oldDoc = editor.state.doc
+  const isAppend = out.mode === AiBlogWriteMode.Append
+  const at = isAppend ? { from: pending.to, to: pending.to } : { from: pending.from, to: pending.to }
+
+  editor.chain().focus().insertContentAt(at, inlineHtml(oldDoc, at, out.html)).run()
+
+  const newDoc = editor.state.doc
+  const from = Math.min(pending.from, oldDoc.content.findDiffStart(newDoc.content) ?? pending.from)
+  const to = pending.to + newDoc.content.size - oldDoc.content.size
+  editor.view.dispatch(editor.state.tr.setMeta(key, { ...pending, from, to }))
+}
+
+export const aiWriteBefore = (editor: Editor, pending: AiWritePending): string => {
+  const { doc } = editor.state.tr.replace(pending.from, pending.to, pending.original)
+  return getHTMLFromFragment(doc.content, editor.schema)
 }

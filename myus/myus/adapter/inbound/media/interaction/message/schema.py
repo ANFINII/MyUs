@@ -23,6 +23,7 @@ class MessageAiIn(BaseModel):
     chat_ulid: str
     question: Annotated[str, Field(min_length=1, max_length=1000)]
     message_ulids: Annotated[list[str], Field(max_length=5)]
+    provider: AiProvider | None = None
 
 
 class MessageAiOut(BaseModel):

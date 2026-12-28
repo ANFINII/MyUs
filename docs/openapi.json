@@ -5362,6 +5362,21 @@
               "title": "Counted To"
             },
             "required": false
+          },
+          {
+            "in": "query",
+            "name": "provider",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/AiProvider"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
           }
         ],
         "responses": {
@@ -5419,6 +5434,21 @@
               "type": "string"
             },
             "required": true
+          },
+          {
+            "in": "query",
+            "name": "provider",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/AiProvider"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
           }
         ],
         "responses": {
@@ -5884,6 +5914,21 @@
               "type": "integer"
             },
             "required": true
+          },
+          {
+            "in": "query",
+            "name": "provider",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/AiProvider"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
           }
         ],
         "responses": {
@@ -18738,6 +18783,16 @@
               }
             ],
             "title": "Counted To"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -19110,6 +19165,16 @@
         "properties": {
           "metric": {
             "$ref": "#/components/schemas/AnalyticsCompareMetric"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -21271,6 +21336,16 @@
             "maxLength": 500,
             "title": "Instruction",
             "type": "string"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -21345,6 +21420,16 @@
             "maxLength": 500,
             "title": "Instruction",
             "type": "string"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -21435,6 +21520,16 @@
             "maxLength": 500,
             "title": "Instruction",
             "type": "string"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -21482,6 +21577,16 @@
             "minLength": 1,
             "title": "Instruction",
             "type": "string"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -21542,6 +21647,16 @@
             "minLength": 1,
             "title": "Instruction",
             "type": "string"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -24037,6 +24152,16 @@
             "maxItems": 5,
             "title": "Message Ulids",
             "type": "array"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [

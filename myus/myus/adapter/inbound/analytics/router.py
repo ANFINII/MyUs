@@ -9,6 +9,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, 
 from myus.utils.enum.analytics import AnalyticsPeriod
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
+from myus.utils.enum.ai import AiProvider
 from .schema import AnalyticsAiHistoryCreateIn, AnalyticsAiHistoryIn, AnalyticsAiHistoryOut, AnalyticsAiOut, AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsSaleOut, AnalyticsOut, AnalyticsPostOut, AnalyticsViewerLayerOut, AnalyticsCompareIn, AnalyticsCompareWorkOut, AnalyticsCompareOut, AnalyticsMediaOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut
@@ -256,7 +257,7 @@ class AnalyticsAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = ask_analytics_ai(user_id, input.period, input.media_type, input.counted_from, input.counted_to)
+        ret = ask_analytics_ai(user_id, input.period, input.media_type, input.counted_from, input.counted_to, input.provider)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
@@ -276,7 +277,7 @@ class AnalyticsAPI:
 
     @staticmethod
     @router.post("/{media_type}/{ulid}/ai", response={200: AnalyticsAiOut, 400: ErrorOut, 500: ErrorOut})
-    def create_media_ai(request: HttpRequest, media_type: MediaType, ulid: str, period: AnalyticsPeriod):
+    def create_media_ai(request: HttpRequest, media_type: MediaType, ulid: str, period: AnalyticsPeriod, provider: AiProvider | None = None):
         log.info("request", media_type=media_type, ulid=ulid, period=period.value)
 
         user_id_ret = auth_check(request)
@@ -287,7 +288,7 @@ class AnalyticsAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = ask_media_analytics_ai(user_id, media_type, ulid, period)
+        ret = ask_media_analytics_ai(user_id, media_type, ulid, period, provider)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
@@ -318,7 +319,7 @@ class AnalyticsAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = ask_compare_analytics_ai(user_id, input.metric)
+        ret = ask_compare_analytics_ai(user_id, input.metric, input.provider)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
