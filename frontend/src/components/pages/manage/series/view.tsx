@@ -52,15 +52,26 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   const [title, setTitle] = useState<string>('')
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-  const filterItems = [{ key: 'channel', label: t('manage.table.channel'), value: channel, options: channelOptions }]
-  const items = data.items.filter((s) => s.title.toLowerCase().includes(search.toLowerCase()))
-  const handleFilter = (values: Record<string, string>) => router.push({ pathname: router.pathname, query: values })
+  const type = Object.values(MediaType).find((value) => value === router.query.type)
+  const typeOptions = [{ label: t('filter.all'), value: '' }, ...mediaTypeOptions]
+
+  const filterItems = [
+    { key: 'channel', label: t('manage.table.channel'), value: channel, options: channelOptions },
+    { key: 'type', label: t('manage.series.mediaType'), value: type ?? '', options: typeOptions },
+  ]
+
+  const items = data.items.filter((s) => (type === undefined || s.mediaType === type) && s.title.toLowerCase().includes(search.toLowerCase()))
   const handleModal = () => setIsModal(!isModal)
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => setMediaType(Object.values(MediaType).find((type) => type === e.target.value) ?? MediaType.Video)
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)
 
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
     setSearch(e.target.value)
+    handleClear()
+  }
+
+  const handleFilter = (values: Record<string, string>) => {
+    router.push({ pathname: router.pathname, query: { channel: values.channel, type: values.type || undefined } })
     handleClear()
   }
 
