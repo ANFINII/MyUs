@@ -58,7 +58,7 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
       {!user.isAiConnected && (
         <div className={style.ai_hint}>
           <span>{t('manage.analytics.aiHint')}</span>
-          <Button name={t('manage.analytics.aiSetting')} color="purple" size="s" onClick={() => router.push('/setting/custom')} />
+          <Button name={t('manage.analytics.aiSetting')} color="blue" size="s" onClick={() => router.push('/setting/custom')} />
         </div>
       )}
       {aiAnalytics && renderText(aiAnalytics.text)}
