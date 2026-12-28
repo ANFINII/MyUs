@@ -53,7 +53,7 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
   const { channels, categories, data } = props
 
   const router = useRouter()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { isUploading, percent, handleUpload } = useVideoUpload()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
@@ -69,7 +69,7 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
   const isPublishedAtEdit = !data || toDate(data.publishedAt) > toDate()
   const submitName = isEdit ? t('action.save') : t('action.create')
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
+  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: i18n.language === 'ja' ? c.jpName : c.enName, value: c.ulid }))]
 
   const isShort = values.type === VideoType.Short
 
