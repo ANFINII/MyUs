@@ -93,7 +93,7 @@ export default function GuideDetail(props: Props): React.JSX.Element {
           )}
 
           {Object.keys(terms).length > 0 && (
-            <dl className={style.terms}>
+            <dl className={cx(style.terms, guideKey === 'manageView' && style.numbered)}>
               {Object.entries(terms).map(([key, { name, text }]) => (
                 <div key={key}>
                   <dt>{name}</dt>
