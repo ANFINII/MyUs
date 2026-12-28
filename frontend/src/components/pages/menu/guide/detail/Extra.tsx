@@ -4,7 +4,6 @@ import MediaShot from './MediaShot'
 import PlanCompare from './PlanCompare'
 import ScreenShot from './ScreenShot'
 import ShareRate from './ShareRate'
-import GuideShot from './Shot'
 
 interface Props {
   guideKey: GuideKey
@@ -42,11 +41,11 @@ export default function GuideExtra(props: Props): React.JSX.Element {
     case 'chat':
       return <MediaShot media={guideKey} />
     case 'series':
-      return <GuideShot src="/image/guide/collect_series.png" alt={title} />
+      return <ScreenShot name="collect_series" alt={title} isNarrow />
     case 'playlist':
-      return <GuideShot src="/image/guide/collect_playlist.jpg" alt={title} />
+      return <ScreenShot name="collect_playlist" alt={title} />
     case 'quip':
-      return <GuideShot src="/image/guide/quip_list.jpg" alt={title} width="1208" height="680" />
+      return <ScreenShot name="quip_list" alt={title} />
     case 'aiConnect':
       return <ScreenShot name="ai_connect" alt={title} />
     case 'planApply':
