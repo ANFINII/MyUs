@@ -4,6 +4,7 @@ import { deleteAdvertises } from 'api/internal/advertise'
 import { AdvertiseOut, AdvertiseListOut } from 'api/schema/advertise'
 import { AdStatus, AdType } from 'utils/constants/enum'
 import { isAdRunning } from 'utils/functions/advertise'
+import { adTypeParam } from 'utils/functions/common'
 import { dateLocal, toDate } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -18,6 +19,7 @@ import ExImage from 'components/parts/ExImage'
 import Toggle from 'components/parts/Input/Toggle'
 import DataListTable from 'components/widgets/DataListTable'
 import style from 'components/widgets/DataListTable/DataListTable.module.scss'
+import ListCard from 'components/widgets/ListCard'
 import SelectionBar from 'components/widgets/SelectionBar'
 import TextLink from 'components/widgets/TextLink'
 import ManageHeader from '../_container/Header'
@@ -38,6 +40,15 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageAdvertiseAll, (ulids) => deleteAdvertises({ ulids }))
 
+  const typeOptions = [
+    { label: t('filter.all'), value: '' },
+    { label: t('manage.advertise.allShort'), value: AdType.All },
+    { label: t('manage.advertise.oneShort'), value: AdType.One },
+  ]
+
+  const filterItems = [{ key: 'type', label: t('manage.table.type'), value: adTypeParam(router.query) ?? '', options: typeOptions }]
+
+  const handleFilter = (values: Record<string, string>) => router.push({ pathname: router.pathname, query: { ...router.query, type: values.type || undefined, page: 1 } })
   const handleCreate = () => router.push('/manage/advertise/create')
   const handleApply = (advertise: AdvertiseOut) => router.push(`/manage/advertise/${advertise.ulid}`)
   const handleReport = (advertise: AdvertiseOut) => router.push(`/manage/advertise/${advertise.ulid}/report`)
@@ -163,11 +174,14 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
 
   return (
     <Main title="Advertise" type="table" isFooter={false} button={button}>
-      <DataListTable
-        table={{ datas: items, columns, rowKey: (a) => a.ulid }}
-        selection={{ keys: selectedKeys, onChange: handleSelect }}
-        pagination={{ current: currentPage, total: totalPages, onChange: handlePage }}
-      />
+      <ListCard filter={{ items: filterItems, onApply: handleFilter }}>
+        <DataListTable
+          table={{ datas: items, columns, rowKey: (a) => a.ulid }}
+          selection={{ keys: selectedKeys, onChange: handleSelect }}
+          pagination={{ current: currentPage, total: totalPages, onChange: handlePage }}
+          isPlain
+        />
+      </ListCard>
       <SelectionBar count={selectedKeys.size} loading={isDeleting} onClear={handleClear} onDelete={handleDelete} />
     </Main>
   )

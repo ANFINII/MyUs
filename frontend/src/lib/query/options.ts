@@ -32,7 +32,7 @@ import { getPaymentAdPrice, getPaymentAdShareChannel, getPaymentAdShares, getPay
 import { getQuip, getQuipHashtagTrend, getQuips, getQuipsByTab } from 'api/internal/quip'
 import { getFollowees, getFollowers, getUserMe, getUserpage, getUserpageAdvertises, getUserpageMedia } from 'api/internal/user'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/user/setting'
-import { AdvertisePriceIn } from 'api/schema/advertise'
+import { AdvertisePriceIn, AdvertiseSearchIn } from 'api/schema/advertise'
 import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
 import { VideoSearchIn } from 'api/schema/media'
@@ -147,7 +147,7 @@ export const manageComicsQuery = (params: SearchIn) =>
 export const managePicturesQuery = (params: SearchIn) =>
   queryOptions({ queryKey: queryKeys.managePictures(params), queryFn: () => toQuery(getPicturesMe(params)), refetchOnMount: false })
 export const manageChatsQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.manageChats(params), queryFn: () => toQuery(getChatsMe(params)), refetchOnMount: false })
-export const manageAdvertisesQuery = (params: SearchIn) =>
+export const manageAdvertisesQuery = (params: AdvertiseSearchIn) =>
   queryOptions({ queryKey: queryKeys.manageAdvertises(params), queryFn: () => toQuery(getAdvertisesMe(params)), refetchOnMount: false })
 
 export const manageVideoQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageVideo(ulid), queryFn: () => toQuery(getVideoMe(ulid)), refetchOnMount: false })

@@ -4636,6 +4636,21 @@
               "title": "Is Published"
             },
             "required": false
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/AdType"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
           }
         ],
         "responses": {
@@ -17791,6 +17806,87 @@
           "ulids"
         ],
         "title": "BulkDeleteIn",
+        "type": "object"
+      },
+      "AdvertiseSearchIn": {
+        "properties": {
+          "channel": {
+            "default": "",
+            "title": "Channel",
+            "type": "string"
+          },
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          },
+          "search": {
+            "default": "",
+            "title": "Search",
+            "type": "string"
+          },
+          "sort": {
+            "allOf": [
+              {
+                "enum": [
+                  "Latest",
+                  "Recommend",
+                  "Trending"
+                ],
+                "title": "MediaSort",
+                "type": "string"
+              }
+            ],
+            "default": "Latest"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 10000,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "is_limited": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Limited"
+          },
+          "is_published": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Published"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AdType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "AdvertiseSearchIn",
         "type": "object"
       },
       "AdvertiseUpdateIn": {

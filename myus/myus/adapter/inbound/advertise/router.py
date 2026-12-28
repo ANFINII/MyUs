@@ -9,9 +9,9 @@ from myus.utils.common.result import FatalError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import get_client_ip
 from .convert import convert_advertises
-from .schema import AdvertiseListOut, AdvertiseViewOut, AdvertiseLogIn, AdvertiseCreateIn, AdvertiseCreateOut, AdvertiseOut, AdvertiseUpdateIn, AdvertiseReportOut, AdvertiseReportSourceOut, AdvertiseReportMediaOut
+from .schema import AdvertiseSearchIn, AdvertiseListOut, AdvertiseViewOut, AdvertiseLogIn, AdvertiseCreateIn, AdvertiseCreateOut, AdvertiseOut, AdvertiseUpdateIn, AdvertiseReportOut, AdvertiseReportSourceOut, AdvertiseReportMediaOut
 from ..auth.router import auth_check
-from ..common.schema import BulkDeleteIn, ErrorOut, SearchIn, SuccessOut
+from ..common.schema import BulkDeleteIn, ErrorOut, SuccessOut
 
 
 class AdvertiseAPI:
@@ -51,7 +51,7 @@ class AdvertiseAPI:
 
     @staticmethod
     @router.get("/me", response={200: AdvertiseListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_me(request: HttpRequest, input: Query[SearchIn]):
+    def list_me(request: HttpRequest, input: Query[AdvertiseSearchIn]):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -62,7 +62,7 @@ class AdvertiseAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        objs_ret = get_advertises_me(user_id, input.search, PageOption(limit=input.limit, offset=input.offset))
+        objs_ret = get_advertises_me(user_id, input.search, input.type, PageOption(limit=input.limit, offset=input.offset))
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
