@@ -130,7 +130,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       align: 'center',
       className: style.narrow,
       cellClass: style.detail,
-      cell: (a) => (a.type === AdType.All && a.status !== AdStatus.Pending ? <ButtonLink href={`/manage/advertise/${a.ulid}/report`} background="row_gray" /> : '-'),
+      cell: (a) => (a.type === AdType.All && a.status !== AdStatus.Pending && a.endsOn ? <ButtonLink href={`/manage/advertise/${a.ulid}/report`} background="row_gray" /> : '-'),
     },
     {
       key: 'isPublished',

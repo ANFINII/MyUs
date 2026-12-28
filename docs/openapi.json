@@ -4968,6 +4968,58 @@
         }
       }
     },
+    "/api/advertise/{ulid}/cancel": {
+      "post": {
+        "operationId": "myus_adapter_inbound_advertise_router_cancel",
+        "summary": "Cancel",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Advertise"
+        ]
+      }
+    },
     "/api/advertise/{ulid}/view": {
       "post": {
         "operationId": "myus_adapter_inbound_advertise_router_create_view",
