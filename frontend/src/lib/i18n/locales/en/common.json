@@ -1994,6 +1994,7 @@
       "lead": "Find out what each feature does and how to do what you want.",
       "search": "Search the guide",
       "empty": "No guides found",
+      "crumb": "Current location",
       "need": "Before you start",
       "steps": "Steps",
       "howto": "How to use",

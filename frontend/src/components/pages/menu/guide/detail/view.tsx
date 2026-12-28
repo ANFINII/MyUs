@@ -1,17 +1,21 @@
 import { useTranslation } from 'react-i18next'
-import { GuideKey, guideNeeds, guideNexts, guideSections, guideStepLinks, guideStepShots } from 'utils/constants/guide'
+import { GuideFolds } from 'types/internal/guide'
+import { GuideGroupKey, GuideKey, guideNeeds, guideNexts, guideSections, guideStepLinks, guideStepShots } from 'utils/constants/guide'
 import { guidePath } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { useGuide } from 'components/hooks/useGuide'
 import Main from 'components/layout/Main'
+import IconChevron from 'components/parts/Icon/Chevron'
 import Link from 'components/parts/Link'
 import TextLink from 'components/widgets/TextLink'
 import GuideExtra from './Extra'
+import GuideNav from './Nav'
 import PriceTable from './PriceTable'
 import SaleMedia from './SaleMedia'
 import ScreenShot from './ScreenShot'
 import GuideStepLinks from './StepLinks'
 import style from './Detail.module.scss'
+import GuideGroupIcon from '../GroupIcon'
 
 type Section = (typeof guideSections)[number]
 
@@ -19,10 +23,12 @@ interface Props {
   section: Section
   group: Section['groups'][number]
   guideKey: GuideKey
+  folds: GuideFolds
+  onFold: (key: GuideGroupKey, isOpen: boolean) => void
 }
 
 export default function GuideDetail(props: Props): React.JSX.Element {
-  const { section, group, guideKey } = props
+  const { section, group, guideKey, folds, onFold } = props
 
   const { t } = useTranslation()
   const pages = useGuide()
@@ -37,28 +43,22 @@ export default function GuideDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle={`${title} - ${t('menu.guide.title')}`} size="l">
       <div className={style.detail}>
-        <nav className={style.nav} aria-label={t('menu.guide.title')}>
-          {section.groups.map((g) => (
-            <div key={g.key}>
-              <h2>{t(`menu.guide.groups.${g.key}`)}</h2>
-              {g.pages.map((key) => (
-                <Link key={key} href={guidePath(key)} className={cx(style.nav_link, key === guideKey && style.active)}>
-                  {pages[key].title}
-                </Link>
-              ))}
-            </div>
-          ))}
-        </nav>
+        <GuideNav guideKey={guideKey} groupKey={group.key} folds={folds} onFold={onFold} />
 
         <article className={style.article}>
-          <div className={style.crumb}>
-            <TextLink href="/menu/guide">
-              {t('menu.guide.title')}
-            </TextLink>
-            <span>{t(`menu.guide.sections.${section.key}`)}</span>
+          <nav className={style.crumb} aria-label={t('menu.guide.crumb')}>
+            <TextLink href="/menu/guide">{t('menu.guide.title')}</TextLink>
+            <IconChevron size="10" type="right" />
+            <TextLink href={`/menu/guide#${section.key}`}>{t(`menu.guide.sections.${section.key}`)}</TextLink>
+            <IconChevron size="10" type="right" />
             <span>{t(`menu.guide.groups.${group.key}`)}</span>
+          </nav>
+          <div className={style.title}>
+            <span className={style.icon}>
+              <GuideGroupIcon group={group.key} size="20" />
+            </span>
+            <h1>{title}</h1>
           </div>
-          <h1>{title}</h1>
           <p className={style.lead}>{lead}</p>
 
           {Object.keys(need).length > 0 && (
