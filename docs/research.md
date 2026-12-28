@@ -634,3 +634,25 @@
 | Pococha・SHOWROOM・17LIVE | 確認できず |
 
 出典：[YouTube](https://support.google.com/youtube/answer/6247592)・[Twitch](https://streamlabs.com/content-hub/post/how-to-watch-old-twitch-streams)・[Instagram](https://support.restream.io/en/articles/9056317-archive-your-instagram-streams)・[TikTok](https://dev.to/bulkdl/how-to-download-tiktok-live-replays-before-they-disappear-2026-step-by-step-3n1k)
+
+## 画像の販売
+
+調べた日：2026-12-28。確かめ方：PIXTA と BOOTH の上限は公式のページ。Adobe Stock と note はページを開けず、検索の結果で見た。
+
+| サイト | 形式 | 1ファイルの上限 | 画素数・大きさ |
+|---|---|---|---|
+| PIXTA | 写真は JPEG。イラストは JPEG・PNG・ベクター | JPEG・EPS は50MB、PNG は30MB | 長辺と短辺の合計が1301〜35000px。元の大きさを上限に、小さいサイズを自動で作って分けて売る |
+| Adobe Stock | 写真は JPEG | 45MB | 400万〜1億画素 |
+| BOOTH | ダウンロード販売のファイル | 1.2GB。ショップの合計は10GB、追加で100GB | 記載を確かめていない |
+| note | 画像・ファイル | ファイルは50MB | 画像は横1280pxまでに縮むという個人の記述がある。公式では確かめていない |
+
+- どのサイトも非圧縮の形式は求めていない
+
+出典：
+
+- [写真・イラスト素材ガイドライン - PIXTA](https://pixta.jp/guide/?p=7125)
+- [Adobe Stock photo submission requirements](https://helpx.adobe.com/stock/contributor/submit-your-content/submit-photos/technical-legal-requirements-photo-submission.html)
+- [1ファイルあたりの容量上限を1.2GBに引き上げました - BOOTH](https://booth.pm/announcements/916)
+- [アップロードできるデータ容量の制限 - BOOTH ヘルプ](https://booth.pixiv.help/hc/ja/articles/230690347)
+- [ファイルアップロード機能について - note ヘルプ](https://www.help-note.com/hc/ja/articles/360016349894)
+- [漫画の描き手の note と BOOTH の比較](https://note.com/tagawa/n/nc8849647fcf5)
