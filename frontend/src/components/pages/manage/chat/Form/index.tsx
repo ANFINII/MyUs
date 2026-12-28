@@ -11,7 +11,7 @@ import { CategoryOut } from 'api/schema/media/metadata/category'
 import { PaymentSellerOut } from 'api/schema/payment'
 import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
-import { datetimeHour, toDate } from 'utils/functions/datetime'
+import { datetimeHour, daysUntil, previousDate, toDate } from 'utils/functions/datetime'
 import { chatPriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -150,6 +150,8 @@ export default function ManageChatForm(props: Props): React.JSX.Element {
     </HStack>
   )
 
+  const saleMaxDate = values.endsOn && daysUntil(values.endsOn) > 0 ? previousDate(values.endsOn) : values.endsOn
+
   return (
     <Main title="Chat" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="" encType="multipart/form-data">
@@ -174,7 +176,7 @@ export default function ManageChatForm(props: Props): React.JSX.Element {
             onPrice={handlePrice}
             onStop={data?.product ? handleStop : undefined}
           >
-            <DateSelect label={t('manage.form.salePeriod')} value={values.saleEndsOn} mode="future" maxDate={values.endsOn} onChange={handleSaleEndsOn} onClear={handleSaleEndsOnClear} />
+            <DateSelect label={t('manage.form.salePeriod')} value={values.saleEndsOn} mode="future" maxDate={saleMaxDate} onChange={handleSaleEndsOn} onClear={handleSaleEndsOnClear} />
           </SaleInput>
         </VStack>
       </form>
