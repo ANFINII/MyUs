@@ -63,7 +63,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const queryClient = useQueryClient()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
@@ -78,7 +78,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
   const currency = data?.product?.price.currency ?? seller.currency
   const submitName = isEdit ? t('action.save') : t('action.create')
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
+  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: i18n.language === 'ja' ? c.jpName : c.enName, value: c.ulid }))]
 
   const handleBack = () => router.push('/manage/blog')
   const handlePreviewModal = () => setIsPreviewModal(!isPreviewModal)
