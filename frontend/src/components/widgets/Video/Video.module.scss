@@ -48,9 +48,17 @@
       bottom: auto !important;
       left: 50% !important;
       width: 300px;
-      max-height: 80dvw;
+      height: auto;
       border-radius: 12px;
       transform: translate(-50%, -50%) rotate(-90deg);
+
+      &:not(:has([data-submenu])) > .menu_content {
+        position: static;
+      }
+
+      &:has([data-submenu]) {
+        height: 80dvw;
+      }
     }
   }
 
