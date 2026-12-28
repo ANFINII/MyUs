@@ -390,7 +390,7 @@
 
 - チャットへの参加を売る。値段を付けると `Product` を作り、行があれば有料。チャットに有料の印のカラムは持たない
 - 値段の範囲の外は `error.chatPriceRange`
-- 販売の締め切り `sale_ends_on` は投稿者が決める。期限 `ends_on` があるときは必須で `error.salePeriodRequired`、期限より前の日にする。期限より前かは `domain/media/chat/validation.py` が確かめる。締め切りを過ぎると買えない `error.saleClosed`
+- 販売の締め切り `sale_ends_on` は投稿者が決める。期限 `ends_on` があるときは必須で `error.salePeriodRequired`、期限の30日前までにする。30日前までかは `domain/media/chat/validation.py` が確かめる。期限が30日未満のチャットは有料にできず、FE は `error.salePeriodTooShort` を出す。締め切りは公開日以降にする `error.salePeriodBeforePublished`。30日は、今日と公開日の遅い方から数える。締め切りを過ぎると買えない `error.saleClosed`
 - 買った人は、期限まで参加できる。期限が無ければ、買ってから30日。参加できる期限が切れたら買い直せる。参加できる期限は `Purchase.expires_at` に持つ
 - 参加できるのは、期限内の購入がある人と投稿者だけ。判定は `get_chat_joinable_data`。読む・書き込む・WebSocket でつなぐのすべてで確かめる
   - 詳細 `GET /media/chat/{ulid}` は、`sale_ends_on` と、買った人には参加できる期限 `expires_at` も返す。参加できる期限はチャットの詳細の欄に出す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする

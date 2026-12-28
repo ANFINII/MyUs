@@ -66,6 +66,9 @@ def create_chat(user_id: int, input: ChatCreateDTO, thumbnail: UploadedFile) -> 
     if is_sale and input.ends_on is not None and input.sale_ends_on is None:
         return Result.err(ValidationError("error.salePeriodRequired"))
 
+    if is_sale and input.sale_ends_on is not None and input.sale_ends_on < timezone.localdate(input.published_at):
+        return Result.err(ValidationError("error.salePeriodBeforePublished"))
+
     price: PriceData | None = None
     if is_sale:
         price_ret = create_price_data(user_id, input.price)
@@ -376,6 +379,9 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO, thumbnail: Upload
     sale_ends_on = input.sale_ends_on if is_sale else None
     if is_sale and input.ends_on is not None and sale_ends_on is None:
         return Result.err(ValidationError("error.salePeriodRequired"))
+
+    if sale_ends_on is not None and sale_ends_on < timezone.localdate(published_at):
+        return Result.err(ValidationError("error.salePeriodBeforePublished"))
 
     is_sale_period_shortened = sale_ends_on is not None and (obj.sale_ends_on is None or sale_ends_on < obj.sale_ends_on)
     if len(purchase_ids) > 0 and is_sale_period_shortened:

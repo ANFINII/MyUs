@@ -417,10 +417,10 @@ const { t } = useTranslation()
 | `mode="future"` | 今日から5年後まで | 期限・販売の締め切り |
 | `mode="future" isTime` | 今から5年後まで。分は5分ごと | 公開日時・投票の締め切り |
 
-ほかの日付より後にできないときは `maxDate` を渡す。
+ほかの日付より後にできないときは `maxDate` を渡す。`maxDate` の日は選べる。何日か前までにするときは `daysBefore` を使う。
 
 ```tsx
-<DateSelect value={values.saleEndsOn} mode="future" maxDate={values.endsOn} onChange={handleSaleEndsOn} onClear={handleSaleEndsOnClear} />
+<DateSelect value={values.saleEndsOn} mode="future" maxDate={saleMaxDate} onChange={handleSaleEndsOn} onClear={handleSaleEndsOnClear} />
 ```
 
 ### 公開日時
