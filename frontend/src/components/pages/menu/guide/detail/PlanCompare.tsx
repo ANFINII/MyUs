@@ -78,14 +78,12 @@ export default function PlanCompare(): React.JSX.Element {
             </tr>
           </thead>
           <tbody>
-            {planPrices && (
-              <tr className={style.monthly}>
-                <th scope="row">{t('menu.guide.plan.price')}</th>
-                {plans.map((plan) => (
-                  <td key={plan.name}>{planPrice(plan)}</td>
-                ))}
-              </tr>
-            )}
+            <tr className={style.monthly}>
+              <th scope="row">{t('menu.guide.plan.price')}</th>
+              {plans.map((plan) => (
+                <td key={plan.name}>{planPrices && planPrice(plan)}</td>
+              ))}
+            </tr>
             {groups.map((group) => (
               <Fragment key={group.key}>
                 <tr className={style.group}>
