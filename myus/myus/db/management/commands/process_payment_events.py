@@ -6,6 +6,9 @@ from myus.usecase.payment.event.core import process_payment_events
 from myus.utils.common.logger import log
 
 
+ALIVE_LOG_SECONDS = 50
+
+
 class Command(BaseCommand):
     help = "webhook で受けた PaymentEvent のうち、まだ反映していないものを古い順に反映する。--once が無ければ繰り返す（worker）"
 
@@ -15,9 +18,14 @@ class Command(BaseCommand):
         parser.add_argument("--once", action="store_true", help="1回だけ処理して終わる")
 
     def handle(self, *args: Any, **options: Any) -> None:
+        logged_at = 0.0
         while True:
             close_old_connections()
-            ret = process_payment_events(options["limit"])
+            is_alive_log = time.monotonic() - logged_at >= ALIVE_LOG_SECONDS
+            if is_alive_log:
+                logged_at = time.monotonic()
+
+            ret = process_payment_events(options["limit"], is_alive_log)
             if ret.is_err:
                 log.error("command failed", error=ret.err_value.message)
             else:

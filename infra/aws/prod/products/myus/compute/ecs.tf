@@ -73,7 +73,7 @@ locals {
       cpu     = 512
       memory  = 1024
       storage = 21
-      command = ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8000", "--timeout-keep-alive", "130"]
+      command = ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8000", "--timeout-keep-alive", "130", "--no-access-log"]
       ports   = [{ name = "backend", containerPort = 8000, protocol = "tcp" }]
     }
     worker = {

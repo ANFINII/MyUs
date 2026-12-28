@@ -33,7 +33,7 @@ def receive_payment_event(event: PaymentEventData) -> Result[bool, FatalError]:
 
 
 @Result.shield_exception()
-def process_payment_events(limit: int) -> Result[int, FatalError]:
+def process_payment_events(limit: int, is_alive_log: bool = True) -> Result[int, FatalError]:
     repo = injector.get(PaymentEventInterface)
     filter = PaymentEventFilterOption(is_processed=False, max_attempts=PAYMENT_EVENT_MAX_ATTEMPTS)
     ids_ret = repo.get_ids(filter, PaymentEventSortOption(), PaymentEventPageOption(limit=limit))
@@ -41,7 +41,9 @@ def process_payment_events(limit: int) -> Result[int, FatalError]:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    log.info("worker alive", pending=len(ids))
+    if is_alive_log:
+        log.info("worker alive", pending=len(ids))
+
     objs_ret = repo.bulk_get(ids)
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
