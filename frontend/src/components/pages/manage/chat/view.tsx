@@ -3,7 +3,7 @@ import { queryKeys } from 'lib/query/keys'
 import { deleteChats } from 'api/internal/media/delete'
 import { ChannelOut } from 'api/schema/channel'
 import { ChatOut, ChatListOut } from 'api/schema/media'
-import { toDate } from 'utils/functions/datetime'
+import { MediaColumn } from 'utils/constants/enum'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { Column } from 'components/parts/DataTable'
 import style from 'components/widgets/DataListTable/DataListTable.module.scss'
@@ -22,32 +22,29 @@ export default function ManageChats(props: Props): React.JSX.Element {
   const { formatDate } = useDatetime()
 
   const thread: Column<ChatOut> = {
-    key: 'threadCount',
+    key: MediaColumn.ThreadTotal,
     header: t('manage.table.thread'),
     align: 'right',
     sortable: true,
-    sortValue: (c) => c.threadCount,
     className: style.normal,
     cellClass: style.number,
     cell: (c) => c.threadCount,
   }
 
   const joined: Column<ChatOut> = {
-    key: 'joinedCount',
+    key: MediaColumn.JoinedTotal,
     header: t('manage.table.joined'),
     align: 'right',
     sortable: true,
-    sortValue: (c) => c.joinedCount,
     className: style.normal,
     cellClass: style.number,
     cell: (c) => c.joinedCount,
   }
 
   const endsOn: Column<ChatOut> = {
-    key: 'endsOn',
+    key: MediaColumn.EndsOn,
     header: t('manage.table.deadline'),
     sortable: true,
-    sortValue: (c) => (c.endsOn ? toDate(c.endsOn).getTime() : Infinity),
     className: style.datetime,
     cell: (c) => (c.endsOn ? formatDate(c.endsOn) : '-'),
   }

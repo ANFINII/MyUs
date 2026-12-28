@@ -171,6 +171,12 @@ def sort_queryset[T: Model](qs: QuerySet[T], sort: SortOption, is_trending: bool
         score = ExpressionWrapper(score_expression(qs.model, MediaType(qs.model.__name__), sort, is_trending), output_field=FloatField())
         qs = cast(QuerySet[T], qs.annotate(score=score))
         key = "score"
+    elif sort.sort_type == SortType.LIKE_COUNT:
+        qs = cast(QuerySet[T], qs.annotate(like_count=like_count_expression(LikeObjectType(qs.model.__name__))))
+        key = "like_count"
+    elif sort.sort_type == SortType.ENDS_ON:
+        qs = cast(QuerySet[T], qs.annotate(ends_order=Coalesce(F("ends_on"), Value(date.max))))
+        key = "ends_order"
     else:
         key = sort.sort_type.name.lower()
 

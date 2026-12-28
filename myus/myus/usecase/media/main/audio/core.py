@@ -10,7 +10,7 @@ from myus.domain.product.data import PriceData, ProductData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError
-from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaType
+from myus.utils.enum.media import CommentType, EncodeStatus, MediaColumn, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload, MediaUpload
@@ -23,7 +23,7 @@ from myus.utils.functions.transaction import atomic_result
 from .convert import create_audio_data, create_hires_data, save_audio_data, delete_audio_data
 from .dto import AudioCreateDTO, AudioDetailDTO, AudioUpdateDTO
 from ...collection.series.convert import get_media_series_data
-from ...common import media_sort_type, get_media_user_data, create_price_data, media_product_data
+from ...common import media_sort_option, media_sort_type, get_media_user_data, create_price_data, media_product_data
 from ...dto import MediaCreateDTO
 from ...interaction.comment.convert import get_comments_data
 from ...metadata.category.convert import get_category_data
@@ -319,7 +319,7 @@ def get_hires_url(user_id: int, ulid: str, is_stream: bool) -> Result[str, Acces
 
 
 @Result.shield_exception()
-def get_audios_me(user_id: int, search: str, channel_ulid: str = "", category_ulid: str = "", is_limited: bool | None = None, is_published: bool | None = None, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[AudioData], int], FatalError]:
+def get_audios_me(user_id: int, search: str, channel_ulid: str = "", category_ulid: str = "", is_limited: bool | None = None, is_published: bool | None = None, column: MediaColumn | None = None, is_asc: bool = False, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[AudioData], int], FatalError]:
     repo = injector.get(AudioInterface)
     filter = FilterOption(search=search, owner_id=user_id, channel_ulid=channel_ulid, category_ulid=category_ulid, is_limited=is_limited, is_published_setting=is_published)
     count_ret = repo.count(filter)
@@ -327,7 +327,7 @@ def get_audios_me(user_id: int, search: str, channel_ulid: str = "", category_ul
         return Result.err(count_ret.err_value)
 
     total = count_ret.ok_value
-    ids_ret = repo.get_ids(filter, SortOption(), PageOption(limit=limit, offset=offset))
+    ids_ret = repo.get_ids(filter, media_sort_option(column, is_asc), PageOption(limit=limit, offset=offset))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

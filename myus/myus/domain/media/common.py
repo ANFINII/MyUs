@@ -10,6 +10,14 @@ MEDIA_HASHTAG_MAX = 20
 
 class SortType(Enum):
     ID = auto()
+    TITLE = auto()
+    VIEW_COUNT = auto()
+    LIKE_COUNT = auto()
+    THREAD_TOTAL = auto()
+    JOINED_TOTAL = auto()
+    ENDS_ON = auto()
+    IS_PUBLISHED = auto()
+    PUBLISHED_AT = auto()
     CREATED_AT = auto()
     SCORE = auto()
 

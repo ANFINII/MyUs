@@ -16,6 +16,17 @@ class MediaSort(str, Enum):
     TRENDING = "Trending"
 
 
+class MediaColumn(str, Enum):
+    TITLE = "Title"
+    VIEW_COUNT = "ViewCount"
+    LIKE_COUNT = "LikeCount"
+    THREAD_TOTAL = "ThreadTotal"
+    JOINED_TOTAL = "JoinedTotal"
+    ENDS_ON = "EndsOn"
+    IS_PUBLISHED = "IsPublished"
+    PUBLISHED_AT = "PublishedAt"
+
+
 class VideoType(str, Enum):
     NORMAL = "Normal"
     LIVE = "Live"

@@ -2429,8 +2429,8 @@
           },
           "tips": {
             "t1": "You can sort by title, views, likes, public, and published at. Chats can also be sorted by threads, participants, and deadline.",
-            "t2": "Only the page you are on is sorted. If you have many works, search or filter first.",
-            "t3": "The order resets when you reopen the page."
+            "t2": "All works on the selected channel are sorted. When you search or filter, the works found are sorted.",
+            "t3": "The order resets when you reopen the page from Manage."
           }
         },
         "manageEdit": {
