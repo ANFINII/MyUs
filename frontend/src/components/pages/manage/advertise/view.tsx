@@ -38,7 +38,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const { formatDatetime } = useDatetime()
-  const isReflecting = useReflect(items.some((a) => a.ulid === router.query.paid && a.status === AdStatus.Pending), queryKeys.manageAdvertiseAll)
+  useReflect(items.some((a) => a.ulid === router.query.paid && a.status === AdStatus.Pending), queryKeys.manageAdvertiseAll)
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageAdvertiseAll, (ulids) => deleteAdvertises({ ulids }))
 
@@ -56,11 +56,10 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const handleSearchText = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
   const handleSearch = () => router.push({ pathname: router.pathname, query: { ...router.query, search: search || undefined, page: 1 } })
   const handleCreate = () => router.push('/manage/advertise/create')
-  const handleApply = (advertise: AdvertiseOut) => router.push(`/manage/advertise/${advertise.ulid}`)
 
   const statusCell = (advertise: AdvertiseOut): React.ReactNode => {
     if (advertise.status === AdStatus.Pending) {
-      return <Button name={t('action.apply')} color="purple" size="s" loading={isReflecting && advertise.ulid === router.query.paid} onClick={() => handleApply(advertise)} />
+      return advertise.ulid === router.query.paid ? t('manage.advertise.statusReflecting') : t('manage.advertise.statusPending')
     }
     if (advertise.status === AdStatus.Canceled) return t('manage.advertise.statusCanceled')
     return isAdRunning(advertise) ? t('manage.advertise.statusActive') : t('manage.advertise.statusEnded')
@@ -98,24 +97,12 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       cell: (a) => (a.type === AdType.All ? t('manage.advertise.allShort') : t('manage.advertise.oneShort')),
     },
     {
-      key: 'status',
-      header: t('manage.table.status'),
-      className: style.normal,
-      cell: statusCell,
-    },
-    {
       key: 'price',
       header: t('manage.table.price'),
       align: 'right',
       className: style.normal,
       cellClass: style.number,
       cell: (a) => (a.type === AdType.All ? formatPrice(a.price.amount, a.price.currency, i18n.language) : '-'),
-    },
-    {
-      key: 'endsOn',
-      header: t('manage.table.displayPeriod'),
-      className: style.normal,
-      cell: (a) => (a.endsOn ? dateLocal(a.endsOn) : '-'),
     },
     {
       key: 'impression',
@@ -143,7 +130,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       align: 'center',
       className: style.narrow,
       cellClass: style.detail,
-      cell: (a) => (a.type === AdType.All && a.status !== AdStatus.Pending ? <ButtonLink href={`/manage/advertise/${a.ulid}/report`} background="row_gray" /> : '-'),
+      cell: (a) => (a.type === AdType.All && a.status !== AdStatus.Pending && a.endsOn ? <ButtonLink href={`/manage/advertise/${a.ulid}/report`} background="row_gray" /> : '-'),
     },
     {
       key: 'isPublished',
@@ -158,6 +145,18 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
           <Toggle isActive={a.isPublished} disable />
         </div>
       ),
+    },
+    {
+      key: 'status',
+      header: t('manage.table.status'),
+      className: style.normal,
+      cell: statusCell,
+    },
+    {
+      key: 'endsOn',
+      header: t('manage.table.displayPeriod'),
+      className: style.normal,
+      cell: (a) => (a.endsOn ? dateLocal(a.endsOn) : '-'),
     },
     {
       key: 'createdAt',

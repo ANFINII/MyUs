@@ -414,6 +414,35 @@ def delete_advertises(user_id: int, ulids: list[str]) -> Result[None, FindError]
 
 
 @Result.shield_exception()
+def cancel_advertise(user_id: int, ulid: str) -> Result[None, InputError]:
+    repo = injector.get(AdvertiseInterface)
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid, owner_id=user_id), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0:
+        log.warning("not found", ulid=ulid, user_id=user_id)
+        return Result.err(NotFoundError("error.saveFailed"))
+
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    obj = objs[0]
+    if obj.type != AdType.ALL or obj.status != AdStatus.PENDING:
+        log.warning("not pending", ulid=ulid, type=obj.type.value, status=obj.status.value)
+        return Result.err(ValidationError("error.adAlreadyPaid"))
+
+    save_ret = repo.bulk_save([replace(obj, status=AdStatus.CANCELED)])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
 def increment_advertise_view(ulid: str, ip_address: str) -> Result[int, FindError]:
     repo = injector.get(AdvertiseInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=True), SortOption(), PageOption())

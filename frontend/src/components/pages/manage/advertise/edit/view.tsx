@@ -1,7 +1,9 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
-import { putAdvertise } from 'api/internal/advertise'
+import { queryKeys } from 'lib/query/keys'
+import { postAdvertiseCancel, putAdvertise } from 'api/internal/advertise'
 import { getPaymentAdPrice, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdvertiseOut, AdvertiseUpdateIn } from 'api/schema/advertise'
 import { MoneyOut } from 'api/schema/payment'
@@ -19,6 +21,7 @@ import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
 import Textarea from 'components/parts/Input/Textarea'
 import ToggleField from 'components/parts/Input/ToggleField'
+import Modal from 'components/parts/Modal'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import PriceSummary from '../PriceSummary'
@@ -34,19 +37,24 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { title, url, content, type, format, status, price, weeks, isPublished, endsOn, regions } = data
 
   const router = useRouter()
+  const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { loading, handleLoading, handlePayment } = usePayment()
   const { handleToast } = useToast()
   const { error, validate } = useRequired()
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
+  const [isModal, setIsModal] = useState<boolean>(false)
+  const [isCanceling, setIsCanceling] = useState<boolean>(false)
   const [estimateFormat, setEstimateFormat] = useState<AdFormat>(format)
   const [estimate, setEstimate] = useState<MoneyOut>(price)
   const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, endsOn, regions })
 
   const isAll = type === AdType.All
   const isPending = status === AdStatus.Pending
+  const isUnpaidCanceled = status === AdStatus.Canceled && !endsOn
 
   const handleBack = () => router.push('/manage/advertise')
+  const handleModal = () => setIsModal(!isModal)
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
@@ -103,6 +111,18 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
     await handlePayment((locale) => postPaymentAdCheckout({ advertiseUlid: data.ulid, locale }))
   }
 
+  const handleCancel = async () => {
+    setIsCanceling(true)
+    const ret = await postAdvertiseCancel(data.ulid)
+    setIsCanceling(false)
+    if (ret.isErr()) {
+      handleToast(errorMessage(ret.error, FetchError.Post), true)
+      return
+    }
+    setIsModal(false)
+    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdvertiseAll })
+  }
+
   const handleForm = async () => {
     handleLoading(true)
     const isSaved = await handleSave()
@@ -113,6 +133,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const button = (
     <HStack gap="4">
       {isPending && <Button name={t('action.apply')} color="purple" size="s" loading={loading} onClick={handlePay} />}
+      {isPending && <Button name={t('manage.advertise.cancelApply')} color="red" size="s" disabled={loading} onClick={handleModal} />}
       <Button name={t('action.save')} color="green" size="s" loading={loading} onClick={handleForm} />
       <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
     </HStack>
@@ -132,19 +153,31 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
           {isAll ? (
             <>
               <RegionSelect regions={values.regions} onChange={handleRegions} />
-              <PriceSummary
+              {!isUnpaidCanceled && <PriceSummary
                 weeks={weeks}
                 format={estimateFormat}
                 totalLabel={isPending ? t('manage.advertise.total') : t('manage.advertise.paid')}
                 total={estimate}
                 notes={isPending ? [t('manage.advertise.pendingNote'), t('manage.advertise.budgetNote'), t('manage.advertise.onceNote'), t('manage.advertise.refundNote')] : [t('manage.advertise.budgetNote'), t('error.adFormatExceeded'), t('error.adRegionsExceeded'), t('manage.advertise.refundNote')]}
-              />
+              />}
             </>
           ) : (
             <DateSelect label={t('manage.form.displayPeriod')} value={values.endsOn} mode="future" error={error} required onChange={handleEndsOn} />
           )}
         </VStack>
       </form>
+      <Modal
+        open={isModal}
+        onClose={handleModal}
+        title={t('manage.advertise.cancelApply')}
+        actions={[
+          { name: t('manage.advertise.cancelApply'), color: 'red', loading: isCanceling, onClick: handleCancel },
+          { name: t('status.back'), color: 'white', disabled: isCanceling, onClick: handleModal },
+        ]}
+        size="s"
+      >
+        <p>{t('manage.advertise.cancelApplyNote')}</p>
+      </Modal>
     </Main>
   )
 }
