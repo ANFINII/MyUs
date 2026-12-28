@@ -14,6 +14,7 @@ import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/en
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour, toDate } from 'utils/functions/datetime'
 import { previewUrl } from 'utils/functions/file'
+import { PICTURE_ACCEPT } from 'utils/functions/media/picture'
 import { paidPagesError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -173,7 +174,7 @@ export default function ManageComicForm(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} value={values.title} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
           <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required={!isEdit} onChange={handleFile} />
-          <ImageListEditor label={t('manage.form.pages')} addLabel={t('manage.form.pageAdd')} hint={t('manage.form.pageHint')} thumbnail={thumbnailSrc} items={pages} error={error} required onChange={setPages} />
+          <ImageListEditor label={t('manage.form.pages')} addLabel={t('manage.form.pageAdd')} hint={t('manage.form.pageHint')} thumbnail={thumbnailSrc} accept={PICTURE_ACCEPT} items={pages} error={error} required onChange={setPages} />
           <SaleInput
             isSale={isSale}
             isStopped={saleStatus === SaleStatus.Stopped}
