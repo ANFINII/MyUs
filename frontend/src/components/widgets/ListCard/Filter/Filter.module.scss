@@ -23,11 +23,6 @@
     width: 400px;
   }
 
-  .panel.left {
-    right: auto;
-    left: 0;
-  }
-
   .title {
     padding: 12px 16px;
     font-size: 14px;
@@ -59,8 +54,7 @@
 @media screen and (max-width: 760px) {
   .filter {
     .panel,
-    .panel.wide,
-    .panel.left {
+    .panel.wide {
       position: fixed;
       top: auto;
       bottom: 0;

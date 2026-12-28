@@ -10,12 +10,11 @@ import style from './Filter.module.scss'
 
 interface Props {
   items: FilterItem[]
-  isLeft: boolean
   onApply: (values: Record<string, string>) => void
 }
 
 export default function ListFilter(props: Props): React.JSX.Element {
-  const { items, isLeft, onApply } = props
+  const { items, onApply } = props
 
   const { t } = useTranslation()
   const buttonRef = useRef<HTMLDivElement>(null)
@@ -44,7 +43,7 @@ export default function ListFilter(props: Props): React.JSX.Element {
         <Button name={t('filter.title')} size="s" icon={<IconFilter size="14" />} className={style.trigger} onClick={handleOpen} />
       </div>
       {isOpen && (
-        <div ref={panelRef} role="dialog" aria-label={t('filter.title')} className={cx(style.panel, isWide && style.wide, isLeft && style.left)}>
+        <div ref={panelRef} role="dialog" aria-label={t('filter.title')} className={cx(style.panel, isWide && style.wide)}>
           <p className={style.title}>{t('filter.title')}</p>
           <div className={cx(style.content, isWide && style.columns)}>
             {items.map((item) => (
