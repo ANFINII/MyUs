@@ -29,12 +29,12 @@ export const putAdvertise = async (ulid: string, request: AdvertiseUpdateIn): Pr
   return await apiOut(apiClient('form').put(apiAdvertise(ulid), camelSnake(request)))
 }
 
-export const postAdvertiseCancel = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
-  return await apiOut(apiClient('json').post(apiAdvertiseCancel(ulid)))
-}
-
 export const deleteAdvertises = async (request: BulkDeleteIn): Promise<ApiOut<SuccessOut>> => {
   return await apiOut(apiClient('json').delete(apiAdvertises, { data: request }))
+}
+
+export const postAdvertiseCancel = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
+  return await apiOut(apiClient('json').post(apiAdvertiseCancel(ulid)))
 }
 
 export const postAdvertiseView = async (ulid: string): Promise<ApiOut<AdvertiseViewOut>> => {

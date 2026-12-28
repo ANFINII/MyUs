@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import Router, File, Form, Query, UploadedFile
 from django.http import HttpRequest
 from myus.domain.advertise.interface import PageOption
-from myus.usecase.advertise.core import get_global_advertises, get_personal_advertises, increment_advertise_view, create_advertise_log, get_advertises_me, get_advertise_me, create_advertise, update_advertise, cancel_advertise, delete_advertises, get_advertise_report
+from myus.usecase.advertise.core import get_global_advertises, get_personal_advertises, increment_advertise_view, create_advertise_log, get_advertises_me, get_advertise_me, create_advertise, update_advertise, delete_advertises, cancel_advertise, get_advertise_report
 from myus.usecase.advertise.dto import AdvertiseCreateDTO, AdvertiseUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
@@ -155,6 +155,32 @@ class AdvertiseAPI:
         return 200, SuccessOut(message="OK")
 
     @staticmethod
+    @router.delete("", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
+    def delete(request: HttpRequest, input: BulkDeleteIn):
+        log.info("request", ulids=input.ulids)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        delete_ret = delete_advertises(user_id, input.ulids)
+        if delete_ret.is_err:
+            message = delete_ret.err_value.message
+            match delete_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(delete_ret.err_value)
+
+        return 200, SuccessOut(message="OK")
+
+    @staticmethod
     @router.post("/{ulid}/cancel", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
     def cancel(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
@@ -179,32 +205,6 @@ class AdvertiseAPI:
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
                     assert_never(cancel_ret.err_value)
-
-        return 200, SuccessOut(message="OK")
-
-    @staticmethod
-    @router.delete("", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def delete(request: HttpRequest, input: BulkDeleteIn):
-        log.info("request", ulids=input.ulids)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        delete_ret = delete_advertises(user_id, input.ulids)
-        if delete_ret.is_err:
-            message = delete_ret.err_value.message
-            match delete_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(delete_ret.err_value)
 
         return 200, SuccessOut(message="OK")
 
