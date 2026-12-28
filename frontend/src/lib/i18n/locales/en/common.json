@@ -733,10 +733,10 @@
       "media": "Media",
       "all": "All",
       "period": {
-        "Week": "7 days",
-        "Month": "28 days",
-        "Quarter": "90 days",
-        "Year": "1 year"
+        "Week": "7d",
+        "Month": "28d",
+        "Quarter": "90d",
+        "Year": "1y"
       },
       "impression": "Impressions",
       "highlight": "Summary of this period",
