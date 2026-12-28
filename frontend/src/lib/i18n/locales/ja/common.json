@@ -1895,7 +1895,7 @@
       },
       "video": {
         "label": "Video",
-        "content": "動画を投稿できる機能です。"
+        "content": "動画を投稿できる機能です。縦長のショート動画も投稿できます。"
       },
       "audio": {
         "label": "Audio",
