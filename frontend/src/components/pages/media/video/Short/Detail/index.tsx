@@ -66,14 +66,17 @@ export default function ShortDetail(props: Props): React.JSX.Element {
   return (
     <>
       <div className={style.actions}>
-        <ButtonCircle title={t('manage.form.content')} icon={<Avatar src={channel.avatar} size="100%" color="grey" />} isPressed={panel === 'info'} className={cx(style.round, style.avatar)} onClick={handleInfo} />
-        <div className={cx(style.action, isLike && style.like)}>
-          <ButtonCircle title={t('manage.table.like')} icon={<IconHeart size="22" type={isLike ? 'on' : 'off'} weight="bold" />} background="gray" isPressed={isLike} disabled={!user.isActive} className={style.round} onClick={handleLike} />
-          <span>{formatCount(likeCount)}</span>
+        <div className={style.action}>
+          <ButtonCircle title={t('manage.form.content')} icon={<Avatar src={channel.avatar} size="100%" color="grey" />} isPressed={panel === 'info'} className={cx(style.round, style.avatar)} onClick={handleInfo} />
+          <span>{t('manage.form.content')}</span>
         </div>
         <div className={style.action}>
           <ButtonCircle title={t('comment.title')} icon={<IconChat size="22" />} background="gray" isPressed={panel === 'comment'} className={style.round} onClick={handleComment} />
           <span>{formatCount(comments.length)}</span>
+        </div>
+        <div className={cx(style.action, isLike && style.like)}>
+          <ButtonCircle title={t('manage.table.like')} icon={<IconHeart size="22" type={isLike ? 'on' : 'off'} weight="bold" />} background="gray" isPressed={isLike} disabled={!user.isActive} className={style.round} onClick={handleLike} />
+          <span>{formatCount(likeCount)}</span>
         </div>
         <div className={style.action}>
           <ShareButton path={videoPath(ulid, VideoType.Normal)} title={title} name={channel.name} isUp isCircle className={style.round} />

@@ -68,7 +68,7 @@ export default function CommentSection(props: Props): React.JSX.Element {
 
   return (
     <section className={cx(style.comment, className)}>
-      <div className={style.head}>
+      <div className={cx(style.head, onClose && style.closable)}>
         <h3>
           {t('comment.title')}
           <span>{t('comment.count', { count: comments.length })}</span>

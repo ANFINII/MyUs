@@ -4,6 +4,7 @@ import { SubscribeOut } from 'api/schema/channel/subscribe'
 import { CategoryOut } from 'api/schema/media/metadata/category'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
+import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
 import CountLike from 'components/parts/Count/Like'
 import CountView from 'components/parts/Count/View'
@@ -86,7 +87,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
   ]
 
   return (
-    <VStack gap="8">
+    <VStack gap="8" className={cx(!isReaction && style.compact)}>
       <VStack gap="4">
         <h1 title={title} className={style.title}>
           {title}
