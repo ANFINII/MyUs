@@ -67,6 +67,38 @@
 
 - [YouTube パートナー プログラム](https://www.youtube.com/intl/ja_jp/creators/partner-program/)
 
+## 投げ銭
+
+調べた日：2026-12-29。確かめ方：Stripe と YouTube の公式のページの本文と、法律事務所の解説。法律は、専門家にも金融庁にも確かめていない。
+
+### Stripe の条件
+
+- チップは「提供した商品やサービス (コンテンツなど) に関して支払われる必要があります」と書いている
+- 日本では「個人に対する寄付をサポートできません」と書いている。友人どうしの送金などの、個人間の送金も扱わない
+- 投稿者が、コンテンツに関連するチップを受け取ったり、限定コンテンツやデジタル商品を売ったりできるサイトは「制限がある業種」に入る。使えるかを確かめるために、Stripe の追加の審査が要る
+- 承認されたサイトの中の投稿者は、それぞれが事前の承認を取らなくてよい
+
+### YouTube の Super Thanks
+
+- 金額は、いくつかの価格帯から選ぶ。支払は1回ごと
+- コメント欄に色の付いたコメントを出せる。コメント・チャンネル名・プロフィール写真・金額は公開される
+- 払い戻しはできない。コメントが削除されたり非表示になったりしても返さない
+- コメントをオフにした動画では使えない
+
+### 資金決済法
+
+- 投げ銭は、作り方によって「資金移動業」に当たり、登録が要ることがある。登録しないで行うと、銀行法の違反になる可能性がある
+- お金を受け取って渡すだけの形でも、中身が個人間の送金なら、資金移動業の対象になる
+- SHOWROOM は、前もって買った Show Gold で贈る形にし、前払式支払手段の発行者として届け出ている。投稿者には、運営者が決めた計算で分配金を払う
+
+出典：
+
+- [チップや寄付の受け付けに関する要件 - Stripe](https://support.stripe.com/questions/requirements-for-accepting-tips-or-donations?locale=ja-JP)
+- [禁止業種および制限付き業種 - Stripe](https://stripe.com/jp/legal/restricted-businesses)
+- [Super Thanks を購入する - YouTube ヘルプ](https://support.google.com/youtube/answer/9632365?hl=ja)
+- [Super Thanks の利用資格、利用可能な地域、ポリシー - YouTube ヘルプ](https://support.google.com/youtube/answer/10879035?hl=ja)
+- [配信による投げ銭サービスの法律的な問題と導入に必要な条件とは - モノリス法律事務所](https://monolith.law/corporate/live-streaming-throw-money)
+
 ## note の有料記事
 
 調べた日：2026-11-18。確かめ方：公式ヘルプと解説記事。
