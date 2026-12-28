@@ -79,6 +79,10 @@
     margin-top: 24px;
     border: 1px solid rgb(230, 235, 245);
     border-radius: 8px;
+
+    &.wide {
+      max-width: none;
+    }
   }
 
   .note {
@@ -176,6 +180,7 @@
 
 .terms {
   margin: 24px 0 0 0;
+  counter-reset: term;
   border: 1px solid rgb(230, 235, 245);
   border-radius: 8px;
 
@@ -197,6 +202,23 @@
 
   dd {
     margin: 0;
+  }
+
+  &.numbered dt {
+    counter-increment: term;
+
+    &::before {
+      display: inline-grid;
+      width: 24px;
+      height: 24px;
+      margin-right: 8px;
+      font-size: 13px;
+      color: rgb(255, 255, 255);
+      border-radius: calc(infinity * 1px);
+      background: rgb(40, 60, 130);
+      content: counter(term);
+      place-items: center;
+    }
   }
 }
 

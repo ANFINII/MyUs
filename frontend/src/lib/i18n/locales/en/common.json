@@ -2388,12 +2388,12 @@
               "text": "Opens the edit page."
             },
             "d5": {
-              "name": "Column headers",
-              "text": "Select a header such as Views or Published at to sort."
-            },
-            "d6": {
               "name": "Conversion status",
               "text": "Shows the conversion progress of videos and audio."
+            },
+            "d6": {
+              "name": "Column headers",
+              "text": "Select a header such as Views or Published at to sort."
             },
             "d7": {
               "name": "Details",

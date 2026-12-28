@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { GuideKey } from 'utils/constants/guide'
 import MediaShot from './MediaShot'
 import PlanCompare from './PlanCompare'
+import ScreenShot from './ScreenShot'
 import ShareRate from './ShareRate'
 import style from './Detail.module.scss'
 
@@ -30,6 +31,18 @@ export default function GuideExtra(props: Props): React.JSX.Element {
       return <img src="/image/guide/collect_playlist.jpg" alt={title} className={style.shot} />
     case 'quip':
       return <img src="/image/guide/quip_list.jpg" alt={title} width="1208" height="680" className={style.shot} />
+    case 'aiConnect':
+      return <ScreenShot name="ai_connect" alt={title} />
+    case 'manageView':
+      return <ScreenShot name="manage_view" alt={title} />
+    case 'manageSearch':
+      return <ScreenShot name="manage_search" alt={title} />
+    case 'manageSort':
+      return <ScreenShot name="manage_sort" alt={title} />
+    case 'manageEdit':
+      return <ScreenShot name="manage_edit" alt={title} />
+    case 'seller':
+      return <ScreenShot name="seller" alt={title} />
     case 'planCompare':
       return <PlanCompare />
     case 'earning':
