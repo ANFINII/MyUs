@@ -38,3 +38,25 @@
     display: none;
   }
 }
+
+.compact {
+  .counts {
+    font-size: 14px;
+  }
+
+  .share {
+    margin-right: 0;
+
+    button {
+      width: 120px;
+    }
+  }
+
+  .profile {
+    margin: 8px 0 0 0;
+  }
+
+  .subscribe {
+    margin: 0;
+  }
+}

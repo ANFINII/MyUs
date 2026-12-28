@@ -9,6 +9,7 @@ import { commentTypeNameEnum, sortComments } from 'utils/functions/media/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
+import ButtonClose from 'components/parts/Button/Close'
 import ButtonMore from 'components/parts/Button/More'
 import Select from 'components/parts/Input/Select'
 import CommentContent from 'components/widgets/Comment/Content'
@@ -22,11 +23,12 @@ interface Props {
   ulid: string
   comments: MediaDetailState['comments']
   className?: string
+  onClose?: () => void
   setFormState: Dispatch<SetStateAction<MediaDetailState>>
 }
 
 export default function CommentSection(props: Props): React.JSX.Element {
-  const { ulid, comments, className, setFormState } = props
+  const { ulid, comments, className, onClose, setFormState } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -66,12 +68,15 @@ export default function CommentSection(props: Props): React.JSX.Element {
 
   return (
     <section className={cx(style.comment, className)}>
-      <div className={style.head}>
+      <div className={cx(style.head, onClose && style.closable)}>
         <h3>
           {t('comment.title')}
           <span>{t('comment.count', { count: comments.length })}</span>
         </h3>
-        <Select value={commentSort} aria-label={t('comment.sort')} className={style.sort} options={sortOptions} onChange={handleCommentSort} />
+        <div className={style.head_right}>
+          <Select value={commentSort} aria-label={t('comment.sort')} className={style.sort} options={sortOptions} onChange={handleCommentSort} />
+          {onClose && <ButtonClose title={t('action.close')} size="l" onClick={onClose} />}
+        </div>
       </div>
       <CommentInput value={text} loading={loading} onChange={handleComment} onClick={handleMediaComment} />
       {sortComments(comments, commentSort)

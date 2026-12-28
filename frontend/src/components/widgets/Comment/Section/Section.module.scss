@@ -20,6 +20,17 @@
       color: rgb(120, 120, 120);
     }
 
+    &.closable {
+      height: 49px;
+      padding: 0 8px 0 16px;
+    }
+
+    .head_right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .sort select {
       border-color: rgb(215, 215, 215);
     }

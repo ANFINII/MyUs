@@ -8,6 +8,7 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ActionList from 'components/parts/Action/List'
 import Button from 'components/parts/Button'
+import ButtonCircle from 'components/parts/Button/Circle'
 import IconCardText from 'components/parts/Icon/CardText'
 import IconCopy from 'components/parts/Icon/Copy'
 import IconQuip from 'components/parts/Icon/Quip'
@@ -22,10 +23,12 @@ interface Props {
   name: string
   isTime?: boolean
   isUp?: boolean
+  isCircle?: boolean
+  className?: string
 }
 
 export default function ShareButton(props: Props): React.JSX.Element {
-  const { path, title, name, isTime = false, isUp = false } = props
+  const { path, title, name, isTime = false, isUp = false, isCircle = false, className } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -53,7 +56,11 @@ export default function ShareButton(props: Props): React.JSX.Element {
 
   return (
     <div ref={triggerRef} className={style.share}>
-      <Button name={t('share.button')} size="s" onClick={handleMenu} icon={<IconShare size="1em" />} />
+      {isCircle ? (
+        <ButtonCircle title={t('share.button')} icon={<IconShare size="22" />} background="gray" className={className} onClick={handleMenu} />
+      ) : (
+        <Button name={t('share.button')} size="s" onClick={handleMenu} icon={<IconShare size="1em" />} />
+      )}
       <div className={cx(style.share_list, isUp && style.up)}>
         <ActionList open={isMenu} onClose={handleMenu} size="m" triggerRef={triggerRef} items={actionItems} />
       </div>

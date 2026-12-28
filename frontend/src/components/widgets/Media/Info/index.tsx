@@ -4,6 +4,7 @@ import { SubscribeOut } from 'api/schema/channel/subscribe'
 import { CategoryOut } from 'api/schema/media/metadata/category'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
+import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
 import CountLike from 'components/parts/Count/Like'
 import CountView from 'components/parts/Count/View'
@@ -39,6 +40,7 @@ interface Props {
   content: string
   category: CategoryOut
   isContentExpand: boolean
+  isReaction?: boolean
   button?: React.ReactNode
   onLike: () => void
   onSubscribe: (data: SubscribeOut) => void
@@ -67,6 +69,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
     content,
     category,
     isContentExpand,
+    isReaction = true,
     button,
     onLike,
     onSubscribe,
@@ -84,17 +87,17 @@ export default function MediaInfo(props: Props): React.JSX.Element {
   ]
 
   return (
-    <VStack gap="8">
+    <VStack gap="8" className={cx(!isReaction && style.compact)}>
       <VStack gap="4">
         <h1 title={title} className={style.title}>
           {title}
         </h1>
         <div className={style.counts}>
           <CountView size="16" viewCount={viewCount} />
-          <CountLike isLike={isLike} disable={isLikeDisabled} size="16" count={likeCount} onClick={onLike} />
+          {isReaction && <CountLike isLike={isLike} disable={isLikeDisabled} size="16" count={likeCount} onClick={onLike} />}
           <div className={style.share}>
             <MembershipButton channel={channel} isSelf={isOwner} />
-            <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} name={channel.name} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />
+            {isReaction && <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} name={channel.name} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />}
             {button}
           </div>
         </div>
