@@ -20,6 +20,12 @@
       color: rgb(120, 120, 120);
     }
 
+    .head_right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .sort select {
       border-color: rgb(215, 215, 215);
     }

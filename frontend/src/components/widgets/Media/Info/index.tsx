@@ -39,6 +39,7 @@ interface Props {
   content: string
   category: CategoryOut
   isContentExpand: boolean
+  isReaction?: boolean
   button?: React.ReactNode
   onLike: () => void
   onSubscribe: (data: SubscribeOut) => void
@@ -67,6 +68,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
     content,
     category,
     isContentExpand,
+    isReaction = true,
     button,
     onLike,
     onSubscribe,
@@ -91,10 +93,10 @@ export default function MediaInfo(props: Props): React.JSX.Element {
         </h1>
         <div className={style.counts}>
           <CountView size="16" viewCount={viewCount} />
-          <CountLike isLike={isLike} disable={isLikeDisabled} size="16" count={likeCount} onClick={onLike} />
+          {isReaction && <CountLike isLike={isLike} disable={isLikeDisabled} size="16" count={likeCount} onClick={onLike} />}
           <div className={style.share}>
             <MembershipButton channel={channel} isSelf={isOwner} />
-            <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} name={channel.name} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />
+            {isReaction && <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} name={channel.name} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />}
             {button}
           </div>
         </div>

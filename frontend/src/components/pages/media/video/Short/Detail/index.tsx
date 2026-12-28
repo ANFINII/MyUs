@@ -3,20 +3,25 @@ import { useTranslation } from 'react-i18next'
 import { postLikeMedia } from 'api/internal/media/interaction/like'
 import { SubscribeOut } from 'api/schema/channel/subscribe'
 import { VideoDetailOut } from 'api/schema/media'
-import { FetchError, MediaType, VideoType } from 'utils/constants/enum'
+import { HashtagOut } from 'api/schema/media/metadata/hashtag'
+import { FetchError, MediaPath, MediaType, VideoType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
+import { formatCount } from 'utils/functions/media/common'
 import { videoPath } from 'utils/functions/media/video'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
-import CountLike from 'components/parts/Count/Like'
+import Avatar from 'components/parts/Avatar'
+import ButtonCircle from 'components/parts/Button/Circle'
+import ButtonClose from 'components/parts/Button/Close'
 import IconChat from 'components/parts/Icon/Chat'
-import IconCross from 'components/parts/Icon/Cross'
+import IconHeart from 'components/parts/Icon/Heart'
 import ShareButton from 'components/widgets/Button/Share'
-import SubscribeButton from 'components/widgets/Button/Subscribe'
 import CommentSection from 'components/widgets/Comment/Section'
 import { MediaDetailState } from 'components/widgets/Media/Detail/Left'
-import ProfileInfo from 'components/widgets/ProfileInfo'
+import MediaInfo from 'components/widgets/Media/Info'
 import style from '../Short.module.scss'
+
+type Panel = 'info' | 'comment' | ''
 
 interface Props {
   detail: VideoDetailOut
@@ -24,12 +29,13 @@ interface Props {
 
 export default function ShortDetail(props: Props): React.JSX.Element {
   const { detail } = props
-  const { ulid, title, content, channel, mediaUser } = detail
+  const { ulid, title, content, viewCount, isLimited, publishedAt, createdAt, category, channel, mediaUser } = detail
 
   const { t } = useTranslation()
   const { user } = useUser()
   const { handleToast } = useToast()
-  const [isPanel, setIsPanel] = useState<boolean>(false)
+  const [panel, setPanel] = useState<Panel>('')
+  const [isContentView, setIsContentView] = useState<boolean>(false)
 
   const [formState, setFormState] = useState<MediaDetailState>({
     isLike: mediaUser.isLike,
@@ -40,9 +46,14 @@ export default function ShortDetail(props: Props): React.JSX.Element {
     hashtags: detail.hashtags,
   })
 
-  const { isLike, isSubscribe, likeCount, subscriberCount, comments } = formState
+  const { isLike, isSubscribe, likeCount, subscriberCount, comments, hashtags } = formState
+  const isOwner = user.isActive && user.ulid === channel.owner.ulid
 
-  const handlePanel = () => setIsPanel(!isPanel)
+  const handleInfo = () => setPanel(panel === 'info' ? '' : 'info')
+  const handleComment = () => setPanel(panel === 'comment' ? '' : 'comment')
+  const handleClose = () => setPanel('')
+  const handleContentView = () => setIsContentView(!isContentView)
+  const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
   const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
 
   const handleLike = async () => {
@@ -55,27 +66,56 @@ export default function ShortDetail(props: Props): React.JSX.Element {
   return (
     <>
       <div className={style.actions}>
-        <CountLike isLike={isLike} disable={!user.isActive} size="24" count={likeCount} onClick={handleLike} />
-        <button type="button" title={t('comment.title')} className={cx(style.action, isPanel && style.active)} onClick={handlePanel}>
-          <IconChat size="24" />
-          <span>{comments.length}</span>
-        </button>
-        <ShareButton path={videoPath(ulid, VideoType.Normal)} title={title} name={channel.name} isUp />
+        <ButtonCircle title={t('manage.form.content')} icon={<Avatar src={channel.avatar} size="100%" color="grey" />} isPressed={panel === 'info'} className={cx(style.round, style.avatar)} onClick={handleInfo} />
+        <div className={cx(style.action, isLike && style.like)}>
+          <ButtonCircle title={t('manage.table.like')} icon={<IconHeart size="22" type={isLike ? 'on' : 'off'} weight="bold" />} background="gray" isPressed={isLike} disabled={!user.isActive} className={style.round} onClick={handleLike} />
+          <span>{formatCount(likeCount)}</span>
+        </div>
+        <div className={style.action}>
+          <ButtonCircle title={t('comment.title')} icon={<IconChat size="22" />} background="gray" isPressed={panel === 'comment'} className={style.round} onClick={handleComment} />
+          <span>{formatCount(comments.length)}</span>
+        </div>
+        <div className={style.action}>
+          <ShareButton path={videoPath(ulid, VideoType.Normal)} title={title} name={channel.name} isUp isCircle className={style.round} />
+          <span>{t('share.button')}</span>
+        </div>
       </div>
-      {isPanel && (
+      {panel === 'info' && (
         <div className={style.panel}>
-          <div className={style.panel_head}>
-            <h2>{title}</h2>
-            <button type="button" title={t('action.close')} className={style.close} onClick={handlePanel}>
-              <IconCross size="24" />
-            </button>
+          <ButtonClose title={t('action.close')} size="l" className={style.close} onClick={handleClose} />
+          <div className={style.info}>
+            <MediaInfo
+              mediaPath={MediaPath.Video}
+              ulid={ulid}
+              title={title}
+              isLimited={isLimited}
+              publishedAt={publishedAt}
+              createdAt={createdAt}
+              viewCount={viewCount}
+              likeCount={likeCount}
+              isLike={isLike}
+              isLikeDisabled={!user.isActive}
+              hashtags={hashtags}
+              channel={channel}
+              subscriberCount={subscriberCount}
+              isSubscribe={isSubscribe}
+              isSubscribeDisabled={!user.isActive || user.ulid === channel.owner.ulid}
+              isOwner={isOwner}
+              content={content}
+              category={category}
+              isContentExpand={isContentView}
+              isReaction={false}
+              onLike={handleLike}
+              onSubscribe={handleSubscribe}
+              onHashtags={handleHashtags}
+              onContentExpand={handleContentView}
+            />
           </div>
-          <div className={style.channel}>
-            <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
-            <SubscribeButton isSubscribe={isSubscribe} disabled={!user.isActive || user.ulid === channel.owner.ulid} count={subscriberCount} channel={channel} onSubscribe={handleSubscribe} />
-          </div>
-          <p className={style.content}>{content}</p>
-          <CommentSection ulid={ulid} comments={comments} setFormState={setFormState} />
+        </div>
+      )}
+      {panel === 'comment' && (
+        <div className={cx(style.panel, style.comment_panel)}>
+          <CommentSection ulid={ulid} comments={comments} className={style.comment_section} setFormState={setFormState} onClose={handleClose} />
         </div>
       )}
     </>
