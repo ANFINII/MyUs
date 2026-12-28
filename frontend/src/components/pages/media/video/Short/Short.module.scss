@@ -1,5 +1,6 @@
 .feed {
-  height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 126px);
+  --feed-height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 126px);
+  height: var(--feed-height);
   margin-top: 16px;
   overflow-y: auto;
   scroll-snap-type: y mandatory;
@@ -7,6 +8,7 @@
 }
 
 .item {
+  --stage-half: min(var(--feed-height) * 9 / 32, 50% - 92px);
   position: relative;
   display: flex;
   justify-content: center;
@@ -15,9 +17,14 @@
   scroll-snap-align: start;
   scroll-snap-stop: always;
 
+  &::before {
+    content: '';
+    width: 80px;
+  }
+
   .stage {
     position: relative;
-    max-width: calc(100% - 92px);
+    max-width: calc(100% - 184px);
     height: 100%;
     border-radius: 12px;
     background: rgb(20, 20, 20);
@@ -95,13 +102,18 @@
 }
 
 .panel {
-  width: 400px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: min(50% + var(--stage-half) + 104px, 100% - 280px);
+  max-width: 400px;
   height: 100%;
   padding: 12px;
   border: 1px solid rgb(230, 235, 245);
   border-radius: 12px;
   background: rgb(255, 255, 255);
   overflow-y: auto;
+  z-index: 20;
 
   .panel_head {
     display: flex;
@@ -139,14 +151,18 @@
 
 @media screen and (max-width: 760px) {
   .feed {
-    height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 174px);
+    --feed-height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 174px);
   }
 
   .item {
     gap: 4px;
 
+    &::before {
+      width: 64px;
+    }
+
     .stage {
-      max-width: calc(100% - 68px);
+      max-width: calc(100% - 136px);
     }
   }
 
@@ -155,12 +171,10 @@
   }
 
   .panel {
-    position: absolute;
-    right: 0;
+    top: auto;
     bottom: 0;
     left: 0;
-    width: auto;
+    max-width: none;
     height: 70%;
-    z-index: 20;
   }
 }
