@@ -10,13 +10,14 @@ from myus.domain.product.data import PriceData, ProductData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError
+from myus.utils.constants.upload import ZipFileData
 from myus.utils.enum.media import CommentType, EncodeStatus, MediaColumn, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.encoder import start_encoder
-from myus.utils.functions.file import create_download_url, create_stream_url, private_storage, delete_stored_files, public_storage, delete_thumbnails, create_thumbnail_url
+from myus.utils.functions.file import create_download_url, create_stream_url, create_zip, file_extension, private_storage, safe_filename, delete_stored_files, public_storage, delete_thumbnails, create_thumbnail_url
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -314,8 +315,14 @@ def get_hires_url(user_id: int, ulid: str, is_stream: bool) -> Result[str, Acces
             log.warning("not purchased", ulid=ulid, user_id=user_id)
             return Result.err(ForbiddenError("error.hiresNotPurchased"))
 
-    create_hires_url = create_stream_url if is_stream else create_download_url
-    return Result.ok(create_hires_url(private_storage(), hires.file))
+    storage = private_storage()
+    if is_stream:
+        return Result.ok(create_stream_url(storage, hires.file))
+
+    files = [ZipFileData(storage=storage, path=hires.file, name=f"{safe_filename(obj.title)}{file_extension(hires.file)}")]
+    if obj.thumbnail:
+        files.append(ZipFileData(storage=public_storage(), path=obj.thumbnail, name=f"jacket{file_extension(obj.thumbnail)}"))
+    return Result.ok(create_download_url(storage, create_zip(storage, obj.title, files)))
 
 
 @Result.shield_exception()

@@ -7,10 +7,10 @@ import { PaymentAdvertiseShareOut, PaymentMembershipJoinOut, PaymentPurchaseOut,
 import { Currency, FetchError, MediaType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { toDate } from 'utils/functions/datetime'
-import { downloadUrls } from 'utils/functions/file'
+import { downloadUrl } from 'utils/functions/file'
 import { formatPrice, SaleWorkItem, saleWorkItems } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
-import { useRouter } from 'components/hooks/useRouter'
+import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Badge from 'components/parts/Badge'
@@ -44,9 +44,9 @@ interface Props {
 export default function ManagePurchase(props: Props): React.JSX.Element {
   const { purchases, sales, shares, joins, channels, isSale } = props
 
-  const router = useRouter()
   const { t, i18n } = useTranslation()
   const { handleToast } = useToast()
+  const { loading, handleLoading } = useLoading()
   const { formatDatetime, formatNumericDate } = useDatetime()
   const [search, setSearch] = useState<string>('')
   const [tab, setTab] = useState<TabKey>('purchase')
@@ -89,21 +89,14 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
   }
 
   const handleDownload = async (p: PaymentPurchaseOut) => {
-    if (p.mediaType === MediaType.Audio) {
-      const ret = await getHiresDownloadUrl(p.ulid)
-      if (ret.isErr()) {
-        handleToast(errorMessage(ret.error, FetchError.Get), true)
-        return
-      }
-      router.push(ret.value.url)
-      return
-    }
-    const ret = await getPictureDownloadUrl(p.ulid)
+    handleLoading(true)
+    const ret = p.mediaType === MediaType.Audio ? await getHiresDownloadUrl(p.ulid) : await getPictureDownloadUrl(p.ulid)
+    handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Get), true)
       return
     }
-    downloadUrls(ret.value.urls)
+    downloadUrl(ret.value.url)
   }
 
   const mediaColumns = <T extends Media>(): Column<T>[] => [
@@ -147,7 +140,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
       cellClass: table.detail,
       cell: (p) =>
         p.mediaType === MediaType.Audio || p.mediaType === MediaType.Picture ? (
-          <ButtonCircle title={t('action.download')} icon={<IconDownload size="16" />} background="row_gray" className={style.download} onClick={() => handleDownload(p)} />
+          <ButtonCircle title={t('action.download')} icon={<IconDownload size="16" />} background="row_gray" className={style.download} disabled={loading} onClick={() => handleDownload(p)} />
         ) : (
           '-'
         ),

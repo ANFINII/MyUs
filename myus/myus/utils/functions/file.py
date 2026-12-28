@@ -1,20 +1,29 @@
+import hashlib
 import posixpath
+import re
 import shutil
+import tempfile
+import time
+import zipfile
 from pathlib import Path
-from typing import Any
+from typing import IO, Any
 from botocore.exceptions import BotoCoreError, ClientError
 from storages.backends.s3 import S3Storage
 from django.conf import settings
 from django.core import signing
+from django.core.files import File
 from django.core.files.storage import Storage, storages
+from django.utils.http import content_disposition_header
 from .common import create_url, new_ulid
 from ..common.logger import log
-from ..constants.upload import UPLOAD_TOKEN_EXPIRE, UPLOAD_URL_EXPIRE, HIRES_STREAM_EXPIRE, MultipartUploadData
+from ..constants.upload import UPLOAD_TOKEN_EXPIRE, UPLOAD_URL_EXPIRE, HIRES_STREAM_EXPIRE, MultipartUploadData, ZipFileData
 from ..enum.upload import ImageUpload, MediaUpload
 
 
 UPLOAD_TOKEN_SALT = "upload"
 UPLOAD_PART_SALT = "upload_part"
+ZIP_CHUNK_SIZE = 1024 * 1024
+FILENAME_MAX_LENGTH = 80
 
 
 def file_extension(filename: str) -> str:
@@ -134,9 +143,37 @@ def picture_storage() -> Storage:
 
 def create_download_url(storage: Storage, name: str) -> str:
     if isinstance(storage, S3Storage):
-        url: str = storage.url(name, parameters={"ResponseContentDisposition": f'attachment; filename="{Path(name).name}"'})
+        url: str = storage.url(name, parameters={"ResponseContentDisposition": content_disposition_header(True, Path(name).name)})
         return url
     return storage.url(name)
+
+
+def safe_filename(title: str) -> str:
+    return re.sub(r'[/\\:*?"<>|\x00-\x1f]', "_", title)[:FILENAME_MAX_LENGTH].strip(" .") or "download"
+
+
+def copy_stored_file(storage: Storage, path: str, target: IO[bytes]) -> None:
+    if isinstance(storage, S3Storage):
+        body = storage.connection.meta.client.get_object(Bucket=storage.bucket_name, Key=path)["Body"]
+        shutil.copyfileobj(body, target, ZIP_CHUNK_SIZE)
+        return
+    with storage.open(path, "rb") as source:
+        shutil.copyfileobj(source, target, ZIP_CHUNK_SIZE)
+
+
+def create_zip(storage: Storage, title: str, files: list[ZipFileData]) -> str:
+    digest = hashlib.sha256("\n".join(f"{f.path}:{f.name}" for f in files).encode()).hexdigest()
+    path = f"download/{digest}/{safe_filename(title)}.zip"
+    if storage.exists(path):
+        return path
+
+    with tempfile.TemporaryFile() as tmp:
+        with zipfile.ZipFile(tmp, "w", zipfile.ZIP_STORED) as archive:
+            for f in files:
+                info = zipfile.ZipInfo(f.name, date_time=time.localtime()[:6])
+                with archive.open(info, "w") as target:
+                    copy_stored_file(f.storage, f.path, target)
+        return storage.save(path, File(tmp))
 
 
 def create_stream_url(storage: Storage, name: str) -> str:

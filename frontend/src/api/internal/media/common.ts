@@ -1,4 +1,4 @@
-import { apiClient } from 'lib/axios/internal'
+import { apiClient, ZIP_TIMEOUT_MS } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { HiresListOut, HiresUrlOut, PictureUrlOut, VideoOut } from 'api/schema/media'
 import { WatchHistoryDeleteIn, WatchHistoryIn, WatchHistoryListOut } from 'api/schema/media/collection/watchHistory'
@@ -18,11 +18,11 @@ export const getHires = async (ulid: string): Promise<ApiOut<HiresUrlOut>> => {
 }
 
 export const getHiresDownloadUrl = async (ulid: string): Promise<ApiOut<HiresUrlOut>> => {
-  return await apiOut(apiClient('json').get(apiHiresDownloadUrl(ulid)))
+  return await apiOut(apiClient('json', ZIP_TIMEOUT_MS).get(apiHiresDownloadUrl(ulid)))
 }
 
 export const getPictureDownloadUrl = async (ulid: string): Promise<ApiOut<PictureUrlOut>> => {
-  return await apiOut(apiClient('json').get(apiPictureDownloadUrl(ulid)))
+  return await apiOut(apiClient('json', ZIP_TIMEOUT_MS).get(apiPictureDownloadUrl(ulid)))
 }
 
 export const getMediaLink = async (mediaType: MediaType, ulid: string): Promise<ApiOut<MediaLinkOut>> => {

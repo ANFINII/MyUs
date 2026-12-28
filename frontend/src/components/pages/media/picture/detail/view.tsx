@@ -6,7 +6,7 @@ import { getPictureDownloadUrl } from 'api/internal/media/common'
 import { PictureDetailsOut } from 'api/schema/media'
 import { FetchError, MediaPath } from 'utils/constants/enum'
 import { metaTitle } from 'utils/functions/common'
-import { downloadUrls } from 'utils/functions/file'
+import { downloadUrl } from 'utils/functions/file'
 import { isMemberLocked } from 'utils/functions/media/common'
 import { pictureImageLabel } from 'utils/functions/media/picture'
 import { useLoading } from 'components/hooks/useLoading'
@@ -54,7 +54,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
       handleToast(errorMessage(ret.error, FetchError.Get), true)
       return
     }
-    downloadUrls(ret.value.urls)
+    downloadUrl(ret.value.url)
   }
 
   return (

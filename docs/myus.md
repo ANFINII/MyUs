@@ -29,7 +29,7 @@
 - 買った作品の一覧は `GET /payment/purchase`・`get_purchases` で、自分が買った作品だけを新しい順に返す。ブログ・ハイレゾ音源・漫画・画像の原寸・チャットで、メンバーシップとプランは入れない。作品の種類・`ulid`・タイトル・サムネイル・買ったときの値段・期限・購入日時・チャンネルを持つ。期限があるのはチャットだけ
 - 買われた作品の一覧は `GET /payment/seller/purchase`・`get_seller_purchases` で、自分の作品が買われた分だけを新しい順に返す。購入した人の名前は返さない。作品の種類・`ulid`・タイトル・サムネイル・値段・手数料・売上・購入日時を持つ。値段と売上は台帳の `SALE` と `TRANSFER` から数え、手数料は値段から売上を引いた額
 - メンバーシップの一覧は 2 つ。入っているチャンネルは `GET /payment/membership/join`・`get_membership_joins` で、加入中のメンバーシップを新しい順に返す。チャンネル・月額・加入日時・次の更新日・解約済みかを持つ。自分のチャンネルのメンバーは `GET /payment/membership/member`・`get_membership_members` で、加入日時・加入の月数・解約済みかだけを返し、メンバーの名前は返さない。どちらも、解約済みで期間が残っているメンバーシップを含む
-- 画面は管理画面の `/manage/purchase`。タイトルの横のタブで「購入」「販売」「広告収益」「メンバーシップ」を切り替える。「販売」「広告収益」は口座を登録した人にだけ出る。「購入」はタイトルで検索し、メディアの種類で絞り込み、タイトル・値段・期限・購入日時の列で並び替える。オーディオと画像は DL の列からダウンロードできる。「販売」は作品ごとにまとめ、タイトルで検索し、種類で絞り込む。チャンネルが2つ以上あれば、チャンネルでも絞り込める。「メンバーシップ」は入っているチャンネルを並べ、チャンネル名で検索する
+- 画面は管理画面の `/manage/purchase`。タイトルの横のタブで「購入」「販売」「広告収益」「メンバーシップ」を切り替える。「販売」「広告収益」は口座を登録した人にだけ出る。「購入」はタイトルで検索し、メディアの種類で絞り込み、タイトル・値段・期限・購入日時の列で並び替える。オーディオと画像は DL の列から zip でダウンロードできる。「販売」は作品ごとにまとめ、タイトルで検索し、種類で絞り込む。チャンネルが2つ以上あれば、チャンネルでも絞り込める。「メンバーシップ」は入っているチャンネルを並べ、チャンネル名で検索する
 
 ## データモデル詳細
 
@@ -304,10 +304,10 @@
 - ファイルは変換せずに、公開しない置き場 `STORAGES["private"]` に置く。開発は `myus/private`、本番は別の S3 のバケット
 - 詳細 `GET /media/audio/{ulid}` は、`hires` にサンプリングレートとビット深度を返し、売っていなければ null。ファイルの場所は返さない
 - 再生 `GET /media/audio/{ulid}/hires`・`get_hires_url`：確かめることはダウンロードと同じで、1時間 `HIRES_STREAM_EXPIRE` だけ使える再生用の URL を返す。FLAC は変換せずに流す
-- ダウンロード `GET /media/audio/{ulid}/hires/download`・`get_hires_url`：投稿者と購入した人にだけ、5分 `PRIVATE_URL_EXPIRE` だけ使える URL を返す。購入していなければ `error.hiresNotPurchased`
+- ダウンロード `GET /media/audio/{ulid}/hires/download`・`get_hires_url`：投稿者と購入した人にだけ、FLAC とジャケットをまとめた zip の、5分 `PRIVATE_URL_EXPIRE` だけ使える URL を返す。購入していなければ `error.hiresNotPurchased`
 - 作成・編集画面は `widgets/SaleInput` の中に FLAC の入力 `pages/manage/audio/HiresFile` を置き、`POST /media/audio`・`PUT /media/audio/{ulid}` に `price` と `hires`（編集は `sale_status` も）を送る。作成は `price` が 1 以上のとき `hires` が必須。編集で `sale_status` を `Free` にすると、ハイレゾ音源の行と `Product` を消す。購入した人がいるときは `error.saleStopPurchased`
 - FE は FLAC の先頭の STREAMINFO を読んで、24bit・48kHz〜192kHz かと値段の範囲を確かめてから送る。`utils/functions/media/audio.ts` の `flacHires`・`hiresError`。送信のタイムアウトは30分 `LARGE_UPLOAD_TIMEOUT_MS`。プランが足りないときや口座が無いときは切り替えを押せなくし、案内 `widgets/PlanHint` を出す
-- 詳細画面：再生ボタンの行に HR のボタンを出す。投稿者と購入した人は、押すと標準とハイレゾが切り替わり、隣のダウンロードのボタンから FLAC を落とせる。ほかの人には HR のボタンを押せない形で出し、再生の欄の下に購入の枠 `widgets/Paywall` を出す
+- 詳細画面：再生ボタンの行に HR のボタンを出す。投稿者と購入した人は、押すと標準とハイレゾが切り替わり、隣のダウンロードのボタンから zip を落とせる。ほかの人には HR のボタンを押せない形で出し、再生の欄の下に購入の枠 `widgets/Paywall` を出す
 - 一覧 `GET /media/audio/hires`・`get_hires_ulids`：自分の楽曲と購入した楽曲のうち、ハイレゾ音源があるものの ulid を返す。ミニプレイヤーとプレイリストはこれで聴ける楽曲を決める
 - 投稿者と購入した人は、ミニプレイヤーではじめからハイレゾで再生する。プレイリストのボタンの右の HR のボタンで標準に切り替え、選んだ音質はブラウザに覚える。ハイレゾで聴けない楽曲では、ボタンを薄くして押せなくする。切り替えは同じ位置から続ける。URL が使えなくなったら取り直し、続けて失敗したら標準で再生する
 - プレイリストのページとミニプレイヤーのパネルは、「ALL」と「HR」で絞り込む。絞り込むと、流れる楽曲もハイレゾで聴けるものだけになる。パネルでは、ハイレゾで再生中の楽曲の印が光る
@@ -370,9 +370,10 @@
 - 買った人が商用で使ってよいかを、投稿者が `is_commercial` で決める。著作権の扱いは投稿者に任せる
 - 販売の入力は漫画と同じ `widgets/SaleInput` に、商用の可否の切り替えを入れる
 - 詳細 `GET /media/picture/{ulid}` は、`images`・`is_commercial` も返す
-- ダウンロード `GET /media/picture/{ulid}/download`・`get_picture_download_url`：投稿者と購入した人にだけ、全部の画像の1時間だけ使える、ダウンロードとして渡す URL を返す。販売していなければ `error.pictureNotForSale`、購入していなければ `error.pictureNotPurchased`
+- ダウンロード `GET /media/picture/{ulid}/download`・`get_picture_download_url`：投稿者と購入した人にだけ、全部の画像をまとめた zip の、1時間だけ使える URL を返す。販売していなければ `error.pictureNotForSale`、購入していなければ `error.pictureNotPurchased`
 - URL には、ダウンロードとして渡す指定 `response-content-disposition` を付ける。ハイレゾ音源の URL も同じ関数 `create_download_url` で作る
-- 詳細画面では、投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出し、「購入する」で購入のモーダルを開く。どちらにも枚数と商用の可否を出す。ダウンロードは全部の画像を、少しずつ間を空けて続けて落とす
+- zip は `タイトル.zip` の名前で、`create_zip` が圧縮せずに作り、元のファイルと同じバケットの `download/` に置く。中身とタイトルが同じなら使い回し、1日で消える
+- 詳細画面では、投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出し、「購入する」で購入のモーダルを開く。どちらにも枚数と商用の可否を出す。ダウンロードは zip を1つ落とす。中の画像は、並びの順に `01` からの番号を名前にする
 
 #### Chat（チャット）
 

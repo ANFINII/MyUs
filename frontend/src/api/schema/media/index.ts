@@ -383,7 +383,7 @@ export interface PictureUpdateIn {
 }
 
 export interface PictureUrlOut {
-  urls: string[]
+  url: string
 }
 
 export interface PictureImageOut {
