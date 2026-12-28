@@ -49,6 +49,22 @@ export default function GuideExtra(props: Props): React.JSX.Element {
       return <img src="/image/guide/quip_list.jpg" alt={title} width="1208" height="680" className={style.shot} />
     case 'aiConnect':
       return <ScreenShot name="ai_connect" alt={title} />
+    case 'planApply':
+      return <ScreenShot name="plan_apply" alt={title} />
+    case 'planChange':
+      return <ScreenShot name="plan_change" alt={title} />
+    case 'planPayment':
+      return <ScreenShot name="plan_payment" alt={title} />
+    case 'planCancel':
+      return <ScreenShot name="plan_cancel" alt={title} />
+    case 'planResume':
+      return <ScreenShot name="plan_resume" alt={title} />
+    case 'firstPost':
+      return <ScreenShot name="first_post" alt={title} />
+    case 'publish':
+      return <ScreenShot name="publish" alt={title} />
+    case 'hashtag':
+      return <ScreenShot name="hashtag" alt={title} />
     case 'manageView':
       return <ScreenShot name="manage_view" alt={title} />
     case 'manageSearch':
@@ -57,6 +73,8 @@ export default function GuideExtra(props: Props): React.JSX.Element {
       return <ScreenShot name="manage_sort" alt={title} />
     case 'manageEdit':
       return <ScreenShot name="manage_edit" alt={title} />
+    case 'encode':
+      return <ScreenShot name="encode" alt={title} />
     case 'purchase':
       return <ScreenShot name="purchase" alt={title} />
     case 'analytics':
@@ -67,10 +85,14 @@ export default function GuideExtra(props: Props): React.JSX.Element {
       return <ScreenShot name="analytics_ai" alt={title} />
     case 'sale':
       return <ScreenShot name="sale" alt={title} />
+    case 'saleStop':
+      return <ScreenShot name="sale_stop" alt={title} />
     case 'membershipOpen':
       return <ScreenShot name="membership_open" alt={title} />
     case 'membershipLimited':
       return <ScreenShot name="membership_limited" alt={title} />
+    case 'membershipEdit':
+      return <ScreenShot name="membership_edit" alt={title} />
     case 'adShare':
       return <ScreenShot name="ad_share" alt={title} />
     case 'advertiseApply':
