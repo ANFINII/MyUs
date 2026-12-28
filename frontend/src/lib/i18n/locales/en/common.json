@@ -710,7 +710,6 @@
       "statusEnded": "Ended",
       "statusCanceled": "Canceled",
       "refundNote": "No refunds after you buy it. If a problem on our side keeps it from running, we'll refund you.",
-      "reportOpen": "View",
       "play": "Plays",
       "click": "Clicks",
       "charged": "Charged: {{count}}",
