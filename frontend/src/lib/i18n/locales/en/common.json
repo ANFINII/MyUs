@@ -1973,7 +1973,7 @@
           },
           "mypage": {
             "title": "Set up your page",
-            "text": "Add an avatar, a banner, and a bio. They appear on your user page, so they are the first thing visitors see.",
+            "text": "Add a banner and a bio. They appear on your user page, so they are the first thing visitors see. Set your avatar under Account.",
             "link": "Go to My page"
           },
           "post": {
@@ -2018,7 +2018,8 @@
           "howto": {
             "h1": "In Manage, open Video and choose a video file and a thumbnail.",
             "h2": "Large files are sent in parts, so uploads rarely stop midway. Do not close or reload the tab until the upload finishes.",
-            "h3": "After upload, the video is first published at up to 480p. Higher qualities are added as soon as they finish converting."
+            "h3": "After upload, the video is first published at up to 480p. Higher qualities are added as soon as they finish converting.",
+            "h4": "When you create a video, choose Videos or Shorts. Shorts must be portrait and up to 3 minutes. You can’t change the type later."
           },
           "liveHowto": {
             "h1": "To go live, open Video in Manage, choose the Live type, and set a start time and a thumbnail. No video file is needed.",
@@ -2029,7 +2030,9 @@
             "s1": "← → or J and L skip 10 seconds, Space or K plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, I opens picture-in-picture, and T toggles theater mode.",
             "s2": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
             "s3": "Hover over the progress bar to see a small preview of that scene.",
-            "s4": "You can choose the quality, and AirPlay is supported."
+            "s4": "You can choose the quality, and AirPlay is supported.",
+            "s5": "In a series, use the previous and next buttons to move between videos. The next one plays when a video ends.",
+            "s6": "Shorts appear one at a time in a vertical feed under the Shorts tab and play right there. The controls above are for regular videos."
           },
           "liveSpec": {
             "s1": "Live quality is up to 720 on the short side. A higher quality stops the stream.",
@@ -2065,7 +2068,7 @@
           "spec": {
             "s1": "MP3 files are used as is. WAV, FLAC, AAC, and others are converted to 320kbps MP3 for playback.",
             "s2": "Audio below 192kbps is not accepted.",
-            "s3": "Click a cover in the list to play it in the mini player. When it ends, the next song in the same list plays.",
+            "s3": "Click a cover in the list, or the play button on the detail page, to play in the mini player. When it ends, the next song plays.",
             "s4": "Click a timed lyric line to play from there.",
             "s5": "Hi-Res audio supports 48kHz to 192kHz."
           }
@@ -2124,7 +2127,7 @@
           "spec": {
             "s1": "Pages other than the cover are stored where they can't be opened directly.",
             "s2": "Page URLs expire after an hour, so they can't be read if they leak.",
-            "s3": "Put episodes into a series so readers can follow them in order."
+            "s3": "Put episodes into a series so readers can follow them in order. At the first and last page, you can choose to read the previous or next comic."
           }
         },
         "picture": {
@@ -2153,7 +2156,8 @@
           "spec": {
             "s1": "Images are stored as is without resizing. Data such as the shooting location is removed, and only the orientation is kept.",
             "s2": "On the detail page you can switch between images and see their width and height.",
-            "s3": "People who get them can download all the images at once."
+            "s3": "People who get them can download all the images at once.",
+            "s4": "In a series, you can move to the previous or next post from the first and last image."
           }
         },
         "chat": {
@@ -2203,7 +2207,7 @@
           "text": "Keep a separate channel for each activity. Viewers can subscribe to channels they like.",
           "items": {
             "i1": "Your first channel is created when you sign up.",
-            "i2": "Create new channels from My page.",
+            "i2": "Create new channels from Channel in Manage.",
             "i3": "Viewers can subscribe to channels they like."
           },
           "role": "Where your works live"
@@ -2229,7 +2233,7 @@
             "i1": "Add songs with the + on the audio detail page, or the + that appears when you hover over a card. You can create a new playlist on the spot.",
             "i2": "A playlist holds up to 200 songs. Each song can be added once.",
             "i3": "Play all to hear them in order in the mini player.",
-            "i4": "After you cancel, you can still view, play, and delete them."
+            "i4": "After you cancel, you can still view, play, add songs to, edit, and delete them."
           }
         },
         "nest": {
@@ -2319,9 +2323,18 @@
         },
         "advertise": {
           "title": "Running a site-wide ad",
-          "text": "Anyone can apply for a site-wide ad. It appears across the site, only to people in the regions you choose. With a video, it also plays before and during videos.",
+          "text": "Anyone can apply for a site-wide ad. It appears across the site, only to people in the regions you choose. With a video, it also plays before and during videos. A video ad spends ¥2 per 5-second play and ¥20 per click from the fee. It keeps running after the chosen period until the fee is used up, and ends early if the fee runs out first.",
           "price": "From ¥100 per week, based on the number of active users, the number of weeks, the regions, and whether it is an image or a video.",
-          "note": "The fee for a site-wide ad is paid to MyUs and is separate from the 85% that creators receive."
+          "note": "The fee for a site-wide ad is paid to MyUs and is separate from the 85% that creators receive. Part of it is shared with channels that have turned on ad earnings."
+        },
+        "adShare": {
+          "title": "Receiving ad earnings",
+          "items": {
+            "i1": "Channels with at least 100 subscribers and 5,000 views in the last 90 days are eligible. These conditions may change without notice.",
+            "i2": "Register a bank account, then turn on ad earnings on the channel edit page under Channel in Manage. Sharing starts from that moment.",
+            "i3": "You receive 70% of the site-wide ad fees spent on that channel’s posts.",
+            "i4": "Earnings are sent to your account on or after the 10th of the following month. Amounts under ¥1,000 are carried over."
+          }
         }
       },
       "connect": {
@@ -2344,11 +2357,11 @@
           },
           "notice": {
             "title": "Notifications",
-            "text": "See posts, follows, likes, replies, mentions, reposts, related works, and view counts together under the bell at the top right. Choose what you receive in notification settings."
+            "text": "See posts, follows, likes, replies, mentions, reposts, related works, and view counts together under the bell at the top right. Choose what you receive in notification settings. Chat replies and mentions pop up at the top right on any screen. You can also choose the notification sound range in notification settings."
           },
           "searchTag": {
             "title": "Search tags",
-            "text": "Save up to 20 words you search often. Search in one click from the tag bar, and reorder them as you like."
+            "text": "Save up to 20 words you search often. Search in one click from the tag bar, and reorder them as you like. You can hide the tag bar in custom settings."
           },
           "share": {
             "title": "Sharing",
@@ -2405,7 +2418,7 @@
           },
           "picture": {
             "q": "Are my images resized or compressed?",
-            "a": "Images are stored as uploaded, without conversion. Data such as the shooting location is removed, and only the orientation is kept. Only the list thumbnail is resized so it loads quickly."
+            "a": "Uploaded images are saved as they are, without conversion. Details such as the shooting location are removed, and only the orientation is kept. Thumbnails, including the row under the image on the detail page, are resized so they load quickly."
           },
           "resume": {
             "q": "Can I continue a video where I left off?",
@@ -2413,7 +2426,7 @@
           },
           "cancel": {
             "q": "If I cancel, are my series and playlists deleted?",
-            "a": "No. They stay visible and playable. To create or edit them again, switch back to a paid plan."
+            "a": "No. They stay visible and playable. You can still add songs to playlists and edit them. To create or edit a series, switch back to a paid plan."
           }
         }
       }
