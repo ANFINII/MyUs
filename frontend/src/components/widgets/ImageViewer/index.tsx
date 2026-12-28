@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef, SyntheticEvent } from 'react'
 import { createPortal } from 'react-dom'
 import cx from 'utils/functions/cx'
+import { useFullscreenLandscape } from 'components/hooks/useFullscreenLandscape'
 import { usePhonePortrait } from 'components/hooks/usePhonePortrait'
 import ExImage from 'components/parts/ExImage'
 import IconChevron from 'components/parts/Icon/Chevron'
@@ -9,6 +10,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import style from './ImageViewer.module.scss'
 
 const IDLE_MS = 2500
+const PINNED_QUERY = '(max-width: 760px) and (orientation: portrait)'
 
 const scrollToCenter = (element: HTMLDivElement | null) => {
   const list = element?.parentElement
@@ -33,11 +35,14 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   const { pages, thumbnails = pages, labels, isFillScreen = false, isRtl = false, isPinned = false, isTall = false, onPage, renderPrev, renderNext } = props
 
   const isPhonePortrait = usePhonePortrait()
+  const viewerRef = useRef<HTMLDivElement>(null)
   const idleRef = useRef<number>(0)
   const [page, setPage] = useState<number>(0)
   const [isFull, setIsFull] = useState<boolean>(false)
+  const [isOverlay, setIsOverlay] = useState<boolean>(false)
   const [isIdle, setIsIdle] = useState<boolean>(false)
   const [isLandscape, setIsLandscape] = useState<boolean>(false)
+  useFullscreenLandscape(viewerRef, isLandscape && !isTall)
 
   const firstPage = renderPrev ? -1 : 0
   const lastPage = renderNext ? pages.length : pages.length - 1
@@ -46,6 +51,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   const renderConfirm = isNext ? renderNext : renderPrev
   const isConfirm = page !== viewPage && !!renderConfirm
   const isRotate = isPhonePortrait && isLandscape && !isTall
+  const isFit = isOverlay && isFillScreen
 
   const handlePage = useCallback(
     (next: number) => {
@@ -73,12 +79,16 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   const handleExit = useCallback(() => {
     window.clearTimeout(idleRef.current)
     setIsIdle(false)
-    setIsFull(false)
+    setIsOverlay(false)
   }, [])
 
   const handleFull = () => {
-    if (isFull) return handleExit()
-    setIsFull(true)
+    const viewer = viewerRef.current
+    if (!viewer) return
+    if (isOverlay) return handleExit()
+    if (document.fullscreenElement) return document.exitFullscreen()
+    if (viewer.requestFullscreen && !(isPinned && window.matchMedia(PINNED_QUERY).matches)) return viewer.requestFullscreen()
+    setIsOverlay(true)
     if (isFillScreen) handleIdle()
   }
 
@@ -95,7 +105,24 @@ export default function ImageViewer(props: Props): React.JSX.Element {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [handlePrev, handleNext, handleExit, isRtl])
 
-  useEffect(() => () => window.clearTimeout(idleRef.current), [])
+  useEffect(() => {
+    const handleChange = () => {
+      const isFullscreen = !!document.fullscreenElement
+      setIsFull(isFullscreen)
+      if (isFullscreen && isFillScreen) {
+        handleIdle()
+        return
+      }
+      window.clearTimeout(idleRef.current)
+      setIsIdle(false)
+    }
+
+    document.addEventListener('fullscreenchange', handleChange)
+    return () => {
+      document.removeEventListener('fullscreenchange', handleChange)
+      window.clearTimeout(idleRef.current)
+    }
+  }, [isFillScreen, handleIdle])
 
   if (pages.length === 0) return <></>
 
@@ -137,7 +164,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
           ))}
         </div>
         <div className={style.full_icon} onClick={handleFull}>
-          <IconFullscreen size="16" type={isFull ? 'exit' : 'enter'} />
+          <IconFullscreen size="16" type={isFull || isOverlay ? 'exit' : 'enter'} />
         </div>
       </div>
     </>
@@ -145,13 +172,20 @@ export default function ImageViewer(props: Props): React.JSX.Element {
 
   return (
     <>
-      <div className={cx(style.viewer, isRtl && style.rtl, isFillScreen && style.fill, isPinned && style.pinned, isTall && style.tall)}>{content}</div>
-      {isFull &&
+      <div
+        ref={viewerRef}
+        className={cx(style.viewer, isFull && style.full, isRtl && style.rtl, isFillScreen && style.fill, isPinned && style.pinned, isTall && style.tall, isIdle && style.idle)}
+        onClick={isFull && isFillScreen ? handleIdle : undefined}
+        onMouseMove={isFull && isFillScreen ? handleIdle : undefined}
+      >
+        {content}
+      </div>
+      {isOverlay &&
         createPortal(
           <div
             className={cx(style.viewer, style.full, style.overlay, isRtl && style.rtl, isFillScreen && style.fill, isPinned && !isRotate && style.pinned, isRotate && style.rotated, isIdle && style.idle)}
-            onClick={isFillScreen ? handleIdle : undefined}
-            onMouseMove={isFillScreen ? handleIdle : undefined}
+            onClick={isFit ? handleIdle : undefined}
+            onMouseMove={isFit ? handleIdle : undefined}
           >
             {content}
           </div>,

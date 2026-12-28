@@ -1,4 +1,4 @@
-import { KeyboardEvent, PointerEvent, SyntheticEvent, useRef, useState } from 'react'
+import { KeyboardEvent, SyntheticEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   AirPlayButton,
@@ -6,6 +6,7 @@ import {
   Container,
   Controls,
   ErrorDialog,
+  FullscreenButton,
   Gesture,
   Hotkey,
   MuteButton,
@@ -28,7 +29,7 @@ import { barColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { SKIP_SECONDS, getVolume, parseStartTime, saveVolume } from 'utils/functions/media/common'
 import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
-import { usePhonePortrait } from 'components/hooks/usePhonePortrait'
+import { useFullscreenLandscape } from 'components/hooks/useFullscreenLandscape'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import { useVideoPip } from 'components/hooks/useVideoPip'
@@ -46,7 +47,6 @@ const RESUME_MIN_SECONDS = 10
 const RESUME_SAVE_SECONDS = 5
 const AD_BREAK_SECONDS = 600
 const AD_BREAK_END_SECONDS = 10
-const DOUBLE_TAP_MS = 300
 
 interface Props {
   src: string
@@ -68,7 +68,6 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
-  const isPhonePortrait = usePhonePortrait()
   const store = usePlayer()
   const duration = usePlayer((s) => s.duration)
   const { open, close } = useVideoPip()
@@ -77,10 +76,9 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const mediaRef = useRef<HTMLVideoElement>(null)
   const savedTimeRef = useRef<number>(0)
   const nextBreakRef = useRef<number>(AD_BREAK_SECONDS)
-  const lastTapRef = useRef<number>(0)
   const [isBreak, setIsBreak] = useState<boolean>(false)
-  const [isFull, setIsFull] = useState<boolean>(false)
   const [isLandscape, setIsLandscape] = useState<boolean>(false)
+  useFullscreenLandscape(containerRef, isLandscape)
 
   const thumbnails = sceneThumbnails(scene, duration)
   const tracks = seriesItems.filter((item) => item.type !== VideoType.Short)
@@ -90,44 +88,12 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const next = tracks[trackIndex + 1]
   const prevLabel = prev ? t('video.prev', { title: prev.title }) : undefined
   const nextLabel = next ? t('video.next', { title: next.title }) : undefined
-  const fullLabel = isFull ? t('video.fullscreenExit') : t('video.fullscreen')
-  const isRotate = isFull && isPhonePortrait && isLandscape
-  const sliderOrientation = isRotate ? 'vertical' : 'horizontal'
   const handleResize = (e: SyntheticEvent<HTMLVideoElement>) => setIsLandscape(e.currentTarget.videoWidth > e.currentTarget.videoHeight)
   const handleVolumeChange = (e: SyntheticEvent<HTMLVideoElement>) => saveVolume(e.currentTarget.volume)
 
-  const handleFull = () => {
-    const container = containerRef.current
-    if (!container) return
-    if (isFull) {
-      container.hidePopover()
-      container.removeAttribute('popover')
-    } else {
-      container.popover = 'manual'
-      container.showPopover()
-    }
-    setIsFull(!isFull)
-  }
-
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return
-    if (e.key === 't') onTheater?.()
-    if (e.key === 'f' && !isAdvertise) handleFull()
-    if (e.key === 'Escape' && isFull && !(e.target as Element).closest('[role="menu"]')) handleFull()
-  }
-
-  const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
-    if (!isRotate || e.pointerType !== 'touch' || (e.target as Element).closest(`button, [role="menu"], .${style.content}`)) return
-    const isDouble = e.timeStamp - lastTapRef.current < DOUBLE_TAP_MS
-    lastTapRef.current = isDouble ? 0 : e.timeStamp
-    if (!isDouble) return
-    const key = e.clientY > window.innerHeight / 2 ? 'ArrowLeft' : 'ArrowRight'
-    e.currentTarget.dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true }))
-  }
-
-  const sliderStyle = (state: { value: number; dragging: boolean; pointerPercent: number }) => {
-    const percent = state.dragging ? state.pointerPercent : (state.value / duration) * 100
-    return { '--media-slider-fill': `${percent}%` } as React.CSSProperties
+    if (e.key !== 't' || e.metaKey || e.ctrlKey || e.altKey) return
+    onTheater?.()
   }
 
   const handleContainer = (el: HTMLDivElement | null) => {
@@ -192,9 +158,8 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   return (
     <Container
       ref={handleContainer}
-      onKeyDown={handleKeyDown}
-      onPointerUp={handlePointerUp}
-      className={cx(style.player, isTheater && style.theater, isRotate && style.rotated)}
+      onKeyDown={onTheater && handleKeyDown}
+      className={cx(style.player, isTheater && style.theater)}
       style={{ '--bar-color': barColorMap[user.barColor] } as React.CSSProperties}
     >
       <HlsJsVideo
@@ -246,7 +211,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
       <Controls.Root>
         <Controls.Content className={style.content}>
-          <TimeSlider.Root orientation={sliderOrientation} className={style.time_slider} style={isRotate ? sliderStyle : undefined}>
+          <TimeSlider.Root className={style.time_slider}>
             <TimeSlider.Track className={style.track}>
               <TimeSlider.Buffer className={style.buffer} />
               <TimeSlider.Fill className={style.fill} />
@@ -301,7 +266,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                     )}
                   />
                 </VideoButtonTooltip>
-                <VolumeSlider.Root orientation={sliderOrientation} className={style.volume_slider}>
+                <VolumeSlider.Root className={style.volume_slider}>
                   <VolumeSlider.Track className={style.volume_track}>
                     <VolumeSlider.Fill className={style.volume_fill} />
                   </VolumeSlider.Track>
@@ -335,10 +300,15 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                   </button>
                 </VideoButtonTooltip>
               )}
-              <VideoButtonTooltip label={fullLabel} shortcut={isAdvertise ? undefined : 'F'}>
-                <button type="button" className={style.button} aria-label={fullLabel} onClick={handleFull}>
-                  <IconFullscreen size="16" weight="bold" type={isFull ? 'exit' : 'enter'} className={style.fullscreen} />
-                </button>
+              <VideoButtonTooltip>
+                <FullscreenButton
+                  className={style.button}
+                  render={(props, state) => (
+                    <button {...props}>
+                      <IconFullscreen size="16" weight="bold" type={state.fullscreen ? 'exit' : 'enter'} className={style.fullscreen} />
+                    </button>
+                  )}
+                />
               </VideoButtonTooltip>
             </Controls.Group>
           </Tooltip.Provider>
@@ -356,18 +326,15 @@ export default function VideoSkin(props: Props): React.JSX.Element {
           <Hotkey keys="ArrowUp" action="volumeStep" value={0.1} />
           <Hotkey keys="ArrowDown" action="volumeStep" value={-0.1} />
           <Hotkey keys="m" action="toggleMuted" />
+          <Hotkey keys="f" action="toggleFullscreen" />
           <Hotkey keys="i" action="togglePictureInPicture" />
         </>
       )}
 
       <Gesture type="tap" action="togglePaused" pointer="mouse" />
       <Gesture type="tap" action="toggleControls" pointer="touch" />
-      {!isRotate && (
-        <>
-          <Gesture type="doubletap" action="seekStep" value={-SKIP_SECONDS} region="left" />
-          <Gesture type="doubletap" action="seekStep" value={SKIP_SECONDS} region="right" />
-        </>
-      )}
+      <Gesture type="doubletap" action="seekStep" value={-SKIP_SECONDS} region="left" />
+      <Gesture type="doubletap" action="seekStep" value={SKIP_SECONDS} region="right" />
 
       <ErrorDialog.Root>
         <ErrorDialog.Popup className={style.error}>

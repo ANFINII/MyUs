@@ -1657,9 +1657,7 @@
     "autoQuality": "Auto",
     "settings": "Settings",
     "theater": "Theater mode",
-    "theaterExit": "Exit theater mode",
-    "fullscreen": "Full screen",
-    "fullscreenExit": "Exit full screen"
+    "theaterExit": "Exit theater mode"
   },
   "live": {
     "status": {
