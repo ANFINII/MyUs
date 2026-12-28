@@ -30,28 +30,6 @@
       margin-top: 4px;
     }
   }
-
-  .zoom {
-    display: flex;
-    height: 100%;
-    padding: 64px 16px 16px 16px;
-    overflow: auto;
-    overscroll-behavior: contain;
-
-    img {
-      flex-shrink: 0;
-      max-width: 1168px;
-      margin: auto;
-      border-radius: 8px;
-      cursor: auto;
-    }
-  }
-
-  .zoom_close {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-  }
 }
 
 @keyframes fadeIn {
@@ -67,8 +45,17 @@
 }
 
 @media screen and (max-width: 760px) {
-  .light_box {
-    .zoom img {
+  .light_box .scroll {
+    > div {
+      max-width: 100%;
+    }
+
+    .image {
+      overflow-x: auto;
+      overscroll-behavior: contain;
+    }
+
+    img {
       max-width: 960px;
     }
   }

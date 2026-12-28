@@ -8,12 +8,14 @@ interface Props {
   width?: string
   height?: string
   src: string
+  alt?: string
   title?: string
   className?: string
+  isScroll?: boolean
 }
 
 export default function LightBox(props: Props): React.JSX.Element {
-  const { src, title } = props
+  const { isScroll, ...image } = props
 
   const [open, setOpen] = useState<boolean>(false)
 
@@ -22,8 +24,8 @@ export default function LightBox(props: Props): React.JSX.Element {
 
   return (
     <>
-      <ExImage {...props} onClick={handleToggle} />
-      {open && createPortal(<LightBoxOverlay src={src} title={title} onClose={handleClose} />, document.body)}
+      <ExImage {...image} onClick={handleToggle} />
+      {open && createPortal(<LightBoxOverlay src={image.src} alt={image.alt} title={image.title} isScroll={isScroll} onClose={handleClose} />, document.body)}
     </>
   )
 }
