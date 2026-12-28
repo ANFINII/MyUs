@@ -5,7 +5,7 @@ import { postAdvertise } from 'api/internal/advertise'
 import { getPaymentAdPrice, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdvertiseCreateIn, AdvertiseListOut, AdvertisePriceOut } from 'api/schema/advertise'
 import { AdFormat, AdType, FetchError, Region } from 'utils/constants/enum'
-import { AD_FORMAT_KEYS, AD_LIMIT, AD_PRICE_PARAMS, AD_WEEKS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
+import { AD_FORMAT_KEYS, AD_LIMIT, AD_PRICE_PARAMS, AD_VIDEO_KEYS, AD_WEEKS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
 import { previewUrl, videoDuration } from 'utils/functions/file'
 import { formatPrice } from 'utils/functions/price'
@@ -51,7 +51,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const [values, setValues] = useState<AdvertiseCreateIn>({ title: '', url: '', content: '', type: isOneLimit ? AdType.All : AdType.One, weeks: AD_PRICE_PARAMS.weeks, isPublished: true, regions: AD_PRICE_PARAMS.regions })
 
   const isAll = values.type === AdType.All
-  const isVideoLong = values.video !== undefined && isAdVideoLong(duration)
+  const isVideoLong = values.video !== undefined && isAdVideoLong(values.type, duration)
   const weekOptions = AD_WEEKS.map((weeks) => ({ label: t('manage.advertise.weeksOption', { count: weeks }), value: String(weeks) }))
 
   const handleBack = () => router.push('/manage/advertise')
@@ -73,7 +73,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
 
   const handleType = async (type: AdType) => {
     setValues({ ...values, type, endsOn: type === AdType.All ? undefined : values.endsOn })
-    if (type === AdType.All && !isAdVideoLong(duration)) await handlePrice(values.weeks, format, values.regions)
+    if (type === AdType.All && !isAdVideoLong(type, duration)) await handlePrice(values.weeks, format, values.regions)
   }
 
   const handleWeeks = async (e: ChangeEvent<HTMLSelectElement>) => {
@@ -93,7 +93,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
     const nextFormat = adFormat(nextDuration)
     setDuration(nextDuration)
     setFormat(nextFormat)
-    if (isAll && !isAdVideoLong(nextDuration)) await handlePrice(values.weeks, nextFormat, values.regions)
+    if (isAll && !isAdVideoLong(values.type, nextDuration)) await handlePrice(values.weeks, nextFormat, values.regions)
   }
 
   const handleCreate = async () => {
@@ -150,7 +150,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
           <Input label={t('manage.form.url')} type="url" name="url" error={error} maxLength={500} required onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" error={error} required onChange={handleText} />
           <InputFile label={t('manage.form.image')} accept="image/*" error={error} required onChange={handleImage} />
-          <InputFile label={t('manage.advertise.video')} accept="video/*" error={isVideoLong ? t('error.adVideoTooLong') : undefined} onChange={handleVideo} />
+          <InputFile label={t(AD_VIDEO_KEYS[values.type])} accept="video/*" error={isVideoLong ? t('error.adVideoTooLong') : undefined} onChange={handleVideo} />
           {isAll ? (
             <>
               <RegionSelect regions={values.regions} onChange={handleRegions} />
