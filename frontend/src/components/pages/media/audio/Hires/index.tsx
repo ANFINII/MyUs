@@ -44,12 +44,14 @@ export default function Hires(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { isHires, toggleHires } = useAudioPlayer()
   const isReflecting = useReflect(router.query.paid === product.ulid && !isPurchased, queryKeys.mediaAudioAll)
-  const [isModal, setIsModal] = useState<boolean>(router.query.paid === product.ulid)
+  const [isPurchaseModal, setIsPurchaseModal] = useState<boolean>(router.query.paid === product.ulid)
+  const [isDownloadModal, setIsDownloadModal] = useState<boolean>(false)
 
   const isClosed = product.status === ProductStatus.Stopped
 
   const handleLogin = () => router.push('/account/login')
-  const handleModal = () => setIsModal(!isModal)
+  const handlePurchaseModal = () => setIsPurchaseModal(!isPurchaseModal)
+  const handleDownloadModal = () => setIsDownloadModal(!isDownloadModal)
   const handlePurchase = () => handlePayment((locale) => postPaymentProductCheckout({ productUlid: product.ulid, locale }))
 
   const handleDownload = async () => {
@@ -64,7 +66,7 @@ export default function Hires(props: Props): React.JSX.Element {
   }
 
   const isActive = isPurchased && isHires
-  const cancel = { name: t('action.cancel'), color: 'white' as const, onClick: handleModal }
+  const cancel = { name: t('action.cancel'), color: 'white' as const, onClick: handleDownloadModal }
   const download = { name: t('action.download'), color: 'blue' as const, loading, onClick: handleDownload }
 
   const button = user.isActive ? (
@@ -81,18 +83,18 @@ export default function Hires(props: Props): React.JSX.Element {
         background="dark"
         className={cx(className, isActive && activeClassName)}
         isPressed={isPurchased ? isHires : undefined}
-        onClick={isPurchased ? toggleHires : handleModal}
+        onClick={isPurchased ? toggleHires : handlePurchaseModal}
       />
-      {isPurchased && <ButtonCircle title={t('media.audio.hiresTitle')} icon={<IconNote size="1.25em" />} background="dark" className={className} onClick={handleModal} />}
+      {isPurchased && <ButtonCircle title={t('media.audio.hiresTitle')} icon={<IconNote size="1.25em" />} background="dark" className={className} onClick={handleDownloadModal} />}
 
       {isPurchased ? (
-        <Modal open={isModal} onClose={handleModal} title={t('media.audio.hiresTitle')} actions={[download, cancel]} size="s">
+        <Modal open={isDownloadModal} onClose={handleDownloadModal} title={t('media.audio.hiresTitle')} actions={[download, cancel]} size="s">
           <p className="fs_14">{hiresLabel(hires)}</p>
         </Modal>
       ) : (
         <PurchaseModal
-          open={isModal}
-          onClose={handleModal}
+          open={isPurchaseModal}
+          onClose={handlePurchaseModal}
           kind="hires"
           title={title}
           labels={[t('media.audio.hiresLabel', { label: hiresLabel(hires) })]}

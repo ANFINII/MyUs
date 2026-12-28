@@ -2,7 +2,7 @@ import Modal from 'components/parts/Modal'
 import PurchaseWall from 'components/widgets/PurchaseWall'
 import style from './PurchaseModal.module.scss'
 
-type Props = React.ComponentProps<typeof PurchaseWall> & {
+interface Props extends React.ComponentProps<typeof PurchaseWall> {
   open: boolean
   onClose: () => void
 }

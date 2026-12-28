@@ -1230,7 +1230,7 @@
       "notice": "The first payment is made when you subscribe. You can cancel at any time and keep using your plan until the end of the period you paid for. No prorated refunds."
     },
     "planChange": {
-      "note": "Your plan changes as soon as you select Buy. It renews and is charged automatically every month.",
+      "note": "Your plan changes as soon as you select Change. It renews and is charged automatically every month.",
       "notice": "The difference from your previous plan is prorated and settled on your next bill. You can cancel at any time and keep using your plan until the end of the period you paid for. No prorated refunds."
     },
     "advertise": {
@@ -2300,7 +2300,7 @@
           "lead": "A paid plan unlocks more features.",
           "steps": {
             "s1": "On the Plans page, select “Change plan” and choose a plan.",
-            "s2": "Check the price and select “Buy”. The first time, you go to the payment page."
+            "s2": "Select “Buy”, check the price and terms on the confirmation screen, then select “Buy” again. The first time, you go to the payment page."
           }
         },
         "planChange": {
@@ -2308,7 +2308,7 @@
           "lead": "Switch from your current paid plan to another one.",
           "steps": {
             "s1": "On the Plans page, select “Change plan” and choose a plan.",
-            "s2": "Check the price and select “Buy”."
+            "s2": "Select “Change”, check the price and terms on the confirmation screen, then select “Change” again."
           },
           "tips": {
             "t1": "The plan changes right away. The difference is prorated and settled on your next bill.",
@@ -2649,7 +2649,7 @@
             "s2": "Under “Ad type”, choose “Site-wide ad”.",
             "s3": "Enter the “Title”, “Link URL”, “Description”, and “Image”. Add a video only if you want one.",
             "s4": "Choose the “Regions” and “Period”.",
-            "s5": "Check the “Total” and the notes below it, then select “Buy”. No refunds after you buy it.",
+            "s5": "Check the “Total” and the notes below it, select “Buy”, then select “Buy” again on the confirmation screen. No refunds after you buy it.",
             "s6": "Pay on the payment page. The ad starts running that day."
           },
           "tips": {
