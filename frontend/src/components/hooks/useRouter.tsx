@@ -2,6 +2,12 @@ import { ParsedUrlQuery, ParsedUrlQueryInput } from 'querystring'
 import { useRouter as useTanstackRouter, useRouterState } from '@tanstack/react-router'
 import { getLocale } from 'lib/i18n'
 
+declare module '@tanstack/react-router' {
+  interface HistoryState {
+    isOverlay?: boolean
+  }
+}
+
 type Url = string | { pathname: string; query?: ParsedUrlQueryInput }
 
 interface OutProps {
@@ -14,6 +20,10 @@ interface OutProps {
   buildUrl: (href: string) => string
   canBack: () => boolean
   back: () => void
+  isOverlayEntry: () => boolean
+  pushOverlay: () => void
+  popOverlay: () => void
+  watchOverlay: (onClose: () => void) => () => void
   reload: () => void
 }
 
@@ -58,6 +68,18 @@ export function useRouter(): OutProps {
     return true
   }
 
+  const isOverlayEntry = () => !!router.history.location.state.isOverlay
+  const pushOverlay = () => router.history.push(router.history.location.href, { isOverlay: true })
+
+  const popOverlay = () => {
+    if (isOverlayEntry()) router.history.back()
+  }
+
+  const watchOverlay = (onClose: () => void) =>
+    router.history.subscribe(() => {
+      if (!isOverlayEntry()) onClose()
+    })
+
   return {
     pathname,
     query,
@@ -68,6 +90,10 @@ export function useRouter(): OutProps {
     buildUrl: (href) => `${window.location.origin}${locale ? `/${locale}` : ''}${href}`,
     canBack: () => window.history.length > 1,
     back: () => router.history.back(),
+    isOverlayEntry,
+    pushOverlay,
+    popOverlay,
+    watchOverlay,
     reload: () => window.location.reload(),
   }
 

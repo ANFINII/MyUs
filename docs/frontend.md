@@ -443,6 +443,7 @@ const { t } = useTranslation()
 
 - 全画面はブラウザの Fullscreen API を使う。見本は `widgets/ImageViewer` と `widgets/Video/Skin`
 - Fullscreen API が無い端末と、スマホの縦向きの固定した画像・漫画は、画面いっぱいに重ねて出す
+- 重ねて出した表示は、戻る操作で閉じる。履歴は `useRouter` の `pushOverlay` で足す
 - スマホでは、横長の動画と画像だけを横向きにする。縦長のものと漫画は回さない
 
 ## アイコン

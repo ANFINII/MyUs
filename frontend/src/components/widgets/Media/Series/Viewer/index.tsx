@@ -33,7 +33,8 @@ export default function MediaSeriesViewer(props: Props): React.JSX.Element {
 
   const handleMove = async (ulid: string) => {
     handleLoading(true)
-    await router.push(`/media/${mediaPath}/${ulid}`)
+    const move = router.isOverlayEntry() ? router.replace : router.push
+    await move(`/media/${mediaPath}/${ulid}`)
     handleLoading(false)
   }
 
