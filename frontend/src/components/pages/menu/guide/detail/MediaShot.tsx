@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import GuideShot from './Shot'
 import style from './Detail.module.scss'
 
 const VIEW_KEYS = ['detail', 'list'] as const
@@ -20,7 +21,7 @@ export default function MediaShot(props: Props): React.JSX.Element {
 
   return (
     <div className={style.media}>
-      <img src={`/image/guide/${media}_${view}.jpg`} alt={`${t(`menu.guide.pages.${media}.title`)} ${viewLabels[view]}`} width="1208" height="680" className={style.shot} />
+      <GuideShot src={`/image/guide/${media}_${view}.jpg`} alt={`${t(`menu.guide.pages.${media}.title`)} ${viewLabels[view]}`} width="1208" height="680" />
       <div className={style.views}>
         {VIEW_KEYS.map((key) => (
           <button key={key} type="button" aria-pressed={view === key} className={style.view} onClick={() => setView(key)}>
