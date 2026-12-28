@@ -1,4 +1,3 @@
-import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { queryKeys } from 'lib/query/keys'
 import { deleteAdvertises } from 'api/internal/advertise'
@@ -9,6 +8,7 @@ import { adTypeParam } from 'utils/functions/common'
 import { dateLocal, toDate } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
+import { useListQuery } from 'components/hooks/useListQuery'
 import { usePagination } from 'components/hooks/usePagination'
 import { useReflect } from 'components/hooks/useReflect'
 import { useRouter } from 'components/hooks/useRouter'
@@ -38,11 +38,10 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const { formatDatetime } = useDatetime()
+  const { searchProps, handleFilter } = useListQuery()
   useReflect(items.some((a) => a.ulid === router.query.paid && a.status === AdStatus.Pending), queryKeys.manageAdvertiseAll)
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageAdvertiseAll, (ulids) => deleteAdvertises({ ulids }))
-
-  const [search, setSearch] = useState<string>(String(router.query.search ?? ''))
 
   const typeOptions = [
     { label: t('filter.all'), value: '' },
@@ -52,9 +51,6 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
 
   const filterItems = [{ key: 'type', label: t('manage.table.type'), value: adTypeParam(router.query) ?? '', options: typeOptions }]
 
-  const handleFilter = (values: Record<string, string>) => router.push({ pathname: router.pathname, query: { ...router.query, type: values.type || undefined, page: 1 } })
-  const handleSearchText = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
-  const handleSearch = () => router.push({ pathname: router.pathname, query: { ...router.query, search: search || undefined, page: 1 } })
   const handleCreate = () => router.push('/manage/advertise/create')
 
   const statusCell = (advertise: AdvertiseOut): React.ReactNode => {
@@ -177,7 +173,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   return (
     <Main title="Advertise" type="table" isFooter={false} button={button}>
       <ListCard
-        search={{ value: search, placeholder: t('filter.searchTitle'), onChange: handleSearchText, onSearch: handleSearch }}
+        search={searchProps}
         filter={{ items: filterItems, onApply: handleFilter }}
       >
         <DataListTable

@@ -10,6 +10,7 @@ import { SeriesOut, SeriesListOut } from 'api/schema/media/collection/series'
 import { FetchError, MediaType } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
+import { useListQuery } from 'components/hooks/useListQuery'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useSelectDelete } from 'components/hooks/useSelectDelete'
@@ -43,6 +44,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
+  const { handleFilter: handleQueryFilter } = useListQuery()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageSeriesAll, async (ulids) => Result.combine(await Promise.all(ulids.map((ulid) => deleteSeries(ulid)))))
@@ -71,7 +73,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   }
 
   const handleFilter = (values: Record<string, string>) => {
-    router.push({ pathname: router.pathname, query: { channel: values.channel, type: values.type || undefined } })
+    handleQueryFilter(values)
     handleClear()
   }
 
