@@ -12,6 +12,7 @@ interface Props {
   size?: string
   className?: string
   onClick?: React.MouseEventHandler
+  onLoad?: React.ReactEventHandler<HTMLImageElement>
   onError?: React.ReactEventHandler
 }
 

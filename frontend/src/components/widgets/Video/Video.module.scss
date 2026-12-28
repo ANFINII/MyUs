@@ -30,6 +30,30 @@
     touch-action: pinch-zoom;
   }
 
+  &.rotated {
+    &:popover-open {
+      top: 0;
+      right: auto;
+      bottom: auto;
+      left: 0;
+      width: 100dvh;
+      height: 100dvw;
+      transform: translateY(100dvh) rotate(-90deg);
+      transform-origin: top left;
+    }
+
+    .menu {
+      top: 50% !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: 50% !important;
+      width: 300px;
+      max-height: 80dvw;
+      border-radius: 12px;
+      transform: translate(-50%, -50%) rotate(-90deg);
+    }
+  }
+
   &:hover .big_play {
     background: rgba(0, 105, 255, 0.4);
     opacity: 1;

@@ -1,4 +1,4 @@
-import { KeyboardEvent, SyntheticEvent, useRef, useState } from 'react'
+import { KeyboardEvent, PointerEvent, SyntheticEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   AirPlayButton,
@@ -28,6 +28,7 @@ import { barColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { SKIP_SECONDS, getVolume, parseStartTime, saveVolume } from 'utils/functions/media/common'
 import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
+import { usePhonePortrait } from 'components/hooks/usePhonePortrait'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import { useVideoPip } from 'components/hooks/useVideoPip'
@@ -45,6 +46,7 @@ const RESUME_MIN_SECONDS = 10
 const RESUME_SAVE_SECONDS = 5
 const AD_BREAK_SECONDS = 600
 const AD_BREAK_END_SECONDS = 10
+const DOUBLE_TAP_MS = 300
 
 interface Props {
   src: string
@@ -66,6 +68,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
+  const isPhonePortrait = usePhonePortrait()
   const store = usePlayer()
   const duration = usePlayer((s) => s.duration)
   const { open, close } = useVideoPip()
@@ -74,8 +77,10 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const mediaRef = useRef<HTMLVideoElement>(null)
   const savedTimeRef = useRef<number>(0)
   const nextBreakRef = useRef<number>(AD_BREAK_SECONDS)
+  const lastTapRef = useRef<number>(0)
   const [isBreak, setIsBreak] = useState<boolean>(false)
   const [isFull, setIsFull] = useState<boolean>(false)
+  const [isLandscape, setIsLandscape] = useState<boolean>(false)
 
   const thumbnails = sceneThumbnails(scene, duration)
   const tracks = seriesItems.filter((item) => item.type !== VideoType.Short)
@@ -86,6 +91,8 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const prevLabel = prev ? t('video.prev', { title: prev.title }) : undefined
   const nextLabel = next ? t('video.next', { title: next.title }) : undefined
   const fullLabel = isFull ? t('video.fullscreenExit') : t('video.fullscreen')
+  const isRotate = isFull && isPhonePortrait && isLandscape
+  const handleResize = (e: SyntheticEvent<HTMLVideoElement>) => setIsLandscape(e.currentTarget.videoWidth > e.currentTarget.videoHeight)
   const handleVolumeChange = (e: SyntheticEvent<HTMLVideoElement>) => saveVolume(e.currentTarget.volume)
 
   const handleFull = () => {
@@ -106,6 +113,15 @@ export default function VideoSkin(props: Props): React.JSX.Element {
     if (e.key === 't') onTheater?.()
     if (e.key === 'f' && !isAdvertise) handleFull()
     if (e.key === 'Escape' && isFull && !(e.target as Element).closest('[role="menu"]')) handleFull()
+  }
+
+  const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (!isRotate || e.pointerType !== 'touch' || (e.target as Element).closest('button, [role="slider"], [role="menu"]')) return
+    const isDouble = e.timeStamp - lastTapRef.current < DOUBLE_TAP_MS
+    lastTapRef.current = isDouble ? 0 : e.timeStamp
+    if (!isDouble) return
+    const key = e.clientY > window.innerHeight / 2 ? 'ArrowLeft' : 'ArrowRight'
+    e.currentTarget.dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true }))
   }
 
   const handleContainer = (el: HTMLDivElement | null) => {
@@ -171,7 +187,8 @@ export default function VideoSkin(props: Props): React.JSX.Element {
     <Container
       ref={handleContainer}
       onKeyDown={handleKeyDown}
-      className={cx(style.player, isTheater && style.theater)}
+      onPointerUp={handlePointerUp}
+      className={cx(style.player, isTheater && style.theater, isRotate && style.rotated)}
       style={{ '--bar-color': barColorMap[user.barColor] } as React.CSSProperties}
     >
       <HlsJsVideo
@@ -183,6 +200,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
         onLoadedMetadata={handleLoadedMetadata}
         onPause={isAdvertise ? undefined : handlePause}
         onPlay={isAdvertise ? undefined : handleWatchPlay}
+        onResize={handleResize}
         onTimeUpdate={isAdvertise ? undefined : handleTimeUpdate}
         onVolumeChange={handleVolumeChange}
         className={style.media}
@@ -222,7 +240,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
       <Controls.Root>
         <Controls.Content className={style.content}>
-          <TimeSlider.Root className={style.time_slider}>
+          <TimeSlider.Root orientation={isRotate ? 'vertical' : 'horizontal'} className={style.time_slider}>
             <TimeSlider.Track className={style.track}>
               <TimeSlider.Buffer className={style.buffer} />
               <TimeSlider.Fill className={style.fill} />
@@ -338,8 +356,12 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
       <Gesture type="tap" action="togglePaused" pointer="mouse" />
       <Gesture type="tap" action="toggleControls" pointer="touch" />
-      <Gesture type="doubletap" action="seekStep" value={-SKIP_SECONDS} region="left" />
-      <Gesture type="doubletap" action="seekStep" value={SKIP_SECONDS} region="right" />
+      {!isRotate && (
+        <>
+          <Gesture type="doubletap" action="seekStep" value={-SKIP_SECONDS} region="left" />
+          <Gesture type="doubletap" action="seekStep" value={SKIP_SECONDS} region="right" />
+        </>
+      )}
 
       <ErrorDialog.Root>
         <ErrorDialog.Popup className={style.error}>
