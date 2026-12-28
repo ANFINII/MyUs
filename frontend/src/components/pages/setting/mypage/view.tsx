@@ -19,6 +19,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
 import LightBox from 'components/widgets/LightBox'
+import TextLink from 'components/widgets/TextLink'
 import style from '../Setting.module.scss'
 
 interface Props {
@@ -86,7 +87,12 @@ export default function SettingMypage(props: Props): React.JSX.Element {
           {!seller.isEnabled && seller.canRegister && (
             <HStack justify="between" gap="8">
               {t('setting.mypage.sellerNone')}
-              <Button name={t('setting.mypage.sellerRegister')} color="blue" size="s" loading={loading} onClick={handleSellerOnboard} />
+              <HStack align="center" gap="8">
+                <TextLink href="/menu/guide/seller" isNewTab>
+                  {t('setting.mypage.sellerGuide')}
+                </TextLink>
+                <Button name={t('setting.mypage.sellerRegister')} color="blue" size="s" loading={loading} onClick={handleSellerOnboard} />
+              </HStack>
             </HStack>
           )}
         </TableRow>

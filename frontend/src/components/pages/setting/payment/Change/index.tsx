@@ -103,7 +103,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
           ))}
         </div>
 
-        <TextLink href="/menu/guide#plan" className={style.detail_link} isNewTab>
+        <TextLink href="/menu/guide/plan-compare" className={style.detail_link} isNewTab>
           {t('setting.payment.detail.open')}
         </TextLink>
 

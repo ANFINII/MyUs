@@ -133,6 +133,7 @@ export const pageTitleMap: Record<string, (t: TFunction) => string> = {
   '/menu/follower': () => 'Follower',
   '/menu/overview': (t) => t('menu.overview.title'),
   '/menu/guide': (t) => t('menu.guide.title'),
+  '/menu/guide/$key': (t) => t('menu.guide.title'),
   '/menu/userpolicy': (t) => t('menu.userpolicy.title'),
   '/menu/privacy': (t) => t('menu.privacy.title'),
   '/menu/commerce': (t) => t('menu.commerce.title'),

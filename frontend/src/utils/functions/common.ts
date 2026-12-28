@@ -4,6 +4,7 @@ import { ChannelOut } from 'api/schema/channel'
 import { HomeOut } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { AdType, AnalyticsCompareMetric, AnalyticsPeriod, MediaSort, MediaType, QuipTab, VideoType } from 'utils/constants/enum'
+import { GuideKey } from 'utils/constants/guide'
 
 export const PAGE_SIZE = 50
 export const QUIP_PAGE_SIZE = 100
@@ -196,3 +197,5 @@ export const aiAnalyticsSections = (text: string): { head: string; items: string
   }
   return sections
 }
+
+export const guidePath = (key: GuideKey): string => `/menu/guide/${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`

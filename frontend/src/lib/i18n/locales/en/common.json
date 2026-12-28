@@ -982,7 +982,8 @@
       "membershipSellerHint": "To open a membership, register an account to receive your earnings.",
       "membershipCreated": "Membership opened",
       "membershipSaved": "Membership saved",
-      "membershipDeleted": "Membership closed"
+      "membershipDeleted": "Membership closed",
+      "sellerGuide": "See how to register"
     },
     "channelCreate": {
       "title": "Create channel",
@@ -1052,7 +1053,8 @@
       "aiConnect": "Connect",
       "aiDisconnect": "Disconnect",
       "aiConnectDone": "Connected to AI",
-      "aiDisconnectDone": "Disconnected from AI"
+      "aiDisconnectDone": "Disconnected from AI",
+      "aiGuide": "See how to connect"
     },
     "notification": {
       "title": "Notification settings",
@@ -1951,55 +1953,779 @@
     },
     "guide": {
       "title": "User Guide",
-      "eyebrow": "USER GUIDE",
       "heading": "MyUs User Guide",
-      "lead": "Release your animated music video as a Video. Put the song on Audio so people can listen again and again. Write the behind-the-scenes story on a Blog, and unfold the story inside the MV as a Comic. Turn the best scene into a single illustration on Picture. Then talk through theories with your viewers on Chat. One work, six ways to enjoy it. With MyUs, all of it comes together in one channel!",
-      "points": {
-        "p1": "Six media in one place",
-        "p2": "Connect stories with series",
-        "p3": "Feedback fuels your next work"
+      "lead": "Find out what each feature does and how to do what you want.",
+      "search": "Search the guide",
+      "empty": "No guides found",
+      "need": "Before you start",
+      "steps": "Steps",
+      "howto": "How to use",
+      "tips": "Good to know",
+      "next": "Next steps",
+      "sections": {
+        "feature": "Explore features",
+        "goal": "Find what you want to do",
+        "external": "External services"
       },
-      "start": {
-        "nav": "Getting started",
-        "eyebrow": "GETTING STARTED",
-        "title": "Your first post",
-        "lead": "When you sign up, a channel is created for you. All that's left is to upload your work.",
-        "steps": {
-          "signup": {
-            "title": "Sign up",
-            "text": "Enter your email address and we'll send you a sign-up link. Open it to finish signing up.",
-            "link": "Sign up"
+      "groups": {
+        "user": "User",
+        "setting": "Settings",
+        "media": "Media",
+        "collect": "Organize works",
+        "connect": "Interact",
+        "record": "Notifications and history",
+        "plan": "Plans",
+        "post": "Post",
+        "manage": "Manage",
+        "analytics": "Analytics",
+        "sale": "Sell",
+        "membership": "Membership",
+        "advertise": "Ads",
+        "stripe": "Stripe",
+        "aiCompany": "AI companies"
+      },
+      "pages": {
+        "signup": {
+          "title": "Sign up",
+          "lead": "With an account, you can post, follow, and comment.",
+          "need": {
+            "n1": "An email address"
           },
-          "mypage": {
-            "title": "Set up your page",
-            "text": "Add a banner and a bio. They appear on your user page, so they are the first thing visitors see. Set your avatar under Account.",
-            "link": "Go to My page"
+          "steps": {
+            "s1": "Select “Sign up” on the login page.",
+            "s2": "Enter your “Email address” and select “Send”. By sending, you agree to the terms of service and privacy policy.",
+            "s3": "Open the link in the email. It expires in 12 hours.",
+            "s4": "Enter your name, username, display name, password, date of birth, gender, and country/region.",
+            "s5": "Select “Sign up”."
           },
-          "post": {
-            "title": "Post your work",
-            "text": "Choose a media type from the cloud icon at the top right. Add a title, description, and category, then post. Add hashtags on the work's page after posting.",
-            "link": "Go to Manage"
+          "tips": {
+            "t1": "Your username is used to log in. Your display name is the name shown on screen.",
+            "t2": "Your first channel is created when you sign up."
+          }
+        },
+        "login": {
+          "title": "Login and password",
+          "lead": "If you forget your password, you can set a new one by email.",
+          "steps": {
+            "s1": "Enter your “Username or email address” and “Password”, then select “Log in”.",
+            "s2": "If you forgot your password, select “Reset password”.",
+            "s3": "Enter your “Email address”, select “Send”, and open the link in the email.",
+            "s4": "Enter the new password twice and select “Set password”."
+          }
+        },
+        "profile": {
+          "title": "Account settings",
+          "lead": "Change your avatar, display name, address, and more.",
+          "steps": {
+            "s1": "Open “Account” from your avatar at the top right and select “Edit”.",
+            "s2": "Update your avatar, username, display name, name, and other details.",
+            "s3": "For a Japanese address, enter the “Postal code” and select “Fill in address” to fill in the prefecture, city, and town.",
+            "s4": "Select “Save”."
+          }
+        },
+        "mypage": {
+          "title": "My page settings",
+          "lead": "Set up the user page that other people see.",
+          "steps": {
+            "s1": "Open “My page” from your avatar at the top right and select “Edit”.",
+            "s2": "Add a banner image, email address, and bio.",
+            "s3": "Select “Save”.",
+            "s4": "Select “User page” to check how it looks."
           },
-          "deliver": {
-            "title": "Collect and share",
-            "text": "Put ongoing works into a series in story order. For people who love your work, you can offer ways to enjoy it more deeply.",
-            "link": "See plans"
+          "tips": {
+            "t1": "The email address you enter here is shown on your user page."
+          }
+        },
+        "password": {
+          "title": "Change password",
+          "lead": "Replace your current password with a new one.",
+          "steps": {
+            "s1": "Open “Account” from your avatar at the top right and select “Change password”.",
+            "s2": "Enter your “Current password”, then the new password twice.",
+            "s3": "Select “Save”."
+          },
+          "tips": {
+            "t1": "Passwords are 8–16 letters and numbers."
+          }
+        },
+        "withdrawal": {
+          "title": "Delete account",
+          "lead": "Once you delete your account, you can no longer use it. This action cannot be undone.",
+          "steps": {
+            "s1": "Open “Delete account” from your avatar at the top right.",
+            "s2": "Read the notes and select “Continue to delete account”.",
+            "s3": "Enter your “Password” and select “Delete account”."
+          },
+          "tips": {
+            "t1": "If you have a paid plan, it will be canceled when you delete your account, and you will not be billed again. You will not be able to use the remaining period after deleting your account."
+          }
+        },
+        "custom": {
+          "title": "Custom settings",
+          "lead": "Change how things look for you, such as site-wide ads, search tags, watch history, and progress bar colors.",
+          "steps": {
+            "s1": "Open “Custom” from your avatar at the top right and select “Edit”.",
+            "s2": "Turn site-wide ads, search tags, and watch history on or off, and choose the progress bar and player colors.",
+            "s3": "Select “Save”."
+          },
+          "tips": {
+            "t1": "You can turn off site-wide ads only on plans that support it. Check the table in “Compare plans”."
+          }
+        },
+        "notification": {
+          "title": "Notification settings",
+          "lead": "Receive only the notifications you need.",
+          "steps": {
+            "s1": "Open “Notification settings” from the bell at the top right and select “Edit”.",
+            "s2": "Turn on the notifications you want and turn off the rest.",
+            "s3": "Choose the “Notification sound range”.",
+            "s4": "Select “Save”."
+          }
+        },
+        "aiConnect": {
+          "title": "Connect AI",
+          "lead": "Add an API key from Gemini, OpenAI, or Claude to use AI in chats, the blog editor, and analytics. You pay each AI company directly.",
+          "need": {
+            "n1": "An API key from an AI company",
+            "n2": "A plan that includes AI"
+          },
+          "steps": {
+            "s1": "Open Custom settings and select “Edit”.",
+            "s2": "Under “AI”, paste the key into the “API key” field for the company you use, then select “Connect”. If you can’t type in the field, check the plan table for plans that include AI.",
+            "s3": "You’re done when it shows “Connected”. The connection is kept even if you don’t select “Save”.",
+            "s4": "If you connect two or more, choose the one you usually use and select “Save”. It is marked “Default”."
+          },
+          "tips": {
+            "t1": "Even when connected, AI may fail if you haven’t set up payment with the AI company.",
+            "t2": "To stop, select “Disconnect”. The key saved on MyUs is deleted too."
+          }
+        },
+        "video": {
+          "title": "Video",
+          "lead": "Post videos for your viewers. In the list, videos play when you hover over them, and on the detail page you can control playback with the keyboard or a double tap.",
+          "steps": {
+            "s1": "In Manage, open Video and choose a video file and a thumbnail.",
+            "s2": "Large files are sent in parts, so uploads rarely stop midway. Do not close or reload the tab until the upload finishes.",
+            "s3": "After upload, the video is first published at up to 480p. Higher qualities are added as soon as they finish converting.",
+            "s4": "When you create a video, choose Videos or Shorts. Shorts must be portrait and up to 3 minutes. You can’t change the type later."
+          },
+          "tips": {
+            "t1": "← → or J and L skip 10 seconds, Space or K plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, I opens picture-in-picture, and T toggles theater mode.",
+            "t2": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
+            "t3": "Hover over the progress bar to see a small preview of that scene.",
+            "t4": "You can choose the quality, and AirPlay is supported.",
+            "t5": "In a series, use the previous and next buttons to move between videos. The next one plays when a video ends.",
+            "t6": "Shorts appear one at a time in a vertical feed under the Shorts tab and play right there. The controls above are for regular videos.",
+            "t7": "After upload, your file is converted for smooth playback. A video appears in lists and on its detail page as soon as a version at up to 480p is ready, and higher qualities are added later. Audio appears once its conversion finishes. You can check the progress under Conversion status in the Manage list.",
+            "t8": "Your browser remembers where you stopped, and the next time you open the video, it continues from there automatically. Up to 50 videos are remembered."
+          },
+          "liveSteps": {
+            "s1": "To go live, open Video in Manage, choose the Live type, and set a start time and a thumbnail. No video file is needed.",
+            "s2": "Enter the stream URL and stream key shown after creation into streaming software such as OBS to start.",
+            "s3": "When the stream ends, the recording becomes the archive of the same video."
+          },
+          "liveTips": {
+            "t1": "Live quality is up to 720 on the short side. A higher quality stops the stream.",
+            "t2": "Each broadcaster can stream up to 5 hours a month, with up to 30 hours of total watch time. The stream stops beyond that.",
+            "t3": "Viewers see the stream about 5 seconds behind. Comments appear right away during the stream.",
+            "t4": "If the connection drops, the stream continues when you reconnect within 60 seconds.",
+            "t5": "If your plan changes during a stream, such as by canceling, the stream stops."
+          }
+        },
+        "audio": {
+          "title": "Audio",
+          "lead": "Post songs and audiobooks. Playback continues in the mini player as you move between pages, and lyrics light up in time with the music.",
+          "steps": {
+            "s1": "In Manage, open Audio and choose an audio file and a cover image.",
+            "s2": "Use Add lyric timing to record a time for each line while the song plays.",
+            "s3": "To offer hi-res audio, upload a 24bit FLAC on the create or edit page and set a price."
+          },
+          "tips": {
+            "t1": "MP3 files are used as is. WAV, FLAC, AAC, and others are converted to 320kbps MP3 for playback.",
+            "t2": "Audio below 192kbps is not accepted.",
+            "t3": "Click a cover in the list, or the play button on the detail page, to play in the mini player. When it ends, the next song plays.",
+            "t4": "Click a timed lyric line to play from there.",
+            "t5": "Hi-Res audio supports 48kHz to 192kHz.",
+            "t6": "Audio below 192kbps isn't accepted because conversion can't improve its sound. Upload the original source, such as WAV or FLAC, or a file with a higher bitrate.",
+            "t7": "We measure each song's loudness on upload and lower the volume of songs that are too loud during playback. The file itself is not changed."
+          }
+        },
+        "blog": {
+          "title": "Blog",
+          "lead": "Write novels, travel stories, or notes on how you make things. Add headings and images, and make the rest of an article paid if you like.",
+          "steps": {
+            "s1": "In Manage, open Blog and write in the editor. You can use headings, bold, lists, images, and more.",
+            "s2": "Write the part you want to make paid in the paid section, and set a price.",
+            "s3": "If you have set up AI, the AI button in the editor offers proofreading, formatting, and design. You can also have AI rewrite the text you select."
+          },
+          "tips": {
+            "t1": "The paid part is shown only to the author and to people who have it.",
+            "t2": "Everyone else sees a box for getting it."
+          }
+        },
+        "comic": {
+          "title": "Comic",
+          "lead": "Upload a comic page by page and post it one episode at a time. Make the first few pages a free preview and offer the rest.",
+          "steps": {
+            "s1": "In Manage, open Comic and choose a cover and page images.",
+            "s2": "You can add, remove, and reorder pages later.",
+            "s3": "To make it paid, choose how many pages to preview and set a price."
+          },
+          "tips": {
+            "t1": "Pages other than the cover are stored where they can't be opened directly.",
+            "t2": "Page URLs expire after an hour, so they can't be read if they leak.",
+            "t3": "Put episodes into a series so readers can follow them in order. At the first and last page, you can choose to read the previous or next comic."
+          }
+        },
+        "picture": {
+          "title": "Picture",
+          "lead": "Show photos and illustrations at the quality you uploaded them. When you offer the originals, you can also decide whether commercial use is allowed.",
+          "steps": {
+            "s1": "In Manage, open Picture, choose up to 5 images and the thumbnail shown in lists.",
+            "s2": "Set a price on the create or edit page to offer the originals.",
+            "s3": "Use the switch to choose whether commercial use is allowed."
+          },
+          "tips": {
+            "t1": "Images are stored as is without resizing. Data such as the shooting location is removed, and only the orientation is kept.",
+            "t2": "On the detail page you can switch between images and see their width and height.",
+            "t3": "People who get them can download all the images at once.",
+            "t4": "In a series, you can move to the previous or next post from the first and last image.",
+            "t5": "Uploaded images are saved as they are, without conversion. Details such as the shooting location are removed, and only the orientation is kept. Thumbnails, including the row under the image on the detail page, are resized so they load quickly."
+          }
+        },
+        "chat": {
+          "title": "Chat",
+          "lead": "Open a room for a topic and talk with people around the world. Like a message board, you can split conversations into threads. You can also make joining paid and host Q&A sessions or meetups.",
+          "steps": {
+            "s1": "In Manage, open Chat and choose a topic, description, and thumbnail to open a room.",
+            "s2": "You can set a deadline for posting. Without one, there is no deadline.",
+            "s3": "Reply to a message to start a thread.",
+            "s4": "To make it paid, set a price on the create or edit page. If the chat has a deadline, also set when sales close."
+          },
+          "tips": {
+            "t1": "Messages reach everyone in the room right away.",
+            "t2": "You can write messages with bold, lists, and more.",
+            "t3": "After the deadline, the room can still be read but not posted to.",
+            "t4": "Only buyers and the creator can join a paid chat. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase.",
+            "t5": "Paste a link to a message and the original message appears as a card. People who are not in the chat cannot see its contents.",
+            "t6": "With voice input, what you say turns into text in the input box.",
+            "t7": "Ask AI and the reply goes into the input box. If you paste a chat message URL into your question, the text of that message is read too. You can edit it before posting, and the posted message gets an \"AI reply\" mark. You need to set up AI first."
+          }
+        },
+        "channel": {
+          "title": "Channel",
+          "lead": "Keep a separate channel for each activity. Viewers can subscribe to channels they like.",
+          "tips": {
+            "t1": "Your first channel is created when you sign up.",
+            "t2": "Create new channels from Channel in Manage."
+          }
+        },
+        "series": {
+          "title": "Series",
+          "lead": "Line up a serialized comic or the songs of an album in the order you choose. The next parts appear in order beside the detail page.",
+          "tips": {
+            "t1": "On the Series page in Manage, you can create, rename, add posts, and reorder.",
+            "t2": "A post can belong to only one series.",
+            "t3": "Posts in the same series appear in order beside the detail page.",
+            "t4": "Series also appear in the Series tab of your user page.",
+            "t5": "Series you made stay visible after you cancel."
+          }
+        },
+        "playlist": {
+          "title": "Playlist",
+          "lead": "Viewers collect their favorite audio and play it back to back. Make it public to show it on their user page.",
+          "tips": {
+            "t1": "Add songs with the + on the audio detail page, or the + that appears when you hover over a card. You can create a new playlist on the spot.",
+            "t2": "A playlist holds up to 200 songs. Each song can be added once.",
+            "t3": "Play all to hear them in order in the mini player.",
+            "t4": "Songs from other people's channels can be gathered into one and played in a row.",
+            "t5": "After you cancel, you can still view, play, add songs to, edit, and delete them."
+          }
+        },
+        "follow": {
+          "title": "Follow",
+          "lead": "Follow people you like to get notified of their new posts. See who you follow from the side menu, and your followers from that page."
+        },
+        "subscribe": {
+          "title": "Subscribe",
+          "lead": "Subscribe to a channel rather than a person, to follow one activity at a time."
+        },
+        "comment": {
+          "title": "Comments and likes",
+          "lead": "Comment on works and reply to comments. You can like both works and comments."
+        },
+        "share": {
+          "title": "Sharing",
+          "lead": "Copy a link from Share on a work's detail page. For videos and audio, you can also copy a link that starts at the current position. Quip share posts the work's title and URL to Quip."
+        },
+        "quip": {
+          "title": "Quip",
+          "lead": "Post short text and images apart from your works. Open it from the entrance in the header and browse Following, Trending, and Latest. A post can have up to 300 characters and 4 images."
+        },
+        "related": {
+          "title": "Parent and related works",
+          "lead": "Link up to 10 parent works to your own work. A parent must be public and made before your work. Works linked to a work appear in its related works list from the detail page."
+        },
+        "notice": {
+          "title": "Notifications",
+          "lead": "See posts, follows, likes, replies, mentions, reposts, related works, and view counts together under the bell at the top right. Choose what you receive in notification settings. Chat replies and mentions pop up at the top right on any screen. You can also choose the notification sound range in notification settings."
+        },
+        "searchTag": {
+          "title": "Search tags",
+          "lead": "Save up to 20 words you search often. Search in one click from the tag bar, and reorder them as you like. You can hide the tag bar in custom settings."
+        },
+        "watch": {
+          "title": "Watch later and history",
+          "lead": "Add a video to Watch later from its card. Works you viewed stay in your history, newest first, and shape the Recommended order. You can stop recording in custom settings."
+        },
+        "planCompare": {
+          "title": "Compare plans",
+          "lead": "Basic features such as posting, comments, and follows are available on the Free plan. Paid plans renew automatically every month, and you can cancel anytime. You pay in yen."
+        },
+        "planApply": {
+          "title": "Buy a plan",
+          "lead": "A paid plan unlocks more features.",
+          "steps": {
+            "s1": "On the Plans page, select “Change plan” and choose a plan.",
+            "s2": "Check the price and select “Buy”. The first time, you go to the payment page."
+          }
+        },
+        "planChange": {
+          "title": "Change your plan",
+          "lead": "Switch from your current paid plan to another one.",
+          "steps": {
+            "s1": "On the Plans page, select “Change plan” and choose a plan.",
+            "s2": "Check the price and select “Buy”."
+          },
+          "tips": {
+            "t1": "The plan changes right away. The difference is prorated and settled on your next bill.",
+            "t2": "If you downgrade your plan, works that already have a price stay available."
+          }
+        },
+        "planPayment": {
+          "title": "Change your payment method",
+          "lead": "Change the card you pay with.",
+          "steps": {
+            "s1": "On the Plans page, select “Update payment method”.",
+            "s2": "You go to Stripe, our payment provider. Follow the instructions there."
+          }
+        },
+        "planCancel": {
+          "title": "Cancel your plan",
+          "lead": "After you cancel, you can keep using your plan until the next renewal date.",
+          "steps": {
+            "s1": "On the Plans page, select “Change plan”.",
+            "s2": "On the next page, select “Cancel subscription”, then select it again to confirm."
+          },
+          "tips": {
+            "t1": "Your series and playlists stay after you cancel. To create or edit a series, switch back to a paid plan."
+          }
+        },
+        "planResume": {
+          "title": "Undo a cancellation",
+          "lead": "You can undo it until the next renewal date.",
+          "steps": {
+            "s1": "On the Plans page, select “Undo cancellation”."
+          }
+        },
+        "firstPost": {
+          "title": "Your first post",
+          "lead": "Release your animated music video as a Video. Put the song on Audio so people can listen again and again. Write the behind-the-scenes story on a Blog, and unfold the story inside the MV as a Comic. Turn the best scene into a single illustration on Picture. Then talk through theories with your viewers on Chat. One work, six ways to enjoy it. With MyUs, all of it comes together in one channel!",
+          "steps": {
+            "s1": "Sign up: Enter your email address and we'll send you a sign-up link. Open it to finish signing up.",
+            "s2": "Set up your page: Add a banner and a bio. They appear on your user page, so they are the first thing visitors see. Set your avatar under Account.",
+            "s3": "Post your work: Choose a media type from the cloud icon at the top right. Add a title, description, and category, then post. Add hashtags on the work's page after posting.",
+            "s4": "Collect and share: Put ongoing works into a series in story order. For people who love your work, you can offer ways to enjoy it more deeply."
+          },
+          "tips": {
+            "t1": "When you sign up, a channel is created for you. All that's left is to upload your work.",
+            "t2": "Every media type supports likes, view counts, categories, hashtags, and public or private posts. All but Chat also support comments."
+          }
+        },
+        "publish": {
+          "title": "Public and private",
+          "lead": "Choose whether a work is visible and when it is published.",
+          "steps": {
+            "s1": "In Manage, open the create or edit page of a work.",
+            "s2": "Turn “Publish” on to show the work, or off to hide it.",
+            "s3": "To publish it later, set “Publish at” to a future time.",
+            "s4": "Select “Create” for a new work, or “Save” for one you have already posted."
+          },
+          "tips": {
+            "t1": "Once the publish time has passed, you can’t change it."
+          }
+        },
+        "hashtag": {
+          "title": "Hashtags",
+          "lead": "Add up to 20 hashtags on the work’s detail page after posting.",
+          "steps": {
+            "s1": "Open the detail page of your work.",
+            "s2": "Select “＋ #Tags”. If it already has tags, open “#Tags” and select “＋ Add”.",
+            "s3": "Enter a tag name and select “Add”. Drag to reorder.",
+            "s4": "Select “Save”."
+          }
+        },
+        "manageView": {
+          "title": "The Manage page",
+          "lead": "Choose a media type in Manage to see a list of the works you posted.",
+          "terms": {
+            "d1": {
+              "name": "New",
+              "text": "Creates a new work."
+            },
+            "d2": {
+              "name": "Search by title and Filter",
+              "text": "Narrow the list to the works you want."
+            },
+            "d3": {
+              "name": "Checkboxes",
+              "text": "Select works. The one in the header selects every work on this page."
+            },
+            "d4": {
+              "name": "Title",
+              "text": "Opens the edit page."
+            },
+            "d5": {
+              "name": "Column headers",
+              "text": "Select a header such as Views or Published at to sort."
+            },
+            "d6": {
+              "name": "Conversion status",
+              "text": "Shows the conversion progress of videos and audio."
+            },
+            "d7": {
+              "name": "Details",
+              "text": "Select the icon to open the work’s detail page."
+            },
+            "d8": {
+              "name": "Public",
+              "text": "Shows the current state only. To change it, switch “Publish” on the edit page."
+            }
+          },
+          "tips": {
+            "t1": "For chats, threads, participants, and the deadline are shown instead of views."
+          }
+        },
+        "manageSearch": {
+          "title": "Search and filter",
+          "lead": "Find the work you want among many.",
+          "steps": {
+            "s1": "Open “Manage posts” from the cloud icon at the top right and choose a media type.",
+            "s2": "Type in “Search by title” and press Enter.",
+            "s3": "Select “Filter” and choose the channel, status, audience, and category.",
+            "s4": "Select “Apply”."
+          },
+          "tips": {
+            "t1": "The list shows works from the selected channel. To see another channel, change it in “Filter”."
+          }
+        },
+        "manageSort": {
+          "title": "Sort",
+          "lead": "Sort by most views, newest first, and more.",
+          "steps": {
+            "s1": "Open “Manage posts” from the cloud icon at the top right and choose a media type.",
+            "s2": "Select a column header. “↓” appears, and the list is sorted from highest or newest.",
+            "s3": "Select it again to switch to “↑”, from lowest or oldest."
+          },
+          "tips": {
+            "t1": "You can sort by title, views, likes, public, and published at. Chats can also be sorted by threads, participants, and deadline.",
+            "t2": "Only the page you are on is sorted. If you have many works, search or filter first.",
+            "t3": "The order resets when you reopen the page."
+          }
+        },
+        "manageEdit": {
+          "title": "Edit and delete",
+          "lead": "Edit or delete the works you posted.",
+          "steps": {
+            "s1": "Open “Manage posts” from the cloud icon at the top right and choose a media type.",
+            "s2": "To edit, select the work’s title, make changes, and select “Save”.",
+            "s3": "To delete, check the works. You can select as many as you like.",
+            "s4": "Select “Delete”, then select it again to confirm."
+          },
+          "tips": {
+            "t1": "If even one person has a work, you can't make it free or delete it. This keeps it available to the people who have it."
+          }
+        },
+        "encode": {
+          "title": "Conversion status",
+          "lead": "After upload, your file is converted for smooth playback. A video appears in lists and on its detail page as soon as a version at up to 480p is ready, and higher qualities are added later. Audio appears once its conversion finishes. You can check the progress under Conversion status in the Manage list.",
+          "steps": {
+            "s1": "In Manage, choose Video or Audio.",
+            "s2": "Check “Conversion status” in the list."
+          },
+          "terms": {
+            "d1": {
+              "name": "Converting",
+              "text": "Wait until the conversion finishes."
+            },
+            "d2": {
+              "name": "Done (converting higher quality)",
+              "text": "It can already be watched. Higher qualities are added later."
+            },
+            "d3": {
+              "name": "Done",
+              "text": "The conversion is finished."
+            },
+            "d4": {
+              "name": "Conversion failed",
+              "text": "Upload the file again."
+            }
+          }
+        },
+        "purchase": {
+          "title": "Purchases and sales",
+          "lead": "Check what you bought and what you sold.",
+          "steps": {
+            "s1": "In Manage, open “Purchase”.",
+            "s2": "Switch between tabs. “Purchases” lists what you bought, “Sales” what you sold, “Ad earnings” your monthly ad share, and “Memberships” the channels you joined.",
+            "s3": "To save your sales statement as a CSV file, choose the year under “Sales” and select “Download statement”."
+          },
+          "tips": {
+            "t1": "“Sales” and “Ad earnings” appear only if you registered a payout account."
+          }
+        },
+        "analytics": {
+          "title": "Read the numbers",
+          "lead": "See views, watch time, sources, earnings, and more in charts.",
+          "need": {
+            "n1": "A plan that includes analytics"
+          },
+          "steps": {
+            "s1": "In Manage, open “Analytics”.",
+            "s2": "Switch between “Overview”, “Viewers”, “Sources”, “Works”, and “Earnings”.",
+            "s3": "Select “Compare works” to compare your last 5 works from their publish dates."
+          }
+        },
+        "analyticsRange": {
+          "title": "Choose a period",
+          "lead": "Besides 7 days, 28 days, 90 days, and 1 year, you can choose dates.",
+          "need": {
+            "n1": "A plan that includes analytics"
+          },
+          "steps": {
+            "s1": "In Analytics, select “Custom range”.",
+            "s2": "Select “Yesterday”, “This month”, or “Last month” to switch to that period.",
+            "s3": "To choose dates, set “From” and “To”, then select “Show this range”."
+          },
+          "tips": {
+            "t1": "You can choose up to 365 days, up to today."
+          }
+        },
+        "analyticsAi": {
+          "title": "AI analysis",
+          "lead": "Have AI interpret the numbers for the period you chose.",
+          "need": {
+            "n1": "A plan that includes analytics",
+            "n2": "A connected AI"
+          },
+          "steps": {
+            "s1": "Under “AI analysis” in Analytics, select “Analyze”.",
+            "s2": "To keep the result, select “Save”.",
+            "s3": "See the results you kept under “Saved analyses”."
+          }
+        },
+        "sale": {
+          "title": "Sell paid content",
+          "lead": "Put a price on audio, blogs, comics, pictures, and chats.",
+          "need": {
+            "n1": "A registered payout account",
+            "n2": "A plan that lets you sell paid content"
+          },
+          "steps": {
+            "s1": "In Manage, choose Audio, Blog, Comic, Picture, or Chat, and open the create or edit page.",
+            "s2": "Turn on “Sell this”. If you can’t, follow the message below it to check your plan or payout account.",
+            "s3": "Enter a “Price” in steps of 10 yen. The allowed range is in the table below.",
+            "s4": "Fill in the fields for the media type.",
+            "s5": "Select “Create” for a new work, or “Save” for one you have already posted."
+          },
+          "media": {
+            "audio": "For audio, choose a 24-bit FLAC file at 48kHz to 192kHz under “Hi-Res audio (FLAC)”.",
+            "blog": "For a blog, write the part only buyers can read in “Paid section”.",
+            "comic": "For a comic, enter how many pages can be previewed in “Free pages”.",
+            "picture": "For pictures, decide whether to turn on “Allow buyers to use it commercially”.",
+            "chat": "For a chat, only if you set a “Period”, set “Sales close” to a date before the period ends."
+          }
+        },
+        "saleStop": {
+          "title": "Stop selling",
+          "lead": "No one new can buy it. People who bought it keep access.",
+          "steps": {
+            "s1": "In Manage, open the edit page of the work.",
+            "s2": "Turn on “Stop selling”.",
+            "s3": "Select “Save”."
+          }
+        },
+        "earning": {
+          "title": "Earnings and rules",
+          "lead": "Offer ways for fans to enjoy your work more deeply, right on the work's page without going to another site. The support you receive helps you make your next work.",
+          "tips": {
+            "t1": "Prices are set in yen. Only users whose country/region is Japan can register an account and sell.",
+            "t2": "If even one person has a work, you can't make it free or delete it. This keeps it available to the people who have it.",
+            "t3": "For pictures, the creator decides whether supporters may use them commercially."
+          }
+        },
+        "membershipOpen": {
+          "title": "Open a membership",
+          "lead": "Get monthly support for each channel.",
+          "need": {
+            "n1": "A registered payout account",
+            "n2": "A channel with 1,000 or more subscribers",
+            "n3": "A plan that lets you open a membership"
+          },
+          "steps": {
+            "s1": "In Manage, open Channel and select the channel name to open its edit page.",
+            "s2": "Select “Open” in the “Membership” field.",
+            "s3": "Turn on “Open a membership”. If you can’t, the message below it tells you what is missing.",
+            "s4": "Enter the “Monthly price” and “Introduction”, then select “Open”."
+          },
+          "tips": {
+            "t1": "Write an intro of up to 500 characters, and put the perks in it. It is shown on the wall that people see before they join.",
+            "t2": "Set the monthly price between 300 and 10,000."
+          }
+        },
+        "membershipLimited": {
+          "title": "Members-only posts",
+          "lead": "Post works that only members can see.",
+          "need": {
+            "n1": "An open membership"
+          },
+          "steps": {
+            "s1": "In Manage, open the create or edit page of a work.",
+            "s2": "Turn on “Members only”.",
+            "s3": "Select “Create” for a new work, or “Save” for one you have already posted."
+          }
+        },
+        "membershipEdit": {
+          "title": "Change the price or close",
+          "lead": "Change the monthly price or introduction, or close the membership.",
+          "steps": {
+            "s1": "In Manage, open Channel and select the channel name to open its edit page.",
+            "s2": "Select “Edit” in the “Membership” field.",
+            "s3": "Update the price or introduction. To close it, turn off “Open a membership”.",
+            "s4": "Select “Save”."
+          },
+          "tips": {
+            "t1": "You can open it on a channel with 1,000 or more subscribers. If the count drops later, you can still change the monthly price.",
+            "t2": "If you raise it, current members are notified by email and pay the new price from their first bill 30 days later. A lower price applies from the next bill.",
+            "t3": "After closing, current members keep access until the end of their period.",
+            "t4": "To stop only new joins, change your plan to one below Premium."
+          }
+        },
+        "adShare": {
+          "title": "Receive ad earnings",
+          "lead": "Receive part of the site-wide ad fees spent on your channel’s posts.",
+          "need": {
+            "n1": "A registered payout account",
+            "n2": "A channel with at least 100 subscribers and 5,000 views in the last 90 days"
+          },
+          "steps": {
+            "s1": "In Manage, open Channel and select the channel name to open its edit page.",
+            "s2": "Select “Turn on” in the “Ad earnings” field. Sharing starts from that moment."
+          },
+          "tips": {
+            "t1": "The conditions may change without notice.",
+            "t2": "You receive 70% of the site-wide ad fees spent on that channel’s posts.",
+            "t3": "Earnings are sent to your account on or after the 10th of the following month. Amounts under ¥1,000 are carried over."
+          }
+        },
+        "advertiseApply": {
+          "title": "Buy a site-wide ad",
+          "lead": "Anyone can apply for a site-wide ad. It appears across the site, only to people in the regions you choose. With a video, it also plays before and during videos. A video ad spends ¥2 per 5-second play and ¥20 per click from the fee. It keeps running after the chosen period until the fee is used up, and ends early if the fee runs out first.",
+          "steps": {
+            "s1": "In Manage, open Advertise and select “New”.",
+            "s2": "Under “Ad type”, choose “Site-wide ad”.",
+            "s3": "Enter the “Title”, “Link URL”, “Description”, and “Image”. Add a video only if you want one.",
+            "s4": "Choose the “Regions” and “Period”.",
+            "s5": "Check the “Total” and the notes below it, then select “Buy”. No refunds after you buy it.",
+            "s6": "Pay on the payment page. The ad starts running that day."
+          },
+          "tips": {
+            "t1": "From ¥100 per week, based on the number of active users, the number of weeks, the regions, and whether it is an image or a video.",
+            "t2": "If you come back without paying, the ad is listed as “Unpaid”. Select its title to open the edit page, then select “Buy” to continue, or “Cancel application” to stop.",
+            "t3": "Once the ad is running, open its details from the ad list to see plays and clicks.",
+            "t4": "The fee for a site-wide ad is paid to MyUs and is separate from the 85% that creators receive. Part of it is shared with channels that have turned on ad earnings."
+          }
+        },
+        "advertiseOne": {
+          "title": "Channel ads and site-wide ads",
+          "lead": "Show your other works or announcements as ads beside your own detail pages. You can make up to 5, and the number shown depends on your plan. One is shown first and the rest open with \"Show more\". When you turn site-wide ads off in Custom settings, the ad before a video is skipped and the others are shown small. On the chat detail page, site-wide ads start open when on and closed when off."
+        },
+        "seller": {
+          "title": "Register a payout account",
+          "lead": "Register the account that receives your earnings with Stripe, our payment provider.",
+          "need": {
+            "n1": "Your country/region is Japan",
+            "n2": "An ID document",
+            "n3": "A bank account"
+          },
+          "steps": {
+            "s1": "Select Register account in My page settings to go to Stripe, our payment provider. Enter your email address and phone number, then confirm with the code sent by SMS.",
+            "s2": "For the business type, choose sole proprietor if you work as an individual.",
+            "s3": "Enter your name, date of birth, address, and phone number exactly as they appear on your ID. Your name is requested in kanji, kana, and Roman letters.",
+            "s4": "For the industry, choose the option closest to selling digital works.",
+            "s5": "For the website, enter the URL of your MyUs user page. Publishing some works first helps show what you sell.",
+            "s6": "In the product description, write what you sell now and what you may sell in the future. Example: I sell my own hi-res audio, blogs, comics, pictures, paid chats, and memberships on MyUs. Customers find my work through MyUs search and social media, and pay by credit card. They get access right after purchase.",
+            "s7": "Enter the bank account that receives your payouts. The account holder must be the person registering.",
+            "s8": "If you are asked for ID, submit a document such as a driver's license or My Number Card.",
+            "s9": "Review and submit to return to MyUs. You're done when Payout account in My page settings shows Registered. If you stop partway, you can continue from Register account."
+          }
+        },
+        "gemini": {
+          "title": "Gemini API key",
+          "lead": "Create a key and enter it in Custom settings on MyUs.",
+          "need": {
+            "n1": "A Google account",
+            "n2": "A plan that includes AI"
+          },
+          "steps": {
+            "s1": "Open the API keys page in Google AI Studio and sign in with your Google account.",
+            "s2": "Check the pricing and what you can use for free in the official guide.",
+            "s3": "Create an API key and copy it. If you are new, a key is created automatically after you accept the terms."
+          },
+          "tips": {
+            "t1": "Never share your key with anyone."
+          }
+        },
+        "openai": {
+          "title": "OpenAI API key",
+          "lead": "Create a key and enter it in Custom settings on MyUs.",
+          "need": {
+            "n1": "An OpenAI account",
+            "n2": "A plan that includes AI"
+          },
+          "steps": {
+            "s1": "Open the API keys page on OpenAI and log in.",
+            "s2": "Set up payment for the API. It is billed separately from ChatGPT.",
+            "s3": "Create an API key and copy it. The full key is shown only when you create it. If you lose it, create a new one."
+          },
+          "tips": {
+            "t1": "Never share your key with anyone."
+          }
+        },
+        "claude": {
+          "title": "Claude API key",
+          "lead": "Create a key and enter it in Custom settings on MyUs.",
+          "need": {
+            "n1": "A Claude Console account",
+            "n2": "A plan that includes AI"
+          },
+          "steps": {
+            "s1": "Open the API keys page in the Claude Console and log in.",
+            "s2": "Buy credits for the API. They are separate from paid Claude plans.",
+            "s3": "Create an API key and copy it. The full key is shown only when you create it. If you lose it, create a new one."
+          },
+          "tips": {
+            "t1": "For the key’s scope, choose a workspace, not “Organization”. “Organization” keys don’t work on MyUs.",
+            "t2": "If you give the key an expiration date, it stops working on MyUs after that date. Connect again with a new key.",
+            "t3": "Never share your key with anyone."
           }
         }
       },
       "media": {
-        "nav": "Six media",
-        "eyebrow": "6 MEDIA",
-        "title": "Six media",
-        "lead": "Every media type supports likes, view counts, categories, hashtags, and public or private posts. All but Chat also support comments.",
         "detailView": "Detail page",
         "listView": "List",
-        "howto": "How to use",
-        "spec": "Specs",
         "video": {
-          "label": "Video",
           "tag": "Watch",
-          "lead": "Post videos for your viewers. In the list, videos play when you hover over them, and on the detail page you can control playback with the keyboard or a double tap.",
           "facts": {
             "f1": {
               "value": "5–30GB",
@@ -2013,38 +2739,10 @@
               "value": "50",
               "label": "Videos resumed"
             }
-          },
-          "howto": {
-            "h1": "In Manage, open Video and choose a video file and a thumbnail.",
-            "h2": "Large files are sent in parts, so uploads rarely stop midway. Do not close or reload the tab until the upload finishes.",
-            "h3": "After upload, the video is first published at up to 480p. Higher qualities are added as soon as they finish converting.",
-            "h4": "When you create a video, choose Videos or Shorts. Shorts must be portrait and up to 3 minutes. You can’t change the type later."
-          },
-          "liveHowto": {
-            "h1": "To go live, open Video in Manage, choose the Live type, and set a start time and a thumbnail. No video file is needed.",
-            "h2": "Enter the stream URL and stream key shown after creation into streaming software such as OBS to start.",
-            "h3": "When the stream ends, the recording becomes the archive of the same video."
-          },
-          "spec": {
-            "s1": "← → or J and L skip 10 seconds, Space or K plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, I opens picture-in-picture, and T toggles theater mode.",
-            "s2": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
-            "s3": "Hover over the progress bar to see a small preview of that scene.",
-            "s4": "You can choose the quality, and AirPlay is supported.",
-            "s5": "In a series, use the previous and next buttons to move between videos. The next one plays when a video ends.",
-            "s6": "Shorts appear one at a time in a vertical feed under the Shorts tab and play right there. The controls above are for regular videos."
-          },
-          "liveSpec": {
-            "s1": "Live quality is up to 720 on the short side. A higher quality stops the stream.",
-            "s2": "Each broadcaster can stream up to 5 hours a month, with up to 30 hours of total watch time. The stream stops beyond that.",
-            "s3": "Viewers see the stream about 5 seconds behind. Comments appear right away during the stream.",
-            "s4": "If the connection drops, the stream continues when you reconnect within 60 seconds.",
-            "s5": "If your plan changes during a stream, such as by canceling, the stream stops."
           }
         },
         "audio": {
-          "label": "Audio",
           "tag": "Listen",
-          "lead": "Post songs and audiobooks. Playback continues in the mini player as you move between pages, and lyrics light up in time with the music.",
           "facts": {
             "f1": {
               "value": "Up to 320kbps",
@@ -2058,24 +2756,10 @@
               "value": "200",
               "label": "Songs per playlist"
             }
-          },
-          "howto": {
-            "h1": "In Manage, open Audio and choose an audio file and a cover image.",
-            "h2": "Use Add lyric timing to record a time for each line while the song plays.",
-            "h3": "To offer hi-res audio, upload a 24bit FLAC on the create or edit page and set a price."
-          },
-          "spec": {
-            "s1": "MP3 files are used as is. WAV, FLAC, AAC, and others are converted to 320kbps MP3 for playback.",
-            "s2": "Audio below 192kbps is not accepted.",
-            "s3": "Click a cover in the list, or the play button on the detail page, to play in the mini player. When it ends, the next song plays.",
-            "s4": "Click a timed lyric line to play from there.",
-            "s5": "Hi-Res audio supports 48kHz to 192kHz."
           }
         },
         "blog": {
-          "label": "Blog",
           "tag": "Read",
-          "lead": "Write novels, travel stories, or notes on how you make things. Add headings and images, and make the rest of an article paid if you like.",
           "facts": {
             "f1": {
               "value": "2",
@@ -2089,21 +2773,10 @@
               "value": "Images",
               "label": "In the article"
             }
-          },
-          "howto": {
-            "h1": "In Manage, open Blog and write in the editor. You can use headings, bold, lists, images, and more.",
-            "h2": "Write the part you want to make paid in the paid section, and set a price.",
-            "h3": "If you have set up AI, the AI button in the editor offers proofreading, formatting, and design. You can also have AI rewrite the text you select."
-          },
-          "spec": {
-            "s1": "The paid part is shown only to the author and to people who have it.",
-            "s2": "Everyone else sees a box for getting it."
           }
         },
         "comic": {
-          "label": "Comic",
           "tag": "Read",
-          "lead": "Upload a comic page by page and post it one episode at a time. Make the first few pages a free preview and offer the rest.",
           "facts": {
             "f1": {
               "value": "Pages",
@@ -2117,22 +2790,10 @@
               "value": "1 hour",
               "label": "URL lifetime"
             }
-          },
-          "howto": {
-            "h1": "In Manage, open Comic and choose a cover and page images.",
-            "h2": "You can add, remove, and reorder pages later.",
-            "h3": "To make it paid, choose how many pages to preview and set a price."
-          },
-          "spec": {
-            "s1": "Pages other than the cover are stored where they can't be opened directly.",
-            "s2": "Page URLs expire after an hour, so they can't be read if they leak.",
-            "s3": "Put episodes into a series so readers can follow them in order. At the first and last page, you can choose to read the previous or next comic."
           }
         },
         "picture": {
-          "label": "Picture",
           "tag": "Watch",
-          "lead": "Show photos and illustrations at the quality you uploaded them. When you offer the originals, you can also decide whether commercial use is allowed.",
           "facts": {
             "f1": {
               "value": "5",
@@ -2146,23 +2807,10 @@
               "value": "Original",
               "label": "Not converted"
             }
-          },
-          "howto": {
-            "h1": "In Manage, open Picture, choose up to 5 images and the thumbnail shown in lists.",
-            "h2": "Set a price on the create or edit page to offer the originals.",
-            "h3": "Use the switch to choose whether commercial use is allowed."
-          },
-          "spec": {
-            "s1": "Images are stored as is without resizing. Data such as the shooting location is removed, and only the orientation is kept.",
-            "s2": "On the detail page you can switch between images and see their width and height.",
-            "s3": "People who get them can download all the images at once.",
-            "s4": "In a series, you can move to the previous or next post from the first and last image."
           }
         },
         "chat": {
-          "label": "Chat",
           "tag": "Talk",
-          "lead": "Open a room for a topic and talk with people around the world. Like a message board, you can split conversations into threads. You can also make joining paid and host Q&A sessions or meetups.",
           "facts": {
             "f1": {
               "value": "Instant",
@@ -2176,75 +2824,10 @@
               "value": "Deadline",
               "label": "For posting"
             }
-          },
-          "howto": {
-            "h1": "In Manage, open Chat and choose a topic, description, and thumbnail to open a room.",
-            "h2": "You can set a deadline for posting. Without one, there is no deadline.",
-            "h3": "Reply to a message to start a thread.",
-            "h4": "To make it paid, set a price on the create or edit page. If the chat has a deadline, also set when sales close."
-          },
-          "spec": {
-            "s1": "Messages reach everyone in the room right away.",
-            "s2": "You can write messages with bold, lists, and more.",
-            "s3": "After the deadline, the room can still be read but not posted to.",
-            "s4": "Only buyers and the creator can join a paid chat. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase.",
-            "s5": "Paste a link to a message and the original message appears as a card. People who are not in the chat cannot see its contents.",
-            "s6": "With voice input, what you say turns into text in the input box.",
-            "s7": "Ask AI and the reply goes into the input box. If you paste a chat message URL into your question, the text of that message is read too. You can edit it before posting, and the posted message gets an \"AI reply\" mark. You need to set up AI first."
           }
-        }
-      },
-      "collect": {
-        "nav": "Collect",
-        "eyebrow": "COLLECT",
-        "title": "Organize your works",
-        "lead": "Organize and share your works with channels, series, and playlists.",
-        "detail": "How to use and specs",
-        "channel": {
-          "who": "Creators",
-          "title": "Channel",
-          "text": "Keep a separate channel for each activity. Viewers can subscribe to channels they like.",
-          "items": {
-            "i1": "Your first channel is created when you sign up.",
-            "i2": "Create new channels from Channel in Manage.",
-            "i3": "Viewers can subscribe to channels they like."
-          },
-          "role": "Where your works live"
-        },
-        "series": {
-          "who": "Creators",
-          "title": "Series",
-          "text": "Line up a serialized comic or the songs of an album in the order you choose. The next parts appear in order beside the detail page.",
-          "items": {
-            "i1": "On the Series page in Manage, you can create, rename, add posts, and reorder.",
-            "i2": "A post can belong to only one series.",
-            "i3": "Posts in the same series appear in order beside the detail page.",
-            "i4": "Series also appear in the Series tab of your user page.",
-            "i5": "Series you made stay visible after you cancel."
-          },
-          "role": "Connect what continues"
-        },
-        "playlist": {
-          "who": "Viewers",
-          "title": "Playlist",
-          "text": "Viewers collect their favorite audio and play it back to back. Make it public to show it on their user page.",
-          "items": {
-            "i1": "Add songs with the + on the audio detail page, or the + that appears when you hover over a card. You can create a new playlist on the spot.",
-            "i2": "A playlist holds up to 200 songs. Each song can be added once.",
-            "i3": "Play all to hear them in order in the mini player.",
-            "i4": "After you cancel, you can still view, play, add songs to, edit, and delete them."
-          }
-        },
-        "nest": {
-          "collector": "Collected by viewers",
-          "note": "Songs from other people's channels can be gathered into one and played in a row."
         }
       },
       "support": {
-        "nav": "Support",
-        "eyebrow": "SUPPORT",
-        "title": "Turn love into strength for creators",
-        "lead": "Offer ways for fans to enjoy your work more deeply, right on the work's page without going to another site. The support you receive helps you make your next work.",
         "share": "85% of every support goes to the creator. MyUs covers the card processing fees, so nothing more is taken out.",
         "creator": "Creator 85%",
         "platform": "MyUs 15%",
@@ -2286,262 +2869,17 @@
             "can": "See members-only posts and chats on the channel",
             "price": "¥300–10,000 per month. Premium or higher can open one"
           }
-        },
-        "begin": {
-          "title": "How to start",
-          "items": {
-            "i1": "Register an account to receive payouts from Payout account in My page settings.",
-            "i2": "Set a price on the create or edit page of a post.",
-            "i3": "In Manage, the Purchases tab lists what you bought, the Sales tab lists what was bought from you, the Ad earnings tab lists your monthly ad share, and the Memberships tab lists the channels you joined. You can download the sales statement from the Sales tab."
-          }
-        },
-        "seller": {
-          "title": "How to register a payout account",
-          "items": {
-            "i1": "Select Register account in My page settings to go to Stripe, our payment provider. Enter your email address and phone number, then confirm with the code sent by SMS.",
-            "i2": "For the business type, choose sole proprietor if you work as an individual.",
-            "i3": "Enter your name, date of birth, address, and phone number exactly as they appear on your ID. Your name is requested in kanji, kana, and Roman letters.",
-            "i4": "For the industry, choose the option closest to selling digital works.",
-            "i5": "For the website, enter the URL of your MyUs user page. Publishing some works first helps show what you sell.",
-            "i6": "In the product description, write what you sell now and what you may sell in the future. Example: I sell my own hi-res audio, blogs, comics, pictures, paid chats, and memberships on MyUs. Customers find my work through MyUs search and social media, and pay by credit card. They get access right after purchase.",
-            "i7": "Enter the bank account that receives your payouts. The account holder must be the person registering.",
-            "i8": "If you are asked for ID, submit a document such as a driver's license or My Number Card.",
-            "i9": "Review and submit to return to MyUs. You're done when Payout account in My page settings shows Registered. If you stop partway, you can continue from Register account."
-          }
-        },
-        "sale": {
-          "title": "How to sell paid content",
-          "items": {
-            "i1": "Register an account by following “How to register a payout account”.",
-            "i2": "In Manage, choose Audio, Blog, Comic, Picture, or Chat, and open the create or edit page.",
-            "i3": "Turn on “Sell this”. If you can’t, follow the message below it to check your plan or payout account.",
-            "i4": "Enter a “Price” in steps of 10 yen. The allowed range is in the table at the top of this section.",
-            "i5": "For audio, choose a 24-bit FLAC file at 48kHz to 192kHz under “Hi-Res audio (FLAC)”.",
-            "i6": "For a blog, write the part only buyers can read in “Paid section”.",
-            "i7": "For a comic, enter how many pages can be previewed in “Free pages”.",
-            "i8": "For pictures, decide whether to turn on “Allow buyers to use it commercially”.",
-            "i9": "For a chat, only if you set a “Period”, set “Sales close” to a date before the period ends.",
-            "i10": "Select “Create” for a new work, or “Save” for one you have already posted.",
-            "i11": "To stop selling, turn on “Stop selling” on the edit page and select “Save”. People who bought it keep access."
-          }
-        },
-        "currency": {
-          "title": "Currency and prices",
-          "items": {
-            "i1": "Prices are set in yen. Only users whose country/region is Japan can register an account and sell.",
-            "i2": "If you downgrade your plan, works that already have a price stay available."
-          }
-        },
-        "after": {
-          "title": "Once someone has it",
-          "items": {
-            "i1": "If even one person has a work, you can't make it free or delete it. This keeps it available to the people who have it.",
-            "i2": "For pictures, the creator decides whether supporters may use them commercially."
-          }
-        },
-        "membershipOpen": {
-          "title": "How to open a membership",
-          "items": {
-            "i1": "Register an account by following “How to register a payout account”.",
-            "i2": "In Manage, open Channel and select the channel name to open its edit page.",
-            "i3": "Select “Open” in the “Membership” field.",
-            "i4": "Turn on “Open a membership”. If you can’t, the message below it tells you what is missing.",
-            "i5": "Enter the “Monthly price” and “Introduction”, then select “Open”.",
-            "i6": "To show a work only to members, turn on “Members only” on its create or edit page.",
-            "i7": "To change the price or introduction, select “Edit” in the same field. To close the membership, turn off “Open a membership” and select “Save”."
-          }
-        },
-        "membership": {
-          "title": "Membership price and closing",
-          "items": {
-            "i1": "You can open it on a channel with 1,000 or more subscribers. If the count drops later, you can still change the monthly price.",
-            "i2": "Write an intro of up to 500 characters, and put the perks in it. It is shown on the wall that people see before they join.",
-            "i3": "Set the monthly price between 300 and 10,000.",
-            "i4": "If you raise it, current members are notified by email and pay the new price from their first bill 30 days later. A lower price applies from the next bill.",
-            "i5": "After closing, current members keep access until the end of their period.",
-            "i6": "To stop only new joins, change your plan to one below Premium."
-          }
-        },
-        "advertise": {
-          "title": "Running a site-wide ad",
-          "text": "Anyone can apply for a site-wide ad. It appears across the site, only to people in the regions you choose. With a video, it also plays before and during videos. A video ad spends ¥2 per 5-second play and ¥20 per click from the fee. It keeps running after the chosen period until the fee is used up, and ends early if the fee runs out first.",
-          "price": "From ¥100 per week, based on the number of active users, the number of weeks, the regions, and whether it is an image or a video.",
-          "note": "The fee for a site-wide ad is paid to MyUs and is separate from the 85% that creators receive. Part of it is shared with channels that have turned on ad earnings."
-        },
-        "advertiseApply": {
-          "title": "How to apply for a site-wide ad",
-          "items": {
-            "i1": "In Manage, open Advertise and select “New”.",
-            "i2": "Under “Ad type”, choose “Site-wide ad”.",
-            "i3": "Enter the “Title”, “Link URL”, “Description”, and “Image”. Add a video only if you want one.",
-            "i4": "Choose the “Regions” and “Period”.",
-            "i5": "Check the “Total” and the notes below it, then select “Buy”. No refunds after you buy it.",
-            "i6": "Pay on the payment page. The ad starts running that day.",
-            "i7": "If you come back without paying, the ad is listed as “Unpaid”. Select its title to open the edit page, then select “Buy” to continue, or “Cancel application” to stop.",
-            "i8": "Once the ad is running, open its details from the ad list to see plays and clicks."
-          }
-        },
-        "adShare": {
-          "title": "Receiving ad earnings",
-          "items": {
-            "i1": "Channels with at least 100 subscribers and 5,000 views in the last 90 days are eligible. These conditions may change without notice.",
-            "i2": "Register an account by following “How to register a payout account”.",
-            "i3": "In Manage, open Channel and select the channel name to open its edit page.",
-            "i4": "Select “Turn on” in the “Ad earnings” field. Sharing starts from that moment.",
-            "i5": "You receive 70% of the site-wide ad fees spent on that channel’s posts.",
-            "i6": "Earnings are sent to your account on or after the 10th of the following month. Amounts under ¥1,000 are carried over."
-          }
-        }
-      },
-      "connect": {
-        "nav": "Connect",
-        "eyebrow": "CONNECT",
-        "title": "Connect",
-        "lead": "Features that help people find your work and send you their reactions.",
-        "items": {
-          "follow": {
-            "title": "Follow",
-            "text": "Follow people you like to get notified of their new posts. See who you follow from the side menu, and your followers from that page."
-          },
-          "subscribe": {
-            "title": "Subscribe",
-            "text": "Subscribe to a channel rather than a person, to follow one activity at a time."
-          },
-          "comment": {
-            "title": "Comments and likes",
-            "text": "Comment on works and reply to comments. You can like both works and comments."
-          },
-          "notice": {
-            "title": "Notifications",
-            "text": "See posts, follows, likes, replies, mentions, reposts, related works, and view counts together under the bell at the top right. Choose what you receive in notification settings. Chat replies and mentions pop up at the top right on any screen. You can also choose the notification sound range in notification settings."
-          },
-          "searchTag": {
-            "title": "Search tags",
-            "text": "Save up to 20 words you search often. Search in one click from the tag bar, and reorder them as you like. You can hide the tag bar in custom settings."
-          },
-          "share": {
-            "title": "Sharing",
-            "text": "Copy a link from Share on a work's detail page. For videos and audio, you can also copy a link that starts at the current position. Quip share posts the work's title and URL to Quip."
-          },
-          "advertise": {
-            "title": "Ads",
-            "text": "Show your other works or announcements as ads beside your own detail pages. You can make up to 5, and the number shown depends on your plan. One is shown first and the rest open with \"Show more\". When you turn site-wide ads off in Custom settings, the ad before a video is skipped and the others are shown small. On the chat detail page, site-wide ads start open when on and closed when off."
-          },
-          "quip": {
-            "title": "Quip",
-            "text": "Post short text and images apart from your works. Open it from the entrance in the header and browse Following, Trending, and Latest. A post can have up to 300 characters and 4 images."
-          },
-          "related": {
-            "title": "Parent and related works",
-            "text": "Link up to 10 parent works to your own work. A parent must be public and made before your work. Works linked to a work appear in its related works list from the detail page."
-          },
-          "watch": {
-            "title": "Watch later and history",
-            "text": "Add a video to Watch later from its card. Works you viewed stay in your history, newest first, and shape the Recommended order. You can stop recording in custom settings."
-          }
-        }
-      },
-      "ai": {
-        "nav": "AI",
-        "eyebrow": "AI",
-        "title": "Connect your own AI",
-        "lead": "Add an API key from Gemini, OpenAI, or Claude to use AI in chats, the blog editor, and analytics. You pay each AI company directly.",
-        "gemini": {
-          "title": "How to get a Gemini API key",
-          "items": {
-            "i1": "Open the API keys page in Google AI Studio and sign in with your Google account.",
-            "i2": "Check the pricing and what you can use for free in the official guide.",
-            "i3": "Create an API key and copy it. If you are new, a key is created automatically after you accept the terms.",
-            "i4": "Never share your key with anyone."
-          }
-        },
-        "openai": {
-          "title": "How to get an OpenAI API key",
-          "items": {
-            "i1": "Open the API keys page on OpenAI and log in.",
-            "i2": "Set up payment for the API. It is billed separately from ChatGPT.",
-            "i3": "Create an API key and copy it. The full key is shown only when you create it. If you lose it, create a new one.",
-            "i4": "Never share your key with anyone."
-          }
-        },
-        "claude": {
-          "title": "How to get a Claude API key",
-          "items": {
-            "i1": "Open the API keys page in the Claude Console and log in.",
-            "i2": "Buy credits for the API. They are separate from paid Claude plans.",
-            "i3": "Create an API key and copy it. The full key is shown only when you create it. If you lose it, create a new one.",
-            "i4": "For the key’s scope, choose a workspace, not “Organization”. “Organization” keys don’t work on MyUs.",
-            "i5": "If you give the key an expiration date, it stops working on MyUs after that date. Connect again with a new key.",
-            "i6": "Never share your key with anyone."
-          }
-        },
-        "connect": {
-          "title": "How to set it up on MyUs",
-          "items": {
-            "i1": "Open Custom settings and select “Edit”.",
-            "i2": "Under “AI”, paste the key into the “API key” field for the company you use, then select “Connect”. If you can’t type in the field, check the plan table for plans that include AI.",
-            "i3": "You’re done when it shows “Connected”. The connection is kept even if you don’t select “Save”.",
-            "i4": "If you connect two or more, choose the one you usually use and select “Save”. It is marked “Default”.",
-            "i5": "Even when connected, AI may fail if you haven’t set up payment with the AI company.",
-            "i6": "To stop, select “Disconnect”. The key saved on MyUs is deleted too."
-          }
         }
       },
       "plan": {
-        "nav": "Plans",
-        "eyebrow": "PLANS",
-        "title": "Plans",
-        "lead": "Basic features such as posting, comments, and follows are available on the Free plan. Paid plans renew automatically every month, and you can cancel anytime. You pay in yen.",
+        "link": "See monthly prices on the plans page",
         "groups": {
           "post": "Posting",
           "advertise": "Ads",
           "sale": "Selling",
           "analytics": "Analytics"
         },
-        "link": "See monthly prices on the plans page",
-        "groupDetail": "About {{group}} features",
-        "apply": {
-          "title": "How to buy, change, or cancel a plan",
-          "items": {
-            "i1": "On the Plans page, select “Change plan” and choose a plan.",
-            "i2": "Check the price and select “Buy”. The first time, you go to the payment page.",
-            "i3": "If you are already on a paid plan, it changes right away. The difference is prorated and settled on your next bill.",
-            "i4": "To change your card, select “Update payment method” on the Plans page.",
-            "i5": "To cancel, select “Change plan”, then “Cancel subscription” on the next page. You can keep using your plan until the next renewal date.",
-            "i6": "Until the next renewal date, you can select “Undo cancellation” on the Plans page to keep your plan."
-          }
-        }
-      },
-      "faq": {
-        "nav": "FAQ",
-        "eyebrow": "FAQ",
-        "title": "FAQ",
-        "items": {
-          "encode": {
-            "q": "My video or audio doesn't show up in the list right away",
-            "a": "After upload, your file is converted for smooth playback. A video appears in lists and on its detail page as soon as a version at up to 480p is ready, and higher qualities are added later. Audio appears once its conversion finishes. You can check the progress under Conversion status in the Manage list."
-          },
-          "bitrate": {
-            "q": "My audio was marked as low bitrate",
-            "a": "Audio below 192kbps isn't accepted because conversion can't improve its sound. Upload the original source, such as WAV or FLAC, or a file with a higher bitrate."
-          },
-          "loudness": {
-            "q": "Doesn't the volume vary from song to song?",
-            "a": "We measure each song's loudness on upload and lower the volume of songs that are too loud during playback. The file itself is not changed."
-          },
-          "picture": {
-            "q": "Are my images resized or compressed?",
-            "a": "Uploaded images are saved as they are, without conversion. Details such as the shooting location are removed, and only the orientation is kept. Thumbnails, including the row under the image on the detail page, are resized so they load quickly."
-          },
-          "resume": {
-            "q": "Can I continue a video where I left off?",
-            "a": "Your browser remembers where you stopped, and the next time you open the video, it continues from there automatically. Up to 50 videos are remembered."
-          },
-          "cancel": {
-            "q": "If I cancel, are my series and playlists deleted?",
-            "a": "No. They stay visible and playable. You can still add songs to playlists and edit them. To create or edit a series, switch back to a paid plan."
-          }
-        }
+        "groupDetail": "About {{group}} features"
       },
       "external": {
         "label": "Reference",

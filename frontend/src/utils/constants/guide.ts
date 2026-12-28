@@ -58,3 +58,120 @@ export const guideLinks = {
 } as const
 
 export type GuideLinkKey = keyof typeof guideLinks
+
+export const guideSections = [
+  {
+    key: 'feature',
+    groups: [
+      { key: 'user', pages: ['signup', 'login', 'profile', 'mypage', 'password', 'withdrawal'] },
+      { key: 'setting', pages: ['custom', 'notification', 'aiConnect'] },
+      { key: 'media', pages: ['video', 'audio', 'blog', 'comic', 'picture', 'chat'] },
+      { key: 'collect', pages: ['channel', 'series', 'playlist'] },
+      { key: 'connect', pages: ['follow', 'subscribe', 'comment', 'share', 'quip', 'related'] },
+      { key: 'record', pages: ['notice', 'searchTag', 'watch'] },
+    ],
+  },
+  {
+    key: 'goal',
+    groups: [
+      { key: 'plan', pages: ['planCompare', 'planApply', 'planChange', 'planPayment', 'planCancel', 'planResume'] },
+      { key: 'post', pages: ['firstPost', 'publish', 'hashtag'] },
+      { key: 'manage', pages: ['manageView', 'manageSearch', 'manageSort', 'manageEdit', 'encode', 'purchase'] },
+      { key: 'analytics', pages: ['analytics', 'analyticsRange', 'analyticsAi'] },
+      { key: 'sale', pages: ['sale', 'saleStop', 'earning'] },
+      { key: 'membership', pages: ['membershipOpen', 'membershipLimited', 'membershipEdit'] },
+      { key: 'advertise', pages: ['adShare', 'advertiseApply', 'advertiseOne'] },
+    ],
+  },
+  {
+    key: 'external',
+    groups: [
+      { key: 'stripe', pages: ['seller'] },
+      { key: 'aiCompany', pages: ['gemini', 'openai', 'claude'] },
+    ],
+  },
+] as const
+
+export type GuideKey = (typeof guideSections)[number]['groups'][number]['pages'][number]
+
+export const guideNeeds: Partial<Record<GuideKey, Partial<Record<string, GuideKey>>>> = {
+  aiConnect: { n1: 'gemini', n2: 'planCompare' },
+  analytics: { n1: 'planCompare' },
+  analyticsRange: { n1: 'planCompare' },
+  analyticsAi: { n1: 'planCompare', n2: 'aiConnect' },
+  sale: { n1: 'seller', n2: 'planCompare' },
+  membershipOpen: { n1: 'seller', n3: 'planCompare' },
+  membershipLimited: { n1: 'membershipOpen' },
+  adShare: { n1: 'seller' },
+  gemini: { n2: 'planCompare' },
+  openai: { n2: 'planCompare' },
+  claude: { n2: 'planCompare' },
+}
+
+export const guideStepLinks: Partial<Record<GuideKey, Partial<Record<string, readonly GuideLinkKey[]>>>> = {
+  seller: { s1: ['stripeStart'], s7: ['stripeBank', 'stripePostBank'], s8: ['stripeDocument'] },
+  gemini: { s1: ['geminiKey'], s2: ['geminiBilling'], s3: ['geminiKeyHelp'] },
+  openai: { s1: ['openaiKey'], s2: ['openaiBilling'], s3: ['openaiKeyHelp'] },
+  claude: { s1: ['claudeKey'], s2: ['claudeBilling'], s3: ['claudeKeyHelp'] },
+}
+
+export const guideNexts: Record<GuideKey, readonly GuideKey[]> = {
+  signup: ['profile', 'mypage'],
+  login: ['password', 'profile'],
+  profile: ['mypage', 'custom'],
+  mypage: ['firstPost', 'channel'],
+  password: ['login'],
+  withdrawal: ['planCancel'],
+  custom: ['notification', 'aiConnect'],
+  notification: ['notice'],
+  aiConnect: ['analyticsAi'],
+  video: ['series', 'encode'],
+  audio: ['sale', 'playlist'],
+  blog: ['sale', 'aiConnect'],
+  comic: ['sale', 'series'],
+  picture: ['sale', 'hashtag'],
+  chat: ['sale', 'aiConnect'],
+  channel: ['series', 'membershipOpen'],
+  series: ['channel', 'playlist'],
+  playlist: ['audio', 'series'],
+  follow: ['subscribe', 'notification'],
+  subscribe: ['follow', 'channel'],
+  comment: ['share', 'quip'],
+  share: ['quip', 'comment'],
+  quip: ['follow', 'share'],
+  related: ['series', 'hashtag'],
+  notice: ['notification'],
+  searchTag: ['custom'],
+  watch: ['custom'],
+  planCompare: ['planApply', 'planChange'],
+  planApply: ['planCompare', 'planPayment'],
+  planChange: ['planCompare', 'planCancel'],
+  planPayment: ['planChange'],
+  planCancel: ['planResume', 'planCompare'],
+  planResume: ['planCompare'],
+  firstPost: ['signup', 'publish'],
+  publish: ['hashtag', 'membershipLimited'],
+  hashtag: ['related', 'publish'],
+  manageView: ['manageSearch', 'manageSort'],
+  manageSearch: ['manageSort', 'manageEdit'],
+  manageSort: ['manageSearch', 'analytics'],
+  manageEdit: ['publish', 'encode'],
+  encode: ['video', 'audio'],
+  purchase: ['earning', 'sale'],
+  analytics: ['analyticsRange', 'analyticsAi'],
+  analyticsRange: ['analytics', 'analyticsAi'],
+  analyticsAi: ['analyticsRange', 'aiConnect'],
+  sale: ['saleStop', 'earning'],
+  saleStop: ['sale', 'earning'],
+  earning: ['sale', 'membershipOpen'],
+  membershipOpen: ['membershipLimited', 'membershipEdit'],
+  membershipLimited: ['membershipEdit', 'publish'],
+  membershipEdit: ['membershipLimited', 'earning'],
+  adShare: ['purchase', 'advertiseApply'],
+  advertiseApply: ['advertiseOne', 'adShare'],
+  advertiseOne: ['advertiseApply', 'custom'],
+  seller: ['sale', 'membershipOpen'],
+  gemini: ['aiConnect'],
+  openai: ['aiConnect'],
+  claude: ['aiConnect'],
+}

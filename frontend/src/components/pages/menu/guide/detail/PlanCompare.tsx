@@ -1,7 +1,9 @@
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Plan } from 'types/internal/payment'
-import style from './Guide.module.scss'
+import { usePlans } from 'components/hooks/usePlans'
+import TextLink from 'components/widgets/TextLink'
+import style from './Detail.module.scss'
 
 type FeatureKey = Exclude<Plan['features'][number]['key'], 'withAds'>
 
@@ -12,15 +14,11 @@ const FEATURE_GROUPS: { key: 'post' | 'advertise' | 'sale' | 'analytics'; featur
   { key: 'analytics', features: ['analytics'] },
 ]
 
-interface Props {
-  plans: Plan[]
-}
-
-export default function PlanCompare(props: Props): React.JSX.Element {
-  const { plans } = props
-
+export default function PlanCompare(): React.JSX.Element {
   const { t } = useTranslation()
+  const allPlans = usePlans()
 
+  const plans = [...allPlans.filter((plan) => plan.name === 'Free'), ...allPlans.filter((plan) => plan.name !== 'Free')]
   const keys = new Set(plans.flatMap((plan) => plan.features.map((f) => f.key)))
   const groups = FEATURE_GROUPS.map((group) => ({ ...group, features: group.features.filter((key) => keys.has(key)) }))
 
@@ -33,6 +31,9 @@ export default function PlanCompare(props: Props): React.JSX.Element {
 
   return (
     <div className={style.plan}>
+      <TextLink href="/setting/payment">
+        {t('menu.guide.plan.link')}
+      </TextLink>
       <div className={style.table_box}>
         <table className={style.table}>
           <thead>
@@ -68,9 +69,9 @@ export default function PlanCompare(props: Props): React.JSX.Element {
           </tbody>
         </table>
       </div>
-      <div className={style.notes}>
+      <div className={style.features}>
         {groups.map((group) => (
-          <details key={group.key} className={style.note}>
+          <details key={group.key} className={style.feature}>
             <summary>{t('menu.guide.plan.groupDetail', { group: t(`menu.guide.plan.groups.${group.key}`) })}</summary>
             <dl>
               {group.features.map((key) => (

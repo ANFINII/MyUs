@@ -13,6 +13,7 @@ import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import HStack from 'components/parts/Stack/Horizontal'
+import TextLink from 'components/widgets/TextLink'
 import AiItem from './AiItem'
 import SettingCustomTable from '../Table'
 import style from '../../Setting.module.scss'
@@ -80,6 +81,9 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
               onDefault={() => handleAiProvider(provider)}
             />
           ))}
+          <TextLink href="/menu/guide/ai-connect" isNewTab>
+            {t('setting.custom.aiGuide')}
+          </TextLink>
         </div>
       </SettingCustomTable>
     </Main>

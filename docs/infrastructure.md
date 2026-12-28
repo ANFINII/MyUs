@@ -63,7 +63,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 - `www.myus.media` は CloudFront Functions の `frontend/ogp.js` が、パスとクエリを保ったまま `myus.media` に 301 で移す
 - SPA なので、画面のルートは `frontend/ogp.js` が `index.html` に向けて 200 で返す。ルートにも S3 にも無いパスには `index.html` を 404 で返す
-- トップ・一覧・ガイドなどの静的ページは、ビルドのときに `<title>`・canonical・`og:url` を入れた `pages/` 以下の HTML を作り、同じ Function がだれに対してもそれを返す。`index.html` には canonical と `og:url` を入れない
+- トップ・一覧・ガイドの入口と各ページなどの静的ページは、ビルドのときに `<title>`・canonical・`og:url` を入れた `pages/` 以下の HTML を作り、同じ Function がだれに対してもそれを返す。`index.html` には canonical と `og:url` を入れない
 - 作品の詳細 `/media/{種類}/{ulid}`・ユーザーページ `/userpage/{ulid}`・シリーズ `/userpage/series/{ulid}`・プレイリスト `/userpage/playlist/{ulid}`・Quip `/quip/{ulid}` へ X・LINE・Google などのクローラーが来たら、CloudFront Functions（`frontend/ogp.js`）が `api.myus.media` の `/api/ogp/` 以下に向け直し、OGP の meta タグ・JSON-LD と、ブログの無料の本文だけの HTML を返す。ふつうのブラウザは今までどおり `index.html`
 - オーディオと漫画の OGP の画像は、サムネイルを 1200×630 の背景に縮めて置いた画像にする。`/ogp/{種類}/{ulid}.jpg` を同じ Function が `/api/ogp/image/{種類}/{ulid}` に向け直す。CloudFront に 1 日残る
 - `/sitemap.xml` は同じ Function が `/api/sitemap` に向け直し、公開中の作品・シリーズ・Quip・ユーザーページの URL を動的に返す。CloudFront に 1 日残る
