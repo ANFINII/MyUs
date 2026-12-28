@@ -76,6 +76,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
   const isType = (value: MediaType): boolean => mediaType === '' || value === mediaType
 
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
+
   const handleFilter = (values: Record<string, string>) => {
     setChannel(values.channel ?? channel)
     setMediaType(values.type ?? '')

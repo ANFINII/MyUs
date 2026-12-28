@@ -29,12 +29,7 @@ export default function ListCard(props: Props): React.JSX.Element {
     if (e.key === 'Enter' && !e.nativeEvent.isComposing) search?.onSearch?.()
   }
 
-  const actions = (
-    <>
-      {isFilter && <ListFilter items={filter.items} isLeft={!!tabs} onApply={filter.onApply} />}
-      {tools}
-    </>
-  )
+  const filterButton = isFilter && <ListFilter items={filter.items} onApply={filter.onApply} />
 
   return (
     <div className={style.card}>
@@ -47,9 +42,13 @@ export default function ListCard(props: Props): React.JSX.Element {
                 <input type="search" value={search.value} placeholder={search.placeholder} aria-label={search.placeholder} onChange={search.onChange} onKeyDown={handleKeyDown} />
               </label>
             )}
-            {tabs && actions}
+            {tabs && tools}
           </div>
-          <div className={style.right}>{tabs ?? actions}</div>
+          <div className={style.right}>
+            {tabs}
+            {filterButton}
+            {!tabs && tools}
+          </div>
         </div>
       )}
       {children}
