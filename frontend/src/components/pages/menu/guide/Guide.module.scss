@@ -227,6 +227,10 @@
     padding-left: 16px;
   }
 
+  .numbered {
+    list-style: decimal;
+  }
+
   li + li {
     margin-top: 4px;
   }

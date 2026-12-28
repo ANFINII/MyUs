@@ -30,7 +30,7 @@ const SUPPORT_ROWS = [
   { key: 'membership', media: 'all' },
 ] as const
 
-const SUPPORT_NOTES = ['begin', 'currency', 'after', 'membership', 'adShare'] as const
+const SUPPORT_NOTES = ['begin', 'seller', 'currency', 'after', 'membership', 'adShare'] as const
 const CONNECT_KEYS = ['follow', 'subscribe', 'comment', 'share', 'notice', 'searchTag', 'quip', 'related', 'watch', 'advertise'] as const
 const FAQ_KEYS = ['encode', 'bitrate', 'loudness', 'picture', 'resume', 'cancel'] as const
 const HERO_IMAGES = ['hero_audio_list', 'hero_picture_detail', 'hero_video_list'] as const
@@ -136,7 +136,7 @@ export default function Guide(): React.JSX.Element {
                 {SUPPORT_NOTES.map((key) => (
                   <details key={key} id={`support_${key}`} open={router.hash === `support_${key}`} className={style.details}>
                     <summary>{t(`menu.guide.support.${key}.title`)}</summary>
-                    <ul>
+                    <ul className={cx(key === 'seller' && style.numbered)}>
                       {Object.values(t(`menu.guide.support.${key}.items`, { returnObjects: true })).map((text) => (
                         <li key={text}>{text}</li>
                       ))}

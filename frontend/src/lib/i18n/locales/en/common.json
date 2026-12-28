@@ -2294,6 +2294,20 @@
             "i3": "In Manage, the Purchases tab lists what you bought, the Sales tab lists what was bought from you, the Ad earnings tab lists your monthly ad share, and the Memberships tab lists the channels you joined. You can download the sales statement from the Sales tab."
           }
         },
+        "seller": {
+          "title": "How to register a payout account",
+          "items": {
+            "i1": "Select Register account in My page settings to go to Stripe, our payment provider. Enter your email address and phone number, then confirm with the code sent by SMS.",
+            "i2": "For the business type, choose sole proprietor if you work as an individual.",
+            "i3": "Enter your name, date of birth, address, and phone number exactly as they appear on your ID. Your name is requested in kanji, kana, and Roman letters.",
+            "i4": "For the industry, choose the option closest to selling digital works.",
+            "i5": "For the website, enter the URL of your MyUs user page. Publishing some works first helps show what you sell.",
+            "i6": "In the product description, write what you sell now and what you may sell in the future. Example: I sell my own hi-res audio, blogs, comics, pictures, paid chats, and memberships on MyUs. Customers find my work through MyUs search and social media, and pay by credit card. They get access right after purchase.",
+            "i7": "Enter the bank account that receives your payouts. The account holder must be the person registering.",
+            "i8": "If you are asked for ID, submit a document such as a driver's license or My Number Card.",
+            "i9": "Review and submit to return to MyUs. You're done when Payout account in My page settings shows Registered. If you stop partway, you can continue from Register account."
+          }
+        },
         "currency": {
           "title": "Currency and prices",
           "items": {
