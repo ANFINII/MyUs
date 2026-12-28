@@ -6,7 +6,7 @@ from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.media.blog.interface import BlogInterface
 from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.comic.interface import ComicInterface
-from myus.domain.media.common import SortType
+from myus.domain.media.common import SortOption as MediaSortOption, SortType
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.interface import VideoInterface
 from myus.domain.product.data import PriceData, ProductData, ProductItemData
@@ -21,7 +21,7 @@ from myus.utils.common.result import AccessError, FatalError, ForbiddenError, Re
 from myus.utils.enum.access_log import AccessType
 from myus.utils.enum.analytics import AnalyticsMetric, AnalyticsSource
 from myus.utils.enum.i18n import Region
-from myus.utils.enum.media import MediaSort, MediaType
+from myus.utils.enum.media import MediaColumn, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import PriceType, ProductStatus, ProductType
 from myus.utils.functions.map import product_item_type
@@ -66,6 +66,12 @@ def media_sort_type(sort: MediaSort) -> SortType:
             return SortType.SCORE
         case _:
             assert_never(sort)
+
+
+def media_sort_option(column: MediaColumn | None, is_asc: bool) -> MediaSortOption:
+    if column is None:
+        return MediaSortOption()
+    return MediaSortOption(is_asc=is_asc, sort_type=SortType[column.name])
 
 
 @Result.shield_exception()

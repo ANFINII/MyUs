@@ -1,12 +1,14 @@
-import { ErrorType, MediaSort } from 'utils/constants/enum'
+import { ErrorType, MediaColumn, MediaSort } from 'utils/constants/enum'
 
 export interface SearchIn {
   channel?: string
   category?: string
   search?: string
   sort?: MediaSort
+  column?: MediaColumn
   limit?: number
   offset?: number
+  isAsc?: boolean
   isLimited?: boolean
   isPublished?: boolean
 }

@@ -52,7 +52,7 @@
     "passwordWeak": "This password is too easy to guess. Please choose a different one",
     "mediaNotFound": "Media not found",
     "publishedAtPast": "The publish date cannot be before today",
-    "publishedAtAfterPeriod": "Set the publish date on or before the end of the period",
+    "publishedAtAfterPeriod": "Set the publish date on or before the end date",
     "publishedAtPassed": "The publish date has passed and can no longer be changed",
     "shortDurationLimit": "Shorts must be 3 minutes or less",
     "shortPortraitRequired": "Shorts must be vertical videos",
@@ -130,10 +130,10 @@
     "hiresPriceRange": "Enter a price between 300 and 5,000",
     "hiresLongPlanRequired": "Hi-Res audio of 1 hour or longer can be posted on the Premium plan or higher",
     "chatPriceRange": "Enter a price between 500 and 50,000",
-    "salePeriodRequired": "To sell a chat with a period, enter when sales close",
-    "salePeriodAfterPeriod": "Set the sales close date before the end of the period",
+    "salePeriodRequired": "To sell a chat with an end date, enter when sales close",
+    "salePeriodAfterPeriod": "Set the sales close date before the end date",
     "salePeriodShortened": "You cannot move the sales close date earlier because someone has bought it",
-    "periodShortened": "Someone has bought it, so you can only extend the period",
+    "periodShortened": "Someone has bought it, so you can only extend the end date",
     "saleStopPurchased": "People have bought this, so it cannot be made free. You can stop selling it instead",
     "deletePurchased": "You cannot delete this because someone has bought it",
     "notForSale": "This is not for sale",
@@ -670,7 +670,7 @@
       "saleSetting": "Go to plans",
       "promotion": "Contains promotion",
       "url": "Link URL",
-      "period": "Period",
+      "period": "End date",
       "salePeriod": "Sales close",
       "displayPeriod": "Display until"
     },
@@ -1135,7 +1135,7 @@
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "You can turn off site-wide ads in your custom settings. Ads no longer play before videos, and other site-wide ads are shown in a small size.",
           "paidContent": "Sell hi-res audio, paid parts of blogs, comics, and pictures. Blog and picture prices go up to ¥5,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
-          "paidChat": "Open chats that require a paid ticket to join. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase. You decide when sales close. Prices go up to ¥10,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
+          "paidChat": "Open chats that require a paid ticket to join. Buyers can join until the chat's end date. For chats without an end date, buyers can join for 30 days after purchase. You decide when sales close. Prices go up to ¥10,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "highPriced": "Set prices up to 50,000 yen for the paid part of a blog, the original size of a picture, and paid chats.",
           "longHires": "Also post and sell hi-res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour.",
           "membership": "Open a monthly membership for each channel. Set a price from ¥300 to ¥10,000 and make posts and chats that only members can see. You need to register a payout account, and 15% of sales is charged as a system fee.",
@@ -1734,7 +1734,7 @@
         "title": "Article 8. Paid Chat",
         "p1": "Users who have registered an account to receive earnings can make joining a chat paid. Whether you can do so depends on your plan.",
         "p2": "The poster sets the price and the sales deadline. The chat cannot be bought after the deadline.",
-        "p3": "Buyers can join the chat until the end of its period. For a chat without a period, buyers can join for 30 days after buying.",
+        "p3": "Buyers can join the chat until its end date. For a chat without an end date, buyers can join for 30 days after buying.",
         "p4": "At the time of payment, the sale price minus 15%, rounded down to the nearest yen, is sent to the poster. The operator pays the payment processing fees.",
         "p5": "You pay once, when you buy. Refunds are not accepted after purchase. However, we will refund it if you cannot join because of a defect.",
         "p6": "After a refund, the buyer can no longer join the chat. The earnings sent to the poster are also reversed."
@@ -1885,7 +1885,7 @@
       },
       "delivery": {
         "label": "Delivery",
-        "content": "Available immediately after payment is completed. You can join a paid chat until the end of its period. For a chat without a period, you can join for 30 days after buying. Site-wide ads start running on the day you pay. It may take a moment to be reflected."
+        "content": "Available immediately after payment is completed. You can join a paid chat until its end date. For a chat without an end date, you can join for 30 days after buying. Site-wide ads start running on the day you pay. It may take a moment to be reflected."
       },
       "cancel": {
         "label": "Cancellation and refunds",
@@ -2208,7 +2208,7 @@
             "t1": "Messages reach everyone in the room right away.",
             "t2": "You can write messages with bold, lists, and more.",
             "t3": "After the deadline, the room can still be read but not posted to.",
-            "t4": "Only buyers and the creator can join a paid chat. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase.",
+            "t4": "Only buyers and the creator can join a paid chat. Buyers can join until the chat's end date. For chats without an end date, buyers can join for 30 days after purchase.",
             "t5": "Paste a link to a message and the original message appears as a card. People who are not in the chat cannot see its contents.",
             "t6": "With voice input, what you say turns into text in the input box.",
             "t7": "Ask AI and the reply goes into the input box. If you paste a chat message URL into your question, the text of that message is read too. You can edit it before posting, and the posted message gets an \"AI reply\" mark. You need to set up AI first."
@@ -2431,8 +2431,8 @@
           },
           "tips": {
             "t1": "You can sort by title, views, likes, public, and published at. Chats can also be sorted by threads, participants, and deadline.",
-            "t2": "Only the page you are on is sorted. If you have many works, search or filter first.",
-            "t3": "The order resets when you reopen the page."
+            "t2": "All works on the selected channel are sorted. When you search or filter, the works found are sorted.",
+            "t3": "The order resets when you reopen the page from Manage."
           }
         },
         "manageEdit": {
@@ -2545,7 +2545,7 @@
             "blog": "For a blog, write the part only buyers can read in “Paid section”.",
             "comic": "For a comic, enter how many pages can be previewed in “Free pages”.",
             "picture": "For pictures, decide whether to turn on “Allow buyers to use it commercially”. For images you sell, we recommend PNG, which keeps full quality.",
-            "chat": "For a chat, only if you set a “Period”, set “Sales close” to a date before the period ends."
+            "chat": "For a chat, only if you set an “End date”, set “Sales close” to a date before it."
           }
         },
         "saleStop": {

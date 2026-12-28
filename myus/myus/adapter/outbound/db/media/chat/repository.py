@@ -5,7 +5,7 @@ from myus.db.models.media import Chat
 from myus.domain.media.chat.data import ChatData
 from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.chat.validation import validate
-from myus.domain.media.common import FilterOption, PageOption, SortOption
+from myus.domain.media.common import FilterOption, PageOption, SortOption, SortType
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.media import MediaType
@@ -27,7 +27,8 @@ class ChatRepository(ChatInterface):
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
-        qs = get_ids_queryset(Chat.objects.all(), filter, sort, page)
+        is_total = sort.sort_type in (SortType.THREAD_TOTAL, SortType.JOINED_TOTAL)
+        qs = get_ids_queryset(self.queryset() if is_total else Chat.objects.all(), filter, sort, page)
         return Result.ok(list(qs.values_list("id", flat=True)))
 
     @Result.shield_exception()

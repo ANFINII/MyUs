@@ -318,6 +318,17 @@ export enum MediaSort {
   Trending = 'Trending',
 }
 
+export enum MediaColumn {
+  Title = 'Title',
+  ViewCount = 'ViewCount',
+  LikeCount = 'LikeCount',
+  ThreadTotal = 'ThreadTotal',
+  JoinedTotal = 'JoinedTotal',
+  EndsOn = 'EndsOn',
+  IsPublished = 'IsPublished',
+  PublishedAt = 'PublishedAt',
+}
+
 export enum CommentSort {
   Popular = 'Popular',
   Latest = 'Latest',

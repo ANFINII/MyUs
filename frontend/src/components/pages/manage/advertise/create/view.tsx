@@ -152,7 +152,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
               />
             </>
           ) : (
-            <DateSelect label={t('manage.form.period')} value={values.endsOn} mode="future" error={error} required onChange={handleEndsOn} />
+            <DateSelect label={t('manage.form.displayPeriod')} value={values.endsOn} mode="future" error={error} required onChange={handleEndsOn} />
           )}
         </VStack>
       </form>

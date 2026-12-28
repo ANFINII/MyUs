@@ -809,6 +809,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -828,6 +843,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -961,6 +986,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -980,6 +1020,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -1316,6 +1366,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -1335,6 +1400,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -1473,6 +1548,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -1492,6 +1582,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -4583,6 +4683,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -4602,6 +4717,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -6634,6 +6759,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -6653,6 +6793,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -7005,6 +7155,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -7024,6 +7189,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -7212,6 +7387,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -7231,6 +7421,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -7837,6 +8037,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -7856,6 +8071,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -8025,6 +8250,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -8044,6 +8284,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -8704,6 +8954,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -8723,6 +8988,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -9100,6 +9375,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -9119,6 +9409,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -9618,6 +9918,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -9637,6 +9952,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -9806,6 +10131,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -9825,6 +10165,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -10337,6 +10687,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -10356,6 +10721,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -10525,6 +10900,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -10544,6 +10934,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -11118,6 +11518,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -11137,6 +11552,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -11306,6 +11731,21 @@
           },
           {
             "in": "query",
+            "name": "column",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaColumn"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 50,
@@ -11325,6 +11765,16 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_asc",
+            "schema": {
+              "default": false,
+              "title": "Is Asc",
+              "type": "boolean"
             },
             "required": false
           },
@@ -14799,6 +15249,20 @@
         "title": "FollowIn",
         "type": "object"
       },
+      "MediaColumn": {
+        "enum": [
+          "Title",
+          "ViewCount",
+          "LikeCount",
+          "ThreadTotal",
+          "JoinedTotal",
+          "EndsOn",
+          "IsPublished",
+          "PublishedAt"
+        ],
+        "title": "MediaColumn",
+        "type": "string"
+      },
       "MediaSort": {
         "enum": [
           "Latest",
@@ -14839,6 +15303,16 @@
             ],
             "default": "Latest"
           },
+          "column": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MediaColumn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "limit": {
             "default": 50,
             "maximum": 100,
@@ -14852,6 +15326,11 @@
             "minimum": 0,
             "title": "Offset",
             "type": "integer"
+          },
+          "is_asc": {
+            "default": false,
+            "title": "Is Asc",
+            "type": "boolean"
           },
           "is_limited": {
             "anyOf": [
@@ -17899,6 +18378,16 @@
             ],
             "default": "Latest"
           },
+          "column": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MediaColumn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "limit": {
             "default": 50,
             "maximum": 100,
@@ -17912,6 +18401,11 @@
             "minimum": 0,
             "title": "Offset",
             "type": "integer"
+          },
+          "is_asc": {
+            "default": false,
+            "title": "Is Asc",
+            "type": "boolean"
           },
           "is_limited": {
             "anyOf": [
@@ -19703,6 +20197,16 @@
             ],
             "default": "Latest"
           },
+          "column": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MediaColumn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "limit": {
             "default": 50,
             "maximum": 100,
@@ -19716,6 +20220,11 @@
             "minimum": 0,
             "title": "Offset",
             "type": "integer"
+          },
+          "is_asc": {
+            "default": false,
+            "title": "Is Asc",
+            "type": "boolean"
           },
           "is_limited": {
             "anyOf": [
