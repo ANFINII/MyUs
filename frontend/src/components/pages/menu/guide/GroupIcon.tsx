@@ -5,6 +5,7 @@ import IconAward from 'components/parts/Icon/Award'
 import IconBell from 'components/parts/Icon/Bell'
 import IconChart from 'components/parts/Icon/Chart'
 import IconCredit from 'components/parts/Icon/Credit'
+import IconDownload from 'components/parts/Icon/Download'
 import IconEdit from 'components/parts/Icon/Edit'
 import IconGlobe from 'components/parts/Icon/Globe'
 import IconGrid from 'components/parts/Icon/Grid'
@@ -12,6 +13,7 @@ import IconHeart from 'components/parts/Icon/Heart'
 import IconLayers from 'components/parts/Icon/Layers'
 import IconList from 'components/parts/Icon/List'
 import IconPerson from 'components/parts/Icon/Person'
+import IconPlay from 'components/parts/Icon/Play'
 import IconToggle from 'components/parts/Icon/Toggle'
 
 interface Props {
@@ -27,6 +29,10 @@ export default function GuideGroupIcon(props: Props): React.JSX.Element {
       return <IconPerson size={size} type="base" />
     case 'setting':
       return <IconToggle size={size} type="off" />
+    case 'browse':
+      return <IconPlay size={size} type="play" />
+    case 'buy':
+      return <IconDownload size={size} />
     case 'media':
       return <IconGrid size={size} />
     case 'collect':

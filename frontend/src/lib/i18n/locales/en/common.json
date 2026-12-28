@@ -2013,6 +2013,8 @@
       "groups": {
         "user": "User",
         "setting": "Settings",
+        "browse": "Watch and listen",
+        "buy": "Buy and join",
         "media": "Media",
         "collect": "Organize works",
         "connect": "Interact",
@@ -2080,7 +2082,8 @@
           },
           "tips": {
             "t1": "The recommended banner is 1920×318, landscape. JPEG, PNG, GIF, or WebP, up to 20MB.",
-            "t2": "The email address you enter here is shown on your user page."
+            "t2": "The email address you enter here is shown on your user page.",
+            "t3": "A user page is split into info, posts, Quip, series, playlists, and ads."
           }
         },
         "password": {
@@ -2104,7 +2107,8 @@
             "s3": "Enter your “Password” and select “Delete account”."
           },
           "tips": {
-            "t1": "If you have a paid plan, it will be canceled when you delete your account, and you will not be billed again. You will not be able to use the remaining period after deleting your account."
+            "t1": "If you have a paid plan, it will be canceled when you delete your account, and you will not be billed again. You will not be able to use the remaining period after deleting your account.",
+            "t2": "Memberships you joined are also canceled at the end of their period."
           }
         },
         "custom": {
@@ -2116,7 +2120,8 @@
             "s3": "Select “Save”."
           },
           "tips": {
-            "t1": "You can turn off site-wide ads only on plans that support it. Check the table in “Compare plans”."
+            "t1": "You can turn off site-wide ads only on plans that support it. Check the table in “Compare plans”.",
+            "t2": "To use the site in English, add /en to the start of the URL path, as in myus.media/en."
           }
         },
         "notification": {
@@ -2147,9 +2152,245 @@
             "t2": "To stop, select “Disconnect”. The key saved on MyUs is deleted too."
           }
         },
+        "search": {
+          "title": "Search and sort",
+          "lead": "Find works across the six media. You can search without logging in.",
+          "steps": {
+            "s1": "Open a media type from the left menu. To search across all media, open Home.",
+            "s2": "Enter words in the search box at the top and press Enter.",
+            "s3": "Choose “Newest”, “Recommended”, or “Trending” at the top right."
+          },
+          "tips": {
+            "t1": "“Recommended” puts popular works first. When you are logged in, works with categories and hashtags close to what you viewed also move up.",
+            "t2": "“Trending” shows works that have grown over the last 7 days.",
+            "t3": "Select the microphone icon to search by voice. The icon does not appear in browsers that don’t support it.",
+            "t4": "In the list of videos, switch between the “Videos” and “Shorts” tabs."
+          }
+        },
+        "videoPlay": {
+          "title": "Watch videos",
+          "lead": "Change the speed and quality, and pick up where you left off.",
+          "steps": {
+            "s1": "Select a video in the list to open its detail page.",
+            "s2": "Select “Settings” to choose the “Speed” and “Quality”.",
+            "s3": "For a larger view, use full screen or theater mode."
+          },
+          "tips": {
+            "t1": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
+            "t2": "Hover over the progress bar to see a small preview of that scene.",
+            "t3": "Your browser remembers where you stopped, and the next time you open the video, it continues from there automatically. Up to 50 videos are remembered.",
+            "t4": "In a series, use the previous and next buttons to move between videos. The next one plays when a video ends.",
+            "t5": "Shorts appear one at a time in a vertical feed under the Shorts tab and play right there. The controls above are for regular videos.",
+            "t6": "AirPlay is supported."
+          }
+        },
+        "audioPlay": {
+          "title": "Listen to audio",
+          "lead": "Audio plays in the mini player, so you can listen while you look at other pages.",
+          "steps": {
+            "s1": "Select a cover in the list, or the play button on the detail page. The mini player appears at the bottom.",
+            "s2": "In the mini player, change “Shuffle”, repeat, and speed.",
+            "s3": "Select “Playlist” to play one of your playlists or “All playlists”."
+          },
+          "tips": {
+            "t1": "When a song ends, the next one plays.",
+            "t2": "Timed lyrics light up as the song plays. Select a line to play from there.",
+            "t3": "Select “Hi-Res” to switch from standard quality. It works for songs you bought and your own songs."
+          }
+        },
+        "viewer": {
+          "title": "Read comics and view pictures",
+          "lead": "Move through pages and images one at a time, or go full screen.",
+          "steps": {
+            "s1": "Select a work in the list to open its detail page.",
+            "s2": "Select the arrows to move. Comics read from right to left, so the left arrow goes to the next page.",
+            "s3": "Select a small image below to jump to that page.",
+            "s4": "Select the icon at the bottom right for full screen."
+          },
+          "tips": {
+            "t1": "In a series, you can choose to go to the previous or next work at the start and end.",
+            "t2": "For paid comics, you can preview up to the page the creator chose."
+          }
+        },
+        "chatTalk": {
+          "title": "Talk in a chat",
+          "lead": "Talk in real time with the people in a room, one topic per room.",
+          "need": {
+            "n1": "An account"
+          },
+          "steps": {
+            "s1": "Open Chat from the left menu and select a room.",
+            "s2": "Write in the box at the bottom and send. You can use bold and lists.",
+            "s3": "To reply to a message, hover over it and select “Thread”.",
+            "s4": "Select “Add reaction” to add an emoji."
+          },
+          "termsTitle": "What you can do",
+          "terms": {
+            "d1": {
+              "name": "Mentions",
+              "text": "Type @ and choose a name to notify that person."
+            },
+            "d2": {
+              "name": "Polls",
+              "text": "Select “Create poll” and fill in “Question” and the options. You can also set a “Deadline” and allow multiple choices. No one can see who chose what."
+            },
+            "d3": {
+              "name": "Voice input",
+              "text": "Select the microphone icon and what you say turns into text in the input box."
+            },
+            "d4": {
+              "name": "Message links",
+              "text": "Select “Copy link” in a message’s menu. When you paste it, the original message appears as a card. People who are not in the chat cannot see its contents."
+            },
+            "d5": {
+              "name": "Ask AI",
+              "text": "The reply goes into the input box. If you paste a message URL into your question, its text is read too. You can edit the reply before posting, and the message gets an “AI answer” mark. You need to set up AI first."
+            },
+            "d6": {
+              "name": "Notification sound range",
+              "text": "Choose when sounds play from the icon in the top bar."
+            }
+          },
+          "tips": {
+            "t1": "You can edit and delete your own messages from their menu.",
+            "t2": "On a phone, press and hold a message to open its menu.",
+            "t3": "If a chat has an end date, select the clock in the top bar to see the days left and the date."
+          }
+        },
+        "shortcut": {
+          "title": "Shortcuts",
+          "lead": "What you can do from the keyboard. Keys for videos, comics, and pictures don’t work while you are typing.",
+          "termsTitle": "Keys and actions",
+          "terms": {
+            "d1": {
+              "name": "Video: Space, K",
+              "text": "Play and pause"
+            },
+            "d2": {
+              "name": "Video: ←, J",
+              "text": "Back 10 seconds"
+            },
+            "d3": {
+              "name": "Video: →, L",
+              "text": "Forward 10 seconds"
+            },
+            "d4": {
+              "name": "Video: ↑, ↓",
+              "text": "Volume up and down"
+            },
+            "d5": {
+              "name": "Video: M",
+              "text": "Mute"
+            },
+            "d6": {
+              "name": "Video: F",
+              "text": "Full screen"
+            },
+            "d7": {
+              "name": "Video: I",
+              "text": "Picture-in-picture"
+            },
+            "d8": {
+              "name": "Video: T",
+              "text": "Theater mode"
+            },
+            "d9": {
+              "name": "Comic: ←, →",
+              "text": "Next page, previous page"
+            },
+            "d10": {
+              "name": "Picture: ←, →",
+              "text": "Previous image, next image"
+            },
+            "d11": {
+              "name": "Comic and Picture: Esc",
+              "text": "Close full screen"
+            },
+            "d12": {
+              "name": "Chat: ⌘ or Ctrl + Enter",
+              "text": "Send a message or a question to AI"
+            },
+            "d13": {
+              "name": "Chat: ↑, ↓, Enter, Esc",
+              "text": "Move through, choose, and close mention suggestions"
+            },
+            "d14": {
+              "name": "Comment: ⌘ or Ctrl + Enter",
+              "text": "Send a comment"
+            },
+            "d15": {
+              "name": "Lyric editor: Enter",
+              "text": "Add the next line"
+            }
+          }
+        },
+        "buy": {
+          "title": "Buy paid content",
+          "lead": "Buy hi-res audio, the rest of a blog or comic, original pictures, and paid chats. You pay once, when you buy.",
+          "need": {
+            "n1": "An account"
+          },
+          "steps": {
+            "s1": "Select “Buy” on the work’s detail page.",
+            "s2": "Check the “Total” and the notes, then select “Buy” again.",
+            "s3": "You move to the payment company Stripe. Follow the steps there to pay.",
+            "s4": "When you return to the work, you can use it. It may take a moment to update."
+          },
+          "termsTitle": "What you get",
+          "terms": {
+            "d1": {
+              "name": "Audio",
+              "text": "Listen in hi-res. You can also download the FLAC and cover as a zip."
+            },
+            "d2": {
+              "name": "Blog and Comic",
+              "text": "Read the rest to the end."
+            },
+            "d3": {
+              "name": "Picture",
+              "text": "Download all the original images in one zip. The purchase box shows whether commercial use is allowed."
+            },
+            "d4": {
+              "name": "Chat",
+              "text": "Join until the end date. For chats without one, you can join for 30 days after you buy."
+            }
+          },
+          "tips": {
+            "t1": "No returns or refunds after purchase. We refund you if a problem stops you from using it.",
+            "t2": "While “Updating your purchase” is shown, please wait and don’t pay again.",
+            "t3": "See what you bought under “Purchase” in Manage."
+          }
+        },
+        "membershipJoin": {
+          "title": "Join a membership",
+          "lead": "Support a channel monthly and see all of its members-only posts.",
+          "need": {
+            "n1": "An account"
+          },
+          "steps": {
+            "s1": "Select “Become a member” on a work’s detail page or in the channel information on a user page.",
+            "s2": "Check the monthly price and the introduction, then select “Become a member” again.",
+            "s3": "You move to the payment company Stripe. Follow the steps there to pay.",
+            "s4": "You are done when the button changes to “Joined”."
+          },
+          "tips": {
+            "t1": "It renews automatically every month.",
+            "t2": "Works that are both members-only and paid need a separate purchase.",
+            "t3": "See the channels you joined under “Memberships” in “Purchase” in Manage.",
+            "t4": "You get a notification when the monthly price changes."
+          }
+        },
+        "membershipLeave": {
+          "title": "Cancel a membership",
+          "lead": "You can cancel anytime and still see the posts until the end of the period you paid for.",
+          "steps": {
+            "s1": "Select “Joined” on a work’s detail page or in the channel information on a user page.",
+            "s2": "Check the next payment date and select “Cancel membership”."
+          }
+        },
         "video": {
           "title": "Video",
-          "lead": "Post videos for your viewers. In the list, videos play when you hover over them, and on the detail page you can control playback with the keyboard or a double tap.",
+          "lead": "Post videos for your viewers. There are two types, regular videos and Shorts, and videos play in the list when you hover over them.",
           "steps": {
             "s1": "In Manage, open Video and choose a video file and a thumbnail.",
             "s2": "Large files are sent in parts, so uploads rarely stop midway. Do not close or reload the tab until the upload finishes.",
@@ -2160,14 +2401,7 @@
             "t1": "You can upload MP4, MOV, M4V, WebM, MKV, and AVI videos. The size limit depends on your plan.",
             "t2": "The recommended resolution is 1920×1080 for regular videos and 1080×1920 for Shorts. Videos with a higher resolution are published at up to 1080p.",
             "t3": "The recommended thumbnail is 1280×720 for regular videos and 720×1280 for Shorts. JPEG, PNG, GIF, or WebP, up to 20MB.",
-            "t4": "← → or J and L skip 10 seconds, Space or K plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, I opens picture-in-picture, and T toggles theater mode.",
-            "t5": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
-            "t6": "Hover over the progress bar to see a small preview of that scene.",
-            "t7": "You can choose the quality, and AirPlay is supported.",
-            "t8": "In a series, use the previous and next buttons to move between videos. The next one plays when a video ends.",
-            "t9": "Shorts appear one at a time in a vertical feed under the Shorts tab and play right there. The controls above are for regular videos.",
-            "t10": "After upload, your file is converted for smooth playback. A video appears in lists and on its detail page as soon as a version at up to 480p is ready, and higher qualities are added later. Audio appears once its conversion finishes. You can check the progress under Conversion status in the Manage list.",
-            "t11": "Your browser remembers where you stopped, and the next time you open the video, it continues from there automatically. Up to 50 videos are remembered."
+            "t4": "After upload, your file is converted for smooth playback. A video appears in lists and on its detail page as soon as a version at up to 480p is ready, and higher qualities are added later. Audio appears once its conversion finishes. You can check the progress under Conversion status in the Manage list."
           },
           "liveSteps": {
             "s1": "To go live, open Video in Manage, choose the Live type, and set a start time and a thumbnail. No video file is needed.",
@@ -2195,11 +2429,9 @@
             "t2": "The recommended jacket is a 1280×1280 square. JPEG, PNG, GIF, or WebP, up to 20MB.",
             "t3": "MP3 files are used as is. WAV, FLAC, AAC, and others are converted to 320kbps MP3 for playback.",
             "t4": "Audio below 192kbps is not accepted.",
-            "t5": "Click a cover in the list, or the play button on the detail page, to play in the mini player. When it ends, the next song plays.",
-            "t6": "Click a timed lyric line to play from there.",
-            "t7": "Hi-Res audio supports 48kHz to 192kHz.",
-            "t8": "Audio below 192kbps isn't accepted because conversion can't improve its sound. Upload the original source, such as WAV or FLAC, or a file with a higher bitrate.",
-            "t9": "We measure each song's loudness on upload and lower the volume of songs that are too loud during playback. The file itself is not changed."
+            "t5": "Hi-Res audio supports 48kHz to 192kHz.",
+            "t6": "Audio below 192kbps isn't accepted because conversion can't improve its sound. Upload the original source, such as WAV or FLAC, or a file with a higher bitrate.",
+            "t7": "We measure each song's loudness on upload and lower the volume of songs that are too loud during playback. The file itself is not changed."
           }
         },
         "blog": {
@@ -2262,12 +2494,8 @@
           "tips": {
             "t1": "The recommended thumbnail is 1280×720. JPEG, PNG, GIF, or WebP, up to 20MB.",
             "t2": "Messages reach everyone in the room right away.",
-            "t3": "You can write messages with bold, lists, and more.",
-            "t4": "After the deadline, the room can still be read but not posted to.",
-            "t5": "Only buyers and the creator can join a paid chat. Buyers can join until the chat's end date. For chats without an end date, buyers can join for 30 days after purchase.",
-            "t6": "Paste a link to a message and the original message appears as a card. People who are not in the chat cannot see its contents.",
-            "t7": "With voice input, what you say turns into text in the input box.",
-            "t8": "Ask AI and the reply goes into the input box. If you paste a chat message URL into your question, the text of that message is read too. You can edit it before posting, and the posted message gets an \"AI reply\" mark. You need to set up AI first."
+            "t3": "After the deadline, the room can still be read but not posted to.",
+            "t4": "Only buyers and the creator can join a paid chat. Buyers can join until the chat's end date. For chats without an end date, buyers can join for 30 days after purchase."
           }
         },
         "channel": {
@@ -2317,7 +2545,9 @@
             "t1": "A playlist holds up to 200 songs. Each song can be added once.",
             "t2": "Play all to hear them in order in the mini player.",
             "t3": "Songs from other people's channels can be gathered into one and played in a row.",
-            "t4": "After you cancel, you can still view, play, add songs to, edit, and delete them."
+            "t4": "After you cancel, you can still view, play, add songs to, edit, and delete them.",
+            "t5": "How many you can make depends on your plan. Check the table in “Compare plans”.",
+            "t6": "Edit the name, visibility, and song order under Playlist in Manage."
           }
         },
         "follow": {
@@ -2373,7 +2603,12 @@
           },
           "tips": {
             "t1": "A post can have up to 300 characters, 4 images, and 3 works.",
-            "t2": "After posting, you can edit the text, add an update, or delete it."
+            "t2": "After posting, you can edit the text, add an update, or delete it.",
+            "t3": "“Following” shows quips from people you follow and channels you subscribe to, and reposts by people you follow.",
+            "t4": "“Trending” shows quips with the most reactions over the last 7 days.",
+            "t5": "A #tag in the text becomes a link. Select it to see quips with the same tag.",
+            "t6": "Use “Repost” to share someone else’s quip with your followers.",
+            "t7": "You can add up to 5 updates. You can’t change the images or the name you posted as."
           }
         },
         "related": {
@@ -2394,6 +2629,49 @@
             "s1": "Select the bell at the top right.",
             "s2": "Select a notification to open the work, quip, or person it is about.",
             "s3": "To choose what you receive, select “Notification settings”."
+          },
+          "termsTitle": "Notifications you get",
+          "terms": {
+            "d1": {
+              "name": "New posts",
+              "text": "When someone you follow posts a work"
+            },
+            "d2": {
+              "name": "Follows",
+              "text": "When someone follows you"
+            },
+            "d3": {
+              "name": "Replies",
+              "text": "When someone replies to your comment or chat message"
+            },
+            "d4": {
+              "name": "Mentions",
+              "text": "When someone mentions you with @ in a chat"
+            },
+            "d5": {
+              "name": "Likes",
+              "text": "When someone likes your comment or quip"
+            },
+            "d6": {
+              "name": "Reposts",
+              "text": "When someone reposts your quip"
+            },
+            "d7": {
+              "name": "Views",
+              "text": "When your work reaches 10,000, 100,000, 1,000,000 views, and so on"
+            },
+            "d8": {
+              "name": "Related works",
+              "text": "When your work is linked as a parent work"
+            },
+            "d9": {
+              "name": "Chat end dates",
+              "text": "When the end date of a paid chat you bought is extended, and 3 days before it ends"
+            },
+            "d10": {
+              "name": "Membership price",
+              "text": "When the monthly price of a membership you joined changes. You can’t turn this one off"
+            }
           }
         },
         "searchTag": {
@@ -2418,7 +2696,9 @@
             "s3": "Works you viewed stay in “History” in the side menu, newest first."
           },
           "tips": {
-            "t1": "To remove a video from Watch later, select the button again."
+            "t1": "To remove a video from Watch later, select the button again.",
+            "t2": "You can filter your history by media type. Check items and select “Delete” to remove them together.",
+            "t3": "Turning off recording in custom settings does not delete the history you already have."
           }
         },
         "planCompare": {
@@ -2442,7 +2722,9 @@
           },
           "tips": {
             "t1": "The plan changes right away. The difference is prorated and settled on your next bill.",
-            "t2": "If you downgrade your plan, works that already have a price stay available."
+            "t2": "If you downgrade your plan, works that already have a price stay available.",
+            "t3": "After a downgrade, your series stay visible, but you can’t create or edit them on a plan without series. AI and analytics stop working on plans that don’t include them.",
+            "t4": "Below Premium, your memberships stop taking new members. Current members stay until they cancel."
           }
         },
         "planPayment": {
@@ -2822,8 +3104,17 @@
         "advertiseOne": {
           "title": "Channel ads and site-wide ads",
           "lead": "Show your other works or announcements as ads beside your own detail pages. You can make up to 5, and the number shown depends on your plan. One is shown first and the rest open with \"Show more\". When you turn site-wide ads off in Custom settings, the ad before a video is skipped and the others are shown small. On the chat detail page, site-wide ads start open when on and closed when off.",
+          "steps": {
+            "s1": "In Manage, open Advertise and select “New”.",
+            "s2": "Choose “Channel ad” under “Ad type”.",
+            "s3": "Enter the “Title”, “Link URL”, “Description”, and “Image”. Add a video only if you want one.",
+            "s4": "Choose the “Display until” and turn on “Publish”.",
+            "s5": "Select “Create”."
+          },
           "tips": {
-            "t1": "The recommended ad image is 16:9, 960×540 or larger. JPEG, PNG, GIF, or WebP, up to 20MB. Videos can be up to 30 seconds."
+            "t1": "The recommended ad image is 16:9, 960×540 or larger. JPEG, PNG, GIF, or WebP, up to 20MB. Videos can be up to 30 seconds.",
+            "t2": "See the impressions and clicks in the ad list in Manage.",
+            "t3": "The channel ads you made all appear under ads on your user page, whatever your plan."
           }
         },
         "seller": {
