@@ -2347,7 +2347,7 @@
           "steps": {
             "s1": "Sign up: Enter your email address and we'll send you a sign-up link. Open it to finish signing up.",
             "s2": "Set up your page: Add a banner and a bio. They appear on your user page, so they are the first thing visitors see. Set your avatar under Account.",
-            "s3": "Post your work: Choose a media type from the cloud icon at the top right. Add a title, description, and category, then post. Add hashtags on the work's page after posting.",
+            "s3": "Post your work: Choose a media type from the cloud icon at the top right. Fill in “Category”, “Title”, “Description”, and the rest, then select “Create”. Add hashtags on the work's page after posting.",
             "s4": "Collect and share: Put ongoing works into a series in story order. For people who love your work, you can offer ways to enjoy it more deeply."
           },
           "tips": {
