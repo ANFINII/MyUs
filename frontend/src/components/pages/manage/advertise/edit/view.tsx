@@ -8,7 +8,7 @@ import { getPaymentAdPrice, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdvertiseOut, AdvertiseUpdateIn } from 'api/schema/advertise'
 import { MoneyOut } from 'api/schema/payment'
 import { AdFormat, AdStatus, AdType, Fetch, FetchError, Region } from 'utils/constants/enum'
-import { AD_FORMAT_KEYS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
+import { AD_FORMAT_KEYS, AD_VIDEO_KEYS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
 import { videoDuration } from 'utils/functions/file'
 import { usePayment } from 'components/hooks/usePayment'
 import { useRequired } from 'components/hooks/useRequired'
@@ -81,7 +81,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const handleVideo = async (file: File) => {
     setValues((prev) => ({ ...prev, video: file }))
     const duration = await videoDuration(file)
-    const isLong = isAdVideoLong(duration)
+    const isLong = isAdVideoLong(type, duration)
     setIsVideoLong(isLong)
     if (!isPending || isLong) return
     const nextFormat = adFormat(duration)
@@ -153,7 +153,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
           <Input label={t('manage.form.url')} value={values.url} type="url" name="url" error={error} maxLength={500} required onChange={handleInput} />
           <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} required onChange={handleText} />
           <InputFile label={t('manage.form.image')} accept="image/*" onChange={handleImage} />
-          <InputFile label={t('manage.advertise.video')} accept="video/*" error={isVideoLong ? t('error.adVideoTooLong') : undefined} onChange={handleVideo} />
+          <InputFile label={t(AD_VIDEO_KEYS[type])} accept="video/*" error={isVideoLong ? t('error.adVideoTooLong') : undefined} onChange={handleVideo} />
           {isAll ? (
             <>
               <RegionSelect regions={values.regions} onChange={handleRegions} />

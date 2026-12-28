@@ -8,11 +8,16 @@ export const AD_WEEKS = [AD_WEEKS_MIN, 2, 4]
 export const AD_LIMIT = 5
 export const AD_REGIONS = regionList.map((r) => r.value)
 export const AD_PRICE_PARAMS: AdvertisePriceIn = { weeks: AD_WEEKS_MIN, format: AdFormat.Image, regions: AD_REGIONS }
-const AD_VIDEO_MAX_SECONDS = 300
+const AD_VIDEO_MAX_SECONDS = { [AdType.One]: 30, [AdType.All]: 300 }
 
 export const AD_FORMAT_KEYS = {
   [AdFormat.Image]: 'manage.advertise.formatImage',
   [AdFormat.Video]: 'manage.advertise.formatVideo',
+} as const
+
+export const AD_VIDEO_KEYS = {
+  [AdType.One]: 'manage.advertise.videoOne',
+  [AdType.All]: 'manage.advertise.videoAll',
 } as const
 
 export const adFormat = (duration: number): AdFormat => {
@@ -20,8 +25,8 @@ export const adFormat = (duration: number): AdFormat => {
   return AdFormat.Video
 }
 
-export const isAdVideoLong = (duration: number): boolean => {
-  return duration <= 0 || duration > AD_VIDEO_MAX_SECONDS
+export const isAdVideoLong = (type: AdType, duration: number): boolean => {
+  return duration <= 0 || duration > AD_VIDEO_MAX_SECONDS[type]
 }
 
 export const adRest = (advertise: AdvertiseOut): number => {
