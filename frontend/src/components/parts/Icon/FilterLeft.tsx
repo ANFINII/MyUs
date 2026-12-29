@@ -1,6 +1,6 @@
 export type Weight = 'normal' | 'bold'
 
-const STROKE: Record<Weight, number> = { normal: 0, bold: 0.6 }
+const STROKE: Record<Weight, number> = { normal: 0, bold: 0.2 }
 
 interface Props {
   size: string
