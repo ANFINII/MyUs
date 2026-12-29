@@ -449,7 +449,7 @@ const { t } = useTranslation()
 ## アイコン
 
 - `parts/Icon/` のアイコンは Bootstrap Icons の SVG をそのまま使い、`d` を公式と変えない。名前は https://icons.getbootstrap.jp/ で探す
-- 公式に同じ意味が無いものだけ独自にし、`scripts/check-icons.mjs` の `ORIGINAL` に部品の名前を足す: `Theater`・`Note`・`Badge`・`Layers`・`CheckBox`・`Hires`・`SkipTrack`
+- 公式に同じ意味が無いものだけ独自にし、`scripts/check-icons.mjs` の `ORIGINAL` に部品の名前を足す: `Theater`・`Note`・`Badge`・`Layers`・`CheckBox`・`Hires`・`SkipTrack`・`FilterLeft`
 - 公式と違う形は `pnpm check` が落とす
 - 塗りと線の両方があるアイコンは、引数 `isFill` で切りかえる。初期値は線
 - 閉じるは × の `ButtonClose`、削除はゴミ箱の `ButtonTrash`。貼ったリンクや画像を外すだけの × は `ButtonClose` のまま
