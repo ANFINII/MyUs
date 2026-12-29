@@ -1,0 +1,18 @@
+.sort {
+  position: relative;
+
+  .tool {
+    border-radius: 4px;
+
+    &[aria-pressed='true'],
+    &[aria-pressed='true']:hover {
+      color: rgb(40, 130, 250);
+    }
+  }
+
+  .list {
+    position: absolute;
+    top: 100%;
+    right: 0;
+  }
+}
