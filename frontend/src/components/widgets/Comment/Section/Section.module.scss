@@ -19,6 +19,10 @@
       }
     }
 
+    &.alone {
+      border-bottom-color: transparent;
+    }
+
     &.closable {
       height: 49px;
       padding: 0 8px 0 16px;
