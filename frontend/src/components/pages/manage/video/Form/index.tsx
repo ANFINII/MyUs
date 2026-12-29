@@ -10,6 +10,7 @@ import { CategoryOut } from 'api/schema/media/metadata/category'
 import { EncodeStatus, Fetch, FetchError, VideoType } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour, toDate } from 'utils/functions/datetime'
+import { IMAGE_ACCEPT } from 'utils/functions/media/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -161,7 +162,7 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
           <Select label={t('manage.form.category')} value={values.categoryUlid} name="categoryUlid" error={error} options={categoryOptions} full required onChange={handleSelect} />
           <Input label={t('manage.form.title')} value={values.title} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
           <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
-          <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required={!isEdit} onChange={handleFile} />
+          <InputFile label={t('manage.form.thumbnail')} accept={IMAGE_ACCEPT} error={error} required={!isEdit} onChange={handleFile} />
           {isVideo && <InputFile label={t('manage.form.video')} accept="video/*" error={error} required onChange={handleMovie} />}
           {isVideo && isShort && <p className={style.hint}>{t('manage.video.shortHint')}</p>}
         </VStack>

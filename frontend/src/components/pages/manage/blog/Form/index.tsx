@@ -13,6 +13,7 @@ import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/en
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour, toDate } from 'utils/functions/datetime'
 import { normalizeRichtext } from 'utils/functions/media/blog'
+import { IMAGE_ACCEPT } from 'utils/functions/media/common'
 import { paidTextError } from 'utils/functions/price'
 import { useAi } from 'components/hooks/useAi'
 import { useLoading } from 'components/hooks/useLoading'
@@ -176,7 +177,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
           {user.isAiConnected && <AiTitle richtext={values.richtext} provider={aiProvider} onTitle={handleTitle} onContent={handleContent} />}
           <Input label={t('manage.form.title')} value={values.title} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
           <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
-          <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required={!isEdit} onChange={handleFile} />
+          <InputFile label={t('manage.form.thumbnail')} accept={IMAGE_ACCEPT} error={error} required={!isEdit} onChange={handleFile} />
           <TextEditor label={t('manage.form.richtext')} value={values.richtext} error={error} required isAi provider={aiProvider} onChange={handleRichtext} onProvider={handleAiProvider} />
           <SaleInput
             isSale={isSale}

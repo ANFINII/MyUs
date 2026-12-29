@@ -14,6 +14,7 @@ import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour, toDate } from 'utils/functions/datetime'
 import { previewUrl } from 'utils/functions/file'
 import { flacHires, hiresError } from 'utils/functions/media/audio'
+import { IMAGE_ACCEPT } from 'utils/functions/media/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -182,7 +183,7 @@ export default function ManageAudioForm(props: Props): React.JSX.Element {
           <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
           <Textarea label={t('manage.form.lyric')} value={values.lyric} name="lyric" maxHeight="m" onChange={handleText} />
           <LyricHint disabled={!isEdit && !values.audio} onClick={handleLyricModal} />
-          <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required={!isEdit} onChange={handleImage} />
+          <InputFile label={t('manage.form.thumbnail')} accept={IMAGE_ACCEPT} error={error} required={!isEdit} onChange={handleImage} />
           <InputFile label={t('manage.form.audio')} accept="audio/*" error={error} required={!isEdit} onChange={handleFile} />
           <SaleInput
             isSale={isSale}

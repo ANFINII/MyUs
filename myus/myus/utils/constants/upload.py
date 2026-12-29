@@ -2,8 +2,10 @@ from dataclasses import dataclass
 from django.core.files.storage import Storage
 
 
-IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
-IMAGE_FORMATS = {"JPEG", "PNG", "GIF", "WEBP"}
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+IMAGE_FORMATS = {"JPEG", "PNG", "WEBP"}
+ANIMATION_EXTENSIONS = IMAGE_EXTENSIONS | {".gif"}
+ANIMATION_FORMATS = IMAGE_FORMATS | {"GIF"}
 PICTURE_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 PICTURE_FORMATS = {"JPEG", "PNG"}
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".webm", ".mkv"}

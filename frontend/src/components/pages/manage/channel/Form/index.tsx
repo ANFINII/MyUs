@@ -2,6 +2,7 @@ import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChannelIn } from 'api/schema/channel'
 import { previewUrl } from 'utils/functions/file'
+import { IMAGE_ACCEPT } from 'utils/functions/media/common'
 import Avatar from 'components/parts/Avatar'
 import Input from 'components/parts/Input'
 import InputAction from 'components/parts/Input/Action'
@@ -48,7 +49,7 @@ export default function ChannelForm(props: Props): React.JSX.Element {
           <label className={style.label}>{t('setting.channelCreate.avatar')}</label>
           <HStack gap="8">
             <Avatar src={avatarPreview ?? avatar} title={values.name} size="48" color="grey" />
-            <InputFile accept="image/*" className={style.file} onChange={handleAvatar} />
+            <InputFile accept={IMAGE_ACCEPT} className={style.file} onChange={handleAvatar} />
           </HStack>
         </div>
         <Input label={t('setting.channelCreate.name')} value={values.name} name="name" error={error} maxLength={50} required onChange={handleInput} />

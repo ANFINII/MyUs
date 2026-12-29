@@ -2073,7 +2073,7 @@
             "s4": "Select “Save”."
           },
           "tips": {
-            "t1": "The recommended avatar is a square of 360×360 or larger. JPEG, PNG, GIF, or WebP, up to 20MB."
+            "t1": "The recommended avatar is 1:1, 180×180 to 360×360. JPEG, PNG, or WebP, up to 20MB."
           }
         },
         "mypage": {
@@ -2086,7 +2086,7 @@
             "s4": "Select “User page” to check how it looks."
           },
           "tips": {
-            "t1": "The recommended banner is 1920×318, landscape. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t1": "The recommended banner is 6:1, 960×160 to 1920×320. JPEG, PNG, or WebP, up to 20MB.",
             "t2": "The email address you enter here is shown on your user page.",
             "t3": "A user page is split into info, posts, Quip, series, playlists, and ads."
           }
@@ -2405,8 +2405,8 @@
           },
           "tips": {
             "t1": "You can upload MP4, MOV, WebM, and MKV videos. The size limit depends on your plan.",
-            "t2": "The recommended resolution is 1920×1080 for regular videos and 1080×1920 for Shorts. Videos with a higher resolution are published at up to 1080p.",
-            "t3": "The recommended thumbnail is 1280×720 for regular videos and 720×1280 for Shorts. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t2": "The recommended resolution is 16:9, 1280×720 to 1920×1080, for regular videos and 9:16, 720×1280 to 1080×1920, for Shorts. Videos with a higher resolution are published at up to 1080p.",
+            "t3": "The recommended thumbnail is 16:9, 640×360 to 1280×720, for regular videos and 9:16, 360×640 to 720×1280, for Shorts. JPEG, PNG, or WebP, up to 20MB.",
             "t4": "After upload, your file is converted for smooth playback. A video appears in lists and on its detail page as soon as a version at up to 480p is ready, and higher qualities are added later. Audio appears once its conversion finishes. You can check the progress under Conversion status in the Manage list."
           },
           "liveSteps": {
@@ -2432,7 +2432,7 @@
           },
           "tips": {
             "t1": "You can upload MP3, WAV, FLAC, M4A, AAC, and AIFF audio up to 500MB. Hi-res FLAC files can be up to 1GB.",
-            "t2": "The recommended jacket is a 1280×1280 square. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t2": "The recommended jacket is 1:1, 640×640 to 1280×1280. JPEG, PNG, or WebP, up to 20MB.",
             "t3": "MP3 files are used as is. WAV, FLAC, AAC, and others are converted to 320kbps MP3 for playback.",
             "t4": "Audio below 192kbps is not accepted.",
             "t5": "Hi-Res audio supports 48kHz to 192kHz.",
@@ -2449,7 +2449,7 @@
             "s3": "If you have set up AI, the AI button in the editor offers writing, proofreading, formatting, and design. With writing, the result goes straight into the text, and you can keep it or undo it. Select text and press the AI edit button to open Write and fix that part. It can also suggest a title and summary from the body."
           },
           "tips": {
-            "t1": "The recommended thumbnail is 1280×720. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t1": "The recommended thumbnail is 16:9, 640×360 to 1280×720. JPEG, PNG, or WebP, up to 20MB.",
             "t2": "The paid part is shown only to the author and to people who have it.",
             "t3": "Everyone else sees a box for getting it."
           }
@@ -2463,7 +2463,7 @@
             "s3": "To make it paid, choose how many pages to preview and set a price."
           },
           "tips": {
-            "t1": "The recommended cover is 1280×720, landscape. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t1": "The recommended cover is 16:9, 640×360 to 1280×720. JPEG, PNG, or WebP, up to 20MB.",
             "t2": "Each page can be up to 20MB.",
             "t3": "Pages other than the cover are stored where they can't be opened directly.",
             "t4": "Page URLs expire after an hour, so they can't be read if they leak.",
@@ -2480,7 +2480,7 @@
             "s3": "Use the switch to choose whether commercial use is allowed."
           },
           "tips": {
-            "t1": "The recommended thumbnail is 1280×720. Each image can be up to 30MB.",
+            "t1": "The recommended thumbnail is 16:9, 640×360 to 1280×720. Each image can be up to 30MB.",
             "t2": "Uploaded images are saved as they are, without conversion. Details such as the shooting location are removed, and only the orientation is kept. Thumbnails, including the row under the image on the detail page, are resized so they load quickly.",
             "t3": "On the detail page you can switch between images and see their width and height.",
             "t4": "People who get them can download all the images in one zip.",
@@ -2498,7 +2498,7 @@
             "s4": "To make it paid, set a price on the create or edit page. If the chat has a deadline, also set when sales close, at least 30 days before it."
           },
           "tips": {
-            "t1": "The recommended thumbnail is 1280×720. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t1": "The recommended thumbnail is 16:9, 640×360 to 1280×720. JPEG, PNG, or WebP, up to 20MB.",
             "t2": "Messages reach everyone in the room right away.",
             "t3": "After the deadline, the room can still be read but not posted to.",
             "t4": "Only buyers and the creator can join a paid chat. Buyers can join until the chat's end date. For chats without an end date, buyers can join for 30 days after purchase."
@@ -2513,7 +2513,7 @@
             "s3": "Select “Create”."
           },
           "tips": {
-            "t1": "The recommended avatar is a square of 360×360 or larger. JPEG, PNG, GIF, or WebP, up to 20MB.",
+            "t1": "The recommended avatar is 1:1, 180×180 to 360×360. JPEG, PNG, or WebP, up to 20MB.",
             "t2": "Your first channel is created when you sign up.",
             "t3": "To edit a channel later, select its name in the list."
           }
@@ -3099,7 +3099,7 @@
             "s6": "Pay on the payment page. The ad starts running that day."
           },
           "tips": {
-            "t1": "The recommended image is 16:9, 960×540 or larger. JPEG, PNG, GIF, or WebP, up to 20MB. Videos can be up to 5 minutes.",
+            "t1": "The recommended image is 16:9, 480×270 to 960×540. JPEG, PNG, GIF, or WebP, up to 20MB. Videos can be up to 5 minutes.",
             "t2": "From ¥100 per week, based on the number of active users, the number of weeks, the regions, and whether it is an image or a video.",
             "t3": "If you come back without paying, the ad is listed as “Unpaid”. Select its title to open the edit page, then select “Buy” to continue, or “Cancel application” to stop.",
             "t4": "Once the ad is running, open its details from the ad list to see plays and clicks.",
@@ -3119,7 +3119,7 @@
             "s5": "Select “Create”."
           },
           "tips": {
-            "t1": "The recommended ad image is 16:9, 960×540 or larger. JPEG, PNG, GIF, or WebP, up to 20MB. Videos can be up to 30 seconds.",
+            "t1": "The recommended ad image is 16:9, 480×270 to 960×540. JPEG, PNG, GIF, or WebP, up to 20MB. Videos can be up to 30 seconds.",
             "t2": "See the impressions and clicks in the ad list in Manage.",
             "t3": "The channel ads you made all appear under ads on your user page, whatever your plan."
           }
