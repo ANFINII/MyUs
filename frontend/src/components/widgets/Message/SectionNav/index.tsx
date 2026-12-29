@@ -30,7 +30,10 @@ export default function SectionNav(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
 
-  const handleRouter = (ulid: string) => router.push(`/media/chat/${ulid}`)
+  const handleRouter = (ulid: string) => {
+    if (isDrawer) onDrawer()
+    router.push(`/media/chat/${ulid}`)
+  }
 
   return (
     <>
