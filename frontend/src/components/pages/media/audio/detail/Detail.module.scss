@@ -54,9 +54,10 @@
 
   .lyric {
     position: relative;
+    align-self: start;
     grid-column: 2;
     grid-row: 1 / 3;
-    min-height: calc(min(40cqw, calc(var(--media-width, 100vw) * 0.4 - 32px), 300px) + 60px);
+    min-height: calc(min(40cqw, calc(var(--media-width, 100vw) * 0.4 - 32px), 300px) + 30px);
     transition: min-height 0.3s;
 
     > * {
@@ -138,7 +139,7 @@
 
       > div {
         position: static;
-        height: 280px;
+        height: 250px;
         max-height: none;
         transition: height 0.3s;
       }
