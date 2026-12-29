@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { videoQuery } from 'lib/query/options'
 import { MediaType } from 'utils/constants/enum'
+import cx from 'utils/functions/cx'
 import { isMemberLocked } from 'utils/functions/media/common'
 import { playShort } from 'utils/functions/media/video'
 import { useImpression } from 'components/hooks/useImpression'
@@ -16,13 +17,15 @@ const ACTIVE_RATIO = 0.6
 interface Props {
   item: { ulid: string; title: string; thumbnail: string }
   isActive: boolean
+  isOpen: boolean
   isMuted: boolean
   onMute: (isMuted: boolean) => void
   onActive: (ulid: string) => void
+  onOpen: (ulid: string) => void
 }
 
 export default function ShortItem(props: Props): React.JSX.Element {
-  const { item, isActive, isMuted, onMute, onActive } = props
+  const { item, isActive, isOpen, isMuted, onMute, onActive, onOpen } = props
   const { ulid, title, thumbnail } = item
 
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -62,7 +65,7 @@ export default function ShortItem(props: Props): React.JSX.Element {
   const poster = <ExImage src={thumbnail} title={title} className={style.poster} />
 
   return (
-    <section ref={impressionRef} className={style.item}>
+    <section ref={impressionRef} className={cx(style.item, isOpen && style.open)}>
       <div ref={handleObserve} className={style.stage}>
         {isLocked && media ? (
           <MemberGate media={media}>{poster}</MemberGate>
@@ -73,7 +76,7 @@ export default function ShortItem(props: Props): React.JSX.Element {
         )}
         {!isLocked && <p className={style.caption}>{title}</p>}
       </div>
-      {detail ? <ShortDetail detail={detail} /> : <div className={style.actions} />}
+      {detail ? <ShortDetail detail={detail} isOpen={isOpen} onOpen={onOpen} /> : <div className={style.actions} />}
     </section>
   )
 }

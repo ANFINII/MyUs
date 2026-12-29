@@ -41,6 +41,7 @@ interface Props {
   category: CategoryOut
   isContentExpand: boolean
   isReaction?: boolean
+  isFill?: boolean
   button?: React.ReactNode
   onLike: () => void
   onSubscribe: (data: SubscribeOut) => void
@@ -70,6 +71,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
     category,
     isContentExpand,
     isReaction = true,
+    isFill = false,
     button,
     onLike,
     onSubscribe,
@@ -86,34 +88,64 @@ export default function MediaInfo(props: Props): React.JSX.Element {
     { label: t('manage.form.publishedAt'), value: formatDatetime(publishedAt) },
   ]
 
-  return (
-    <VStack gap="8" className={cx(!isReaction && style.compact)}>
-      <VStack gap="4">
-        <h1 title={title} className={style.title}>
-          {title}
-        </h1>
-        <div className={style.counts}>
-          <CountView size="16" viewCount={viewCount} />
-          {isReaction && <CountLike isLike={isLike} disable={isLikeDisabled} size="16" count={likeCount} onClick={onLike} />}
-          <div className={style.share}>
-            <MembershipButton channel={channel} isSelf={isOwner} />
-            {isReaction && <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} name={channel.name} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />}
-            {button}
-          </div>
+  const heading = (
+    <h1 title={title} className={style.title}>
+      {title}
+    </h1>
+  )
+
+  const summary = (
+    <>
+      <div className={style.counts}>
+        <CountView size="16" viewCount={viewCount} />
+        {isReaction && <CountLike isLike={isLike} disable={isLikeDisabled} size="16" count={likeCount} onClick={onLike} />}
+        <div className={style.share}>
+          <MembershipButton channel={channel} isSelf={isOwner} />
+          {isReaction && <ShareButton path={`/media/${mediaPath}/${ulid}`} title={title} name={channel.name} isTime={mediaPath === MediaPath.Video || mediaPath === MediaPath.Audio} />}
+          {button}
         </div>
-        <HStack justify="between" gap="4" className={style.profile}>
-          <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
-          <div className={style.subscribe}>
-            <SubscribeButton isSubscribe={isSubscribe} disabled={isSubscribeDisabled} count={subscriberCount} channel={channel} onSubscribe={onSubscribe} />
-          </div>
-        </HStack>
-      </VStack>
+      </div>
+      <HStack justify="between" gap="4" className={style.profile}>
+        <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
+        <div className={style.subscribe}>
+          <SubscribeButton isSubscribe={isSubscribe} disabled={isSubscribeDisabled} count={subscriberCount} channel={channel} onSubscribe={onSubscribe} />
+        </div>
+      </HStack>
+    </>
+  )
+
+  const relations = (
+    <>
       <div className={style.meta}>
         <MediaRelation mediaPath={mediaPath} mediaUlid={ulid} createdAt={createdAt} isOwner={isOwner} />
         <Hashtags hashtags={hashtags} mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
       </div>
       <MediaChildren mediaPath={mediaPath} mediaUlid={ulid} />
-      <MediaDescription content={content} metas={metas} isExpand={isContentExpand} onExpand={onContentExpand} />
+    </>
+  )
+
+  return (
+    <VStack gap="8" className={cx(!isReaction && style.compact, isFill && style.fill, isFill && isContentExpand && style.expanded)}>
+      {isFill ? (
+        <>
+          {heading}
+          <div className={style.top}>
+            <VStack gap="8" className={style.clip}>
+              {summary}
+              {relations}
+            </VStack>
+          </div>
+        </>
+      ) : (
+        <>
+          <VStack gap="4">
+            {heading}
+            {summary}
+          </VStack>
+          {relations}
+        </>
+      )}
+      <MediaDescription content={content} metas={metas} isExpand={isContentExpand} isFill={isFill} onExpand={onContentExpand} />
     </VStack>
   )
 }

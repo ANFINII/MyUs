@@ -60,3 +60,58 @@
     }
   }
 }
+
+.fill {
+  flex: 1 1 0;
+  min-height: 200px;
+  border-top: 1px solid rgb(230, 235, 245);
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+
+  .header {
+    padding: 12px 0 0 0;
+    border-bottom: none;
+  }
+
+  .body {
+    flex: 1;
+    padding: 8px 0 0 0;
+  }
+
+  .content {
+    flex: 1 1 0;
+    min-height: 72px;
+    max-height: none;
+    transition: none;
+  }
+
+  .foot {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 0.3s,
+      opacity 0.3s,
+      visibility 0.3s;
+
+    .clip {
+      min-height: 0;
+      overflow: hidden;
+    }
+  }
+
+  &.expand {
+    border-top-color: transparent;
+
+    .content {
+      max-height: none;
+    }
+
+    .foot {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}

@@ -21,6 +21,7 @@ export default function ShortFeed(props: Props): React.JSX.Element {
   const [first] = useState<string>(target)
   const [activeUlid, setActiveUlid] = useState<string>('')
   const [isMuted, setIsMuted] = useState<boolean>(true)
+  const [openUlid, setOpenUlid] = useState<string>('')
   const [viewed] = useState<Set<string>>(() => new Set())
 
   const found = items.find((item) => item.ulid === first)
@@ -29,10 +30,12 @@ export default function ShortFeed(props: Props): React.JSX.Element {
   const list = [...(head ? [head] : []), ...items.filter((item) => item.ulid !== first)]
 
   const handleMute = (value: boolean) => setIsMuted(value)
+  const handleOpen = (ulid: string) => setOpenUlid(ulid)
 
   const handleActive = (ulid: string) => {
     if (ulid === activeUlid) return
     setActiveUlid(ulid)
+    setOpenUlid('')
     router.replace({ pathname: router.pathname, query: { ...router.query, video: ulid } })
     if (viewed.has(ulid)) return
     viewed.add(ulid)
@@ -44,7 +47,7 @@ export default function ShortFeed(props: Props): React.JSX.Element {
   return (
     <div className={style.feed}>
       {list.map((item) => (
-        <ShortItem key={item.ulid} item={item} isActive={item.ulid === activeUlid} isMuted={isMuted} onMute={handleMute} onActive={handleActive} />
+        <ShortItem key={item.ulid} item={item} isActive={item.ulid === activeUlid} isOpen={item.ulid === openUlid} isMuted={isMuted} onMute={handleMute} onActive={handleActive} onOpen={handleOpen} />
       ))}
     </div>
   )

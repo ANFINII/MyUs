@@ -25,10 +25,12 @@ type Panel = 'info' | 'comment' | ''
 
 interface Props {
   detail: VideoDetailOut
+  isOpen: boolean
+  onOpen: (ulid: string) => void
 }
 
 export default function ShortDetail(props: Props): React.JSX.Element {
-  const { detail } = props
+  const { detail, isOpen, onOpen } = props
   const { ulid, title, content, viewCount, isLimited, publishedAt, createdAt, category, channel, mediaUser } = detail
 
   const { t } = useTranslation()
@@ -49,9 +51,24 @@ export default function ShortDetail(props: Props): React.JSX.Element {
   const { isLike, isSubscribe, likeCount, subscriberCount, comments, hashtags } = formState
   const isOwner = user.isActive && user.ulid === channel.owner.ulid
 
-  const handleInfo = () => setPanel(panel === 'info' ? '' : 'info')
-  const handleComment = () => setPanel(panel === 'comment' ? '' : 'comment')
-  const handleClose = () => setPanel('')
+  const isInfo = isOpen && panel === 'info'
+  const isComment = isOpen && panel === 'comment'
+
+  const handleClose = () => onOpen('')
+
+  const handleInfo = () => {
+    if (isInfo) return handleClose()
+    setPanel('info')
+    setIsContentView(false)
+    onOpen(ulid)
+  }
+
+  const handleComment = () => {
+    if (isComment) return handleClose()
+    setPanel('comment')
+    onOpen(ulid)
+  }
+
   const handleContentView = () => setIsContentView(!isContentView)
   const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
   const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
@@ -67,11 +84,11 @@ export default function ShortDetail(props: Props): React.JSX.Element {
     <>
       <div className={style.actions}>
         <div className={style.action}>
-          <ButtonCircle title={t('manage.form.content')} icon={<Avatar src={channel.avatar} size="100%" color="grey" />} isPressed={panel === 'info'} className={cx(style.round, style.avatar)} onClick={handleInfo} />
+          <ButtonCircle title={t('manage.form.content')} icon={<Avatar src={channel.avatar} size="100%" color="grey" />} isPressed={isInfo} className={cx(style.round, style.avatar)} onClick={handleInfo} />
           <span>{t('manage.form.content')}</span>
         </div>
         <div className={style.action}>
-          <ButtonCircle title={t('comment.title')} icon={<IconChat size="22" />} background="gray" isPressed={panel === 'comment'} className={style.round} onClick={handleComment} />
+          <ButtonCircle title={t('comment.title')} icon={<IconChat size="22" />} background="gray" isPressed={isComment} className={style.round} onClick={handleComment} />
           <span>{formatCount(comments.length)}</span>
         </div>
         <div className={cx(style.action, isLike && style.like)}>
@@ -83,44 +100,47 @@ export default function ShortDetail(props: Props): React.JSX.Element {
           <span>{t('share.button')}</span>
         </div>
       </div>
-      {panel === 'info' && (
-        <div className={style.panel}>
-          <ButtonClose title={t('action.close')} size="l" className={style.close} onClick={handleClose} />
-          <div className={style.info}>
-            <MediaInfo
-              mediaPath={MediaPath.Video}
-              ulid={ulid}
-              title={title}
-              isLimited={isLimited}
-              publishedAt={publishedAt}
-              createdAt={createdAt}
-              viewCount={viewCount}
-              likeCount={likeCount}
-              isLike={isLike}
-              isLikeDisabled={!user.isActive}
-              hashtags={hashtags}
-              channel={channel}
-              subscriberCount={subscriberCount}
-              isSubscribe={isSubscribe}
-              isSubscribeDisabled={!user.isActive || user.ulid === channel.owner.ulid}
-              isOwner={isOwner}
-              content={content}
-              category={category}
-              isContentExpand={isContentView}
-              isReaction={false}
-              onLike={handleLike}
-              onSubscribe={handleSubscribe}
-              onHashtags={handleHashtags}
-              onContentExpand={handleContentView}
-            />
+      <div className={cx(style.slot, isOpen && style.open)}>
+        {panel === 'info' && (
+          <div className={style.panel}>
+            <ButtonClose title={t('action.close')} size="l" className={style.close} onClick={handleClose} />
+            <div className={style.info}>
+              <MediaInfo
+                mediaPath={MediaPath.Video}
+                ulid={ulid}
+                title={title}
+                isLimited={isLimited}
+                publishedAt={publishedAt}
+                createdAt={createdAt}
+                viewCount={viewCount}
+                likeCount={likeCount}
+                isLike={isLike}
+                isLikeDisabled={!user.isActive}
+                hashtags={hashtags}
+                channel={channel}
+                subscriberCount={subscriberCount}
+                isSubscribe={isSubscribe}
+                isSubscribeDisabled={!user.isActive || user.ulid === channel.owner.ulid}
+                isOwner={isOwner}
+                content={content}
+                category={category}
+                isContentExpand={isContentView}
+                isReaction={false}
+                isFill
+                onLike={handleLike}
+                onSubscribe={handleSubscribe}
+                onHashtags={handleHashtags}
+                onContentExpand={handleContentView}
+              />
+            </div>
           </div>
-        </div>
-      )}
-      {panel === 'comment' && (
-        <div className={cx(style.panel, style.comment_panel)}>
-          <CommentSection ulid={ulid} comments={comments} className={style.comment_section} setFormState={setFormState} onClose={handleClose} />
-        </div>
-      )}
+        )}
+        {panel === 'comment' && (
+          <div className={cx(style.panel, style.comment_panel)}>
+            <CommentSection ulid={ulid} comments={comments} className={style.comment_section} setFormState={setFormState} onClose={handleClose} />
+          </div>
+        )}
+      </div>
     </>
   )
 }

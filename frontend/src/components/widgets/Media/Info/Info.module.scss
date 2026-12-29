@@ -60,3 +60,31 @@
     margin: 0;
   }
 }
+
+.fill {
+  flex: 1;
+  min-height: 0;
+
+  .top {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 0.3s,
+      margin 0.3s,
+      opacity 0.3s,
+      visibility 0.3s;
+
+    .clip {
+      min-height: 0;
+      overflow: hidden;
+    }
+  }
+
+  &.expanded .top {
+    grid-template-rows: 0fr;
+    margin-bottom: -8px;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
