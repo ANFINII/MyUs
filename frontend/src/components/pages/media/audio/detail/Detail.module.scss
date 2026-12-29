@@ -95,7 +95,7 @@
   }
 
   .triangle {
-    transform: translateX(2px);
+    transform: translateX(1.5px);
   }
 }
 
@@ -131,6 +131,10 @@
         width: 18px;
         height: 18px;
       }
+    }
+
+    .triangle {
+      transform: translateX(1px);
     }
 
     .lyric {
