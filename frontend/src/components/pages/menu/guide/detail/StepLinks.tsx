@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { Locale } from 'utils/constants/enum'
 import { GuideLinkKey, guideLinks } from 'utils/constants/guide'
+import { toLocale } from 'utils/functions/convert'
 import { useRouter } from 'components/hooks/useRouter'
 import TextLink from 'components/widgets/TextLink'
 import style from './Detail.module.scss'
@@ -15,7 +15,7 @@ export default function GuideStepLinks(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
 
-  const locale = router.locale === Locale.En ? Locale.En : Locale.Ja
+  const locale = toLocale(router.locale)
 
   return (
     <div className={style.refs}>
