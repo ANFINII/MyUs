@@ -1,23 +1,22 @@
 .comment {
   border: 1px solid rgb(230, 235, 245);
   border-radius: 12px;
-  overflow: hidden;
 
   .head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 16px;
+    padding: 12px 12px 12px 16px;
     border-bottom: 1px solid rgb(235, 235, 235);
 
     h3 {
       font-size: 16px;
-    }
 
-    span {
-      margin-left: 12px;
-      font-weight: normal;
-      color: rgb(120, 120, 120);
+      span {
+        margin-left: 12px;
+        font-weight: normal;
+        color: rgb(120, 120, 120);
+      }
     }
 
     &.closable {
@@ -31,8 +30,51 @@
       gap: 8px;
     }
 
-    .sort select {
-      border-color: rgb(215, 215, 215);
+    .tool {
+      border: 1px solid transparent;
+      border-radius: 4px;
+
+      &[aria-pressed='true'] {
+        color: rgb(40, 130, 250);
+        border-color: rgb(40, 130, 250);
+      }
     }
+
+    .sort {
+      position: relative;
+    }
+
+    .sort_list {
+      position: absolute;
+      top: 100%;
+      right: 0;
+    }
+  }
+
+  .input {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.3s,
+      opacity 0.3s,
+      visibility 0.3s;
+
+    &.open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .clip {
+      min-height: 0;
+      overflow: hidden;
+    }
+  }
+
+  .more {
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
   }
 }

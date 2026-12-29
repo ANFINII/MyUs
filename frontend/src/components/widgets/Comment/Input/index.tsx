@@ -12,18 +12,19 @@ interface Props {
   value?: string
   loading?: boolean
   onChange?: (e: ChangeEvent<HTMLTextAreaElement>) => void
-  onClick?: () => void
+  onClick: () => void
+  onCancel: () => void
 }
 
 export default function CommentInput(props: Props): React.JSX.Element {
-  const { loading, value, onChange, onClick } = props
+  const { loading, value, onChange, onClick, onCancel } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
 
   const handleSubmit = () => {
     if (loading || !value?.trim()) return
-    onClick?.()
+    onClick()
   }
 
   return (
@@ -37,7 +38,8 @@ export default function CommentInput(props: Props): React.JSX.Element {
             <TextareaLine name="text" placeholder={t('comment.loginRequired')} disabled />
           )}
         </HStack>
-        <HStack justify="end">
+        <HStack justify="end" gap="4">
+          <Button name={t('action.cancel')} size="s" onClick={onCancel} />
           <Button name={t('comment.submit')} color="blue" size="s" disabled={!value?.trim()} loading={loading} onClick={onClick} />
         </HStack>
       </VStack>
