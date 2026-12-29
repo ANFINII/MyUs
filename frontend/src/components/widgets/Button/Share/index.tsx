@@ -57,7 +57,7 @@ export default function ShareButton(props: Props): React.JSX.Element {
   return (
     <div ref={triggerRef} className={style.share}>
       {isCircle ? (
-        <ButtonCircle title={t('share.button')} icon={<IconShare size="22" />} background="gray" className={className} onClick={handleMenu} />
+        <ButtonCircle title={t('share.button')} icon={<IconShare size="20" />} background="gray" className={className} onClick={handleMenu} />
       ) : (
         <Button name={t('share.button')} size="s" onClick={handleMenu} icon={<IconShare size="1em" />} />
       )}

@@ -236,27 +236,61 @@
   }
 
   .feed {
-    height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 80px);
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 56px;
+    left: 0;
+    height: auto;
+    background: rgb(20, 20, 20);
   }
 
   .item {
-    gap: 4px;
+    gap: 0;
+    height: 100%;
+    margin-bottom: 0;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
 
     &::before {
-      width: 64px;
+      display: none;
     }
 
     .stage {
-      max-width: calc(100% - 136px);
+      width: 100%;
+      max-width: 100%;
+      border-radius: 0;
+      aspect-ratio: auto;
     }
   }
 
   .actions {
+    position: relative;
     width: 64px;
+    padding: 0 0 88px 0;
+    margin-left: -64px;
+    pointer-events: none;
 
-    .round {
+    .action,
+    .action.like {
+      color: rgb(255, 255, 255);
+      text-shadow: 0 0 4px rgb(0, 0, 0);
+      pointer-events: auto;
+    }
+
+    .round,
+    .round:hover {
       width: 44px;
       height: 44px;
+      color: rgb(255, 255, 255);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background-color: rgba(20, 20, 20, 0.5);
+    }
+
+    .action.like .round {
+      color: rgb(255, 100, 100);
     }
   }
 
