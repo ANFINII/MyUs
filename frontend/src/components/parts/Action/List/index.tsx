@@ -17,11 +17,10 @@ interface Props {
   size?: 's' | 'm' | 'l'
   triggerRef: RefObject<HTMLElement | null>
   items: ActionItem[]
-  className?: string
 }
 
 export default function ActionList(props: Props): React.JSX.Element {
-  const { open, onClose, size = 'm', triggerRef, items, className } = props
+  const { open, onClose, size = 'm', triggerRef, items } = props
 
   const actionRef = useRef<HTMLDivElement>(null)
   useClickOutside({ actionRef, triggerRef, isActive: open, onClick: () => onClose?.() })
@@ -34,7 +33,7 @@ export default function ActionList(props: Props): React.JSX.Element {
   return (
     <>
       {open && (
-        <div ref={actionRef} className={cx(style.action_list, style[size], className)}>
+        <div ref={actionRef} className={cx(style.action_list, style[size])}>
           {items.map((item, index) => (
             <button key={index} className={cx(style.item, item.isActive && style.active, item.danger && style.danger)} onClick={handleItemClick(item)}>
               <span className={style.icon}>{item.icon}</span>
