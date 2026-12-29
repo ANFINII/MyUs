@@ -32,7 +32,7 @@ export default function SortMenu(props: Props): React.JSX.Element {
     <div ref={menuRef} className={style.sort}>
       <ButtonCircle title={title} icon={icon} background="white" isPressed={isOpen} className={cx(style.tool, label && style.labeled)} onClick={handleOpen} />
       <div className={style.list}>
-        <ActionList open={isOpen} onClose={handleClose} size="s" triggerRef={menuRef} items={items} />
+        <ActionList open={isOpen} onClose={handleClose} size="s" triggerRef={menuRef} items={items} className={style.menu} />
       </div>
     </div>
   )
