@@ -9,6 +9,7 @@ import IconChevron from 'components/parts/Icon/Chevron'
 import Link from 'components/parts/Link'
 import TextLink from 'components/widgets/TextLink'
 import GuideExtra from './Extra'
+import GuideNote from './GuideNote'
 import GuideNav from './Nav'
 import PriceTable from './PriceTable'
 import SaleMedia from './SaleMedia'
@@ -38,7 +39,12 @@ export default function GuideDetail(props: Props): React.JSX.Element {
   const stepLinks = guideStepLinks[guideKey]
   const stepShots = guideStepShots[guideKey]
   const stepItems = [...Object.entries(steps), ...Object.entries(liveSteps).map(([key, text]) => [`live_${key}`, text] as const)]
-  const tipItems = [...Object.values(tips), ...Object.values(liveTips)]
+  const tipItems = [...Object.values(tips), ...Object.values(liveTips)].map((text) => ({ key: text, node: text }))
+
+  const needItems = Object.entries(need).map(([key, text]) => {
+    const link = needLinks?.[key]
+    return { key, node: link ? <TextLink href={guidePath(link)}>{text}</TextLink> : text }
+  })
 
   return (
     <Main metaTitle={`${title} - ${t('menu.guide.title')}`} size="l">
@@ -61,21 +67,7 @@ export default function GuideDetail(props: Props): React.JSX.Element {
           </div>
           <p className={style.lead}>{lead}</p>
 
-          {Object.keys(need).length > 0 && (
-            <div className={style.note}>
-              <h2>{t('menu.guide.need')}</h2>
-              <ul>
-                {Object.entries(need).map(([key, text]) => {
-                  const link = needLinks?.[key]
-                  return (
-                    <li key={key}>
-                      {link ? <TextLink href={guidePath(link)}>{text}</TextLink> : text}
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-          )}
+          {needItems.length > 0 && <GuideNote title={t('menu.guide.need')} items={needItems} />}
 
           <GuideExtra guideKey={guideKey} />
 
@@ -115,16 +107,7 @@ export default function GuideDetail(props: Props): React.JSX.Element {
 
           {media && <PriceTable />}
 
-          {tipItems.length > 0 && (
-            <div className={style.note}>
-              <h2>{t('menu.guide.tips')}</h2>
-              <ul>
-                {tipItems.map((text) => (
-                  <li key={text}>{text}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+          {tipItems.length > 0 && <GuideNote title={t('menu.guide.tips')} items={tipItems} />}
 
           {stepLinks && <p className={style.notice}>{t('menu.guide.external.notice')}</p>}
 
