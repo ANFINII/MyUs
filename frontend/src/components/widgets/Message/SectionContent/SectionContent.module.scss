@@ -19,7 +19,9 @@
   &.active {
     display: flex;
     transform: none;
+  }
 
+  &.active.slide {
     @starting-style {
       transform: translateY(100%);
     }

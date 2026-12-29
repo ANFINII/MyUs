@@ -21,17 +21,18 @@ interface Props {
   isDrawer: boolean
   onNav: () => void
   onDrawer: () => void
+  onSelect: () => void
   onResize: (e: MouseEvent) => void
 }
 
 export default function SectionNav(props: Props): React.JSX.Element {
-  const { navRef, ulid, list, isDrawer, onNav, onDrawer, onResize } = props
+  const { navRef, ulid, list, isDrawer, onNav, onDrawer, onSelect, onResize } = props
 
   const router = useRouter()
   const { t } = useTranslation()
 
   const handleRouter = (ulid: string) => {
-    if (isDrawer) onDrawer()
+    onSelect()
     router.push(`/media/chat/${ulid}`)
   }
 
