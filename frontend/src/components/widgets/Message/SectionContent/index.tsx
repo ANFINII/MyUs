@@ -16,6 +16,7 @@ interface Props {
   subscriberCount: number
   isContent: boolean
   isContentExpand: boolean
+  isSlide: boolean
   isLikeDisabled: boolean
   isSubscribeDisabled: boolean
   isOwner: boolean
@@ -27,13 +28,13 @@ interface Props {
 }
 
 export default function SectionContent(props: Props): React.JSX.Element {
-  const { detail, series, subscriberCount, isContent, isContentExpand, isLikeDisabled, isSubscribeDisabled, isOwner, onLike, onSubscribe, onHashtags, onContentExpand, onClose } = props
+  const { detail, series, subscriberCount, isContent, isContentExpand, isSlide, isLikeDisabled, isSubscribeDisabled, isOwner, onLike, onSubscribe, onHashtags, onContentExpand, onClose } = props
   const { ulid, title, content, viewCount, likeCount, isLimited, publishedAt, createdAt, channel, category, mediaUser, hashtags } = detail
 
   const { t } = useTranslation()
 
   return (
-    <div className={cx(style.content, isContent && style.active)}>
+    <div className={cx(style.content, isContent && style.active, isSlide && style.slide)}>
       <div className={style.header}>
         <h2 className={style.title}>{t('message.detail')}</h2>
         <ButtonClose size="l" onClick={onClose} />
