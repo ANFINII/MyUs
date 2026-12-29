@@ -9,11 +9,10 @@ import SortMenu from 'components/widgets/SortMenu'
 interface Props {
   value: MediaSort
   sorts: MediaSort[]
-  hasLabel?: boolean
 }
 
 export default function SortSelect(props: Props): React.JSX.Element {
-  const { value, sorts, hasLabel = true } = props
+  const { value, sorts } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -33,5 +32,5 @@ export default function SortSelect(props: Props): React.JSX.Element {
     onClick: () => handleSort(sort),
   }))
 
-  return <SortMenu title={t('action.sort')} size="20" label={hasLabel ? t(`mediaSort.${value}`) : undefined} items={items} />
+  return <SortMenu title={t('action.sort')} size="20" label={t(`mediaSort.${value}`)} items={items} />
 }

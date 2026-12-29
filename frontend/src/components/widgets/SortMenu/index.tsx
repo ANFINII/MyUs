@@ -23,7 +23,7 @@ export default function SortMenu(props: Props): React.JSX.Element {
 
   const icon = (
     <>
-      <IconFilterLeft size={size} />
+      <IconFilterLeft size={size} weight="bold" />
       {label && <span>{label}</span>}
     </>
   )
