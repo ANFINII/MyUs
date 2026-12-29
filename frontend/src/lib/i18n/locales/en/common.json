@@ -1382,6 +1382,7 @@
     "title": "Comments",
     "count": "{{count}}",
     "more": "Show more",
+    "write": "Write a comment",
     "sort": "Sort comments",
     "placeholder": "Add a comment",
     "loginRequired": "Log in to comment",
@@ -2582,7 +2583,7 @@
           "title": "Comments and likes",
           "lead": "Comment on works and reply to comments. You can like both works and comments.",
           "steps": {
-            "s1": "On a work’s detail page, write in the comment field and select “Comment”.",
+            "s1": "On a work’s detail page, select the speech bubble icon in the comments. Write your text and select “Comment”.",
             "s2": "To reply to a comment, select “Reply”."
           },
           "tips": {
