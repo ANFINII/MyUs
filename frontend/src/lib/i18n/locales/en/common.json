@@ -2796,6 +2796,198 @@
             "s4": "Select “Save”."
           }
         },
+        "quickReference": {
+          "title": "Quick reference",
+          "lead": "Check sizes, formats, and limits for posting in one place.",
+          "tables": {
+            "t1": {
+              "title": "Image sizes",
+              "head": {
+                "c1": "Item",
+                "c2": "Ratio",
+                "c3": "Recommended size"
+              },
+              "rows": {
+                "r1": {
+                  "c1": "Thumbnails and comic covers",
+                  "c2": "16:9",
+                  "c3": "640×360 to 1280×720"
+                },
+                "r2": {
+                  "c1": "Shorts thumbnail",
+                  "c2": "9:16",
+                  "c3": "360×640 to 720×1280"
+                },
+                "r3": {
+                  "c1": "Audio jacket",
+                  "c2": "1:1",
+                  "c3": "640×640 to 1280×1280"
+                },
+                "r4": {
+                  "c1": "Avatar",
+                  "c2": "1:1",
+                  "c3": "180×180 to 360×360"
+                },
+                "r5": {
+                  "c1": "Banner",
+                  "c2": "6:1",
+                  "c3": "960×160 to 1920×320"
+                },
+                "r6": {
+                  "c1": "Ad image",
+                  "c2": "16:9",
+                  "c3": "480×270 to 960×540"
+                }
+              }
+            },
+            "t2": {
+              "title": "Video",
+              "head": {
+                "c1": "Item",
+                "c2": "Ratio",
+                "c3": "Recommended resolution",
+                "c4": "Length"
+              },
+              "rows": {
+                "r1": {
+                  "c1": "Regular",
+                  "c2": "16:9",
+                  "c3": "1280×720 to 1920×1080",
+                  "c4": "—"
+                },
+                "r2": {
+                  "c1": "Shorts",
+                  "c2": "9:16",
+                  "c3": "720×1280 to 1080×1920",
+                  "c4": "Up to 3 minutes"
+                },
+                "r3": {
+                  "c1": "Individual ad",
+                  "c2": "—",
+                  "c3": "—",
+                  "c4": "Up to 30 seconds"
+                },
+                "r4": {
+                  "c1": "Global ad",
+                  "c2": "—",
+                  "c3": "—",
+                  "c4": "Up to 5 minutes"
+                }
+              }
+            },
+            "t3": {
+              "title": "File formats and sizes",
+              "head": {
+                "c1": "Item",
+                "c2": "Format",
+                "c3": "Size"
+              },
+              "rows": {
+                "r1": {
+                  "c1": "Video",
+                  "c2": "MP4, MOV, WebM, MKV",
+                  "c3": "Up to 5GB"
+                },
+                "r2": {
+                  "c1": "Audio",
+                  "c2": "MP3, WAV, FLAC, M4A, AAC, AIFF",
+                  "c3": "Up to 500MB"
+                },
+                "r3": {
+                  "c1": "Hi-res audio",
+                  "c2": "FLAC",
+                  "c3": "Up to 1GB"
+                },
+                "r4": {
+                  "c1": "Thumbnails, avatar, banner",
+                  "c2": "JPEG, PNG, WebP",
+                  "c3": "Up to 20MB"
+                },
+                "r5": {
+                  "c1": "Comic pages",
+                  "c2": "JPEG, PNG",
+                  "c3": "Up to 20MB each"
+                },
+                "r6": {
+                  "c1": "Picture images and thumbnails",
+                  "c2": "JPEG, PNG",
+                  "c3": "Up to 30MB each"
+                },
+                "r7": {
+                  "c1": "Quip and ad images",
+                  "c2": "JPEG, PNG, GIF, WebP",
+                  "c3": "Up to 20MB"
+                }
+              }
+            },
+            "t4": {
+              "title": "Character limits",
+              "head": {
+                "c1": "Item",
+                "c2": "Limit"
+              },
+              "rows": {
+                "r1": {
+                  "c1": "Title",
+                  "c2": "100"
+                },
+                "r2": {
+                  "c1": "Quip text",
+                  "c2": "300"
+                },
+                "r3": {
+                  "c1": "One hashtag",
+                  "c2": "30"
+                },
+                "r4": {
+                  "c1": "Playlist description",
+                  "c2": "1000"
+                },
+                "r5": {
+                  "c1": "Membership description",
+                  "c2": "500"
+                }
+              }
+            },
+            "t5": {
+              "title": "Count limits",
+              "head": {
+                "c1": "Item",
+                "c2": "Limit"
+              },
+              "rows": {
+                "r1": {
+                  "c1": "Hashtags on a work",
+                  "c2": "20"
+                },
+                "r2": {
+                  "c1": "Parent works",
+                  "c2": "10"
+                },
+                "r3": {
+                  "c1": "Images in a picture work",
+                  "c2": "5"
+                },
+                "r4": {
+                  "c1": "Quip images",
+                  "c2": "4"
+                },
+                "r5": {
+                  "c1": "Works in a Quip",
+                  "c2": "3"
+                },
+                "r6": {
+                  "c1": "Quip notes",
+                  "c2": "5"
+                },
+                "r7": {
+                  "c1": "Search tags",
+                  "c2": "20"
+                }
+              }
+            }
+          }
+        },
         "manageView": {
           "title": "The Manage page",
           "lead": "Choose a media type in Manage to see a list of the works you posted.",

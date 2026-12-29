@@ -398,6 +398,41 @@
   }
 }
 
+.reference {
+  .table_box {
+    border: 1px solid rgb(230, 235, 245);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  th,
+  td {
+    padding: 8px 16px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    font-size: 12px;
+    color: rgb(40, 60, 130);
+    background: rgb(240, 245, 255);
+  }
+
+  tbody tr + tr td {
+    border-top: 1px solid rgb(230, 235, 245);
+  }
+
+  td:first-child {
+    font-weight: bold;
+  }
+}
+
 .plan {
   display: flex;
   flex-direction: column;
@@ -544,6 +579,45 @@
 }
 
 @media screen and (max-width: 760px) {
+  .reference {
+    thead {
+      display: none;
+    }
+
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+
+    tr {
+      padding: 8px 16px;
+    }
+
+    tbody tr + tr {
+      border-top: 1px solid rgb(230, 235, 245);
+    }
+
+    td,
+    tbody tr + tr td {
+      padding: 0;
+      border: none;
+    }
+
+    td:not(:first-child) {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+
+      &::before {
+        flex-shrink: 0;
+        color: rgb(110, 115, 140);
+        content: attr(data-label);
+      }
+    }
+  }
+
   .steps .shots {
     grid-template-columns: minmax(0, 1fr);
   }
