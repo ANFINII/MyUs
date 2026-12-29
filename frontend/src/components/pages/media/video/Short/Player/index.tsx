@@ -23,10 +23,11 @@ interface Props {
   isMuted: boolean
   videoRef: RefObject<HTMLVideoElement | null>
   onMute: (isMuted: boolean) => void
+  tracks: React.ReactNode
 }
 
 export default function ShortPlayer(props: Props): React.JSX.Element {
-  const { ulid, src, isMuted, videoRef, onMute } = props
+  const { ulid, src, isMuted, videoRef, onMute, tracks } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -106,6 +107,7 @@ export default function ShortPlayer(props: Props): React.JSX.Element {
                 </button>
               )}
             />
+            {tracks}
             <div className={videoStyle.volume}>
               <button type="button" aria-label={isMuted ? t('advertise.unmute') : t('advertise.mute')} title={isMuted ? t('advertise.unmute') : t('advertise.mute')} className={videoStyle.button} onClick={handleMute}>
                 <IconSound size="20" type={isMuted ? 'off' : 'on'} />

@@ -20,7 +20,9 @@ export default function ShortFeed(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const [first] = useState<string>(target)
+  const [activeKey, setActiveKey] = useState<string>('')
   const [activeUlid, setActiveUlid] = useState<string>('')
+  const [swaps, setSwaps] = useState<Record<string, VideoOut>>({})
   const [isMuted, setIsMuted] = useState<boolean>(true)
   const [openUlid, setOpenUlid] = useState<string>('')
   const [viewed] = useState<Set<string>>(() => new Set())
@@ -33,8 +35,14 @@ export default function ShortFeed(props: Props): React.JSX.Element {
   const handleMute = (value: boolean) => setIsMuted(value)
   const handleOpen = (ulid: string) => setOpenUlid(ulid)
 
-  const handleActive = (ulid: string) => {
-    if (ulid === activeUlid) return
+  const handleSelect = (key: string) => (item: VideoOut) => {
+    setSwaps((prev) => ({ ...prev, [key]: item }))
+    setOpenUlid('')
+  }
+
+  const handleActive = (key: string) => (ulid: string) => {
+    if (key === activeKey && ulid === activeUlid) return
+    setActiveKey(key)
     setActiveUlid(ulid)
     setOpenUlid('')
     const { search, sort, page } = router.query
@@ -48,9 +56,23 @@ export default function ShortFeed(props: Props): React.JSX.Element {
 
   return (
     <div className={style.feed}>
-      {list.map((item) => (
-        <ShortItem key={item.ulid} item={item} isActive={item.ulid === activeUlid} isOpen={item.ulid === openUlid} isMuted={isMuted} onMute={handleMute} onActive={handleActive} onOpen={handleOpen} />
-      ))}
+      {list.map((entry) => {
+        const item = swaps[entry.ulid] ?? entry
+
+        return (
+          <ShortItem
+            key={entry.ulid}
+            item={item}
+            isActive={entry.ulid === activeKey}
+            isOpen={item.ulid === openUlid}
+            isMuted={isMuted}
+            onMute={handleMute}
+            onActive={handleActive(entry.ulid)}
+            onSelect={handleSelect(entry.ulid)}
+            onOpen={handleOpen}
+          />
+        )
+      })}
     </div>
   )
 }
