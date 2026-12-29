@@ -20,14 +20,13 @@ const BAR_HIDE_MS = 2000
 interface Props {
   ulid: string
   src: string
-  poster: string
   isMuted: boolean
   videoRef: RefObject<HTMLVideoElement | null>
   onMute: (isMuted: boolean) => void
 }
 
 export default function ShortPlayer(props: Props): React.JSX.Element {
-  const { ulid, src, poster, isMuted, videoRef, onMute } = props
+  const { ulid, src, isMuted, videoRef, onMute } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -77,7 +76,6 @@ export default function ShortPlayer(props: Props): React.JSX.Element {
         <HlsJsVideo
           ref={videoRef}
           src={src}
-          poster={poster}
           muted={isMuted}
           autoPlay
           loop

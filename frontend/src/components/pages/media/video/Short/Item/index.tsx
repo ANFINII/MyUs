@@ -69,10 +69,8 @@ export default function ShortItem(props: Props): React.JSX.Element {
       <div ref={handleObserve} className={style.stage}>
         {isLocked && media ? (
           <MemberGate media={media}>{poster}</MemberGate>
-        ) : isActive && detail ? (
-          <ShortPlayer ulid={ulid} src={detail.video} poster={thumbnail} isMuted={isMuted} videoRef={videoRef} onMute={onMute} />
         ) : (
-          poster
+          isActive && detail && <ShortPlayer ulid={ulid} src={detail.video} isMuted={isMuted} videoRef={videoRef} onMute={onMute} />
         )}
         {!isLocked && <p className={style.caption}>{title}</p>}
       </div>
