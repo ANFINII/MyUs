@@ -2,10 +2,18 @@
   position: relative;
   display: inline-block;
 
-  .exclamation {
+  svg {
+    display: block;
+  }
+
+  .dot {
     position: absolute;
-    top: -0.5em;
-    left: 0.7em;
-    color: rgb(255, 220, 0);
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: calc(infinity * 1px);
+    box-shadow: 0 0 0 1px rgb(255, 255, 255);
+    background: rgb(240, 130, 0);
   }
 }
