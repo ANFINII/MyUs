@@ -175,8 +175,9 @@
 - 高さが幅より大きく、180秒までの動画だけを受け付ける。`domain/media/video/validation.py` の `validate_short` が、回転を反映した大きさと長さを ffprobe の結果で確かめる。だめなら上げたファイルを消して `error.shortPortraitRequired`・`error.shortDurationLimit`
 - サムネイルの小さい画像は 360×640 を覆う大きさにする
 - 共有するリンクは `/media/video/{ulid}` にする。OGP とリンクのカードがこの形を読むため
-- 詳細画面はない。`videoPath` はショートを `/media/video?type=Short&video={ulid}` にし、`/media/video/{ulid}` を開いたときもここへ移す
-- 一覧 `components/pages/media/video/Short/` は1本ずつ縦に並べ、画面に6割以上入った1本だけを再生する。見えている1本を URL の `video` に入れ、閲覧はそのときに1回数える
+- 一覧 `/media/video?type=Short` は、通常の動画と同じ大きさのカードで並べる。縦長のサムネイルと動画は比率を保ち、左右を黒くする
+- 詳細 `/media/video/{ulid}` はタイトルを出さず、`components/pages/media/video/Short/` で1本ずつ縦に並べる。開いた1本から始め、一覧の同じページの続きを出す。一覧の `search`・`sort`・`page` は URL で引き継ぐ
+- 詳細は、画面に6割以上入った1本だけを再生する。見えている1本に URL を合わせ、閲覧はそのときに1回数える
 - 消音で始める。音を出したあと、ブラウザが音ありの自動再生を止めたら、消音に戻して再生を続ける
 - 全体広告は前にも途中にも流さない
 

@@ -93,7 +93,6 @@ import {
   videoTypeParam,
   watchHistoryParams,
 } from 'utils/functions/common'
-import { videoPath } from 'utils/functions/media/video'
 import { hasPlanFeature } from 'utils/functions/user'
 
 export interface PageLoad<TParams> {
@@ -139,10 +138,10 @@ export const comicsLoader = ({ queryClient, search }: PageLoad<object>) => query
 export const picturesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(picturesQuery(mediaListParams(search)))
 export const chatsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(chatsQuery(mediaListParams(search)))
 
-export const videoLoader = async ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
+export const videoLoader = async ({ queryClient, params, search }: PageLoad<{ ulid: string }>) => {
   const advertises = queryClient.query(globalAdvertisesQuery(true)).catch(noop)
   const data = await queryClient.query(videoQuery(params.ulid))
-  if (data.detail.type === VideoType.Short) throw redirect({ href: videoPath(params.ulid, data.detail.type), replace: true })
+  if (data.detail.type === VideoType.Short) return queryClient.query(videosQuery({ ...mediaListParams(search), type: VideoType.Short }))
   postMediaView({ ulid: params.ulid, mediaType: MediaType.Video, source: viewSource() })
   return advertises
 }

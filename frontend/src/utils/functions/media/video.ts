@@ -1,5 +1,5 @@
+import { ParsedUrlQueryInput } from 'querystring'
 import { SceneThumbnail } from 'types/internal/media/common'
-import { VideoType } from 'utils/constants/enum'
 
 const RESUME_KEY = 'video_resume'
 const RESUME_MAX_COUNT = 50
@@ -50,8 +50,13 @@ export const clearResumeTime = (ulid: string): void => {
 
 export const sceneUrl = (video: string): string => (video.endsWith(MASTER_SUFFIX) ? video.slice(0, -MASTER_SUFFIX.length) + '_scene.jpg' : '')
 
-export const videoPath = (ulid: string, type: VideoType): string => {
-  return type === VideoType.Short ? `/media/video?type=${VideoType.Short}&video=${ulid}` : `/media/video/${ulid}`
+export const videoPath = (ulid: string, query: ParsedUrlQueryInput = {}): string => {
+  const params = new URLSearchParams()
+  Object.entries(query).forEach(([key, value]) => {
+    if (value !== undefined && value !== null) params.append(key, String(value))
+  })
+  const search = params.toString()
+  return `/media/video/${ulid}${search ? `?${search}` : ''}`
 }
 
 export const playShort = async (media: HTMLVideoElement, onMute: (isMuted: boolean) => void): Promise<void> => {

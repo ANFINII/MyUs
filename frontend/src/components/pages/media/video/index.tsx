@@ -10,7 +10,6 @@ export default function VideosPage(): React.JSX.Element {
   const type = videoTypeParam(router.query)
   const params = { search, sort, limit, offset, type }
   const { data } = useSuspenseQuery(videosQuery(params))
-  const target = String(router.query.video ?? '')
 
-  return <Videos key={`${type}-${search}`} data={data} type={type} sort={sort} page={page} target={target} />
+  return <Videos key={`${type}-${search}`} data={data} sort={sort} page={page} />
 }
