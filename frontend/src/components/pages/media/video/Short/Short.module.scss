@@ -72,6 +72,15 @@
   }
 }
 
+.locked_tracks {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  gap: 4px;
+  color: rgb(255, 255, 255);
+}
+
 .video {
   width: calc(100% + 2px);
   height: calc(100% + 2px);
