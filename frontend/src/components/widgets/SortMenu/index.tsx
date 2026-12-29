@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import cx from 'utils/functions/cx'
 import ActionList from 'components/parts/Action/List'
 import ButtonCircle from 'components/parts/Button/Circle'
-import IconSort from 'components/parts/Icon/Sort'
+import IconFilterLeft from 'components/parts/Icon/FilterLeft'
 import style from './SortMenu.module.scss'
 
 interface Props {
@@ -23,7 +23,7 @@ export default function SortMenu(props: Props): React.JSX.Element {
 
   const icon = (
     <>
-      <IconSort size={size} type="down" />
+      <IconFilterLeft size={size} />
       {label && <span>{label}</span>}
     </>
   )
