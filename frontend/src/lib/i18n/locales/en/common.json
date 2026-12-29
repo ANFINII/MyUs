@@ -1158,6 +1158,7 @@
     }
   },
   "action": {
+    "sort": "Sort",
     "edit": "Edit",
     "delete": "Delete",
     "cancel": "Cancel",
@@ -2170,7 +2171,7 @@
             "t1": "“Recommended” puts popular works first. When you are logged in, works with categories and hashtags close to what you viewed also move up.",
             "t2": "“Trending” shows works that have grown over the last 7 days.",
             "t3": "Select the microphone icon to search by voice. The icon does not appear in browsers that don’t support it.",
-            "t4": "In the list of videos, switch between the “Videos” and “Shorts” tabs."
+            "t4": "In the list of videos, use the switch at the top right to choose videos or Shorts."
           }
         },
         "videoPlay": {
@@ -2186,7 +2187,7 @@
             "t2": "Hover over the progress bar to see a small preview of that scene.",
             "t3": "Your browser remembers where you stopped, and the next time you open the video, it continues from there automatically. Up to 50 videos are remembered.",
             "t4": "In a series, use the previous and next buttons to move between videos. The next one plays when a video ends.",
-            "t5": "Shorts appear one at a time in a vertical feed under the Shorts tab and play right there. The controls above are for regular videos.",
+            "t5": "Press a Short in the list to open and play it. Scroll down to move to the next one. The controls above are for regular videos.",
             "t6": "AirPlay is supported."
           }
         },

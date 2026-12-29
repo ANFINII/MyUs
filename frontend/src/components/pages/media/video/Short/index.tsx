@@ -5,6 +5,7 @@ import { viewSource } from 'lib/source'
 import { postMediaView } from 'api/internal/media/common'
 import { VideoOut } from 'api/schema/media'
 import { MediaType } from 'utils/constants/enum'
+import { videoPath } from 'utils/functions/media/video'
 import { useRouter } from 'components/hooks/useRouter'
 import ShortItem from './Item'
 import style from './Short.module.scss'
@@ -24,10 +25,10 @@ export default function ShortFeed(props: Props): React.JSX.Element {
   const [openUlid, setOpenUlid] = useState<string>('')
   const [viewed] = useState<Set<string>>(() => new Set())
 
-  const found = items.find((item) => item.ulid === first)
-  const { data } = useQuery({ ...videoQuery(first), enabled: first !== '' && !found })
-  const head = found ?? data?.detail
-  const list = [...(head ? [head] : []), ...items.filter((item) => item.ulid !== first)]
+  const index = items.findIndex((item) => item.ulid === first)
+  const { data } = useQuery({ ...videoQuery(first), enabled: index === -1 })
+  const head = data?.detail
+  const list = index === -1 ? [...(head ? [head] : []), ...items] : [...items.slice(index), ...items.slice(0, index)]
 
   const handleMute = (value: boolean) => setIsMuted(value)
   const handleOpen = (ulid: string) => setOpenUlid(ulid)
@@ -36,13 +37,14 @@ export default function ShortFeed(props: Props): React.JSX.Element {
     if (ulid === activeUlid) return
     setActiveUlid(ulid)
     setOpenUlid('')
-    router.replace({ pathname: router.pathname, query: { ...router.query, video: ulid } })
+    const { search, sort, page } = router.query
+    router.replace(videoPath(ulid, { search, sort, page }))
     if (viewed.has(ulid)) return
     viewed.add(ulid)
     postMediaView({ ulid, mediaType: MediaType.Video, source: viewSource() })
   }
 
-  if (first !== '' && !found && !data) return <></>
+  if (index === -1 && !data) return <></>
 
   return (
     <div className={style.feed}>

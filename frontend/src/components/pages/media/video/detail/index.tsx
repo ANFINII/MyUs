@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { videoQuery } from 'lib/query/options'
+import { VideoType } from 'utils/constants/enum'
 import { useRouter } from 'components/hooks/useRouter'
+import ShortDetailPage from './Short'
 import VideoDetail from './view'
 
 export default function VideoDetailPage(): React.JSX.Element {
@@ -14,6 +16,8 @@ export default function VideoDetailPage(): React.JSX.Element {
     setAutoPlayUlid(nextUlid)
     router.push(`/media/video/${nextUlid}`)
   }
+
+  if (data.detail.type === VideoType.Short) return <ShortDetailPage ulid={ulid} title={data.detail.title} />
 
   return <VideoDetail key={ulid} data={data} isAutoPlay={autoPlayUlid === ulid} onSelect={handleSelect} />
 }

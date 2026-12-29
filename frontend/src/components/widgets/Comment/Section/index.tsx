@@ -1,4 +1,4 @@
-import { ChangeEvent, Dispatch, SetStateAction, TransitionEvent, useRef, useState } from 'react'
+import { ChangeEvent, Dispatch, SetStateAction, TransitionEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { postComment } from 'api/internal/media/interaction/comment'
 import { CommentCreateIn } from 'api/schema/media/interaction/comment'
@@ -9,7 +9,6 @@ import { commentTypeNameEnum, sortComments } from 'utils/functions/media/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
-import ActionList from 'components/parts/Action/List'
 import ButtonCircle from 'components/parts/Button/Circle'
 import ButtonClose from 'components/parts/Button/Close'
 import ButtonMore from 'components/parts/Button/More'
@@ -19,6 +18,7 @@ import IconSort from 'components/parts/Icon/Sort'
 import CommentContent from 'components/widgets/Comment/Content'
 import CommentInput from 'components/widgets/Comment/Input'
 import { MediaDetailState } from 'components/widgets/Media/Detail/Left'
+import SortMenu from 'components/widgets/SortMenu'
 import style from './Section.module.scss'
 
 const COMMENT_PAGE_SIZE = 20
@@ -38,9 +38,7 @@ export default function CommentSection(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
-  const sortRef = useRef<HTMLDivElement>(null)
   const [isInput, setIsInput] = useState<boolean>(false)
-  const [isSort, setIsSort] = useState<boolean>(false)
   const [text, setText] = useState<string>('')
   const [commentLimit, setCommentLimit] = useState<number>(COMMENT_PAGE_SIZE)
   const [commentSort, setCommentSort] = useState<CommentSort>(CommentSort.Latest)
@@ -59,8 +57,6 @@ export default function CommentSection(props: Props): React.JSX.Element {
   const handleCommentClose = () => setCommentLimit(COMMENT_PAGE_SIZE)
 
   const handleInput = () => setIsInput(!isInput)
-  const handleSort = () => setIsSort(!isSort)
-  const handleSortClose = () => setIsSort(false)
 
   const handleInputCancel = () => {
     setText('')
@@ -108,12 +104,7 @@ export default function CommentSection(props: Props): React.JSX.Element {
         </h3>
         <div className={style.head_right}>
           <ButtonCircle title={t('comment.write')} icon={<IconChat size="16" />} background="white" isPressed={isInput} className={style.tool} onClick={handleInput} />
-          <div ref={sortRef} className={style.sort}>
-            <ButtonCircle title={t('comment.sort')} icon={<IconSort size="16" type="down" />} background="white" isPressed={isSort} className={style.tool} onClick={handleSort} />
-            <div className={style.sort_list}>
-              <ActionList open={isSort} onClose={handleSortClose} size="s" triggerRef={sortRef} items={sortItems} />
-            </div>
-          </div>
+          <SortMenu title={t('comment.sort')} items={sortItems} />
           {onClose && <ButtonClose title={t('action.close')} size="l" onClick={onClose} />}
         </div>
       </div>

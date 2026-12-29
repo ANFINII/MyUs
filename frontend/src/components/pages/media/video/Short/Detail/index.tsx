@@ -4,7 +4,7 @@ import { postLikeMedia } from 'api/internal/media/interaction/like'
 import { SubscribeOut } from 'api/schema/channel/subscribe'
 import { VideoDetailOut } from 'api/schema/media'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
-import { FetchError, MediaPath, MediaType, VideoType } from 'utils/constants/enum'
+import { FetchError, MediaPath, MediaType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import { videoPath } from 'utils/functions/media/video'
@@ -96,7 +96,7 @@ export default function ShortDetail(props: Props): React.JSX.Element {
           <span>{formatCount(likeCount)}</span>
         </div>
         <div className={style.action}>
-          <ShareButton path={videoPath(ulid, VideoType.Normal)} title={title} name={channel.name} isUp isCircle className={style.round} />
+          <ShareButton path={videoPath(ulid)} title={title} name={channel.name} isUp isCircle className={style.round} />
           <span>{t('share.button')}</span>
         </div>
       </div>
