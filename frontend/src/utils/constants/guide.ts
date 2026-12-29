@@ -77,7 +77,7 @@ export const guideSections = [
     key: 'goal',
     groups: [
       { key: 'plan', pages: ['planCompare', 'planApply', 'planChange', 'planPayment', 'planCancel', 'planResume'] },
-      { key: 'post', pages: ['firstPost', 'publish', 'hashtag'] },
+      { key: 'post', pages: ['firstPost', 'publish', 'hashtag', 'quickReference'] },
       { key: 'manage', pages: ['manageView', 'manageSearch', 'manageSort', 'manageEdit', 'encode', 'purchase'] },
       { key: 'analytics', pages: ['analytics', 'analyticsRange', 'analyticsAi'] },
       { key: 'sale', pages: ['sale', 'saleStop', 'earning'] },
@@ -205,6 +205,7 @@ export const guideNexts: Record<GuideKey, readonly GuideKey[]> = {
   firstPost: ['signup', 'publish'],
   publish: ['hashtag', 'membershipLimited'],
   hashtag: ['related', 'publish'],
+  quickReference: ['firstPost', 'publish'],
   manageView: ['manageSearch', 'manageSort'],
   manageSearch: ['manageSort', 'manageEdit'],
   manageSort: ['manageSearch', 'analytics'],

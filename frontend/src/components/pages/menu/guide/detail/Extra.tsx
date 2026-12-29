@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { GuideKey } from 'utils/constants/guide'
 import MediaShot from './MediaShot'
 import PlanCompare from './PlanCompare'
+import QuickReference from './QuickReference'
 import ScreenShot from './ScreenShot'
 import ShareRate from './ShareRate'
 
@@ -74,6 +75,8 @@ export default function GuideExtra(props: Props): React.JSX.Element {
       return <ScreenShot name="ad_share" alt={title} />
     case 'seller':
       return <ScreenShot name="seller" alt={title} />
+    case 'quickReference':
+      return <QuickReference />
     case 'planCompare':
       return <PlanCompare />
     case 'earning':

@@ -11,6 +11,13 @@ export interface GuideText {
   media?: Record<string, string>
   liveSteps?: Record<string, string>
   liveTips?: Record<string, string>
+  tables?: Record<string, GuideTable>
+}
+
+export interface GuideTable {
+  title: string
+  head: Record<string, string>
+  rows: Record<string, Record<string, string>>
 }
 
 export type GuideFolds = Partial<Record<GuideGroupKey, boolean>>
