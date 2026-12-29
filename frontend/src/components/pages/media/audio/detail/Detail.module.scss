@@ -95,7 +95,7 @@
   }
 
   .triangle {
-    transform: translateX(2px);
+    transform: translateX(1.5px);
   }
 }
 
@@ -133,12 +133,16 @@
       }
     }
 
+    .triangle {
+      transform: translateX(1px);
+    }
+
     .lyric {
       min-height: 0;
 
       > div {
         position: static;
-        height: 280px;
+        height: 250px;
         max-height: none;
         transition: height 0.3s;
       }
