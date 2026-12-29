@@ -1,8 +1,6 @@
 import { useState, useRef, useEffect, useCallback, FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useQuery } from '@tanstack/react-query'
 import { queryKeys } from 'lib/query/keys'
-import { globalAdvertisesQuery } from 'lib/query/options'
 import { MentionUser, MessageReply } from 'types/internal/message'
 import { postLikeMedia } from 'api/internal/media/interaction/like'
 import { postMessage, getMessageReplies, putMessage, deleteMessage, postMessageReaction, postMessagePollVote, putMessagePollClose } from 'api/internal/media/interaction/message'
@@ -13,25 +11,20 @@ import { LikeMediaIn } from 'api/schema/media/interaction/like'
 import { MessageOut, MessageCreateIn, MessageUpdateIn, MessageReactionOut, MessageReactionIn, MessagePollOut, MessagePollCreateIn } from 'api/schema/media/interaction/message'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { SoundMode, FetchError, MediaPath, MediaType, ReactionEmoji } from 'utils/constants/enum'
-import { metaTitle } from 'utils/functions/common'
 import { dateLocal } from 'utils/functions/datetime'
 import { hasSelfMention, messageElementId, normalizeAiBlocks, playSound, playSoundOnce, textHtml, isEmptyHtml } from 'utils/functions/media/chat'
 import { isMemberLocked } from 'utils/functions/media/common'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
-import { useNavResize } from 'components/hooks/useNavResize'
 import { useRouter } from 'components/hooks/useRouter'
 import { useThreadResize } from 'components/hooks/useThreadResize'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
-import Main from 'components/layout/Main'
-import MediaDetail from 'components/widgets/Media/Detail'
 import MemberGate from 'components/widgets/MemberGate'
 import SectionContent from 'components/widgets/Message/SectionContent'
 import SectionHeader from 'components/widgets/Message/SectionHeader'
 import SectionMain from 'components/widgets/Message/SectionMain'
-import SectionNav from 'components/widgets/Message/SectionNav'
 import SectionThread from 'components/widgets/Message/SectionThread'
 import Paywall from 'components/widgets/Paywall'
 import style from './Detail.module.scss'
@@ -55,11 +48,16 @@ interface Props {
   data: ChatDetailsOut
   threadUlid: string
   focusUlid: string
+  isContent: boolean
+  isContentExpand: boolean
+  onDrawer: () => void
+  onContent: () => void
+  onContentExpand: () => void
 }
 
 export default function ChatDetail(props: Props): React.JSX.Element {
-  const { data, threadUlid, focusUlid } = props
-  const { detail, list, series } = data
+  const { data, threadUlid, focusUlid, isContent, isContentExpand, onDrawer, onContent, onContentExpand } = props
+  const { detail, series } = data
   const { isPurchased, saleEndsOn, product } = detail
 
   const initFormState: ChatDetailState = {
@@ -81,15 +79,10 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { user, updateUser } = useUser()
   const { formatNumericDate } = useDatetime()
-  const { navRef, handleNav, handleResize } = useNavResize()
   const { threadRef, handleThreadResize } = useThreadResize()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const messageAreaRef = useRef<HTMLDivElement>(null)
-  const globalAdvertises = useQuery(globalAdvertisesQuery(false))
-  const [isContent, setIsContent] = useState<boolean>(!!globalAdvertises.data?.isAdvertise && globalAdvertises.data.items.length > 0)
-  const [isContentExpand, setIsContentExpand] = useState<boolean>(false)
-  const [isDrawer, setIsDrawer] = useState<boolean>(false)
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
 
   const { messages, replies, message, reply, selectedUlid, likeCount, joinedCount, threadCount, subscriberCount, isLike, isSubscribe, hashtags } = formState
@@ -176,9 +169,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     return user.soundMode === SoundMode.All
   }
 
-  const handleDrawer = () => setIsDrawer(!isDrawer)
-  const handleContent = () => setIsContent(!isContent)
-  const handleContentExpand = () => setIsContentExpand(!isContentExpand)
   const handleMessage = (value: string) => setFormState((prev) => ({ ...prev, message: value }))
   const handleReply = (value: string) => setFormState((prev) => ({ ...prev, reply: value }))
   const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
@@ -386,92 +376,85 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle={metaTitle(detail.title, detail.channel.name)}>
-      <MediaDetail isPublished={detail.isPublished}>
-        <div className={style.chat_section}>
-          <div className={style.body_row}>
-            <SectionNav navRef={navRef} ulid={detail.ulid} list={list} isDrawer={isDrawer} onNav={handleNav} onDrawer={handleDrawer} onResize={handleResize} />
-            <div className={style.main_area}>
-              <div className={style.main_column}>
-                <SectionHeader detail={headerDetail} onDrawer={handleDrawer} onContent={handleContent} onSound={handleSound} />
-                <div className={style.main_body}>
-                  <MemberGate media={media} className={style.member_area}>
-                    {!isMemberLocked(media) && isLocked && product ? (
-                      <div className={style.paywall_area} data-chat-scroll>
-                        <Paywall
-                          kind="chat"
-                          heading={t('media.chat.paywallTitle')}
-                          title={detail.title}
-                          thumbnail={detail.thumbnail}
-                          name={t('purchase.paidChat')}
-                          labels={paywallLabels}
-                          isCenter
-                          channel={detail.channel}
-                          product={product}
-                          isSaleClosed={isSaleClosed}
-                          queryKey={queryKeys.mediaChat(detail.ulid)}
-                        />
-                      </div>
-                    ) : (
-                      <SectionMain
-                        messageAreaRef={messageAreaRef}
-                        messages={messages}
-                        focusUlid={focusUlid}
-                        message={message}
-                        mentionUsers={mentionUsers}
-                        isDisabled={isDisabled}
-                        onThread={handleThread}
-                        onChange={handleMessage}
-                        onSubmit={handleMessageSubmit}
-                        onEdit={handleEditMessage}
-                        onDelete={handleDeleteMessage}
-                        onReaction={handleReaction}
-                        onVote={handleVote}
-                        onPollClose={handlePollClose}
-                        onPollCreate={handlePollCreate}
-                      />
-                    )}
-                  </MemberGate>
+    <>
+      <div className={style.main_area}>
+        <div className={style.main_column}>
+          <SectionHeader detail={headerDetail} onDrawer={onDrawer} onContent={onContent} onSound={handleSound} />
+          <div className={style.main_body}>
+            <MemberGate media={media} className={style.member_area}>
+              {!isMemberLocked(media) && isLocked && product ? (
+                <div className={style.paywall_area} data-chat-scroll>
+                  <Paywall
+                    kind="chat"
+                    heading={t('media.chat.paywallTitle')}
+                    title={detail.title}
+                    thumbnail={detail.thumbnail}
+                    name={t('purchase.paidChat')}
+                    labels={paywallLabels}
+                    isCenter
+                    channel={detail.channel}
+                    product={product}
+                    isSaleClosed={isSaleClosed}
+                    queryKey={queryKeys.mediaChat(detail.ulid)}
+                  />
                 </div>
-              </div>
-              <SectionThread
-                selectedMessage={selectedMessage}
-                replies={selectedMessage ? (replies[selectedMessage.ulid] ?? []) : []}
-                focusUlid={focusUlid}
-                reply={reply}
-                mentionUsers={mentionUsers}
-                isDisabled={isDisabled}
-                threadRef={threadRef}
-                onClose={() => handleThread()}
-                onResize={handleThreadResize}
-                onChange={handleReply}
-                onSubmit={handleReplySubmit}
-                onEdit={handleEditMessage}
-                onDelete={handleDeleteMessage}
-                onReaction={handleReaction}
-                onVote={handleVote}
-                onPollClose={handlePollClose}
-                onPollCreate={handleReplyPollCreate}
-              />
-            </div>
-            <SectionContent
-              detail={headerDetail}
-              series={series}
-              subscriberCount={subscriberCount}
-              isContent={isContent}
-              isContentExpand={isContentExpand}
-              isLikeDisabled={isLikeDisabled}
-              isSubscribeDisabled={isSubscribeDisabled}
-              isOwner={isOwner}
-              onLike={handleLike}
-              onSubscribe={handleSubscribe}
-              onHashtags={handleHashtags}
-              onContentExpand={handleContentExpand}
-              onClose={handleContent}
-            />
+              ) : (
+                <SectionMain
+                  messageAreaRef={messageAreaRef}
+                  messages={messages}
+                  focusUlid={focusUlid}
+                  message={message}
+                  mentionUsers={mentionUsers}
+                  isDisabled={isDisabled}
+                  onThread={handleThread}
+                  onChange={handleMessage}
+                  onSubmit={handleMessageSubmit}
+                  onEdit={handleEditMessage}
+                  onDelete={handleDeleteMessage}
+                  onReaction={handleReaction}
+                  onVote={handleVote}
+                  onPollClose={handlePollClose}
+                  onPollCreate={handlePollCreate}
+                />
+              )}
+            </MemberGate>
           </div>
         </div>
-      </MediaDetail>
-    </Main>
+        <SectionThread
+          selectedMessage={selectedMessage}
+          replies={selectedMessage ? (replies[selectedMessage.ulid] ?? []) : []}
+          focusUlid={focusUlid}
+          reply={reply}
+          mentionUsers={mentionUsers}
+          isDisabled={isDisabled}
+          threadRef={threadRef}
+          onClose={() => handleThread()}
+          onResize={handleThreadResize}
+          onChange={handleReply}
+          onSubmit={handleReplySubmit}
+          onEdit={handleEditMessage}
+          onDelete={handleDeleteMessage}
+          onReaction={handleReaction}
+          onVote={handleVote}
+          onPollClose={handlePollClose}
+          onPollCreate={handleReplyPollCreate}
+        />
+      </div>
+      <SectionContent
+        detail={headerDetail}
+        series={series}
+        subscriberCount={subscriberCount}
+        isContent={isContent}
+        isContentExpand={isContentExpand}
+        isLikeDisabled={isLikeDisabled}
+        isSubscribeDisabled={isSubscribeDisabled}
+        isOwner={isOwner}
+        onLike={handleLike}
+        onSubscribe={handleSubscribe}
+        onHashtags={handleHashtags}
+        onContentExpand={onContentExpand}
+        onClose={onContent}
+      />
+    </>
   )
 }
