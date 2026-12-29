@@ -46,6 +46,7 @@ export default function CommentSection(props: Props): React.JSX.Element {
   const [commentSort, setCommentSort] = useState<CommentSort>(CommentSort.Latest)
 
   const commentRest = comments.length - commentLimit
+  const isHeadOnly = !onClose && !isInput && comments.length === 0
 
   const sortIcons = {
     [CommentSort.Popular]: <IconHeart size="16" type="off" />,
@@ -100,7 +101,7 @@ export default function CommentSection(props: Props): React.JSX.Element {
 
   return (
     <section className={cx(style.comment, className)}>
-      <div className={cx(style.head, onClose && style.closable)}>
+      <div className={cx(style.head, onClose && style.closable, isHeadOnly && style.alone)}>
         <h3>
           {t('comment.title')}
           <span>{t('comment.count', { count: comments.length })}</span>
