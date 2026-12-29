@@ -240,23 +240,41 @@
   }
 
   .item {
-    gap: 4px;
+    gap: 0;
 
     &::before {
-      width: 64px;
+      display: none;
     }
 
     .stage {
-      max-width: calc(100% - 136px);
+      max-width: 100%;
     }
   }
 
   .actions {
+    position: relative;
     width: 64px;
+    padding: 0 0 88px 0;
+    margin-left: -64px;
+    pointer-events: none;
 
-    .round {
+    .action,
+    .action.like {
+      color: rgb(255, 255, 255);
+      text-shadow: 0 0 4px rgb(0, 0, 0);
+      pointer-events: auto;
+    }
+
+    .round,
+    .round:hover {
       width: 44px;
       height: 44px;
+      color: rgb(255, 255, 255);
+      background-color: rgba(20, 20, 20, 0.5);
+    }
+
+    .action.like .round {
+      color: rgb(255, 100, 100);
     }
   }
 
