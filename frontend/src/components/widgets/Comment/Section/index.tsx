@@ -1,4 +1,4 @@
-import { ChangeEvent, Dispatch, SetStateAction, TransitionEvent, useState } from 'react'
+import { ChangeEvent, Dispatch, SetStateAction, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { postComment } from 'api/internal/media/interaction/comment'
 import { CommentCreateIn } from 'api/schema/media/interaction/comment'
@@ -63,10 +63,6 @@ export default function CommentSection(props: Props): React.JSX.Element {
     setIsInput(false)
   }
 
-  const handleInputShown = (e: TransitionEvent<HTMLDivElement>) => {
-    if (isInput && e.propertyName === 'grid-template-rows') e.currentTarget.querySelector('textarea')?.focus()
-  }
-
   const handleCommentSort = (value: CommentSort) => {
     setCommentSort(value)
     setCommentLimit(COMMENT_PAGE_SIZE)
@@ -108,7 +104,7 @@ export default function CommentSection(props: Props): React.JSX.Element {
           {onClose && <ButtonClose title={t('action.close')} size="l" onClick={onClose} />}
         </div>
       </div>
-      <div className={cx(style.input, isInput && style.open)} onTransitionEnd={handleInputShown}>
+      <div className={cx(style.input, isInput && style.open)}>
         <div className={style.clip}>
           <CommentInput value={text} loading={loading} onChange={handleComment} onClick={handleMediaComment} onCancel={handleInputCancel} />
         </div>
