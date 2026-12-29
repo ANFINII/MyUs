@@ -145,7 +145,7 @@ class ChatAPI:
 
         obj = detail_ret.ok_value
 
-        list_ret = get_chats(id=obj.id, search=search)
+        list_ret = get_chats(search=search)
         if list_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
