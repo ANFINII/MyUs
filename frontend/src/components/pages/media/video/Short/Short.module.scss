@@ -236,18 +236,33 @@
   }
 
   .feed {
-    height: calc(100dvh - var(--header-height) - var(--search-tag-height) - 80px);
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 56px;
+    left: 0;
+    height: auto;
+    background: rgb(20, 20, 20);
   }
 
   .item {
     gap: 0;
+    height: 100%;
+    margin-bottom: 0;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
 
     &::before {
       display: none;
     }
 
     .stage {
+      width: 100%;
       max-width: 100%;
+      border-radius: 0;
+      aspect-ratio: auto;
     }
   }
 
