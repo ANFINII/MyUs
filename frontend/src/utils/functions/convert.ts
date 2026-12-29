@@ -14,4 +14,4 @@ const camelCase = (s: string) => s.replace(/([-_][a-z])/gi, ($1) => $1.toUpperCa
 export const camelSnake = (obj: object): unknown => convertKeys(obj, snakeCase, false)
 export const snakeCamel = (obj: unknown): unknown => convertKeys(obj, camelCase, true)
 
-export const toLocale = (locale?: string): Locale => (locale === Locale.En ? Locale.En : Locale.Ja)
+export const toLocale = (locale?: string): Locale.Ja | Locale.En => (locale === Locale.En ? Locale.En : Locale.Ja)

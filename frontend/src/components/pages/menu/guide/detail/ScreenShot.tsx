@@ -1,5 +1,5 @@
-import { Locale } from 'utils/constants/enum'
 import GUIDE_IMAGE_SIZES from 'utils/constants/guideImage.json'
+import { toLocale } from 'utils/functions/convert'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
 import LightBox from 'components/widgets/LightBox'
@@ -16,7 +16,7 @@ export default function ScreenShot(props: Props): React.JSX.Element {
 
   const router = useRouter()
 
-  const locale = router.locale === Locale.En ? Locale.En : Locale.Ja
+  const locale = toLocale(router.locale)
 
   const image = `${name}_${locale}`
   const sizes: Record<string, { width: string; height: string } | undefined> = GUIDE_IMAGE_SIZES
