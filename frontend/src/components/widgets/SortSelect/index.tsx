@@ -32,5 +32,5 @@ export default function SortSelect(props: Props): React.JSX.Element {
     onClick: () => handleSort(sort),
   }))
 
-  return <SortMenu title={t('action.sort')} size="22" label={t(`mediaSort.${value}`)} items={items} />
+  return <SortMenu title={t('action.sort')} size="20" label={t(`mediaSort.${value}`)} items={items} />
 }
