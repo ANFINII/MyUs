@@ -12,6 +12,7 @@ import { PaymentSellerOut } from 'api/schema/payment'
 import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour, daysBefore, daysUntil, toDate } from 'utils/functions/datetime'
+import { IMAGE_ACCEPT } from 'utils/functions/media/common'
 import { CHAT_SALE_GAP_DAYS, chatPriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -164,7 +165,7 @@ export default function ManageChatForm(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} value={values.title} name="title" error={error} maxLength={MEDIA_TITLE_MAX} required onChange={handleInput} />
           <Textarea label={t('manage.form.content')} value={values.content} name="content" error={error} maxHeight="m" required onChange={handleText} />
           <DateSelect label={t('manage.form.period')} value={values.endsOn} mode="future" onChange={handleEndsOn} onClear={handleEndsOnClear} />
-          <InputFile label={t('manage.form.thumbnail')} accept="image/*" error={error} required={!isEdit} onChange={handleThumbnail} />
+          <InputFile label={t('manage.form.thumbnail')} accept={IMAGE_ACCEPT} error={error} required={!isEdit} onChange={handleThumbnail} />
           <SaleInput
             isSale={isSale}
             isStopped={saleStatus === SaleStatus.Stopped}

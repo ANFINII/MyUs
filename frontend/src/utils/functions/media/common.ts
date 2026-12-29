@@ -8,6 +8,8 @@ import { mediaPathMap, pageTitleMap } from 'utils/constants/map'
 import { assertUnexpected } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
 
+export const IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp'
+
 export const SKIP_SECONDS = 10
 
 export const getPlayerTime = (): number => Math.floor(document.querySelector<HTMLMediaElement>('[data-player]')?.currentTime ?? 0)

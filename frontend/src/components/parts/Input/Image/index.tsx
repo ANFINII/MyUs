@@ -1,4 +1,5 @@
 import { ChangeEvent, useRef } from 'react'
+import { IMAGE_ACCEPT } from 'utils/functions/media/common'
 
 interface Props {
   id: string
@@ -20,7 +21,7 @@ export default function InputImage(props: Props): React.JSX.Element {
   return (
     <label htmlFor={id} className={className}>
       {icon}
-      <input id={id} ref={inputEl} type="file" accept="image/*" onChange={handleChange} />
+      <input id={id} ref={inputEl} type="file" accept={IMAGE_ACCEPT} onChange={handleChange} />
     </label>
   )
 }
