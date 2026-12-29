@@ -31,7 +31,7 @@ export default function MediaList<T extends { ulid: string }>(props: Props<T>): 
   const button = (
     <HStack justify="end" gap="4" wrap>
       {tabs}
-      <SortSelect value={sort} sorts={MEDIA_SORTS} />
+      <SortSelect value={sort} sorts={MEDIA_SORTS} hasLabel={!tabs} />
     </HStack>
   )
 

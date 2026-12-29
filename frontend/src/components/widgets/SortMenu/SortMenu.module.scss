@@ -10,6 +10,14 @@
     }
   }
 
+  .tool.labeled {
+    gap: 4px;
+    width: auto;
+    padding: 0 8px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
   .list {
     position: absolute;
     top: 100%;
