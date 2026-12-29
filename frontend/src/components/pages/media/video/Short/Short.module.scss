@@ -136,6 +136,18 @@
     }
   }
 
+  .chat svg {
+    transform: translateY(-0.5px);
+  }
+
+  .heart svg {
+    transform: translateY(0.7px);
+  }
+
+  .share svg {
+    transform: translateX(-1px);
+  }
+
   .avatar {
     padding: 0;
     overflow: hidden;

@@ -88,15 +88,15 @@ export default function ShortDetail(props: Props): React.JSX.Element {
           <span>{t('manage.form.content')}</span>
         </div>
         <div className={style.action}>
-          <ButtonCircle title={t('comment.title')} icon={<IconChat size="22" />} background="gray" isPressed={isComment} className={style.round} onClick={handleComment} />
+          <ButtonCircle title={t('comment.title')} icon={<IconChat size="22" />} background="gray" isPressed={isComment} className={cx(style.round, style.chat)} onClick={handleComment} />
           <span>{formatCount(comments.length)}</span>
         </div>
         <div className={cx(style.action, isLike && style.like)}>
-          <ButtonCircle title={t('manage.table.like')} icon={<IconHeart size="22" type={isLike ? 'on' : 'off'} weight="bold" />} background="gray" isPressed={isLike} disabled={!user.isActive} className={style.round} onClick={handleLike} />
+          <ButtonCircle title={t('manage.table.like')} icon={<IconHeart size="22" type={isLike ? 'on' : 'off'} weight="bold" />} background="gray" isPressed={isLike} disabled={!user.isActive} className={cx(style.round, style.heart)} onClick={handleLike} />
           <span>{formatCount(likeCount)}</span>
         </div>
         <div className={style.action}>
-          <ShareButton path={videoPath(ulid)} title={title} name={channel.name} isUp isCircle className={style.round} />
+          <ShareButton path={videoPath(ulid)} title={title} name={channel.name} isUp isCircle className={cx(style.round, style.share)} />
           <span>{t('share.button')}</span>
         </div>
       </div>
