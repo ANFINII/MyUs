@@ -83,6 +83,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const isReply = !!parentUlid
   const avatarSize = isReply ? 's' : undefined
 
+  const handleReplies = () => router.push(`/quip/${ulid}`)
   const handleEditModal = () => setIsEditModal(!isEditModal)
   const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
   const handleMenu = () => setIsMenu(!isMenu)
@@ -94,7 +95,6 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const handleNoteDeleteClose = () => setDeleteNote(undefined)
   const handleZoom = (src: string) => () => setZoomSrc(src)
   const handleZoomClose = () => setZoomSrc('')
-  const handleReplies = () => router.push(`/quip/${ulid}`)
 
   const handleBookmark = async () => {
     const ret = await postQuipBookmark(ulid)

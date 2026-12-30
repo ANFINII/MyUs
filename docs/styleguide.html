@@ -1803,7 +1803,7 @@
             </tr>
             <tr>
               <td>8px</td>
-              <td>325</td>
+              <td>328</td>
               <td>
                 <span class="bar" style="width: 316.3px; height: 8px"></span>
               </td>
@@ -1871,6 +1871,17 @@
                 ></span>
               </td>
               <td></td>
+            </tr>
+            <tr>
+              <td>56px</td>
+              <td>1</td>
+              <td>
+                <span
+                  class="bar"
+                  style="width: 0.8px; height: 56px"
+                ></span>
+              </td>
+              <td>Quip の返信の字下げ</td>
             </tr>
           </tbody>
         </table>
@@ -2067,7 +2078,7 @@
             <tr>
               <td>速い</td>
               <td>0.1s</td>
-              <td>37</td>
+              <td>39</td>
               <td>
                 色の変化（background・color・border-color・box-shadow）。ホバーの背景・枠・アイコンのボタン・Tabs・目次の丸
               </td>
@@ -4756,7 +4767,7 @@
             <tr><td><code>Heart</code>・<code>Caret</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td><code>bold</code> は足す量 0.154。メディア一覧のカードの 14px で線 1.0px、<code>CountView</code>・<code>CountLike</code> の 16px で線 1.14px。<code>Caret</code> は <code>square</code> の形だけに効く</td></tr>
             <tr><td><code>FilterLeft</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td><code>bold</code> は足す量 0.2 で、一覧の 20px で線 1.5px。並び替えのボタン <code>SortMenu</code> が <code>bold</code>。形は <code>filter-left</code> の線の間を広げて上下の中央に置いた独自のもの</td></tr>
             <tr><td><code>Sort</code></td><td></td><td>矢印と3本線の独自の形。線だけで描き、<code>stroke-width</code> は 1.2。16px で線 1.2px。コメントの並び替えの一覧で使う</td></tr>
-            <tr><td><code>Repost</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td>角ばった2本の矢印の独自の形。線だけで描き、<code>stroke-width</code> は <code>normal</code> が 1.4、<code>bold</code> が 1.7。<code>CountRepost</code> が <code>bold</code></td></tr>
+            <tr><td><code>Repost</code></td><td></td><td>角ばった2本の矢印の独自の形。線だけで描き、<code>stroke-width</code> は 1.4。14px のリポストした人の行と、18px の <code>CountRepost</code> で使う</td></tr>
             <tr><td><code>Chevron</code></td><td><code>normal</code>（初期値）・<code>medium</code>・<code>bold</code></td><td><code>medium</code> は足す量 0.3 で、16px の線 1.3px。作品の詳細の親作品・タグ・関連作品を見るだけ <code>medium</code>。<code>bold</code> は足す量 0.552 で、16px の線 1.5px。アナリティクスの開閉（<code>ButtonExpand</code> の <code>isAccordion</code>・<code>Side/Fold</code>）だけ <code>bold</code>。足す量で <code>viewBox</code> を広げる</td></tr>
             <tr><td><code>Video.module.scss</code></td><td></td><td>音量・ピクチャーインピクチャー・設定は <code>.lib_icon</code> の <code>stroke-width: 1.8px</code>。ピクチャーインピクチャーは <code>.pip_icon</code> で線の端と角を尖らせ、Theater にそろえる</td></tr>
             <tr><td><code>MiniPlayer</code> の <code>Button.module.scss</code>・<code>Item.module.scss</code></td><td></td><td>ボタンの <code>svg path</code> と、プレイリストの行の <code>.hires path</code> に <code>stroke-width: 0.2px</code>。<code>vector-effect: non-scaling-stroke</code></td></tr>
@@ -5998,15 +6009,39 @@
           <div class="icon">
             <svg
               xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 16 16"
+              width="20"
+              height="20"
+            >
+              <path d="M8 12.5H5.5A1.5 1.5 0 0 1 4 11V3.8M1.8 6 4 3.8 6.2 6M8 3.5h2.500A1.500 1.500 0 0 1 12 5v7.2M9.8 10l2.2 2.2 2.2-2.2"></path></svg
+            ><span>Repost</span>
+          </div>
+          <div class="icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
               viewBox="0 0 16 16"
               width="20"
               height="20"
             >
-              <path
-                d="M11 5.466V4H5a4 4 0 0 0-3.584 5.777.5.5 0 1 1-.896.446A5 5 0 0 1 5 3h6V1.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192m3.81.086a.5.5 0 0 1 .67.225A5 5 0 0 1 11 13H5v1.466a.25.25 0 0 1-.41.192l-2.36-1.966a.25.25 0 0 1 0-.384l2.36-1.966a.25.25 0 0 1 .41.192V12h6a4 4 0 0 0 3.585-5.777.5.5 0 0 1 .225-.67Z"
-              ></path></svg
-            ><span>Repost</span>
+              <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1z"></path></svg
+            ><span>Bookmark</span>
+          </div>
+          <div class="icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="currentColor"
+              viewBox="0 0 16 16"
+              width="20"
+              height="20"
+            >
+              <path d="M9.828.722a.5.5 0 0 1 .354.146l4.95 4.95a.5.5 0 0 1 0 .707c-.48.48-1.072.588-1.503.588-.177 0-.335-.018-.46-.039l-3.134 3.134a6 6 0 0 1 .16 1.013c.046.702-.032 1.687-.72 2.375a.5.5 0 0 1-.707 0l-2.829-2.828-3.182 3.182c-.195.195-1.219.902-1.414.707s.512-1.22.707-1.414l3.182-3.182-2.828-2.829a.5.5 0 0 1 0-.707c.688-.688 1.673-.767 2.375-.72a6 6 0 0 1 1.013.16l3.134-3.133a3 3 0 0 1-.04-.461c0-.43.108-1.022.589-1.503a.5.5 0 0 1 .353-.146m.122 2.112v-.002zm0-.002v.002a.5.5 0 0 1-.122.51L6.293 6.878a.5.5 0 0 1-.511.12H5.78l-.014-.004a5 5 0 0 0-.288-.076 5 5 0 0 0-.765-.116c-.422-.028-.836.008-1.175.15l5.51 5.509c.141-.34.177-.753.149-1.175a5 5 0 0 0-.192-1.054l-.004-.013v-.001a.5.5 0 0 1 .12-.512l3.536-3.535a.5.5 0 0 1 .532-.115l.096.022c.087.017.208.034.344.034q.172.002.343-.04L9.927 2.028q-.042.172-.04.343a1.8 1.8 0 0 0 .062.46z"></path></svg
+            ><span>Pin</span>
           </div>
           </div>
         <h3>時間</h3>

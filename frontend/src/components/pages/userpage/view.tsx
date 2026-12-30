@@ -121,7 +121,6 @@ export default function Userpage(props: Props): React.JSX.Element {
   const handleBioView = () => setIsBioView(!isBioView)
   const handleDescriptionView = () => setIsDescriptionView(!isDescriptionView)
   const handleQuipDelete = (quipUlid: string) => setDeletedQuipUlids([...deletedQuipUlids, quipUlid])
-
   const handleQuipPin = (quipUlid: string) => (pinnedAt?: Date) => setPin({ ulid: quipUlid, pinnedAt })
 
   const handleFollow = (data: FollowOut) => {

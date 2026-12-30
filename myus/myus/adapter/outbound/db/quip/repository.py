@@ -89,7 +89,7 @@ class QuipRepository(QuipInterface):
 
     @Result.shield_exception()
     def get_trend_hashtags(self, since: datetime, limit: int) -> Result[list[QuipHashtagTrendData], FatalError]:
-        rows = QuipHashtag.objects.filter(filter_ban_visible("quip__author"), quip__deleted_at__isnull=True, quip__created_at__gte=since).values("name").annotate(count=Count("id")).order_by("-count", "name")[:limit]
+        rows = QuipHashtag.objects.filter(filter_ban_visible("quip__author"), quip__deleted_at__isnull=True, quip__parent__isnull=True, quip__created_at__gte=since).values("name").annotate(count=Count("id")).order_by("-count", "name")[:limit]
         return Result.ok([QuipHashtagTrendData(name=r["name"], count=r["count"]) for r in rows])
 
     @Result.shield_exception()

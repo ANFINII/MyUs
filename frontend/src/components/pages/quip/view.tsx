@@ -61,7 +61,7 @@ export default function Quips(props: Props): React.JSX.Element {
   }
 
   const handleCreate = (quip: QuipOut) => {
-    setQuips([quip, ...quips])
+    if (tab !== QuipTab.Bookmark) setQuips([quip, ...quips])
     setIsModal(false)
   }
 

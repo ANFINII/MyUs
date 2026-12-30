@@ -1351,7 +1351,8 @@
     "reply": {
       "label": "Replies",
       "placeholder": "Write a reply",
-      "submit": "Reply"
+      "submit": "Reply",
+      "loginRequired": "Log in to reply"
     },
     "note": {
       "edit": "Edit update",

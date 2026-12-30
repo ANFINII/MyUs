@@ -12,6 +12,7 @@ interface Props {
   value?: string
   loading?: boolean
   placeholder?: string
+  loginPlaceholder?: string
   submitName?: string
   onChange?: (e: ChangeEvent<HTMLTextAreaElement>) => void
   onClick: () => void
@@ -19,7 +20,7 @@ interface Props {
 }
 
 export default function CommentInput(props: Props): React.JSX.Element {
-  const { loading, value, placeholder, submitName, onChange, onClick, onCancel } = props
+  const { loading, value, placeholder, loginPlaceholder, submitName, onChange, onClick, onCancel } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -37,7 +38,7 @@ export default function CommentInput(props: Props): React.JSX.Element {
           {user.isActive ? (
             <TextareaLine name="text" value={value} placeholder={placeholder ?? t('comment.placeholder')} onChange={onChange} onSubmit={handleSubmit} />
           ) : (
-            <TextareaLine name="text" placeholder={t('comment.loginRequired')} disabled />
+            <TextareaLine name="text" placeholder={loginPlaceholder ?? t('comment.loginRequired')} disabled />
           )}
         </HStack>
         <HStack justify="end" gap="4">

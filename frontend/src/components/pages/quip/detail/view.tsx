@@ -76,7 +76,7 @@ export default function QuipDetail(props: Props): React.JSX.Element {
             <QuipHeader title="Quip" href="/quip" />
             <QuipItem quip={quip} replyCount={quip.replyCount + createdReplies.length - deletedUlids.length} onPin={handlePin} onDelete={handleBack} />
             <div className={style.reply_input}>
-              <CommentInput value={text} loading={isSending} placeholder={t('quip.reply.placeholder')} submitName={t('quip.reply.submit')} onChange={handleText} onClick={handleReply} onCancel={handleCancel} />
+              <CommentInput value={text} loading={isSending} placeholder={t('quip.reply.placeholder')} loginPlaceholder={t('quip.reply.loginRequired')} submitName={t('quip.reply.submit')} onChange={handleText} onClick={handleReply} onCancel={handleCancel} />
             </div>
             {items.map((reply) => (
               <QuipItem key={reply.ulid} quip={reply} isParentAuthor={user.isActive && quip.author.ulid === user.ulid} onDelete={handleDelete} />

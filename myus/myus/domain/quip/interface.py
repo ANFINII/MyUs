@@ -20,10 +20,10 @@ class FilterOption:
     author_ids: list[int] = field(default_factory=list)
     channel_ids: list[int] = field(default_factory=list)
     parent_id: int = 0
+    bookmark_user_id: int = 0
     hashtag: str = ""
     is_parent: bool | None = None
     is_pinned: bool | None = None
-    bookmark_user_id: int = 0
 
 
 @dataclass(frozen=True, slots=True)

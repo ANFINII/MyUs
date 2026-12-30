@@ -1338,7 +1338,8 @@
     "reply": {
       "label": "返信",
       "placeholder": "返信を入力",
-      "submit": "返信する"
+      "submit": "返信する",
+      "loginRequired": "返信するにはログインが必要です"
     },
     "note": {
       "edit": "追記の編集",
