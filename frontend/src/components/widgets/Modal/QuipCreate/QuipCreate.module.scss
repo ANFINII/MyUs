@@ -14,6 +14,10 @@
 }
 
 .compose {
+  .body {
+    padding-top: 8px;
+  }
+
   .body > div:not(:first-child:last-child) {
     align-self: stretch;
   }
@@ -29,6 +33,7 @@
     .line {
       flex: 1;
       width: 2px;
+      margin-bottom: 4px;
       background: rgb(220, 220, 220);
     }
   }
