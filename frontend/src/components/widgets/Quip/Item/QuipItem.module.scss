@@ -1,3 +1,5 @@
+@use '../../../parts/Button/mixin' as button;
+
 .item {
   padding: 12px 16px;
   border: 0;
@@ -37,14 +39,11 @@
     color: rgb(100, 100, 100);
     border: 0;
     background: transparent;
-    transition: color 0.1s;
 
-    &:hover {
-      color: rgb(40, 130, 255);
-      cursor: pointer;
-    }
+    @include button.icon_ring;
 
-    &.on {
+    &.on,
+    &.on:hover {
       color: rgb(40, 130, 255);
     }
   }

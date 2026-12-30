@@ -260,7 +260,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
                   <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} size="18" count={repostCount} title={t('quip.repost')} onClick={handleRepost} />
                 </>
               )}
-              <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
+              <CountLike isRing isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
               {!isReply && user.isActive && (
                 <button type="button" className={cx(style.bookmark, isBookmark && style.on)} title={t('quip.bookmark')} aria-label={t('quip.bookmark')} aria-pressed={isBookmark} onClick={handleBookmark}>
                   <IconBookmark size="16" type={isBookmark ? 'on' : 'off'} />

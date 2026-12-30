@@ -1752,7 +1752,6 @@
         position: relative;
         top: 1.5px;
       }
-      .sg-count .repost:hover,
       .sg-count .repost.on {
         color: rgb(30, 170, 110);
       }
@@ -1792,7 +1791,7 @@
           <tbody>
             <tr>
               <td>4px</td>
-              <td>277</td>
+              <td>278</td>
               <td>
                 <span
                   class="bar"
@@ -3028,7 +3027,7 @@
                 ></span>
               </td>
               <td><code>rgb(220, 235, 255)</code></td>
-              <td>3</td>
+              <td>4</td>
               <td>
                 <b>アイコンのボタン</b>：ButtonTrash（blue）・ButtonLink（blue） ／ <b>行・項目・カード</b>：Reaction（チャットのスタンプ）・LyricEditor（-0.1・+0.1）
               </td>
@@ -3431,7 +3430,7 @@
                 >
               </td>
               <td><code>rgb(40, 100, 200)</code></td>
-              <td>5</td>
+              <td>6</td>
               <td>
                 <b>アイコンのボタン</b>：LyricEditor の「行を追加」（mixin の row_gray・blue） ／ <b>行・項目・カード</b>：QuipMedia（検索のアイコン） ／ <b>リンク・文字</b>：TextLink・Guide
               </td>
@@ -4635,19 +4634,21 @@
           <code>Repost</code>
           <div class="sg-count">
             <button class="button repost">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" stroke="currentColor"
-                stroke-width="0.3"
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="round"
                 stroke-linejoin="round"
-                viewBox="-0.15 -0.15 16.3 16.3" width="16" height="16"><path d="M11 5.466V4H5a4 4 0 0 0-3.584 5.777.5.5 0 1 1-.896.446A5 5 0 0 1 5 3h6V1.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192m3.81.086a.5.5 0 0 1 .67.225A5 5 0 0 1 11 13H5v1.466a.25.25 0 0 1-.41.192l-2.36-1.966a.25.25 0 0 1 0-.384l2.36-1.966a.25.25 0 0 1 .41.192V12h6a4 4 0 0 0 3.585-5.777.5.5 0 0 1 .225-.67Z"
+                viewBox="0 0 16 16" width="16" height="16"><path d="M3 8V5a1.5 1.5 0 0 1 1.5-1.5h8.2M10.7 1.5l2 2-2 2M13 8v3a1.5 1.5 0 0 1-1.5 1.5H3.3M5.3 10.5l-2 2 2 2"
                 /></svg></button
             ><span>2</span>
           </div>
           <div class="sg-count">
             <button class="button repost on">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" stroke="currentColor"
-                stroke-width="0.3"
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="round"
                 stroke-linejoin="round"
-                viewBox="-0.15 -0.15 16.3 16.3" width="16" height="16"><path d="M11 5.466V4H5a4 4 0 0 0-3.584 5.777.5.5 0 1 1-.896.446A5 5 0 0 1 5 3h6V1.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192m3.81.086a.5.5 0 0 1 .67.225A5 5 0 0 1 11 13H5v1.466a.25.25 0 0 1-.41.192l-2.36-1.966a.25.25 0 0 1 0-.384l2.36-1.966a.25.25 0 0 1 .41.192V12h6a4 4 0 0 0 3.585-5.777.5.5 0 0 1 .225-.67Z"
+                viewBox="0 0 16 16" width="16" height="16"><path d="M3 8V5a1.5 1.5 0 0 1 1.5-1.5h8.2M10.7 1.5l2 2-2 2M13 8v3a1.5 1.5 0 0 1-1.5 1.5H3.3M5.3 10.5l-2 2 2 2"
                 /></svg></button
             ><span class="repost on">3</span>
           </div>
@@ -4767,7 +4768,7 @@
             <tr><td><code>Heart</code>・<code>Caret</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td><code>bold</code> は足す量 0.154。メディア一覧のカードの 14px で線 1.0px、<code>CountView</code>・<code>CountLike</code> の 16px で線 1.14px。<code>Caret</code> は <code>square</code> の形だけに効く</td></tr>
             <tr><td><code>FilterLeft</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td><code>bold</code> は足す量 0.2 で、一覧の 20px で線 1.5px。並び替えのボタン <code>SortMenu</code> が <code>bold</code>。形は <code>filter-left</code> の線の間を広げて上下の中央に置いた独自のもの</td></tr>
             <tr><td><code>Sort</code></td><td></td><td>矢印と3本線の独自の形。線だけで描き、<code>stroke-width</code> は 1.2。16px で線 1.2px。コメントの並び替えの一覧で使う</td></tr>
-            <tr><td><code>Repost</code></td><td></td><td>角ばった2本の矢印の独自の形。線だけで描き、<code>stroke-width</code> は 1.4。14px のリポストした人の行と、18px の <code>CountRepost</code> で使う</td></tr>
+            <tr><td><code>Repost</code></td><td></td><td>角ばった2本の矢印の独自の形。線だけで描き、<code>stroke-width</code> は 1.2。14px のリポストした人の行と、18px の <code>CountRepost</code> で使う</td></tr>
             <tr><td><code>Chevron</code></td><td><code>normal</code>（初期値）・<code>medium</code>・<code>bold</code></td><td><code>medium</code> は足す量 0.3 で、16px の線 1.3px。作品の詳細の親作品・タグ・関連作品を見るだけ <code>medium</code>。<code>bold</code> は足す量 0.552 で、16px の線 1.5px。アナリティクスの開閉（<code>ButtonExpand</code> の <code>isAccordion</code>・<code>Side/Fold</code>）だけ <code>bold</code>。足す量で <code>viewBox</code> を広げる</td></tr>
             <tr><td><code>Video.module.scss</code></td><td></td><td>音量・ピクチャーインピクチャー・設定は <code>.lib_icon</code> の <code>stroke-width: 1.8px</code>。ピクチャーインピクチャーは <code>.pip_icon</code> で線の端と角を尖らせ、Theater にそろえる</td></tr>
             <tr><td><code>MiniPlayer</code> の <code>Button.module.scss</code>・<code>Item.module.scss</code></td><td></td><td>ボタンの <code>svg path</code> と、プレイリストの行の <code>.hires path</code> に <code>stroke-width: 0.2px</code>。<code>vector-effect: non-scaling-stroke</code></td></tr>
@@ -6018,7 +6019,7 @@
               width="20"
               height="20"
             >
-              <path d="M8 12.5H5.5A1.5 1.5 0 0 1 4 11V3.8M1.8 6 4 3.8 6.2 6M8 3.5h2.500A1.500 1.500 0 0 1 12 5v7.2M9.8 10l2.2 2.2 2.2-2.2"></path></svg
+              <path d="M3 8V5a1.5 1.5 0 0 1 1.5-1.5h8.2M10.7 1.5l2 2-2 2M13 8v3a1.5 1.5 0 0 1-1.5 1.5H3.3M5.3 10.5l-2 2 2 2"></path></svg
             ><span>Repost</span>
           </div>
           <div class="icon">

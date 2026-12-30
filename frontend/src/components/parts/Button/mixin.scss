@@ -73,3 +73,33 @@
     }
   }
 }
+
+@mixin icon_ring {
+  position: relative;
+  margin-right: 4px;
+  isolation: isolate;
+  transition:
+    color 0.1s,
+    background-color 0.1s;
+
+  &::before {
+    position: absolute;
+    top: calc(50% - 16px);
+    left: calc(50% - 16px);
+    width: 32px;
+    height: 32px;
+    border-radius: calc(infinity * 1px);
+    transition: background-color 0.1s;
+    z-index: -1;
+    content: '';
+  }
+
+  &:hover:enabled {
+    color: rgb(40, 100, 200);
+    cursor: pointer;
+
+    &::before {
+      background: rgb(220, 235, 255);
+    }
+  }
+}

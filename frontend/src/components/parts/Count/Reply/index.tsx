@@ -1,3 +1,4 @@
+import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import IconChat from 'components/parts/Icon/Chat'
 import style from './Reply.module.scss'
@@ -16,7 +17,7 @@ export default function CountReply(props: Props): React.JSX.Element {
 
   return (
     <div className={style.count}>
-      <button type="button" title={title} disabled={disable} className={style.button} onClick={onClick}>
+      <button type="button" title={title} disabled={disable} className={cx(style.button, style.ring)} onClick={onClick}>
         <IconChat size={size} />
       </button>
       {count > 0 ? (

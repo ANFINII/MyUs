@@ -1,3 +1,5 @@
+@use '../../Button/mixin' as button;
+
 .count {
   display: flex;
   align-items: center;
@@ -22,7 +24,16 @@
     }
   }
 
-  .on {
+  .ring {
+    @include button.icon_ring;
+
+    &::before {
+      margin-top: 1.5px;
+    }
+  }
+
+  .on,
+  .ring.on:hover:enabled {
     color: rgb(255, 100, 100);
   }
 
