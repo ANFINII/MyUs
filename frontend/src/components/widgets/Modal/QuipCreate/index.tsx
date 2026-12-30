@@ -122,8 +122,8 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
 
   const footer = (
     <div className={style.tools}>
-      <ButtonCircle title={t('quip.image.add')} icon={<IconPicture size="18" />} background="white" disabled={images.length >= QUIP_IMAGE_MAX} className={style.tool} onClick={handleImage} />
       <ButtonCircle title={t('quip.media.title')} icon={<IconCollectionPlay size="18" />} background="white" disabled={attachedUlids.length >= MEDIA_LINK_MAX} className={style.tool} onClick={handleMediaModal} />
+      <ButtonCircle title={t('quip.image.add')} icon={<IconPicture size="18" />} background="white" disabled={images.length >= QUIP_IMAGE_MAX} className={style.tool} onClick={handleImage} />
       <span className={cx(style.count, isOver && style.over)}>
         {textLength} / {QUIP_TEXT_MAX}
       </span>
