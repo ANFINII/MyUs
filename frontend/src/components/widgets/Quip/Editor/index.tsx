@@ -61,11 +61,12 @@ interface Props {
   value: string
   placeholder?: string
   className?: string
+  isPlain?: boolean
   onChange: (text: string) => void
 }
 
 export default function QuipEditor(props: Props): React.JSX.Element {
-  const { label, value, placeholder, className, onChange } = props
+  const { label, value, placeholder, className, isPlain, onChange } = props
 
   const handleUpdate = ({ editor }: { editor: Editor }) => {
     const { state } = editor
@@ -112,7 +113,7 @@ export default function QuipEditor(props: Props): React.JSX.Element {
   })
 
   return (
-    <div className={cx(style.box, className)}>
+    <div className={cx(style.box, isPlain && style.plain, className)}>
       {label && <span>{label}</span>}
       <div className={style.editor}>{editor && <EditorContent editor={editor} />}</div>
     </div>

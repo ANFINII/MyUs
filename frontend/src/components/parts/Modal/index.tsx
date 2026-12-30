@@ -17,13 +17,14 @@ interface Props {
   onClose: () => void
   title: string
   actions?: Action[]
+  footer?: React.ReactNode
   size?: 's' | 'm' | 'l' | 'xl'
   className?: string
   children: React.ReactNode
 }
 
 export default function Modal(props: Props): React.JSX.Element {
-  const { open, onClose, title, children, actions, size = 'm', className } = props
+  const { open, onClose, title, children, actions, footer, size = 'm', className } = props
 
   const handleBack = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) onClose()
@@ -44,6 +45,7 @@ export default function Modal(props: Props): React.JSX.Element {
             ))}
           </footer>
         )}
+        {footer && <footer className={style.footer}>{footer}</footer>}
       </div>
     </div>,
     document.body,

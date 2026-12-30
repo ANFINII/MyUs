@@ -12,14 +12,18 @@ import { mediaPathMap } from 'utils/constants/map'
 import { QUIP_IMAGE_MAX, QUIP_MEDIA_PAGE_SIZE, QUIP_TEXT_MAX } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { MEDIA_LINK_MAX, mediaLinkItems, quipTextLength } from 'utils/functions/media/common'
+import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
+import Avatar from 'components/parts/Avatar'
 import Button from 'components/parts/Button'
+import ButtonCircle from 'components/parts/Button/Circle'
+import IconCollectionPlay from 'components/parts/Icon/CollectionPlay'
+import IconPicture from 'components/parts/Icon/Picture'
 import Select from 'components/parts/Input/Select'
 import Modal from 'components/parts/Modal'
-import VStack from 'components/parts/Stack/Vertical'
 import ImageListEditor from 'components/widgets/ImageListEditor'
 import QuipMediaModal from 'components/widgets/Modal/QuipMedia'
 import QuipEditor from 'components/widgets/Quip/Editor'
@@ -29,20 +33,23 @@ interface Props {
   open: boolean
   channels?: ChannelOut[]
   text?: string
+  parent?: QuipOut
   onClose: () => void
   onCreate: (quip: QuipOut) => void
 }
 
 export default function QuipCreateModal(props: Props): React.JSX.Element {
-  const { open, channels = [], text: initText = '', onClose, onCreate } = props
+  const { open, channels = [], text: initText = '', parent, onClose, onCreate } = props
 
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
+  const { formatTimeAgo } = useDatetime()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { loading: isMediaLoading, handleLoading: handleMediaLoading } = useLoading()
   const mediaRequestRef = useRef<number>(0)
+  const imageRef = useRef<HTMLInputElement>(null)
   const [channelUlid, setChannelUlid] = useState<string>('')
   const [text, setText] = useState<string>(initText)
   const [editorKey, setEditorKey] = useState<number>(0)
@@ -56,10 +63,12 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
   const [mediaItems, setMediaItems] = useState<MediaMeOut[]>([])
 
   const channelOptions = [{ label: t('quip.channel.personal', { nickname: user.nickname }), value: '' }, ...channels.map((c) => ({ label: c.name, value: c.ulid }))]
+  const isReply = !!parent
   const isEmpty = !text.trim() && images.length === 0
   const textLength = quipTextLength(text)
   const isOver = textLength > QUIP_TEXT_MAX
   const attachedUlids = mediaLinkItems(text).map((item) => item.ulid)
+  const handleImage = () => imageRef.current?.click()
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannelUlid(e.target.value)
 
   const fetchMedias = async (type: MediaType, offset: number, search: string) => {
@@ -102,7 +111,7 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
   const handleSubmit = async () => {
     if (loading || isEmpty || isOver) return
     handleLoading(true)
-    const request: QuipCreateIn = { channelUlid, parentUlid: '', text, images: images.flatMap((i) => (i.file ? [i.file] : [])) }
+    const request: QuipCreateIn = { channelUlid, parentUlid: parent?.ulid ?? '', text, images: images.flatMap((i) => (i.file ? [i.file] : [])) }
     const ret = await postQuip(request)
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -111,29 +120,44 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
     setImages([])
   }
 
+  const footer = (
+    <div className={style.tools}>
+      <ButtonCircle title={t('quip.image.add')} icon={<IconPicture size="18" />} background="white" disabled={images.length >= QUIP_IMAGE_MAX} className={style.tool} onClick={handleImage} />
+      <ButtonCircle title={t('quip.media.title')} icon={<IconCollectionPlay size="18" />} background="white" disabled={attachedUlids.length >= MEDIA_LINK_MAX} className={style.tool} onClick={handleMediaModal} />
+      <span className={cx(style.count, isOver && style.over)}>
+        {textLength} / {QUIP_TEXT_MAX}
+      </span>
+      <Button name={isReply ? t('quip.reply.submit') : t('quip.submit')} color="blue" size="s" loading={loading} disabled={isEmpty || isOver} onClick={handleSubmit} />
+    </div>
+  )
+
   return (
     <>
-      <Modal
-        open={open}
-        onClose={onClose}
-        title={t('quip.create')}
-        actions={[
-          { name: t('quip.submit'), color: 'blue', loading, disabled: isEmpty || isOver, onClick: handleSubmit },
-          { name: t('action.cancel'), color: 'white', onClick: onClose },
-        ]}
-      >
-        <VStack gap="4">
-          {channels.length > 0 && <Select label={t('quip.channel.label')} value={channelUlid} name="channelUlid" options={channelOptions} full onChange={handleChannel} />}
-          <QuipEditor key={`${open}-${editorKey}`} label={t('quip.content')} value={text} placeholder={t('quip.placeholder')} onChange={setText} />
-          <div className={style.attach}>
-            <Button name={t('quip.media.title')} color="white" size="s" disabled={attachedUlids.length >= MEDIA_LINK_MAX} onClick={handleMediaModal} />
-            <span className={style.attach_count}>{t('quip.media.count', { count: attachedUlids.length, max: MEDIA_LINK_MAX })}</span>
+      <Modal open={open} onClose={onClose} title={isReply ? t('quip.reply.label') : t('quip.create')} footer={footer}>
+        {parent && (
+          <div className={style.parent}>
+            <div className={style.side}>
+              <Avatar src={parent.author.avatar} title={parent.author.nickname} size="40" color="grey" />
+              <div className={style.line} />
+            </div>
+            <div className={style.body}>
+              <div className={style.info}>
+                <span className={style.name}>{parent.author.nickname}</span>
+                <time>{formatTimeAgo(parent.createdAt)}</time>
+              </div>
+              <p className={style.text}>{parent.text}</p>
+              <p className={style.to}>{t('quip.reply.to', { nickname: parent.author.nickname })}</p>
+            </div>
           </div>
-          <ImageListEditor label={t('quip.image.label')} addLabel={t('quip.image.add')} hint={t('quip.image.hint', { count: QUIP_IMAGE_MAX })} items={images} max={QUIP_IMAGE_MAX} onChange={setImages} />
-          <span className={cx(style.count, isOver && style.over)}>
-            {textLength} / {QUIP_TEXT_MAX}
-          </span>
-        </VStack>
+        )}
+        <div className={style.compose}>
+          <Avatar src={user.avatar} title={user.nickname} size="40" color="grey" />
+          <div className={style.body}>
+            {!isReply && channels.length > 0 && <Select aria-label={t('quip.channel.label')} value={channelUlid} name="channelUlid" size="s" isRound options={channelOptions} onChange={handleChannel} />}
+            <QuipEditor key={`${open}-${editorKey}`} value={text} isPlain placeholder={isReply ? t('quip.reply.placeholder') : t('quip.placeholder')} onChange={setText} />
+            <ImageListEditor inputRef={imageRef} items={images} max={QUIP_IMAGE_MAX} onChange={setImages} />
+          </div>
+        </div>
       </Modal>
       <QuipMediaModal
         open={isMediaModal}

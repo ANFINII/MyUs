@@ -1,4 +1,4 @@
-import { ChangeEvent, useRef } from 'react'
+import { ChangeEvent, RefObject, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ImageItem } from 'types/internal/media/common'
 import cx from 'utils/functions/cx'
@@ -12,9 +12,10 @@ import IconChevron from 'components/parts/Icon/Chevron'
 import style from './ImageListEditor.module.scss'
 
 interface Props {
-  label: string
-  addLabel: string
-  hint: string
+  label?: string
+  addLabel?: string
+  hint?: string
+  inputRef?: RefObject<HTMLInputElement | null>
   thumbnail?: string
   items: ImageItem[]
   max?: number
@@ -25,12 +26,14 @@ interface Props {
 }
 
 export default function ImageListEditor(props: Props): React.JSX.Element {
-  const { label, addLabel, hint, thumbnail, items, max = Infinity, accept = 'image/*', error, required = false, onChange } = props
+  const { label, addLabel = '', hint, inputRef, thumbnail, items, max = Infinity, accept = 'image/*', error, required = false, onChange } = props
 
   const { t } = useTranslation()
-  const inputEl = useRef<HTMLInputElement>(null)
+  const ownRef = useRef<HTMLInputElement>(null)
   const { dragIndex, dragOverIndex, dragItem } = useDragSort(items, onChange)
 
+  const inputEl = inputRef ?? ownRef
+  const isCompact = !!inputRef
   const isError = error === '' && required && items.length === 0
   const handleAddClick = () => inputEl.current?.click()
 
@@ -58,11 +61,13 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
   }
 
   return (
-    <div className={style.editor}>
-      <span className={style.label}>
-        {label}
-        {required && <span className={style.required}>*</span>}
-      </span>
+    <div className={cx(style.editor, isCompact && style.compact)}>
+      {!isCompact && (
+        <span className={style.label}>
+          {label}
+          {required && <span className={style.required}>*</span>}
+        </span>
+      )}
       <ul className={cx(style.items, isError && style.error)}>
         {thumbnail && (
           <li className={cx(style.item, style.thumbnail)}>
@@ -87,10 +92,12 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
         ))}
       </ul>
       <input ref={inputEl} type="file" accept={accept} multiple hidden onChange={handleAdd} />
-      <div className={style.add}>
-        {items.length < max && <Button name={addLabel} color="white" size="s" onClick={handleAddClick} />}
-        <p className={style.hint}>{hint}</p>
-      </div>
+      {!isCompact && (
+        <div className={style.add}>
+          {items.length < max && <Button name={addLabel} color="white" size="s" onClick={handleAddClick} />}
+          <p className={style.hint}>{hint}</p>
+        </div>
+      )}
     </div>
   )
 }
