@@ -309,17 +309,33 @@ class VideoConverter:
             width, height = height, width
         return height > width
 
+    def _color_filter(self, input_path: str) -> str:
+        """8bit の 4:2:0 にそろえ、HDR は SDR に変換するフィルター"""
+
+        metadata = self._get_video_metadata(input_path)
+        stream = next((s for s in metadata['streams'] if s['codec_type'] == 'video'), None)
+        is_hdr = (
+            stream is not None
+            and stream.get('color_transfer') in ('arib-std-b67', 'smpte2084')
+            and stream.get('color_primaries') == 'bt2020'
+            and stream.get('color_space') in ('bt2020nc', 'bt2020c')
+        )
+        if not is_hdr:
+            return "format=yuv420p"
+        return "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
+
     def _box(self, profile: OptimizedProfile, is_portrait: bool) -> tuple[int, int]:
         return (profile.height, profile.width) if is_portrait else (profile.width, profile.height)
 
-    def _scale_filter(self, profile: OptimizedProfile, accelerator: HardwareAccelerator | None, is_portrait: bool) -> str:
+    def _scale_filter(self, input_path: str, profile: OptimizedProfile, accelerator: HardwareAccelerator | None) -> str:
+        is_portrait = self._is_portrait(input_path)
         width, height = self._box(profile, is_portrait)
         if accelerator and accelerator.scale_filter != 'scale':
             scale_filter = f"{accelerator.scale_filter}={width}:{height}:force_original_aspect_ratio=decrease"
             if 'cuda' in accelerator.scale_filter:
                 scale_filter += ":interp_algo=bilinear"  # より高速
             return scale_filter
-        return f"scale={width}:{height}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=bilinear"  # 高速
+        return f"scale={width}:{height}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=bilinear,{self._color_filter(input_path)}"
 
     def _output_args(
         self,
@@ -409,7 +425,7 @@ class VideoConverter:
         cmd.extend([
             '-map', '0:v:0',  # 最初の映像ストリームのみ
             '-map', '0:a:0?',  # 最初の音声ストリーム（あれば）
-            '-vf', self._scale_filter(profile, accelerator, self._is_portrait(input_path)),
+            '-vf', self._scale_filter(input_path, profile, accelerator),
         ])
         cmd.extend(self._output_args(output_path, profile, segment_pattern, accelerator))
         cmd.extend(['-threads', '0'])
@@ -424,13 +440,13 @@ class VideoConverter:
         split_outputs = [f"[{label}_in]" for label in labels] + (["[scene_in]"] if is_scene else [])
         filters = [f"[0:v:0]split={len(split_outputs)}" + "".join(split_outputs)]
         for label, profile in zip(labels, profiles):
-            filters.append(f"[{label}_in]{self._scale_filter(profile, None, self._is_portrait(input_path))}[{label}]")
+            filters.append(f"[{label}_in]{self._scale_filter(input_path, profile, None)}[{label}]")
         if is_scene:
             interval = max(1, math.ceil(duration / self.SCENE_MAX_COUNT))
             count = min(self.SCENE_MAX_COUNT, math.ceil(duration / interval))
             rows = math.ceil(count / self.SCENE_COLUMNS)
             size = f"{self.SCENE_WIDTH}:{self.SCENE_HEIGHT}"
-            filters.append(f"[scene_in]fps=1/{interval},scale={size}:force_original_aspect_ratio=decrease,pad={size}:(ow-iw)/2:(oh-ih)/2,tile={self.SCENE_COLUMNS}x{rows}[scene]")
+            filters.append(f"[scene_in]fps=1/{interval},scale={size}:force_original_aspect_ratio=decrease:force_divisible_by=2,{self._color_filter(input_path)},pad={size}:(ow-iw)/2:(oh-ih)/2,tile={self.SCENE_COLUMNS}x{rows}[scene]")
 
         cmd = self._input_args(input_path, None)
         cmd.extend(['-filter_complex', ";".join(filters)])
@@ -479,19 +495,19 @@ class VideoConverter:
             process = await asyncio.create_subprocess_exec(
                 *cmd,
                 stdout=asyncio.subprocess.PIPE,
-                stderr=asyncio.subprocess.DEVNULL,  # エラー出力を無視して高速化
+                stderr=asyncio.subprocess.PIPE,
                 limit=1024*1024*10  # バッファサイズ増加
             )
 
             try:
-                await asyncio.wait_for(process.wait(), timeout=timeout)
+                _, stderr = await asyncio.wait_for(process.communicate(), timeout=timeout)
             except (asyncio.CancelledError, asyncio.TimeoutError):
                 process.kill()
                 await process.wait()
                 raise
 
             if process.returncode != 0:
-                raise RuntimeError(f"Video conversion failed: {profile.resolution}")
+                raise RuntimeError(f"Video conversion failed: {profile.resolution} {stderr.decode(errors='replace')[-500:]}")
 
             elapsed = time.time() - start_time
             stats['time'] = elapsed
@@ -603,7 +619,7 @@ class VideoConverter:
             '-protocol_whitelist', 'file',
             '-i', input_path,
             '-y',
-            '-vf', f"fps=1/{interval},scale={size}:force_original_aspect_ratio=decrease,pad={size}:(ow-iw)/2:(oh-ih)/2,tile={self.SCENE_COLUMNS}x{rows}",
+            '-vf', f"fps=1/{interval},scale={size}:force_original_aspect_ratio=decrease:force_divisible_by=2,{self._color_filter(input_path)},pad={size}:(ow-iw)/2:(oh-ih)/2,tile={self.SCENE_COLUMNS}x{rows}",
             '-frames:v', '1',
             '-q:v', '5',
             scene_path
@@ -625,9 +641,9 @@ class VideoConverter:
             '-movflags', '+faststart',
             mp4_path
         ]
-        result = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=self.MP4_TIMEOUT)
+        result = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=self.MP4_TIMEOUT)
         if result.returncode != 0:
-            raise ValueError(f"MP4 remux failed: {playlist_path}")
+            raise ValueError(f"MP4 remux failed: {playlist_path} {result.stderr.decode(errors='replace')[-500:]}")
 
     def create_master_playlist(self, input_path: str, base_name: str, resolutions: list[str], output_dir: str) -> None:
         """マスタープレイリスト生成"""

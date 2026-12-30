@@ -85,13 +85,12 @@ def convert_video_rest(video_path: str) -> str:
             rest = [r for r in resolutions if r != first]
             stats = converter.transcode_rest(input_path, output_dir, rest)
             if len(stats["errors"]) > 0:
-                log.warning("encode failed", video_path=video_path, errors=stats["errors"])
+                raise ValueError(f"Some resolutions were not converted: {stats['errors']}")
 
-            converted = [r for r in resolutions if r == first or r in stats["resolutions"]]
-            converter.create_master_playlist(input_path, video_name, converted, output_dir)
+            converter.create_master_playlist(input_path, video_name, resolutions, output_dir)
             upload_video_files(output_dir, video_dir)
 
-        log.info("encoded rest", video_path=video_path, resolutions=converted, duration_sec=round(time.time() - start_time, 2))
+        log.info("encoded rest", video_path=video_path, resolutions=resolutions, duration_sec=round(time.time() - start_time, 2))
         return os.path.join(video_dir, f"{video_name}_master.m3u8")
     except Exception as e:
         log.error("encode failed", exc=e, video_path=video_path)
