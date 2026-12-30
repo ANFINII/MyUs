@@ -27,8 +27,12 @@
   .ring {
     @include button.icon_ring;
 
+    svg {
+      top: 1px;
+    }
+
     &::before {
-      margin-top: 1.5px;
+      margin-top: 1px;
     }
   }
 
