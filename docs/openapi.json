@@ -6955,6 +6955,77 @@
         ]
       }
     },
+    "/api/media/ranking": {
+      "get": {
+        "operationId": "myus_adapter_inbound_media_router_list",
+        "summary": "List",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "period",
+            "schema": {
+              "allOf": [
+                {
+                  "enum": [
+                    "Weekly",
+                    "Monthly",
+                    "Yearly"
+                  ],
+                  "title": "RankingPeriod",
+                  "type": "string"
+                }
+              ],
+              "default": "Weekly"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "media_type",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaType"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RankingOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Ranking"
+        ]
+      }
+    },
     "/api/media/link": {
       "get": {
         "operationId": "myus_adapter_inbound_media_router_get_link",
@@ -20275,6 +20346,81 @@
           "chats"
         ],
         "title": "HomeOut",
+        "type": "object"
+      },
+      "RankingIn": {
+        "properties": {
+          "period": {
+            "allOf": [
+              {
+                "enum": [
+                  "Weekly",
+                  "Monthly",
+                  "Yearly"
+                ],
+                "title": "RankingPeriod",
+                "type": "string"
+              }
+            ],
+            "default": "Weekly"
+          },
+          "media_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MediaType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "RankingIn",
+        "type": "object"
+      },
+      "RankingPeriod": {
+        "enum": [
+          "Weekly",
+          "Monthly",
+          "Yearly"
+        ],
+        "title": "RankingPeriod",
+        "type": "string"
+      },
+      "RankingOut": {
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "thumbnail": {
+            "title": "Thumbnail",
+            "type": "string"
+          },
+          "purchase_count": {
+            "title": "Purchase Count",
+            "type": "integer"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/ChannelOut"
+          }
+        },
+        "required": [
+          "media_type",
+          "ulid",
+          "title",
+          "thumbnail",
+          "purchase_count",
+          "channel"
+        ],
+        "title": "RankingOut",
         "type": "object"
       },
       "MediaLinkOut": {

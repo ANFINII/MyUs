@@ -202,10 +202,7 @@ flowchart LR
 
 数え方は、開くたびに `Purchase` と `PaymentTransaction.paid_at` から数える。テーブルと worker は足さない。重くなったら、worker が1日1回順位を書くテーブルに変える。
 
-次の順に PR にする。
-
-1. バックエンドの API
-2. ランキングのページと横のメニュー
+残りは、ランキングのページと横のメニュー。API は `GET /api/media/ranking`。
 
 決めていないこと：
 

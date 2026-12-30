@@ -1,20 +1,21 @@
 from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
-from myus.usecase.media.core import get_home, get_media_link, increment_media_view
+from myus.usecase.media.core import get_home, get_media_link, get_ranking, increment_media_view
 from myus.usecase.media.main.audio.core import get_member_audio_ulids
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
 from myus.utils.functions.common import get_client_ip
+from .convert import convert_rankings
 from .main.audio.convert import convert_audios
 from .main.blog.convert import convert_blogs
 from .main.chat.convert import convert_chats
 from .main.comic.convert import convert_comics
 from .main.picture.convert import convert_pictures
 from .main.video.convert import convert_videos
-from .schema import MediaLinkOut, MediaViewIn, MediaViewOut, HomeOut
+from .schema import MediaLinkOut, MediaViewIn, MediaViewOut, HomeOut, RankingIn, RankingOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut, SearchIn
 
@@ -51,6 +52,25 @@ class HomeAPI:
             chats=convert_chats(home.chats),
         )
 
+        return 200, data
+
+
+class RankingAPI:
+    """RankingAPI"""
+
+    router = Router()
+
+    @staticmethod
+    @router.get("", response={200: list[RankingOut], 500: ErrorOut})
+    def list(request: HttpRequest, input: Query[RankingIn]):
+        log.info("request", input=input)
+
+        ret = get_ranking(input.period, input.media_type)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        rankings = ret.ok_value
+        data = convert_rankings(rankings)
         return 200, data
 
 

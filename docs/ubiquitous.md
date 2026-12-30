@@ -115,6 +115,7 @@ MyUs で決まった用語と、その説明。
 | 曲数 | `PlaylistOut` の `count` | プレイリストに入った楽曲の数 |
 | 件 | `count` | 検索結果や選んだ数 |
 | アナリティクス | `/manage/analytics`・分析する対象は `Analytics`・日ごとの数は `AnalyticsDaily` | 投稿者が閲覧数・登録者・売上などの推移を確かめる画面 |
+| 購入ランキング | `Ranking`・`RankingPeriod` | 作品を購入の件数の順に並べたもの。期間は週間・月間・年間 |
 | 流入元 | `AnalyticsSource` | 作品を見る前にいた場所。画面の見出しは「どこから来たか」 |
 | 視聴時間 | `watch` | 作品を見ていた時間 |
 
