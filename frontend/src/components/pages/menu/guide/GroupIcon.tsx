@@ -14,6 +14,7 @@ import IconLayers from 'components/parts/Icon/Layers'
 import IconList from 'components/parts/Icon/List'
 import IconPerson from 'components/parts/Icon/Person'
 import IconPlay from 'components/parts/Icon/Play'
+import IconSearch from 'components/parts/Icon/Search'
 import IconToggle from 'components/parts/Icon/Toggle'
 
 interface Props {
@@ -29,6 +30,8 @@ export default function GuideGroupIcon(props: Props): React.JSX.Element {
       return <IconPerson size={size} type="base" />
     case 'setting':
       return <IconToggle size={size} type="off" />
+    case 'basic':
+      return <IconSearch size={size} />
     case 'browse':
       return <IconPlay size={size} type="play" />
     case 'buy':

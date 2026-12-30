@@ -47,6 +47,8 @@ export default function GuideExtra(props: Props): React.JSX.Element {
       return <ScreenShot name="publish" alt={title} />
     case 'hashtag':
       return <ScreenShot name="hashtag" alt={title} />
+    case 'detailView':
+      return <ScreenShot name="detail_view" alt={title} />
     case 'manageView':
       return <ScreenShot name="manage_view" alt={title} />
     case 'manageSearch':

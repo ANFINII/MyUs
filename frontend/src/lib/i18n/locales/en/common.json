@@ -2020,6 +2020,7 @@
       "groups": {
         "user": "User",
         "setting": "Settings",
+        "basic": "Basics",
         "browse": "Watch and listen",
         "buy": "Buy and join",
         "media": "Media",
@@ -2174,95 +2175,50 @@
             "t4": "In the list of videos, use the switch at the top right to choose videos or Shorts."
           }
         },
-        "videoPlay": {
-          "title": "Watch videos",
-          "lead": "Change the speed and quality, and pick up where you left off.",
-          "steps": {
-            "s1": "Select a video in the list to open its detail page.",
-            "s2": "Select “Settings” to choose the “Speed” and “Quality”.",
-            "s3": "For a larger view, use full screen or theater mode."
-          },
-          "tips": {
-            "t1": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
-            "t2": "Hover over the progress bar to see a small preview of that scene.",
-            "t3": "Your browser remembers where you stopped, and the next time you open the video, it continues from there automatically. Up to 50 videos are remembered.",
-            "t4": "In a series, use the previous and next buttons to move between videos. The next one plays when a video ends.",
-            "t5": "Press a Short in the list to open and play it. Scroll down to move to the next one. The controls above are for regular videos.",
-            "t6": "AirPlay is supported."
-          }
-        },
-        "audioPlay": {
-          "title": "Listen to audio",
-          "lead": "Audio plays in the mini player, so you can listen while you look at other pages.",
-          "steps": {
-            "s1": "Select a cover in the list, or the play button on the detail page. The mini player appears at the bottom.",
-            "s2": "Use the buttons in the mini player for “Shuffle” and repeat.",
-            "s3": "Select “Playlist” to play one of your playlists or “All playlists”.",
-            "s4": "In the same panel, move the “Speed” slider to change how fast it plays."
-          },
-          "tips": {
-            "t1": "When a song ends, the next one plays.",
-            "t2": "Timed lyrics light up as the song plays. Select a line to play from there.",
-            "t3": "Select “Hi-Res” to switch from standard quality. It works for songs you bought and your own songs."
-          }
-        },
-        "viewer": {
-          "title": "Read comics and view pictures",
-          "lead": "Move through pages and images one at a time, or go full screen.",
-          "steps": {
-            "s1": "Select a work in the list to open its detail page.",
-            "s2": "Select the arrows to move. Comics read from right to left, so the left arrow goes to the next page.",
-            "s3": "Select a small image below to jump to that page.",
-            "s4": "Select the icon at the bottom right for full screen."
-          },
-          "tips": {
-            "t1": "In a series, you can choose to go to the previous or next work at the start and end.",
-            "t2": "For paid comics, you can preview up to the page the creator chose."
-          }
-        },
-        "chatTalk": {
-          "title": "Talk in a chat",
-          "lead": "Talk in real time with the people in a room, one topic per room.",
-          "need": {
-            "n1": "An account"
-          },
-          "steps": {
-            "s1": "Open Chat from the left menu and select a room.",
-            "s2": "Write in the box at the bottom and send. You can use bold and lists.",
-            "s3": "To reply to a message, hover over it and select “Thread”.",
-            "s4": "Select “Add reaction” to add an emoji."
-          },
-          "termsTitle": "What you can do",
+        "detailView": {
+          "title": "The detail page",
+          "lead": "What you see when you open a work. It works the same way for every media type except Shorts and chats.",
           "terms": {
             "d1": {
-              "name": "Mentions",
-              "text": "Type @ and choose a name to notify that person."
+              "name": "Heart",
+              "text": "Likes the work. The number on the left is its views."
             },
             "d2": {
-              "name": "Polls",
-              "text": "Select “Create poll” and fill in “Question” and the options. You can also set a “Deadline” and allow multiple choices. No one can see who chose what."
+              "name": "Share",
+              "text": "Copies a link to the work."
             },
             "d3": {
-              "name": "Voice input",
-              "text": "Select the microphone icon and what you say turns into text in the input box."
+              "name": "Layout",
+              "text": "Switches ads, the series, and other works between the side and below. On narrow screens, they are always below."
             },
             "d4": {
-              "name": "Message links",
-              "text": "Select “Copy link” in a message’s menu. When you paste it, the original message appears as a card. People who are not in the chat cannot see its contents."
+              "name": "Subscribe",
+              "text": "Subscribes to the channel. “Become a member” also appears when the channel has a membership."
             },
             "d5": {
-              "name": "Ask AI",
-              "text": "The reply goes into the input box. If you paste a message URL into your question, its text is read too. You can edit the reply before posting, and the message gets an “AI answer” mark. You need to set up AI first."
+              "name": "#Tags",
+              "text": "Opens the hashtags of the work."
             },
             "d6": {
-              "name": "Notification sound range",
-              "text": "Choose when sounds play from the icon in the top bar."
+              "name": "View related works",
+              "text": "Shows the works linked to this one. It appears only when there are any."
+            },
+            "d7": {
+              "name": "Description",
+              "text": "Shows the description, category, audience, and publish date. Use the arrows on the right to open or close it."
+            },
+            "d8": {
+              "name": "Comments",
+              "text": "Select the speech bubble icon to write. The icon next to it changes the order."
+            },
+            "d9": {
+              "name": "Other works",
+              "text": "For a work in a series, the works in the same series also appear in order."
             }
           },
           "tips": {
-            "t1": "You can edit and delete your own messages from their menu.",
-            "t2": "On a phone, press and hold a message to open its menu.",
-            "t3": "If a chat has an end date, select the clock in the top bar to see the days left and the date."
+            "t1": "Select a Short in the list to open its own page, where it plays right away.",
+            "t2": "Chats have a different page built around the conversation."
           }
         },
         "shortcut": {
@@ -2330,6 +2286,126 @@
               "name": "Lyric editor: Enter",
               "text": "Add the next line"
             }
+          }
+        },
+        "videoPlay": {
+          "title": "Watch videos",
+          "lead": "Change the speed and quality, and pick up where you left off.",
+          "steps": {
+            "s1": "Select a video in the list to open its detail page.",
+            "s2": "Select “Settings” to choose the “Speed” and “Quality”.",
+            "s3": "For a larger view, use full screen or theater mode."
+          },
+          "tips": {
+            "t1": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
+            "t2": "Hover over the progress bar to see a small preview of that scene.",
+            "t3": "Your browser remembers where you stopped, and the next time you open the video, it continues from there automatically. Up to 50 videos are remembered.",
+            "t4": "In a series, use the previous and next buttons to move between videos. The next one plays when a video ends.",
+            "t5": "Press a Short in the list to open and play it. Scroll down to move to the next one. The controls above are for regular videos.",
+            "t6": "AirPlay is supported."
+          }
+        },
+        "audioPlay": {
+          "title": "Listen to audio",
+          "lead": "Audio plays in the mini player, so you can listen while you look at other pages.",
+          "steps": {
+            "s1": "Select a cover in the list, or the play button on the detail page. The mini player appears at the bottom.",
+            "s2": "Use the buttons in the mini player for “Shuffle” and repeat.",
+            "s3": "Select “Playlist” to play one of your playlists or “All playlists”.",
+            "s4": "In the same panel, move the “Speed” slider to change how fast it plays."
+          },
+          "tips": {
+            "t1": "When a song ends, the next one plays.",
+            "t2": "Timed lyrics light up as the song plays. Select a line to play from there.",
+            "t3": "Select “Hi-Res” to switch from standard quality. It works for songs you bought and your own songs."
+          }
+        },
+        "blogView": {
+          "title": "Read blogs",
+          "lead": "Jump to the part you want from the contents, or enlarge images.",
+          "steps": {
+            "s1": "Select a heading in “Contents” to jump to it.",
+            "s2": "Hover over a heading and select “#” to copy a link to it.",
+            "s3": "Select the icon at the top right of a code block to copy the code.",
+            "s4": "Select an image to enlarge it.",
+            "s5": "For an article in a series, use “Previous article” and “Next article” at the end to keep reading."
+          },
+          "tips": {
+            "t1": "When ads and the list are on the side, the contents appear at the top as you read. Move them down with the icon next to the title to show the contents on the side.",
+            "t2": "For paid articles, select “Buy” to read the rest.",
+            "t3": "Articles marked “PR” in the list contain promotions."
+          }
+        },
+        "comicView": {
+          "title": "Read comics",
+          "lead": "Read one page at a time, or go full screen.",
+          "steps": {
+            "s1": "Select a comic in the list to open its detail page.",
+            "s2": "Select the arrows to move. Comics read from right to left, so the left arrow goes to the next page.",
+            "s3": "Select a small image below to jump to that page.",
+            "s4": "Select the icon at the bottom right for full screen."
+          },
+          "tips": {
+            "t1": "In a series, you can choose to read the previous or next comic at the start and end.",
+            "t2": "For paid comics, you can preview up to the page the creator chose."
+          }
+        },
+        "pictureView": {
+          "title": "View pictures",
+          "lead": "View one image at a time, or go full screen.",
+          "steps": {
+            "s1": "Select a picture in the list to open its detail page.",
+            "s2": "Select the arrows to move.",
+            "s3": "Select a small image below to jump to that image.",
+            "s4": "Select the icon at the bottom right for full screen."
+          },
+          "tips": {
+            "t1": "In a series, you can choose to view the previous or next picture at the start and end."
+          }
+        },
+        "chatTalk": {
+          "title": "Talk in a chat",
+          "lead": "Talk in real time with the people in a room, one topic per room.",
+          "need": {
+            "n1": "An account"
+          },
+          "steps": {
+            "s1": "Open Chat from the left menu and select a room.",
+            "s2": "Write in the box at the bottom and send. You can use bold and lists.",
+            "s3": "To reply to a message, hover over it and select “Thread”.",
+            "s4": "Select “Add reaction” to add an emoji."
+          },
+          "termsTitle": "What you can do",
+          "terms": {
+            "d1": {
+              "name": "Mentions",
+              "text": "Type @ and choose a name to notify that person."
+            },
+            "d2": {
+              "name": "Polls",
+              "text": "Select “Create poll” and fill in “Question” and the options. You can also set a “Deadline” and allow multiple choices. No one can see who chose what."
+            },
+            "d3": {
+              "name": "Voice input",
+              "text": "Select the microphone icon and what you say turns into text in the input box."
+            },
+            "d4": {
+              "name": "Message links",
+              "text": "Select “Copy link” in a message’s menu. When you paste it, the original message appears as a card. People who are not in the chat cannot see its contents."
+            },
+            "d5": {
+              "name": "Ask AI",
+              "text": "The reply goes into the input box. If you paste a message URL into your question, its text is read too. You can edit the reply before posting, and the message gets an “AI answer” mark. You need to set up AI first."
+            },
+            "d6": {
+              "name": "Notification sound range",
+              "text": "Choose when sounds play from the icon in the top bar."
+            }
+          },
+          "tips": {
+            "t1": "You can edit and delete your own messages from their menu.",
+            "t2": "On a phone, press and hold a message to open its menu.",
+            "t3": "If a chat has an end date, select the clock in the top bar to see the days left and the date."
           }
         },
         "buy": {
@@ -2628,6 +2704,9 @@
             "s3": "Enter a work’s name and select “Search”, then select “Add” for the work you want to link.",
             "s4": "Select “Save”.",
             "s5": "See the works linked to a work from “View related works”."
+          },
+          "tips": {
+            "t1": "You can remove works linked to your own work. On the “View related works” page, select “Remove relations”, then “Remove” next to the work."
           }
         },
         "notice": {

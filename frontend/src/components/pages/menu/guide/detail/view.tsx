@@ -18,6 +18,8 @@ import GuideStepLinks from './StepLinks'
 import style from './Detail.module.scss'
 import GuideGroupIcon from '../GroupIcon'
 
+const NUMBERED_KEYS: readonly GuideKey[] = ['detailView', 'manageView']
+
 type Section = (typeof guideSections)[number]
 
 interface Props {
@@ -95,7 +97,7 @@ export default function GuideDetail(props: Props): React.JSX.Element {
 
           {termsTitle && <h2>{termsTitle}</h2>}
           {Object.keys(terms).length > 0 && (
-            <dl className={cx(style.terms, guideKey === 'manageView' && style.numbered)}>
+            <dl className={cx(style.terms, NUMBERED_KEYS.includes(guideKey) && style.numbered)}>
               {Object.entries(terms).map(([key, { name, text }]) => (
                 <div key={key}>
                   <dt>{name}</dt>
