@@ -3,7 +3,7 @@ from django.conf import settings
 from myus.usecase.sitemap.dto import SitemapDTO
 
 
-STATIC_PATHS = ["/", "/media/video", "/media/audio", "/media/blog", "/media/comic", "/media/picture", "/media/chat", "/quip", "/menu/overview", "/menu/guide", "/menu/userpolicy", "/menu/privacy", "/menu/commerce"]
+STATIC_PATHS = ["/", "/media/video", "/media/audio", "/media/blog", "/media/comic", "/media/picture", "/media/chat", "/quip", "/menu/ranking", "/menu/overview", "/menu/guide", "/menu/userpolicy", "/menu/privacy", "/menu/commerce"]
 
 
 def sitemap_xml(items: list[SitemapDTO]) -> str:

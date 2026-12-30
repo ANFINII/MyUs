@@ -444,6 +444,7 @@
     "sidebarHide": "Hide sidebar",
     "sidebarShow": "Show sidebar",
     "home": "Home",
+    "ranking": "Ranking",
     "channel": "Channels",
     "watchLater": "Watch later",
     "watchHistory": "History",
@@ -3673,6 +3674,29 @@
     },
     "follower": {
       "count": "Followers: {{count}}"
+    },
+    "ranking": {
+      "mediaType": {
+        "Video": "Video",
+        "Audio": "Audio",
+        "Blog": "Blog",
+        "Comic": "Comic",
+        "Picture": "Picture",
+        "Chat": "Chat"
+      },
+      "period": {
+        "Weekly": "Weekly",
+        "Monthly": "Monthly",
+        "Yearly": "Yearly"
+      },
+      "range": {
+        "Weekly": "Last 7 days",
+        "Monthly": "Last 30 days",
+        "Yearly": "Last 365 days"
+      },
+      "purchaseCount_one": "{{count}} purchase",
+      "purchaseCount_other": "{{count}} purchases",
+      "empty": "No ranking yet"
     }
   },
   "media": {

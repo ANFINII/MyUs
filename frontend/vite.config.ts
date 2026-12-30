@@ -26,6 +26,7 @@ const staticPageTitles: Record<string, string> = {
   '/media/picture': 'Picture',
   '/media/chat': 'Chat',
   '/quip': 'Quip',
+  '/menu/ranking': 'Ranking',
   '/menu/overview': ja.menu.overview.title,
   '/menu/guide': ja.menu.guide.title,
   ...Object.fromEntries(Object.entries(ja.menu.guide.pages).map(([key, { title }]) => [`/menu/guide/${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`, `${title} - ${ja.menu.guide.title}`])),

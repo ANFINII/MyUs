@@ -278,6 +278,12 @@ export enum MediaType {
   Chat = 'Chat',
 }
 
+export enum RankingPeriod {
+  Weekly = 'Weekly',
+  Monthly = 'Monthly',
+  Yearly = 'Yearly',
+}
+
 export enum AnalyticsAiTarget {
   All = 'All',
   Media = 'Media',

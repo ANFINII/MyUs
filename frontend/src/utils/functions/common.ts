@@ -1,10 +1,10 @@
 import { ParsedUrlQuery } from 'querystring'
 import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { ChannelOut } from 'api/schema/channel'
-import { HomeOut } from 'api/schema/media'
+import { HomeOut, RankingIn } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { QuipOut } from 'api/schema/quip'
-import { AdType, AnalyticsCompareMetric, AnalyticsPeriod, MediaColumn, MediaSort, MediaType, QuipTab, VideoType } from 'utils/constants/enum'
+import { AdType, AnalyticsCompareMetric, AnalyticsPeriod, MediaColumn, MediaSort, MediaType, QuipTab, RankingPeriod, VideoType } from 'utils/constants/enum'
 import { GuideKey } from 'utils/constants/guide'
 
 export const PAGE_SIZE = 50
@@ -137,6 +137,14 @@ export const watchHistoryParams = (query: ParsedUrlQuery): WatchHistoryIn & { pa
   const mediaType = Object.values(MediaType).find((value) => value === query.mediaType)
   const { limit, offset, page } = pageParams(query)
   return { mediaType, limit, offset, page }
+}
+
+export const RANKING_MEDIA_TYPES = [MediaType.Audio, MediaType.Blog, MediaType.Comic, MediaType.Picture]
+
+export const rankingParams = (query: ParsedUrlQuery): RankingIn => {
+  const period = Object.values(RankingPeriod).find((value) => value === query.period) ?? RankingPeriod.Weekly
+  const mediaType = RANKING_MEDIA_TYPES.find((value) => value === query.mediaType)
+  return { period, mediaType }
 }
 
 export const analyticsParams = (query: ParsedUrlQuery): AnalyticsIn => {

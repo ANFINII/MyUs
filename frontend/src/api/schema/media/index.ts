@@ -1,9 +1,10 @@
+import { ChannelOut } from 'api/schema/channel'
 import { SearchIn } from 'api/schema/common'
 import { MediaDetailOut, MediaOut, MediaSeriesOut } from 'api/schema/media/common'
 import { CommentOut } from 'api/schema/media/interaction/comment'
 import { MessageOut } from 'api/schema/media/interaction/message'
 import { ProductOut } from 'api/schema/payment'
-import { AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiBlogWriteMode, AiProvider, EncodeStatus, SaleStatus, VideoType, LiveStatus } from 'utils/constants/enum'
+import { AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiBlogWriteMode, AiProvider, EncodeStatus, SaleStatus, VideoType, LiveStatus, MediaType, RankingPeriod } from 'utils/constants/enum'
 
 export interface VideoSearchIn extends SearchIn {
   type?: VideoType
@@ -507,4 +508,18 @@ export interface HomeOut {
   comics: ComicOut[]
   pictures: PictureOut[]
   chats: ChatOut[]
+}
+
+export interface RankingIn {
+  period: RankingPeriod
+  mediaType?: MediaType
+}
+
+export interface RankingOut {
+  mediaType: MediaType
+  ulid: string
+  title: string
+  thumbnail: string
+  purchaseCount: number
+  channel: ChannelOut
 }

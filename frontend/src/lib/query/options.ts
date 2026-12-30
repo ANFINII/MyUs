@@ -13,6 +13,7 @@ import { getVideoMe, getAudioMe, getBlogMe, getComicMe, getPictureMe, getChatMe,
 import { getMessageLinks } from 'api/internal/media/interaction/message'
 import {
   getHome,
+  getRanking,
   getVideosMe,
   getAudiosMe,
   getBlogsMe,
@@ -35,7 +36,7 @@ import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingP
 import { AdvertisePriceIn, AdvertiseSearchIn } from 'api/schema/advertise'
 import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
-import { VideoSearchIn } from 'api/schema/media'
+import { VideoSearchIn, RankingIn } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { AnalyticsPeriod, MediaSort, MediaType, QuipTab } from 'utils/constants/enum'
 import { quipParams } from 'utils/functions/common'
@@ -56,6 +57,7 @@ export const hiresQuery = (ulid: string) =>
 export const categoriesQuery = () => queryOptions({ queryKey: queryKeys.categories, queryFn: () => toQuery(getCategories()), refetchOnMount: false })
 
 export const homeQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.home(params), queryFn: () => toQuery(getHome(params)), refetchOnMount: false })
+export const rankingQuery = (params: RankingIn) => queryOptions({ queryKey: queryKeys.ranking(params), queryFn: () => toQuery(getRanking(params)), refetchOnMount: false })
 
 export const videosQuery = (params: VideoSearchIn) => queryOptions({ queryKey: queryKeys.mediaVideos(params), queryFn: () => toQuery(getVideos(params)), refetchOnMount: false })
 export const audiosQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.mediaAudios(params), queryFn: () => toQuery(getAudios(params)), refetchOnMount: false })
