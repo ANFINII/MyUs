@@ -69,7 +69,8 @@ class RankingAPI:
         if ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        data = convert_rankings(ret.ok_value)
+        rankings = ret.ok_value
+        data = convert_rankings(rankings)
         return 200, data
 
 

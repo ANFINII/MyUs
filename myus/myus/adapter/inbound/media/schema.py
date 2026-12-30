@@ -1,13 +1,13 @@
 from pydantic import BaseModel
 from myus.utils.enum.analytics import AnalyticsSource
 from myus.utils.enum.media import MediaType, RankingPeriod
-from ..channel.schema import ChannelOut
 from .main.audio.schema import AudioOut
 from .main.blog.schema import BlogOut
 from .main.chat.schema import ChatOut
 from .main.comic.schema import ComicOut
 from .main.picture.schema import PictureOut
 from .main.video.schema import VideoOut
+from ..channel.schema import ChannelOut
 
 
 class MediaViewIn(BaseModel):

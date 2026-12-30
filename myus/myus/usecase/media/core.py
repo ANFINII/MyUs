@@ -82,8 +82,9 @@ def get_ranking(period: RankingPeriod, media_type: MediaType | None) -> Result[l
         return Result.err(products_ret.err_value)
 
     target_types = [MediaType.AUDIO, MediaType.BLOG, MediaType.COMIC, MediaType.PICTURE] if media_type is None else [media_type]
+    products = products_ret.ok_value
     counts: Counter[tuple[MediaType, int]] = Counter()
-    for product in products_ret.ok_value:
+    for product in products:
         product_type = product_media_type(product.type)
         if product_type is None or product_type == MediaType.CHAT or product_type not in target_types or len(product.items) == 0:
             continue
@@ -100,7 +101,8 @@ def get_ranking(period: RankingPeriod, media_type: MediaType | None) -> Result[l
         if visible_ids_ret.is_err:
             return Result.err(visible_ids_ret.err_value)
 
-        visibles.extend((target_type, object_id) for object_id in visible_ids_ret.ok_value)
+        visible_ids = visible_ids_ret.ok_value
+        visibles.extend((target_type, object_id) for object_id in visible_ids)
 
     media_map_ret = get_analytics_media_map_data(visibles)
     if media_map_ret.is_err:
@@ -112,7 +114,8 @@ def get_ranking(period: RankingPeriod, media_type: MediaType | None) -> Result[l
     if users_ret.is_err:
         return Result.err(users_ret.err_value)
 
-    active_ids = {u.user.id for u in users_ret.ok_value if u.user.is_active}
+    users = users_ret.ok_value
+    active_ids = {u.user.id for u in users if u.user.is_active}
     actives = [obj for obj, media in media_map.items() if media.channel.owner.id in active_ids]
     ranks = sorted(actives, key=lambda obj: (counts[obj], media_map[obj].published_at), reverse=True)[:RANKING_LIMIT]
     rankings: list[RankingDTO] = []
