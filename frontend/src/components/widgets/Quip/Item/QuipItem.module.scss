@@ -24,7 +24,7 @@
   }
 
   .actions {
-    gap: 32px;
+    gap: 60px;
     color: rgb(100, 100, 100);
   }
 
@@ -181,6 +181,10 @@
       flex-wrap: wrap;
       row-gap: 4px;
       white-space: normal;
+    }
+
+    .actions {
+      gap: 32px;
     }
 
     .actions > * {
