@@ -79,7 +79,7 @@
 .tools {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 16px;
   flex: 1;
 
   .tool.tool {
@@ -92,7 +92,7 @@
   }
 
   .count {
-    margin: 0 8px 0 auto;
+    margin: 0 0 0 auto;
     font-size: 12px;
     color: rgb(120, 120, 120);
   }
