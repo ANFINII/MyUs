@@ -110,3 +110,22 @@
     }
   }
 }
+
+.editor.compact {
+  .items {
+    gap: 4px;
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .image {
+    aspect-ratio: 16 / 9;
+  }
+}

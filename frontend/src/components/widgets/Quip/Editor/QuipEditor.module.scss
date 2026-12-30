@@ -35,3 +35,14 @@
     }
   }
 }
+
+.box.plain {
+  .editor {
+    font-size: 16px;
+    border: 0;
+
+    :global(.tiptap) {
+      padding: 0;
+    }
+  }
+}

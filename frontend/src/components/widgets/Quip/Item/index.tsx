@@ -35,6 +35,7 @@ import VStack from 'components/parts/Stack/Vertical'
 import LightBoxOverlay from 'components/widgets/LightBox/Overlay'
 import LinkEmbed from 'components/widgets/Link/Embed'
 import DeleteModal from 'components/widgets/Modal/Delete'
+import QuipCreateModal from 'components/widgets/Modal/QuipCreate'
 import QuipEditModal from 'components/widgets/Modal/QuipEdit'
 import QuipNoteModal from 'components/widgets/Modal/QuipNote'
 import style from './QuipItem.module.scss'
@@ -45,11 +46,12 @@ interface Props {
   isPinnedShown?: boolean
   isParentAuthor?: boolean
   onPin?: (pinnedAt?: Date) => void
+  onReply?: (reply: QuipOut) => void
   onDelete: (ulid: string) => void
 }
 
 export default function QuipItem(props: Props): React.JSX.Element {
-  const { quip, replyCount = quip.replyCount, isPinnedShown, isParentAuthor, onPin, onDelete } = props
+  const { quip, replyCount = quip.replyCount, isPinnedShown, isParentAuthor, onPin, onReply, onDelete } = props
   const { ulid, parentUlid, createdAt, pinnedAt, author, images, channel, reposter } = quip
 
   const router = useRouter()
@@ -67,6 +69,8 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const [likeCount, setLikeCount] = useState<number>(quip.likeCount)
   const [isRepost, setIsRepost] = useState<boolean>(quip.isRepost)
   const [isBookmark, setIsBookmark] = useState<boolean>(quip.isBookmark)
+  const [isReplyModal, setIsReplyModal] = useState<boolean>(false)
+  const [createdCount, setCreatedCount] = useState<number>(0)
   const [repostCount, setRepostCount] = useState<number>(quip.repostCount)
   const [menuNoteUlid, setMenuNoteUlid] = useState<string>('')
   const [zoomSrc, setZoomSrc] = useState<string>('')
@@ -84,6 +88,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const avatarSize = isReply ? 's' : undefined
 
   const handleReplies = () => router.push(`/quip/${ulid}`)
+  const handleReplyModal = () => setIsReplyModal(!isReplyModal)
   const handleEditModal = () => setIsEditModal(!isEditModal)
   const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
   const handleMenu = () => setIsMenu(!isMenu)
@@ -95,6 +100,12 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const handleNoteDeleteClose = () => setDeleteNote(undefined)
   const handleZoom = (src: string) => () => setZoomSrc(src)
   const handleZoomClose = () => setZoomSrc('')
+
+  const handleReply = (reply: QuipOut) => {
+    setIsReplyModal(false)
+    if (onReply) return onReply(reply)
+    setCreatedCount(createdCount + 1)
+  }
 
   const handleBookmark = async () => {
     const ret = await postQuipBookmark(ulid)
@@ -245,14 +256,14 @@ export default function QuipItem(props: Props): React.JSX.Element {
             <HStack className={cx(style.actions, 'fs_16')}>
               {!isReply && (
                 <>
-                  <CountReply size="18" count={replyCount} title={t('quip.reply.label')} onClick={handleReplies} />
+                  <CountReply size="18" count={replyCount + createdCount} title={t('quip.reply.label')} disable={!user.isActive} onClick={handleReplyModal} onCount={handleReplies} />
                   <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} size="18" count={repostCount} title={t('quip.repost')} onClick={handleRepost} />
                 </>
               )}
-              <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
+              <CountLike isRing isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
               {!isReply && user.isActive && (
                 <button type="button" className={cx(style.bookmark, isBookmark && style.on)} title={t('quip.bookmark')} aria-label={t('quip.bookmark')} aria-pressed={isBookmark} onClick={handleBookmark}>
-                  <IconBookmark size="16" type={isBookmark ? 'on' : 'off'} />
+                  <IconBookmark size="15" type={isBookmark ? 'on' : 'off'} />
                 </button>
               )}
             </HStack>
@@ -301,6 +312,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
         onClose={handleDeleteModal}
         onAction={handleDelete}
       />
+      {isReplyModal && <QuipCreateModal open parent={quip} onClose={handleReplyModal} onCreate={handleReply} />}
     </article>
   )
 }

@@ -1,7 +1,7 @@
-import { ChangeEvent, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
-import { getQuips, postQuip } from 'api/internal/quip'
+import { getQuips } from 'api/internal/quip'
 import { QuipOut } from 'api/schema/quip'
 import { FetchError } from 'utils/constants/enum'
 import { metaTitle, pinQuips, QUIP_PAGE_SIZE } from 'utils/functions/common'
@@ -11,7 +11,6 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import CommentInput from 'components/widgets/Comment/Input'
 import QuipHeader from 'components/widgets/Quip/Header'
 import QuipItem from 'components/widgets/Quip/Item'
 import QuipTrend from 'components/widgets/Quip/Trend'
@@ -31,9 +30,7 @@ export default function QuipDetail(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
-  const { loading: isSending, handleLoading: handleSending } = useLoading()
   const [isMore, setIsMore] = useState<boolean>(initReplies.length === QUIP_PAGE_SIZE)
-  const [text, setText] = useState<string>('')
   const [quip, setQuip] = useState<QuipOut>(data)
   const [replies, setReplies] = useState<QuipOut[]>(initReplies)
   const [createdReplies, setCreatedReplies] = useState<QuipOut[]>([])
@@ -44,19 +41,9 @@ export default function QuipDetail(props: Props): React.JSX.Element {
   const items = [...fetched, ...missing].filter((r) => !deletedUlids.includes(r.ulid))
 
   const handleBack = () => router.push('/quip')
-  const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setText(e.target.value)
-  const handleCancel = () => setText('')
+  const handleReply = (reply: QuipOut) => setCreatedReplies([...createdReplies, reply])
   const handlePin = (pinnedAt?: Date) => setQuip(pinQuips([quip], quip.ulid, pinnedAt)[0] ?? quip)
   const handleDelete = (ulid: string) => setDeletedUlids([...deletedUlids, ulid])
-
-  const handleReply = async () => {
-    handleSending(true)
-    const ret = await postQuip({ channelUlid: '', parentUlid: quip.ulid, text })
-    handleSending(false)
-    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
-    setCreatedReplies([...createdReplies, ret.value])
-    setText('')
-  }
 
   const handleMore = async () => {
     handleLoading(true)
@@ -74,10 +61,7 @@ export default function QuipDetail(props: Props): React.JSX.Element {
         <div className={style.main}>
           <div className={style.quip}>
             <QuipHeader title="Quip" href="/quip" />
-            <QuipItem quip={quip} replyCount={quip.replyCount + createdReplies.length - deletedUlids.length} onPin={handlePin} onDelete={handleBack} />
-            <div className={style.reply_input}>
-              <CommentInput value={text} loading={isSending} placeholder={t('quip.reply.placeholder')} loginPlaceholder={t('quip.reply.loginRequired')} submitName={t('quip.reply.submit')} onChange={handleText} onClick={handleReply} onCancel={handleCancel} />
-            </div>
+            <QuipItem quip={quip} replyCount={quip.replyCount + createdReplies.length - deletedUlids.length} onPin={handlePin} onReply={handleReply} onDelete={handleBack} />
             {items.map((reply) => (
               <QuipItem key={reply.ulid} quip={reply} isParentAuthor={user.isActive && quip.author.ulid === user.ulid} onDelete={handleDelete} />
             ))}

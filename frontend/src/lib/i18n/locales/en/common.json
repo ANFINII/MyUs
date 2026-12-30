@@ -1352,7 +1352,7 @@
       "label": "Replies",
       "placeholder": "Write a reply",
       "submit": "Reply",
-      "loginRequired": "Log in to reply"
+      "to": "Replying to {{nickname}}"
     },
     "note": {
       "edit": "Edit update",
@@ -1379,13 +1379,10 @@
       "title": "Attach a work",
       "empty": "No published works",
       "search": "Search by title",
-      "attached": "Attached",
-      "count": "{{count}} / {{max}}"
+      "attached": "Attached"
     },
     "image": {
-      "label": "Images",
-      "add": "Add images",
-      "hint": "Up to {{count}} images. JPEG, PNG, GIF or WEBP"
+      "add": "Add images"
     }
   },
   "commentSort": {
@@ -2696,7 +2693,7 @@
           "steps": {
             "s1": "Select the Quip icon in the header.",
             "s2": "Select “Quip”.",
-            "s3": "Write in “Content”. You can also attach works and images.",
+            "s3": "Write your text. Add works or images with the icons below.",
             "s4": "Select “Quip” to post."
           },
           "tips": {
@@ -2707,7 +2704,7 @@
             "t5": "A #tag in the text becomes a link. Select it to see quips with the same tag.",
             "t6": "Use “Repost” to share someone else’s quip with your followers.",
             "t7": "You can add up to 5 updates. You can’t change the images or the name you posted as.",
-            "t8": "Tap the reply count to reply. You can delete replies on your own Quips.",
+            "t8": "Tap the speech bubble to reply, and the number to read replies. You can delete replies on your own Quips.",
             "t9": "You can pin one of your Quips to the top of your user page.",
             "t10": "Save a Quip to read later. Only you can see the Saved tab."
           }

@@ -1,3 +1,5 @@
+@use '../../Button/mixin' as button;
+
 .count {
   display: flex;
   align-items: center;
@@ -11,9 +13,13 @@
     background: transparent;
     transition: color 0.1s;
 
-    &:hover {
+    &:hover:enabled {
       color: rgb(40, 130, 255);
       cursor: pointer;
     }
+  }
+
+  .ring {
+    @include button.icon_ring;
   }
 }
