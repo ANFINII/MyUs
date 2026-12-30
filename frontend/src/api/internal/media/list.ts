@@ -1,9 +1,10 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { SearchIn } from 'api/schema/common'
-import { HomeOut, MediaMeListOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut, VideoSearchIn } from 'api/schema/media'
+import { HomeOut, MediaMeListOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut, VideoSearchIn, RankingIn, RankingOut } from 'api/schema/media'
 import {
   apiHome,
+  apiRanking,
   apiVideosMe,
   apiAudiosMe,
   apiBlogsMe,
@@ -23,6 +24,10 @@ import { camelSnake } from 'utils/functions/convert'
 
 export const getHome = async (params: SearchIn): Promise<ApiOut<HomeOut>> => {
   return await apiOut(apiClient('json').get(apiHome, { params }))
+}
+
+export const getRanking = async (params: RankingIn): Promise<ApiOut<RankingOut[]>> => {
+  return await apiOut(apiClient('json').get(apiRanking, { params: camelSnake(params) }))
 }
 
 export const getVideosMe = async (params: VideoSearchIn): Promise<ApiOut<VideoListOut>> => {

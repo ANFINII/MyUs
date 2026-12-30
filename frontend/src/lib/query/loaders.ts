@@ -51,6 +51,7 @@ import {
   quipQuery,
   quipRepliesQuery,
   quipsQuery,
+  rankingQuery,
   settingMypageQuery,
   settingCustomQuery,
   settingNotificationQuery,
@@ -87,6 +88,7 @@ import {
   pageParams,
   quipHashtag,
   quipTab,
+  rankingParams,
   searchParams,
   selectChannelUlid,
   meParams,
@@ -222,6 +224,7 @@ export const userpageLoader = ({ queryClient, params, search }: PageLoad<{ ulid:
   return Promise.all([userpage, media, quips, series, playlists, advertises])
 }
 
+export const rankingLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(rankingQuery(rankingParams(search)))
 export const subscribeChannelsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(subscribeChannelsQuery())
 export const watchLaterVideosLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(watchLaterVideosQuery())
 export const watchHistoryLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(watchHistoryQuery(watchHistoryParams(search)))

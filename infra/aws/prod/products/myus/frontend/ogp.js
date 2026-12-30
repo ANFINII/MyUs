@@ -1,7 +1,7 @@
 import cf from 'cloudfront'
 
 const BOT = /Twitterbot|facebookexternalhit|Facebot|Discordbot|Slackbot|WhatsApp|TelegramBot|Applebot|Googlebot|bingbot|Pinterest|Hatena/i
-const STATIC = /^\/(media\/(video|audio|blog|comic|picture|chat)|quip|menu\/(overview|guide(\/[a-z-]+)?|userpolicy|privacy|commerce))?$/
+const STATIC = /^\/(media\/(video|audio|blog|comic|picture|chat)|quip|menu\/(ranking|overview|guide(\/[a-z-]+)?|userpolicy|privacy|commerce))?$/
 const IMAGE = /^\/ogp\/(audio|comic)\/([0-9A-Za-z]+)\.jpg$/
 const PAGE = /^\/(userpage\/series|userpage\/playlist|userpage|quip)\/([0-9A-Za-z]+)$/
 const MEDIA = /^\/media\/(video|audio|blog|comic|picture|chat)\/([0-9A-Za-z]+)$/
@@ -14,7 +14,7 @@ const ROUTES = [
   /^\/media\/chat\/[^\/]+\/thread\/[^\/]+(\/[^\/]+)?$/,
   /^\/media\/relation\/[^\/]+\/[^\/]+$/,
   /^\/quip(\/[^\/]+)?$/,
-  /^\/menu\/(channel|watch-later|watch-history|followee|follower|overview|guide(\/[^\/]+)?|userpolicy|privacy|commerce)$/,
+  /^\/menu\/(ranking|channel|watch-later|watch-history|followee|follower|overview|guide(\/[^\/]+)?|userpolicy|privacy|commerce)$/,
   /^\/account\/(login|signup(\/email)?|reset(\/(confirm|done))?|withdrawal(\/confirm)?)$/,
   /^\/manage(\/(channel|video|audio|blog|comic|picture|chat|advertise|series|playlist)(\/[^\/]+)?)?$/,
   /^\/manage\/advertise\/[^\/]+\/report$/,

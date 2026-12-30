@@ -118,7 +118,7 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `list` | GET | `/api/media/ranking` | なし（画面の PR で足す） |
+| `list` | GET | `/api/media/ranking` | `getRanking` |
 
 ## MediaLinkAPI
 

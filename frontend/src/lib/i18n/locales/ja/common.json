@@ -435,6 +435,7 @@
     "sidebarHide": "サイドバーを隠す",
     "sidebarShow": "サイドバーを表示",
     "home": "ホーム",
+    "ranking": "ランキング",
     "channel": "チャンネル",
     "watchLater": "後で見る",
     "watchHistory": "視聴履歴",
@@ -3656,6 +3657,28 @@
     },
     "follower": {
       "count": "フォロワー数：{{count}}"
+    },
+    "ranking": {
+      "mediaType": {
+        "Video": "動画",
+        "Audio": "オーディオ",
+        "Blog": "ブログ",
+        "Comic": "漫画",
+        "Picture": "画像",
+        "Chat": "チャット"
+      },
+      "period": {
+        "Weekly": "週間",
+        "Monthly": "月間",
+        "Yearly": "年間"
+      },
+      "range": {
+        "Weekly": "直近7日の集計",
+        "Monthly": "直近30日の集計",
+        "Yearly": "直近365日の集計"
+      },
+      "purchaseCount": "購入 {{count}}件",
+      "empty": "ランキングはありません"
     }
   },
   "media": {

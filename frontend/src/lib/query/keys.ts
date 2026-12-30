@@ -1,7 +1,7 @@
 import { AdvertisePriceIn, AdvertiseSearchIn } from 'api/schema/advertise'
 import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
-import { VideoSearchIn } from 'api/schema/media'
+import { VideoSearchIn, RankingIn } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { AnalyticsPeriod, MediaSort, QuipTab } from 'utils/constants/enum'
 
@@ -15,6 +15,7 @@ export const queryKeys = {
   passwordResetVerify: (token: string) => ['auth', 'reset', token] as const,
 
   home: (params: SearchIn) => ['home', params] as const,
+  ranking: (params: RankingIn) => ['ranking', params] as const,
   mediaVideos: (params: VideoSearchIn) => ['media', 'video', params] as const,
   mediaVideo: (ulid: string) => ['media', 'video', ulid] as const,
   mediaAudioAll: ['media', 'audio'] as const,
