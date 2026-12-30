@@ -21,6 +21,8 @@ class PurchaseRepository(PurchaseInterface):
             q_list.append(Q(product_id__in=filter.product_ids))
         if filter.transaction_id != 0:
             q_list.append(Q(transaction_id=filter.transaction_id))
+        if filter.paid_from is not None:
+            q_list.append(Q(transaction__paid_at__gte=filter.paid_from))
         if filter.active_at is not None:
             q_list.append(Q(expires_at__isnull=True) | Q(expires_at__gt=filter.active_at))
         if filter.expires_before is not None:

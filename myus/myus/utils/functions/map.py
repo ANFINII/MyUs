@@ -4,12 +4,24 @@ from ..enum.advertise import AdGender
 from ..enum.ai import AiBlogDesignKind, AiBlogDesignMood, AiProvider
 from ..enum.analytics import AnalyticsCompareMetric, AnalyticsMetric
 from ..enum.i18n import Country, Currency, Locale, Region
-from ..enum.media import CommentType, CommentTypeNo, MediaType
+from ..enum.media import CommentType, CommentTypeNo, MediaType, RankingPeriod
 from ..enum.payment import CheckoutError, PlanChangeError, PriceCreateError, ProductItemType, ProductType
 from ..enum.user import GenderType, AgeGroup
 
 
 AGE_GROUP_BOUNDS = [18, 25, 35, 45, 55]
+
+
+def ranking_period_days(period: RankingPeriod) -> int:
+    match period:
+        case RankingPeriod.WEEKLY:
+            return 7
+        case RankingPeriod.MONTHLY:
+            return 30
+        case RankingPeriod.YEARLY:
+            return 365
+        case _:
+            assert_never(period)
 
 
 def locale_path(locale: Locale) -> str:

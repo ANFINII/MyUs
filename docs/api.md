@@ -112,6 +112,14 @@ BE の router と FE の `api/internal` の関数の対応。
 |---|---|---|---|
 | `get` | GET | `/api/media/home` | `getHome`（media/list.ts） |
 
+## RankingAPI
+
+`adapter/inbound/media/router.py`
+
+| メソッド | HTTP | URL | FE の関数 |
+|---|---|---|---|
+| `list` | GET | `/api/media/ranking` | なし（画面の PR で足す） |
+
 ## MediaLinkAPI
 
 `adapter/inbound/media/router.py`

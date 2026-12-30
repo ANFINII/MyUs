@@ -6,6 +6,9 @@ from myus.utils.common.result import FatalError, Result
 from .data import PurchaseData
 
 
+RANKING_LIMIT = 50
+
+
 class SortType(Enum):
     CREATED_AT = auto()
 
@@ -15,6 +18,7 @@ class FilterOption:
     user_id: int = 0
     product_ids: list[int] = field(default_factory=list)
     transaction_id: int = 0
+    paid_from: datetime | None = None
     active_at: datetime | None = None
     expires_before: datetime | None = None
 

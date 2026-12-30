@@ -25,6 +25,16 @@ class HomeDTO:
 
 
 @dataclass(frozen=True, slots=True)
+class RankingDTO:
+    media_type: MediaType
+    ulid: str
+    title: str
+    thumbnail: str
+    purchase_count: int
+    channel: ChannelData
+
+
+@dataclass(frozen=True, slots=True)
 class WatchHistoryDTO:
     id: int
     media_type: MediaType

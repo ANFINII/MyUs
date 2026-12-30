@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 from myus.utils.enum.analytics import AnalyticsSource
-from myus.utils.enum.media import MediaType
+from myus.utils.enum.media import MediaType, RankingPeriod
+from ..channel.schema import ChannelOut
 from .main.audio.schema import AudioOut
 from .main.blog.schema import BlogOut
 from .main.chat.schema import ChatOut
@@ -34,3 +35,17 @@ class HomeOut(BaseModel):
     comics: list[ComicOut]
     pictures: list[PictureOut]
     chats: list[ChatOut]
+
+
+class RankingIn(BaseModel):
+    period: RankingPeriod = RankingPeriod.WEEKLY
+    media_type: MediaType | None = None
+
+
+class RankingOut(BaseModel):
+    media_type: MediaType
+    ulid: str
+    title: str
+    thumbnail: str
+    purchase_count: int
+    channel: ChannelOut

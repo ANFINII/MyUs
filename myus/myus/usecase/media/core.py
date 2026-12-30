@@ -1,19 +1,27 @@
+from collections import Counter
+from datetime import timedelta
+from django.utils import timezone
 from myus.domain.media.common import FilterOption, PageOption, SortOption
+from myus.domain.payment.purchase.interface import RANKING_LIMIT, FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
+from myus.domain.product.interface import ProductInterface
+from myus.domain.user.interface import UserInterface
+from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
 from myus.utils.enum.analytics import AnalyticsSource
-from myus.utils.enum.media import MediaSort, MediaType
+from myus.utils.enum.media import MediaSort, MediaType, RankingPeriod
 from myus.utils.functions.file import create_thumbnail_url
-from myus.utils.functions.map import prefecture_region
+from myus.utils.functions.map import prefecture_region, product_media_type, ranking_period_days
 from myus.utils.functions.transaction import atomic_result
 from .common import get_media_repository, save_view_count_data
-from .dto import HomeDTO, MediaLinkDTO
+from .dto import HomeDTO, MediaLinkDTO, RankingDTO
 from .main.audio.core import get_audios
 from .main.blog.core import get_blogs
 from .main.chat.core import get_chats
 from .main.comic.core import get_comics
 from .main.picture.core import get_pictures
 from .main.video.core import get_videos
+from ..analytics.common import get_analytics_media_map_data
 from ..analytics.convert import channel_analytics_data, media_analytics_data, save_analytics_viewer_data, save_watch_history_data
 from ..user.core import get_user_data
 
@@ -51,6 +59,68 @@ def get_home(limit: int, search: str, sort: MediaSort) -> Result[HomeDTO, FatalE
     pictures, _ = pictures_ret.ok_value
     chats, _ = chats_ret.ok_value
     return Result.ok(HomeDTO(videos=videos, audios=audios, blogs=blogs, comics=comics, pictures=pictures, chats=chats))
+
+
+@Result.shield_exception()
+def get_ranking(period: RankingPeriod, media_type: MediaType | None) -> Result[list[RankingDTO], FatalError]:
+    repo = injector.get(PurchaseInterface)
+    paid_from = timezone.now() - timedelta(days=ranking_period_days(period))
+    ids_ret = repo.get_ids(PurchaseFilterOption(paid_from=paid_from), PurchaseSortOption(), PurchasePageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    purchases_ret = repo.bulk_get(ids)
+    if purchases_ret.is_err:
+        return Result.err(purchases_ret.err_value)
+
+    purchases = purchases_ret.ok_value
+    product_counts = Counter(p.product_id for p in purchases)
+    product_repo = injector.get(ProductInterface)
+    products_ret = product_repo.bulk_get(list(product_counts))
+    if products_ret.is_err:
+        return Result.err(products_ret.err_value)
+
+    target_types = [MediaType.AUDIO, MediaType.BLOG, MediaType.COMIC, MediaType.PICTURE] if media_type is None else [media_type]
+    counts: Counter[tuple[MediaType, int]] = Counter()
+    for product in products_ret.ok_value:
+        product_type = product_media_type(product.type)
+        if product_type is None or product_type == MediaType.CHAT or product_type not in target_types or len(product.items) == 0:
+            continue
+
+        counts[(product_type, product.items[0].object_id)] += product_counts[product.id]
+
+    visibles: list[tuple[MediaType, int]] = []
+    for target_type in target_types:
+        object_ids = [object_id for t, object_id in counts if t == target_type]
+        if len(object_ids) == 0:
+            continue
+
+        visible_ids_ret = get_media_repository(target_type).get_ids(FilterOption(ids=object_ids, is_published=True), SortOption(), PageOption(limit=len(object_ids)))
+        if visible_ids_ret.is_err:
+            return Result.err(visible_ids_ret.err_value)
+
+        visibles.extend((target_type, object_id) for object_id in visible_ids_ret.ok_value)
+
+    media_map_ret = get_analytics_media_map_data(visibles)
+    if media_map_ret.is_err:
+        return Result.err(media_map_ret.err_value)
+
+    media_map = media_map_ret.ok_value
+    user_repo = injector.get(UserInterface)
+    users_ret = user_repo.bulk_get(list({m.channel.owner.id for m in media_map.values()}))
+    if users_ret.is_err:
+        return Result.err(users_ret.err_value)
+
+    active_ids = {u.user.id for u in users_ret.ok_value if u.user.is_active}
+    actives = [obj for obj, media in media_map.items() if media.channel.owner.id in active_ids]
+    ranks = sorted(actives, key=lambda obj: (counts[obj], media_map[obj].published_at), reverse=True)[:RANKING_LIMIT]
+    rankings: list[RankingDTO] = []
+    for obj in ranks:
+        media = media_map[obj]
+        rankings.append(RankingDTO(media_type=obj[0], ulid=media.ulid, title=media.title, thumbnail=create_thumbnail_url(media.thumbnail), purchase_count=counts[obj], channel=media.channel))
+
+    return Result.ok(rankings)
 
 
 @Result.shield_exception()
