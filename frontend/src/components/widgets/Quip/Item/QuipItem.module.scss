@@ -28,10 +28,6 @@
     color: rgb(100, 100, 100);
   }
 
-  &.reply {
-    padding-left: 56px;
-  }
-
   .bookmark {
     top: 0.5px;
     display: flex;
@@ -130,6 +126,10 @@
     display: flex;
     align-items: flex-start;
     gap: 12px;
+  }
+
+  .card {
+    cursor: pointer;
   }
 
   .side {

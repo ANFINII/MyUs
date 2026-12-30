@@ -61,7 +61,7 @@ export default function QuipDetail(props: Props): React.JSX.Element {
         <div className={style.main}>
           <div className={style.quip}>
             <QuipHeader title="Quip" href="/quip" />
-            <QuipItem quip={quip} replyCount={quip.replyCount + createdReplies.length - deletedUlids.length} onPin={handlePin} onReply={handleReply} onDelete={handleBack} />
+            <QuipItem isDetail quip={quip} replyCount={quip.replyCount + createdReplies.length - deletedUlids.length} onPin={handlePin} onReply={handleReply} onDelete={handleBack} />
             {items.map((reply) => (
               <QuipItem key={reply.ulid} quip={reply} isParentAuthor={user.isActive && quip.author.ulid === user.ulid} onDelete={handleDelete} />
             ))}
