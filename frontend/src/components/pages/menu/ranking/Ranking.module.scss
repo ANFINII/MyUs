@@ -116,22 +116,46 @@
 
   .list {
     .item {
-      gap: 8px;
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      grid-template-areas:
+        'rank thumbnail info'
+        'rank thumbnail count';
+      column-gap: 8px;
+      row-gap: 0;
       padding: 8px;
 
       .rank {
+        grid-area: rank;
         width: 24px;
         height: 24px;
         font-size: 12px;
       }
 
       .thumbnail {
+        grid-area: thumbnail;
         width: 80px;
         height: 44px;
       }
 
+      .info {
+        grid-area: info;
+        align-self: end;
+
+        .title {
+          font-size: 13px;
+          white-space: normal;
+        }
+
+        .sub {
+          font-size: 11px;
+        }
+      }
+
       .count {
-        font-size: 12px;
+        grid-area: count;
+        align-self: start;
+        font-size: 11px;
       }
     }
   }
