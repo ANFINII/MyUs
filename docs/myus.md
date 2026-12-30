@@ -19,7 +19,7 @@
 | チャンネル | `Channel`。1人のユーザーが複数持ち、`is_default` が最初のチャンネル |
 | メディア | `Video`・`Audio`（`Hires`）・`Blog`・`Comic`（`ComicPage`）・`Picture`（`PictureImage`）・`Chat` |
 | まとめる・つなぐ | `Series`（`SeriesMedia`）・`Playlist`（`PlaylistAudio`）・`MediaRelation` |
-| やりとり | `Like`・`Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Quip`（`QuipImage`・`QuipNote`・`QuipHashtag`・`QuipRepost`）・`Follow`・`Subscribe`・`WatchLater`・`WatchHistory`・`Notification` |
+| やりとり | `Like`・`Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Quip`（`QuipImage`・`QuipNote`・`QuipHashtag`・`QuipRepost`・`QuipBookmark`）・`Follow`・`Subscribe`・`WatchLater`・`WatchHistory`・`Notification` |
 | 決済 | `PaymentEvent`・`PaymentCustomer`・`Subscription`・`PaymentTransaction`・`PaymentLedgerEntry`・`Purchase`・`Product`・`ProductItem`・`Price`・`PriceExternal`・`PriceNotice`・`PaymentSeller`・`PaymentPayout`。詳しくは [payment.md](payment.md) |
 | イベントソーシング | `EsEvent`・`EsOutbox`（集約のイベント）・`EsProjectionProgress`（Projector が反映した位置）・`EsLedgerEntryIndex`（帳簿の二重記帳を防ぐ索引） |
 | マスター・その他 | `Category`・`Hashtag`・`MediaHashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`AdvertiseLog`・`AdvertiseShare`・`AdvertiseShareChannel`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`AnalyticsAiHistory`・`Advertise` |
@@ -493,10 +493,12 @@
 - 本文の `#タグ` は `QuipHashtag` に名前で持ち、`Hashtag` のテーブルには入れない。名前の長さ・文字・重複は `domain/quip/validation.py` が確かめる
 - 追記 `QuipNote`：持ち主が自分の Quip に足す文で、5件まで `QUIP_NOTE_MAX_COUNT`。作成・編集・削除ができる
 - 本文の編集で `edited_at` を入れる。画像とチャンネルは変えられない
-- 削除は `deleted_at` を入れ、返信も一緒に消す。通知も消す
+- 削除は `deleted_at` を入れ、返信も一緒に消す。通知も消す。返信は、書いた人のほかに、返信先の持ち主も消せる
 - リポスト `QuipRepost`：他の人の Quip を、ユーザーごとに1回だけ付け外しする。元の持ち主に通知 `Repost` を送り、通知設定は `is_like`。自分の Quip はできない
 - いいねは `Like` の `Quip`。持ち主に通知 `Like` を送る
-- 返信は `parent` で持ち、返信への返信はできない。持ち主に通知 `Reply` を送る。画面には返信を出さない
+- 返信は `parent` で持ち、返信への返信はできない。持ち主に通知 `Reply` を送る。一覧には返信の数だけを出し、返信は Quip 1件の画面に古い順で並べる。返信には、いいね・編集・削除だけができる
+- 固定 `pinned_at`：自分の Quip を1件だけ、ユーザーページの先頭に置く。2件目を固定すると前の固定は外れる。返信は固定できない
+- 保存 `QuipBookmark`：Quip を自分だけの「保存」タブに入れる。新しく保存した順に並べ、持ち主に通知せず、数も出さない。返信は保存できない
 - API は `/api/quip`。タイムライン `GET /quip/timeline` は、フォローしている人と登録しているチャンネルの Quip と、フォローしている人のリポストを新しい順に返す。一覧 `GET /quip` は `author`・`channel`・`parent`・`hashtag` で絞る
 - トレンド：`GET /quip/trend` は、直近7日 `TRENDING_DAYS` のいいね × 10 + 返信 × 5 + リポスト × 8 が 0 より大きい Quip を、多い順に返す。`GET /quip/hashtag/trend` は、直近7日に使われた数の多いハッシュタグを5つ返す
 - 本文の MyUs の作品の URL は、FE がカードにする。カードは3つまで `MEDIA_LINK_MAX`。作成の画面から、自分の公開している作品を選んで添付もできる `widgets/Modal/QuipMedia`

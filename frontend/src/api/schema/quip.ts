@@ -56,8 +56,10 @@ export interface QuipOut {
   replyCount: number
   isLike: boolean
   isRepost: boolean
+  isBookmark: boolean
   repostedAt?: Date
   editedAt?: Date
+  pinnedAt?: Date
   createdAt: Date
   updatedAt: Date
   author: AuthorOut
@@ -75,4 +77,12 @@ export interface QuipHashtagTrendOut {
 export interface QuipRepostOut {
   repostCount: number
   isRepost: boolean
+}
+
+export interface QuipPinOut {
+  isPinned: boolean
+}
+
+export interface QuipBookmarkOut {
+  isBookmark: boolean
 }

@@ -43,6 +43,7 @@ export const queryKeys = {
   quips: (tab: QuipTab, hashtag: string) => ['quip', tab, hashtag] as const,
   quipHashtagTrend: ['quip', 'hashtag', 'trend'] as const,
   quip: (ulid: string) => ['quip', 'item', ulid] as const,
+  quipReplies: (ulid: string) => ['quip', 'replies', ulid] as const,
   userpage: (ulid: string) => ['userpage', ulid] as const,
   userpageMedia: (ulid: string, channelUlid: string, params: SearchIn) => ['userpage', ulid, 'media', channelUlid, params] as const,
   userpageQuips: (ulid: string) => ['userpage', ulid, 'quip'] as const,

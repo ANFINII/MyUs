@@ -2,25 +2,30 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { postLikeQuip } from 'api/internal/media/interaction/like'
-import { deleteQuip, deleteQuipNote, postQuipRepost } from 'api/internal/quip'
+import { deleteQuip, deleteQuipNote, postQuipBookmark, postQuipPin, postQuipRepost } from 'api/internal/quip'
 import { QuipNoteOut, QuipOut } from 'api/schema/quip'
 import { FetchError, UserpageTab } from 'utils/constants/enum'
 import { QUIP_IMAGE_MAX_HEIGHT, quipTextParts } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
+import { toDate } from 'utils/functions/datetime'
 import { removeMediaLinks } from 'utils/functions/media/common'
 import { cardHrefs } from 'utils/functions/media/link'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
+import { useRouter } from 'components/hooks/useRouter'
 import { useShare } from 'components/hooks/useShare'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ActionButton from 'components/parts/Action/Button'
 import AvatarLink from 'components/parts/Avatar/Link'
 import CountLike from 'components/parts/Count/Like'
+import CountReply from 'components/parts/Count/Reply'
 import CountRepost from 'components/parts/Count/Repost'
 import ExImage from 'components/parts/ExImage'
+import IconBookmark from 'components/parts/Icon/Bookmark'
 import IconCopy from 'components/parts/Icon/Copy'
 import IconEdit from 'components/parts/Icon/Edit'
+import IconPin from 'components/parts/Icon/Pin'
 import IconPlus from 'components/parts/Icon/Plus'
 import IconRepost from 'components/parts/Icon/Repost'
 import IconTrash from 'components/parts/Icon/Trash'
@@ -36,13 +41,18 @@ import style from './QuipItem.module.scss'
 
 interface Props {
   quip: QuipOut
+  replyCount?: number
+  isPinnedShown?: boolean
+  isParentAuthor?: boolean
+  onPin?: (pinnedAt?: Date) => void
   onDelete: (ulid: string) => void
 }
 
 export default function QuipItem(props: Props): React.JSX.Element {
-  const { quip, onDelete } = props
-  const { ulid, createdAt, author, images, channel, reposter } = quip
+  const { quip, replyCount = quip.replyCount, isPinnedShown, isParentAuthor, onPin, onDelete } = props
+  const { ulid, parentUlid, createdAt, pinnedAt, author, images, channel, reposter } = quip
 
+  const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
   const { formatDatetime, formatTimeAgo } = useDatetime()
@@ -56,6 +66,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const [isLike, setIsLike] = useState<boolean>(quip.isLike)
   const [likeCount, setLikeCount] = useState<number>(quip.likeCount)
   const [isRepost, setIsRepost] = useState<boolean>(quip.isRepost)
+  const [isBookmark, setIsBookmark] = useState<boolean>(quip.isBookmark)
   const [repostCount, setRepostCount] = useState<number>(quip.repostCount)
   const [menuNoteUlid, setMenuNoteUlid] = useState<string>('')
   const [zoomSrc, setZoomSrc] = useState<string>('')
@@ -69,6 +80,8 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const bodyText = removeMediaLinks(text, hrefs.map((href) => ({ href })))
   const imageRows = Array.from({ length: Math.ceil(images.length / 2) }, (_, i) => images.slice(i * 2, i * 2 + 2))
   const isAuthor = author.ulid === user.ulid
+  const isReply = !!parentUlid
+  const avatarSize = isReply ? 's' : undefined
 
   const handleEditModal = () => setIsEditModal(!isEditModal)
   const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
@@ -81,6 +94,19 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const handleNoteDeleteClose = () => setDeleteNote(undefined)
   const handleZoom = (src: string) => () => setZoomSrc(src)
   const handleZoomClose = () => setZoomSrc('')
+  const handleReplies = () => router.push(`/quip/${ulid}`)
+
+  const handleBookmark = async () => {
+    const ret = await postQuipBookmark(ulid)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
+    setIsBookmark(ret.value.isBookmark)
+  }
+
+  const handlePin = async () => {
+    const ret = await postQuipPin(ulid)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
+    onPin?.(ret.value.isPinned ? toDate() : undefined)
+  }
 
   const handleLike = async () => {
     const ret = await postLikeQuip({ ulid })
@@ -135,13 +161,14 @@ export default function QuipItem(props: Props): React.JSX.Element {
 
   const actionItems = [
     { icon: <IconCopy size="16" />, label: t('action.copyLink'), onClick: () => handleCopyLink(`/quip/${ulid}`) },
-    ...(isAuthor
+    ...(isAuthor && !isReply
       ? [
+          ...(onPin ? [{ icon: <IconPin size="16" />, label: pinnedAt ? t('quip.unpin') : t('quip.pin'), onClick: handlePin }] : []),
           { icon: <IconPlus size="16" />, label: t('quip.note.add'), onClick: handleNoteModal },
-          { icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEditModal },
-          { icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleDeleteModal, danger: true },
         ]
       : []),
+    ...(isAuthor ? [{ icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEditModal }] : []),
+    ...(isAuthor || isParentAuthor ? [{ icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleDeleteModal, danger: true }] : []),
   ]
 
   const noteActionItems = (note: QuipNoteOut) => [
@@ -150,7 +177,13 @@ export default function QuipItem(props: Props): React.JSX.Element {
   ]
 
   return (
-    <article className={style.item}>
+    <article className={cx(style.item, isReply && style.reply)}>
+      {isPinnedShown && pinnedAt && (
+        <div className={style.reposter}>
+          <IconPin size="14" />
+          <span>{t('quip.pinned')}</span>
+        </div>
+      )}
       {reposter && (
         <div className={style.reposter}>
           <IconRepost size="14" />
@@ -160,7 +193,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
       <div className={cx(reposter && style.repost_box)}>
         <div className={style.row}>
           <div className={style.side}>
-            <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
+            <AvatarLink size={avatarSize} src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
             {notes.length > 0 && <div className={style.line} />}
           </div>
           <VStack gap="2" className={cx(style.body, notes.length > 0 && style.has_next)}>
@@ -210,8 +243,18 @@ export default function QuipItem(props: Props): React.JSX.Element {
               </div>
             )}
             <HStack className={cx(style.actions, 'fs_16')}>
-              <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} size="18" count={repostCount} title={t('quip.repost')} onClick={handleRepost} />
+              {!isReply && (
+                <>
+                  <CountReply size="18" count={replyCount} title={t('quip.reply.label')} onClick={handleReplies} />
+                  <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} size="18" count={repostCount} title={t('quip.repost')} onClick={handleRepost} />
+                </>
+              )}
               <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
+              {!isReply && user.isActive && (
+                <button type="button" className={cx(style.bookmark, isBookmark && style.on)} title={t('quip.bookmark')} aria-label={t('quip.bookmark')} aria-pressed={isBookmark} onClick={handleBookmark}>
+                  <IconBookmark size="16" type={isBookmark ? 'on' : 'off'} />
+                </button>
+              )}
             </HStack>
           </VStack>
           <ActionButton open={isMenu} onMenu={handleMenu} size="m" isRound isOnGray actionItems={actionItems} />

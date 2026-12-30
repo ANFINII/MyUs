@@ -4,7 +4,7 @@ from django.db.models import Count, F, IntegerField, OuterRef, Prefetch, Q, Subq
 from django.db.models.functions import Coalesce
 from django.db.models.query import QuerySet
 from django.utils import timezone
-from myus.db.models.interaction import Quip, QuipHashtag, QuipImage, QuipNote
+from myus.db.models.interaction import Quip, QuipBookmark, QuipHashtag, QuipImage, QuipNote
 from myus.domain.quip.data import QuipData, QuipHashtagTrendData, QuipImageData, QuipNoteData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption, SortType
 from myus.domain.quip.validation import validate
@@ -20,7 +20,7 @@ TRENDING_DAYS = 7
 TRENDING_LIKE_WEIGHT = 10
 TRENDING_REPLY_WEIGHT = 5
 TRENDING_REPOST_WEIGHT = 8
-QUIP_FIELDS = ["author_id", "channel_id", "parent_id", "text", "edited_at", "deleted_at", "updated_at"]
+QUIP_FIELDS = ["author_id", "channel_id", "parent_id", "text", "edited_at", "pinned_at", "deleted_at", "updated_at"]
 
 
 def reply_count_expression() -> Coalesce:
@@ -56,16 +56,24 @@ class QuipRepository(QuipInterface):
             q_list.append(Q(parent_id=filter.parent_id))
         if filter.is_parent is not None:
             q_list.append(Q(parent__isnull=filter.is_parent))
+        if filter.is_pinned is not None:
+            q_list.append(Q(pinned_at__isnull=not filter.is_pinned))
+        if filter.bookmark_user_id:
+            q_list.append(Q(id__in=QuipBookmark.objects.filter(user_id=filter.bookmark_user_id).values("quip_id")))
 
         qs = Quip.objects.filter(deleted_at__isnull=True, *q_list)
         if sort.sort_type == SortType.TRENDING:
             since = timezone.now() - timedelta(days=TRENDING_DAYS)
             score = like_recent_expression(LikeObjectType.QUIP, since) * TRENDING_LIKE_WEIGHT + reply_recent_expression(since) * TRENDING_REPLY_WEIGHT + repost_recent_expression(since) * TRENDING_REPOST_WEIGHT
             qs = qs.annotate(trend_score=score).filter(trend_score__gt=0).order_by("-trend_score", "-created_at")
+        elif sort.sort_type == SortType.BOOKMARKED:
+            bookmarked_at = QuipBookmark.objects.filter(quip_id=OuterRef("pk"), user_id=filter.bookmark_user_id).values("created_at")[:1]
+            qs = qs.annotate(bookmarked_at=Subquery(bookmarked_at)).order_by("-bookmarked_at")
         else:
             field_name = sort.sort_type.name.lower()
             order_by_key = field_name if sort.is_asc else f"-{field_name}"
-            qs = qs.order_by(order_by_key)
+            pinned_keys = [F("pinned_at").desc(nulls_last=True)] if sort.is_pinned_first else []
+            qs = qs.order_by(*pinned_keys, order_by_key)
         qs = page_queryset(qs, page)
 
         return Result.ok(list(qs.values_list("id", flat=True)))

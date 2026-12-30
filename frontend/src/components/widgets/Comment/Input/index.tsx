@@ -11,13 +11,15 @@ import style from './Input.module.scss'
 interface Props {
   value?: string
   loading?: boolean
+  placeholder?: string
+  submitName?: string
   onChange?: (e: ChangeEvent<HTMLTextAreaElement>) => void
   onClick: () => void
   onCancel: () => void
 }
 
 export default function CommentInput(props: Props): React.JSX.Element {
-  const { loading, value, onChange, onClick, onCancel } = props
+  const { loading, value, placeholder, submitName, onChange, onClick, onCancel } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -33,14 +35,14 @@ export default function CommentInput(props: Props): React.JSX.Element {
         <HStack align="start" gap="4">
           <AvatarLink src={user.avatar} ulid={user.ulid} title={user.nickname} />
           {user.isActive ? (
-            <TextareaLine name="text" value={value} placeholder={t('comment.placeholder')} onChange={onChange} onSubmit={handleSubmit} />
+            <TextareaLine name="text" value={value} placeholder={placeholder ?? t('comment.placeholder')} onChange={onChange} onSubmit={handleSubmit} />
           ) : (
             <TextareaLine name="text" placeholder={t('comment.loginRequired')} disabled />
           )}
         </HStack>
         <HStack justify="end" gap="4">
           <Button name={t('action.cancel')} size="s" onClick={onCancel} />
-          <Button name={t('comment.submit')} color="blue" size="s" disabled={!value?.trim()} loading={loading} onClick={onClick} />
+          <Button name={submitName ?? t('comment.submit')} color="blue" size="s" disabled={!value?.trim()} loading={loading} onClick={onClick} />
         </HStack>
       </VStack>
     </form>

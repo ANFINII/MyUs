@@ -163,6 +163,7 @@ class Quip(models.Model):
     parent     = models.ForeignKey("self", on_delete=models.CASCADE, related_name="reply", blank=True, null=True)
     text       = models.TextField()
     edited_at  = models.DateTimeField(blank=True, null=True)
+    pinned_at  = models.DateTimeField(blank=True, null=True)
     deleted_at = models.DateTimeField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -245,4 +246,21 @@ class QuipRepost(models.Model):
         indexes = [
             models.Index(fields=["quip"], name="ix_quip_repost_quip"),
             models.Index(fields=["user", "-created_at"], name="ix_quip_repost_user_created"),
+        ]
+
+
+class QuipBookmark(models.Model):
+    """QuipBookmark"""
+    id         = models.BigAutoField(primary_key=True)
+    user       = models.ForeignKey(User, on_delete=models.CASCADE, related_name="quip_bookmarks")
+    quip       = models.ForeignKey(Quip, on_delete=models.CASCADE, related_name="bookmarks")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "quip_bookmark"
+        verbose_name_plural = "06 QuipBookmark"
+        constraints = [models.UniqueConstraint(fields=["user", "quip"], name="uq_quip_bookmark_user_id_quip_id")]
+        indexes = [
+            models.Index(fields=["quip"], name="ix_quip_bookmark_quip"),
+            models.Index(fields=["user", "-created_at"], name="ix_quip_bookmark_user_created"),
         ]

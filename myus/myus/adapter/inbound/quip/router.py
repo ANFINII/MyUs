@@ -1,13 +1,13 @@
 from typing import assert_never
 from ninja import File, Form, Query, Router
 from django.http import HttpRequest
-from myus.usecase.quip.core import create_quip, create_quip_note, delete_quip, delete_quip_note, get_quip, list_quip, list_timeline, list_trend, list_trend_hashtag, repost_quip, update_quip, update_quip_note
+from myus.usecase.quip.core import bookmark_quip, create_quip, create_quip_note, delete_quip, delete_quip_note, get_quip, list_bookmark, list_quip, list_timeline, list_trend, list_trend_hashtag, pin_quip, repost_quip, update_quip, update_quip_note
 from myus.usecase.quip.dto import QuipCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from .convert import convert_quip, convert_quips
-from .schema import QuipCreateIn, QuipHashtagTrendOut, QuipListIn, QuipNoteIn, QuipOut, QuipRepostOut, QuipTimelineIn, QuipUpdateIn
+from .schema import QuipBookmarkOut, QuipCreateIn, QuipHashtagTrendOut, QuipListIn, QuipNoteIn, QuipOut, QuipPinOut, QuipRepostOut, QuipTimelineIn, QuipUpdateIn
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut, SuccessOut, UploadedFiles
 
@@ -97,6 +97,26 @@ class QuipAPI:
 
         objs = objs_ret.ok_value
         return 200, [QuipHashtagTrendOut(name=o.name, count=o.count) for o in objs]
+
+    @staticmethod
+    @router.get("/bookmark", response={200: list[QuipOut], 400: ErrorOut, 500: ErrorOut})
+    def list_bookmark(request: HttpRequest, input: Query[QuipTimelineIn]):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        objs_ret = list_bookmark(user_id, input.limit, input.offset)
+        if objs_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs = objs_ret.ok_value
+        return 200, convert_quips(objs)
 
     @staticmethod
     @router.get("", response={200: list[QuipOut], 400: ErrorOut, 500: ErrorOut})
@@ -325,3 +345,65 @@ class QuipAPI:
 
         repost = repost_ret.ok_value
         return 200, QuipRepostOut(repost_count=repost.repost_count, is_repost=repost.is_repost)
+
+    @staticmethod
+    @router.post("/{quip_ulid}/bookmark", response={200: QuipBookmarkOut, 400: ErrorOut, 500: ErrorOut})
+    def save_bookmark(request: HttpRequest, quip_ulid: str):
+        log.info("request", quip_ulid=quip_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        bookmark_ret = bookmark_quip(user_id, quip_ulid)
+        if bookmark_ret.is_err:
+            message = bookmark_ret.err_value.message
+            match bookmark_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(bookmark_ret.err_value)
+
+        bookmark = bookmark_ret.ok_value
+        return 200, QuipBookmarkOut(is_bookmark=bookmark.is_bookmark)
+
+    @staticmethod
+    @router.post("/{quip_ulid}/pin", response={200: QuipPinOut, 400: ErrorOut, 500: ErrorOut})
+    def save_pin(request: HttpRequest, quip_ulid: str):
+        log.info("request", quip_ulid=quip_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        pin_ret = pin_quip(user_id, quip_ulid)
+        if pin_ret.is_err:
+            message = pin_ret.err_value.message
+            match pin_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(pin_ret.err_value)
+
+        pin = pin_ret.ok_value
+        return 200, QuipPinOut(is_pinned=pin.is_pinned)

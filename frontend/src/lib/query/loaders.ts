@@ -49,6 +49,7 @@ import {
   pictureQuery,
   picturesQuery,
   quipQuery,
+  quipRepliesQuery,
   quipsQuery,
   settingMypageQuery,
   settingCustomQuery,
@@ -228,7 +229,11 @@ export const quipsLoader = async ({ queryClient, search }: PageLoad<object>) => 
   const userRet = await getUserMe()
   return queryClient.query(quipsQuery(quipTab(search, !userRet.isErr()), quipHashtag(search)))
 }
-export const quipLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(quipQuery(params.ulid))
+export const quipLoader = async ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
+  const data = await queryClient.query(quipQuery(params.ulid))
+  const ulid = data.parentUlid ?? data.ulid
+  return Promise.all([queryClient.query(quipQuery(ulid)), queryClient.query(quipRepliesQuery(ulid))])
+}
 
 export const followeesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followeesQuery(searchParams(search)))
 export const followersLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followersQuery(searchParams(search)))

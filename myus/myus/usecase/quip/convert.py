@@ -4,6 +4,7 @@ from datetime import datetime
 from django.utils import timezone
 from myus.domain.channel.interface import ChannelInterface
 from myus.domain.hashtag.validation import ALLOWED_PATTERN, HASHTAG_MAX_LENGTH
+from myus.domain.quip.bookmark.interface import FilterOption as BookmarkFilterOption, PageOption as BookmarkPageOption, QuipBookmarkInterface, SortOption as BookmarkSortOption
 from myus.domain.quip.data import QuipData, QuipImageData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
 from myus.domain.quip.repost.interface import FilterOption as RepostFilterOption, PageOption as RepostPageOption, QuipRepostInterface, SortOption as RepostSortOption
@@ -84,6 +85,7 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
 
     liked_ids: set[int] = set()
     reposted_ids: set[int] = set()
+    bookmarked_ids: set[int] = set()
     if user_id is not None:
         liked_ids_ret = get_liked_ids_data(LikeObjectType.QUIP, ids, user_id)
         if liked_ids_ret.is_err:
@@ -99,6 +101,13 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
         reposted_quip_ids = reposted_ids_ret.ok_value
         reposted_ids = set(reposted_quip_ids)
 
+        bookmarked_ids_ret = get_bookmarked_ids_data(ids, user_id)
+        if bookmarked_ids_ret.is_err:
+            return Result.err(bookmarked_ids_ret.err_value)
+
+        bookmarked_quip_ids = bookmarked_ids_ret.ok_value
+        bookmarked_ids = set(bookmarked_quip_ids)
+
     data = [
         QuipDTO(
             ulid=o.ulid,
@@ -109,8 +118,10 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
             reply_count=o.reply_count,
             is_like=o.id in liked_ids,
             is_repost=o.id in reposted_ids,
+            is_bookmark=o.id in bookmarked_ids,
             reposted_at=None,
             edited_at=o.edited_at,
+            pinned_at=o.pinned_at,
             created_at=o.created_at,
             updated_at=o.updated_at,
             author=author_map[o.author_id],
@@ -121,6 +132,25 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
         ) for o in objs
     ]
     return Result.ok(data)
+
+
+@Result.shield_exception()
+def get_bookmarked_ids_data(quip_ids: list[int], user_id: int) -> Result[list[int], FatalError]:
+    if len(quip_ids) == 0:
+        return Result.ok([])
+
+    repo = injector.get(QuipBookmarkInterface)
+    ids_ret = repo.get_ids(BookmarkFilterOption(user_id=user_id, quip_ids=quip_ids), BookmarkSortOption(), BookmarkPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok([o.quip_id for o in objs])
 
 
 @Result.shield_exception()

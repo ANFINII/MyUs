@@ -45,10 +45,13 @@ export const apiQuips = base + '/quip'
 export const apiQuipTimeline = base + '/quip/timeline'
 export const apiQuipTrend = base + '/quip/trend'
 export const apiQuipHashtagTrend = base + '/quip/hashtag/trend'
+export const apiQuipBookmarks = base + '/quip/bookmark'
 export const apiQuip = (ulid: string) => base + `/quip/${ulid}`
 export const apiQuipNotes = (ulid: string) => base + `/quip/${ulid}/note`
 export const apiQuipNote = (ulid: string, noteUlid: string) => base + `/quip/${ulid}/note/${noteUlid}`
 export const apiQuipRepost = (ulid: string) => base + `/quip/${ulid}/repost`
+export const apiQuipPin = (ulid: string) => base + `/quip/${ulid}/pin`
+export const apiQuipBookmark = (ulid: string) => base + `/quip/${ulid}/bookmark`
 
 // Payment
 export const apiPaymentPlans = base + '/payment/plan'

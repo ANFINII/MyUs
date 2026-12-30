@@ -129,3 +129,7 @@
     transform: translateY(calc(56px + var(--mini-player-height, 0px)));
   }
 }
+
+.reply_input {
+  border-bottom: 1px solid rgb(230, 230, 230);
+}

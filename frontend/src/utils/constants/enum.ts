@@ -353,6 +353,7 @@ export enum QuipTab {
   Follow = 'follow',
   Trend = 'trend',
   New = 'new',
+  Bookmark = 'bookmark',
 }
 
 export enum UserpageTab {
