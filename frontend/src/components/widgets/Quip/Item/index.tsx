@@ -43,6 +43,7 @@ import style from './QuipItem.module.scss'
 interface Props {
   quip: QuipOut
   replyCount?: number
+  isDetail?: boolean
   isPinnedShown?: boolean
   isParentAuthor?: boolean
   onPin?: (pinnedAt?: Date) => void
@@ -51,7 +52,7 @@ interface Props {
 }
 
 export default function QuipItem(props: Props): React.JSX.Element {
-  const { quip, replyCount = quip.replyCount, isPinnedShown, isParentAuthor, onPin, onReply, onDelete } = props
+  const { quip, replyCount = quip.replyCount, isDetail, isPinnedShown, isParentAuthor, onPin, onReply, onDelete } = props
   const { ulid, parentUlid, createdAt, pinnedAt, author, images, channel, reposter } = quip
 
   const router = useRouter()
@@ -85,7 +86,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const imageRows = Array.from({ length: Math.ceil(images.length / 2) }, (_, i) => images.slice(i * 2, i * 2 + 2))
   const isAuthor = author.ulid === user.ulid
   const isReply = !!parentUlid
-  const avatarSize = isReply ? 's' : undefined
+  const isCard = !isReply && !isDetail
 
   const handleReplies = () => router.push(`/quip/${ulid}`)
   const handleReplyModal = () => setIsReplyModal(!isReplyModal)
@@ -100,6 +101,11 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const handleNoteDeleteClose = () => setDeleteNote(undefined)
   const handleZoom = (src: string) => () => setZoomSrc(src)
   const handleZoomClose = () => setZoomSrc('')
+
+  const handleCard = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isCard || (e.target as HTMLElement).closest('a, button, img') || window.getSelection()?.toString()) return
+    handleReplies()
+  }
 
   const handleReply = (reply: QuipOut) => {
     setIsReplyModal(false)
@@ -188,7 +194,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   ]
 
   return (
-    <article className={cx(style.item, isReply && style.reply)}>
+    <article className={style.item}>
       {isPinnedShown && pinnedAt && (
         <div className={style.reposter}>
           <IconPin size="14" />
@@ -202,9 +208,9 @@ export default function QuipItem(props: Props): React.JSX.Element {
         </div>
       )}
       <div className={cx(reposter && style.repost_box)}>
-        <div className={style.row}>
+        <div className={cx(style.row, isCard && style.card)} onClick={handleCard}>
           <div className={style.side}>
-            <AvatarLink size={avatarSize} src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
+            <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
             {notes.length > 0 && <div className={style.line} />}
           </div>
           <VStack gap="2" className={cx(style.body, notes.length > 0 && style.has_next)}>
