@@ -6,7 +6,7 @@ import { getQuips, getQuipsByTab } from 'api/internal/quip'
 import { ChannelOut } from 'api/schema/channel'
 import { QuipOut } from 'api/schema/quip'
 import { FetchError, QuipTab } from 'utils/constants/enum'
-import { QUIP_PAGE_SIZE } from 'utils/functions/common'
+import { pinQuips, QUIP_PAGE_SIZE } from 'utils/functions/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
@@ -44,9 +44,11 @@ export default function Quips(props: Props): React.JSX.Element {
     ...(user.isActive ? [{ key: QuipTab.Follow, label: t('quip.tab.follow') }] : []),
     { key: QuipTab.Trend, label: t('quip.tab.trend') },
     { key: QuipTab.New, label: t('quip.tab.new') },
+    ...(user.isActive ? [{ key: QuipTab.Bookmark, label: t('quip.tab.bookmark') }] : []),
   ]
 
   const handleTab = (key: QuipTab) => router.push({ pathname: '/quip', query: { tab: key } })
+  const handlePin = (ulid: string) => (pinnedAt?: Date) => setQuips(pinQuips(quips, ulid, pinnedAt))
   const handleDelete = (ulid: string) => setQuips(quips.filter((q) => q.ulid !== ulid))
 
   const handleModal = async () => {
@@ -59,7 +61,7 @@ export default function Quips(props: Props): React.JSX.Element {
   }
 
   const handleCreate = (quip: QuipOut) => {
-    setQuips([quip, ...quips])
+    if (tab !== QuipTab.Bookmark) setQuips([quip, ...quips])
     setIsModal(false)
   }
 
@@ -86,7 +88,7 @@ export default function Quips(props: Props): React.JSX.Element {
             )}
             {quips.length === 0 && <p className={style.empty}>{t('quip.empty')}</p>}
             {quips.map((quip) => (
-              <QuipItem key={quip.ulid} quip={quip} onDelete={handleDelete} />
+              <QuipItem key={quip.ulid} quip={quip} onPin={handlePin(quip.ulid)} onDelete={handleDelete} />
             ))}
           </div>
           {isMore && (

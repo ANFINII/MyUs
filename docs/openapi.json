@@ -2711,6 +2711,77 @@
         ]
       }
     },
+    "/api/quip/bookmark": {
+      "get": {
+        "operationId": "myus_adapter_inbound_quip_router_list_bookmark",
+        "summary": "List Bookmark",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "maximum": 10000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/QuipOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Quip"
+        ]
+      }
+    },
     "/api/quip/{quip_ulid}": {
       "get": {
         "operationId": "myus_adapter_inbound_quip_router_get",
@@ -3087,6 +3158,110 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/QuipRepostOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Quip"
+        ]
+      }
+    },
+    "/api/quip/{quip_ulid}/bookmark": {
+      "post": {
+        "operationId": "myus_adapter_inbound_quip_router_save_bookmark",
+        "summary": "Save Bookmark",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quip_ulid",
+            "schema": {
+              "title": "Quip Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuipBookmarkOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Quip"
+        ]
+      }
+    },
+    "/api/quip/{quip_ulid}/pin": {
+      "post": {
+        "operationId": "myus_adapter_inbound_quip_router_save_pin",
+        "summary": "Save Pin",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quip_ulid",
+            "schema": {
+              "title": "Quip Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuipPinOut"
                 }
               }
             }
@@ -17468,6 +17643,10 @@
             "title": "Is Repost",
             "type": "boolean"
           },
+          "is_bookmark": {
+            "title": "Is Bookmark",
+            "type": "boolean"
+          },
           "reposted_at": {
             "anyOf": [
               {
@@ -17491,6 +17670,18 @@
               }
             ],
             "title": "Edited At"
+          },
+          "pinned_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pinned At"
           },
           "created_at": {
             "format": "date-time",
@@ -17549,8 +17740,10 @@
           "reply_count",
           "is_like",
           "is_repost",
+          "is_bookmark",
           "reposted_at",
           "edited_at",
+          "pinned_at",
           "created_at",
           "updated_at",
           "author",
@@ -17709,6 +17902,32 @@
           "is_repost"
         ],
         "title": "QuipRepostOut",
+        "type": "object"
+      },
+      "QuipBookmarkOut": {
+        "properties": {
+          "is_bookmark": {
+            "title": "Is Bookmark",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "is_bookmark"
+        ],
+        "title": "QuipBookmarkOut",
+        "type": "object"
+      },
+      "QuipPinOut": {
+        "properties": {
+          "is_pinned": {
+            "title": "Is Pinned",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "is_pinned"
+        ],
+        "title": "QuipPinOut",
         "type": "object"
       },
       "PaymentPlanOut": {

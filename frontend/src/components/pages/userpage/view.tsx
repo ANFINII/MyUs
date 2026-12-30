@@ -12,7 +12,7 @@ import { QuipOut } from 'api/schema/quip'
 import { FollowOut } from 'api/schema/user/follow'
 import { UserpageMediaOut, UserpageOut } from 'api/schema/user/userpage'
 import { FetchError, MediaType, UserpageTab } from 'utils/constants/enum'
-import { mediaCount, QUIP_PAGE_SIZE } from 'utils/functions/common'
+import { mediaCount, pinQuips, QUIP_PAGE_SIZE } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { toDate } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -75,6 +75,7 @@ export default function Userpage(props: Props): React.JSX.Element {
   const [followerCount, setFollowerCount] = useState<number>(userpage.followerCount)
   const [deletedQuipUlids, setDeletedQuipUlids] = useState<string[]>([])
   const [moreQuips, setMoreQuips] = useState<QuipOut[]>([])
+  const [pin, setPin] = useState<{ ulid: string; pinnedAt?: Date }>()
   const [userChannels, setUserChannels] = useState<ChannelOut[]>(channels)
   const [subscribeChannelUlids, setSubscribeChannelUlids] = useState<string[]>(userpage.subscribeChannelUlids)
 
@@ -120,6 +121,7 @@ export default function Userpage(props: Props): React.JSX.Element {
   const handleBioView = () => setIsBioView(!isBioView)
   const handleDescriptionView = () => setIsDescriptionView(!isDescriptionView)
   const handleQuipDelete = (quipUlid: string) => setDeletedQuipUlids([...deletedQuipUlids, quipUlid])
+  const handleQuipPin = (quipUlid: string) => (pinnedAt?: Date) => setPin({ ulid: quipUlid, pinnedAt })
 
   const handleFollow = (data: FollowOut) => {
     setIsFollow(data.isFollow)
@@ -145,7 +147,8 @@ export default function Userpage(props: Props): React.JSX.Element {
     setIsLimitedOnly(!isLimitedOnly)
   }
 
-  const quipItems = [...quips, ...moreQuips].filter((q) => !deletedQuipUlids.includes(q.ulid))
+  const listedQuips = [...quips, ...moreQuips].filter((q) => !deletedQuipUlids.includes(q.ulid))
+  const quipItems = pin ? pinQuips(listedQuips, pin.ulid, pin.pinnedAt) : listedQuips
   const isQuipMore = !isQuipEnd && quips.length >= QUIP_PAGE_SIZE
 
   const handleQuipMore = async () => {
@@ -287,7 +290,7 @@ export default function Userpage(props: Props): React.JSX.Element {
             <div className={style.quips}>
               <div className={style.quip_list}>
                 {quipItems.map((quip) => (
-                  <QuipItem key={quip.ulid} quip={quip} onDelete={handleQuipDelete} />
+                  <QuipItem key={quip.ulid} quip={quip} isPinnedShown onPin={handleQuipPin(quip.ulid)} onDelete={handleQuipDelete} />
                 ))}
               </div>
               {isQuipMore && (

@@ -6,6 +6,8 @@ from myus.domain.subscribe.interface import FilterOption as SubscribeFilterOptio
 from myus.domain.follow.interface import FilterOption as FollowFilterOption, FollowInterface, PageOption as FollowPageOption, SortOption as FollowSortOption
 from myus.domain.quip.data import QuipData, QuipHashtagTrendData, QuipNoteData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption, SortType
+from myus.domain.quip.bookmark.data import QuipBookmarkData
+from myus.domain.quip.bookmark.interface import FilterOption as BookmarkFilterOption, PageOption as BookmarkPageOption, QuipBookmarkInterface, SortOption as BookmarkSortOption
 from myus.domain.quip.repost.data import QuipRepostData
 from myus.domain.quip.repost.interface import FilterOption as RepostFilterOption, PageOption as RepostPageOption, QuipRepostInterface, SortOption as RepostSortOption
 from myus.domain.quip.validation import validate_image_count, validate_note, validate_note_count, validate_text
@@ -19,7 +21,7 @@ from myus.utils.functions.file import public_storage, delete_thumbnails
 from myus.utils.functions.media import save_quip_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from .convert import convert_quip_upload, delete_quip_data, extract_hashtag_names, get_quip_data, get_quips_data, get_timeline_entries_data, save_quip_data
-from .dto import QuipCreateDTO, QuipDTO, QuipRepostDTO
+from .dto import QuipBookmarkDTO, QuipCreateDTO, QuipDTO, QuipPinDTO, QuipRepostDTO
 from ..channel.core import get_channel_data
 from ..like.convert import save_like_data
 from ..media.metadata.hashtag.convert import normalize_name
@@ -89,6 +91,7 @@ def create_quip(user_id: int, input: QuipCreateDTO, images: list[UploadedFile]) 
         repost_count=0,
         reply_count=0,
         edited_at=None,
+        pinned_at=None,
         deleted_at=None,
         created_at=datetime.min,
         updated_at=datetime.min,
@@ -158,7 +161,23 @@ def list_quip(user_id: int | None, author_ulid: str, channel_ulid: str, parent_u
 
     is_parent = True if parent_id == 0 else None
     is_asc = parent_id != 0
-    ids_ret = repo.get_ids(FilterOption(author_id=author_id, channel_ids=[channel_id] if channel_id else [], parent_id=parent_id, hashtag=normalize_name(hashtag) if hashtag else "", is_parent=is_parent), SortOption(is_asc=is_asc), PageOption(limit=limit, offset=offset))
+    ids_ret = repo.get_ids(FilterOption(author_id=author_id, channel_ids=[channel_id] if channel_id else [], parent_id=parent_id, hashtag=normalize_name(hashtag) if hashtag else "", is_parent=is_parent), SortOption(is_asc=is_asc, is_pinned_first=author_id != 0 and not is_asc), PageOption(limit=limit, offset=offset))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = get_quips_data(ids, user_id)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs)
+
+
+@Result.shield_exception()
+def list_bookmark(user_id: int, limit: int, offset: int) -> Result[list[QuipDTO], FatalError]:
+    repo = injector.get(QuipInterface)
+    ids_ret = repo.get_ids(FilterOption(bookmark_user_id=user_id, is_parent=True), SortOption(sort_type=SortType.BOOKMARKED), PageOption(limit=limit, offset=offset))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -304,8 +323,15 @@ def delete_quip(user_id: int, quip_ulid: str) -> Result[None, AccessError]:
         return Result.err(NotFoundError("error.quipNotFound"))
 
     if obj.author_id != user_id:
-        log.warning("author mismatch", quip_ulid=quip_ulid, user_id=user_id)
-        return Result.err(ForbiddenError("error.quipDeleteFailed"))
+        repo = injector.get(QuipInterface)
+        parents_ret = repo.bulk_get([obj.parent_id] if obj.parent_id is not None else [])
+        if parents_ret.is_err:
+            return Result.err(parents_ret.err_value)
+
+        parents = parents_ret.ok_value
+        if not any(p.author_id == user_id for p in parents):
+            log.warning("author mismatch", quip_ulid=quip_ulid, user_id=user_id)
+            return Result.err(ForbiddenError("error.quipDeleteFailed"))
 
     delete_ret = atomic_result(lambda: delete_quip_data(obj))
     if delete_ret.is_err:
@@ -453,6 +479,76 @@ def repost_quip(user_id: int, quip_ulid: str) -> Result[QuipRepostDTO, WriteErro
 
     repost_count = count_ret.ok_value
     return Result.ok(QuipRepostDTO(repost_count=repost_count, is_repost=is_repost))
+
+
+@Result.shield_exception()
+def pin_quip(user_id: int, quip_ulid: str) -> Result[QuipPinDTO, WriteError]:
+    repo = injector.get(QuipInterface)
+    obj_ret = get_quip_data(quip_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj is None:
+        return Result.err(NotFoundError("error.quipNotFound"))
+
+    if obj.author_id != user_id:
+        log.warning("author mismatch", quip_ulid=quip_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.pinFailed"))
+
+    if obj.parent_id is not None:
+        return Result.err(ValidationError("error.pinReply"))
+
+    ids_ret = repo.get_ids(FilterOption(author_id=user_id, is_pinned=True), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    pinned_ret = repo.bulk_get(ids)
+    if pinned_ret.is_err:
+        return Result.err(pinned_ret.err_value)
+
+    pinned = pinned_ret.ok_value
+    is_pinned = obj.pinned_at is None
+    unpinned = [replace(o, pinned_at=None) for o in pinned if o.id != obj.id]
+    target = replace(obj, pinned_at=timezone.now() if is_pinned else None)
+    save_ret = repo.bulk_save([*unpinned, target])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(QuipPinDTO(is_pinned=is_pinned))
+
+
+@Result.shield_exception()
+def bookmark_quip(user_id: int, quip_ulid: str) -> Result[QuipBookmarkDTO, WriteError]:
+    repo = injector.get(QuipBookmarkInterface)
+    obj_ret = get_quip_data(quip_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj is None:
+        return Result.err(NotFoundError("error.quipNotFound"))
+
+    if obj.parent_id is not None:
+        return Result.err(ValidationError("error.bookmarkReply"))
+
+    ids_ret = repo.get_ids(BookmarkFilterOption(user_id=user_id, quip_id=obj.id), BookmarkSortOption(), BookmarkPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    is_bookmark = len(ids) == 0
+    if is_bookmark:
+        save_ret = repo.bulk_save([QuipBookmarkData(id=0, user_id=user_id, quip_id=obj.id, created_at=datetime.min)])
+        if save_ret.is_err:
+            return Result.err(save_ret.err_value)
+    else:
+        delete_ret = repo.bulk_delete(ids)
+        if delete_ret.is_err:
+            return Result.err(delete_ret.err_value)
+
+    return Result.ok(QuipBookmarkDTO(is_bookmark=is_bookmark))
 
 
 @Result.shield_exception()

@@ -365,6 +365,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `list_timeline` | GET | `/api/quip/timeline` | `getQuipTimeline`（quip.ts） |
 | `list_trend` | GET | `/api/quip/trend` | `getQuipTrend`（quip.ts） |
 | `list_hashtag_trend` | GET | `/api/quip/hashtag/trend` | `getQuipHashtagTrend`（quip.ts） |
+| `list_bookmark` | GET | `/api/quip/bookmark` | `getQuipBookmarks`（quip.ts） |
 | `list` | GET | `/api/quip` | `getQuips`（quip.ts） |
 | `get` | GET | `/api/quip/{quip_ulid}` | `getQuip`（quip.ts） |
 | `update` | PUT | `/api/quip/{quip_ulid}` | `putQuip`（quip.ts） |
@@ -373,6 +374,8 @@ BE の router と FE の `api/internal` の関数の対応。
 | `update_note` | PUT | `/api/quip/{quip_ulid}/note/{note_ulid}` | `putQuipNote`（quip.ts） |
 | `delete_note` | DELETE | `/api/quip/{quip_ulid}/note/{note_ulid}` | `deleteQuipNote`（quip.ts） |
 | `save_repost` | POST | `/api/quip/{quip_ulid}/repost` | `postQuipRepost`（quip.ts） |
+| `save_bookmark` | POST | `/api/quip/{quip_ulid}/bookmark` | `postQuipBookmark`（quip.ts） |
+| `save_pin` | POST | `/api/quip/{quip_ulid}/pin` | `postQuipPin`（quip.ts） |
 
 ## AdvertiseAPI
 

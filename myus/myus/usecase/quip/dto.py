@@ -13,8 +13,10 @@ class QuipDTO:
     reply_count: int
     is_like: bool
     is_repost: bool
+    is_bookmark: bool
     reposted_at: datetime | None
     edited_at: datetime | None
+    pinned_at: datetime | None
     created_at: datetime
     updated_at: datetime
     author: AuthorDTO
@@ -57,3 +59,13 @@ class QuipCreateDTO:
 class QuipRepostDTO:
     repost_count: int
     is_repost: bool
+
+
+@dataclass(frozen=True, slots=True)
+class QuipPinDTO:
+    is_pinned: bool
+
+
+@dataclass(frozen=True, slots=True)
+class QuipBookmarkDTO:
+    is_bookmark: bool

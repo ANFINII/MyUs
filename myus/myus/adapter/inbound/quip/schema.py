@@ -65,8 +65,10 @@ class QuipOut(BaseModel):
     reply_count: int
     is_like: bool
     is_repost: bool
+    is_bookmark: bool
     reposted_at: datetime | None
     edited_at: datetime | None
+    pinned_at: datetime | None
     created_at: datetime
     updated_at: datetime
     author: AuthorOut
@@ -84,3 +86,11 @@ class QuipHashtagTrendOut(BaseModel):
 class QuipRepostOut(BaseModel):
     repost_count: int
     is_repost: bool
+
+
+class QuipPinOut(BaseModel):
+    is_pinned: bool
+
+
+class QuipBookmarkOut(BaseModel):
+    is_bookmark: bool

@@ -14,6 +14,7 @@ class QuipData:
     repost_count: int
     reply_count: int
     edited_at: datetime | None
+    pinned_at: datetime | None
     deleted_at: datetime | None
     created_at: datetime
     updated_at: datetime

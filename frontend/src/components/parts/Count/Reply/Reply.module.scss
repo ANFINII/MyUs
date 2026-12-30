@@ -1,0 +1,19 @@
+.count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .button {
+    display: flex;
+    padding: 0;
+    color: rgb(100, 100, 100);
+    border: 0;
+    background: transparent;
+    transition: color 0.1s;
+
+    &:hover {
+      color: rgb(40, 130, 255);
+      cursor: pointer;
+    }
+  }
+}

@@ -90,6 +90,9 @@ export const quipsQuery = (tab: QuipTab, hashtag: string) =>
 export const quipHashtagTrendQuery = () => queryOptions({ queryKey: queryKeys.quipHashtagTrend, queryFn: () => toQuery(getQuipHashtagTrend()), refetchOnMount: false })
 export const quipQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.quip(ulid), queryFn: () => toQuery(getQuip(ulid)), refetchOnMount: false })
 
+export const quipRepliesQuery = (ulid: string) =>
+  queryOptions({ queryKey: queryKeys.quipReplies(ulid), queryFn: () => toQuery(getQuips({ parent: ulid, ...quipParams })), refetchOnMount: false })
+
 export const seriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaSeries(ulid), queryFn: () => toQuery(getSeries(ulid)), refetchOnMount: false })
 
 export const playlistsQuery = () => queryOptions({ queryKey: queryKeys.mediaPlaylists, queryFn: () => toQuery(getPlaylistsMe()), refetchOnMount: false })

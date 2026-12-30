@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { QuipCreateIn, QuipHashtagTrendOut, QuipListIn, QuipNoteIn, QuipOut, QuipRepostOut, QuipTimelineIn, QuipUpdateIn } from 'api/schema/quip'
-import { apiQuip, apiQuipHashtagTrend, apiQuipNote, apiQuipNotes, apiQuipRepost, apiQuips, apiQuipTimeline, apiQuipTrend } from 'api/uri'
+import { QuipBookmarkOut, QuipCreateIn, QuipHashtagTrendOut, QuipListIn, QuipNoteIn, QuipOut, QuipPinOut, QuipRepostOut, QuipTimelineIn, QuipUpdateIn } from 'api/schema/quip'
+import { apiQuip, apiQuipBookmark, apiQuipBookmarks, apiQuipHashtagTrend, apiQuipNote, apiQuipNotes, apiQuipPin, apiQuipRepost, apiQuips, apiQuipTimeline, apiQuipTrend } from 'api/uri'
 import { QuipTab } from 'utils/constants/enum'
 import { assertUnexpected } from 'utils/functions/common'
 import { camelSnake } from 'utils/functions/convert'
@@ -16,6 +16,10 @@ export const getQuipTimeline = async (params: QuipTimelineIn): Promise<ApiOut<Qu
 
 export const getQuipTrend = async (params: QuipTimelineIn): Promise<ApiOut<QuipOut[]>> => {
   return await apiOut(apiClient('json').get(apiQuipTrend, { params }))
+}
+
+export const getQuipBookmarks = async (params: QuipTimelineIn): Promise<ApiOut<QuipOut[]>> => {
+  return await apiOut(apiClient('json').get(apiQuipBookmarks, { params }))
 }
 
 export const getQuipHashtagTrend = async (): Promise<ApiOut<QuipHashtagTrendOut[]>> => {
@@ -54,6 +58,14 @@ export const postQuipRepost = async (ulid: string): Promise<ApiOut<QuipRepostOut
   return await apiOut(apiClient('json').post(apiQuipRepost(ulid)))
 }
 
+export const postQuipBookmark = async (ulid: string): Promise<ApiOut<QuipBookmarkOut>> => {
+  return await apiOut(apiClient('json').post(apiQuipBookmark(ulid)))
+}
+
+export const postQuipPin = async (ulid: string): Promise<ApiOut<QuipPinOut>> => {
+  return await apiOut(apiClient('json').post(apiQuipPin(ulid)))
+}
+
 export const getQuipsByTab = async (tab: QuipTab, params: QuipTimelineIn): Promise<ApiOut<QuipOut[]>> => {
   switch (tab) {
     case QuipTab.Follow:
@@ -62,6 +74,8 @@ export const getQuipsByTab = async (tab: QuipTab, params: QuipTimelineIn): Promi
       return await getQuipTrend(params)
     case QuipTab.New:
       return await getQuips(params)
+    case QuipTab.Bookmark:
+      return await getQuipBookmarks(params)
     default:
       return assertUnexpected(tab)
   }

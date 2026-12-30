@@ -9,6 +9,7 @@ from .data import QuipData, QuipHashtagTrendData
 class SortType(Enum):
     CREATED_AT = auto()
     TRENDING = auto()
+    BOOKMARKED = auto()
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,13 +20,16 @@ class FilterOption:
     author_ids: list[int] = field(default_factory=list)
     channel_ids: list[int] = field(default_factory=list)
     parent_id: int = 0
+    bookmark_user_id: int = 0
     hashtag: str = ""
     is_parent: bool | None = None
+    is_pinned: bool | None = None
 
 
 @dataclass(frozen=True, slots=True)
 class SortOption:
     is_asc: bool = False
+    is_pinned_first: bool = False
     sort_type: SortType = SortType.CREATED_AT
 
 

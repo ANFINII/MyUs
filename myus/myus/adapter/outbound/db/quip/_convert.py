@@ -18,6 +18,7 @@ def convert_data(obj: Quip) -> QuipData:
         repost_count=obj.repost_count,
         reply_count=obj.reply_count,
         edited_at=obj.edited_at,
+        pinned_at=obj.pinned_at,
         deleted_at=obj.deleted_at,
         created_at=obj.created_at,
         updated_at=obj.updated_at,
@@ -55,6 +56,7 @@ def marshal_data(data: QuipData) -> Quip:
         parent_id=data.parent_id,
         text=data.text,
         edited_at=data.edited_at,
+        pinned_at=data.pinned_at,
         deleted_at=data.deleted_at,
     )
     return obj

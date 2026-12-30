@@ -86,6 +86,9 @@
     "noteLimit": "You can add up to 5 notes",
     "repostSelf": "You cannot repost your own quip",
     "repostReply": "You cannot repost a reply",
+    "bookmarkReply": "You cannot save a reply",
+    "pinReply": "You cannot pin a reply",
+    "pinFailed": "Could not pin",
     "quipCreateFailed": "Failed to post the quip",
     "noteCreateFailed": "Failed to add the note",
     "quipUpdateFailed": "Failed to edit the quip",
@@ -1337,9 +1340,19 @@
     "submit": "Quip",
     "repost": "Repost",
     "reposted": "{{nickname}} reposted",
+    "bookmark": "Save",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "pinned": "Pinned Quip",
     "edited": "Edited",
     "edit": {
       "title": "Edit quip"
+    },
+    "reply": {
+      "label": "Replies",
+      "placeholder": "Write a reply",
+      "submit": "Reply",
+      "loginRequired": "Log in to reply"
     },
     "note": {
       "edit": "Edit update",
@@ -1354,7 +1367,8 @@
     "tab": {
       "follow": "Following",
       "trend": "Trending",
-      "new": "Latest"
+      "new": "Latest",
+      "bookmark": "Saved"
     },
     "trend": {
       "title": "Trending",
@@ -2692,7 +2706,10 @@
             "t4": "“Trending” shows quips with the most reactions over the last 7 days.",
             "t5": "A #tag in the text becomes a link. Select it to see quips with the same tag.",
             "t6": "Use “Repost” to share someone else’s quip with your followers.",
-            "t7": "You can add up to 5 updates. You can’t change the images or the name you posted as."
+            "t7": "You can add up to 5 updates. You can’t change the images or the name you posted as.",
+            "t8": "Tap the reply count to reply. You can delete replies on your own Quips.",
+            "t9": "You can pin one of your Quips to the top of your user page.",
+            "t10": "Save a Quip to read later. Only you can see the Saved tab."
           }
         },
         "related": {

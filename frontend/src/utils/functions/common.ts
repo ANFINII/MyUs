@@ -3,6 +3,7 @@ import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { ChannelOut } from 'api/schema/channel'
 import { HomeOut } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
+import { QuipOut } from 'api/schema/quip'
 import { AdType, AnalyticsCompareMetric, AnalyticsPeriod, MediaColumn, MediaSort, MediaType, QuipTab, VideoType } from 'utils/constants/enum'
 import { GuideKey } from 'utils/constants/guide'
 
@@ -76,6 +77,14 @@ export const quipTab = (query: ParsedUrlQuery, isActive: boolean): QuipTab => {
   const tab = Object.values(QuipTab).find((value) => value === query.tab)
   if (isActive) return tab ?? QuipTab.Follow
   return tab === QuipTab.New ? QuipTab.New : QuipTab.Trend
+}
+
+export const pinQuips = (quips: QuipOut[], ulid: string, pinnedAt?: Date): QuipOut[] => {
+  const authorUlid = quips.find((quip) => quip.ulid === ulid)?.author.ulid
+  return quips.map((quip) => {
+    if (quip.ulid === ulid) return { ...quip, pinnedAt }
+    return pinnedAt && quip.author.ulid === authorUlid ? { ...quip, pinnedAt: undefined } : quip
+  })
 }
 
 export const quipHashtag = (query: ParsedUrlQuery): string => (typeof query.hashtag === 'string' ? query.hashtag : '')
