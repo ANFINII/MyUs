@@ -4,7 +4,8 @@ from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.video.data import VideoData, VideoLiveStateData
 from myus.utils.enum.media import EncodeStatus, VideoType
 from myus.utils.functions.live import live_status
-from ..common import category_data, channel_data
+from ...category._convert import convert_data as category_data
+from ...channel._convert import convert_data as channel_data
 
 
 def convert_data(obj: Video, hashtags: list[HashtagData]) -> VideoData:
