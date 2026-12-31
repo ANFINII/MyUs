@@ -41,6 +41,9 @@ export function UserProvider(props: Props): React.JSX.Element {
   const resetUser = () => {
     queryClient.clear()
     setUser(initUser)
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) window.location.reload()
+    })
   }
 
   const value = { user, resetUser, updateUser }
