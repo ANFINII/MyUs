@@ -21,37 +21,29 @@ export const WATCH_MEDIA_TYPES = [MediaType.Video, MediaType.Audio]
 const SIDEBAR_KEY = 'sidebar'
 const MEDIA_ASIDE_KEY = 'mediaAside'
 
-export const getIsSideBar = (): boolean => {
+export const getStorage = (key: string): string | undefined => {
   try {
-    return localStorage.getItem(SIDEBAR_KEY) !== 'false'
+    return localStorage.getItem(key) ?? undefined
   } catch {
-    return true
+    return undefined
   }
 }
 
-export const saveIsSideBar = (isSideBar: boolean): void => {
+export const saveStorage = (key: string, value: string): void => {
   try {
-    localStorage.setItem(SIDEBAR_KEY, String(isSideBar))
+    localStorage.setItem(key, value)
   } catch {
     return
   }
 }
 
-export const getIsMediaAside = (): boolean => {
-  try {
-    return localStorage.getItem(MEDIA_ASIDE_KEY) !== 'false'
-  } catch {
-    return true
-  }
-}
+export const getIsSideBar = (): boolean => getStorage(SIDEBAR_KEY) !== 'false'
 
-export const saveIsMediaAside = (isAside: boolean): void => {
-  try {
-    localStorage.setItem(MEDIA_ASIDE_KEY, String(isAside))
-  } catch {
-    return
-  }
-}
+export const saveIsSideBar = (isSideBar: boolean): void => saveStorage(SIDEBAR_KEY, String(isSideBar))
+
+export const getIsMediaAside = (): boolean => getStorage(MEDIA_ASIDE_KEY) !== 'false'
+
+export const saveIsMediaAside = (isAside: boolean): void => saveStorage(MEDIA_ASIDE_KEY, String(isAside))
 
 export const metaTitle = (title?: string, name?: string): string => [title, name].filter(Boolean).join(' | ')
 

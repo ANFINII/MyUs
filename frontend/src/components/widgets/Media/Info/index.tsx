@@ -5,6 +5,7 @@ import { CategoryOut } from 'api/schema/media/metadata/category'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
+import { categoryName } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import CountLike from 'components/parts/Count/Like'
 import CountView from 'components/parts/Count/View'
@@ -83,7 +84,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
   const { formatDatetime } = useDatetime()
 
   const metas = [
-    { label: t('manage.form.category'), value: i18n.language === 'ja' ? category.jpName : category.enName },
+    { label: t('manage.form.category'), value: categoryName(category, i18n.language) },
     { label: t('mediaDetail.audience'), value: isLimited ? t('membership.limited') : t('mediaDetail.everyone') },
     { label: t('manage.form.publishedAt'), value: formatDatetime(publishedAt) },
   ]
