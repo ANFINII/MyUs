@@ -301,6 +301,7 @@ flowchart LR
 ### あとで足すこと
 
 - HSTS の `SECURE_HSTS_SECONDS` は、問題なく動いたら1日 → 1週間 → 1年と延ばす
+- CSP は、本番のヘッダーと Sentry に報告が届くことを確かめてから2週間ほど見て、足りない接続先を `frontend/csp.tf` に足し、`Content-Security-Policy` に替える
 
 ### 本番を始めるときの設定
 
