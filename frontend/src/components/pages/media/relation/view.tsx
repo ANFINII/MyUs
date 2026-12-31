@@ -36,8 +36,8 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
 
   const queryClient = useQueryClient()
   const { t } = useTranslation()
-  const { formatNumericDate } = useDatetime()
   const { handleToast } = useToast()
+  const { formatNumericDate } = useDatetime()
   const [isRemove, setIsRemove] = useState<boolean>(false)
 
   const items = relationItems(children)

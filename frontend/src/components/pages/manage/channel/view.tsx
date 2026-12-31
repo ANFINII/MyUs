@@ -40,9 +40,9 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
-  const { formatDatetime } = useDatetime()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
+  const { formatDatetime } = useDatetime()
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const rows: ChannelRow[] = channels.map((channel, index) => ({ channel, membership: memberships[index] }))

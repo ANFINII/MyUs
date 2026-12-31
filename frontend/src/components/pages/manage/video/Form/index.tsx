@@ -55,10 +55,10 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
-  const { isUploading, percent, handleUpload } = useVideoUpload()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
+  const { isUploading, percent, handleUpload } = useVideoUpload()
   const [video, setVideo] = useState<File>()
   const [startsAt, setStartsAt] = useState<Date>(data?.live?.startsAt ?? datetimeHour())
   const [values, setValues] = useState<VideoCreateIn>(initData(channels, data))

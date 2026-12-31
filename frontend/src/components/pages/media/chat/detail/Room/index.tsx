@@ -79,10 +79,10 @@ export default function ChatRoom(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user, updateUser } = useUser()
-  const { formatNumericDate } = useDatetime()
-  const { threadRef, handleThreadResize } = useThreadResize()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
+  const { formatNumericDate } = useDatetime()
+  const { threadRef, handleThreadResize } = useThreadResize()
   const messageAreaRef = useRef<HTMLDivElement>(null)
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
 

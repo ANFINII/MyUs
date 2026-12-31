@@ -24,8 +24,8 @@ export default function AiPending(props: Props): React.JSX.Element {
   const { editor, context, provider } = props
 
   const { t } = useTranslation()
-  const { isAsking, handleAiBlogWrite } = useAi({ provider })
   const { handleToast } = useToast()
+  const { isAsking, handleAiBlogWrite } = useAi({ provider })
 
   const [instruction, setInstruction] = useState<string>('')
   const [before, setBefore] = useState<string>('')

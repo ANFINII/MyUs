@@ -33,9 +33,9 @@ export default function WatchHistory(props: Props): React.JSX.Element {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
-  const { formatDatetime } = useDatetime()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
+  const { formatDatetime } = useDatetime()
   const { currentPage, totalPages, handlePage } = usePagination(total, params.page)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
