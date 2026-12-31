@@ -1339,9 +1339,23 @@
     "content": "Content",
     "placeholder": "Write a quip",
     "submit": "Quip",
-    "repost": "Repost",
+    "repost": {
+      "add": "Repost",
+      "cancel": "Undo repost",
+      "added": "Reposted",
+      "canceled": "Repost removed"
+    },
     "reposted": "{{nickname}} reposted",
-    "bookmark": "Save",
+    "like": {
+      "add": "Like",
+      "cancel": "Unlike"
+    },
+    "bookmark": {
+      "add": "Save",
+      "remove": "Remove from saved",
+      "added": "Saved",
+      "removed": "Removed from saved"
+    },
     "pin": "Pin",
     "unpin": "Unpin",
     "pinned": "Pinned Quip",
@@ -1353,7 +1367,8 @@
       "label": "Replies",
       "placeholder": "Write a reply",
       "submit": "Reply",
-      "to": "Replying to {{nickname}}"
+      "to": "Replying to {{nickname}}",
+      "done": "Reply posted"
     },
     "note": {
       "edit": "Edit update",
