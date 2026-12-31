@@ -46,7 +46,7 @@ def init_sentry(dsn: str) -> None:
         dsn=dsn,
         environment="prod",
         integrations=[LoggingIntegration(level=None, event_level=logging.ERROR)],
-        data_collection={"user_info": False, "http_bodies": []},
+        data_collection={"user_info": False, "http_bodies": [], "stack_frame_variables": False},
         before_send=before_send,
         ignore_errors=[DisallowedHost],
     )

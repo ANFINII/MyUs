@@ -7,6 +7,7 @@ import { CommentSort, CommentType, MediaType } from 'utils/constants/enum'
 import { mediaPathMap, pageTitleMap } from 'utils/constants/map'
 import { assertUnexpected } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
+import { parseUrl } from 'utils/functions/validation'
 
 export const IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp'
 
@@ -122,8 +123,8 @@ export const externalLinkTitle = (href: string): string => {
 export const linkHrefs = (text: string): string[] => text.match(/https?:\/\/\S+/g) ?? []
 
 const parseMediaLink = (href: string): MediaLinkItem | undefined => {
-  const url = new URL(href, window.location.origin)
-  const match = url.origin === window.location.origin ? url.pathname.match(MEDIA_LINK_PATTERN) : null
+  const url = parseUrl(href, window.location.origin)
+  const match = url?.origin === window.location.origin ? url.pathname.match(MEDIA_LINK_PATTERN) : null
   const mediaType = Object.values(MediaType).find((type) => mediaPathMap[type] === match?.[1])
   const ulid = match?.[2]
   return mediaType && ulid ? { href, mediaType, ulid } : undefined
@@ -140,8 +141,8 @@ export interface ExternalLinkItem {
 
 export const parseExternalLink = (href: string): ExternalLinkItem | undefined => {
   if (!/^https?:\/\/\S+$/.test(href)) return undefined
-  const url = new URL(href)
-  return url.origin === window.location.origin ? undefined : { href }
+  const url = parseUrl(href)
+  return !url || url.origin === window.location.origin ? undefined : { href }
 }
 
 const PAGE_LINK_PATTERNS = Object.entries(pageTitleMap).map(([path, title]) => ({ title, pattern: new RegExp(`^${path.replace(/\$[^/]+/g, '[^/]+')}/?$`) }))
@@ -153,8 +154,8 @@ export interface PageLinkItem {
 }
 
 export const parsePageLink = (href: string): PageLinkItem | undefined => {
-  const url = new URL(href, window.location.origin)
-  if (url.origin !== window.location.origin) return undefined
+  const url = parseUrl(href, window.location.origin)
+  if (url?.origin !== window.location.origin) return undefined
   const locale = getLocale(url.pathname)
   const pathname = locale ? url.pathname.slice(locale.length + 1) || '/' : url.pathname
   const found = PAGE_LINK_PATTERNS.find(({ pattern }) => pattern.test(pathname))

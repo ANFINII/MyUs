@@ -3,11 +3,12 @@ export const isEmpty = (value: unknown): boolean => {
   return !value
 }
 
-export const isHttpsUrl = (value: string): boolean => {
+export const parseUrl = (value: string, base?: string): URL | undefined => {
   try {
-    const url = new URL(value)
-    return url.protocol === 'https:'
+    return new URL(value, base)
   } catch {
-    return false
+    return undefined
   }
 }
+
+export const isHttpsUrl = (value: string): boolean => parseUrl(value)?.protocol === 'https:'

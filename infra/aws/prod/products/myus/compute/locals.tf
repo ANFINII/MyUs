@@ -43,6 +43,9 @@ locals {
   # params module variables
   p = module.params.params
 
+  # acm variables
+  acm = module.acm.outputs.acm
+
   # network variables
   vpc                = module.network.outputs.vpc
   security_group_ids = module.network.outputs.security_group_ids
@@ -54,14 +57,13 @@ locals {
   # database variables
   mysql = module.database.outputs.mysql
 
-  # acm variables
-  acm = module.acm.outputs.acm
-
   # media variables
   media   = module.media.outputs.media
   hires   = module.media.outputs.hires
   picture = module.media.outputs.picture
   comic   = module.media.outputs.comic
 
+  name        = "myus-${local.p.env}"
+  account_id  = data.aws_caller_identity.current.account_id
   bucket_arns = [for bucket in [local.media, local.hires, local.picture, local.comic] : bucket.bucket_arn]
 }

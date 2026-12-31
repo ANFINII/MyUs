@@ -49,6 +49,9 @@ def like_media(user_id: int, media_type: MediaType, ulid: str) -> Result[LikeDTO
 
 @Result.shield_exception()
 def like_comment(user_id: int, ulid: str) -> Result[LikeDTO, AccessError]:
+    if len(ulid) == 0:
+        return Result.err(NotFoundError("error.commentNotFound"))
+
     comment_repo = injector.get(CommentInterface)
     ids_ret = comment_repo.get_ids(CommentFilterOption(ulid=ulid), CommentSortOption(), CommentPageOption())
     if ids_ret.is_err:

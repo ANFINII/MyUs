@@ -616,6 +616,21 @@ def test_ad_payment_starts_period(make_user: Callable[[str], User]) -> None:
 
 
 @pytest.mark.django_db
+def test_ad_payment_below_price_is_not_applied(make_user: Callable[[str], User]) -> None:
+    user = make_user("alice")
+    advertise = make_ad(user)
+    Advertise.objects.filter(id=advertise.id).update(price=9600)
+
+    assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", ad_paid(user, advertise.ulid))
+
+    advertise.refresh_from_db()
+    assert advertise.status == AdStatus.PENDING
+    assert advertise.ends_on is None
+    assert ledger(LedgerEntryType.SALE) == [("txn_a1", 600, 54)]
+    assert transaction_status("pi_a1") == PaymentStatus.CAPTURED
+
+
+@pytest.mark.django_db
 def test_ad_payment_of_other_user_is_not_applied(make_user: Callable[[str], User]) -> None:
     owner = make_user("bob")
     user = make_user("alice")

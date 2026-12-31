@@ -8,6 +8,9 @@ from myus.utils.common.result import FatalError, Result
 
 @Result.shield_exception()
 def get_user_data(user_id: int = 0, ulid: str = "") -> Result[UserAllData | None, FatalError]:
+    if user_id == 0 and len(ulid) == 0:
+        return Result.ok(None)
+
     repo = injector.get(UserInterface)
     ids_ret = repo.get_ids(FilterOption(id=user_id, ulid=ulid), SortOption(), PageOption())
     if ids_ret.is_err:

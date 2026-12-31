@@ -21,6 +21,12 @@ resource "aws_cloudfront_response_headers_policy" "media" {
       items = local.cors_allowed_origins
     }
   }
+
+  security_headers_config {
+    content_type_options {
+      override = true
+    }
+  }
 }
 
 resource "aws_cloudfront_origin_access_control" "media" {

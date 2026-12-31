@@ -8,17 +8,18 @@ interface Props {
   disable?: boolean
   size?: string
   count: number
-  title?: string
+  label?: string
   onClick: () => void
 }
 
 export default function CountRepost(props: Props): React.JSX.Element {
-  const { isRepost, disable, size = '16', count, title, onClick } = props
+  const { isRepost, disable, size = '16', count, label, onClick } = props
 
   return (
     <div className={style.count}>
-      <button type="button" title={title} disabled={disable} className={cx(style.button, isRepost && style.on)} onClick={onClick}>
+      <button type="button" aria-label={label} disabled={disable} className={cx(style.button, isRepost && style.on)} onClick={onClick}>
         <IconRepost size={size} />
+        <span className={style.tip}>{label}</span>
       </button>
       <span className={cx(isRepost && style.on_text)}>{formatCount(count)}</span>
     </div>

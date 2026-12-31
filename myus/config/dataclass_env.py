@@ -54,10 +54,8 @@ def _type_converter(value: Any, target_type: type[Any]) -> Any:
                 if len(value.strip()) == 0:
                     return []
                 parsed_value = [v.strip() for v in value.split(",")]
-                if isinstance(parsed_value, list):
-                    inner_type = args[0]
-                    return [_type_converter(v, inner_type) for v in parsed_value]
-                raise ValueError(f"Cannot convert {value} to list")
+                inner_type = args[0]
+                return [_type_converter(v, inner_type) for v in parsed_value]
             if isinstance(value, list):
                 inner_type = args[0]
                 return [_type_converter(v, inner_type) for v in value]

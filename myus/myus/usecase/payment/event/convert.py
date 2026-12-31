@@ -26,7 +26,6 @@ from ...product.convert import find_price, get_price_product_data, get_purchase_
 from ...user.core import get_user_data
 
 
-REPLAY_BATCH_SIZE = 100
 PAYMENT_EVENT_MAX_ATTEMPTS = 30
 
 
@@ -272,6 +271,10 @@ def save_ad_paid_data(event: PaymentEventData, paid: AdvertisePaidContentData) -
     objs = objs_ret.ok_value
     obj = objs[0]
     if obj.status == AdStatus.ACTIVE and obj.transaction_id != 0:
+        return Result.ok(None)
+
+    if paid.balance.currency != obj.price.currency or paid.balance.amount < obj.price.amount:
+        log.error("paid amount mismatch", external_id=event.external_id, advertise_ulid=paid.advertise_ulid, amount=paid.balance.amount, price=obj.price.amount)
         return Result.ok(None)
 
     period = localdate(paid.balance.occurred_at) + timedelta(days=obj.weeks * 7 - 1)

@@ -9,16 +9,18 @@ interface Props {
   size?: string
   count: number
   isRing?: boolean
+  label?: string
   onClick: () => void
 }
 
 export default function CountLike(props: Props): React.JSX.Element {
-  const { isLike, disable, size = '16', count, isRing, onClick } = props
+  const { isLike, disable, size = '16', count, isRing, label, onClick } = props
 
   return (
     <div className={style.count}>
-      <button type="button" disabled={disable} className={cx(style.button, isRing && style.ring, isLike && style.on)} onClick={onClick}>
+      <button type="button" aria-label={label} disabled={disable} className={cx(style.button, isRing && style.ring, isLike && style.on)} onClick={onClick}>
         <IconHeart size={size} type={isLike ? 'on' : 'off'} weight="bold" />
+        {label && <span className={style.tip}>{label}</span>}
       </button>
       <span className={cx(isLike && style.on_text)}>{formatCount(count)}</span>
     </div>

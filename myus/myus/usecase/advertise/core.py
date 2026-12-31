@@ -367,7 +367,7 @@ def update_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, image: 
         return Result.err(NotFoundError("error.saveFailed"))
 
     price = obj.price
-    if obj.type == AdType.ALL and obj.status == AdStatus.PENDING:
+    if obj.type == AdType.ALL and obj.status != AdStatus.ACTIVE:
         price_ret = get_ad_price_data(obj.weeks, format, input.regions, currency)
         if price_ret.is_err:
             return Result.err(price_ret.err_value)

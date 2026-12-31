@@ -25,7 +25,6 @@
     "loginLocked": "Too many failed login attempts. Please try again in 15 minutes",
     "userBanned": "This account has been suspended",
     "tokenCreateFailed": "Failed to create the login token",
-    "logoutFailed": "Failed to log out",
     "signupFailed": "Failed to create the account",
     "linkExpired": "This link has expired",
     "mailSendFailed": "Failed to send the email",
@@ -1061,7 +1060,6 @@
         "Black": "Black"
       },
       "ai": "AI",
-      "aiProvider": "Provider",
       "aiKey": "API key",
       "aiConnected": "Connected · ending in {{suffix}}",
       "aiSuffix": "ending in {{suffix}}",
@@ -1103,7 +1101,6 @@
       "cancelConfirm": "Are you sure you want to cancel?",
       "cancelNotice": "You can keep using your current plan until the next renewal date, after which you will be on the Free plan.",
       "renewalNotice": "Paid plans renew automatically every month. You can cancel at any time and keep using your plan until the next renewal date.",
-      "cancelReserved": "Cancellation scheduled. You can use your plan until {{periodEnd}}",
       "cancelScheduled": "Your plan will be canceled on {{periodEnd}}",
       "revoke": "Undo cancellation",
       "revoked": "Your cancellation has been undone",
@@ -1211,7 +1208,6 @@
     "perMonth": "/ month",
     "tax": "tax included",
     "terms": "Renews automatically every month. See the link below for cancellation and refunds.",
-    "wallTitle": "This post is for members only",
     "bannerTitle": "{{name}} membership",
     "notice": "Members can see all members-only posts on {{name}}. Perks may change.",
     "memberNotice": "You are a member of {{name}}. You can see all members-only posts.",
@@ -1339,9 +1335,23 @@
     "content": "Content",
     "placeholder": "Write a quip",
     "submit": "Quip",
-    "repost": "Repost",
+    "repost": {
+      "add": "Repost",
+      "cancel": "Undo repost",
+      "added": "Reposted",
+      "canceled": "Repost removed"
+    },
     "reposted": "{{nickname}} reposted",
-    "bookmark": "Save",
+    "like": {
+      "add": "Like",
+      "cancel": "Unlike"
+    },
+    "bookmark": {
+      "add": "Save",
+      "remove": "Remove from saved",
+      "added": "Saved",
+      "removed": "Removed from saved"
+    },
     "pin": "Pin",
     "unpin": "Unpin",
     "pinned": "Pinned Quip",
@@ -1353,7 +1363,8 @@
       "label": "Replies",
       "placeholder": "Write a reply",
       "submit": "Reply",
-      "to": "Replying to {{nickname}}"
+      "to": "Replying to {{nickname}}",
+      "done": "Reply posted"
     },
     "note": {
       "edit": "Edit update",

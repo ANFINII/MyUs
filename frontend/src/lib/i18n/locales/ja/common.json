@@ -25,7 +25,6 @@
     "loginLocked": "ログインの失敗が続いたため、しばらくログインできません。15分後にお試しください",
     "userBanned": "このアカウントは停止されています",
     "tokenCreateFailed": "認証トークンの生成に失敗しました",
-    "logoutFailed": "ログアウトに失敗しました",
     "signupFailed": "アカウント登録に失敗しました",
     "linkExpired": "リンクの有効期限が切れています",
     "mailSendFailed": "メールの送信に失敗しました",
@@ -1050,7 +1049,6 @@
         "Black": "黒"
       },
       "ai": "AI 連携",
-      "aiProvider": "AI の会社",
       "aiKey": "API キー",
       "aiConnected": "連携済み・末尾 {{suffix}}",
       "aiSuffix": "末尾 {{suffix}}",
@@ -1092,7 +1090,6 @@
       "cancelConfirm": "本当に解約しますか？",
       "cancelNotice": "次回更新日まで今のプランを使えます。その後は Free プランになります。",
       "renewalNotice": "有料プランは毎月自動で更新されます。いつでも解約でき、解約後も次回更新日までは使えます。",
-      "cancelReserved": "解約予約完了。{{periodEnd}} まで利用可能です",
       "cancelScheduled": "{{periodEnd}} に解約されます",
       "revoke": "解約を取り消す",
       "revoked": "解約を取り消しました",
@@ -1199,7 +1196,6 @@
     "perMonth": "/ 月",
     "tax": "税込",
     "terms": "1か月ごとに自動で更新されます。解約と返金については、下のリンクをご覧ください。",
-    "wallTitle": "メンバー限定の投稿です",
     "bannerTitle": "{{name}}のメンバーシップ",
     "notice": "メンバーになると、{{name}}のメンバー限定の投稿をすべて見られます。特典は変更される可能性があります。",
     "memberNotice": "{{name}}のメンバーです。メンバー限定の投稿を、すべて見られます。",
@@ -1326,9 +1322,23 @@
     "content": "内容",
     "placeholder": "いま伝えたいことを入力",
     "submit": "発信する",
-    "repost": "リポスト",
+    "repost": {
+      "add": "リポストする",
+      "cancel": "リポストを取り消す",
+      "added": "リポストしました",
+      "canceled": "リポストを取り消しました"
+    },
     "reposted": "{{nickname}}がリポスト",
-    "bookmark": "保存",
+    "like": {
+      "add": "いいねする",
+      "cancel": "いいねを取り消す"
+    },
+    "bookmark": {
+      "add": "保存する",
+      "remove": "保存から外す",
+      "added": "保存しました",
+      "removed": "保存から外しました"
+    },
     "pin": "固定する",
     "unpin": "固定を外す",
     "pinned": "固定した Quip",
@@ -1340,7 +1350,8 @@
       "label": "返信",
       "placeholder": "返信を入力",
       "submit": "返信する",
-      "to": "返信先: {{nickname}}"
+      "to": "返信先: {{nickname}}",
+      "done": "返信しました"
     },
     "note": {
       "edit": "追記の編集",

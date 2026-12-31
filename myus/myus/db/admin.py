@@ -8,6 +8,7 @@ from django.db.models import Count, QuerySet
 from django.forms import ModelChoiceField, ModelForm
 from django.http import HttpRequest
 from django.utils import timezone
+from myus.utils.functions.validation import has_email, has_username
 from .models import Notification, AccessLog, Comment, Message, Quip, Follow, Advertise, AdvertiseShareChannel, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Channel, Hashtag, Category, NgWord, Video, Live, LiveUsage, Audio, Blog, Comic, Picture, Chat
 
 
@@ -17,7 +18,10 @@ ADMIN_LOGIN_LOCK_SECONDS = 60 * 60
 
 class AdminLoginForm(AdminAuthenticationForm):
     def clean(self) -> dict[str, Any]:
-        username = self.cleaned_data.get("username", "")
+        username = self.cleaned_data.get("username", "").lower()
+        if has_username(username) and has_email(username):
+            raise self.get_invalid_login_error()
+
         cache_key = f"admin_login_failure:{username}"
         failure_count = cache.get(cache_key, 0)
         if failure_count >= ADMIN_LOGIN_FAILURE_LIMIT:

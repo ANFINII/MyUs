@@ -168,7 +168,6 @@ NUMBER_GROUPING = 3
 TIME_ZONE = "Asia/Tokyo"
 LANGUAGE_CODE = "ja"
 USE_I18N = True
-USE_L10N = True
 USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
@@ -200,7 +199,6 @@ DATA_UPLOAD_MAX_NUMBER_FIELDS = 10240  # フォームフィールドの最大数
 
 # Stripe API keys
 STRIPE_SECRET_KEY = env.stripe_secret_key
-STRIPE_PUBLIC_KEY = env.stripe_public_key
 STRIPE_WEBHOOK_SECRET = env.stripe_webhook_secret
 
 # Email

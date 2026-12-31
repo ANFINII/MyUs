@@ -81,6 +81,9 @@ def login_user(username: str, password: str) -> Result[int | None, ValidateError
         log.warning("blocked: too many attempts", username=username)
         return Result.err(ValidationError("error.loginLocked"))
 
+    if has_username(username) and has_email(username):
+        return Result.ok(None)
+
     repo = injector.get(UserInterface)
     user_id_ret = repo.authenticate(username, password)
     if user_id_ret.is_err:

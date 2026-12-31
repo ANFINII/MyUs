@@ -33,8 +33,6 @@ data "aws_iam_policy_document" "terraform_state_lock" {
     ]
 
     resources = ["arn:aws:s3:::${local.terraform_state_bucket}/*.tflock"]
-
-    effect = "Allow"
   }
 }
 
@@ -56,7 +54,7 @@ data "aws_iam_policy_document" "deploy" {
       "ecr:UploadLayerPart",
     ]
 
-    resources = ["arn:aws:ecr:${local.p.region}:${data.aws_caller_identity.current.account_id}:repository/myus-backend"]
+    resources = ["arn:aws:ecr:${local.p.region}:${local.account_id}:repository/myus-backend"]
   }
 
   statement {
@@ -72,29 +70,29 @@ data "aws_iam_policy_document" "deploy" {
       "ecs:DescribeServices",
       "ecs:UpdateService",
     ]
-    resources = ["arn:aws:ecs:${local.p.region}:${data.aws_caller_identity.current.account_id}:service/myus-${local.p.env}/*"]
+    resources = ["arn:aws:ecs:${local.p.region}:${local.account_id}:service/myus-${local.p.env}/*"]
   }
 
   statement {
     actions   = ["ecs:RunTask"]
-    resources = ["arn:aws:ecs:${local.p.region}:${data.aws_caller_identity.current.account_id}:task-definition/myus-backend-${local.p.env}:*"]
+    resources = ["arn:aws:ecs:${local.p.region}:${local.account_id}:task-definition/myus-backend-${local.p.env}:*"]
   }
 
   statement {
     actions   = ["ecs:DescribeTasks"]
-    resources = ["arn:aws:ecs:${local.p.region}:${data.aws_caller_identity.current.account_id}:task/myus-${local.p.env}/*"]
+    resources = ["arn:aws:ecs:${local.p.region}:${local.account_id}:task/myus-${local.p.env}/*"]
   }
 
   statement {
     actions   = ["logs:GetLogEvents"]
-    resources = ["arn:aws:logs:${local.p.region}:${data.aws_caller_identity.current.account_id}:log-group:/ecs/myus-${local.p.env}:log-stream:backend/backend/*"]
+    resources = ["arn:aws:logs:${local.p.region}:${local.account_id}:log-group:/ecs/myus-${local.p.env}:log-stream:backend/backend/*"]
   }
 
   statement {
     actions = ["iam:PassRole"]
     resources = [
-      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/myus-ecs-execution-${local.p.env}",
-      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/myus-ecs-task-${local.p.env}",
+      "arn:aws:iam::${local.account_id}:role/myus-ecs-execution-${local.p.env}",
+      "arn:aws:iam::${local.account_id}:role/myus-ecs-task-${local.p.env}",
     ]
   }
 
@@ -118,6 +116,6 @@ data "aws_iam_policy_document" "deploy" {
 
   statement {
     actions   = ["cloudfront:CreateInvalidation"]
-    resources = ["arn:aws:cloudfront::${data.aws_caller_identity.current.account_id}:distribution/*"]
+    resources = ["arn:aws:cloudfront::${local.account_id}:distribution/*"]
   }
 }
