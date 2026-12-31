@@ -42,7 +42,7 @@ export default function WithdrawalConfirm(): React.JSX.Element {
       return
     }
     resetUser()
-    router.push('/account/login')
+    router.push(router.buildUrl('/account/login'))
   }
 
   return (

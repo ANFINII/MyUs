@@ -40,7 +40,7 @@ export default function DropMenuProfile(props: Props): React.JSX.Element {
       return
     }
     resetUser()
-    handleLogin()
+    router.push(router.buildUrl('/account/login'))
   }
 
   return (
