@@ -389,6 +389,7 @@ Event Sourcing の集約は `domain/<ドメイン>/<集約>/` に置き、どれ
 - 複数の書き込みを1つのトランザクションにするときは、書き込みを `Result` を返す関数に切り出し、`utils/functions/transaction.py` の `atomic_result` に渡す。Err か例外でロールバックする
   - 切り出す関数は `create_xxx_data`・`save_xxx_data`・`delete_xxx_data` と名付け、`@Result.shield_exception()` を付ける。置き場所は似た関数の隣か、ファイルの末尾
   - usecase で `with transaction.atomic():` と `transaction.set_rollback(True)` を使わない
+- 数の上限を確かめてから保存するときは、確認と保存を1つの関数に切り出し、`utils/functions/lock.py` の `lock_result` に渡す。同じ名前の処理は1つずつ進む。`atomic_result` と使うときは、`lock_result` を外側にする
 
 ### エラー型
 
