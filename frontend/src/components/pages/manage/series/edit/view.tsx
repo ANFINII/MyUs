@@ -36,15 +36,15 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
-  const { handleToast } = useToast()
   const { formatNumericDate } = useDatetime()
+  const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [title, setTitle] = useState<string>(data.title)
   const [search, setSearch] = useState<string>('')
   const [selectedUlid, setSelectedUlid] = useState<string>('')
   const [items, setItems] = useState<SeriesItemOut[]>(data.items)
   const [candidates, setCandidates] = useState<SeriesItemOut[]>(data.candidates)
-  const { dragIndex, dragOverIndex, dragItem } = useDragSort(items, setItems)
+  const { dragIndex, dragOverIndex, dragItem, handleMove } = useDragSort(items, setItems)
 
   const mediaTypeOptions = [{ label: data.mediaType, value: data.mediaType }]
   const filtered = candidates.filter((c) => c.title.toLowerCase().includes(search.trim().toLowerCase()))
@@ -62,13 +62,6 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
     setItems([...items, selected])
     setCandidates(candidates.filter((c) => c.ulid !== selected.ulid))
     setSelectedUlid('')
-  }
-
-  const handleMove = (index: number, diff: number) => {
-    const target = items[index]
-    const other = items[index + diff]
-    if (!target || !other) return
-    setItems(items.map((item, i) => (i === index ? other : i === index + diff ? target : item)))
   }
 
   const handleRemove = (index: number) => {
