@@ -62,16 +62,13 @@
     white-space: nowrap;
 
     .name {
+      padding: 4px 0;
+      margin: -4px 0;
       font-size: 14px;
       font-weight: bold;
-    }
-
-    .channel {
-      padding: 2px 8px;
-      font-size: 12px;
-      color: rgb(30, 130, 230);
-      background-color: rgb(235, 240, 255);
-      border-radius: 8px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
     }
 
     time {
@@ -161,14 +158,18 @@
     gap: 8px;
     font-size: 12px;
     line-height: 1;
+    white-space: nowrap;
     color: rgb(120, 120, 120);
 
     .name {
+      padding: 4px 0;
+      margin: -4px 0;
       font-size: 13px;
       font-weight: bold;
+      text-overflow: ellipsis;
       color: rgb(30, 30, 30);
+      overflow: hidden;
     }
-
   }
 }
 

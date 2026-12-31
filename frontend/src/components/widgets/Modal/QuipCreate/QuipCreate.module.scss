@@ -45,13 +45,18 @@
 
     .info {
       display: flex;
+      align-self: stretch;
       gap: 8px;
 
       .name {
         font-weight: 700;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
       }
 
       time {
+        flex-shrink: 0;
         font-size: 12px;
         color: rgb(100, 100, 100);
       }
