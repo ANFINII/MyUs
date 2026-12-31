@@ -149,6 +149,9 @@ def get_ad_play_count_data(user_id: int | None, ip_address: str) -> Result[Count
 
 @Result.shield_exception()
 def get_ad_charge_data(ad: AdvertiseData, user_id: int | None, type: AdLogType, ip_address: str) -> Result[int, FatalError]:
+    if user_id is None:
+        return Result.ok(0)
+
     match type:
         case AdLogType.PLAY:
             play_count_ret = get_ad_play_count_data(user_id, ip_address)
