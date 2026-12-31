@@ -32,8 +32,8 @@ export default function Layout(props: Props): React.JSX.Element {
   const router = useRouter()
   const { user } = useUser()
   const { loading } = usePageLoading()
-  const { pip } = useVideoPip()
   const { toast } = useToast()
+  const { pip } = useVideoPip()
   const [isSideBar, setIsSideBar] = useState<boolean>(getIsSideBar)
 
   const handleSideBar = () => {
