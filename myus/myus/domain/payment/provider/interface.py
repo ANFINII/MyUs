@@ -40,7 +40,7 @@ class PaymentInterface(ABC):
         ...
 
     @abstractmethod
-    def create_payment_method_session(self, customer_id: str, return_url: str, locale: Locale) -> Result[PaymentMethodSessionResult, FatalError]:
+    def create_payment_method_session(self, external_id: str, return_url: str, locale: Locale) -> Result[PaymentMethodSessionResult, FatalError]:
         ...
 
     @abstractmethod

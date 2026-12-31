@@ -52,7 +52,7 @@ class FakePayment(PaymentInterface):
     def get_subscription(self, external_id: str) -> Result[ProviderSubscriptionData, FatalError]:
         return Result.ok(self.subscriptions[external_id])
 
-    def create_payment_method_session(self, customer_id: str, return_url: str, locale: Locale) -> Result[PaymentMethodSessionResult, FatalError]:
+    def create_payment_method_session(self, external_id: str, return_url: str, locale: Locale) -> Result[PaymentMethodSessionResult, FatalError]:
         raise NotImplementedError
 
     def onboard_seller(self, input: SellerOnboardData) -> Result[SellerOnboardResult, FatalError]:
