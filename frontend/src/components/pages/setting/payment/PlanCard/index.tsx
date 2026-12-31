@@ -14,7 +14,7 @@ interface Props {
 }
 
 export default function PlanCard(props: Props): React.JSX.Element {
-  const { plan, price, active, onClick, current = false } = props
+  const { plan, price, active, current = false, onClick } = props
   const { name, features } = plan
 
   const { t, i18n } = useTranslation()

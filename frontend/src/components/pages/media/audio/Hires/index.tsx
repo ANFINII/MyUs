@@ -28,9 +28,9 @@ export default function Hires(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
+  const { isHires, toggleHires } = useAudioPlayer()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
-  const { isHires, toggleHires } = useAudioPlayer()
   const [isModal, setIsModal] = useState<boolean>(false)
 
   const isActive = isPurchased && isHires

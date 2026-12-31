@@ -88,6 +88,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const next = tracks[trackIndex + 1]
   const prevLabel = prev ? t('video.prev', { title: prev.title }) : undefined
   const nextLabel = next ? t('video.next', { title: next.title }) : undefined
+
   const handleResize = (e: SyntheticEvent<HTMLVideoElement>) => setIsLandscape(e.currentTarget.videoWidth > e.currentTarget.videoHeight)
   const handleVolumeChange = (e: SyntheticEvent<HTMLVideoElement>) => saveVolume(e.currentTarget.volume)
 

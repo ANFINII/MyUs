@@ -68,6 +68,7 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
   const textLength = quipTextLength(text)
   const isOver = textLength > QUIP_TEXT_MAX
   const attachedUlids = mediaLinkItems(text).map((item) => item.ulid)
+
   const handleImage = () => imageRef.current?.click()
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannelUlid(e.target.value)
 

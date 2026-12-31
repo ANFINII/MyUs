@@ -27,13 +27,13 @@ interface Props {
 export default function Layout(props: Props): React.JSX.Element {
   const { children } = props
 
-  useScrollbar()
-  useScrollDirection()
   const router = useRouter()
   const { user } = useUser()
   const { loading } = usePageLoading()
-  const { toast } = useToast()
   const { pip } = useVideoPip()
+  useScrollbar()
+  useScrollDirection()
+  const { toast } = useToast()
   const [isSideBar, setIsSideBar] = useState<boolean>(getIsSideBar)
 
   const handleSideBar = () => {
