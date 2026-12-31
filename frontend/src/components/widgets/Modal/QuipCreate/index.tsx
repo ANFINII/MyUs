@@ -9,7 +9,7 @@ import { MediaMeOut } from 'api/schema/media'
 import { QuipCreateIn, QuipOut } from 'api/schema/quip'
 import { FetchError, MediaType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
-import { QUIP_IMAGE_MAX, QUIP_MEDIA_PAGE_SIZE, QUIP_TEXT_MAX } from 'utils/functions/common'
+import { QUIP_IMAGE_MAX, QUIP_MEDIA_PAGE_SIZE, QUIP_TEXT_MAX, quipPoster } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { MEDIA_LINK_MAX, mediaLinkItems, quipTextLength } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -64,6 +64,9 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
 
   const channelOptions = [{ label: t('quip.channel.personal', { nickname: user.nickname }), value: '' }, ...channels.map((c) => ({ label: c.name, value: c.ulid }))]
   const isReply = !!parent
+  const channel = channels.find((c) => c.ulid === channelUlid)
+  const poster = channel ?? { name: user.nickname, avatar: user.avatar }
+  const parentPoster = parent && quipPoster(parent)
   const isEmpty = !text.trim() && images.length === 0
   const textLength = quipTextLength(text)
   const isOver = textLength > QUIP_TEXT_MAX
@@ -135,24 +138,24 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
   return (
     <>
       <Modal open={open} onClose={onClose} title={isReply ? t('quip.reply.label') : t('quip.create')} footer={footer}>
-        {parent && (
+        {parent && parentPoster && (
           <div className={style.parent}>
             <div className={style.side}>
-              <Avatar src={parent.author.avatar} title={parent.author.nickname} size="40" color="grey" />
+              <Avatar src={parentPoster.avatar} title={parentPoster.name} size="40" color="grey" />
               <div className={style.line} />
             </div>
             <div className={style.body}>
               <div className={style.info}>
-                <span className={style.name}>{parent.author.nickname}</span>
+                <span className={style.name}>{parentPoster.name}</span>
                 <time>{formatTimeAgo(parent.createdAt)}</time>
               </div>
               <p className={style.text}>{parent.text}</p>
-              <p className={style.to}>{t('quip.reply.to', { nickname: parent.author.nickname })}</p>
+              <p className={style.to}>{t('quip.reply.to', { nickname: parentPoster.name })}</p>
             </div>
           </div>
         )}
         <div className={style.compose}>
-          <Avatar src={user.avatar} title={user.nickname} size="40" color="grey" />
+          <Avatar src={poster.avatar} title={poster.name} size="40" color="grey" />
           <div className={style.body}>
             {!isReply && channels.length > 0 && <Select aria-label={t('quip.channel.label')} value={channelUlid} name="channelUlid" size="s" isRound options={channelOptions} onChange={handleChannel} />}
             <QuipEditor key={`${open}-${editorKey}`} value={text} isPlain placeholder={isReply ? t('quip.reply.placeholder') : t('quip.placeholder')} onChange={setText} />

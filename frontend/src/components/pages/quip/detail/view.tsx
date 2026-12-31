@@ -4,7 +4,7 @@ import { errorMessage } from 'lib/error'
 import { getQuips } from 'api/internal/quip'
 import { QuipOut } from 'api/schema/quip'
 import { FetchError } from 'utils/constants/enum'
-import { metaTitle, pinQuips, QUIP_PAGE_SIZE } from 'utils/functions/common'
+import { metaTitle, pinQuips, QUIP_PAGE_SIZE, quipPoster } from 'utils/functions/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
@@ -56,7 +56,7 @@ export default function QuipDetail(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main title="Quip" metaTitle={metaTitle(data.text.replace(/\s+/g, ' ').slice(0, 30), data.author.nickname)} size="m" isHeader={false}>
+    <Main title="Quip" metaTitle={metaTitle(data.text.replace(/\s+/g, ' ').slice(0, 30), quipPoster(data).name)} size="m" isHeader={false}>
       <div className={style.page}>
         <div className={style.main}>
           <div className={style.quip}>

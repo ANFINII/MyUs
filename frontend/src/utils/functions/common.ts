@@ -85,6 +85,17 @@ const QUIP_HASHTAG_PATTERN = /#([^\s#]+)/g
 const QUIP_HASHTAG_ALLOWED = /^[ぁ-んァ-ヶー一-龯a-zA-Z]+$/
 const QUIP_HASHTAG_MAX = 30
 
+export interface QuipPoster {
+  name: string
+  avatar: string
+  channelUlid?: string
+}
+
+export const quipPoster = (quip: QuipOut): QuipPoster => {
+  const { author, channel } = quip
+  return channel ? { name: channel.name, avatar: channel.avatar, channelUlid: channel.ulid } : { name: author.nickname, avatar: author.avatar }
+}
+
 export interface QuipTextPart {
   text: string
   hashtag?: string

@@ -5,7 +5,7 @@ import { postLikeQuip } from 'api/internal/media/interaction/like'
 import { deleteQuip, deleteQuipNote, postQuipBookmark, postQuipPin, postQuipRepost } from 'api/internal/quip'
 import { QuipNoteOut, QuipOut } from 'api/schema/quip'
 import { FetchError, UserpageTab } from 'utils/constants/enum'
-import { QUIP_IMAGE_MAX_HEIGHT, quipTextParts } from 'utils/functions/common'
+import { QUIP_IMAGE_MAX_HEIGHT, quipPoster, quipTextParts } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { toDate } from 'utils/functions/datetime'
 import { removeMediaLinks } from 'utils/functions/media/common'
@@ -53,7 +53,7 @@ interface Props {
 
 export default function QuipItem(props: Props): React.JSX.Element {
   const { quip, replyCount = quip.replyCount, isDetail, isPinnedShown, isParentAuthor, onPin, onReply, onDelete } = props
-  const { ulid, parentUlid, createdAt, pinnedAt, author, images, channel, reposter } = quip
+  const { ulid, parentUlid, createdAt, pinnedAt, author, images, reposter } = quip
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -85,6 +85,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const bodyText = removeMediaLinks(text, hrefs.map((href) => ({ href })))
   const imageRows = Array.from({ length: Math.ceil(images.length / 2) }, (_, i) => images.slice(i * 2, i * 2 + 2))
   const isAuthor = author.ulid === user.ulid
+  const poster = quipPoster(quip)
   const isReply = !!parentUlid
   const isCard = !isReply && !isDetail
 
@@ -215,13 +216,12 @@ export default function QuipItem(props: Props): React.JSX.Element {
         <div className={cx(reposter && style.repost_box, reposter && isCard && style.card)} onClick={reposter ? handleCard : undefined}>
           <div className={style.row}>
             <div className={style.side}>
-              <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
+              <AvatarLink src={poster.avatar} ulid={author.ulid} channelUlid={poster.channelUlid} title={poster.name} tab={UserpageTab.Quip} />
               {notes.length > 0 && <div className={style.line} />}
             </div>
             <VStack gap="2" className={cx(style.body, notes.length > 0 && style.has_next)}>
               <div className={style.info}>
-                <span className={style.name}>{author.nickname}</span>
-                {channel && <span className={style.channel}>{channel.name}</span>}
+                <span className={style.name}>{poster.name}</span>
                 <time>{formatTimeAgo(createdAt)}</time>
                 {editedAt && <time title={formatDatetime(editedAt)}>{t('quip.edited')}</time>}
               </div>
@@ -285,12 +285,12 @@ export default function QuipItem(props: Props): React.JSX.Element {
           {notes.map((note, index) => (
             <div key={note.ulid} className={style.row}>
               <div className={style.side}>
-                <AvatarLink size="s" src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
+                <AvatarLink size="s" src={poster.avatar} ulid={author.ulid} channelUlid={poster.channelUlid} title={poster.name} tab={UserpageTab.Quip} />
                 {index < notes.length - 1 && <div className={style.line} />}
               </div>
               <VStack gap="1" className={cx(style.body, index < notes.length - 1 && style.has_next)}>
                 <div className={style.note_info}>
-                  <span className={style.name}>{author.nickname}</span>
+                  <span className={style.name}>{poster.name}</span>
                   <span>{t('quip.note.label')}</span>
                   <time title={formatDatetime(note.createdAt)}>{formatTimeAgo(note.createdAt)}</time>
                 </div>
