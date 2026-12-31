@@ -1,0 +1,17 @@
+import { expect, test } from '@playwright/test'
+import { ui } from './guide'
+
+const { period, range, empty } = ui.menu.ranking
+
+test('購入ランキングは週間が最初で、期間を切り替えられる', async ({ page }) => {
+  await page.goto('/menu/ranking')
+  const main = page.getByRole('main')
+  await expect(main.getByText(range.Weekly)).toBeVisible()
+  await expect(main.getByText(empty)).toBeVisible()
+
+  await main.getByText(period.Monthly, { exact: true }).click()
+  await expect(main.getByText(range.Monthly)).toBeVisible()
+
+  await main.getByText(period.Yearly, { exact: true }).click()
+  await expect(main.getByText(range.Yearly)).toBeVisible()
+})

@@ -14,11 +14,15 @@
     "start": "vite preview",
     "test": "vitest run",
     "prebuild": "pnpm run check",
-    "lint": "eslint src && stylelint \"src/**/*.scss\" && node scripts/check-locales.mjs && node scripts/check-icons.mjs && node scripts/check-routes.mjs && node scripts/check-guide-images.mjs",
-    "format": "eslint --fix src && stylelint --fix \"src/**/*.scss\"",
+    "lint": "eslint src e2e && stylelint \"src/**/*.scss\" && node scripts/check-locales.mjs && node scripts/check-icons.mjs && node scripts/check-routes.mjs && node scripts/check-guide-images.mjs",
+    "format": "eslint --fix src e2e && stylelint --fix \"src/**/*.scss\"",
     "typecheck": "tsc --noEmit",
     "check": "pnpm run lint && pnpm run typecheck",
-    "check:fix": "pnpm run format && pnpm run typecheck"
+    "check:fix": "pnpm run format && pnpm run typecheck",
+    "test:e2e": "playwright test",
+    "test:unit": "node scripts/test.mjs unit",
+    "test:changed": "node scripts/test.mjs changed",
+    "test:all": "node scripts/test.mjs all"
   },
   "dependencies": {
     "@sentry/react": "^11.27.0",
@@ -56,6 +60,7 @@
     "@eslint/config-array": "^0.23.7",
     "@eslint/js": "^10.0.1",
     "@eslint/object-schema": "^3.0.5",
+    "@playwright/test": "^1.66.1",
     "@rolldown/plugin-babel": "^0.3.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

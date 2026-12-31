@@ -166,3 +166,8 @@ myus/myus/ai
 mysql/
 media_backup/
 backend/
+
+# UI テスト
+frontend/e2e-results
+frontend/e2e-report
+myus/e2e_files

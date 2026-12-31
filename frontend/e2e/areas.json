@@ -1,0 +1,62 @@
+{
+  "shared": [
+    "frontend/e2e/env.ts",
+    "frontend/e2e/guide.ts",
+    "frontend/playwright.config.ts",
+    "frontend/src/api/",
+    "frontend/src/components/hooks/",
+    "frontend/src/components/layout/",
+    "frontend/src/components/parts/",
+    "frontend/src/lib/",
+    "frontend/src/utils/",
+    "myus/config/",
+    "myus/myus/adapter/outbound/",
+    "myus/myus/db/",
+    "myus/myus/domain/",
+    "myus/myus/utils/",
+    "myus/tests/e2e/"
+  ],
+  "specs": {
+    "login": [
+      "frontend/e2e/guide/login.e2e.ts",
+      "frontend/src/components/pages/account/login/",
+      "frontend/src/components/pages/account/reset/",
+      "myus/myus/adapter/inbound/auth/",
+      "myus/myus/usecase/auth/",
+      "myus/templates/"
+    ],
+    "mypage": [
+      "frontend/e2e/guide/mypage.e2e.ts",
+      "frontend/src/components/pages/setting/mypage/",
+      "frontend/src/components/pages/userpage/",
+      "myus/myus/adapter/inbound/setting/",
+      "myus/myus/adapter/inbound/userpage/",
+      "myus/myus/usecase/setting/",
+      "myus/myus/usecase/userpage/"
+    ],
+    "video": [
+      "frontend/e2e/guide/video.e2e.ts",
+      "frontend/src/components/pages/manage/video/",
+      "frontend/src/components/pages/media/video/",
+      "myus/myus/adapter/inbound/media/main/video/",
+      "myus/myus/usecase/encode/",
+      "myus/myus/usecase/media/main/video/"
+    ],
+    "quip": [
+      "frontend/e2e/guide/quip.e2e.ts",
+      "frontend/src/components/pages/quip/",
+      "frontend/src/components/widgets/Modal/Quip",
+      "frontend/src/components/widgets/Quip/",
+      "myus/myus/adapter/inbound/quip/",
+      "myus/myus/usecase/quip/"
+    ],
+    "ranking": [
+      "frontend/e2e/ranking.e2e.ts",
+      "frontend/src/components/pages/menu/ranking/",
+      "myus/myus/adapter/inbound/media/convert.py",
+      "myus/myus/adapter/inbound/media/router.py",
+      "myus/myus/adapter/inbound/media/schema.py",
+      "myus/myus/usecase/media/core.py"
+    ]
+  }
+}
