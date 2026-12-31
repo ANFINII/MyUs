@@ -28,8 +28,8 @@ export default defineConfig({
       timeout: 240_000,
     },
     {
-      command: `pnpm exec vite --port ${APP_PORT} --strictPort --host 127.0.0.1`,
-      env: { VITE_API_URL: API_URL },
+      command: `pnpm exec vite --port ${APP_PORT} --strictPort --host 127.0.0.1 --bypass-lock`,
+      env: { VITE_API_URL: API_URL, VITE_CACHE_DIR: 'node_modules/.vite-e2e' },
       url: APP_URL,
       reuseExistingServer: false,
     },
