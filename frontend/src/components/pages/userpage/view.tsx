@@ -83,7 +83,6 @@ export default function Userpage(props: Props): React.JSX.Element {
   const selectedTab = Object.values(UserpageTab).find((value) => value === router.query.tab) ?? (search.name ? UserpageTab.Posts : UserpageTab.Info)
   const formattedDate = toDate(joinedAt).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long', day: 'numeric' })
   const selectedChannel = userChannels.find((c) => c.ulid === channelUlid)
-  const limitedCount = [...media.videos, ...media.audios, ...media.blogs, ...media.comics, ...media.pictures, ...media.chats].filter((item) => item.isLimited).length
 
   const limitedMedia = {
     videos: media.videos.filter((item) => item.isLimited),
@@ -94,6 +93,7 @@ export default function Userpage(props: Props): React.JSX.Element {
     chats: media.chats.filter((item) => item.isLimited),
   }
 
+  const limitedCount = mediaCount(limitedMedia)
   const isSubscribe = !!selectedChannel && subscribeChannelUlids.includes(selectedChannel.ulid)
 
   const seriesGroups = Object.values(MediaType)
@@ -277,11 +277,7 @@ export default function Userpage(props: Props): React.JSX.Element {
           </div>
         )}
 
-        {selectedTab === UserpageTab.Posts && (
-          <>
-            <MediaIndexList media={isLimitedOnly ? limitedMedia : media} />
-          </>
-        )}
+        {selectedTab === UserpageTab.Posts && <MediaIndexList media={isLimitedOnly ? limitedMedia : media} />}
 
         {selectedTab === UserpageTab.Quip &&
           (quipItems.length === 0 ? (

@@ -1,5 +1,6 @@
 import { getLocale } from 'lib/i18n'
-import { ExternalLinkItem, MediaLinkItem, mediaLinkItems, parseExternalLink } from 'utils/functions/media/common'
+import { getStorage, saveStorage } from 'utils/functions/common'
+import { ExternalLinkItem, MediaLinkItem, mediaLinkItems, parseExternalLink, parseHtml } from 'utils/functions/media/common'
 import { parseUrl } from 'utils/functions/validation'
 
 const NAV_WIDTH_KEY = 'chat_nav_width'
@@ -8,23 +9,11 @@ const SOUND_KEY = 'sound'
 const SOUND_LOCK_MS = 5000
 
 const getWidth = (key: string): number | undefined => {
-  try {
-    const value = localStorage.getItem(key)
-    if (value === null) return undefined
-    const width = Number(value)
-    return Number.isFinite(width) && width > 0 ? width : undefined
-  } catch {
-    return undefined
-  }
+  const width = Number(getStorage(key))
+  return Number.isFinite(width) && width > 0 ? width : undefined
 }
 
-const saveWidth = (key: string, width: number): void => {
-  try {
-    localStorage.setItem(key, String(width))
-  } catch {
-    return
-  }
-}
+const saveWidth = (key: string, width: number): void => saveStorage(key, String(width))
 
 export const getNavWidth = (): number | undefined => getWidth(NAV_WIDTH_KEY)
 
@@ -84,15 +73,11 @@ export const messageLinkPath = (href: string): string => {
   return `${pathname}${url.search}`
 }
 
-export const messageLinkHrefs = (html: string): string[] => {
-  const doc = new DOMParser().parseFromString(html, 'text/html')
-  const hrefs = Array.from(doc.querySelectorAll('a'), (a) => a.getAttribute('href') ?? '').filter((href) => messageLinkUlid(href))
-  return [...new Set(hrefs)].slice(0, MESSAGE_LINK_MAX)
-}
-
-const anchors = (html: string): HTMLAnchorElement[] => Array.from(new DOMParser().parseFromString(html, 'text/html').querySelectorAll('a'))
+const anchors = (html: string): HTMLAnchorElement[] => Array.from(parseHtml(html).querySelectorAll('a'))
 
 const anchorHrefs = (html: string): string[] => anchors(html).map((a) => a.getAttribute('href') ?? '')
+
+export const messageLinkHrefs = (html: string): string[] => [...new Set(anchorHrefs(html).filter((href) => messageLinkUlid(href)))].slice(0, MESSAGE_LINK_MAX)
 
 export const externalLinkItemsOf = (html: string): ExternalLinkItem[] => {
   const items = anchors(html).flatMap((a) => (a.textContent === a.getAttribute('href') ? (parseExternalLink(a.getAttribute('href') ?? '') ?? []) : []))
@@ -107,7 +92,7 @@ export const attachedLinkHrefs = (html: string): string[] => [...messageLinkHref
 
 export const removeMessageLinks = (html: string, hrefs: string[]): string => {
   if (hrefs.length === 0) return html
-  const doc = new DOMParser().parseFromString(html, 'text/html')
+  const doc = parseHtml(html)
   doc.querySelectorAll('a').forEach((a) => {
     if (!hrefs.includes(a.getAttribute('href') ?? '')) return
     const p = a.closest('p')
@@ -119,7 +104,7 @@ export const removeMessageLinks = (html: string, hrefs: string[]): string => {
 
 export const appendMessageLinks = (html: string, hrefs: string[]): string => {
   if (hrefs.length === 0) return html
-  const doc = new DOMParser().parseFromString(html, 'text/html')
+  const doc = parseHtml(html)
   hrefs.forEach((href) => {
     const p = doc.createElement('p')
     const a = doc.createElement('a')
@@ -163,7 +148,7 @@ export const aiBlockHtml = (text: string, label: string, provider: string, model
 }
 
 export const normalizeAiBlocks = (html: string, label: string): string => {
-  const doc = new DOMParser().parseFromString(html, 'text/html')
+  const doc = parseHtml(html)
   doc.querySelectorAll(AI_BLOCK_SELECTOR).forEach((block) => {
     block.querySelector('[data-ai-head]')?.remove()
     const content = block.querySelector('[data-ai-content]')
@@ -187,23 +172,23 @@ export const normalizeAiBlocks = (html: string, label: string): string => {
 
 export const hasSelfMention = (html: string, ulid: string): boolean => {
   if (!ulid || !html.includes('data-type="mention"')) return false
-  const doc = new DOMParser().parseFromString(html, 'text/html')
+  const doc = parseHtml(html)
   return !!doc.querySelector(`span[data-type="mention"][data-id="${ulid}"]`)
 }
 
 export const markSelfMentions = (html: string, ulid: string): string => {
   if (!ulid || !html.includes('data-type="mention"')) return html
-  const doc = new DOMParser().parseFromString(html, 'text/html')
+  const doc = parseHtml(html)
   doc.querySelectorAll(`span[data-type="mention"][data-id="${ulid}"]`).forEach((span) => span.setAttribute('data-self', ''))
   return doc.body.innerHTML
 }
 
-export const messageText = (html: string): string => new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
+export const messageText = (html: string): string => parseHtml(html).body.textContent ?? ''
 
 export const isEmptyHtml = (html: string): boolean => html.replace(/<[^>]*>/g, '').trim().length === 0
 
 export const messageFirstLine = (html: string): string => {
-  const doc = new DOMParser().parseFromString(html, 'text/html')
+  const doc = parseHtml(html)
   doc.querySelectorAll('br').forEach((br) => br.replaceWith('\n'))
   const lines = Array.from(doc.body.children, (el) => el.textContent ?? '').flatMap((text) => text.split('\n'))
   return lines.find((line) => line.trim().length > 0)?.trim() ?? ''

@@ -12,7 +12,7 @@ import { PaymentSellerOut } from 'api/schema/payment'
 import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour, daysBefore, daysUntil, toDate } from 'utils/functions/datetime'
-import { IMAGE_ACCEPT } from 'utils/functions/media/common'
+import { categoryName, IMAGE_ACCEPT } from 'utils/functions/media/common'
 import { CHAT_SALE_GAP_DAYS, chatPriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -74,7 +74,7 @@ export default function ManageChatForm(props: Props): React.JSX.Element {
   const currency = data?.product?.price.currency ?? seller.currency
   const submitName = isEdit ? t('action.save') : t('action.create')
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: i18n.language === 'ja' ? c.jpName : c.enName, value: c.ulid }))]
+  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: categoryName(c, i18n.language), value: c.ulid }))]
 
   const handleBack = () => router.push('/manage/chat')
   const handleModal = () => setIsModal(!isModal)

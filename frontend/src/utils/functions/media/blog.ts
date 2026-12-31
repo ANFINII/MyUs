@@ -1,6 +1,7 @@
 import { DOMSerializer } from '@tiptap/pm/model'
 import { Editor } from '@tiptap/react'
 import { TocArticle, TocHeading } from 'types/internal/media/common'
+import { parseHtml } from 'utils/functions/media/common'
 
 const HEADING = 'h1, h2, h3'
 
@@ -9,10 +10,9 @@ const BOTTOM_GAP = 5
 
 export const buildToc = (richtext: string, paidText: string): TocArticle => {
   const headings: TocHeading[] = []
-  const parser = new DOMParser()
 
   const addHeadingIds = (html: string): string => {
-    const doc = parser.parseFromString(html, 'text/html')
+    const doc = parseHtml(html)
     doc.body.querySelectorAll(HEADING).forEach((element) => {
       const text = element.textContent?.trim() ?? ''
       if (text === '') return
@@ -39,7 +39,7 @@ const CHECK_ICON =
   '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="14" height="14" data-icon="check"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"/></svg>'
 
 export const decorateCodeBlocks = (html: string, copyLabel: string): string => {
-  const doc = new DOMParser().parseFromString(html, 'text/html')
+  const doc = parseHtml(html)
   doc.body.querySelectorAll('pre').forEach((pre) => {
     const block = doc.createElement('div')
     block.setAttribute('data-code-block', '')
@@ -56,7 +56,7 @@ export const decorateCodeBlocks = (html: string, copyLabel: string): string => {
 }
 
 export const addHeadingLinks = (html: string, linkLabel: string): string => {
-  const doc = new DOMParser().parseFromString(html, 'text/html')
+  const doc = parseHtml(html)
   doc.body.querySelectorAll('h1[id], h2[id], h3[id]').forEach((heading) => {
     const button = doc.createElement('button')
     button.type = 'button'
@@ -97,9 +97,8 @@ export const findTextRange = (editor: Pick<Editor, 'state'>, text: string): { fr
 }
 
 export const markChangedBlocks = (html: string, base: string): string => {
-  const parser = new DOMParser()
-  const baseBlocks = new Set(Array.from(parser.parseFromString(base, 'text/html').body.children, (e) => e.outerHTML))
-  const doc = parser.parseFromString(html, 'text/html')
+  const baseBlocks = new Set(Array.from(parseHtml(base).body.children, (e) => e.outerHTML))
+  const doc = parseHtml(html)
   Array.from(doc.body.children)
     .filter((e) => !baseBlocks.has(e.outerHTML))
     .forEach((e) => e.setAttribute('data-changed', ''))

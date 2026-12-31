@@ -1,5 +1,6 @@
 import { ParsedUrlQueryInput } from 'querystring'
 import { SceneThumbnail } from 'types/internal/media/common'
+import { getStorage, saveStorage } from 'utils/functions/common'
 
 const RESUME_KEY = 'video_resume'
 const RESUME_MAX_COUNT = 50
@@ -11,22 +12,14 @@ const MASTER_SUFFIX = '_master.m3u8'
 
 const readResumeTimes = (): Record<string, number> => {
   try {
-    const value = localStorage.getItem(RESUME_KEY)
-    if (value === null) return {}
-    const parsed: unknown = JSON.parse(value)
+    const parsed: unknown = JSON.parse(getStorage(RESUME_KEY) ?? '{}')
     return typeof parsed === 'object' && parsed !== null ? (parsed as Record<string, number>) : {}
   } catch {
     return {}
   }
 }
 
-const writeResumeTimes = (times: Record<string, number>): void => {
-  try {
-    localStorage.setItem(RESUME_KEY, JSON.stringify(times))
-  } catch {
-    return
-  }
-}
+const writeResumeTimes = (times: Record<string, number>): void => saveStorage(RESUME_KEY, JSON.stringify(times))
 
 export const getResumeTime = (ulid: string): number => {
   const time = readResumeTimes()[ulid]

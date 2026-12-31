@@ -120,7 +120,7 @@ export default function ShortDetail(props: Props): React.JSX.Element {
                 channel={channel}
                 subscriberCount={subscriberCount}
                 isSubscribe={isSubscribe}
-                isSubscribeDisabled={!user.isActive || user.ulid === channel.owner.ulid}
+                isSubscribeDisabled={!user.isActive || isOwner}
                 isOwner={isOwner}
                 content={content}
                 category={category}
