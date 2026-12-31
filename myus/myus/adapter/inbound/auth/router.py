@@ -8,15 +8,21 @@ from myus.usecase.auth.dto import SignupDTO, PasswordChangeDTO, PasswordResetDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result, ValidationError
 from myus.utils.enum.error import ErrorType
+from myus.utils.functions.common import get_client_ip
 from .schema import LoginIn, PasswordChangeIn, PasswordResetEmailIn, PasswordResetIn, PasswordResetVerifyOut, SignupEmailIn, SignupIn, SignupVerifyOut, WithdrawalIn
 from ..common.schema import ErrorOut, SuccessOut
 
 
-class LoginThrottle(AnonRateThrottle):
+class ClientIpThrottle(AnonRateThrottle):
+    def get_ident(self, request: HttpRequest) -> str:
+        return get_client_ip(request)
+
+
+class LoginThrottle(ClientIpThrottle):
     scope = "login"
 
 
-class MailThrottle(AnonRateThrottle):
+class MailThrottle(ClientIpThrottle):
     scope = "mail"
 
 

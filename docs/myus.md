@@ -768,7 +768,7 @@
 - JWT を Cookie で渡す。access は1日、refresh は30日。ログアウトでトークンの `jti` を Redis のキャッシュで失効させる。パスワードを変えると、それまでのトークンは使えなくなる
 - パスワードは Django の `validate_password` で確かめ、よくあるパスワードや、ユーザー名に似たものを弾く
 - ログイン・メール送信に IP ごとの回数の制限を付ける。ログインはアカウントごとにも失敗の回数で止める。本番は回数を Redis に記録し、プロセスをまたいで数える
-- 回数を数える IP は、CloudFront と ALB の 2 段のプロキシの手前のアドレス `NINJA_NUM_PROXIES = 2`。閲覧数と広告の記録では、IPv6 を /64 でまとめる
+- 回数を数える IP は、CloudFront と ALB の 2 段のプロキシの手前のアドレス `NINJA_NUM_PROXIES = 2`。IPv6 は /64 でまとめる
 - 管理画面は Django admin の `/admin/` だけ
 - 本番は HTTP を HTTPS へ転送する `SECURE_SSL_REDIRECT`。HSTS は1時間 `SECURE_HSTS_SECONDS = 3600` で返す。サブドメインの `SECURE_HSTS_INCLUDE_SUBDOMAINS` と `SECURE_HSTS_PRELOAD` は、ドメインの全サブドメインが HTTPS だと確かめるまで入れない
 - AI 連携の API キーは [UserCustom](#usercustom) のとおり暗号にして保存する
