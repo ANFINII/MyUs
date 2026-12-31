@@ -1,7 +1,7 @@
-from collections.abc import Callable
-from typing import Any
 import threading
 import time
+from collections.abc import Callable
+from typing import Any
 from django.core.management.base import BaseCommand, CommandParser
 from django.db import close_old_connections
 from myus.usecase.live.core import archive_lives, watch_lives

@@ -261,10 +261,10 @@ class PictureAPI:
         if url_ret.is_err:
             message = url_ret.err_value.message
             match url_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case ForbiddenError():
                     return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:

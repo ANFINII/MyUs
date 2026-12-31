@@ -3,7 +3,6 @@ from django.db.models import Exists, OuterRef, Q
 from django.db.models.functions import Now
 from django.db.models.query import QuerySet
 from myus.db.models.interaction import Comment, Message, Quip
-from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
 from myus.db.models.notification import Notification
 from myus.db.models.product import Price, ProductItem
 from myus.db.models.user import Follow
@@ -91,18 +90,9 @@ class NotificationRepository(NotificationInterface):
         comment_media_ulids: dict[int, str] = {}
         for object_type, obj_ids in groups.items():
             match object_type:
-                case NotificationObjectType.VIDEO:
-                    content_map.update({f"{object_type.value}:{o.id}": o for o in Video.objects.filter(filter_ban_visible("channel__owner"), id__in=obj_ids, is_published=True, published_at__lte=Now(), channel__archived_at__isnull=True)})
-                case NotificationObjectType.AUDIO:
-                    content_map.update({f"{object_type.value}:{o.id}": o for o in Audio.objects.filter(filter_ban_visible("channel__owner"), id__in=obj_ids, is_published=True, published_at__lte=Now(), channel__archived_at__isnull=True)})
-                case NotificationObjectType.BLOG:
-                    content_map.update({f"{object_type.value}:{o.id}": o for o in Blog.objects.filter(filter_ban_visible("channel__owner"), id__in=obj_ids, is_published=True, published_at__lte=Now(), channel__archived_at__isnull=True)})
-                case NotificationObjectType.COMIC:
-                    content_map.update({f"{object_type.value}:{o.id}": o for o in Comic.objects.filter(filter_ban_visible("channel__owner"), id__in=obj_ids, is_published=True, published_at__lte=Now(), channel__archived_at__isnull=True)})
-                case NotificationObjectType.PICTURE:
-                    content_map.update({f"{object_type.value}:{o.id}": o for o in Picture.objects.filter(filter_ban_visible("channel__owner"), id__in=obj_ids, is_published=True, published_at__lte=Now(), channel__archived_at__isnull=True)})
-                case NotificationObjectType.CHAT:
-                    content_map.update({f"{object_type.value}:{o.id}": o for o in Chat.objects.filter(filter_ban_visible("channel__owner"), id__in=obj_ids, is_published=True, published_at__lte=Now(), channel__archived_at__isnull=True)})
+                case NotificationObjectType.VIDEO | NotificationObjectType.AUDIO | NotificationObjectType.BLOG | NotificationObjectType.COMIC | NotificationObjectType.PICTURE | NotificationObjectType.CHAT:
+                    model = get_media_model(MediaType(object_type.value))
+                    content_map.update({f"{object_type.value}:{o.id}": o for o in model.objects.filter(filter_ban_visible("channel__owner"), id__in=obj_ids, is_published=True, published_at__lte=Now(), channel__archived_at__isnull=True)})
                 case NotificationObjectType.FOLLOW:
                     content_map.update({f"{object_type.value}:{o.id}": o for o in Follow.objects.filter(id__in=obj_ids)})
                 case NotificationObjectType.COMMENT:

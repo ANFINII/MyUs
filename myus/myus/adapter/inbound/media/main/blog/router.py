@@ -59,161 +59,6 @@ class BlogAPI:
         return 200, data
 
     @staticmethod
-    @router.post("/ai/proofread", response={200: BlogAiProofreadOut, 400: ErrorOut, 500: ErrorOut})
-    def create_ai_proofread(request: HttpRequest, input: BlogAiProofreadIn):
-        log.info("request")
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        ask_ret = ask_blog_proofread_ai(user_id, input.html, input.instruction, input.provider)
-        if ask_ret.is_err:
-            message = ask_ret.err_value.message
-            match ask_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ask_ret.err_value)
-
-        ai = ask_ret.ok_value
-        return 200, BlogAiProofreadOut(provider=ai.provider, model=ai.model, edits=[BlogAiEditOut(kind=e.kind, before=e.before, after=e.after, reason=e.reason) for e in ai.edits])
-
-    @staticmethod
-    @router.post("/ai/format", response={200: BlogAiFormatOut, 400: ErrorOut, 500: ErrorOut})
-    def create_ai_format(request: HttpRequest, input: BlogAiFormatIn):
-        log.info("request")
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        ask_ret = ask_blog_format_ai(user_id, input.html, input.kinds, input.is_text_keep, input.instruction, input.provider)
-        if ask_ret.is_err:
-            message = ask_ret.err_value.message
-            match ask_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ask_ret.err_value)
-
-        ai = ask_ret.ok_value
-        return 200, BlogAiFormatOut(provider=ai.provider, model=ai.model, html=ai.html, changes=ai.changes)
-
-    @staticmethod
-    @router.post("/ai/design", response={200: BlogAiDesignOut, 400: ErrorOut, 500: ErrorOut})
-    def create_ai_design(request: HttpRequest, input: BlogAiDesignIn):
-        log.info("request")
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        ask_ret = ask_blog_design_ai(user_id, input.html, input.color, input.mood, input.kinds, input.instruction, input.provider)
-        if ask_ret.is_err:
-            message = ask_ret.err_value.message
-            match ask_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ask_ret.err_value)
-
-        ai = ask_ret.ok_value
-        return 200, BlogAiDesignOut(provider=ai.provider, model=ai.model, html=ai.html, changes=ai.changes)
-
-    @staticmethod
-    @router.post("/ai/title", response={200: BlogAiTitleOut, 400: ErrorOut, 500: ErrorOut})
-    def create_ai_title(request: HttpRequest, input: BlogAiTitleIn):
-        log.info("request")
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        ask_ret = ask_blog_title_ai(user_id, input.html, input.provider)
-        if ask_ret.is_err:
-            message = ask_ret.err_value.message
-            match ask_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ask_ret.err_value)
-
-        ai = ask_ret.ok_value
-        return 200, BlogAiTitleOut(provider=ai.provider, model=ai.model, titles=ai.titles, content=ai.content)
-
-    @staticmethod
-    @router.post("/ai/write", response={200: BlogAiWriteOut, 400: ErrorOut, 500: ErrorOut})
-    def create_ai_write(request: HttpRequest, input: BlogAiWriteIn):
-        log.info("request")
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        ask_ret = ask_blog_write_ai(user_id, input.html, input.context, input.instruction, input.provider)
-        if ask_ret.is_err:
-            message = ask_ret.err_value.message
-            match ask_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ask_ret.err_value)
-
-        ai = ask_ret.ok_value
-        return 200, BlogAiWriteOut(provider=ai.provider, model=ai.model, mode=ai.mode, html=ai.html)
-
-    @staticmethod
     @router.get("/me", response={200: BlogListOut, 400: ErrorOut, 500: ErrorOut})
     def list_me(request: HttpRequest, input: Query[SearchIn]):
         log.info("request", input=input)
@@ -392,13 +237,168 @@ class BlogAPI:
         if delete_ret.is_err:
             message = delete_ret.err_value.message
             match delete_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case ValidationError():
                     return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
                     assert_never(delete_ret.err_value)
 
         return 200, SuccessOut(message="OK")
+
+    @staticmethod
+    @router.post("/ai/proofread", response={200: BlogAiProofreadOut, 400: ErrorOut, 500: ErrorOut})
+    def create_ai_proofread(request: HttpRequest, input: BlogAiProofreadIn):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ask_ret = ask_blog_proofread_ai(user_id, input.html, input.instruction, input.provider)
+        if ask_ret.is_err:
+            message = ask_ret.err_value.message
+            match ask_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ask_ret.err_value)
+
+        ai = ask_ret.ok_value
+        return 200, BlogAiProofreadOut(provider=ai.provider, model=ai.model, edits=[BlogAiEditOut(kind=e.kind, before=e.before, after=e.after, reason=e.reason) for e in ai.edits])
+
+    @staticmethod
+    @router.post("/ai/format", response={200: BlogAiFormatOut, 400: ErrorOut, 500: ErrorOut})
+    def create_ai_format(request: HttpRequest, input: BlogAiFormatIn):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ask_ret = ask_blog_format_ai(user_id, input.html, input.kinds, input.is_text_keep, input.instruction, input.provider)
+        if ask_ret.is_err:
+            message = ask_ret.err_value.message
+            match ask_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ask_ret.err_value)
+
+        ai = ask_ret.ok_value
+        return 200, BlogAiFormatOut(provider=ai.provider, model=ai.model, html=ai.html, changes=ai.changes)
+
+    @staticmethod
+    @router.post("/ai/design", response={200: BlogAiDesignOut, 400: ErrorOut, 500: ErrorOut})
+    def create_ai_design(request: HttpRequest, input: BlogAiDesignIn):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ask_ret = ask_blog_design_ai(user_id, input.html, input.color, input.mood, input.kinds, input.instruction, input.provider)
+        if ask_ret.is_err:
+            message = ask_ret.err_value.message
+            match ask_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ask_ret.err_value)
+
+        ai = ask_ret.ok_value
+        return 200, BlogAiDesignOut(provider=ai.provider, model=ai.model, html=ai.html, changes=ai.changes)
+
+    @staticmethod
+    @router.post("/ai/title", response={200: BlogAiTitleOut, 400: ErrorOut, 500: ErrorOut})
+    def create_ai_title(request: HttpRequest, input: BlogAiTitleIn):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ask_ret = ask_blog_title_ai(user_id, input.html, input.provider)
+        if ask_ret.is_err:
+            message = ask_ret.err_value.message
+            match ask_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ask_ret.err_value)
+
+        ai = ask_ret.ok_value
+        return 200, BlogAiTitleOut(provider=ai.provider, model=ai.model, titles=ai.titles, content=ai.content)
+
+    @staticmethod
+    @router.post("/ai/write", response={200: BlogAiWriteOut, 400: ErrorOut, 500: ErrorOut})
+    def create_ai_write(request: HttpRequest, input: BlogAiWriteIn):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ask_ret = ask_blog_write_ai(user_id, input.html, input.context, input.instruction, input.provider)
+        if ask_ret.is_err:
+            message = ask_ret.err_value.message
+            match ask_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ask_ret.err_value)
+
+        ai = ask_ret.ok_value
+        return 200, BlogAiWriteOut(provider=ai.provider, model=ai.model, mode=ai.mode, html=ai.html)

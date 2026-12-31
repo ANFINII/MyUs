@@ -88,11 +88,6 @@ class QuipRepository(QuipInterface):
         return Result.ok([convert_data(obj) for obj in sorted_objs])
 
     @Result.shield_exception()
-    def get_trend_hashtags(self, since: datetime, limit: int) -> Result[list[QuipHashtagTrendData], FatalError]:
-        rows = QuipHashtag.objects.filter(filter_ban_visible("quip__author"), quip__deleted_at__isnull=True, quip__parent__isnull=True, quip__created_at__gte=since).values("name").annotate(count=Count("id")).order_by("-count", "name")[:limit]
-        return Result.ok([QuipHashtagTrendData(name=r["name"], count=r["count"]) for r in rows])
-
-    @Result.shield_exception()
     def bulk_save(self, objs: list[QuipData]) -> Result[list[int], FatalError]:
         if len(objs) == 0:
             return Result.ok([])
@@ -111,6 +106,11 @@ class QuipRepository(QuipInterface):
                 save_hashtags(model.id, obj.hashtags)
 
         return Result.ok(new_ids)
+
+    @Result.shield_exception()
+    def get_trend_hashtags(self, since: datetime, limit: int) -> Result[list[QuipHashtagTrendData], FatalError]:
+        rows = QuipHashtag.objects.filter(filter_ban_visible("quip__author"), quip__deleted_at__isnull=True, quip__parent__isnull=True, quip__created_at__gte=since).values("name").annotate(count=Count("id")).order_by("-count", "name")[:limit]
+        return Result.ok([QuipHashtagTrendData(name=r["name"], count=r["count"]) for r in rows])
 
 
 def save_images(quip_id: int, images: list[QuipImageData]) -> None:

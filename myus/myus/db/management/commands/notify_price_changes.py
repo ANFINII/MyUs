@@ -1,5 +1,5 @@
-from typing import Any
 import time
+from typing import Any
 from django.core.management.base import BaseCommand, CommandParser
 from myus.usecase.payment.subscription.core import notify_price_changes
 from myus.utils.common.logger import log
