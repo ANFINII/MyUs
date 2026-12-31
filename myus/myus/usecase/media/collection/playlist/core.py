@@ -6,7 +6,8 @@ from myus.domain.playlist.interface import FilterOption, PlaylistInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, NotFoundError, Result
-from .convert import audio_thumbnail, audio_urls, check_playlist_limit_data, get_audio_data, get_audio_ids_data, get_hidden_audio_ids_data, get_own_playlist_data, get_playlist_data, get_playlists_data, is_visible_audio, keep_hidden_audio_ids, playlist_thumbnail
+from myus.utils.functions.lock import lock_result
+from .convert import audio_thumbnail, audio_urls, get_audio_data, get_audio_ids_data, get_hidden_audio_ids_data, get_own_playlist_data, get_playlist_data, get_playlists_data, is_visible_audio, keep_hidden_audio_ids, playlist_thumbnail, save_new_playlist_data
 from .dto import PlaylistCreateDTO, PlaylistDetailDTO, PlaylistDTO, PlaylistUpdateDTO
 from ...main.audio.core import get_member_audio_ulids
 from ....user.convert import get_author_data
@@ -20,10 +21,6 @@ def get_playlists_me(user_id: int) -> Result[list[PlaylistDTO], FatalError]:
 
 @Result.shield_exception()
 def create_playlist(user_id: int, input: PlaylistCreateDTO) -> Result[str, AccessError]:
-    limit_ret = check_playlist_limit_data(user_id)
-    if limit_ret.is_err:
-        return Result.err(limit_ret.err_value)
-
     audio_ids: list[int] = []
     if len(input.audio_ulid) > 0:
         audio_ret = get_audio_data(input.audio_ulid, user_id)
@@ -37,13 +34,13 @@ def create_playlist(user_id: int, input: PlaylistCreateDTO) -> Result[str, Acces
 
         audio_ids = [audio.id]
 
-    repo = injector.get(PlaylistInterface)
     new_data = PlaylistData(id=0, ulid="", author_id=user_id, title=input.title, description="", thumbnail="", is_published=input.is_published, created_at=datetime.min, updated_at=datetime.min, audio_ids=audio_ids)
-    save_ret = repo.bulk_save([new_data])
+    save_ret = lock_result(f"playlist:{user_id}", lambda: save_new_playlist_data(new_data))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
     new_ids = save_ret.ok_value
+    repo = injector.get(PlaylistInterface)
     objs_ret = repo.bulk_get(new_ids)
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)

@@ -48,7 +48,7 @@ def get_series_list(channel_ulid: str) -> Result[list[SeriesDTO], FindError]:
 
 
 @Result.shield_exception()
-def get_series(ulid: str) -> Result[SeriesDetailDTO, FindError]:
+def get_series(user_id: int | None, ulid: str) -> Result[SeriesDetailDTO, FindError]:
     objs_ret = get_series_list_data(FilterOption(ulid=ulid))
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
@@ -75,6 +75,10 @@ def get_series(ulid: str) -> Result[SeriesDetailDTO, FindError]:
         return Result.err(medias_ret.err_value)
 
     medias = medias_ret.ok_value
+    if len(medias) == 0 and channel.owner.id != user_id:
+        log.info("no published media", ulid=ulid, user_id=user_id)
+        return Result.err(NotFoundError("error.seriesNotFound"))
+
     items = [convert_series_item(m) for m in medias]
     return Result.ok(SeriesDetailDTO(ulid=obj.ulid, media_type=obj.media_type, title=obj.title, channel=channel, items=items, candidates=[]))
 

@@ -14,6 +14,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.message import ReactionEmoji
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
+from myus.utils.functions.lock import lock_result
 from myus.utils.functions.transaction import atomic_result
 from .convert import create_mention_notification_data, get_message_data, get_published_chats_data, get_joinable_chat_data, save_message_data, delete_message_data, get_reaction_map_data, get_poll_map_data, save_poll_votes_data
 from .dto import MessageDTO, MessageLinkDTO, MessagePollCreateDTO, MessagePollUpdateDTO, MessageReactionDTO, MessageReactionToggleDTO
@@ -422,7 +423,8 @@ def vote_message_poll(user_id: int, message_ulid: str, option_ulids: list[str]) 
         log.warning("invalid options", message_ulid=message_ulid, option_ulids=option_ulids)
         return Result.err(ForbiddenError("error.pollVoteFailed"))
 
-    save_ret = atomic_result(lambda: save_poll_votes_data(user_id, poll, [option_map[u] for u in voted_option_ulids]))
+    option_ids = [option_map[u] for u in voted_option_ulids]
+    save_ret = lock_result(f"poll_vote:{obj.id}:{user_id}", lambda: atomic_result(lambda: save_poll_votes_data(user_id, poll, option_ids)))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

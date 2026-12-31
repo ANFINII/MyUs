@@ -13,7 +13,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, Result
 from myus.utils.enum.payment import CancelError, ProductType
 from myus.utils.functions.common import new_ulid
-from myus.utils.functions.token import password_fingerprint
+from myus.utils.functions.token import fingerprint
 from ..payment.membership.convert import cancel_memberships_data
 from ..payment.subscription.core import cancel_subscription
 
@@ -59,10 +59,10 @@ def create_user_data(data: UserAllData, channel_name: str) -> Result[None, Fatal
     return Result.ok(None)
 
 
-def is_same_password(fingerprint: object, password_hash: str) -> bool:
-    if not isinstance(fingerprint, str):
+def is_same_fingerprint(token_value: object, value: str) -> bool:
+    if not isinstance(token_value, str):
         return False
-    return hmac.compare_digest(fingerprint, password_fingerprint(password_hash))
+    return hmac.compare_digest(token_value, fingerprint(value))
 
 
 @Result.shield_exception()

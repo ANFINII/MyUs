@@ -126,7 +126,12 @@ class SeriesAPI:
     def get(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
-        ret = get_series(ulid)
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        ret = get_series(user_id, ulid)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:

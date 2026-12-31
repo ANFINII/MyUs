@@ -36,3 +36,9 @@ export const reloadOnPreloadError = (): void => {
     window.location.reload()
   })
 }
+
+export const reloadOnRestore = (): void => {
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) window.location.reload()
+  })
+}

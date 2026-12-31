@@ -19,7 +19,7 @@ from myus.utils.functions.map import country_locale, mail_locale
 from myus.utils.functions.token import access_token, decode_token, email_change_token, is_revoked, password_reset_token, refresh_token, revoke, signup_token
 from myus.utils.functions.transaction import atomic_result
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_password, has_username, has_weak_password
-from .convert import cancel_channel_members_data, cancel_user_contracts_data, get_active_user_data, is_same_password, create_user_data
+from .convert import cancel_channel_members_data, cancel_user_contracts_data, get_active_user_data, is_same_fingerprint, create_user_data
 from .dto import SignupDTO, EmailChangeDTO, PasswordChangeDTO, PasswordResetDTO
 from ..user.convert import save_user_setting_data
 
@@ -55,7 +55,7 @@ def verify_token(token: str, token_type: str) -> Result[int | None, FatalError]:
         log.warning("token user inactive", user_id=user_id)
         return Result.ok(None)
 
-    if not is_same_password(payload.get("pwd"), user.user.password):
+    if not is_same_fingerprint(payload.get("pwd"), user.user.password):
         log.warning("token invalidated by password change", user_id=user_id)
         return Result.ok(None)
 
@@ -341,7 +341,7 @@ def email_change_send_email(user_id: int, email: str, password: str, locale: Loc
 
         return Result.ok("")
 
-    token = email_change_token(user_id, email, user.password)
+    token = email_change_token(user_id, email, user.email, user.password)
     url = f"{create_frontend_url(locale)}/setting/email/confirm?token={token}"
     if not send_template_mail(f"registration/email/{mail}/verify", {"action_url": url}, email):
         return Result.ok("error.mailSendFailed")
@@ -368,6 +368,19 @@ def email_change_verify_token(token: str) -> Result[EmailChangeDTO | None, Fatal
     exp = payload.get("exp")
     if not isinstance(email, str) or not isinstance(jti, str) or not isinstance(exp, int):
         log.warning("invalid token", user_id=user_id)
+        return Result.ok(None)
+
+    user_ret = get_active_user_data(user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user_data = user_ret.ok_value
+    if user_data is None:
+        log.warning("not found", user_id=user_id)
+        return Result.ok(None)
+
+    if not is_same_fingerprint(payload.get("current_email"), user_data.user.email):
+        log.warning("token invalidated by email change", user_id=user_id)
         return Result.ok(None)
 
     return Result.ok(EmailChangeDTO(user_id=user_id, email=email, jti=jti, expires_at=datetime.fromtimestamp(exp, tz=UTC)))
@@ -486,10 +499,11 @@ def password_reset_send_email(email: str, locale: Locale) -> Result[str, FatalEr
     if not user_data.user.is_active:
         return Result.ok("")
 
-    token = password_reset_token(user_data.user.id, email, user_data.user.password)
+    user = user_data.user
+    token = password_reset_token(user.id, user.email, user.password)
     url = f"{create_frontend_url(locale)}/account/reset/confirm?token={token}"
     mail = mail_locale(locale).value
-    if not send_template_mail(f"registration/email/{mail}/reset", {"action_url": url}, email):
+    if not send_template_mail(f"registration/email/{mail}/reset", {"action_url": url}, user.email):
         return Result.ok("error.mailSendFailed")
 
     if settings.DEBUG:
@@ -528,8 +542,12 @@ def password_reset_verify_token(token: str) -> Result[tuple[int, str] | None, Fa
         log.warning("not found", user_id=user_id)
         return Result.ok(None)
 
-    if not is_same_password(payload.get("pwd"), user.user.password):
+    if not is_same_fingerprint(payload.get("pwd"), user.user.password):
         log.warning("token already used", user_id=user_id)
+        return Result.ok(None)
+
+    if email != user.user.email:
+        log.warning("token invalidated by email change", user_id=user_id)
         return Result.ok(None)
 
     return Result.ok((user_id, email))
