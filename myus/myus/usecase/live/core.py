@@ -51,7 +51,7 @@ def create_live(user_id: int, input: LiveCreateDTO, thumbnail: UploadedFile) -> 
         return Result.err(limit_ret.err_value)
 
     now = timezone.localtime()
-    published_at_ret = validate_published_at(input.published_at, now)
+    published_at_ret = validate_published_at(None, input.published_at, now)
     if published_at_ret.is_err:
         return Result.err(published_at_ret.err_value)
 

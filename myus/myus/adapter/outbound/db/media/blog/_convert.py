@@ -2,7 +2,8 @@ from django_ulid.models import ulid
 from myus.db.models.media import Blog
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.blog.data import BlogData
-from ..common import category_data, channel_data
+from ...category._convert import convert_data as category_data
+from ...channel._convert import convert_data as channel_data
 
 
 def convert_data(obj: Blog, hashtags: list[HashtagData]) -> BlogData:

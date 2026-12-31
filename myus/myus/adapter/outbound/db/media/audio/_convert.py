@@ -3,7 +3,8 @@ from myus.db.models.media import Audio, Hires
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.audio.data import AudioData, HiresData
 from myus.utils.enum.media import EncodeStatus
-from ..common import category_data, channel_data
+from ...category._convert import convert_data as category_data
+from ...channel._convert import convert_data as channel_data
 
 
 def convert_data(obj: Audio, hashtags: list[HashtagData]) -> AudioData:

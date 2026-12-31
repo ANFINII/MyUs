@@ -272,12 +272,13 @@
 ルールは `validation.py` の `validate` に書き、repository の `bulk_save` が保存前に必ず呼ぶ。usecase は `validate` を呼ばない。
 
 - 名前は `validate`。1つのファイルに複数あるときは `validate_xxx`
+- 確かめて `ValidationError` を返す関数は、保存する値を返すものも `validate_` で始める: `validate_published_at`
 - 引数は保存する Data、戻り値は `Result[None, ValidationError]`
 - ルールに使う定数は同じ `validation.py` に置く。メディアに共通のものは `domain/media/common.py`
 - エラーのキーは `error.titleLength` のようにドメインで分けず共通にし、判定と食い違う名前にしない
 - 確かめるのは書き込みだけ。DB から読むとき、つまり `convert_data` では確かめない
 - `bulk_save` で止まったら `FatalError` で返す
-- 保存前の値や今の日時が要るルールは `validate` とは別の関数にして引数で受け取り、usecase から呼ぶ。今の日時は usecase が `timezone.localtime()` で渡す: `validate_published_at`・`update_published_at`
+- 保存前の値や今の日時が要るルールは `validate` とは別の関数にして引数で受け取り、usecase から呼ぶ。今の日時は usecase が `timezone.localtime()` で渡す: `validate_published_at`。作成と更新で関数を分けず、作成では前の値に `None` を渡す
 - schema の `Field(max_length=...)` は、入力の形を確かめるものとして残してよい
 
 `domain/media/comic/validation.py`
