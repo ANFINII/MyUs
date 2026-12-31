@@ -67,8 +67,7 @@ class ProductRepository(ProductInterface):
         with transaction.atomic():
             models = [marshal_data(o) for o in objs]
             new_ids = get_save_new_ids(models, PRODUCT_FIELDS)
-            new_id_iter = iter(new_ids)
-            product_ids = [o.id if o.id != 0 else next(new_id_iter) for o in objs]
+            product_ids = [m.pk for m in models]
             active_prices = {p.product_id: p for p in Price.objects.filter(product_id__in=product_ids, is_active=True)}
             changed = [(product_id, o.price) for product_id, o in zip(product_ids, objs) if o.price.id == 0 and not is_same_price(active_prices.get(product_id), o.price)]
             Price.objects.filter(product_id__in=[product_id for product_id, _ in changed], is_active=True).update(is_active=False)

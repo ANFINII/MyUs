@@ -169,7 +169,7 @@ def stripe_price(subscription: stripe.Subscription) -> MoneyData:
     if len(items) == 0:
         return MoneyData(amount=0, currency=Currency.JPY)
     price = items[0].price
-    return MoneyData(amount=price.unit_amount or 0, currency=Currency(price.currency.upper()))
+    return MoneyData(amount=price.unit_amount or 0, currency=stripe_currency(price.currency))
 
 
 def stripe_price_external_id(subscription: stripe.Subscription) -> str:
@@ -185,10 +185,9 @@ def stripe_metadata(subscription: stripe.Subscription, key: str) -> str:
 
 
 def convert_stripe_subscription(subscription: stripe.Subscription) -> ProviderSubscriptionData:
-    customer = subscription.customer
     return ProviderSubscriptionData(
         external_id=subscription.id,
-        customer_id=customer if isinstance(customer, str) else customer.id,
+        customer_id=stripe_id(subscription.customer),
         user_ulid=stripe_metadata(subscription, "user_ulid"),
         provider=PaymentProvider.STRIPE,
         product_code=stripe_metadata(subscription, "product_code"),

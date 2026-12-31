@@ -45,6 +45,22 @@ NOTICE_RECENT = timedelta(days=1)
 
 
 @Result.shield_exception()
+def get_subscription_data(provider: PaymentProvider, external_id: str) -> Result[SubscriptionData | None, FatalError]:
+    repo = injector.get(SubscriptionInterface)
+    ids_ret = repo.get_ids(SubscriptionFilterOption(provider=provider.value, external_id=external_id), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0] if len(objs) > 0 else None)
+
+
+@Result.shield_exception()
 def get_active_subscription_data(user_id: int) -> Result[SubscriptionData | None, FatalError]:
     repo = injector.get(SubscriptionInterface)
     ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id, product_type=ProductType.PLAN), SubscriptionSortOption(is_asc=False), SubscriptionPageOption())
@@ -202,18 +218,12 @@ def cancel_subscription_data(user_id: int, subscription: SubscriptionData) -> Re
 
 @Result.shield_exception()
 def save_provider_subscription_data(provider_subscription: ProviderSubscriptionData, occurred_at: datetime) -> Result[None, CommandError]:
-    repo = injector.get(SubscriptionInterface)
-    before_ids_ret = repo.get_ids(SubscriptionFilterOption(provider=provider_subscription.provider.value, external_id=provider_subscription.external_id), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
-    if before_ids_ret.is_err:
-        return Result.err(before_ids_ret.err_value)
+    before_ret = get_subscription_data(provider_subscription.provider, provider_subscription.external_id)
+    if before_ret.is_err:
+        return Result.err(before_ret.err_value)
 
-    before_ids = before_ids_ret.ok_value
-    befores_ret = repo.bulk_get(before_ids)
-    if befores_ret.is_err:
-        return Result.err(befores_ret.err_value)
-
-    befores = befores_ret.ok_value
-    is_active_before = len(befores) > 0 and befores[0].status == SubscriptionStatus.ACTIVE
+    before = before_ret.ok_value
+    is_active_before = before is not None and before.status == SubscriptionStatus.ACTIVE
 
     command_ret = save_subscription_event_data(provider_subscription, occurred_at)
     if command_ret.is_err:
@@ -471,22 +481,16 @@ def notify_membership_joined_data(state: ActiveSubscription) -> Result[bool, Fat
         log.error("not found", external_id=detail.external_id, user_ulid=detail.user_ulid)
         return Result.ok(False)
 
-    repo = injector.get(SubscriptionInterface)
-    ids_ret = repo.get_ids(SubscriptionFilterOption(provider=detail.provider.value, external_id=detail.external_id), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+    obj_ret = get_subscription_data(detail.provider, detail.external_id)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    ids = ids_ret.ok_value
-    objs_ret = repo.bulk_get(ids)
-    if objs_ret.is_err:
-        return Result.err(objs_ret.err_value)
-
-    objs = objs_ret.ok_value
-    if len(objs) == 0:
+    obj = obj_ret.ok_value
+    if obj is None:
         log.error("not found", external_id=detail.external_id)
         return Result.ok(False)
 
-    product_ret = get_price_product_data(objs[0].price_id)
+    product_ret = get_price_product_data(obj.price_id)
     if product_ret.is_err:
         return Result.err(product_ret.err_value)
 
@@ -494,7 +498,7 @@ def notify_membership_joined_data(state: ActiveSubscription) -> Result[bool, Fat
     if product is None or product.type != ProductType.MEMBERSHIP:
         return Result.ok(False)
 
-    price = find_price(product, objs[0].price_id)
+    price = find_price(product, obj.price_id)
     name_ret = get_product_name_data(product)
     if name_ret.is_err:
         return Result.err(name_ret.err_value)
@@ -564,22 +568,16 @@ def notify_payment_failed_data(provider: PaymentProvider, user_ulid: str, extern
         log.error("not found", external_id=external_id, user_ulid=user_ulid)
         return Result.ok(False)
 
-    repo = injector.get(SubscriptionInterface)
-    ids_ret = repo.get_ids(SubscriptionFilterOption(provider=provider.value, external_id=external_id), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+    obj_ret = get_subscription_data(provider, external_id)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    ids = ids_ret.ok_value
-    objs_ret = repo.bulk_get(ids)
-    if objs_ret.is_err:
-        return Result.err(objs_ret.err_value)
-
-    objs = objs_ret.ok_value
-    if len(objs) == 0:
+    obj = obj_ret.ok_value
+    if obj is None:
         log.error("not found", external_id=external_id)
         return Result.ok(False)
 
-    product_ret = get_price_product_data(objs[0].price_id)
+    product_ret = get_price_product_data(obj.price_id)
     if product_ret.is_err:
         return Result.err(product_ret.err_value)
 
