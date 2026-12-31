@@ -1,8 +1,9 @@
-from myus.utils.functions.common import new_ulid
 from django.contrib import admin
 from django.db import models
+from myus.utils.functions.common import new_ulid
 from .interaction import Message, Comment, Quip
 from .media import Video, Audio, Blog, Comic, Picture, Chat
+from .product import Price
 from .user import User, Follow
 
 
@@ -17,6 +18,7 @@ notification_type_model = {
     "comment": Comment,
     "message": Message,
     "quip"   : Quip,
+    "price"  : Price,
 }
 
 

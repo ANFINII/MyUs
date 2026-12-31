@@ -115,8 +115,7 @@ const mediaListParams = (query: Record<string, string>) => {
 }
 
 const manageListParams = async (queryClient: QueryClient, search: Record<string, string>) => {
-  const channels = await queryClient.query(channelsQuery())
-  await queryClient.query(categoriesQuery())
+  const [channels] = await Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
   return { ...listParams(search), ...meParams(search), channel: search.channel || channels[0]?.ulid }
 }
 
@@ -246,6 +245,7 @@ export const settingMypageLoader = async ({ queryClient }: PageLoad<object>) => 
   const [, channels] = await Promise.all([queryClient.query(settingMypageQuery()), queryClient.query(channelsQuery()), queryClient.query(paymentSellerQuery())])
   return Promise.all(channels.flatMap((c) => [queryClient.query(paymentMembershipQuery(c.ulid)), queryClient.query(paymentAdShareChannelQuery(c.ulid))]))
 }
+export const settingMypageEditLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingMypageQuery())
 export const settingCustomLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingCustomQuery())
 export const settingNotificationLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingNotificationQuery())
 export const settingPasswordLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(userQuery())
@@ -270,7 +270,7 @@ export const manageChannelLoader = ({ queryClient, params }: PageLoad<{ ulid: st
     queryClient.query(paymentSellerQuery()),
   ])
 export const manageCreateLoader = ({ queryClient }: PageLoad<object>) => Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
-export const manageBlogCreateLoader = ({ queryClient }: PageLoad<object>) =>
+export const manageSaleCreateLoader = ({ queryClient }: PageLoad<object>) =>
   Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery()), queryClient.query(paymentSellerQuery())])
 export const manageAdvertiseCreateLoader = ({ queryClient }: PageLoad<object>) =>
   Promise.all([queryClient.query(manageAdvertisesQuery({})), queryClient.query(paymentAdPriceQuery(AD_PRICE_PARAMS))])
@@ -305,13 +305,13 @@ export const manageSeriesListLoader = async ({ queryClient, search }: PageLoad<o
 export const manageVideoLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) =>
   Promise.all([queryClient.query(manageVideoQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
 export const manageAudioLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) =>
-  Promise.all([queryClient.query(manageAudioQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
+  Promise.all([queryClient.query(manageAudioQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery()), queryClient.query(paymentSellerQuery())])
 export const manageBlogLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) =>
   Promise.all([queryClient.query(manageBlogQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery()), queryClient.query(paymentSellerQuery())])
 export const manageComicLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) =>
   Promise.all([queryClient.query(manageComicQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery()), queryClient.query(paymentSellerQuery())])
 export const managePictureLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) =>
-  Promise.all([queryClient.query(managePictureQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
+  Promise.all([queryClient.query(managePictureQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery()), queryClient.query(paymentSellerQuery())])
 export const manageChatLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) =>
   Promise.all([queryClient.query(manageChatQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery()), queryClient.query(paymentSellerQuery())])
 export const manageAdvertiseLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(manageAdvertiseQuery(params.ulid))
