@@ -6,7 +6,7 @@ from django.utils import timezone
 from myus.domain.live.interface import LiveInterface
 from myus.domain.media.video.live.interface import FilterOption as VideoLiveFilterOption
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
-from myus.domain.media.validation import validate_published_at, validate_update_published_at
+from myus.domain.media.validation import validate_published_at
 from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
 from myus.injectors.container import injector
@@ -38,7 +38,7 @@ from ....payment.subscription.convert import get_plan_data
 
 @Result.shield_exception()
 def create_video(user_id: int, input: VideoCreateDTO, thumbnail: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
-    published_at_ret = validate_published_at(input.published_at, timezone.localtime())
+    published_at_ret = validate_published_at(None, input.published_at, timezone.localtime())
     if published_at_ret.is_err:
         return Result.err(published_at_ret.err_value)
 
@@ -351,7 +351,7 @@ def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, thumbnail: Uplo
         if limited_ret.is_err:
             return Result.err(limited_ret.err_value)
 
-    published_at_ret = validate_update_published_at(obj.published_at, input.published_at, timezone.localtime())
+    published_at_ret = validate_published_at(obj.published_at, input.published_at, timezone.localtime())
     if published_at_ret.is_err:
         return Result.err(published_at_ret.err_value)
 
