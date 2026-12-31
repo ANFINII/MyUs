@@ -1,5 +1,6 @@
 import { useState, createContext, useEffect, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { reloadOnRestore } from 'lib/version'
 import { getUserMe } from 'api/internal/user'
 import { UserOut } from 'api/schema/user'
 import { AudioBarColor, BarColor, SoundMode, PlayerColor } from 'utils/constants/enum'
@@ -41,9 +42,7 @@ export function UserProvider(props: Props): React.JSX.Element {
   const resetUser = () => {
     queryClient.clear()
     setUser(initUser)
-    window.addEventListener('pageshow', (e) => {
-      if (e.persisted) window.location.reload()
-    })
+    reloadOnRestore()
   }
 
   const value = { user, resetUser, updateUser }
