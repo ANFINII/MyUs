@@ -1,5 +1,5 @@
-from typing import Any
 import json
+from typing import Any
 from pathlib import Path
 from django.core.management.base import BaseCommand
 from config.env import BASE_DIR

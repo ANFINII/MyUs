@@ -12,12 +12,13 @@ from myus.domain.message.reaction.interface import FilterOption as ReactionFilte
 from myus.domain.user.interface import FilterOption as UserFilterOption, PageOption as UserPageOption, SortOption as UserSortOption, UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import FatalError, Result
+from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.message import ReactionEmoji
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.common import get_mention_ulids
 from .dto import MessageDTO, MessagePollDTO, MessagePollOptionDTO, MessageReactionDTO
 from ....notification.convert import create_notification_data, delete_notification_data
+from ....payment.membership.convert import get_chat_joinable_data
 from ....user.convert import get_author_map_data
 
 
@@ -56,6 +57,29 @@ def get_published_chats_data(chat_ids: list[int]) -> Result[list[ChatData], Fata
 
     ids = ids_ret.ok_value
     return repo.bulk_get(ids)
+
+
+@Result.shield_exception()
+def get_joinable_chat_data(message: MessageData, user_id: int, not_found: str) -> Result[ChatData, AccessError]:
+    chats_ret = get_published_chats_data([message.chat_id])
+    if chats_ret.is_err:
+        return Result.err(chats_ret.err_value)
+
+    chats = chats_ret.ok_value
+    if len(chats) == 0:
+        log.warning("not found", chat_id=message.chat_id)
+        return Result.err(NotFoundError(not_found))
+
+    joinable_ret = get_chat_joinable_data(chats[0], user_id)
+    if joinable_ret.is_err:
+        return Result.err(joinable_ret.err_value)
+
+    is_joinable = joinable_ret.ok_value
+    if not is_joinable:
+        log.warning("not joinable", message_ulid=message.ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.chatNotPurchased"))
+
+    return Result.ok(chats[0])
 
 
 @Result.shield_exception()

@@ -1,5 +1,5 @@
-from typing import Any
 import time
+from typing import Any
 from django.core.management.base import BaseCommand, CommandParser
 from django.db import close_old_connections
 from myus.usecase.payment.event.core import process_payment_events

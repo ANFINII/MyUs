@@ -2,9 +2,9 @@ import json
 import logging
 import re
 import sentry_sdk
-from django.core.exceptions import DisallowedHost
 from typing import Any
 from sentry_sdk.integrations.logging import LoggingIntegration, ignore_logger
+from django.core.exceptions import DisallowedHost
 
 
 TRACEBACK_FRAME = re.compile(r'File "([^"]+)", line (\d+), in (\S+)')

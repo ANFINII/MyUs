@@ -1,5 +1,5 @@
-from typing import Any
 import csv
+from typing import Any
 from datetime import date, datetime, time, timedelta
 from django.core.management.base import BaseCommand, CommandParser
 from django.utils import timezone

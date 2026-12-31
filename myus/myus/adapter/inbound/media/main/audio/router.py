@@ -127,26 +127,6 @@ class AudioAPI:
         return 200, data
 
     @staticmethod
-    @router.get("/hires", response={200: HiresListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_hires(request: HttpRequest):
-        log.info("request")
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        ulids_ret = get_hires_ulids(user_id)
-        if ulids_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        ulids = ulids_ret.ok_value
-        return 200, HiresListOut(ulids=ulids)
-
-    @staticmethod
     @router.get("/{ulid}", response={200: AudioDetailsOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest, ulid: str, search: str = ""):
         log.info("request", ulid=ulid, search=search)
@@ -263,16 +243,36 @@ class AudioAPI:
         if delete_ret.is_err:
             message = delete_ret.err_value.message
             match delete_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case ValidationError():
                     return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
                     assert_never(delete_ret.err_value)
 
         return 200, SuccessOut(message="OK")
+
+    @staticmethod
+    @router.get("/hires", response={200: HiresListOut, 400: ErrorOut, 500: ErrorOut})
+    def list_hires(request: HttpRequest):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ulids_ret = get_hires_ulids(user_id)
+        if ulids_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        ulids = ulids_ret.ok_value
+        return 200, HiresListOut(ulids=ulids)
 
     @staticmethod
     @router.get("/{ulid}/hires", response={200: HiresUrlOut, 400: ErrorOut, 500: ErrorOut})
@@ -291,10 +291,10 @@ class AudioAPI:
         if url_ret.is_err:
             message = url_ret.err_value.message
             match url_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case ForbiddenError():
                     return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
@@ -320,10 +320,10 @@ class AudioAPI:
         if url_ret.is_err:
             message = url_ret.err_value.message
             match url_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case ForbiddenError():
                     return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
