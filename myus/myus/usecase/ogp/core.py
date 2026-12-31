@@ -1,6 +1,8 @@
 from django.conf import settings
+from myus.domain.channel.interface import ChannelInterface
 from myus.domain.media.blog.data import BlogData
 from myus.domain.media.common import FilterOption, PageOption, SortOption
+from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FindError, NotFoundError, Result
 from myus.utils.enum.media import MediaType
@@ -184,18 +186,33 @@ def get_quip_ogp(ulid: str) -> Result[OgpDTO, FindError]:
         log.error("not found", ulid=ulid, author_id=quip.author_id)
         return Result.err(NotFoundError("error.userNotFound"))
 
+    nickname = author.user.nickname
+    avatar = author.user.avatar
+    if quip.channel_id is not None:
+        channels_ret = injector.get(ChannelInterface).bulk_get([quip.channel_id])
+        if channels_ret.is_err:
+            return Result.err(channels_ret.err_value)
+
+        channels = channels_ret.ok_value
+        if len(channels) == 0:
+            log.error("not found", ulid=ulid, channel_id=quip.channel_id)
+            return Result.err(NotFoundError("error.channelNotFound"))
+
+        nickname = channels[0].name
+        avatar = channels[0].avatar
+
     has_image = len(quip.images) > 0
     quip_title = " ".join(quip.text.split())[:OGP_QUIP_TITLE_MAX]
     data = OgpDTO(
-        title=quip_title if len(quip_title) > 0 else author.user.nickname,
-        name=author.user.nickname if len(quip_title) > 0 else "",
+        title=quip_title if len(quip_title) > 0 else nickname,
+        name=nickname if len(quip_title) > 0 else "",
         description=quip.text[:OGP_QUIP_MAX],
-        image=create_url(quip.images[0].image) if has_image else create_url(author.user.avatar),
+        image=create_url(quip.images[0].image) if has_image else create_url(avatar),
         url=f"{settings.FRONTEND_URL}/quip/{quip.ulid}",
         type="article",
         card="summary_large_image" if has_image else "summary",
         schema="SocialMediaPosting",
-        author=author.user.nickname,
+        author=nickname,
         published_at=quip.created_at,
         body="",
         is_free=True,
