@@ -33,7 +33,7 @@ interface Props {
 }
 
 export default function AiPanel(props: Props): React.JSX.Element {
-  const { editor, context, provider, providers, tab, onProvider, onTab } = props
+  const { editor, context, provider, providers, tab, onTab, onProvider } = props
 
   const { t } = useTranslation()
   const { handleToast } = useToast()

@@ -8,16 +8,16 @@ export const postMessage = async (request: MessageCreateIn): Promise<ApiOut<Mess
   return await apiOut(apiClient('json').post(apiMessages, camelSnake(request)))
 }
 
+export const getMessageReplies = async (ulid: string): Promise<ApiOut<MessageOut[]>> => {
+  return await apiOut(apiClient('json').get(apiMessage(ulid)))
+}
+
 export const putMessage = async (ulid: string, request: MessageUpdateIn): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').put(apiMessage(ulid), camelSnake(request)))
 }
 
 export const deleteMessage = async (ulid: string): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').delete(apiMessage(ulid)))
-}
-
-export const getMessageReplies = async (ulid: string): Promise<ApiOut<MessageOut[]>> => {
-  return await apiOut(apiClient('json').get(apiMessage(ulid)))
 }
 
 export const postMessageReaction = async (ulid: string, request: MessageReactionIn): Promise<ApiOut<MessageReactionOut>> => {

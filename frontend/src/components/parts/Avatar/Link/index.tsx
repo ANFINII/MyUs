@@ -14,7 +14,7 @@ interface Props {
 }
 
 export default function AvatarLink(props: Props): React.JSX.Element {
-  const { src, size = 'm', ulid, title, tab, className } = props
+  const { size = 'm', src, ulid, title, tab, className } = props
 
   const sizeValue = size === 's' ? '36' : size === 'm' ? '40' : '48'
 

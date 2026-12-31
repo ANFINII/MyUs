@@ -116,7 +116,7 @@ interface Props {
 }
 
 export default function TextEditor(props: Props): React.JSX.Element {
-  const { label, value, context = '', error, className, required = false, isAi = false, provider, onChange, onProvider } = props
+  const { label, value, context = '', error, className, required = false, isAi = false, provider, onProvider, onChange } = props
 
   const { user } = useUser()
   const { aiProvider, aiProviders, handleAiProvider } = useAi({ provider })

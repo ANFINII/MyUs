@@ -43,10 +43,10 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
-  const { formatDatetime } = useDatetime()
-  const { handleFilter: handleQueryFilter } = useListQuery()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
+  const { formatDatetime } = useDatetime()
+  const { handleFilter: handleQueryFilter } = useListQuery()
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageSeriesAll, async (ulids) => Result.combine(await Promise.all(ulids.map((ulid) => deleteSeries(ulid)))))
   const [isModal, setIsModal] = useState<boolean>(false)
   const [search, setSearch] = useState<string>('')

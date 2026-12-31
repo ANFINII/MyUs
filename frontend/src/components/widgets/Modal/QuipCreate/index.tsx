@@ -44,10 +44,10 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
-  const { formatTimeAgo } = useDatetime()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { loading: isMediaLoading, handleLoading: handleMediaLoading } = useLoading()
+  const { formatTimeAgo } = useDatetime()
   const mediaRequestRef = useRef<number>(0)
   const imageRef = useRef<HTMLInputElement>(null)
   const [channelUlid, setChannelUlid] = useState<string>('')
@@ -68,6 +68,7 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
   const textLength = quipTextLength(text)
   const isOver = textLength > QUIP_TEXT_MAX
   const attachedUlids = mediaLinkItems(text).map((item) => item.ulid)
+
   const handleImage = () => imageRef.current?.click()
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannelUlid(e.target.value)
 

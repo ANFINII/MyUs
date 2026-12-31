@@ -24,9 +24,9 @@ export default function AdShareInput(props: Props): React.JSX.Element {
 
   const queryClient = useQueryClient()
   const { t } = useTranslation()
-  const { formatNumericDate } = useDatetime()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
+  const { formatNumericDate } = useDatetime()
 
   const isSellerHint = canEnable && !seller.isEnabled
 

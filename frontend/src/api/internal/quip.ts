@@ -18,12 +18,12 @@ export const getQuipTrend = async (params: QuipTimelineIn): Promise<ApiOut<QuipO
   return await apiOut(apiClient('json').get(apiQuipTrend, { params }))
 }
 
-export const getQuipBookmarks = async (params: QuipTimelineIn): Promise<ApiOut<QuipOut[]>> => {
-  return await apiOut(apiClient('json').get(apiQuipBookmarks, { params }))
-}
-
 export const getQuipHashtagTrend = async (): Promise<ApiOut<QuipHashtagTrendOut[]>> => {
   return await apiOut(apiClient('json').get(apiQuipHashtagTrend))
+}
+
+export const getQuipBookmarks = async (params: QuipTimelineIn): Promise<ApiOut<QuipOut[]>> => {
+  return await apiOut(apiClient('json').get(apiQuipBookmarks, { params }))
 }
 
 export const getQuips = async (params: QuipListIn): Promise<ApiOut<QuipOut[]>> => {

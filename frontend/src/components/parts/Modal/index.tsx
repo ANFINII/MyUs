@@ -24,7 +24,7 @@ interface Props {
 }
 
 export default function Modal(props: Props): React.JSX.Element {
-  const { open, onClose, title, children, actions, footer, size = 'm', className } = props
+  const { open, onClose, title, actions, footer, size = 'm', className, children } = props
 
   const handleBack = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) onClose()

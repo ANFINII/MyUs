@@ -22,8 +22,8 @@ export default function Write(props: Props): React.JSX.Element {
   const { editor, context, provider } = props
 
   const { t } = useTranslation()
-  const { isAsking, handleAiBlogWrite } = useAi({ provider })
   const { handleToast } = useToast()
+  const { isAsking, handleAiBlogWrite } = useAi({ provider })
   const [instruction, setInstruction] = useState<string>('')
 
   const isSelection = useEditorState({ editor, selector: ({ editor: e }) => !e.state.selection.empty })

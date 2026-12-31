@@ -24,22 +24,6 @@ export const getUserMe = async (): Promise<ApiOut<UserOut>> => {
   return await apiOut(apiClient('json').get(apiUserMe))
 }
 
-export const getUserpage = async (ulid: string): Promise<ApiOut<UserpageOut>> => {
-  return await apiOut(apiClient('json').get(apiUserpage(ulid)))
-}
-
-export const postUserpageView = async (ulid: string): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').post(apiUserpageView(ulid)))
-}
-
-export const getUserpageMedia = async (ulid: string, channelUlid: string, params: SearchIn): Promise<ApiOut<UserpageMediaOut>> => {
-  return await apiOut(apiClient('json').get(apiUserpageMedia(ulid), { params: { ...params, channel: channelUlid } }))
-}
-
-export const getUserpageAdvertises = async (ulid: string, params: SearchIn): Promise<ApiOut<AdvertiseListOut>> => {
-  return await apiOut(apiClient('json').get(apiUserpageAdvertises(ulid), { params }))
-}
-
 export const getSearchTags = async (): Promise<ApiOut<SearchTagOut[]>> => {
   return await apiOut(apiClient('json').get(apiSearchTags))
 }
@@ -70,4 +54,20 @@ export const putNotification = async (request: NotificationIn): Promise<ApiOut<S
 
 export const deleteNotification = async (request: NotificationIn): Promise<ApiOut<SuccessOut>> => {
   return await apiOut(apiClient('json').delete(apiNotifications, { data: camelSnake(request) }))
+}
+
+export const getUserpage = async (ulid: string): Promise<ApiOut<UserpageOut>> => {
+  return await apiOut(apiClient('json').get(apiUserpage(ulid)))
+}
+
+export const getUserpageMedia = async (ulid: string, channelUlid: string, params: SearchIn): Promise<ApiOut<UserpageMediaOut>> => {
+  return await apiOut(apiClient('json').get(apiUserpageMedia(ulid), { params: { ...params, channel: channelUlid } }))
+}
+
+export const getUserpageAdvertises = async (ulid: string, params: SearchIn): Promise<ApiOut<AdvertiseListOut>> => {
+  return await apiOut(apiClient('json').get(apiUserpageAdvertises(ulid), { params }))
+}
+
+export const postUserpageView = async (ulid: string): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').post(apiUserpageView(ulid)))
 }

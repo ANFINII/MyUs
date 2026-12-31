@@ -38,9 +38,9 @@ export default function ManagePlaylists(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
-  const { formatDatetime } = useDatetime()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
+  const { formatDatetime } = useDatetime()
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.mediaPlaylists, async (ulids) => Result.combine(await Promise.all(ulids.map((ulid) => deletePlaylist(ulid)))))
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isPublished, setIsPublished] = useState<boolean>(false)

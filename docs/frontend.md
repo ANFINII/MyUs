@@ -145,7 +145,8 @@ components/pages/media/video/
 
 `useRouter` → `useQueryClient` → `useTranslation` → `useUser` → `useToast` → `useLoading` → `useRequired` → `useApiError`
 
-- `useDatetime` などのほかの hooks は `useUser` と `useToast` の間に置く
+- `useScrollbar()` のように引数も戻り値も無い hooks は一番上に置く
+- よく使う上の hooks を先に並べ、`useDatetime` などのほかの hooks はその下に置く
 - `usePagination(total, page)` のように引数を取る hooks は一番下に置く
 - `useState` の値や setter を引数に取る hooks は、`useState` の下に置いてよい
 - hooks のまとまりの中には空行を入れない。1行の hooks は続けて書く
@@ -155,11 +156,11 @@ const router = useRouter()
 const queryClient = useQueryClient()
 const { t } = useTranslation()
 const { user } = useUser()
-const { formatDatetime } = useDatetime()
 const { handleToast } = useToast()
 const { loading, handleLoading } = useLoading()
 const { error, validate } = useRequired()
 const { message, handleError } = useApiError()
+const { formatDatetime } = useDatetime()
 const { currentPage, totalPages, handlePage } = usePagination(total, page)
 ```
 

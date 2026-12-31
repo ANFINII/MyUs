@@ -17,7 +17,7 @@ interface Props {
 }
 
 export default function CommentInput(props: Props): React.JSX.Element {
-  const { loading, value, onChange, onClick, onCancel } = props
+  const { value, loading, onChange, onClick, onCancel } = props
 
   const { t } = useTranslation()
   const { user } = useUser()

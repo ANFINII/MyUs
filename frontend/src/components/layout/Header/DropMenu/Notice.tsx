@@ -29,8 +29,8 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
-  const { updateNotifications, handleNotification } = useNotification()
   const { handleToast } = useToast()
+  const { updateNotifications, handleNotification } = useNotification()
 
   const handleRouter = (url: string) => {
     router.push(url)
