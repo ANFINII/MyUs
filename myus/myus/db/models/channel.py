@@ -1,5 +1,5 @@
-from myus.utils.functions.common import new_ulid
 from django.db import models
+from myus.utils.functions.common import new_ulid
 from myus.utils.functions.file import avatar_upload
 from .user import User
 

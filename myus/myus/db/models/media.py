@@ -1,8 +1,8 @@
-from myus.utils.functions.common import new_ulid
 from django.contrib import admin
 from django.db import models
 from myus.utils.constants.choice import ENCODE_STATUS_CHOICES, VIDEO_TYPE_CHOICES
 from myus.utils.enum.media import EncodeStatus
+from myus.utils.functions.common import new_ulid
 from myus.utils.functions.file import audio_upload, comic_storage, comic_upload, hires_upload, thumbnail_upload, picture_storage, private_storage, video_upload
 from .base import MediaModel
 from .channel import Channel

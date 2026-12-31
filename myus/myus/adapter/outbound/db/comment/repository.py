@@ -14,7 +14,7 @@ COMMENT_FIELDS = ["author_id", "parent_id", "type_no", "type_name", "object_id",
 
 class CommentRepository(CommentInterface):
     def queryset(self) -> QuerySet[Comment]:
-        return Comment.objects.select_related("author", "parent").annotate(like_count=like_count_expression(LikeObjectType.COMMENT))
+        return Comment.objects.annotate(like_count=like_count_expression(LikeObjectType.COMMENT))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:

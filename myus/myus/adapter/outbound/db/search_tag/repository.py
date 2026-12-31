@@ -14,7 +14,7 @@ SEARCH_TAG_FIELDS = ["author_id", "sequence", "name"]
 
 class SearchTagRepository(SearchTagInterface):
     def queryset(self) -> QuerySet[SearchTag]:
-        return SearchTag.objects.select_related("author")
+        return SearchTag.objects.all()
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
