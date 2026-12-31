@@ -411,7 +411,7 @@
 - 参加できるのは、期限内の購入がある人と投稿者だけ。判定は `get_chat_joinable_data`。読む・書き込む・WebSocket でつなぐのすべてで確かめる
   - 詳細 `GET /media/chat/{ulid}` は、`sale_ends_on` と、買った人には参加できる期限 `expires_at` も返す。参加できる期限はチャットの詳細の欄に出す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする
   - スレッドの返信 `GET /media/interaction/message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、参加できる期限が切れてもできる
-  - WebSocket は、Cookie の `access_token` でユーザーを確かめ、参加できない人の接続を閉じる。つないだあとも、メッセージを配るときに確かめ直す。確かめ直すのは1分 `JOINABLE_CHECK_SECONDS` に1回まで。ライブのコメントも同じ
+  - WebSocket は、Cookie の `access_token` でユーザーを確かめ、参加できない人の接続を閉じる。つないだあとも、メッセージを配るときに確かめ直す。確かめ直すのは1分 `JOINABLE_CHECK_SECONDS` に1回まで
   - 返信とメンションの通知は、参加できないチャットのものを一覧に出さない。買い直すとまた出る
 - 詳細画面では、参加できない人にはメッセージの欄の代わりに購入の枠 `widgets/Paywall` を出し、WebSocket につながない。参加できる期限と、販売の締め切りがあれば締め切りを枠とモーダルに出す。締め切りを過ぎたら、購入のボタンの代わりに「販売は終わりました」と出す。締め切りの日は、日付だけを今日の日付と比べる
 - 購入した人がいるときは、販売の締め切りを早めることもできない `error.salePeriodShortened`

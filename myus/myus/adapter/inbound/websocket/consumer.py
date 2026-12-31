@@ -7,7 +7,6 @@ from myus.usecase.auth.core import verify_token
 from myus.usecase.live.core import is_joinable_live
 from myus.usecase.media.main.chat.core import is_joinable_chat
 from myus.utils.common.logger import log
-from myus.utils.common.result import FatalError, Result
 
 
 JOINABLE_CHECK_SECONDS = 60
@@ -46,26 +45,23 @@ class NotificationConsumer(BroadcastConsumer):
         self.join_group(f"notification_{user_id}")
 
 
-class JoinableConsumer(BroadcastConsumer):
-    group_prefix = ""
+class ChatConsumer(BroadcastConsumer):
     ulid = ""
     user_id: int | None = None
     checked_at = 0.0
 
-    def get_joinable(self) -> Result[bool, FatalError]:
-        raise NotImplementedError
-
     def is_joinable(self) -> bool:
-        joinable_ret = self.get_joinable()
+        joinable_ret = is_joinable_chat(self.user_id, self.ulid)
         if joinable_ret.is_err:
             return False
 
         is_joinable = joinable_ret.ok_value
         if not is_joinable:
             log.warning("not joinable", ulid=self.ulid, user_id=self.user_id)
+            return False
 
         self.checked_at = time.monotonic()
-        return is_joinable
+        return True
 
     def connect(self) -> None:
         self.ulid = self.scope["url_route"]["kwargs"]["ulid"]
@@ -80,28 +76,39 @@ class JoinableConsumer(BroadcastConsumer):
             self.close()
             return
 
-        self.join_group(f"{self.group_prefix}_{self.ulid}")
+        self.join_group(f"chat_detail_{self.ulid}")
 
     def broadcast_message(self, event: dict[str, object]) -> None:
+        if len(self.room_group_name) == 0:
+            return
+
         if time.monotonic() - self.checked_at >= JOINABLE_CHECK_SECONDS and not self.is_joinable():
+            async_to_sync(self.channel_layer.group_discard)(self.room_group_name, self.channel_name)
+            self.room_group_name = ""
             self.close()
             return
 
         super().broadcast_message(event)
 
 
-class ChatConsumer(JoinableConsumer):
-    group_prefix = "chat_detail"
+class LiveConsumer(BroadcastConsumer):
+    def connect(self) -> None:
+        ulid = self.scope["url_route"]["kwargs"]["ulid"]
+        token = self.scope["cookies"].get("access_token", "")
+        user_id_ret = verify_token(token, "access")
+        user_id = None if user_id_ret.is_err else user_id_ret.ok_value
+        joinable_ret = is_joinable_live(user_id, ulid)
+        if joinable_ret.is_err:
+            self.close()
+            return
 
-    def get_joinable(self) -> Result[bool, FatalError]:
-        return is_joinable_chat(self.user_id, self.ulid)
+        is_joinable = joinable_ret.ok_value
+        if not is_joinable:
+            log.warning("not joinable", ulid=ulid, user_id=user_id)
+            self.close()
+            return
 
-
-class LiveConsumer(JoinableConsumer):
-    group_prefix = "live"
-
-    def get_joinable(self) -> Result[bool, FatalError]:
-        return is_joinable_live(self.user_id, self.ulid)
+        self.join_group(f"live_{ulid}")
 
 
 websocket_urlpatterns = [
