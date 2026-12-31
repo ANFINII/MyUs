@@ -204,6 +204,8 @@ flowchart TB
   - 要求や失敗の記録は、届く順番の判断に使う日時 `last_occurred_at` を変えない
 - 解約の取り消し `DELETE /payment/subscription/cancel`・`revoke_cancellation`：解約予定のときだけ受け付け、Stripe の期間の終わりの解約の予約を `cancel_at_period_end=false` で外して、Stripe が返したサブスクリプションを集約に通す。集約は、決済会社の側で解約の日時が空に戻ったら `Subscription.CancellationRevoked.V1` を記録する。Stripe のダッシュボードで取り消したときも同じ
 - 支払方法の変更 `POST /payment/method`・`create_payment_method_session`：決済会社が用意する画面に送る。Stripe の Billing Portal を、支払方法の変更だけの流れ `payment_method_update` で開く。変更が終わると決済の画面に戻る
+  - 顧客は `PaymentCustomer` でなく、Stripe のサブスクリプションからたどる。checkout のたびに Stripe の顧客ができ、`PaymentCustomer` は最初の1つだけを持つ
+  - この画面が変えるのは顧客の既定の支払方法だけで、サブスクリプションに付いた支払方法が優先される。画面を開く前に、サブスクリプションの支払方法を顧客の既定に移してから外す
 
 ## Subscription
 - 継続課金の状態。顧客・決済会社のサブスクリプション ID・商品・今の値段 `price`・状態・期間を持つ

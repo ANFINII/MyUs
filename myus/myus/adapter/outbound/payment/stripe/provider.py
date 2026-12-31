@@ -181,9 +181,16 @@ class StripeProvider(PaymentInterface):
         return Result.ok(convert_stripe_subscription(subscription))
 
     @Result.shield_exception()
-    def create_payment_method_session(self, customer_id: str, return_url: str, locale: Locale) -> Result[PaymentMethodSessionResult, FatalError]:
+    def create_payment_method_session(self, external_id: str, return_url: str, locale: Locale) -> Result[PaymentMethodSessionResult, FatalError]:
         stripe.api_key = settings.STRIPE_SECRET_KEY
         try:
+            subscription = stripe.Subscription.retrieve(external_id)
+            customer_id = stripe_id(subscription.customer)
+            payment_method_id = stripe_id(subscription.default_payment_method)
+            if len(payment_method_id) > 0:
+                stripe.Customer.modify(customer_id, invoice_settings={"default_payment_method": payment_method_id})
+                stripe.Subscription.modify(external_id, default_payment_method="")
+
             session = stripe.billing_portal.Session.create(
                 customer=customer_id,
                 return_url=return_url,
@@ -191,7 +198,7 @@ class StripeProvider(PaymentInterface):
                 flow_data={"type": "payment_method_update", "after_completion": {"type": "redirect", "redirect": {"return_url": return_url}}},
             )
         except stripe.InvalidRequestError as e:
-            log.warning("not found", customer_id=customer_id, exc=e)
+            log.warning("not found", external_id=external_id, exc=e)
             return Result.ok(PaymentMethodSessionFailedData(error=PaymentMethodSessionError.NOT_FOUND, message=str(e)))
         except stripe.APIConnectionError as e:
             log.error("network error", exc=e)
