@@ -21,6 +21,12 @@ $dot: 12px;
   grid-template-columns: 160px minmax(0, 1fr) 56px;
   height: 36px;
   font-size: 13px;
+
+  @media screen and (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr) 56px;
+    height: auto;
+    padding: 4px 0;
+  }
 }
 
 .post_name {
@@ -39,6 +45,11 @@ $dot: 12px;
     position: absolute;
     top: 0;
     transform: translateX(-50%);
+  }
+
+  @media screen and (max-width: 760px) {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 }
 
@@ -67,6 +78,11 @@ $dot: 12px;
 .post_rate {
   font-weight: bold;
   text-align: right;
+
+  @media screen and (max-width: 760px) {
+    grid-column: 2;
+    grid-row: 1;
+  }
 }
 
 .layer {
