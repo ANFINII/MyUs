@@ -30,7 +30,7 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const ownRef = useRef<HTMLInputElement>(null)
-  const { dragIndex, dragOverIndex, dragItem } = useDragSort(items, onChange)
+  const { dragIndex, dragOverIndex, dragItem, handleMove } = useDragSort(items, onChange)
 
   const inputEl = inputRef ?? ownRef
   const isCompact = !!inputRef
@@ -42,16 +42,6 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
     const added = files.map((file) => ({ key: crypto.randomUUID(), src: previewUrl(file), file }))
     onChange([...items, ...added])
     e.target.value = ''
-  }
-
-  const handleMove = (index: number, offset: number) => () => {
-    const next = index + offset
-    if (next < 0 || next >= items.length) return
-    const moved = [...items]
-    const [item] = moved.splice(index, 1)
-    if (item === undefined) return
-    moved.splice(next, 0, item)
-    onChange(moved)
   }
 
   const handleRemove = (index: number) => () => {
@@ -80,10 +70,10 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
             <ExImage src={item.thumbnail ?? item.src} className={style.image} />
             <Badge label={String(index + 1)} color="dark" size="s" isClear className={style.number} />
             <div className={style.actions}>
-              <button type="button" className={style.action} title={t('manage.form.pagePrev')} disabled={index === 0} onClick={handleMove(index, -1)}>
+              <button type="button" className={style.action} title={t('manage.form.pagePrev')} disabled={index === 0} onClick={() => handleMove(index, -1)}>
                 <IconChevron size="14" type="left" />
               </button>
-              <button type="button" className={style.action} title={t('manage.form.pageNext')} disabled={index === items.length - 1} onClick={handleMove(index, 1)}>
+              <button type="button" className={style.action} title={t('manage.form.pageNext')} disabled={index === items.length - 1} onClick={() => handleMove(index, 1)}>
                 <IconChevron size="14" type="right" />
               </button>
               <ButtonClose title={t('action.remove')} onClick={handleRemove(index)} />

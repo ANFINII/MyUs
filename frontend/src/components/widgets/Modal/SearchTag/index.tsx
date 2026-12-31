@@ -32,7 +32,7 @@ export default function SearchTagModal(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const [input, setInput] = useState<string>('')
   const [editTags, setEditTags] = useState<SearchTagOut[]>(tags)
-  const { dragIndex, dragOverIndex, dragItem } = useDragSort(editTags, setEditTags)
+  const { dragIndex, dragOverIndex, dragItem, handleMove } = useDragSort(editTags, setEditTags)
 
   const keyword = input.trim().toLowerCase()
   const items = editTags.map((tag, index) => ({ tag, index })).filter((item) => item.tag.name.toLowerCase().includes(keyword))
@@ -40,13 +40,6 @@ export default function SearchTagModal(props: Props): React.JSX.Element {
 
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setInput(e.target.value)
   const handleDelete = (index: number) => setEditTags(editTags.filter((_, i) => i !== index))
-
-  const handleMove = (index: number, diff: number) => {
-    const target = editTags[index]
-    const other = editTags[index + diff]
-    if (!target || !other) return
-    setEditTags(editTags.map((tag, i) => (i === index ? other : i === index + diff ? target : tag)))
-  }
 
   const handleAdd = () => {
     const name = input.trim()
