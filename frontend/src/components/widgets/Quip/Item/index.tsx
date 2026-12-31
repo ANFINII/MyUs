@@ -102,7 +102,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const handleZoom = (src: string) => () => setZoomSrc(src)
   const handleZoomClose = () => setZoomSrc('')
 
-  const handleCard = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleCard = (e: React.MouseEvent<HTMLElement>) => {
     if (!isCard || (e.target as HTMLElement).closest('a, button, img') || window.getSelection()?.toString()) return
     handleReplies()
   }
@@ -194,106 +194,108 @@ export default function QuipItem(props: Props): React.JSX.Element {
   ]
 
   return (
-    <article className={style.item}>
-      {isPinnedShown && pinnedAt && (
-        <div className={style.reposter}>
-          <IconPin size="14" />
-          <span>{t('quip.pinned')}</span>
-        </div>
-      )}
-      {reposter && (
-        <div className={style.reposter}>
-          <IconRepost size="14" />
-          <span>{t('quip.reposted', { nickname: reposter.nickname })}</span>
-        </div>
-      )}
-      <div className={cx(reposter && style.repost_box)}>
-        <div className={cx(style.row, isCard && style.card)} onClick={handleCard}>
-          <div className={style.side}>
-            <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
-            {notes.length > 0 && <div className={style.line} />}
+    <>
+      <article className={cx(style.item, isCard && !reposter && style.card)} onClick={reposter ? undefined : handleCard}>
+        {isPinnedShown && pinnedAt && (
+          <div className={style.reposter}>
+            <IconPin size="14" />
+            <span>{t('quip.pinned')}</span>
           </div>
-          <VStack gap="2" className={cx(style.body, notes.length > 0 && style.has_next)}>
-            <div className={style.info}>
-              <span className={style.name}>{author.nickname}</span>
-              {channel && <span className={style.channel}>{channel.name}</span>}
-              <time>{formatTimeAgo(createdAt)}</time>
-              {editedAt && <time title={formatDatetime(editedAt)}>{t('quip.edited')}</time>}
-            </div>
-            {bodyText && (
-              <p className={style.text}>
-                {quipTextParts(bodyText).map((part, index) =>
-                  part.hashtag ? (
-                    <Link key={index} href={`/quip?hashtag=${encodeURIComponent(part.hashtag)}`} className={style.hashtag}>
-                      {part.text}
-                    </Link>
-                  ) : (
-                    part.text
-                  ),
-                )}
-              </p>
-            )}
-            {hrefs.map((href) => (
-              <div key={href} className={style.media}>
-                <LinkEmbed href={href} />
-              </div>
-            ))}
-            {images.length > 0 && (
-              <div className={style.images}>
-                {imageRows.map((row) => (
-                  <div key={row[0]?.image} className={style.image_row}>
-                    {row.map((image) => (
-                      <div
-                        key={image.image}
-                        className={style.image_box}
-                        style={{
-                          flexGrow: image.width / image.height,
-                          aspectRatio: `${image.width} / ${image.height}`,
-                          maxWidth: `${QUIP_IMAGE_MAX_HEIGHT * (image.width / image.height)}px`,
-                        }}
-                      >
-                        <ExImage src={image.thumbnail} className={style.image} onClick={handleZoom(image.image)} />
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            )}
-            <HStack className={cx(style.actions, 'fs_16')}>
-              {!isReply && (
-                <>
-                  <CountReply size="18" count={replyCount + createdCount} title={t('quip.reply.label')} disable={!user.isActive} onClick={handleReplyModal} onCount={handleReplies} />
-                  <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} size="18" count={repostCount} title={t('quip.repost')} onClick={handleRepost} />
-                </>
-              )}
-              <CountLike isRing isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
-              {!isReply && user.isActive && (
-                <button type="button" className={cx(style.bookmark, isBookmark && style.on)} title={t('quip.bookmark')} aria-label={t('quip.bookmark')} aria-pressed={isBookmark} onClick={handleBookmark}>
-                  <IconBookmark size="15" type={isBookmark ? 'on' : 'off'} />
-                </button>
-              )}
-            </HStack>
-          </VStack>
-          <ActionButton open={isMenu} onMenu={handleMenu} size="m" isRound isOnGray actionItems={actionItems} />
-        </div>
-        {notes.map((note, index) => (
-          <div key={note.ulid} className={style.row}>
+        )}
+        {reposter && (
+          <div className={style.reposter}>
+            <IconRepost size="14" />
+            <span>{t('quip.reposted', { nickname: reposter.nickname })}</span>
+          </div>
+        )}
+        <div className={cx(reposter && style.repost_box, reposter && isCard && style.card)} onClick={reposter ? handleCard : undefined}>
+          <div className={style.row}>
             <div className={style.side}>
-              <AvatarLink size="s" src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
-              {index < notes.length - 1 && <div className={style.line} />}
+              <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
+              {notes.length > 0 && <div className={style.line} />}
             </div>
-            <VStack gap="1" className={cx(style.body, index < notes.length - 1 && style.has_next)}>
-              <div className={style.note_info}>
+            <VStack gap="2" className={cx(style.body, notes.length > 0 && style.has_next)}>
+              <div className={style.info}>
                 <span className={style.name}>{author.nickname}</span>
-                <span>{t('quip.note.label')}</span>
-                <time title={formatDatetime(note.createdAt)}>{formatTimeAgo(note.createdAt)}</time>
+                {channel && <span className={style.channel}>{channel.name}</span>}
+                <time>{formatTimeAgo(createdAt)}</time>
+                {editedAt && <time title={formatDatetime(editedAt)}>{t('quip.edited')}</time>}
               </div>
-              <p className={style.text}>{note.text}</p>
+              {bodyText && (
+                <p className={style.text}>
+                  {quipTextParts(bodyText).map((part, index) =>
+                    part.hashtag ? (
+                      <Link key={index} href={`/quip?hashtag=${encodeURIComponent(part.hashtag)}`} className={style.hashtag}>
+                        {part.text}
+                      </Link>
+                    ) : (
+                      part.text
+                    ),
+                  )}
+                </p>
+              )}
+              {hrefs.map((href) => (
+                <div key={href} className={style.media}>
+                  <LinkEmbed href={href} />
+                </div>
+              ))}
+              {images.length > 0 && (
+                <div className={style.images}>
+                  {imageRows.map((row) => (
+                    <div key={row[0]?.image} className={style.image_row}>
+                      {row.map((image) => (
+                        <div
+                          key={image.image}
+                          className={style.image_box}
+                          style={{
+                            flexGrow: image.width / image.height,
+                            aspectRatio: `${image.width} / ${image.height}`,
+                            maxWidth: `${QUIP_IMAGE_MAX_HEIGHT * (image.width / image.height)}px`,
+                          }}
+                        >
+                          <ExImage src={image.thumbnail} className={style.image} onClick={handleZoom(image.image)} />
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
+              <HStack className={cx(style.actions, 'fs_16')}>
+                {!isReply && (
+                  <>
+                    <CountReply size="18" count={replyCount + createdCount} title={t('quip.reply.label')} disable={!user.isActive} onClick={handleReplyModal} onCount={handleReplies} />
+                    <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} size="18" count={repostCount} title={t('quip.repost')} onClick={handleRepost} />
+                  </>
+                )}
+                <CountLike isRing isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
+                {!isReply && user.isActive && (
+                  <button type="button" className={cx(style.bookmark, isBookmark && style.on)} title={t('quip.bookmark')} aria-label={t('quip.bookmark')} aria-pressed={isBookmark} onClick={handleBookmark}>
+                    <IconBookmark size="15" type={isBookmark ? 'on' : 'off'} />
+                  </button>
+                )}
+              </HStack>
             </VStack>
-            {isAuthor && <ActionButton open={menuNoteUlid === note.ulid} onMenu={handleNoteMenu(note.ulid)} size="s" isRound isOnGray actionItems={noteActionItems(note)} />}
+            <ActionButton open={isMenu} onMenu={handleMenu} size="m" isRound isOnGray actionItems={actionItems} />
           </div>
-        ))}
-      </div>
+          {notes.map((note, index) => (
+            <div key={note.ulid} className={style.row}>
+              <div className={style.side}>
+                <AvatarLink size="s" src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
+                {index < notes.length - 1 && <div className={style.line} />}
+              </div>
+              <VStack gap="1" className={cx(style.body, index < notes.length - 1 && style.has_next)}>
+                <div className={style.note_info}>
+                  <span className={style.name}>{author.nickname}</span>
+                  <span>{t('quip.note.label')}</span>
+                  <time title={formatDatetime(note.createdAt)}>{formatTimeAgo(note.createdAt)}</time>
+                </div>
+                <p className={style.text}>{note.text}</p>
+              </VStack>
+              {isAuthor && <ActionButton open={menuNoteUlid === note.ulid} onMenu={handleNoteMenu(note.ulid)} size="s" isRound isOnGray actionItems={noteActionItems(note)} />}
+            </div>
+          ))}
+        </div>
+      </article>
       {zoomSrc !== '' && <LightBoxOverlay src={zoomSrc} onClose={handleZoomClose} />}
       <QuipEditModal open={isEditModal} ulid={ulid} text={text} hasImage={images.length > 0} onClose={handleEditModal} onUpdate={handleUpdate} />
       <QuipNoteModal open={isNoteModal} ulid={ulid} onClose={handleNoteModal} onSave={handleNoteCreate} />
@@ -319,6 +321,6 @@ export default function QuipItem(props: Props): React.JSX.Element {
         onAction={handleDelete}
       />
       {isReplyModal && <QuipCreateModal open parent={quip} onClose={handleReplyModal} onCreate={handleReply} />}
-    </article>
+    </>
   )
 }
