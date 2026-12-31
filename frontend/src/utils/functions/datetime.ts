@@ -28,10 +28,6 @@ export const dateLocal = (datetime: Date | string = new Date()): string => {
   return datetimeLocal(datetime).slice(0, 10)
 }
 
-export const datetimeISO = (datetime: Date | string = new Date()): string => {
-  return new Date(datetime).toISOString()
-}
-
 export const datetimeHour = (): Date => {
   const date = new Date()
   date.setMinutes(0, 0, 0)
