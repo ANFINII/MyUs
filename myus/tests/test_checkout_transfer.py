@@ -7,6 +7,7 @@ from myus.utils.enum.payment import PaymentType
 
 def checkout_data(payment_type: PaymentType, amount: int, marketplace: MarketplaceData) -> CheckoutData:
     return CheckoutData(
+        group="product",
         product_code="product",
         price_ulid="price",
         price_external_id="",

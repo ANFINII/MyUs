@@ -152,7 +152,7 @@ flowchart LR
 
 ### ⏸ checkout を要求と結果に分ける
 
-- checkout の時点では集約の ID になるサブスクリプションの ID が無いので、載せるには checkout 用の別の集約が要る。checkout の画面は二重に作っても支払われるのは1つだけなので保留にしている
+- checkout の時点では集約の ID になるサブスクリプションの ID が無いので、載せるには checkout 用の別の集約が要る。checkout の画面は、新しく作ると前の画面が使えなくなるので保留にしている
 - 有料プランの契約中に新しく checkout できないことは、今は `create_checkout` で今の `Subscription` を見て止めている
 - 進めるときは、解約と同じく要求の EventId を冪等キーにする。解約の形は [payment.md](payment.md) の「料金プランの操作」にある
 

@@ -132,9 +132,16 @@ def convert_stripe_params(input: CheckoutData) -> SessionCreateParams | Checkout
         cancel_url=input.redirect.cancel_url,
         client_reference_id=input.customer.user_ulid,
         customer_email=input.customer.email,
+        metadata={"group": input.group},
         locale=stripe_locale(input.locale),
         **convert_payment_params(input),
     )
+
+
+def is_same_checkout(session: stripe.checkout.Session, input: CheckoutData) -> bool:
+    metadata = session.metadata
+    group = metadata["group"] if metadata is not None and "group" in metadata else ""
+    return session.client_reference_id == input.customer.user_ulid and group == input.group
 
 
 def stripe_subscription_status(status: str) -> SubscriptionStatus:

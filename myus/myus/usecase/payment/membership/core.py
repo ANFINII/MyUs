@@ -325,6 +325,7 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
 
     userpage_url = f"{create_frontend_url(locale)}/userpage/{channel.owner.ulid}"
     data = CheckoutData(
+        group=product.ulid,
         product_code=product.ulid,
         price_ulid=product.price.ulid,
         price_external_id=price_external_id,

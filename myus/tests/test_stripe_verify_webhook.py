@@ -138,3 +138,9 @@ def test_invoice_failed_uses_open_payment(monkeypatch: pytest.MonkeyPatch) -> No
 
 def test_refund_without_payment_intent_is_not_recorded() -> None:
     assert_no_payment(event_payload("charge.refunded", {"id": "ch_1", "object": "charge", "payment_intent": None}))
+
+
+def test_subscription_checkout_is_not_recorded_as_purchase() -> None:
+    session = {"id": "cs_1", "object": "checkout.session", "mode": "subscription", "payment_status": "paid", "payment_intent": None, "client_reference_id": "01USER", "metadata": {"group": "Plan"}}
+
+    assert_no_payment(event_payload("checkout.session.completed", session))
