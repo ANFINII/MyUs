@@ -7,7 +7,7 @@ data "aws_iam_policy_document" "app" {
     ]
 
     resources = [
-      "arn:aws:ssm:${local.p.region}:${data.aws_caller_identity.current.account_id}:parameter${local.parameter_store_name_prefix}*",
+      "arn:aws:ssm:${local.p.region}:${local.account_id}:parameter${local.parameter_store_name_prefix}*",
     ]
   }
 

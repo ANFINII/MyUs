@@ -16,4 +16,6 @@ locals {
   # network variables
   vpc                = module.network.outputs.vpc
   security_group_ids = module.network.outputs.security_group_ids
+
+  name = "myus-${local.p.env}"
 }

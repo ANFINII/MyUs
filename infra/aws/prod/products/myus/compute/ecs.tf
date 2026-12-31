@@ -1,5 +1,5 @@
 data "aws_ecs_service" "backend" {
-  cluster_arn  = "myus-${local.p.env}"
+  cluster_arn  = local.name
   service_name = "backend"
 }
 
@@ -9,14 +9,14 @@ data "aws_ecs_container_definition" "backend" {
 }
 
 resource "aws_ecs_cluster" "main" {
-  name = "myus-${local.p.env}"
+  name = local.name
 
   service_connect_defaults {
     namespace = aws_service_discovery_http_namespace.main.arn
   }
 
   tags = {
-    Name = "myus-${local.p.env}"
+    Name = local.name
   }
 }
 
@@ -26,19 +26,19 @@ resource "aws_ecs_cluster_capacity_providers" "main" {
 }
 
 resource "aws_service_discovery_http_namespace" "main" {
-  name = "myus-${local.p.env}"
+  name = local.name
 
   tags = {
-    Name = "myus-${local.p.env}"
+    Name = local.name
   }
 }
 
 resource "aws_cloudwatch_log_group" "ecs" {
-  name              = "/ecs/myus-${local.p.env}"
+  name              = "/ecs/${local.name}"
   retention_in_days = 30
 
   tags = {
-    Name = "/ecs/myus-${local.p.env}"
+    Name = "/ecs/${local.name}"
   }
 }
 
@@ -59,7 +59,7 @@ locals {
       { name = "MYSQL_ENGINE", value = "django.db.backends.mysql" },
       { name = "REDIS_HOST", value = "redis" },
       { name = "REDIS_PORT", value = "6379" },
-      { name = "ECS_CLUSTER", value = "myus-${local.p.env}" },
+      { name = "ECS_CLUSTER", value = local.name },
       { name = "ECS_ENCODER_TASK", value = "myus-encoder-${local.p.env}" },
       { name = "ECS_SUBNETS", value = join(",", values(local.vpc.app_subnet_ids)) },
       { name = "ECS_SECURITY_GROUP", value = local.security_group_ids.task },

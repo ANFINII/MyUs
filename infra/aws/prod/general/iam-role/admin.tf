@@ -11,7 +11,7 @@ data "aws_iam_policy_document" "admin_assume" {
 
     principals {
       type        = "AWS"
-      identifiers = [for u in local.admin_users : "arn:aws:iam::${data.aws_caller_identity.current.account_id}:user/${u}"]
+      identifiers = [for u in local.admin_users : "arn:aws:iam::${local.account_id}:user/${u}"]
     }
 
     condition {
@@ -49,8 +49,8 @@ data "aws_iam_policy_document" "admin_user" {
       "iam:ResyncMFADevice",
     ]
     resources = [
-      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:user/$${aws:username}",
-      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:mfa/*",
+      "arn:aws:iam::${local.account_id}:user/$${aws:username}",
+      "arn:aws:iam::${local.account_id}:mfa/*",
     ]
   }
 }
