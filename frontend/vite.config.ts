@@ -91,6 +91,7 @@ export default defineConfig({
       utils: src('utils'),
     },
   },
+  cacheDir: process.env.VITE_CACHE_DIR,
   server: {
     host: '127.0.0.1',
     port: 3000,
