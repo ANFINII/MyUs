@@ -22,7 +22,8 @@
       "frontend/src/components/pages/account/login/",
       "frontend/src/components/pages/account/reset/",
       "myus/myus/adapter/inbound/auth/",
-      "myus/myus/usecase/auth/"
+      "myus/myus/usecase/auth/",
+      "myus/templates/"
     ],
     "mypage": [
       "frontend/e2e/guide/mypage.e2e.ts",
@@ -40,6 +41,22 @@
       "myus/myus/adapter/inbound/media/main/video/",
       "myus/myus/usecase/encode/",
       "myus/myus/usecase/media/main/video/"
+    ],
+    "quip": [
+      "frontend/e2e/guide/quip.e2e.ts",
+      "frontend/src/components/pages/quip/",
+      "frontend/src/components/widgets/Modal/Quip",
+      "frontend/src/components/widgets/Quip/",
+      "myus/myus/adapter/inbound/quip/",
+      "myus/myus/usecase/quip/"
+    ],
+    "ranking": [
+      "frontend/e2e/ranking.e2e.ts",
+      "frontend/src/components/pages/menu/ranking/",
+      "myus/myus/adapter/inbound/media/convert.py",
+      "myus/myus/adapter/inbound/media/router.py",
+      "myus/myus/adapter/inbound/media/schema.py",
+      "myus/myus/usecase/media/core.py"
     ]
   }
 }

@@ -10,6 +10,7 @@ export default defineConfig({
   outputDir: './e2e-results',
   reporter: [['list'], ['html', { outputFolder: './e2e-report', open: 'never' }]],
   use: {
+    actionTimeout: 10_000,
     baseURL: APP_URL,
     channel: 'chrome',
     locale: 'ja-JP',

@@ -16,7 +16,7 @@
 
 ## UI テスト
 
-ユーザーガイドの手順を、1ページ1ファイルで `frontend/e2e/guide` に書く。
+ユーザーガイドの手順を、1ページ1ファイルで `frontend/e2e/guide` に書く。ガイドに無い画面は `frontend/e2e` に直接書く。
 
 - DB は `myus_e2e` を毎回作り直す。ファイルは `myus/e2e_files` に置く。手元の `myus` と `myus/media` は変えない
 - ポートは 3100 と 8100 を使う。Stripe と AWS にはつながない

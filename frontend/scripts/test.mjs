@@ -7,7 +7,7 @@ const FRONTEND = fileURLToPath(new URL('..', import.meta.url))
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const LOCAL_UV = `${homedir()}/.local/bin/uv`
 const UV = existsSync(LOCAL_UV) ? LOCAL_UV : 'uv'
-const PRODUCT = /^(frontend\/src\/|myus\/(config|myus)\/)/
+const PRODUCT = /^(frontend\/src\/|myus\/(config|myus|templates)\/)/
 
 const git = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean)
 
@@ -24,6 +24,7 @@ const run = (name, command, args, cwd) => {
 
 const frontUnit = () => run('単体テスト FE', 'pnpm', ['exec', 'vitest', 'run'], FRONTEND)
 const backUnit = () => run('単体テスト BE', UV, ['run', 'pytest', '-q'], `${ROOT}/myus`)
+const uncoveredFiles = []
 const uiTest = (specs) => run('UI テスト', 'pnpm', ['exec', 'playwright', 'test', ...specs], FRONTEND)
 
 const changed = () => {
@@ -36,7 +37,7 @@ const changed = () => {
 
   console.log(`変えたファイル ${files.length}件`)
   console.log(`UI テスト：${targets.length > 0 ? targets.join('・') : 'なし'}${isShared ? '（共通の部分を変えたので全部）' : ''}`)
-  if (uncovered.length > 0) console.log(`UI テストが無い変更：\n${uncovered.map((file) => `  ${file}`).join('\n')}`)
+  uncoveredFiles.push(...uncovered)
 
   return [
     ...(files.some((file) => file.startsWith('frontend/')) ? [frontUnit()] : []),
@@ -55,4 +56,5 @@ const results = modes[process.argv[2]]()
 
 console.log('\n=== 結果 ===')
 results.forEach(({ name, ok }) => console.log(`${ok ? '○' : '✕'} ${name}`))
+if (uncoveredFiles.length > 0) console.log(`\nUI テストが無い変更：\n${uncoveredFiles.map((file) => `  ${file}`).join('\n')}`)
 process.exit(results.every(({ ok }) => ok) ? 0 : 1)
