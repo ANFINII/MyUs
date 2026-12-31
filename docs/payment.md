@@ -299,7 +299,7 @@ destination charge なので、全額がいったん MyUs に入る。
 ## 広告の売上の分配
 全体広告の料金から引いた額の70% `AD_SHARE_RATE` を、投稿者に月ごとに送る。引き方は [myus.md](myus.md) の「予算」。
 
-再生1回で1.4円、クリック1回で14円になる。残りの30%が MyUs の分で、決済手数料はそこから出す。画像だけの広告の残った予算は MyUs の売上にする。口座の登録も分配も、プランを問わない。
+ログインしている人の再生1回で1.4円、クリック1回で14円になる。残りの30%が MyUs の分で、決済手数料はそこから出す。画像だけの広告の残った予算は MyUs の売上にする。口座の登録も分配も、プランを問わない。
 
 - 対象は、`AdvertiseShareChannel` の `started_at` に日時が入ったチャンネル。その日時より後の `AdvertiseLog` の `amount` だけを数える
 - 始まるのは、持ち主がチャンネルの編集画面で「有効にする」を押した時。`POST /payment/advertise/share/channel`・`enable_ad_share_channel` が行を足す。条件を満たし、口座が有効なことが要る。足りなければ `error.adShareConditionRequired`・`error.sellerNotEnabled`
