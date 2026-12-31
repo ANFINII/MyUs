@@ -5,7 +5,7 @@ import re
 import traceback
 from datetime import UTC, datetime
 from enum import Enum
-from logging import CRITICAL, DEBUG, ERROR, INFO, WARNING, FileHandler, Formatter, Logger, LogRecord, StreamHandler, getLogger
+from logging import DEBUG, ERROR, INFO, FileHandler, Formatter, Logger, LogRecord, StreamHandler, getLogger
 from logging.handlers import TimedRotatingFileHandler
 from pathlib import Path
 from typing import Any, ClassVar, Literal, Self, assert_never
@@ -13,7 +13,6 @@ from config.env import env
 
 
 type CallerInfo = tuple[str, str, int]
-type LogLevel = int
 type LevelName = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
 
 
@@ -26,34 +25,13 @@ class Color(str, Enum):
     BOLD = "\033[1m"
 
     # 基本色（前景色）
-    BLACK   = "\033[30m"
-    RED     = "\033[31m"
-    GREEN   = "\033[32m"
-    YELLOW  = "\033[33m"
-    BLUE    = "\033[34m"
-    MAGENTA = "\033[35m"
-    CYAN    = "\033[36m"
-    WHITE   = "\033[37m"
+    BLACK  = "\033[30m"
+    RED    = "\033[31m"
+    GREEN  = "\033[32m"
+    YELLOW = "\033[33m"
 
     # 明るい色（前景色）
-    BRIGHT_BLACK   = "\033[90m"
-    BRIGHT_RED     = "\033[91m"
-    BRIGHT_GREEN   = "\033[92m"
-    BRIGHT_YELLOW  = "\033[93m"
-    BRIGHT_BLUE    = "\033[94m"
     BRIGHT_MAGENTA = "\033[95m"
-    BRIGHT_CYAN    = "\033[96m"
-    BRIGHT_WHITE   = "\033[97m"
-
-    # 背景色
-    BG_BLACK   = "\033[40m"
-    BG_RED     = "\033[41m"
-    BG_GREEN   = "\033[42m"
-    BG_YELLOW  = "\033[43m"
-    BG_BLUE    = "\033[44m"
-    BG_MAGENTA = "\033[45m"
-    BG_CYAN    = "\033[46m"
-    BG_WHITE   = "\033[47m"
 
     def __str__(self) -> str:
         return self
@@ -110,15 +88,6 @@ class Log:
         "name"     : {"color": "yellow"},
         "levelname": {"color": "white", "bold": True},
         "message"  : {"color": "white"}
-    }
-
-    # レベルマッピング
-    LEVEL_MAP: ClassVar[dict[str, LogLevel]] = {
-        "DEBUG": DEBUG,
-        "INFO": INFO,
-        "WARNING": WARNING,
-        "ERROR": ERROR,
-        "CRITICAL": CRITICAL
     }
 
     # 本番は1行の JSON、開発は色付きの文字列で出す
@@ -215,7 +184,7 @@ class Log:
             del frame
 
     @classmethod
-    def _format_message(cls, msg: str, level: str, func_name: str, file_name: str, line_no: int, **kwargs: Any) -> str:
+    def _format_message(cls, msg: str, level: LevelName, func_name: str, file_name: str, line_no: int, **kwargs: Any) -> str:
         """メッセージのフォーマット"""
         parts: list[str] = []
         location_parts: list[str] = []
@@ -229,17 +198,10 @@ class Log:
             parts.append(f"{Color.BRIGHT_MAGENTA}{location_str}{Color.RESET}")
 
         kwargs_str = f"{kwargs}" if kwargs else ""
-        level_upper = level.upper()
-        color_code = ColorFormat.LEVEL_COLORS[level_upper]
-        if level_upper in ColorFormat.LEVEL_COLORS:
-            if msg and kwargs_str:
-                parts.append(f"{color_code}{msg} - {kwargs_str}{Color.RESET}")
-            elif msg:
-                parts.append(f"{color_code}{msg}{Color.RESET}")
-            elif kwargs_str:
-                parts.append(f"{color_code}{kwargs_str}{Color.RESET}")
-        else:
-            parts.append(f"{color_code}{kwargs_str}{Color.RESET}")
+        color_code = ColorFormat.LEVEL_COLORS[level]
+        text = " - ".join(part for part in (msg, kwargs_str) if part)
+        if text:
+            parts.append(f"{color_code}{text}{Color.RESET}")
 
         return " - ".join(parts)
 
@@ -292,10 +254,8 @@ class Log:
         if not logger:
             return
 
-        level_upper = level.upper()
-        if not cls.IS_JSON and level_upper in ColorFormat.LEVEL_COLORS:
-            color_code = ColorFormat.LEVEL_COLORS[level_upper]
-            format_msg = f"{color_code}{format_msg}{Color.RESET}"
+        if not cls.IS_JSON:
+            format_msg = f"{ColorFormat.LEVEL_COLORS[level]}{format_msg}{Color.RESET}"
 
         match level:
             case "DEBUG":
@@ -335,20 +295,6 @@ class Log:
     def critical(cls, msg: str = "", exc: Exception | None = None, **kwargs: Any) -> None:
         """重大エラーレベルログ"""
         cls._log("CRITICAL", msg, exc=exc, is_traceback=True, **kwargs)
-
-    @classmethod
-    def set_level(cls, level: str) -> None:
-        """ログレベルの動的変更"""
-        if not cls._instance:
-            cls()
-
-        if level.upper() in cls.LEVEL_MAP:
-            new_level = cls.LEVEL_MAP[level.upper()]
-            if cls._instance is not None and cls._instance._logger:
-                cls._instance._logger.setLevel(new_level)
-                for handler in cls._instance._logger.handlers:
-                    if isinstance(handler, StreamHandler) and not isinstance(handler, FileHandler):
-                        handler.setLevel(new_level)
 
 
 class JsonFormatter(Formatter):

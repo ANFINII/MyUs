@@ -26,7 +26,6 @@ from ...product.convert import find_price, get_price_product_data, get_purchase_
 from ...user.core import get_user_data
 
 
-REPLAY_BATCH_SIZE = 100
 PAYMENT_EVENT_MAX_ATTEMPTS = 30
 
 

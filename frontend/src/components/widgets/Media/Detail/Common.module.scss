@@ -117,17 +117,4 @@
       border-radius: 8px;
     }
   }
-
-  .comment_aria {
-    height: auto;
-    padding-bottom: 0;
-
-    &.active {
-      min-height: 0;
-    }
-
-    &:not(.active) > :nth-child(n + 2) {
-      display: none;
-    }
-  }
 }
