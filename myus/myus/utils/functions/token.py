@@ -7,8 +7,8 @@ from django.conf import settings
 from django.core.cache import cache
 
 
-def password_fingerprint(password_hash: str) -> str:
-    return hmac.new(settings.SECRET_KEY.encode(), password_hash.encode(), hashlib.sha256).hexdigest()[:16]
+def fingerprint(value: str) -> str:
+    return hmac.new(settings.SECRET_KEY.encode(), value.encode(), hashlib.sha256).hexdigest()[:16]
 
 
 def access_token(user_id: int, password_hash: str) -> str:
@@ -16,7 +16,7 @@ def access_token(user_id: int, password_hash: str) -> str:
         "user_id": user_id,
         "type": "access",
         "jti": uuid.uuid4().hex,
-        "pwd": password_fingerprint(password_hash),
+        "pwd": fingerprint(password_hash),
         "exp": datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=1),
         "iat": datetime.datetime.now(datetime.timezone.utc),
     }
@@ -28,7 +28,7 @@ def refresh_token(user_id: int, password_hash: str) -> str:
         "user_id": user_id,
         "type": "refresh",
         "jti": uuid.uuid4().hex,
-        "pwd": password_fingerprint(password_hash),
+        "pwd": fingerprint(password_hash),
         "exp": datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=30),
         "iat": datetime.datetime.now(datetime.timezone.utc),
     }
@@ -50,20 +50,21 @@ def password_reset_token(user_id: int, email: str, password_hash: str) -> str:
         "user_id": user_id,
         "email": email,
         "type": "password_reset",
-        "pwd": password_fingerprint(password_hash),
+        "pwd": fingerprint(password_hash),
         "exp": datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1),
         "iat": datetime.datetime.now(datetime.timezone.utc),
     }
     return jwt.encode(payload, settings.SECRET_KEY, algorithm="HS256")
 
 
-def email_change_token(user_id: int, email: str, password_hash: str) -> str:
+def email_change_token(user_id: int, email: str, current_email: str, password_hash: str) -> str:
     payload = {
         "user_id": user_id,
         "email": email,
+        "current_email": fingerprint(current_email),
         "type": "email_change",
         "jti": uuid.uuid4().hex,
-        "pwd": password_fingerprint(password_hash),
+        "pwd": fingerprint(password_hash),
         "exp": datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1),
         "iat": datetime.datetime.now(datetime.timezone.utc),
     }
