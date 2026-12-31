@@ -1,7 +1,10 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { LoginIn, PasswordChangeIn, PasswordResetEmailIn, PasswordResetIn, PasswordResetVerifyOut, SignupEmailIn, SignupIn, SignupVerifyOut, WithdrawalIn } from 'api/schema/auth'
+import { EmailChangeIn, EmailChangeSendIn, EmailChangeVerifyOut, LoginIn, PasswordChangeIn, PasswordResetEmailIn, PasswordResetIn, PasswordResetVerifyOut, SignupEmailIn, SignupIn, SignupVerifyOut, WithdrawalIn } from 'api/schema/auth'
 import {
+  apiEmailChange,
+  apiEmailChangeSend,
+  apiEmailChangeVerify,
   apiLogin,
   apiLogout,
   apiPasswordChange,
@@ -33,6 +36,18 @@ export const postLogin = async (request: LoginIn): Promise<ApiOut<void>> => {
 
 export const postLogout = async (): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').post(apiLogout))
+}
+
+export const postEmailChangeSend = async (request: EmailChangeSendIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').post(apiEmailChangeSend, request))
+}
+
+export const getEmailChangeVerify = async (token: string): Promise<ApiOut<EmailChangeVerifyOut>> => {
+  return await apiOut(apiClient('json').get(apiEmailChangeVerify, { params: { token } }))
+}
+
+export const postEmailChange = async (request: EmailChangeIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').post(apiEmailChange, request))
 }
 
 export const postPasswordChange = async (request: PasswordChangeIn): Promise<ApiOut<void>> => {

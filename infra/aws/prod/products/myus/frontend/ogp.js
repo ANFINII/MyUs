@@ -21,6 +21,7 @@ const ROUTES = [
   /^\/manage\/analytics(\/compare|\/[^\/]+\/[^\/]+)?$/,
   /^\/manage\/purchase$/,
   /^\/setting\/(profile|mypage|custom|notification)(\/edit)?$/,
+  /^\/setting\/email\/(change|confirm|done)$/,
   /^\/setting\/password\/(change|change-done)$/,
   /^\/setting\/payment(\/(change|success|cancel))?$/,
 ]

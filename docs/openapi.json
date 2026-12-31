@@ -299,6 +299,162 @@
         ]
       }
     },
+    "/api/auth/email/change/send": {
+      "post": {
+        "operationId": "myus_adapter_inbound_auth_router_send_email_change",
+        "summary": "Send Email Change",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailChangeSendIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/auth/email/change/verify": {
+      "get": {
+        "operationId": "myus_adapter_inbound_auth_router_verify_email_change",
+        "summary": "Verify Email Change",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "token",
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailChangeVerifyOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/email/change": {
+      "post": {
+        "operationId": "myus_adapter_inbound_auth_router_update_email",
+        "summary": "Update Email",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailChangeIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/auth/password/change": {
       "post": {
         "operationId": "myus_adapter_inbound_auth_router_update_password",
@@ -6336,11 +6492,6 @@
                 "title": "MultiPartBodyParams",
                 "type": "object",
                 "properties": {
-                  "email": {
-                    "maxLength": 255,
-                    "title": "Email",
-                    "type": "string"
-                  },
                   "username": {
                     "title": "Username",
                     "type": "string"
@@ -6540,7 +6691,6 @@
                   }
                 },
                 "required": [
-                  "email",
                   "username",
                   "nickname",
                   "last_name",
@@ -15325,6 +15475,55 @@
         "title": "LoginIn",
         "type": "object"
       },
+      "EmailChangeSendIn": {
+        "properties": {
+          "email": {
+            "maxLength": 255,
+            "title": "Email",
+            "type": "string"
+          },
+          "password": {
+            "title": "Password",
+            "type": "string"
+          },
+          "locale": {
+            "$ref": "#/components/schemas/Locale"
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "locale"
+        ],
+        "title": "EmailChangeSendIn",
+        "type": "object"
+      },
+      "EmailChangeVerifyOut": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "title": "EmailChangeVerifyOut",
+        "type": "object"
+      },
+      "EmailChangeIn": {
+        "properties": {
+          "token": {
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "title": "EmailChangeIn",
+        "type": "object"
+      },
       "PasswordChangeIn": {
         "properties": {
           "old_password": {
@@ -20039,11 +20238,6 @@
       },
       "UserProfileIn": {
         "properties": {
-          "email": {
-            "maxLength": 255,
-            "title": "Email",
-            "type": "string"
-          },
           "username": {
             "title": "Username",
             "type": "string"
@@ -20108,7 +20302,6 @@
           }
         },
         "required": [
-          "email",
           "username",
           "nickname",
           "last_name",

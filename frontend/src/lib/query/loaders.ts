@@ -35,6 +35,7 @@ import {
   manageVideosQuery,
   audioQuery,
   audiosQuery,
+  emailChangeQuery,
   passwordResetQuery,
   paymentAdPriceQuery,
   paymentAdShareChannelQuery,
@@ -248,6 +249,7 @@ export const settingMypageLoader = async ({ queryClient }: PageLoad<object>) => 
 export const settingMypageEditLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingMypageQuery())
 export const settingCustomLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingCustomQuery())
 export const settingNotificationLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingNotificationQuery())
+export const settingEmailConfirmLoader = ({ queryClient, search }: PageLoad<object>) => verifyLoader(search.token, (token) => queryClient.query(emailChangeQuery(token)))
 export const settingPasswordLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(userQuery())
 export const settingPaymentLoader = ({ queryClient }: PageLoad<object>) =>
   Promise.all([

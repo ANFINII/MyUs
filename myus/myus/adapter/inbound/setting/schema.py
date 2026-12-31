@@ -8,7 +8,6 @@ from myus.utils.enum.user import GenderType, BarColor, AudioBarColor, PlayerColo
 
 
 class UserProfileIn(BaseModel):
-    email: Annotated[str, Field(max_length=255)]
     username: str
     nickname: Annotated[str, Field(max_length=80)]
     last_name: Annotated[str, Field(max_length=50)]

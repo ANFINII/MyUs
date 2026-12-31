@@ -20,6 +20,9 @@ BE の router と FE の `api/internal` の関数の対応。
 | `signup` | POST | `/api/auth/signup` | `postSignup`（auth.ts） |
 | `login` | POST | `/api/auth/login` | `postLogin`（auth.ts） |
 | `logout` | POST | `/api/auth/logout` | `postLogout`（auth.ts） |
+| `send_email_change` | POST | `/api/auth/email/change/send` | `postEmailChangeSend`（auth.ts） |
+| `verify_email_change` | GET | `/api/auth/email/change/verify` | `getEmailChangeVerify`（auth.ts） |
+| `update_email` | POST | `/api/auth/email/change` | `postEmailChange`（auth.ts） |
 | `update_password` | POST | `/api/auth/password/change` | `postPasswordChange`（auth.ts） |
 | `reset_password_email` | POST | `/api/auth/password/reset/email` | `postPasswordResetEmail`（auth.ts） |
 | `reset_password_verify` | GET | `/api/auth/password/reset/verify` | `getPasswordResetVerify`（auth.ts） |

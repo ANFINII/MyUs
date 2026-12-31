@@ -30,6 +30,20 @@ export interface SignupVerifyOut {
   email: string
 }
 
+export interface EmailChangeSendIn {
+  email: string
+  password: string
+  locale: Locale
+}
+
+export interface EmailChangeVerifyOut {
+  email: string
+}
+
+export interface EmailChangeIn {
+  token: string
+}
+
 export interface PasswordChangeIn {
   oldPassword: string
   password1: string

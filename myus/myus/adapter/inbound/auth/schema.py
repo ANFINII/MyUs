@@ -34,6 +34,20 @@ class SignupVerifyOut(BaseModel):
     email: str
 
 
+class EmailChangeSendIn(BaseModel):
+    email: Annotated[str, Field(max_length=255)]
+    password: str
+    locale: Locale
+
+
+class EmailChangeVerifyOut(BaseModel):
+    email: str
+
+
+class EmailChangeIn(BaseModel):
+    token: str
+
+
 class PasswordChangeIn(BaseModel):
     old_password: str
     password1: str

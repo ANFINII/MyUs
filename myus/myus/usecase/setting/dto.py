@@ -7,7 +7,6 @@ from myus.utils.enum.user import GenderType, BarColor, AudioBarColor, PlayerColo
 
 @dataclass(frozen=True, slots=True)
 class UserProfileDTO:
-    email: str
     username: str
     nickname: str
     last_name: str

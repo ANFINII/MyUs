@@ -8,7 +8,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import create_url
-from myus.utils.functions.validation import has_birthday, has_email, has_number, has_phone, has_postal_code, has_username
+from myus.utils.functions.validation import has_birthday, has_number, has_phone, has_postal_code, has_username
 from .schema import UserProfileIn, UserProfileOut, UserMypageIn, UserMypageOut, UserCustomIn, UserCustomAiDeleteIn, UserCustomAiIn, UserCustomAiOut, UserCustomOut, UserNotificationIn, UserNotificationOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut, SuccessOut
@@ -372,9 +372,6 @@ class SettingNotificationAPI:
 
 
 def profile_check(data: UserProfileIn) -> str:
-    if has_email(data.email):
-        return "error.emailInvalid"
-
     if has_username(data.username):
         return "error.usernameInvalid"
 
