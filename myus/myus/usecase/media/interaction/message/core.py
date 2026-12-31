@@ -36,8 +36,6 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
     if chat_ret.is_err:
         return Result.err(chat_ret.err_value)
 
-    chat = chat_ret.ok_value
-
     repo = injector.get(MessageInterface)
     ids_ret = repo.get_ids(FilterOption(parent_ulid=message_ulid, is_parent=False), SortOption(is_asc=True), PageOption())
     if ids_ret.is_err:
