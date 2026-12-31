@@ -352,6 +352,9 @@ def toggle_message_reaction(user_id: int, message_ulid: str, emoji: ReactionEmoj
         return Result.err(chat_ret.err_value)
 
     chat = chat_ret.ok_value
+    if is_chat_ended(chat, timezone.localdate()):
+        log.info("chat ended", message_ulid=message_ulid)
+        return Result.err(ForbiddenError("error.chatEnded"))
 
     author_ret = get_author_data(user_id)
     if author_ret.is_err:
@@ -402,6 +405,9 @@ def vote_message_poll(user_id: int, message_ulid: str, option_ulids: list[str]) 
         return Result.err(chat_ret.err_value)
 
     chat = chat_ret.ok_value
+    if is_chat_ended(chat, timezone.localdate()):
+        log.info("chat ended", message_ulid=message_ulid)
+        return Result.err(ForbiddenError("error.chatEnded"))
 
     poll = obj.poll
     if poll is None:

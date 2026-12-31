@@ -10,6 +10,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType
 from .convert import create_notification_data, get_notification_data, get_notification_user_map_data, get_user_enabled_types_data, CHAT_EXPIRE_NOTICE_DAYS
 from .dto import NotificationItemDTO, NotificationDTO
+from ..media.main.chat.core import is_joinable_chat
 from ..media.metadata.relation.convert import get_parent_titles_data
 
 
@@ -59,6 +60,14 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
         titles = titles_ret.ok_value
         parent_titles.update({o.id: titles[o.object_id] for o in relations if o.object_id in titles})
 
+    joinable_map: dict[str, bool] = {}
+    for chat_ulid in {o.content.media_ulid for o in objs if o.object_type == NotificationObjectType.MESSAGE and o.content is not None}:
+        joinable_ret = is_joinable_chat(user_id, chat_ulid)
+        if joinable_ret.is_err:
+            return Result.err(joinable_ret.err_value)
+
+        joinable_map[chat_ulid] = joinable_ret.ok_value
+
     items: list[NotificationItemDTO] = []
     for o in objs:
         sender = user_map.get(o.sender_id)
@@ -66,6 +75,9 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
             continue
 
         if o.type_no == NotificationTypeNo.RELATION and o.id not in parent_titles:
+            continue
+
+        if o.object_type == NotificationObjectType.MESSAGE and not joinable_map[o.content.media_ulid]:
             continue
 
         item = NotificationItemDTO(
