@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Protocol
 from django.db import transaction
-from django.db.models import Count, IntegerField, Model, OuterRef, Q, Subquery, Value
+from django.db.models import Count, F, IntegerField, Model, OuterRef, Q, Subquery, Value
 from django.db.models.functions import Coalesce
 from django.db.models.query import QuerySet
 from django.utils import timezone
@@ -45,6 +45,13 @@ def get_save_new_ids[T: Model](models: list[T], update_fields: list[str]) -> lis
             type(existing_models[0])._default_manager.bulk_create(existing_models, update_conflicts=True, update_fields=update_fields)
 
     return [m.pk for m in new_models]
+
+
+def increment_count[T: Model](model: type[T], id: int, field: str) -> int:
+    objs = model._default_manager.filter(pk=id)
+    objs.update(**{field: F(field) + 1})
+    count = objs.values_list(field, flat=True).first()
+    return count if count is not None else 0
 
 
 def like_count_expression(object_type: LikeObjectType) -> Coalesce:

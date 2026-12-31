@@ -7,10 +7,12 @@ from django.db.models.query import QuerySet
 from django.utils import timezone
 from django.utils.timezone import localdate
 from myus.db.models.analytics import AnalyticsDaily
-from myus.db.models.channel import Subscribe
+from myus.db.models.channel import Channel, Subscribe
 from myus.db.models.interaction import Like
 from myus.db.models.collection import WatchHistory
-from myus.db.models.metadata import MediaHashtag
+from myus.db.models.metadata import Category, MediaHashtag
+from myus.domain.category.data import CategoryData
+from myus.domain.channel.data import ChannelData, ChannelOwnerData
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.common import FilterOption, PageOption, SortOption, SortType
 from myus.utils.enum.analytics import AnalyticsMetric
@@ -36,6 +38,36 @@ LIKE_MIN_STRENGTH = 0.5
 
 class DaysSince(Func):
     template = "(TIMESTAMPDIFF(DAY, %(expressions)s) + 1)"
+
+
+def channel_data(obj: Channel) -> ChannelData:
+    return ChannelData(
+        id=obj.id,
+        ulid=obj.ulid,
+        avatar=obj.avatar.name or "",
+        name=obj.name,
+        description=obj.description,
+        subscriber_count=obj.subscriber_count,
+        is_default=obj.is_default,
+        archived_at=obj.archived_at,
+        created_at=obj.created_at,
+        owner=ChannelOwnerData(
+            id=obj.owner_id,
+            ulid=obj.owner.ulid,
+            nickname=obj.owner.nickname,
+            avatar=obj.owner.avatar.name or "",
+            banned_at=obj.owner.banned_at,
+        ),
+    )
+
+
+def category_data(obj: Category) -> CategoryData:
+    return CategoryData(
+        id=obj.id,
+        ulid=obj.ulid,
+        jp_name=obj.jp_name,
+        en_name=obj.en_name,
+    )
 
 
 def filter_trending(media_type: MediaType) -> Q:

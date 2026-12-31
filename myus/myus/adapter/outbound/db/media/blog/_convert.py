@@ -1,9 +1,8 @@
 from django_ulid.models import ulid
 from myus.db.models.media import Blog
-from myus.domain.category.data import CategoryData
-from myus.domain.channel.data import ChannelData, ChannelOwnerData
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.blog.data import BlogData
+from ..common import category_data, channel_data
 
 
 def convert_data(obj: Blog, hashtags: list[HashtagData]) -> BlogData:
@@ -24,30 +23,8 @@ def convert_data(obj: Blog, hashtags: list[HashtagData]) -> BlogData:
         published_at=obj.published_at,
         created_at=obj.created_at,
         updated_at=obj.updated_at,
-        channel=ChannelData(
-            id=obj.channel.id,
-            ulid=obj.channel.ulid,
-            avatar=obj.channel.avatar.name or "",
-            name=obj.channel.name,
-            description=obj.channel.description,
-            subscriber_count=obj.channel.subscriber_count,
-            is_default=obj.channel.is_default,
-            archived_at=obj.channel.archived_at,
-            created_at=obj.channel.created_at,
-            owner=ChannelOwnerData(
-                id=obj.channel.owner_id,
-                ulid=obj.channel.owner.ulid,
-                nickname=obj.channel.owner.nickname,
-                avatar=obj.channel.owner.avatar.name or "",
-                banned_at=obj.channel.owner.banned_at,
-            ),
-        ),
-        category=CategoryData(
-            id=obj.category.id,
-            ulid=obj.category.ulid,
-            jp_name=obj.category.jp_name,
-            en_name=obj.category.en_name,
-        ),
+        channel=channel_data(obj.channel),
+        category=category_data(obj.category),
         hashtags=hashtags,
     )
 

@@ -1,5 +1,5 @@
 from django.db import transaction
-from django.db.models import Case, F, When
+from django.db.models import Case, When
 from django.db.models.query import QuerySet
 from myus.db.models.media import Video
 from myus.domain.media.common import FilterOption, PageOption, SortOption
@@ -12,7 +12,7 @@ from myus.utils.enum.media import EncodeStatus, MediaType, VideoType
 from myus.utils.functions.live import is_live_enabled
 from ._convert import convert_data, marshal_data
 from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, save_hashtags
-from ...common import get_save_new_ids, like_count_expression, page_queryset, sort_ids
+from ...common import get_save_new_ids, increment_count, like_count_expression, page_queryset, sort_ids
 
 
 VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "type", "thumbnail", "video", "convert", "encode_status", "is_limited", "is_published", "published_at", "updated_at"]
@@ -86,6 +86,4 @@ class VideoRepository(VideoInterface):
 
     @Result.shield_exception()
     def save_view_count(self, media_id: int) -> Result[int, FatalError]:
-        Video.objects.filter(id=media_id).update(view_count=F("view_count") + 1)
-        view_count = Video.objects.filter(id=media_id).values_list("view_count", flat=True).first()
-        return Result.ok(view_count if view_count is not None else 0)
+        return Result.ok(increment_count(Video, media_id, "view_count"))
