@@ -94,6 +94,50 @@
     content: '';
   }
 
+  .tip {
+    position: absolute;
+    bottom: calc(50% + 24px);
+    left: 50%;
+    padding: 4px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+    color: rgb(255, 255, 255);
+    border-radius: 6px;
+    background: rgba(20, 20, 20, 0.8);
+    backdrop-filter: blur(10px);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition:
+      opacity 0.2s,
+      visibility 0.2s;
+    z-index: 10;
+    pointer-events: none;
+
+    &::after {
+      position: absolute;
+      top: 100%;
+      left: calc(50% - 4px);
+      border: 4px solid transparent;
+      border-top-color: rgba(20, 20, 20, 0.8);
+      border-bottom-width: 0;
+      content: '';
+    }
+  }
+
+  &:focus-visible:enabled .tip {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    &:hover:enabled .tip {
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0.3s;
+    }
+  }
+
   &:hover:enabled {
     color: rgb(40, 100, 200);
     cursor: pointer;

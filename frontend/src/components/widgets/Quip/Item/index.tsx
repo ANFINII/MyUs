@@ -109,6 +109,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
 
   const handleReply = (reply: QuipOut) => {
     setIsReplyModal(false)
+    handleToast(t('quip.reply.done'), false)
     if (onReply) return onReply(reply)
     setCreatedCount(createdCount + 1)
   }
@@ -116,7 +117,9 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const handleBookmark = async () => {
     const ret = await postQuipBookmark(ulid)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
-    setIsBookmark(ret.value.isBookmark)
+    const data = ret.value
+    setIsBookmark(data.isBookmark)
+    handleToast(t(data.isBookmark ? 'quip.bookmark.added' : 'quip.bookmark.removed'), false)
   }
 
   const handlePin = async () => {
@@ -139,6 +142,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
     const data = ret.value
     setIsRepost(data.isRepost)
     setRepostCount(data.repostCount)
+    handleToast(t(data.isRepost ? 'quip.repost.added' : 'quip.repost.canceled'), false)
   }
 
   const handleUpdate = (data: QuipOut) => {
@@ -263,14 +267,15 @@ export default function QuipItem(props: Props): React.JSX.Element {
               <HStack className={cx(style.actions, 'fs_16')}>
                 {!isReply && (
                   <>
-                    <CountReply size="18" count={replyCount + createdCount} title={t('quip.reply.label')} disable={!user.isActive} onClick={handleReplyModal} onCount={handleReplies} />
-                    <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} size="18" count={repostCount} title={t('quip.repost')} onClick={handleRepost} />
+                    <CountReply size="18" count={replyCount + createdCount} label={t('quip.reply.submit')} disable={!user.isActive} onClick={handleReplyModal} onCount={handleReplies} />
+                    <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} size="18" count={repostCount} label={t(isRepost ? 'quip.repost.cancel' : 'quip.repost.add')} onClick={handleRepost} />
                   </>
                 )}
-                <CountLike isRing isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
+                <CountLike isRing label={t(isLike ? 'quip.like.cancel' : 'quip.like.add')} isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
                 {!isReply && user.isActive && (
-                  <button type="button" className={cx(style.bookmark, isBookmark && style.on)} title={t('quip.bookmark')} aria-label={t('quip.bookmark')} aria-pressed={isBookmark} onClick={handleBookmark}>
+                  <button type="button" className={cx(style.bookmark, isBookmark && style.on)} aria-label={t(isBookmark ? 'quip.bookmark.remove' : 'quip.bookmark.add')} onClick={handleBookmark}>
                     <IconBookmark size="15" type={isBookmark ? 'on' : 'off'} />
+                    <span className={style.tip}>{t(isBookmark ? 'quip.bookmark.remove' : 'quip.bookmark.add')}</span>
                   </button>
                 )}
               </HStack>
