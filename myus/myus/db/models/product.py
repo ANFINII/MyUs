@@ -1,9 +1,9 @@
 from functools import reduce
 from operator import or_
-from myus.utils.functions.common import new_ulid
 from django.db import models
 from myus.utils.constants.choice import CURRENCY_CHOICES, PROVIDER_CHOICES, PRODUCT_TYPE_CHOICES, PRODUCT_STATUS_CHOICES, PRICE_TYPE_CHOICES, PRICE_INTERVAL_CHOICES
 from myus.utils.enum.payment import ProductStatus
+from myus.utils.functions.common import new_ulid
 from .channel import Channel
 from .media import Audio, Blog, Chat, Comic, Picture
 from .user import User

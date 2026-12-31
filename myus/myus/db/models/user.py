@@ -1,5 +1,4 @@
 from typing import Any
-from myus.utils.functions.common import new_ulid
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.core.validators import RegexValidator, MaxValueValidator, MinValueValidator
 from django.db import models
@@ -7,6 +6,7 @@ from django.utils import timezone
 from myus.utils.constants.choice import AI_PROVIDER_CHOICES, COUNTRY_CHOICES, GENDER_CHOICES, PLAN_CHOICES, BAR_COLOR_CHOICES, AUDIO_BAR_COLOR_CHOICES, PLAYER_COLOR_CHOICES, SOUND_MODE_CHOICES
 from myus.utils.enum.notification import SoundMode
 from myus.utils.enum.user import PlanName
+from myus.utils.functions.common import new_ulid
 from myus.utils.functions.file import avatar_upload
 
 

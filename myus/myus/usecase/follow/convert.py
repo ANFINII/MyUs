@@ -7,6 +7,8 @@ from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsMetric
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
+from myus.utils.functions.common import create_url
+from .dto import FollowUserDTO
 from ..analytics.convert import save_analytics_daily_data, user_analytics_data
 from ..notification.convert import create_notification_data
 
@@ -65,3 +67,14 @@ def save_follow_data(follower: UserAllData, followee: UserAllData, follow: Follo
         return Result.err(follow_count_ret.err_value)
 
     return Result.ok(follower_count)
+
+
+def convert_follow_user(user: UserAllData) -> FollowUserDTO:
+    return FollowUserDTO(
+        ulid=user.user.ulid,
+        avatar=create_url(user.user.avatar),
+        nickname=user.user.nickname,
+        bio=user.mypage.bio,
+        follower_count=user.mypage.follower_count,
+        followee_count=user.mypage.followee_count,
+    )

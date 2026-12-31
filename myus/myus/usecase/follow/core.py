@@ -3,9 +3,8 @@ from myus.domain.user.data import UserAllData
 from myus.domain.user.interface import UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, InputError, NotFoundError, Result, ValidationError
-from myus.utils.functions.common import create_url
 from myus.utils.functions.transaction import atomic_result
-from .convert import save_follow_data
+from .convert import convert_follow_user, save_follow_data
 from .dto import FollowDTO, FollowUserDTO
 from ..user.core import get_user_data
 
@@ -30,16 +29,7 @@ def get_followees(user_id: int, search: str, limit: int) -> Result[list[FollowUs
         return Result.err(users_ret.err_value)
 
     users = users_ret.ok_value
-    return Result.ok([
-        FollowUserDTO(
-            ulid=u.user.ulid,
-            avatar=create_url(u.user.avatar),
-            nickname=u.user.nickname,
-            bio=u.mypage.bio,
-            follower_count=u.mypage.follower_count,
-            followee_count=u.mypage.followee_count,
-        ) for u in users
-    ])
+    return Result.ok([convert_follow_user(u) for u in users])
 
 
 @Result.shield_exception()
@@ -62,16 +52,7 @@ def get_followers(user_id: int, search: str, limit: int) -> Result[list[FollowUs
         return Result.err(users_ret.err_value)
 
     users = users_ret.ok_value
-    return Result.ok([
-        FollowUserDTO(
-            ulid=u.user.ulid,
-            avatar=create_url(u.user.avatar),
-            nickname=u.user.nickname,
-            bio=u.mypage.bio,
-            follower_count=u.mypage.follower_count,
-            followee_count=u.mypage.followee_count,
-        ) for u in users
-    ])
+    return Result.ok([convert_follow_user(u) for u in users])
 
 
 @Result.shield_exception()

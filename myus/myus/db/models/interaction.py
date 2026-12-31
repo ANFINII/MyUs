@@ -1,8 +1,8 @@
-from myus.utils.functions.common import new_ulid
 from django.contrib import admin
 from django.db import models
 from myus.utils.constants.choice import LIKE_OBJECT_TYPE_CHOICES, REACTION_EMOJI_CHOICES
 from myus.utils.enum.like import LikeObjectType
+from myus.utils.functions.common import new_ulid
 from .channel import Channel
 from .user import User
 

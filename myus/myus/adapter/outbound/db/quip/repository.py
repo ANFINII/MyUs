@@ -33,7 +33,7 @@ class QuipRepository(QuipInterface):
         images_prefetch = Prefetch("images", queryset=QuipImage.objects.order_by("sequence"))
         notes_prefetch = Prefetch("notes", queryset=QuipNote.objects.order_by("sequence"))
         hashtags_prefetch = Prefetch("hashtags", queryset=QuipHashtag.objects.order_by("sequence"))
-        return Quip.objects.select_related("author", "channel", "parent").prefetch_related(images_prefetch, notes_prefetch, hashtags_prefetch).annotate(like_count=like_count_expression(LikeObjectType.QUIP), repost_count=repost_count_expression(), reply_count=reply_count_expression())
+        return Quip.objects.prefetch_related(images_prefetch, notes_prefetch, hashtags_prefetch).annotate(like_count=like_count_expression(LikeObjectType.QUIP), repost_count=repost_count_expression(), reply_count=reply_count_expression())
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:

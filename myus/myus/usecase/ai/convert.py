@@ -4,11 +4,13 @@ from typing import Any
 from myus.domain.payment.plan import get_plan
 from myus.domain.user.data import UserCustomAiData
 from myus.utils.common.logger import log
-from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, Result
+from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, Result, ValidationError
 from myus.utils.enum.analytics import AnalyticsCompareMetric
-from myus.utils.functions.common import html_text
 from myus.utils.enum.ai import AiProvider
+from myus.utils.functions.common import html_text
+from myus.utils.functions.crypto import decrypt_secret
 from ..analytics.dto import AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
+from ..user.convert import get_ai_repository
 from ..user.core import get_user_data
 
 
@@ -33,6 +35,17 @@ def get_ai_data(user_id: int, provider: AiProvider | None) -> Result[UserCustomA
         return Result.err(ForbiddenError("error.aiNotConnected"))
 
     return Result.ok(ai)
+
+
+@Result.shield_exception()
+def get_ai_text_data(user_id: int, ai: UserCustomAiData, system: str, prompt: str) -> Result[str, ValidationError | FatalError]:
+    ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), system, prompt)
+    if ret.is_err:
+        log.warning("generate failed", user_id=user_id, provider=ai.provider)
+        return Result.err(ValidationError("error.aiFailed"))
+
+    text = ret.ok_value
+    return Result.ok(text)
 
 
 def convert_analytics_prompt(obj: AnalyticsDTO) -> str:
@@ -154,6 +167,18 @@ def unmask_blog_html(html: str, table: dict[str, str]) -> str | None:
         return None
 
     return re.sub(r"@(?:url|code)\d+", lambda m: table.get(m.group(0), m.group(0)), html)
+
+
+def convert_ai_blog(raw: str, table: dict[str, str]) -> tuple[str, list[str]] | None:
+    obj = convert_ai_json(raw)
+    if obj is None or not isinstance(obj.get("html"), str) or obj["html"] == "" or not isinstance(obj.get("changes"), list):
+        return None
+
+    html = unmask_blog_html(obj["html"], table)
+    if html is None:
+        return None
+
+    return html, [c for c in obj["changes"] if isinstance(c, str)]
 
 
 def cut_text(text: str, limit: int) -> str:

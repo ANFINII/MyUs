@@ -1,6 +1,6 @@
-from myus.utils.functions.common import new_ulid
 from django.db import models
 from myus.utils.constants.choice import AD_TYPE_CHOICES, AD_FORMAT_CHOICES, AD_GENDER_CHOICES, AD_STATUS_CHOICES, CURRENCY_CHOICES
+from myus.utils.functions.common import new_ulid
 from myus.utils.functions.file import ad_image_upload, ad_video_upload
 from .channel import Channel
 from .payment import PaymentTransaction

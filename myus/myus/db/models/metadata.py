@@ -1,6 +1,6 @@
-from myus.utils.functions.common import new_ulid
 from django.db import models
 from myus.utils.constants.choice import MEDIA_TYPE_CHOICES
+from myus.utils.functions.common import new_ulid
 
 
 class Category(models.Model):

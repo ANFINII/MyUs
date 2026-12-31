@@ -14,7 +14,6 @@ from myus.utils.enum.ai import AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKin
 from myus.utils.enum.analytics import AnalyticsAiTarget, AnalyticsCompareMetric, AnalyticsPeriod
 from myus.utils.enum.media import MediaType
 from myus.utils.functions.common import remove_ai_heads, html_text
-from myus.utils.functions.crypto import decrypt_secret
 from myus.utils.functions.map import ai_design_kind, ai_design_mood, ai_model
 from ..analytics.core import get_analytics, get_analytics_compare, get_media_analytics
 from ..analytics.dto import AnalyticsAiDTO, AnalyticsAiHistoryCreateDTO
@@ -22,8 +21,8 @@ from ..media.interaction.message.core import get_message_links
 from ..media.interaction.message.dto import MessageAiDTO
 from ..media.main.blog.dto import BlogAiDesignDTO, BlogAiEditDTO, BlogAiFormatDTO, BlogAiProofreadDTO, BlogAiTitleDTO, BlogAiWriteDTO
 from ..payment.membership.convert import get_chat_joinable_data
-from ..user.convert import get_ai_repository, get_author_map_data
-from .convert import convert_ai_json, convert_ai_note, convert_blog_text, convert_design_palette, convert_analytics_prompt, convert_compare_prompt, convert_media_analytics_prompt, cut_text, get_ai_data, mask_blog_html, unmask_blog_html
+from ..user.convert import get_author_map_data
+from .convert import convert_ai_blog, convert_ai_json, convert_ai_note, convert_blog_text, convert_design_palette, convert_analytics_prompt, convert_compare_prompt, convert_media_analytics_prompt, cut_text, get_ai_data, get_ai_text_data, mask_blog_html, unmask_blog_html
 
 
 AI_MESSAGE_LIMIT = 50
@@ -197,12 +196,11 @@ def ask_chat_ai(user_id: int, chat_ulid: str, question: str, message_ulids: list
         f"質問: {question}",
     ])
 
-    generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_CHAT_SYSTEM, prompt)
-    if generate_ret.is_err:
-        log.warning("generate failed", user_id=user_id, provider=ai.provider)
-        return Result.err(ValidationError("error.aiFailed"))
+    text_ret = get_ai_text_data(user_id, ai, AI_CHAT_SYSTEM, prompt)
+    if text_ret.is_err:
+        return Result.err(text_ret.err_value)
 
-    text = generate_ret.ok_value
+    text = text_ret.ok_value
     data = MessageAiDTO(provider=ai.provider, model=ai_model(ai.provider), text=text)
     return Result.ok(data)
 
@@ -220,12 +218,11 @@ def ask_analytics_ai(user_id: int, period: AnalyticsPeriod, media_type: MediaTyp
 
     analytics = analytics_ret.ok_value
     prompt = "\n".join(["<analytics>", convert_analytics_prompt(analytics), "</analytics>"])
-    generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_ANALYTICS_SYSTEM, prompt)
-    if generate_ret.is_err:
-        log.warning("generate failed", user_id=user_id, provider=ai.provider)
-        return Result.err(ValidationError("error.aiFailed"))
+    text_ret = get_ai_text_data(user_id, ai, AI_ANALYTICS_SYSTEM, prompt)
+    if text_ret.is_err:
+        return Result.err(text_ret.err_value)
 
-    text = generate_ret.ok_value
+    text = text_ret.ok_value
     data = AnalyticsAiDTO(provider=ai.provider, model=ai_model(ai.provider), text=text)
     return Result.ok(data)
 
@@ -243,12 +240,11 @@ def ask_media_analytics_ai(user_id: int, media_type: MediaType, ulid: str, perio
 
     analytics = analytics_ret.ok_value
     prompt = "\n".join(["<analytics>", convert_media_analytics_prompt(analytics), "</analytics>"])
-    generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_ANALYTICS_SYSTEM, prompt)
-    if generate_ret.is_err:
-        log.warning("generate failed", user_id=user_id, provider=ai.provider)
-        return Result.err(ValidationError("error.aiFailed"))
+    text_ret = get_ai_text_data(user_id, ai, AI_ANALYTICS_SYSTEM, prompt)
+    if text_ret.is_err:
+        return Result.err(text_ret.err_value)
 
-    text = generate_ret.ok_value
+    text = text_ret.ok_value
     data = AnalyticsAiDTO(provider=ai.provider, model=ai_model(ai.provider), text=text)
     return Result.ok(data)
 
@@ -266,12 +262,11 @@ def ask_compare_analytics_ai(user_id: int, metric: AnalyticsCompareMetric, provi
 
     works = works_ret.ok_value
     prompt = "\n".join(["<analytics>", convert_compare_prompt(works, metric), "</analytics>"])
-    generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_ANALYTICS_SYSTEM, prompt)
-    if generate_ret.is_err:
-        log.warning("generate failed", user_id=user_id, provider=ai.provider)
-        return Result.err(ValidationError("error.aiFailed"))
+    text_ret = get_ai_text_data(user_id, ai, AI_ANALYTICS_SYSTEM, prompt)
+    if text_ret.is_err:
+        return Result.err(text_ret.err_value)
 
-    text = generate_ret.ok_value
+    text = text_ret.ok_value
     data = AnalyticsAiDTO(provider=ai.provider, model=ai_model(ai.provider), text=text)
     return Result.ok(data)
 
@@ -292,12 +287,11 @@ def ask_blog_proofread_ai(user_id: int, html: str, instruction: str, provider: A
         return Result.err(ValidationError("error.aiTooLong"))
 
     prompt = "\n".join(["<blog>", text, "</blog>", *convert_ai_note(instruction)])
-    generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_BLOG_PROOFREAD_SYSTEM, prompt)
-    if generate_ret.is_err:
-        log.warning("generate failed", user_id=user_id, provider=ai.provider)
-        return Result.err(ValidationError("error.aiFailed"))
+    raw_ret = get_ai_text_data(user_id, ai, AI_BLOG_PROOFREAD_SYSTEM, prompt)
+    if raw_ret.is_err:
+        return Result.err(raw_ret.err_value)
 
-    raw = generate_ret.ok_value
+    raw = raw_ret.ok_value
     obj = convert_ai_json(raw)
     if obj is None or not isinstance(obj.get("edits"), list):
         return Result.err(ValidationError("error.aiFailed"))
@@ -338,25 +332,21 @@ def ask_blog_format_ai(user_id: int, html: str, kinds: list[AiBlogFormatKind], i
 
     keep = "文章は一字も変えず、タグと並びだけを直してください。" if is_text_keep else "言い回しも自然に直してかまいません。"
     prompt = "\n".join(["<blog>", masked, "</blog>", "", f"<kinds>{', '.join(k.value for k in kinds)}</kinds>", keep, *convert_ai_note(instruction)])
-    generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_BLOG_FORMAT_SYSTEM, prompt)
-    if generate_ret.is_err:
-        log.warning("generate failed", user_id=user_id, provider=ai.provider)
+    raw_ret = get_ai_text_data(user_id, ai, AI_BLOG_FORMAT_SYSTEM, prompt)
+    if raw_ret.is_err:
+        return Result.err(raw_ret.err_value)
+
+    raw = raw_ret.ok_value
+    converted = convert_ai_blog(raw, table)
+    if converted is None:
         return Result.err(ValidationError("error.aiFailed"))
 
-    raw = generate_ret.ok_value
-    obj = convert_ai_json(raw)
-    if obj is None or not isinstance(obj.get("html"), str) or obj["html"] == "" or not isinstance(obj.get("changes"), list):
-        return Result.err(ValidationError("error.aiFailed"))
-
-    result_html = unmask_blog_html(obj["html"], table)
-    if result_html is None:
-        return Result.err(ValidationError("error.aiFailed"))
+    result_html, changes = converted
 
     if is_text_keep and _blog_text(result_html) != _blog_text(html):
         log.warning("text changed", user_id=user_id, provider=ai.provider)
         return Result.err(ValidationError("error.aiFailed"))
 
-    changes = [c for c in obj["changes"] if isinstance(c, str)]
     data = BlogAiFormatDTO(provider=ai.provider, model=ai_model(ai.provider), html=result_html, changes=changes)
     return Result.ok(data)
 
@@ -374,19 +364,16 @@ def ask_blog_design_ai(user_id: int, html: str, color: str, mood: AiBlogDesignMo
 
     palette = convert_design_palette(color)
     prompt = "\n".join(["<blog>", masked, "</blog>", "", "<palette>", *palette, "</palette>", "", f"<mood>{ai_design_mood(mood)}</mood>", "<kinds>", *[ai_design_kind(k) for k in kinds], "</kinds>", *convert_ai_note(instruction)])
-    generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_BLOG_DESIGN_SYSTEM, prompt)
-    if generate_ret.is_err:
-        log.warning("generate failed", user_id=user_id, provider=ai.provider)
+    raw_ret = get_ai_text_data(user_id, ai, AI_BLOG_DESIGN_SYSTEM, prompt)
+    if raw_ret.is_err:
+        return Result.err(raw_ret.err_value)
+
+    raw = raw_ret.ok_value
+    converted = convert_ai_blog(raw, table)
+    if converted is None:
         return Result.err(ValidationError("error.aiFailed"))
 
-    raw = generate_ret.ok_value
-    obj = convert_ai_json(raw)
-    if obj is None or not isinstance(obj.get("html"), str) or obj["html"] == "" or not isinstance(obj.get("changes"), list):
-        return Result.err(ValidationError("error.aiFailed"))
-
-    result_html = unmask_blog_html(obj["html"], table)
-    if result_html is None:
-        return Result.err(ValidationError("error.aiFailed"))
+    result_html, changes = converted
 
     if _blog_text(result_html) != _blog_text(html):
         log.warning("text changed", user_id=user_id, provider=ai.provider)
@@ -397,7 +384,6 @@ def ask_blog_design_ai(user_id: int, html: str, color: str, mood: AiBlogDesignMo
         log.warning("color changed", user_id=user_id, provider=ai.provider)
         return Result.err(ValidationError("error.aiFailed"))
 
-    changes = [c for c in obj["changes"] if isinstance(c, str)]
     data = BlogAiDesignDTO(provider=ai.provider, model=ai_model(ai.provider), html=result_html, changes=changes)
     return Result.ok(data)
 
@@ -415,12 +401,11 @@ def ask_blog_write_ai(user_id: int, html: str, context: str, instruction: str, p
 
     before = re.sub(r"<[^<>]+>", " ", context)[-BLOG_AI_CONTEXT_MAX:]
     prompt = "\n".join(["<context>", before, "</context>", "<blog>", masked, "</blog>", "", f"<instruction>{instruction}</instruction>"])
-    generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_BLOG_WRITE_SYSTEM, prompt)
-    if generate_ret.is_err:
-        log.warning("generate failed", user_id=user_id, provider=ai.provider)
-        return Result.err(ValidationError("error.aiFailed"))
+    raw_ret = get_ai_text_data(user_id, ai, AI_BLOG_WRITE_SYSTEM, prompt)
+    if raw_ret.is_err:
+        return Result.err(raw_ret.err_value)
 
-    raw = generate_ret.ok_value
+    raw = raw_ret.ok_value
     obj = convert_ai_json(raw)
     if obj is None or obj.get("mode") not in list(AiBlogWriteMode) or not isinstance(obj.get("html"), str):
         return Result.err(ValidationError("error.aiFailed"))
@@ -450,12 +435,11 @@ def ask_blog_title_ai(user_id: int, html: str, provider: AiProvider | None) -> R
         return Result.err(ValidationError("error.aiTooLong"))
 
     prompt = "\n".join(["<blog>", text, "</blog>"])
-    generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_BLOG_TITLE_SYSTEM, prompt)
-    if generate_ret.is_err:
-        log.warning("generate failed", user_id=user_id, provider=ai.provider)
-        return Result.err(ValidationError("error.aiFailed"))
+    raw_ret = get_ai_text_data(user_id, ai, AI_BLOG_TITLE_SYSTEM, prompt)
+    if raw_ret.is_err:
+        return Result.err(raw_ret.err_value)
 
-    raw = generate_ret.ok_value
+    raw = raw_ret.ok_value
     obj = convert_ai_json(raw)
     if obj is None or not isinstance(obj.get("titles"), list) or not isinstance(obj.get("content"), str):
         return Result.err(ValidationError("error.aiFailed"))
