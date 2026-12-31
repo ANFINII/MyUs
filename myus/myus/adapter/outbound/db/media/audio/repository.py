@@ -1,5 +1,4 @@
 from django.db import transaction
-from django.db.models import F
 from django.db.models.query import QuerySet
 from myus.db.models.media import Audio, Hires
 from myus.domain.media.audio.data import AudioData, HiresData
@@ -11,7 +10,7 @@ from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.media import EncodeStatus, MediaType
 from ._convert import convert_data, marshal_data, marshal_hires_data
 from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, save_hashtags
-from ...common import get_save_new_ids, like_count_expression, sort_ids
+from ...common import get_save_new_ids, increment_count, like_count_expression, sort_ids
 
 
 AUDIO_FIELDS = ["channel_id", "category_id", "title", "content", "lyric", "thumbnail", "audio", "gain", "encode_status", "is_limited", "is_published", "published_at", "updated_at"]
@@ -77,9 +76,7 @@ class AudioRepository(AudioInterface):
 
     @Result.shield_exception()
     def save_view_count(self, media_id: int) -> Result[int, FatalError]:
-        Audio.objects.filter(id=media_id).update(view_count=F("view_count") + 1)
-        view_count = Audio.objects.filter(id=media_id).values_list("view_count", flat=True).first()
-        return Result.ok(view_count if view_count is not None else 0)
+        return Result.ok(increment_count(Audio, media_id, "view_count"))
 
 
 def save_hires(audio_id: int, hires: HiresData | None) -> None:

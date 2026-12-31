@@ -7,7 +7,7 @@ from myus.domain.advertise.validation import validate
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.advertise import AdType, AdStatus, AdFormat
 from ._convert import convert_data, marshal_data
-from ..common import filter_ban_visible, get_save_new_ids, page_queryset, sort_ids
+from ..common import filter_ban_visible, get_save_new_ids, increment_count, page_queryset, sort_ids
 
 
 AD_FIELDS = ["author_id", "transaction_id", "title", "url", "content", "image", "video", "type", "status", "format", "gender", "weeks", "price", "currency", "regions", "ages", "ends_on", "deleted_at", "is_published", "updated_at"]
@@ -84,15 +84,11 @@ class AdvertiseRepository(AdvertiseInterface):
 
     @Result.shield_exception()
     def save_view_count(self, media_id: int) -> Result[int, FatalError]:
-        Advertise.objects.filter(id=media_id).update(view_count=F("view_count") + 1)
-        view_count = Advertise.objects.filter(id=media_id).values_list("view_count", flat=True).first()
-        return Result.ok(view_count if view_count is not None else 0)
+        return Result.ok(increment_count(Advertise, media_id, "view_count"))
 
     @Result.shield_exception()
     def save_impression(self, media_id: int) -> Result[int, FatalError]:
-        Advertise.objects.filter(id=media_id).update(impression=F("impression") + 1)
-        impression = Advertise.objects.filter(id=media_id).values_list("impression", flat=True).first()
-        return Result.ok(impression if impression is not None else 0)
+        return Result.ok(increment_count(Advertise, media_id, "impression"))
 
     @Result.shield_exception()
     def save_amount(self, obj: AdvertiseData, play_amount: int, click_amount: int) -> Result[bool, FatalError]:
