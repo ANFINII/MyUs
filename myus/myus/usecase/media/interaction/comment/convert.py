@@ -16,6 +16,9 @@ from ....user.convert import get_author_map_data
 
 @Result.shield_exception()
 def get_comment_data(comment_ulid: str) -> Result[CommentData | None, FatalError]:
+    if len(comment_ulid) == 0:
+        return Result.ok(None)
+
     repo = injector.get(CommentInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=comment_ulid), SortOption(), PageOption())
     if ids_ret.is_err:

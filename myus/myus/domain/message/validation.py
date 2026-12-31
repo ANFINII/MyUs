@@ -3,6 +3,7 @@ from myus.utils.common.result import Result, ValidationError
 from .data import MessageData, MessagePollData
 
 
+MESSAGE_TEXT_MAX = 50000
 POLL_OPTION_MIN = 2
 POLL_OPTION_MAX = 10
 POLL_OPTION_TEXT_MAX = 100

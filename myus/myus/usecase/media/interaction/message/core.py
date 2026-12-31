@@ -15,7 +15,7 @@ from myus.utils.common.result import AccessError, FatalError, ForbiddenError, No
 from myus.utils.enum.message import ReactionEmoji
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.transaction import atomic_result
-from .convert import create_mention_notification_data, get_message_data, save_message_data, delete_message_data, get_reaction_map_data, get_poll_map_data, save_poll_votes_data
+from .convert import create_mention_notification_data, get_message_data, get_published_chats_data, save_message_data, delete_message_data, get_reaction_map_data, get_poll_map_data, save_poll_votes_data
 from .dto import MessageDTO, MessageLinkDTO, MessagePollCreateDTO, MessagePollUpdateDTO, MessageReactionDTO, MessageReactionToggleDTO
 from ....notification.convert import create_notification_data
 from ....payment.membership.convert import get_chat_joinable_data
@@ -32,14 +32,13 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
     if obj is None:
         return Result.err(NotFoundError("error.messageNotFound"))
 
-    chat_repo = injector.get(ChatInterface)
-    chats_ret = chat_repo.bulk_get([obj.chat_id])
+    chats_ret = get_published_chats_data([obj.chat_id])
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
     chats = chats_ret.ok_value
     if len(chats) == 0:
-        log.error("not found", chat_id=obj.chat_id)
+        log.info("not found", chat_id=obj.chat_id)
         return Result.err(NotFoundError("error.messageNotFound"))
 
     joinable_ret = get_chat_joinable_data(chats[0], user_id)
@@ -110,13 +109,20 @@ def get_message_links(user_id: int | None, message_ulids: list[str]) -> Result[l
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
+    chat_ids = list({m.chat_id for m in objs})
+    published_ret = get_published_chats_data(chat_ids)
+    if published_ret.is_err:
+        return Result.err(published_ret.err_value)
+
+    published_chats = published_ret.ok_value
+    published_ids = {c.id for c in published_chats}
     chat_repo = injector.get(ChatInterface)
-    chats_ret = chat_repo.bulk_get(list({m.chat_id for m in objs}))
+    chats_ret = chat_repo.bulk_get(chat_ids)
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
     chats = chats_ret.ok_value
-    chat_map = {c.id: c for c in chats if c.is_published or c.channel.owner.id == user_id}
+    chat_map = {c.id: c for c in chats if c.id in published_ids or c.channel.owner.id == user_id}
     joinable_map: dict[int, bool] = {}
     for chat in chat_map.values():
         joinable_ret = get_chat_joinable_data(chat, user_id)
@@ -282,14 +288,13 @@ def update_message(user_id: int, message_ulid: str, text: str) -> Result[str, Ac
         log.warning("author mismatch", message_ulid=message_ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.messageUpdateFailed"))
 
-    chat_repo = injector.get(ChatInterface)
-    chats_ret = chat_repo.bulk_get([obj.chat_id])
+    chats_ret = get_published_chats_data([obj.chat_id])
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
     chats = chats_ret.ok_value
     if len(chats) == 0:
-        log.error("not found", chat_id=obj.chat_id)
+        log.warning("not found", chat_id=obj.chat_id)
         return Result.err(NotFoundError("error.messageUpdateFailed"))
 
     joinable_ret = get_chat_joinable_data(chats[0], user_id)
@@ -300,6 +305,10 @@ def update_message(user_id: int, message_ulid: str, text: str) -> Result[str, Ac
     if not is_joinable:
         log.warning("not joinable", message_ulid=message_ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.chatNotPurchased"))
+
+    if is_chat_ended(chats[0], timezone.localdate()):
+        log.info("chat ended", message_ulid=message_ulid)
+        return Result.err(ForbiddenError("error.chatEnded"))
 
     updated_message = replace(obj, text=text)
     save_ret = save_message_data(updated_message)
@@ -364,14 +373,13 @@ def toggle_message_reaction(user_id: int, message_ulid: str, emoji: ReactionEmoj
     if obj is None:
         return Result.err(NotFoundError("error.messageNotFound"))
 
-    chat_repo = injector.get(ChatInterface)
-    chats_ret = chat_repo.bulk_get([obj.chat_id])
+    chats_ret = get_published_chats_data([obj.chat_id])
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
     chats = chats_ret.ok_value
     if len(chats) == 0:
-        log.error("not found", chat_id=obj.chat_id)
+        log.warning("not found", chat_id=obj.chat_id)
         return Result.err(NotFoundError("error.messageNotFound"))
 
     joinable_ret = get_chat_joinable_data(chats[0], user_id)
@@ -427,14 +435,13 @@ def vote_message_poll(user_id: int, message_ulid: str, option_ulids: list[str]) 
     if obj is None:
         return Result.err(NotFoundError("error.messageNotFound"))
 
-    chat_repo = injector.get(ChatInterface)
-    chats_ret = chat_repo.bulk_get([obj.chat_id])
+    chats_ret = get_published_chats_data([obj.chat_id])
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
     chats = chats_ret.ok_value
     if len(chats) == 0:
-        log.error("not found", chat_id=obj.chat_id)
+        log.warning("not found", chat_id=obj.chat_id)
         return Result.err(NotFoundError("error.messageNotFound"))
 
     joinable_ret = get_chat_joinable_data(chats[0], user_id)

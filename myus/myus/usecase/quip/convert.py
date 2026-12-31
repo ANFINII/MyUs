@@ -35,6 +35,9 @@ def convert_quip_upload(data: PictureUploadData) -> QuipImageData:
 
 @Result.shield_exception()
 def get_quip_data(quip_ulid: str) -> Result[QuipData | None, FatalError]:
+    if len(quip_ulid) == 0:
+        return Result.ok(None)
+
     repo = injector.get(QuipInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=quip_ulid), SortOption(), PageOption())
     if ids_ret.is_err:

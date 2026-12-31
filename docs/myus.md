@@ -720,7 +720,8 @@
 
 - 動画の長さで倍率を分けない
 - 作成の画面は `GET /payment/advertise/price` で見積もりを出す。支払の `POST /payment/advertise/checkout` は、送られた額を使わずにサーバーで計算し直し、払う額を広告の `price`・`currency` に残す
-- 支払待ちのうちは、動画や地域を替えると料金を計算し直す。払ったあとは、画像だけの広告に動画を足せず、料金の高くなる地域にも替えられない
+- 払った額が広告の `price` に足りないときは掲載を始めず、エラーのログを残す。返金は Stripe のダッシュボードで行う
+- 支払の前は、動画や地域を替えると料金を計算し直す。払ったあとは、画像だけの広告に動画を足せず、料金の高くなる地域にも替えられない
 
 ##### 予算
 
@@ -767,6 +768,7 @@
 - JWT を Cookie で渡す。access は1日、refresh は30日。ログアウトでトークンの `jti` を Redis のキャッシュで失効させる。パスワードを変えると、それまでのトークンは使えなくなる
 - パスワードは Django の `validate_password` で確かめ、よくあるパスワードや、ユーザー名に似たものを弾く
 - ログイン・メール送信に IP ごとの回数の制限を付ける。ログインはアカウントごとにも失敗の回数で止める。本番は回数を Redis に記録し、プロセスをまたいで数える
+- 回数を数える IP は、CloudFront と ALB の 2 段のプロキシの手前のアドレス `NINJA_NUM_PROXIES = 2`。閲覧数と広告の記録では、IPv6 を /64 でまとめる
 - 管理画面は Django admin の `/admin/` だけ
 - 本番は HTTP を HTTPS へ転送する `SECURE_SSL_REDIRECT`。HSTS は1時間 `SECURE_HSTS_SECONDS = 3600` で返す。サブドメインの `SECURE_HSTS_INCLUDE_SUBDOMAINS` と `SECURE_HSTS_PRELOAD` は、ドメインの全サブドメインが HTTPS だと確かめるまで入れない
 - AI 連携の API キーは [UserCustom](#usercustom) のとおり暗号にして保存する
@@ -774,5 +776,7 @@
 ### データ保護
 - CSRF：`/api/` への書き込みは `Origin` ヘッダーを `OriginCheckMiddleware` で確かめる
 - アップロード：画像は中身のマジックバイトを確かめる。動画・オーディオは ffprobe で形式を調べ、許可した形式だけを変換する。ffmpeg・ffprobe はファイル以外のプロトコルを読まない
+- 本文の HTML：FE の `sanitizeHtml` で、スクリプト・`style`・フォームの要素を消し、スタイルはエディタが使うものだけを残す
+- エラーの記録：Sentry に、リクエストの本文と変数の中身を送らない
 - 販売するファイルと漫画のページ・画像は、配信しない保存先に置き、期限付きの署名付き URL でだけ渡す
 - 動画とオーディオの URL には、期限付きのトークンを付ける。[infrastructure.md](infrastructure.md) の「動画とオーディオのトークン」

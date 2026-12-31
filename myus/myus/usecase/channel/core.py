@@ -17,6 +17,9 @@ from ..product.convert import get_product_data
 
 @Result.shield_exception()
 def get_channel_data(ulid: str) -> Result[ChannelData | None, FatalError]:
+    if len(ulid) == 0:
+        return Result.ok(None)
+
     repo = injector.get(ChannelInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid), SortOption(), PageOption())
     if ids_ret.is_err:

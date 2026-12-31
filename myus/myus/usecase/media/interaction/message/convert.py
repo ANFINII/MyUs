@@ -1,6 +1,8 @@
 from datetime import datetime
 from django.utils import timezone
 from myus.domain.media.chat.data import ChatData
+from myus.domain.media.chat.interface import ChatInterface
+from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.message.data import MessageData, MessagePollData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
 from myus.domain.message.validation import is_poll_closed
@@ -21,6 +23,9 @@ from ....user.convert import get_author_map_data
 
 @Result.shield_exception()
 def get_message_data(message_ulid: str) -> Result[MessageData | None, FatalError]:
+    if len(message_ulid) == 0:
+        return Result.ok(None)
+
     repo = injector.get(MessageInterface)
     ids_ret = repo.get_ids(FilterOption(message_ulid=message_ulid, is_parent=None), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -37,6 +42,20 @@ def get_message_data(message_ulid: str) -> Result[MessageData | None, FatalError
 
     objs = objs_ret.ok_value
     return Result.ok(objs[0])
+
+
+@Result.shield_exception()
+def get_published_chats_data(chat_ids: list[int]) -> Result[list[ChatData], FatalError]:
+    if len(chat_ids) == 0:
+        return Result.ok([])
+
+    repo = injector.get(ChatInterface)
+    ids_ret = repo.get_ids(MediaFilterOption(ids=chat_ids, is_published=True), MediaSortOption(), MediaPageOption(limit=len(chat_ids)))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    return repo.bulk_get(ids)
 
 
 @Result.shield_exception()
