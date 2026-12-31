@@ -108,6 +108,11 @@ flowchart TB
 - 0円の請求や、支払の PaymentIntent の無い請求の失敗・返金は記録せず、扱わないイベントとして 200 を返す
 - 1つの請求に支払が複数あるときは、`invoice.paid` では支払済み `paid` の、`invoice.payment_failed` では支払中 `open` の支払を取引とする
 
+## 決済の画面
+- 決済の画面を作ると、同じ人が同じものに開いたままの前の画面を使えなくする。使えるのは最後に開いた画面だけ
+- 同じものかは `CheckoutData.group` で見る。料金プランはどのプランでも `Plan`、ほかは商品か広告の ulid。Stripe では Checkout Session の metadata に入れる
+- 前の画面を使えなくできなかったら、新しい画面の URL を返さず、決済の失敗にする
+
 ## PaymentCustomer
 - ユーザーと、決済会社ごとの顧客 ID の対応。Stripe では `cus_...`。取引・サブスクリプションは決済会社 `provider` を持たず、顧客からたどる
 

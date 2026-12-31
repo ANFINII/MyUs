@@ -11,7 +11,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import PriceCreateError, CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PlanChangeError, RevokeError, SellerOnboardError, SellerStatusError, TransferError, WebhookEventType, WebhookVerifyError
-from ._convert import stripe_interval, stripe_product_id, convert_stripe_ad, convert_stripe_balance, convert_stripe_event, convert_stripe_failed, convert_stripe_paid, convert_stripe_params, convert_stripe_payout, convert_stripe_purchase, convert_stripe_subscription, stripe_id, stripe_locale, stripe_period_end, transfer_percent
+from ._convert import is_same_checkout, stripe_interval, stripe_product_id, convert_stripe_ad, convert_stripe_balance, convert_stripe_event, convert_stripe_failed, convert_stripe_paid, convert_stripe_params, convert_stripe_payout, convert_stripe_purchase, convert_stripe_subscription, stripe_id, stripe_locale, stripe_period_end, transfer_percent
 from ._type import stripe_event_type
 
 
@@ -51,6 +51,10 @@ class StripeProvider(PaymentInterface):
         stripe.api_key = settings.STRIPE_SECRET_KEY
         try:
             session = stripe.checkout.Session.create(**params)
+            open_sessions = stripe.checkout.Session.list(customer_details={"email": input.customer.email}, status="open", limit=100)
+            for open_session in list(open_sessions.auto_paging_iter()):
+                if open_session.id != session.id and is_same_checkout(open_session, input):
+                    stripe.checkout.Session.expire(open_session.id)
         except stripe.APIConnectionError as e:
             log.error("network error", exc=e)
             return Result.ok(CheckoutFailedData(error=CheckoutError.NETWORK_ERROR, message=str(e)))
