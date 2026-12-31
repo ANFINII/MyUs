@@ -258,7 +258,7 @@
 
 雛形と違う形を認めるのは次の場合だけ。
 
-- `bulk_save` で表せない更新: `save_view_count`・`save_subscriber_count`・`save_follow_count`・`save_impression`・`save_amount`、ライブの `save_checked_at`、通知の `delete_by_user`・`confirm`
+- `bulk_save` で表せない更新: `save_view_count`・`save_subscriber_count`・`save_follow_count`・設定の `save_setting`・`save_impression`・`save_amount`、ライブの `save_checked_at`、通知の `delete_by_user`・`confirm`
 - 集約の履歴: `EventStoreInterface` は `get_aggregate_ids`・`load`・`append`
 - 認証: `UserInterface.authenticate`
 - メディアの `SortOption`・`FilterOption`: `user_id`・`exclude_id`

@@ -14,7 +14,7 @@ from myus.utils.functions.mail import send_template_mail
 from myus.utils.functions.map import country_locale, mail_locale
 from myus.utils.functions.media import save_avatar_upload, save_banner_upload, validate_uploads
 from .dto import UserProfileDTO, UserMypageDTO, UserCustomDTO, UserNotificationDTO
-from ..user.convert import get_ai_repository, save_user_data
+from ..user.convert import get_ai_repository, save_user_setting_data
 from ..user.core import get_user_data
 
 
@@ -78,7 +78,7 @@ def update_profile(user_id: int, input: UserProfileDTO, avatar_file: UploadedFil
     )
 
     save_data = replace(data, user=user, profile=profile)
-    save_ret = save_user_data(save_data)
+    save_ret = save_user_setting_data(save_data)
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -114,7 +114,7 @@ def update_mypage(user_id: int, input: UserMypageDTO, banner_file: UploadedFile)
     )
 
     save_data = replace(data, mypage=mypage)
-    save_ret = save_user_data(save_data)
+    save_ret = save_user_setting_data(save_data)
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -133,7 +133,7 @@ def update_custom(user_id: int, input: UserCustomDTO) -> Result[None, FindError]
 
     custom = replace(data.custom, bar_color=input.bar_color, audio_bar_color=input.audio_bar_color, player_color=input.player_color, ai_provider=input.ai_provider, is_ad_shown=input.is_ad_shown, is_search_tag_shown=input.is_search_tag_shown, is_history_saved=input.is_history_saved)
     save_data = replace(data, custom=custom)
-    save_ret = save_user_data(save_data)
+    save_ret = save_user_setting_data(save_data)
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -170,7 +170,7 @@ def save_custom_ai(user_id: int, provider: AiProvider, api_key: str) -> Result[N
     ai = UserCustomAiData(provider=provider, encrypted_key=encrypt_secret(key), key_suffix=key[-AI_KEY_SUFFIX_LENGTH:])
     ais = [a for a in data.custom.ais if a.provider != provider] + [ai]
     custom = replace(data.custom, ai_provider=data.custom.ai_provider or provider, ais=ais)
-    save_ret = save_user_data(replace(data, custom=custom))
+    save_ret = save_user_setting_data(replace(data, custom=custom))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -190,7 +190,7 @@ def delete_custom_ai(user_id: int, provider: AiProvider) -> Result[None, FindErr
     ais = [a for a in data.custom.ais if a.provider != provider]
     ai_provider = data.custom.ai_provider if data.custom.ai_provider != provider else (ais[0].provider if len(ais) > 0 else None)
     custom = replace(data.custom, ai_provider=ai_provider, ais=ais)
-    save_ret = save_user_data(replace(data, custom=custom))
+    save_ret = save_user_setting_data(replace(data, custom=custom))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -224,7 +224,7 @@ def update_notification(user_id: int, input: UserNotificationDTO) -> Result[None
     )
 
     save_data = replace(data, notification=notification)
-    save_ret = save_user_data(save_data)
+    save_ret = save_user_setting_data(save_data)
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
