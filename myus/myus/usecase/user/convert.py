@@ -54,3 +54,13 @@ def save_user_data(data: UserAllData) -> Result[None, FatalError]:
         return Result.err(ret.err_value)
 
     return Result.ok(None)
+
+
+@Result.shield_exception()
+def save_user_setting_data(data: UserAllData) -> Result[None, FatalError]:
+    repo = injector.get(UserInterface)
+    ret = repo.save_setting(data)
+    if ret.is_err:
+        return Result.err(ret.err_value)
+
+    return Result.ok(None)

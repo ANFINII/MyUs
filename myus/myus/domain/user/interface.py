@@ -47,6 +47,10 @@ class UserInterface(ABC):
         ...
 
     @abstractmethod
+    def save_setting(self, obj: UserAllData) -> Result[None, FatalError]:
+        ...
+
+    @abstractmethod
     def authenticate(self, login_id: str, password: str) -> Result[int | None, FatalError]:
         ...
 

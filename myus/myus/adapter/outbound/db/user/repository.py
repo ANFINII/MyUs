@@ -11,6 +11,7 @@ from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
 USER_FIELDS = ["avatar", "username", "nickname", "email", "password", "is_active"]
+SETTING_USER_FIELDS = ["avatar", "username", "nickname", "email"]
 PROFILE_FIELDS = [
     "last_name", "first_name", "born_on", "gender", "phone",
     "country", "postal_code", "prefecture", "city", "street",
@@ -22,6 +23,31 @@ NOTIFICATION_FIELDS = [
     "is_chat", "is_follow", "is_reply", "is_mention", "is_like", "is_views", "is_relation",
 ]
 USER_PLAN_FIELDS = ["plan", "is_paid", "started_at", "ends_at"]
+
+
+def save_settings(users: list[User], objs: list[UserAllData]) -> None:
+    UserProfile.objects.bulk_create(
+        [marshal_profile_data(user, o) for user, o in zip(users, objs)],
+        update_conflicts=True,
+        update_fields=PROFILE_FIELDS,
+    )
+    UserMypage.objects.bulk_create(
+        [marshal_mypage_data(user, o) for user, o in zip(users, objs)],
+        update_conflicts=True,
+        update_fields=MYPAGE_FIELDS,
+    )
+    UserCustom.objects.bulk_create(
+        [marshal_user_custom_data(user, o) for user, o in zip(users, objs)],
+        update_conflicts=True,
+        update_fields=CUSTOM_FIELDS,
+    )
+    UserAi.objects.filter(user__in=users).delete()
+    UserAi.objects.bulk_create([ai for user, o in zip(users, objs) for ai in marshal_user_ai_data(user, o)])
+    UserNotification.objects.bulk_create(
+        [marshal_user_notification_data(user, o) for user, o in zip(users, objs)],
+        update_conflicts=True,
+        update_fields=NOTIFICATION_FIELDS,
+    )
 
 
 class UserRepository(UserInterface):
@@ -75,28 +101,7 @@ class UserRepository(UserInterface):
 
         with transaction.atomic():
             new_ids = get_save_new_ids(models, USER_FIELDS)
-            UserProfile.objects.bulk_create(
-                [marshal_profile_data(user, o) for user, o in zip(models, objs)],
-                update_conflicts=True,
-                update_fields=PROFILE_FIELDS,
-            )
-            UserMypage.objects.bulk_create(
-                [marshal_mypage_data(user, o) for user, o in zip(models, objs)],
-                update_conflicts=True,
-                update_fields=MYPAGE_FIELDS,
-            )
-            UserCustom.objects.bulk_create(
-                [marshal_user_custom_data(user, o) for user, o in zip(models, objs)],
-                update_conflicts=True,
-                update_fields=CUSTOM_FIELDS,
-            )
-            UserAi.objects.filter(user__in=models).delete()
-            UserAi.objects.bulk_create([ai for user, o in zip(models, objs) for ai in marshal_user_ai_data(user, o)])
-            UserNotification.objects.bulk_create(
-                [marshal_user_notification_data(user, o) for user, o in zip(models, objs)],
-                update_conflicts=True,
-                update_fields=NOTIFICATION_FIELDS,
-            )
+            save_settings(models, objs)
             UserPlan.objects.bulk_create(
                 [marshal_user_plan_data(user, o) for user, o in zip(models, objs)],
                 update_conflicts=True,
@@ -104,6 +109,20 @@ class UserRepository(UserInterface):
             )
 
         return Result.ok(new_ids)
+
+    @Result.shield_exception()
+    def save_setting(self, obj: UserAllData) -> Result[None, FatalError]:
+        validate_ret = validate(obj)
+        if validate_ret.is_err:
+            return Result.err(FatalError(f"Invalid Data: {validate_ret.err_value.message}"))
+
+        models = [marshal_user_data(obj.user)]
+
+        with transaction.atomic():
+            get_save_new_ids(models, SETTING_USER_FIELDS)
+            save_settings(models, [obj])
+
+        return Result.ok(None)
 
     @Result.shield_exception()
     def authenticate(self, login_id: str, password: str) -> Result[int | None, FatalError]:
