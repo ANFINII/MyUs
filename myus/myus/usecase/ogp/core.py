@@ -117,7 +117,7 @@ def get_userpage_ogp(ulid: str) -> Result[OgpDTO, FindError]:
 
 @Result.shield_exception()
 def get_series_ogp(ulid: str) -> Result[OgpDTO, FindError]:
-    series_ret = get_series(ulid)
+    series_ret = get_series(None, ulid)
     if series_ret.is_err:
         return Result.err(series_ret.err_value)
 
