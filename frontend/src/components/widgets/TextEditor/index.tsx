@@ -13,6 +13,7 @@ import { EditorContent, Extension, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import { AiProvider } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
+import { EMBEDDED_IMAGE } from 'utils/functions/sanitize'
 import { useAi } from 'components/hooks/useAi'
 import { useUser } from 'components/hooks/useUser'
 import VStack from 'components/parts/Stack/Vertical'
@@ -36,6 +37,8 @@ const RoundedImage = Image.extend({
       },
     }
   },
+  parseHTML: () => [{ tag: EMBEDDED_IMAGE }],
+  addInputRules: () => [],
 })
 
 const StyledUnderline = Underline.extend({
