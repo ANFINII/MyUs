@@ -6,6 +6,7 @@ import { ChannelOut } from 'api/schema/channel'
 import { BulkDeleteIn, SuccessOut } from 'api/schema/common'
 import { MediaOut } from 'api/schema/media/common'
 import { EncodeStatus, MediaColumn } from 'utils/constants/enum'
+import { categoryName } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useListQuery } from 'components/hooks/useListQuery'
 import { usePagination } from 'components/hooks/usePagination'
@@ -71,7 +72,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
   const all = { label: t('filter.all'), value: '' }
   const publishOptions = [all, { label: t('filter.public'), value: 'true' }, { label: t('filter.private'), value: 'false' }]
   const limitOptions = [all, { label: t('mediaDetail.everyone'), value: 'false' }, { label: t('membership.limited'), value: 'true' }]
-  const categoryOptions = [all, ...categories.map((c) => ({ label: i18n.language === 'ja' ? c.jpName : c.enName, value: c.ulid }))]
+  const categoryOptions = [all, ...categories.map((c) => ({ label: categoryName(c, i18n.language), value: c.ulid }))]
 
   const filterItems = [
     { key: 'channel', label: t('manage.table.channel'), value: channelUlid, options: channelOptions },

@@ -1,9 +1,9 @@
 resource "aws_db_subnet_group" "main" {
-  name       = "myus-${local.p.env}"
+  name       = local.name
   subnet_ids = values(local.vpc.datastore_subnet_ids)
 
   tags = {
-    Name = "myus-${local.p.env}"
+    Name = local.name
   }
 }
 
@@ -42,7 +42,7 @@ ephemeral "random_password" "mysql" {
 }
 
 resource "aws_db_instance" "main" {
-  identifier = "myus-${local.p.env}"
+  identifier = local.name
 
   engine                      = "mysql"
   engine_version              = "9.7"
@@ -73,10 +73,10 @@ resource "aws_db_instance" "main" {
 
   deletion_protection       = true
   skip_final_snapshot       = false
-  final_snapshot_identifier = "myus-${local.p.env}-final"
+  final_snapshot_identifier = "${local.name}-final"
 
   tags = {
-    Name = "myus-${local.p.env}"
+    Name = local.name
   }
 }
 

@@ -12,24 +12,16 @@ PASSWORD_MAX_LENGTH = 64
 
 # バリデーション関数定義
 def has_username(text: str) -> bool:
-    if re.fullmatch(r"^[a-zA-Z0-9_]{1,20}$", text):
-        return False
-    return True
+    return re.fullmatch(r"^[a-zA-Z0-9_]{1,20}$", text) is None
 
 def has_email(text: str) -> bool:
-    if re.fullmatch(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+$", text):
-        return False
-    return True
+    return re.fullmatch(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+$", text) is None
 
 def has_phone(text: str) -> bool:
-    if re.fullmatch(r"\d{2,4}-?\d{2,4}-?\d{3,4}", text):
-        return False
-    return True
+    return re.fullmatch(r"\d{2,4}-?\d{2,4}-?\d{3,4}", text) is None
 
 def has_postal_code(text: str) -> bool:
-    if re.fullmatch(r"\d{3,3}-?\d{4,4}", text):
-        return False
-    return True
+    return re.fullmatch(r"\d{3,3}-?\d{4,4}", text) is None
 
 def has_url(text: str) -> bool:
     url = urlparse(text)
@@ -38,14 +30,10 @@ def has_url(text: str) -> bool:
     return True
 
 def has_alphabet(text: str) -> bool:
-    if re.search(r"[a-zA-Z]", text):
-        return True
-    return False
+    return re.search(r"[a-zA-Z]", text) is not None
 
 def has_number(text: str) -> bool:
-    if re.search(r"[0-9０-９]", text):
-        return True
-    return False
+    return re.search(r"[0-9０-９]", text) is not None
 
 def has_password(text: str) -> bool:
     if len(text) < PASSWORD_MIN_LENGTH or len(text) > PASSWORD_MAX_LENGTH:

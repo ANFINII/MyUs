@@ -141,7 +141,7 @@ export default function ChatRoom(props: Props): React.JSX.Element {
   const paywallLabels = saleEndsOn ? [joinPeriod, t('media.chat.salePeriod', { date: formatNumericDate(saleEndsOn) })] : [joinPeriod]
   const isSaleClosed = !!saleEndsOn && dateLocal(saleEndsOn) < dateLocal()
   const isLikeDisabled = !user.isActive || isMemberLocked(media)
-  const isSubscribeDisabled = !user.isActive || user.ulid === detail.channel.owner.ulid
+  const isSubscribeDisabled = !user.isActive || isOwner
   const headerDetail = { ...detail, likeCount, joinedCount, threadCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
   const owner: MentionUser = { ...detail.channel.owner, isOwner: true }
   const authors = [...messages, ...Object.values(replies).flat()].map((m): MentionUser => ({ ulid: m.author.ulid, nickname: m.author.nickname, avatar: m.author.avatar, isOwner: m.author.ulid === owner.ulid }))

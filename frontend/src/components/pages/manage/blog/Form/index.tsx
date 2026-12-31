@@ -13,7 +13,7 @@ import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/en
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour, toDate } from 'utils/functions/datetime'
 import { normalizeRichtext } from 'utils/functions/media/blog'
-import { IMAGE_ACCEPT } from 'utils/functions/media/common'
+import { categoryName, IMAGE_ACCEPT } from 'utils/functions/media/common'
 import { paidTextError } from 'utils/functions/price'
 import { useAi } from 'components/hooks/useAi'
 import { useLoading } from 'components/hooks/useLoading'
@@ -68,9 +68,9 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
-  const { handleToast } = useToast()
   const { user } = useUser()
   const { aiProvider, handleAiProvider } = useAi()
+  const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isPreviewModal, setIsPreviewModal] = useState<boolean>(false)
@@ -84,7 +84,7 @@ export default function ManageBlogForm(props: Props): React.JSX.Element {
   const currency = data?.product?.price.currency ?? seller.currency
   const submitName = isEdit ? t('action.save') : t('action.create')
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: i18n.language === 'ja' ? c.jpName : c.enName, value: c.ulid }))]
+  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: categoryName(c, i18n.language), value: c.ulid }))]
 
   const handleBack = () => router.push('/manage/blog')
   const handlePreviewModal = () => setIsPreviewModal(!isPreviewModal)

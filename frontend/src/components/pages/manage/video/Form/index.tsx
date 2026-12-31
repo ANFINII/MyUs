@@ -10,7 +10,7 @@ import { CategoryOut } from 'api/schema/media/metadata/category'
 import { EncodeStatus, Fetch, FetchError, VideoType } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour, toDate } from 'utils/functions/datetime'
-import { IMAGE_ACCEPT } from 'utils/functions/media/common'
+import { categoryName, IMAGE_ACCEPT } from 'utils/functions/media/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -70,7 +70,7 @@ export default function ManageVideoForm(props: Props): React.JSX.Element {
   const isPublishedAtEdit = !data || toDate(data.publishedAt) > toDate()
   const submitName = isEdit ? t('action.save') : t('action.create')
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: i18n.language === 'ja' ? c.jpName : c.enName, value: c.ulid }))]
+  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: categoryName(c, i18n.language), value: c.ulid }))]
 
   const isShort = values.type === VideoType.Short
 

@@ -45,7 +45,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
   const [editDescription, setEditDescription] = useState<string>(description)
   const [editThumbnail, setEditThumbnail] = useState<string>(thumbnailUlid)
   const [editAudios, setEditAudios] = useState<AudioOut[]>(audios)
-  const { dragIndex, dragOverIndex, dragItem } = useDragSort(editAudios, setEditAudios)
+  const { dragIndex, dragOverIndex, dragItem, handleMove } = useDragSort(editAudios, setEditAudios)
 
   const thumbnailAudio = editAudios.find((m) => m.ulid === editThumbnail) ?? editAudios[0]
   const thumbnailImage = thumbnailAudio ? thumbnailAudio.thumbnail || thumbnailAudio.channel.avatar : ''
@@ -57,13 +57,6 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
   const handleThumbnail = (e: ChangeEvent<HTMLSelectElement>) => setEditThumbnail(e.target.value)
   const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setEditIsPublished(e.target.checked)
   const handleRemove = (index: number) => setEditAudios(editAudios.filter((_, i) => i !== index))
-
-  const handleMove = (index: number, diff: number) => {
-    const target = editAudios[index]
-    const other = editAudios[index + diff]
-    if (!target || !other) return
-    setEditAudios(editAudios.map((audio, i) => (i === index ? other : i === index + diff ? target : audio)))
-  }
 
   const handleSave = async () => {
     handleLoading(true)

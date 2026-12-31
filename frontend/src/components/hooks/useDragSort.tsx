@@ -13,11 +13,19 @@ interface OutProps {
   dragIndex: number | null
   dragOverIndex: number | null
   dragItem: (index: number) => DragItem
+  handleMove: (index: number, diff: number) => void
 }
 
 export function useDragSort<T>(items: T[], onSort: (items: T[]) => void): OutProps {
   const [dragIndex, setDragIndex] = useState<number | null>(null)
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null)
+
+  const handleMove = (index: number, diff: number) => {
+    const target = items[index]
+    const other = items[index + diff]
+    if (!target || !other) return
+    onSort(items.map((item, i) => (i === index ? other : i === index + diff ? target : item)))
+  }
 
   const handleDrag = (e: React.DragEvent, index: number | null) => {
     e.preventDefault()
@@ -47,5 +55,5 @@ export function useDragSort<T>(items: T[], onSort: (items: T[]) => void): OutPro
     onDragEnd: handleDragEnd,
   })
 
-  return { dragIndex, dragOverIndex, dragItem }
+  return { dragIndex, dragOverIndex, dragItem, handleMove }
 }

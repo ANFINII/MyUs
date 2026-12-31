@@ -14,6 +14,7 @@ import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/en
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour, toDate } from 'utils/functions/datetime'
 import { previewUrl } from 'utils/functions/file'
+import { categoryName } from 'utils/functions/media/common'
 import { PICTURE_ACCEPT, PICTURE_IMAGE_MAX } from 'utils/functions/media/picture'
 import { picturePriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
@@ -78,7 +79,7 @@ export default function ManagePictureForm(props: Props): React.JSX.Element {
   const currency = data?.product?.price.currency ?? seller.currency
   const submitName = isEdit ? t('action.save') : t('action.create')
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: i18n.language === 'ja' ? c.jpName : c.enName, value: c.ulid }))]
+  const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: categoryName(c, i18n.language), value: c.ulid }))]
 
   const handleBack = () => router.push('/manage/picture')
   const handleModal = () => setIsModal(!isModal)

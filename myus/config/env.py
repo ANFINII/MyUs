@@ -1,11 +1,8 @@
 import os
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TypeVar
 from config.dataclass_env import new
 
-
-T = TypeVar("T")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ENV_PATH = Path("envs/django.env")

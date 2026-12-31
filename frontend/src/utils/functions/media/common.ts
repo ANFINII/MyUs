@@ -2,12 +2,17 @@ import { TFunction } from 'i18next'
 import { getLocale } from 'lib/i18n'
 import { HomeOut } from 'api/schema/media'
 import { CommentOut } from 'api/schema/media/interaction/comment'
+import { CategoryOut } from 'api/schema/media/metadata/category'
 import { RelationItemOut } from 'api/schema/media/metadata/relation'
 import { CommentSort, CommentType, MediaType } from 'utils/constants/enum'
 import { mediaPathMap, pageTitleMap } from 'utils/constants/map'
-import { assertUnexpected } from 'utils/functions/common'
+import { assertUnexpected, getStorage, saveStorage } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
 import { parseUrl } from 'utils/functions/validation'
+
+export const parseHtml = (html: string): Document => new DOMParser().parseFromString(html, 'text/html')
+
+export const categoryName = (category: CategoryOut, language: string): string => (language === 'ja' ? category.jpName : category.enName)
 
 export const IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp'
 
@@ -28,41 +33,17 @@ const VOLUME_KEY = 'media_volume'
 const DEFAULT_VOLUME = 0.5
 
 export const getVolume = (): number => {
-  try {
-    const value = localStorage.getItem(VOLUME_KEY)
-    if (value === null) return DEFAULT_VOLUME
-    const volume = Number(value)
-    return Number.isFinite(volume) && volume >= 0 && volume <= 1 ? volume : DEFAULT_VOLUME
-  } catch {
-    return DEFAULT_VOLUME
-  }
+  const volume = Number(getStorage(VOLUME_KEY) ?? DEFAULT_VOLUME)
+  return Number.isFinite(volume) && volume >= 0 && volume <= 1 ? volume : DEFAULT_VOLUME
 }
 
-export const saveVolume = (volume: number): void => {
-  try {
-    localStorage.setItem(VOLUME_KEY, String(volume))
-  } catch {
-    return
-  }
-}
+export const saveVolume = (volume: number): void => saveStorage(VOLUME_KEY, String(volume))
 
 const HIRES_KEY = 'media_hires'
 
-export const getIsHires = (): boolean => {
-  try {
-    return localStorage.getItem(HIRES_KEY) !== 'false'
-  } catch {
-    return true
-  }
-}
+export const getIsHires = (): boolean => getStorage(HIRES_KEY) !== 'false'
 
-export const saveIsHires = (isHires: boolean): void => {
-  try {
-    localStorage.setItem(HIRES_KEY, String(isHires))
-  } catch {
-    return
-  }
-}
+export const saveIsHires = (isHires: boolean): void => saveStorage(HIRES_KEY, String(isHires))
 
 export const gainVolume = (volume: number, gain: number): number => volume * Math.pow(10, gain / 20)
 
@@ -110,7 +91,7 @@ const QUIP_LINK_MAX_LENGTH = 500
 const EXTERNAL_TITLE_MAX = 60
 
 export const quipTextLength = (text: string): number => {
-  const hrefs = (text.match(/https?:\/\/\S+/g) ?? []).slice(0, MEDIA_LINK_MAX)
+  const hrefs = linkHrefs(text).slice(0, MEDIA_LINK_MAX)
   const removed = hrefs.reduce((acc, href) => acc.replace(href, href.slice(QUIP_LINK_MAX_LENGTH)), text)
   return removed.trim().length
 }

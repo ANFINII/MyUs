@@ -7,9 +7,8 @@ import { postAdvertiseCancel, putAdvertise } from 'api/internal/advertise'
 import { getPaymentAdPrice, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdvertiseOut, AdvertiseUpdateIn } from 'api/schema/advertise'
 import { MoneyOut } from 'api/schema/payment'
-import { regionList } from 'utils/constants/address'
 import { AdFormat, AdGender, AdStatus, AdType, AgeGroup, Fetch, FetchError, Region } from 'utils/constants/enum'
-import { AD_AGES, AD_AGE_KEYS, AD_FORMAT_KEYS, AD_GENDER_KEYS, AD_VIDEO_KEYS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
+import { AD_FORMAT_KEYS, AD_VIDEO_KEYS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
 import { videoDuration } from 'utils/functions/file'
 import { usePayment } from 'components/hooks/usePayment'
 import { useRequired } from 'components/hooks/useRequired'
@@ -20,15 +19,14 @@ import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
-import Select from 'components/parts/Input/Select'
 import Textarea from 'components/parts/Input/Textarea'
 import ToggleField from 'components/parts/Input/ToggleField'
 import Modal from 'components/parts/Modal'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import PurchaseModal from 'components/widgets/PurchaseModal'
-import CheckGroup from '../CheckGroup'
 import PriceSummary from '../PriceSummary'
+import TargetSelect from '../TargetSelect'
 import TypeSelect from '../TypeSelect'
 
 interface Props {
@@ -56,10 +54,6 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const isAll = type === AdType.All
   const isPending = status === AdStatus.Pending
   const isUnpaidCanceled = status === AdStatus.Canceled && !endsOn
-
-  const regionOptions = regionList.map((r) => ({ label: t(`region.${r.key}`), value: r.value }))
-  const genderOptions = Object.values(AdGender).map((gender) => ({ label: t(AD_GENDER_KEYS[gender]), value: gender }))
-  const ageOptions = AD_AGES.map((age) => ({ label: t(AD_AGE_KEYS[age]), value: age }))
 
   const handleBack = () => router.push('/manage/advertise')
   const handleCancelModal = () => setIsCancelModal(!isCancelModal)
@@ -165,9 +159,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
           <InputFile label={t(AD_VIDEO_KEYS[type])} accept="video/*" error={isVideoLong ? t('error.adVideoTooLong') : undefined} onChange={handleVideo} />
           {isAll ? (
             <>
-              <CheckGroup label={t('manage.advertise.regions')} note={t('manage.advertise.regionNote')} options={regionOptions} values={values.regions} onChange={handleRegions} />
-              <Select label={t('manage.advertise.gender')} value={values.gender} name="gender" options={genderOptions} full onChange={handleGender} />
-              <CheckGroup label={t('manage.advertise.ages')} note={t('manage.advertise.targetNote')} options={ageOptions} values={values.ages} onChange={handleAges} />
+              <TargetSelect gender={values.gender} regions={values.regions} ages={values.ages} onRegions={handleRegions} onGender={handleGender} onAges={handleAges} />
               {!isUnpaidCanceled && <PriceSummary
                 weeks={weeks}
                 format={estimateFormat}

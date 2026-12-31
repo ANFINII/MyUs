@@ -70,7 +70,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
 
   const { isLike, isSubscribe, likeCount, subscriberCount, comments, hashtags } = formState
   const isOwner = user.isActive && user.ulid === channel.owner.ulid
-  const isSubscribeDisabled = !user.isActive || user.ulid === channel.owner.ulid
+  const isSubscribeDisabled = !user.isActive || isOwner
 
   const handleContentView = () => setIsContentView(!isContentView)
   const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))

@@ -1,13 +1,13 @@
 resource "aws_backup_vault" "main" {
-  name = "myus-${local.p.env}"
+  name = local.name
 
   tags = {
-    Name = "myus-${local.p.env}"
+    Name = local.name
   }
 }
 
 resource "aws_backup_plan" "main" {
-  name = "myus-${local.p.env}"
+  name = local.name
 
   rule {
     rule_name         = "daily"
@@ -30,7 +30,7 @@ resource "aws_backup_plan" "main" {
   }
 
   tags = {
-    Name = "myus-${local.p.env}"
+    Name = local.name
   }
 }
 
@@ -65,7 +65,7 @@ resource "aws_iam_role_policy_attachment" "backup" {
 }
 
 resource "aws_backup_selection" "main" {
-  name         = "myus-${local.p.env}"
+  name         = local.name
   plan_id      = aws_backup_plan.main.id
   iam_role_arn = aws_iam_role.backup.arn
   resources    = [aws_db_instance.main.arn]
