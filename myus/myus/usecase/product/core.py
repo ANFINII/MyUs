@@ -1,7 +1,5 @@
 from django.utils.timezone import localdate
 from myus.domain.media.chat.data import ChatData
-from myus.domain.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
-from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import NotFoundError, Result, ValidationError, InputError
 from myus.domain.payment.data import MoneyData
@@ -10,7 +8,7 @@ from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import PaymentType, ProductStatus
 from myus.utils.functions.common import create_frontend_url
 from myus.utils.functions.map import product_media_type
-from .convert import get_purchase_ids_data
+from .convert import get_product_by_ulid_data, get_purchase_ids_data
 from ..media.common import get_media_repository
 from ..payment.common import PLATFORM_FEE_RATE, get_payment_repository
 from ..payment.membership.convert import get_channel_member_data
@@ -28,22 +26,15 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
     if user is None:
         return Result.err(NotFoundError("error.userNotFound"))
 
-    repo = injector.get(ProductInterface)
-    ids_ret = repo.get_ids(ProductFilterOption(ulid=product_ulid), ProductSortOption(), ProductPageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+    obj_ret = get_product_by_ulid_data(product_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    ids = ids_ret.ok_value
-    if len(ids) == 0:
+    obj = obj_ret.ok_value
+    if obj is None:
         log.warning("not paid content", product_ulid=product_ulid)
         return Result.err(ValidationError("error.notForSale"))
 
-    objs_ret = repo.bulk_get(ids)
-    if objs_ret.is_err:
-        return Result.err(objs_ret.err_value)
-
-    objs = objs_ret.ok_value
-    obj = objs[0]
     if obj.status != ProductStatus.ON_SALE:
         log.info("sale stopped", product_ulid=product_ulid)
         return Result.err(ValidationError("error.saleClosed"))

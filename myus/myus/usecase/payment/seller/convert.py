@@ -1,12 +1,12 @@
 from myus.domain.payment.plan import PLAN_MAP, get_plan
 from myus.domain.payment.seller.data import SELLER_COUNTRIES, PaymentSellerData
 from myus.domain.payment.seller.interface import FilterOption as PaymentSellerFilterOption, PageOption as PaymentSellerPageOption, SortOption as PaymentSellerSortOption, PaymentSellerInterface
-from myus.domain.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, Result
 from myus.utils.enum.i18n import Currency
 from myus.utils.functions.map import country_currency
+from ...product.convert import get_product_by_ulid_data
 from ...user.core import get_user_data
 
 
@@ -72,15 +72,9 @@ def get_product_seller_id_data(product_code: str) -> Result[int, FatalError]:
     if product_code == "" or product_code in PLAN_MAP:
         return Result.ok(0)
 
-    repo = injector.get(ProductInterface)
-    ids_ret = repo.get_ids(ProductFilterOption(ulid=product_code), ProductSortOption(), ProductPageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+    product_ret = get_product_by_ulid_data(product_code)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
 
-    ids = ids_ret.ok_value
-    products_ret = repo.bulk_get(ids)
-    if products_ret.is_err:
-        return Result.err(products_ret.err_value)
-
-    products = products_ret.ok_value
-    return Result.ok(products[0].owner_id if len(products) > 0 else 0)
+    product = product_ret.ok_value
+    return Result.ok(product.owner_id if product is not None else 0)

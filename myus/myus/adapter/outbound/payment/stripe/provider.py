@@ -287,18 +287,11 @@ def stripe_event_content(event_type: WebhookEventType, obj: dict[str, Any]) -> t
             if len(payment_intent_id) == 0:
                 return None
 
-            payment_intent = stripe.PaymentIntent.retrieve(payment_intent_id, expand=["latest_charge.balance_transaction", "latest_charge.transfer.balance_transaction"])
-            charge = payment_intent.latest_charge
-            if not isinstance(charge, stripe.Charge) or not isinstance(charge.balance_transaction, stripe.BalanceTransaction):
-                raise ValueError(f"balance_transaction missing payment_intent={payment_intent.id}")
+            payment_intent, charge, balance, transfer_balance = stripe_payment_balances(payment_intent_id)
+            if transfer_balance is None:
+                return payment_intent.id, convert_stripe_paid(invoice, balance, [])
 
-            transfer = getattr(charge, "transfer", None)
-            if transfer is None:
-                return payment_intent.id, convert_stripe_paid(invoice, charge.balance_transaction, [])
-
-            if not isinstance(transfer, stripe.Transfer) or not isinstance(transfer.balance_transaction, stripe.BalanceTransaction):
-                raise ValueError(f"transfer missing payment_intent={payment_intent.id}")
-            return payment_intent.id, convert_stripe_paid(invoice, charge.balance_transaction, [transfer.balance_transaction])
+            return payment_intent.id, convert_stripe_paid(invoice, balance, [transfer_balance])
         case WebhookEventType.PAYMENT_FAILED:
             invoice = stripe.Invoice.construct_from(obj, stripe.api_key)
             payment_intent_id = stripe_invoice_payment_intent_id(invoice, "open")
@@ -328,22 +321,31 @@ def stripe_event_content(event_type: WebhookEventType, obj: dict[str, Any]) -> t
             if session.mode != "payment" or session.payment_status != "paid" or len(payment_intent_id) == 0:
                 return None
 
-            payment_intent = stripe.PaymentIntent.retrieve(payment_intent_id, expand=["latest_charge.balance_transaction", "latest_charge.transfer.balance_transaction"])
-            charge = payment_intent.latest_charge
-            if not isinstance(charge, stripe.Charge) or not isinstance(charge.balance_transaction, stripe.BalanceTransaction):
-                raise ValueError(f"balance_transaction missing payment_intent={payment_intent.id}")
+            payment_intent, charge, balance, transfer_balance = stripe_payment_balances(payment_intent_id)
+            if transfer_balance is None:
+                return payment_intent.id, convert_stripe_ad(session, payment_intent, charge, balance)
 
-            transfer = getattr(charge, "transfer", None)
-            if transfer is None:
-                return payment_intent.id, convert_stripe_ad(session, payment_intent, charge, charge.balance_transaction)
-
-            if not isinstance(transfer, stripe.Transfer) or not isinstance(transfer.balance_transaction, stripe.BalanceTransaction):
-                raise ValueError(f"transfer missing payment_intent={payment_intent.id}")
-            return payment_intent.id, convert_stripe_purchase(session, payment_intent, charge, charge.balance_transaction, transfer.balance_transaction)
+            return payment_intent.id, convert_stripe_purchase(session, payment_intent, charge, balance, transfer_balance)
         case WebhookEventType.AD_SHARE_PAID:
             return None
         case _:
             assert_never(event_type)
+
+
+def stripe_payment_balances(payment_intent_id: str) -> tuple[stripe.PaymentIntent, stripe.Charge, stripe.BalanceTransaction, stripe.BalanceTransaction | None]:
+    payment_intent = stripe.PaymentIntent.retrieve(payment_intent_id, expand=["latest_charge.balance_transaction", "latest_charge.transfer.balance_transaction"])
+    charge = payment_intent.latest_charge
+    if not isinstance(charge, stripe.Charge) or not isinstance(charge.balance_transaction, stripe.BalanceTransaction):
+        raise ValueError(f"balance_transaction missing payment_intent={payment_intent.id}")
+
+    transfer = getattr(charge, "transfer", None)
+    if transfer is None:
+        return payment_intent, charge, charge.balance_transaction, None
+
+    if not isinstance(transfer, stripe.Transfer) or not isinstance(transfer.balance_transaction, stripe.BalanceTransaction):
+        raise ValueError(f"transfer missing payment_intent={payment_intent.id}")
+
+    return payment_intent, charge, charge.balance_transaction, transfer.balance_transaction
 
 
 def stripe_invoice_payment_intent_id(invoice: stripe.Invoice, status: str) -> str:
