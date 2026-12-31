@@ -273,7 +273,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
                 )}
                 <CountLike isRing label={t(isLike ? 'quip.like.cancel' : 'quip.like.add')} isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
                 {!isReply && user.isActive && (
-                  <button type="button" className={cx(style.bookmark, isBookmark && style.on)} aria-label={t(isBookmark ? 'quip.bookmark.remove' : 'quip.bookmark.add')} aria-pressed={isBookmark} onClick={handleBookmark}>
+                  <button type="button" className={cx(style.bookmark, isBookmark && style.on)} aria-label={t(isBookmark ? 'quip.bookmark.remove' : 'quip.bookmark.add')} onClick={handleBookmark}>
                     <IconBookmark size="15" type={isBookmark ? 'on' : 'off'} />
                     <span className={style.tip}>{t(isBookmark ? 'quip.bookmark.remove' : 'quip.bookmark.add')}</span>
                   </button>
