@@ -22,11 +22,13 @@ export default function SettingProfile(props: Props): React.JSX.Element {
   const { t } = useTranslation()
 
   const handleEdit = () => router.push('/setting/profile/edit')
+  const handleEmail = () => router.push('/setting/email/change')
   const handlePassword = () => router.push('/setting/password/change')
 
   const button = (
-    <HStack gap="4">
+    <HStack justify="end" gap="4" wrap>
       <Button name={t('action.edit')} color="blue" size="s" onClick={handleEdit} />
+      <Button name={t('setting.email.title')} color="blue" size="s" onClick={handleEmail} />
       <Button name={t('setting.password.title')} color="blue" size="s" onClick={handlePassword} />
     </HStack>
   )

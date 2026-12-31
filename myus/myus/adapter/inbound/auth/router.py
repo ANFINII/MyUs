@@ -3,13 +3,13 @@ from ninja import Router
 from ninja.throttling import AnonRateThrottle
 from django.conf import settings
 from django.http import HttpRequest, HttpResponse
-from myus.usecase.auth.core import change_password, create_auth_tokens, login_user, logout_user, password_reset_send_email, password_reset_verify_token, reset_password, signup_check, signup_send_email, signup_user, signup_verify_token, verify_token, withdraw_user
+from myus.usecase.auth.core import change_email, change_password, create_auth_tokens, email_change_send_email, email_change_verify_token, login_user, logout_user, password_reset_send_email, password_reset_verify_token, reset_password, signup_check, signup_send_email, signup_user, signup_verify_token, verify_token, withdraw_user
 from myus.usecase.auth.dto import SignupDTO, PasswordChangeDTO, PasswordResetDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result, ValidationError
 from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import get_client_ip
-from .schema import LoginIn, PasswordChangeIn, PasswordResetEmailIn, PasswordResetIn, PasswordResetVerifyOut, SignupEmailIn, SignupIn, SignupVerifyOut, WithdrawalIn
+from .schema import EmailChangeIn, EmailChangeSendIn, EmailChangeVerifyOut, LoginIn, PasswordChangeIn, PasswordResetEmailIn, PasswordResetIn, PasswordResetVerifyOut, SignupEmailIn, SignupIn, SignupVerifyOut, WithdrawalIn
 from ..common.schema import ErrorOut, SuccessOut
 
 
@@ -199,6 +199,59 @@ class AuthAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         return 200, None
+
+    @staticmethod
+    @router.post("/email/change/send", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut}, throttle=MailThrottle("5/10m"))
+    def send_email_change(request: HttpRequest, input: EmailChangeSendIn):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = email_change_send_email(user_id, input.email, input.password, input.locale)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        message = ret.ok_value
+        if len(message) > 0:
+            return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+
+        return 200, SuccessOut(message="OK")
+
+    @staticmethod
+    @router.get("/email/change/verify", response={200: EmailChangeVerifyOut, 400: ErrorOut, 500: ErrorOut})
+    def verify_email_change(request: HttpRequest, token: str):
+        log.info("request")
+
+        ret = email_change_verify_token(token)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        verified = ret.ok_value
+        if verified is None:
+            return 400, ErrorOut(type=ErrorType.VALIDATION, message="error.linkExpired")
+
+        return 200, EmailChangeVerifyOut(email=verified.email)
+
+    @staticmethod
+    @router.post("/email/change", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
+    def update_email(request: HttpRequest, input: EmailChangeIn):
+        log.info("request")
+
+        ret = change_email(input.token)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        message = ret.ok_value
+        if len(message) > 0:
+            return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+
+        return 200, SuccessOut(message="OK")
 
     @staticmethod
     @router.post("/password/change", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})

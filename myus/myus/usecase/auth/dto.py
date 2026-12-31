@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import datetime
 from myus.utils.enum.i18n import Country
 from myus.utils.enum.user import GenderType
 
@@ -18,6 +19,14 @@ class SignupDTO:
     day: int
     gender: GenderType
     country: Country
+
+
+@dataclass(frozen=True, slots=True)
+class EmailChangeDTO:
+    user_id: int
+    email: str
+    jti: str
+    expires_at: datetime
 
 
 @dataclass(frozen=True, slots=True)

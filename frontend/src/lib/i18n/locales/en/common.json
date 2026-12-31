@@ -951,6 +951,12 @@
       "city": "City",
       "street": "Town"
     },
+    "email": {
+      "title": "Change email address",
+      "new": "New email address",
+      "notice": "We'll send a confirmation link to your new email address.",
+      "done": "Your email address has been changed"
+    },
     "password": {
       "title": "Change password",
       "old": "Current password",
@@ -2099,7 +2105,8 @@
             "s4": "Select “Save”."
           },
           "tips": {
-            "t1": "The recommended avatar is 1:1, 180×180 to 360×360. JPEG, PNG, or WebP, up to 20MB."
+            "t1": "The recommended avatar is 1:1, 180×180 to 360×360. JPEG, PNG, or WebP, up to 20MB.",
+            "t2": "To change your email address, select “Change email address”. Open the link sent to the new address and select “Change”. The link expires in 1 hour."
           }
         },
         "mypage": {

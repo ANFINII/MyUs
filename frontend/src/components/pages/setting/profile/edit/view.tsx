@@ -72,8 +72,8 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
   }
 
   const handlSubmit = async () => {
-    const { email, username, nickname, lastName, firstName } = values
-    if (!validate({ email, username, nickname, lastName, firstName })) return
+    const { username, nickname, lastName, firstName } = values
+    if (!validate({ username, nickname, lastName, firstName })) return
     handleLoading(true)
     const request: UserProfileIn = { ...values, avatarFile }
     const ret = await putSettingProfile(request)
@@ -104,8 +104,8 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
         <TableRow label={t('setting.profile.avatar')}>
           <AvatarInput src={avatarUrl} onChange={handleAvatar} />
         </TableRow>
-        <TableRow label={t('setting.profile.email')}>
-          <Input value={values.email} name="email" error={error} maxLength={120} required onChange={handleInput} />
+        <TableRow label={t('setting.profile.email')} isIndent>
+          {profile.email}
         </TableRow>
         <TableRow label={t('setting.profile.username')}>
           <Input value={values.username} name="username" placeholder={t('setting.profile.usernamePlaceholder')} error={error} maxLength={20} required onChange={handleInput} />

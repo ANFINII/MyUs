@@ -1,7 +1,6 @@
 import { AiProvider, AudioBarColor, BarColor, SoundMode, Country, GenderType, PlayerColor } from 'utils/constants/enum'
 
 export interface UserProfileIn {
-  email: string
   username: string
   nickname: string
   lastName: string

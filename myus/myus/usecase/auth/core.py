@@ -16,11 +16,12 @@ from myus.utils.functions.auth import add_failure, clear_failures, get_failure_c
 from myus.utils.functions.common import create_frontend_url
 from myus.utils.functions.mail import send_template_mail
 from myus.utils.functions.map import country_locale, mail_locale
-from myus.utils.functions.token import access_token, decode_token, is_revoked, password_reset_token, refresh_token, revoke, signup_token
+from myus.utils.functions.token import access_token, decode_token, email_change_token, is_revoked, password_reset_token, refresh_token, revoke, signup_token
 from myus.utils.functions.transaction import atomic_result
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_password, has_username, has_weak_password
 from .convert import cancel_channel_members_data, cancel_user_contracts_data, get_active_user_data, is_same_password, create_user_data
-from .dto import SignupDTO, PasswordChangeDTO, PasswordResetDTO
+from .dto import SignupDTO, EmailChangeDTO, PasswordChangeDTO, PasswordResetDTO
+from ..user.convert import save_user_setting_data
 
 
 @Result.shield_exception()
@@ -303,6 +304,114 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
         return Result.err(create_ret.err_value)
 
     return Result.ok(None)
+
+
+@Result.shield_exception()
+def email_change_send_email(user_id: int, email: str, password: str, locale: Locale) -> Result[str, FatalError]:
+    if has_email(email):
+        return Result.ok("error.emailInvalid")
+
+    user_ret = get_active_user_data(user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user_data = user_ret.ok_value
+    if user_data is None:
+        log.error("not found", user_id=user_id)
+        return Result.ok("error.userNotFound")
+
+    user = user_data.user
+    if not check_password(password, user.password):
+        return Result.ok("error.currentPasswordWrong")
+
+    repo = injector.get(UserInterface)
+    ids_ret = repo.get_ids(FilterOption(email=email), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if user_id in ids:
+        return Result.ok("error.emailTaken")
+
+    mail = mail_locale(locale).value
+    if len(ids) > 0:
+        url = f"{create_frontend_url(locale)}/account/login"
+        if not send_template_mail(f"registration/email/{mail}/registered", {"action_url": url}, email):
+            return Result.ok("error.mailSendFailed")
+
+        return Result.ok("")
+
+    token = email_change_token(user_id, email, user.password)
+    url = f"{create_frontend_url(locale)}/setting/email/confirm?token={token}"
+    if not send_template_mail(f"registration/email/{mail}/verify", {"action_url": url}, email):
+        return Result.ok("error.mailSendFailed")
+
+    if settings.DEBUG:
+        log.info("email change URL (dev)", url=url)
+
+    return Result.ok("")
+
+
+@Result.shield_exception()
+def email_change_verify_token(token: str) -> Result[EmailChangeDTO | None, FatalError]:
+    verify_ret = verify_token(token, "email_change")
+    if verify_ret.is_err:
+        return Result.err(verify_ret.err_value)
+
+    user_id = verify_ret.ok_value
+    payload = decode_token(token)
+    if user_id is None or payload is None:
+        return Result.ok(None)
+
+    email = payload.get("email")
+    jti = payload.get("jti")
+    exp = payload.get("exp")
+    if not isinstance(email, str) or not isinstance(jti, str) or not isinstance(exp, int):
+        log.warning("invalid token", user_id=user_id)
+        return Result.ok(None)
+
+    return Result.ok(EmailChangeDTO(user_id=user_id, email=email, jti=jti, expires_at=datetime.fromtimestamp(exp, tz=UTC)))
+
+
+@Result.shield_exception()
+def change_email(token: str) -> Result[str, FatalError]:
+    verify_ret = email_change_verify_token(token)
+    if verify_ret.is_err:
+        return Result.err(verify_ret.err_value)
+
+    verified = verify_ret.ok_value
+    if verified is None:
+        return Result.ok("error.linkExpired")
+
+    repo = injector.get(UserInterface)
+    ids_ret = repo.get_ids(FilterOption(email=verified.email), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) > 0:
+        return Result.ok("error.emailTaken")
+
+    user_ret = get_active_user_data(verified.user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user_data = user_ret.ok_value
+    if user_data is None:
+        log.error("not found", user_id=verified.user_id)
+        return Result.ok("error.userNotFound")
+
+    save_ret = save_user_setting_data(replace(user_data, user=replace(user_data.user, email=verified.email)))
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    revoke(verified.jti, verified.expires_at)
+
+    mail = mail_locale(country_locale(user_data.profile.country)).value
+    if not send_template_mail(f"registration/email/{mail}/moved", {}, user_data.user.email):
+        log.error("email changed notice not sent", user_id=verified.user_id)
+
+    return Result.ok("")
 
 
 def notify_password_changed(user_data: UserAllData) -> None:

@@ -12,6 +12,7 @@ export const queryKeys = {
   channels: ['channels'] as const,
   categories: ['categories'] as const,
   signupVerify: (token: string) => ['auth', 'signup', token] as const,
+  emailChangeVerify: (token: string) => ['auth', 'email', token] as const,
   passwordResetVerify: (token: string) => ['auth', 'reset', token] as const,
 
   home: (params: SearchIn) => ['home', params] as const,
