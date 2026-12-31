@@ -75,6 +75,21 @@ def check_playlist_limit_data(user_id: int) -> Result[None, AccessError]:
 
 
 @Result.shield_exception()
+def save_new_playlist_data(new_data: PlaylistData) -> Result[list[int], AccessError]:
+    limit_ret = check_playlist_limit_data(new_data.author_id)
+    if limit_ret.is_err:
+        return Result.err(limit_ret.err_value)
+
+    repo = injector.get(PlaylistInterface)
+    save_ret = repo.bulk_save([new_data])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    new_ids = save_ret.ok_value
+    return Result.ok(new_ids)
+
+
+@Result.shield_exception()
 def get_own_playlist_data(user_id: int, ulid: str, error: str) -> Result[PlaylistData, AccessError]:
     obj_ret = get_playlist_data(ulid)
     if obj_ret.is_err:
