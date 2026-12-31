@@ -5,7 +5,7 @@ from django.utils import timezone
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
-from myus.domain.media.validation import validate_published_at, update_published_at
+from myus.domain.media.validation import validate_published_at, validate_update_published_at
 from myus.domain.product.data import PriceData, ProductData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -354,7 +354,7 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, thumbnail: 
         if limited_ret.is_err:
             return Result.err(limited_ret.err_value)
 
-    published_at_ret = update_published_at(obj.published_at, input.published_at, timezone.localtime())
+    published_at_ret = validate_update_published_at(obj.published_at, input.published_at, timezone.localtime())
     if published_at_ret.is_err:
         return Result.err(published_at_ret.err_value)
 

@@ -9,7 +9,7 @@ def validate_published_at(published_at: datetime, now: datetime) -> Result[None,
     return Result.ok(None)
 
 
-def update_published_at(old: datetime, new: datetime, now: datetime) -> Result[datetime, ValidationError]:
+def validate_update_published_at(old: datetime, new: datetime, now: datetime) -> Result[datetime, ValidationError]:
     if old > now:
         validate_ret = validate_published_at(new, now)
         if validate_ret.is_err:
