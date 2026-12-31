@@ -413,7 +413,7 @@ def ask_blog_write_ai(user_id: int, html: str, context: str, instruction: str, p
     if len(masked) > BLOG_AI_HTML_MAX:
         return Result.err(ValidationError("error.aiTooLong"))
 
-    before = re.sub(r"<[^>]+>", " ", context)[-BLOG_AI_CONTEXT_MAX:]
+    before = re.sub(r"<[^<>]+>", " ", context)[-BLOG_AI_CONTEXT_MAX:]
     prompt = "\n".join(["<context>", before, "</context>", "<blog>", masked, "</blog>", "", f"<instruction>{instruction}</instruction>"])
     generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_BLOG_WRITE_SYSTEM, prompt)
     if generate_ret.is_err:
@@ -445,7 +445,7 @@ def ask_blog_title_ai(user_id: int, html: str, provider: AiProvider | None) -> R
         return Result.err(ai_ret.err_value)
 
     ai = ai_ret.ok_value
-    text = re.sub(r"<[^>]+>", " ", html)
+    text = re.sub(r"<[^<>]+>", " ", html)
     if len(text) > BLOG_AI_TEXT_MAX:
         return Result.err(ValidationError("error.aiTooLong"))
 

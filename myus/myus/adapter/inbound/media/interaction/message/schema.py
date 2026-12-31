@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Annotated
 from pydantic import BaseModel, Field
+from myus.domain.message.validation import MESSAGE_TEXT_MAX
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.message import ReactionEmoji
 from ....user.schema import AuthorOut
@@ -15,7 +16,7 @@ class MessagePollCreateIn(BaseModel):
 class MessageCreateIn(BaseModel):
     chat_ulid: str
     parent_ulid: str
-    text: str
+    text: Annotated[str, Field(max_length=MESSAGE_TEXT_MAX)]
     poll: MessagePollCreateIn | None
 
 
@@ -33,7 +34,7 @@ class MessageAiOut(BaseModel):
 
 
 class MessageUpdateIn(BaseModel):
-    text: str
+    text: Annotated[str, Field(max_length=MESSAGE_TEXT_MAX)]
 
 
 class MessageReactionIn(BaseModel):

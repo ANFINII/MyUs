@@ -17,7 +17,7 @@ from ....payment.subscription.convert import get_plan_data
 
 def is_visible_audio(audio: AudioData, user_id: int | None) -> bool:
     now = timezone.now()
-    is_public = audio.is_published and audio.published_at <= now and not is_ban_hidden(audio.channel.owner.banned_at, now)
+    is_public = audio.is_published and audio.published_at <= now and audio.channel.archived_at is None and not is_ban_hidden(audio.channel.owner.banned_at, now)
     return is_public or audio.channel.owner.id == user_id
 
 

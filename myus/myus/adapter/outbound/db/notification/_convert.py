@@ -1,6 +1,5 @@
 from typing import Any, assert_never
 from django_ulid.models import ulid
-from django.utils.html import strip_tags
 from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
 from myus.db.models.notification import Notification
 from myus.domain.notification.data import NotificationContentData, NotificationData
@@ -8,7 +7,7 @@ from myus.domain.payment.data import MoneyData
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import NotificationObjectType
-from myus.utils.functions.common import remove_ai_heads
+from myus.utils.functions.common import plain_text, remove_ai_heads
 
 
 def convert_data(obj: Notification, content_obj: Any | None, comment_media_ulids: dict[int, str]) -> NotificationData:
@@ -57,7 +56,7 @@ def get_content(object_type: NotificationObjectType, obj: Any | None, comment_me
         thread_ulid=thread_ulid,
         title=str(getattr(obj, "title", "")),
         child_title="",
-        text=strip_tags(remove_ai_heads(str(getattr(obj, "text", getattr(obj, "content", ""))))),
+        text=plain_text(remove_ai_heads(str(getattr(obj, "text", getattr(obj, "content", ""))))),
         view_count=int(getattr(obj, "view_count", 0)),
         price=None,
     )

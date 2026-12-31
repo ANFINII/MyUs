@@ -274,6 +274,10 @@ def save_ad_paid_data(event: PaymentEventData, paid: AdvertisePaidContentData) -
     if obj.status == AdStatus.ACTIVE and obj.transaction_id != 0:
         return Result.ok(None)
 
+    if paid.balance.currency != obj.price.currency or paid.balance.amount < obj.price.amount:
+        log.error("paid amount mismatch", external_id=event.external_id, advertise_ulid=paid.advertise_ulid, amount=paid.balance.amount, price=obj.price.amount)
+        return Result.ok(None)
+
     period = localdate(paid.balance.occurred_at) + timedelta(days=obj.weeks * 7 - 1)
     ad_ret = repo.bulk_save([replace(obj, transaction_id=payment_transaction.id, status=AdStatus.ACTIVE, ends_on=period)])
     if ad_ret.is_err:

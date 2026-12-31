@@ -1,5 +1,6 @@
 import { getLocale } from 'lib/i18n'
 import { ExternalLinkItem, MediaLinkItem, mediaLinkItems, parseExternalLink } from 'utils/functions/media/common'
+import { parseUrl } from 'utils/functions/validation'
 
 const NAV_WIDTH_KEY = 'chat_nav_width'
 const THREAD_WIDTH_KEY = 'chat_thread_width'
@@ -71,8 +72,8 @@ export const MESSAGE_LINK_MAX = 5
 const MESSAGE_LINK_PATTERN = /\/media\/chat\/[^/]+\/(?:message|thread\/[^/]+)\/([^/]+)$/
 
 export const messageLinkUlid = (href: string): string => {
-  const url = new URL(href, window.location.origin)
-  if (url.origin !== window.location.origin) return ''
+  const url = parseUrl(href, window.location.origin)
+  if (url?.origin !== window.location.origin) return ''
   return url.pathname.match(MESSAGE_LINK_PATTERN)?.[1] ?? ''
 }
 
@@ -131,7 +132,8 @@ export const appendMessageLinks = (html: string, hrefs: string[]): string => {
 }
 
 export const shortUrl = (href: string): string => {
-  const url = new URL(href)
+  const url = parseUrl(href)
+  if (!url) return href
   const [first, ...rest] = url.pathname.split('/').filter((segment) => segment.length > 0)
   const isLong = rest.length > 0 || url.search.length > 0 || url.hash.length > 0
   return `${url.host}${first ? `/${first}` : ''}${isLong ? '…' : ''}`

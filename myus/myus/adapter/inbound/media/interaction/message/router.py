@@ -24,7 +24,7 @@ class MessageAPI:
     @staticmethod
     @router.post("", response={200: MessageOut, 400: ErrorOut, 500: ErrorOut})
     def create(request: HttpRequest, input: MessageCreateIn):
-        log.info("request", input=input)
+        log.info("request", chat_ulid=input.chat_ulid, parent_ulid=input.parent_ulid)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -104,7 +104,7 @@ class MessageAPI:
     @staticmethod
     @router.put("/{message_ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
     def update(request: HttpRequest, message_ulid: str, input: MessageUpdateIn):
-        log.info("request", message_ulid=message_ulid, input=input)
+        log.info("request", message_ulid=message_ulid)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
