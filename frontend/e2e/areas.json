@@ -85,6 +85,8 @@
     ],
     "video": [
       "frontend/e2e/guide/video.e2e.ts",
+      "frontend/e2e/video.e2e.ts",
+      "frontend/src/components/widgets/Video/",
       "frontend/src/components/pages/manage/video/",
       "frontend/src/components/pages/media/video/",
       "myus/myus/adapter/inbound/media/main/video/",

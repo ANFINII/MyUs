@@ -13,6 +13,7 @@ export const APP_URL = `http://127.0.0.1:${APP_PORT}`
 export const API_URL = `http://127.0.0.1:${API_PORT}`
 export const BACKEND_DIR = fileURLToPath(new URL('../../myus', import.meta.url))
 export const MAIL_DIR = `${BACKEND_DIR}/e2e_files/mail`
+export const MEDIA_DIR = `${BACKEND_DIR}/e2e_files/media`
 export const PASSWORD = 'e2e-Passw0rd!'
 
 export const backendEnv = {
