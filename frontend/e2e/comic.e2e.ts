@@ -28,7 +28,7 @@ const viewerOf = (page: Page) => page.getByRole('main').locator('[class*="_viewe
 const counterOf = (page: Page) => viewerOf(page).locator('[class*="_counter_"]')
 const imageOf = (page: Page) => viewerOf(page).locator('[class*="_page_"] img')
 
-test('投稿して、1ページずつと全画面で読み、期限が切れた URL は開けない', { tag: ['@COM-01', '@COM-03', '@COM-07'] }, async ({ page }, testInfo) => {
+test('投稿して、1ページずつと全画面で読み、期限が切れた URL は開けない', { tag: ['@COM-01', '@COM-03'] }, async ({ page }, testInfo) => {
   test.setTimeout(120_000)
   const title = `漫画の確かめ ${Date.now()}`
   await login(page, createUser('comic').username)
