@@ -4,6 +4,7 @@ import { truncateSync, writeFileSync } from 'node:fs'
 import { Page, TestInfo, expect, test } from '@playwright/test'
 import { BACKEND_DIR, MEDIA_DIR, UV, backendEnv } from './env'
 import { createUser, login, ui } from './guide'
+import { encodeAll, runEncoder } from './media'
 
 const GB = 1024 * 1024 * 1024
 
@@ -19,13 +20,7 @@ const makeMovie = (testInfo: TestInfo, name: string, { size, seconds, rate = 30 
   return path
 }
 
-const runEncoder = (args: string[]): void => {
-  execFileSync(UV, ['run', 'python', 'manage.py', 'encode_videos', ...args], { cwd: BACKEND_DIR, env: { ...process.env, ...backendEnv }, stdio: 'pipe' })
-}
-
 const encode = (): void => runEncoder(['--once', '--limit', '1'])
-
-const encodeRest = (): void => runEncoder(['--exit-idle', '--limit', '10', '--interval', '0'])
 
 const submitVideo = async (page: Page, testInfo: TestInfo, title: string, movie: string, type = ui.videoType.Normal): Promise<void> => {
   const thumbnail = testInfo.outputPath('thumbnail.jpg')
@@ -67,7 +62,7 @@ test('投稿して変換し、再生して、削除する', { tag: ['@VID-01', '
   test.setTimeout(180_000)
   const title = `変換の確かめ ${Date.now()}`
   const renamed = `${title} 改`
-  encodeRest()
+  encodeAll()
   await login(page, createUser('video').username)
   const ulid = await postVideo(page, testInfo, title, makeMovie(testInfo, 'movie.mp4', { size: '1280x720', seconds: 30 }))
   await expect(await rowOf(page, title)).toContainText(ui.manage.encode.encoding)
@@ -108,7 +103,7 @@ test('投稿して変換し、再生して、削除する', { tag: ['@VID-01', '
 
 test('再生バーとキーとダブルクリックで移動する', { tag: ['@VID-04'] }, async ({ page }, testInfo) => {
   test.setTimeout(120_000)
-  encodeRest()
+  encodeAll()
   await login(page, createUser('seek').username)
   const ulid = await postVideo(page, testInfo, `移動の確かめ ${Date.now()}`, makeMovie(testInfo, 'movie.mp4', { size: '1280x720', seconds: 60 }))
   encode()
@@ -158,7 +153,7 @@ test('変換に失敗した動画は、エラーが出て、ほかの動画に�
   test.setTimeout(180_000)
   const title = `失敗の確かめ ${Date.now()}`
   const other = `${title} の次`
-  encodeRest()
+  encodeAll()
   await login(page, createUser('broken').username)
   const movie = makeMovie(testInfo, 'movie.mp4', { size: '640x360', seconds: 3 })
   const ulid = await postVideo(page, testInfo, title, movie)
