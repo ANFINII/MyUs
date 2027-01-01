@@ -44,6 +44,16 @@
     color: rgb(33, 37, 41);
   }
 
+  .with_count {
+    .title {
+      min-width: 112px;
+    }
+
+    .search_message {
+      margin-left: 16px;
+    }
+  }
+
   .button {
     margin-left: 8px;
   }

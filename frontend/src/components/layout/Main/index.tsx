@@ -34,7 +34,7 @@ export default function Main(props: Props): React.JSX.Element {
       {type === 'defalt' && (
         <>
           <div className={cx(style.header, !isHeader && style.pc_only)}>
-            <div>
+            <div className={cx(count && style.with_count)}>
               {title && <h1 className={style.title}>{title}</h1>}
               {count && !search?.name && <section className={style.search_message}>{count}</section>}
               {search?.name && <section className={style.search_message}>{t('search.result', { name: search.name, count: search.count })}</section>}
