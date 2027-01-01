@@ -38,6 +38,7 @@ import DeleteModal from 'components/widgets/Modal/Delete'
 import QuipCreateModal from 'components/widgets/Modal/QuipCreate'
 import QuipEditModal from 'components/widgets/Modal/QuipEdit'
 import QuipNoteModal from 'components/widgets/Modal/QuipNote'
+import QuipText from 'components/widgets/Quip/Text'
 import style from './QuipItem.module.scss'
 
 interface Props {
@@ -232,7 +233,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
           </div>
           <VStack gap="2">
             {bodyText && (
-              <p className={style.text}>
+              <QuipText className={style.text}>
                 {quipTextParts(bodyText).map((part, index) =>
                   part.hashtag ? (
                     <Link key={index} href={`/quip?hashtag=${encodeURIComponent(part.hashtag)}`} className={style.hashtag}>
@@ -242,7 +243,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
                     part.text
                   ),
                 )}
-              </p>
+              </QuipText>
             )}
             {hrefs.map((href) => (
               <div key={href} className={style.media}>
