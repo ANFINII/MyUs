@@ -108,7 +108,12 @@
 
     .tabs_bar {
       position: sticky;
-      top: 0;
+      top: -12px;
+      padding-top: 12px;
+      padding-bottom: 8px;
+      margin-top: -12px;
+      margin-bottom: -8px;
+      background: rgb(245, 245, 250);
       z-index: 20;
     }
   }
