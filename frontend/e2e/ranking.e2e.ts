@@ -3,7 +3,7 @@ import { ui } from './guide'
 
 const { period, range, empty } = ui.menu.ranking
 
-test('購入ランキングは週間が最初で、期間を切り替えられる', async ({ page }) => {
+test('購入ランキングは週間が最初で、期間を切り替えられる', { tag: ['@SRC-08', '@SRC-09'] }, async ({ page }) => {
   await page.goto('/menu/ranking')
   const main = page.getByRole('main')
   await expect(main.getByText(range.Weekly)).toBeVisible()
