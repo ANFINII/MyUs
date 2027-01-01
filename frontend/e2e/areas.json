@@ -54,6 +54,14 @@
       "myus/myus/adapter/inbound/auth/",
       "myus/myus/usecase/auth/"
     ],
+    "email": [
+      "frontend/e2e/email.e2e.ts",
+      "frontend/src/components/pages/setting/email/",
+      "frontend/src/components/pages/setting/profile/",
+      "myus/myus/adapter/inbound/auth/",
+      "myus/myus/usecase/auth/",
+      "myus/templates/"
+    ],
     "mypage": [
       "frontend/e2e/guide/mypage.e2e.ts",
       "frontend/src/components/pages/setting/mypage/",

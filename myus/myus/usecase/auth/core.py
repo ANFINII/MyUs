@@ -168,22 +168,33 @@ def signup_send_email(email: str, locale: Locale) -> Result[str, FatalError]:
     return Result.ok("")
 
 
-def signup_verify_token(token: str) -> str | None:
+@Result.shield_exception()
+def signup_verify_token(token: str) -> Result[str | None, FatalError]:
     payload = decode_token(token)
     if payload is None:
         log.warning("invalid token")
-        return None
+        return Result.ok(None)
 
     if payload.get("type") != "signup":
         log.warning("invalid token type")
-        return None
+        return Result.ok(None)
 
     email = payload.get("email")
     if not isinstance(email, str) or len(email) == 0:
         log.warning("invalid token email")
-        return None
+        return Result.ok(None)
 
-    return email
+    repo = injector.get(UserInterface)
+    ids_ret = repo.get_ids(FilterOption(email=email), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) > 0:
+        log.warning("already registered")
+        return Result.ok(None)
+
+    return Result.ok(email)
 
 
 @Result.shield_exception()

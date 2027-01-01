@@ -8,7 +8,7 @@ const USERNAME = 'e2esignup'
 const NICKNAME = 'e2e登録'
 const SIGNUP_SUBJECT = '【MyUs】MyUs へようこそ。登録を進めましょう'
 
-test('アカウント登録', { tag: ['@ACC-01', '@ACC-03', '@ACC-04', '@ACC-07'] }, async ({ page }) => {
+test('アカウント登録', { tag: ['@ACC-01', '@ACC-03', '@ACC-04', '@ACC-05', '@ACC-07'] }, async ({ page }) => {
   const toast = page.getByText(ui.account.form.mailSent)
   let link = ''
   await freshIp(page)
@@ -45,6 +45,8 @@ test('アカウント登録', { tag: ['@ACC-01', '@ACC-03', '@ACC-04', '@ACC-07'
     },
   })
 
+  await page.goto(link)
+  await expect(page).toHaveURL(/\/account\/login$/)
   await login(page, USERNAME, PASSWORD)
   await page.goto('/manage/channel')
   await expect(page.getByRole('main').getByText(NICKNAME, { exact: true })).toHaveCount(1)
