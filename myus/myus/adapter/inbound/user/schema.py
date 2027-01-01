@@ -1,9 +1,11 @@
 from typing import Annotated
 from pydantic import BaseModel, Field
+from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import SoundMode
 from myus.utils.enum.user import BarColor, AudioBarColor, PlayerColor, FollowSort
+from ..common.schema import Limit, Offset
 from ..payment.schema import MoneyOut
 
 
@@ -54,6 +56,8 @@ class FollowIn(BaseModel):
 class FollowSearchIn(BaseModel):
     search: str = ""
     sort: FollowSort = FollowSort.LATEST
+    limit: Limit = MEDIA_PAGE_SIZE
+    offset: Offset = 0
     is_mutual: bool = False
 
 
@@ -64,6 +68,11 @@ class FollowUserOut(BaseModel):
     bio: str
     follower_count: int
     followee_count: int
+
+
+class FollowListOut(BaseModel):
+    total: int
+    items: list[FollowUserOut]
 
 
 class FollowOut(BaseModel):

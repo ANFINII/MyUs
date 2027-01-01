@@ -11,10 +11,16 @@ from ..user.core import get_user_data
 
 
 @Result.shield_exception()
-def get_followees(user_id: int, search: str, sort: FollowSort, is_mutual: bool, limit: int) -> Result[list[FollowUserDTO], FatalError]:
+def get_followees(user_id: int, search: str, sort: FollowSort, is_mutual: bool, limit: int, offset: int) -> Result[tuple[list[FollowUserDTO], int], FatalError]:
     repo = injector.get(FollowInterface)
     user_repo = injector.get(UserInterface)
-    ids_ret = repo.get_ids(FilterOption(follower_id=user_id, is_active=True, is_mutual=is_mutual, search=search), follow_sort_option(sort), PageOption(limit=limit))
+    filter = FilterOption(follower_id=user_id, is_active=True, is_mutual=is_mutual, search=search)
+    count_ret = repo.count(filter)
+    if count_ret.is_err:
+        return Result.err(count_ret.err_value)
+
+    total = count_ret.ok_value
+    ids_ret = repo.get_ids(filter, follow_sort_option(sort), PageOption(limit=limit, offset=offset))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -30,14 +36,21 @@ def get_followees(user_id: int, search: str, sort: FollowSort, is_mutual: bool, 
         return Result.err(users_ret.err_value)
 
     users = users_ret.ok_value
-    return Result.ok([convert_follow_user(u) for u in users])
+    data = [convert_follow_user(u) for u in users]
+    return Result.ok((data, total))
 
 
 @Result.shield_exception()
-def get_followers(user_id: int, search: str, sort: FollowSort, is_mutual: bool, limit: int) -> Result[list[FollowUserDTO], FatalError]:
+def get_followers(user_id: int, search: str, sort: FollowSort, is_mutual: bool, limit: int, offset: int) -> Result[tuple[list[FollowUserDTO], int], FatalError]:
     repo = injector.get(FollowInterface)
     user_repo = injector.get(UserInterface)
-    ids_ret = repo.get_ids(FilterOption(followee_id=user_id, is_active=True, is_mutual=is_mutual, search=search), follow_sort_option(sort), PageOption(limit=limit))
+    filter = FilterOption(followee_id=user_id, is_active=True, is_mutual=is_mutual, search=search)
+    count_ret = repo.count(filter)
+    if count_ret.is_err:
+        return Result.err(count_ret.err_value)
+
+    total = count_ret.ok_value
+    ids_ret = repo.get_ids(filter, follow_sort_option(sort), PageOption(limit=limit, offset=offset))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -53,7 +66,8 @@ def get_followers(user_id: int, search: str, sort: FollowSort, is_mutual: bool, 
         return Result.err(users_ret.err_value)
 
     users = users_ret.ok_value
-    return Result.ok([convert_follow_user(u) for u in users])
+    data = [convert_follow_user(u) for u in users]
+    return Result.ok((data, total))
 
 
 @Result.shield_exception()

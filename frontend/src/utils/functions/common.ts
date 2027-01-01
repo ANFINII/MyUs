@@ -82,7 +82,8 @@ export const selectFilter = (t: TFunction, key: string, label: string, value: un
 
 export const followParams = (query: ParsedUrlQuery): FollowSearchIn => {
   const sort = Object.values(FollowSort).find((value) => value === query.sort) ?? FollowSort.Latest
-  return { ...searchParams(query), sort, isMutual: boolParam(query.mutual) }
+  const { search, limit, offset } = pageParams(query)
+  return { search, sort, limit, offset, isMutual: boolParam(query.mutual) }
 }
 
 export const homeParams = (query: ParsedUrlQuery): SearchIn => {

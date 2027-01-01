@@ -8,6 +8,8 @@ export interface FollowIn {
 export interface FollowSearchIn {
   search?: string
   sort: FollowSort
+  limit: number
+  offset: number
   isMutual?: boolean
 }
 
@@ -18,6 +20,11 @@ export interface FollowUserOut {
   bio: string
   followerCount: number
   followeeCount: number
+}
+
+export interface FollowListOut {
+  total: number
+  items: FollowUserOut[]
 }
 
 export interface FollowOut {
