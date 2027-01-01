@@ -1,7 +1,7 @@
 import { ChangeEvent } from 'react'
 import { FilterItem } from 'types/internal/common'
 import IconSearch from 'components/parts/Icon/Search'
-import ListFilter from './Filter'
+import FilterButton from 'components/widgets/Filter/Button'
 import style from './ListCard.module.scss'
 
 interface Props {
@@ -28,7 +28,7 @@ export default function ListCard(props: Props): React.JSX.Element {
     if (e.key === 'Enter' && !e.nativeEvent.isComposing) search?.onSearch?.()
   }
 
-  const filterButton = isFilter && <ListFilter items={filter.items} onApply={filter.onApply} />
+  const filterButton = isFilter && <FilterButton items={filter.items} onApply={filter.onApply} />
 
   return (
     <div className={style.card}>

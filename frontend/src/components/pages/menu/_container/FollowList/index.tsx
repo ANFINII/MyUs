@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { FollowUserOut } from 'api/schema/user/follow'
 import { FollowSort } from 'utils/constants/enum'
-import { sortFilter } from 'utils/functions/common'
+import { selectFilter, sortFilter } from 'utils/functions/common'
 import { useListQuery } from 'components/hooks/useListQuery'
 import { useRouter } from 'components/hooks/useRouter'
 import { useSearch } from 'components/hooks/useSearch'
@@ -9,8 +9,8 @@ import Main from 'components/layout/Main'
 import Tabs from 'components/parts/Tabs'
 import FollowCard from 'components/widgets/Card/Follow'
 import CardList from 'components/widgets/Card/List'
-import FilterResult from 'components/widgets/FilterResult'
-import ListFilter from 'components/widgets/ListCard/Filter'
+import FilterButton from 'components/widgets/Filter/Button'
+import FilterResult from 'components/widgets/Filter/Result'
 import style from './FollowList.module.scss'
 
 interface Props {
@@ -33,19 +33,16 @@ export default function FollowList(props: Props): React.JSX.Element {
     { key: '/menu/follower', label: t('follow.follower') },
   ]
 
-  const mutualOptions = [
-    { label: t('filter.all'), value: '' },
-    { label: t('filter.mutual'), value: 'true' },
-  ]
+  const mutualOptions = [{ label: t('filter.mutual'), value: 'true' }]
 
   const filterItems = [
     sortFilter(t, sort, Object.values(FollowSort)),
-    { key: 'mutual', label: t('filter.relation'), value: String(router.query.mutual ?? ''), options: mutualOptions },
+    selectFilter(t, 'mutual', t('filter.relation'), router.query.mutual, mutualOptions),
   ]
 
   const handleTab = (pathname: string) => router.push({ pathname, query: router.query })
 
-  const button = <ListFilter items={filterItems} onApply={handleFilter} />
+  const button = <FilterButton items={filterItems} onApply={handleFilter} />
 
   return (
     <Main title={title} count={count} search={search} button={button}>

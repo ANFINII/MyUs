@@ -1,6 +1,6 @@
 import { ParsedUrlQuery } from 'querystring'
 import { TFunction } from 'i18next'
-import { FilterItem } from 'types/internal/common'
+import { FilterItem, Option } from 'types/internal/common'
 import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { ChannelOut } from 'api/schema/channel'
 import { SearchIn } from 'api/schema/common'
@@ -71,6 +71,13 @@ export const sortFilter = (t: TFunction, value: string, sorts: (MediaSort | Foll
   label: t('action.sort'),
   value,
   options: sorts.map((sort) => ({ label: t(`sort.${sort}`), value: sort })),
+})
+
+export const selectFilter = (t: TFunction, key: string, label: string, value: unknown, options: Option[]): FilterItem => ({
+  key,
+  label,
+  value: String(value ?? ''),
+  options: [{ label: t('filter.all'), value: '' }, ...options],
 })
 
 export const followParams = (query: ParsedUrlQuery): FollowSearchIn => {

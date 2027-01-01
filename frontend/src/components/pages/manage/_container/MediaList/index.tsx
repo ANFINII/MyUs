@@ -1,14 +1,12 @@
 import { useTranslation } from 'react-i18next'
-import { useSuspenseQuery } from '@tanstack/react-query'
 import { ApiOut } from 'lib/error'
-import { categoriesQuery } from 'lib/query/options'
 import { ChannelOut } from 'api/schema/channel'
 import { BulkDeleteIn, SuccessOut } from 'api/schema/common'
 import { MediaOut } from 'api/schema/media/common'
 import { EncodeStatus, MediaColumn } from 'utils/constants/enum'
-import { categoryName } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useListQuery } from 'components/hooks/useListQuery'
+import { useManageMediaFilter } from 'components/hooks/useMediaFilter'
 import { usePagination } from 'components/hooks/usePagination'
 import { useRouter } from 'components/hooks/useRouter'
 import { useSelectDelete } from 'components/hooks/useSelectDelete'
@@ -60,26 +58,12 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
   const { items, total } = data
 
   const router = useRouter()
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
   const { searchProps, sort, handleFilter } = useListQuery()
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKey, (ulids) => onDelete({ ulids }))
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
-  const { data: categories } = useSuspenseQuery(categoriesQuery())
-
-  const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-  const channelUlid = String(router.query.channel ?? '') || channels[0]!.ulid
-  const all = { label: t('filter.all'), value: '' }
-  const publishOptions = [all, { label: t('filter.public'), value: 'true' }, { label: t('filter.private'), value: 'false' }]
-  const limitOptions = [all, { label: t('mediaDetail.everyone'), value: 'false' }, { label: t('membership.limited'), value: 'true' }]
-  const categoryOptions = [all, ...categories.map((c) => ({ label: categoryName(c, i18n.language), value: c.ulid }))]
-
-  const filterItems = [
-    { key: 'channel', label: t('manage.table.channel'), value: channelUlid, options: channelOptions },
-    { key: 'published', label: t('filter.publishStatus'), value: String(router.query.published ?? ''), options: publishOptions },
-    { key: 'limited', label: t('filter.publishScope'), value: String(router.query.limited ?? ''), options: limitOptions },
-    { key: 'category', label: t('manage.form.category'), value: String(router.query.category ?? ''), options: categoryOptions },
-  ]
+  const filterItems = useManageMediaFilter(channels)
 
   const handleCreate = () => router.push(`/manage/${path}/create`)
 

@@ -6,8 +6,8 @@ import { useSearch } from 'components/hooks/useSearch'
 import Main from 'components/layout/Main'
 import Divide from 'components/parts/Divide'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
-import FilterResult from 'components/widgets/FilterResult'
-import ListFilter from 'components/widgets/ListCard/Filter'
+import FilterButton from 'components/widgets/Filter/Button'
+import FilterResult from 'components/widgets/Filter/Result'
 
 interface Props {
   title: string
@@ -22,7 +22,7 @@ export default function Homes(props: Props): React.JSX.Element {
   const filterItems = useMediaFilter(HOME_SORTS, true)
   const search = useSearch(count)
 
-  const button = <ListFilter items={filterItems} onApply={handleFilter} />
+  const button = <FilterButton items={filterItems} onApply={handleFilter} />
 
   return (
     <Main title={title} search={search} button={button}>

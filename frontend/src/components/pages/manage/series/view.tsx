@@ -8,6 +8,7 @@ import { deleteSeries, postSeries } from 'api/internal/media/collection/series'
 import { ChannelOut } from 'api/schema/channel'
 import { SeriesOut, SeriesListOut } from 'api/schema/media/collection/series'
 import { FetchError, MediaType } from 'utils/constants/enum'
+import { selectFilter } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useListQuery } from 'components/hooks/useListQuery'
@@ -55,11 +56,10 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const type = Object.values(MediaType).find((value) => value === router.query.type)
-  const typeOptions = [{ label: t('filter.all'), value: '' }, ...mediaTypeOptions]
 
   const filterItems = [
     { key: 'channel', label: t('manage.table.channel'), value: channel, options: channelOptions },
-    { key: 'type', label: t('manage.series.mediaType'), value: type ?? '', options: typeOptions },
+    selectFilter(t, 'type', t('manage.series.mediaType'), type, mediaTypeOptions),
   ]
 
   const items = data.items.filter((s) => (type === undefined || s.mediaType === type) && s.title.toLowerCase().includes(search.toLowerCase()))

@@ -22,8 +22,8 @@ import IconChevron from 'components/parts/Icon/Chevron'
 import Link from 'components/parts/Link'
 import HStack from 'components/parts/Stack/Horizontal'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
-import FilterResult from 'components/widgets/FilterResult'
-import ListFilter from 'components/widgets/ListCard/Filter'
+import FilterButton from 'components/widgets/Filter/Button'
+import FilterResult from 'components/widgets/Filter/Result'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Relation.module.scss'
 
@@ -66,7 +66,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
     items.length > 0 ? (
       <HStack gap="4">
         {isOwner && <Button name={isRemove ? t('status.back') : t('media.relation.removeList')} color="white" onClick={handleRemove} />}
-        <ListFilter items={filterItems} onApply={handleFilter} />
+        <FilterButton items={filterItems} onApply={handleFilter} />
       </HStack>
     ) : undefined
 

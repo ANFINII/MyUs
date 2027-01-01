@@ -6,6 +6,7 @@ import { ChannelOut } from 'api/schema/channel'
 import { PaymentAdvertiseShareOut, PaymentMembershipJoinOut, PaymentPurchaseOut, PaymentSellerPurchaseOut } from 'api/schema/payment'
 import { Currency, FetchError, MediaType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
+import { selectFilter } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
 import { downloadUrl } from 'utils/functions/file'
 import { formatPrice, SaleWorkItem, saleWorkItems } from 'utils/functions/price'
@@ -65,11 +66,11 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
   ]
 
   const channelOptions = [{ label: t('manage.analytics.all'), value: '' }, ...channels.map((c) => ({ label: c.name, value: c.ulid }))]
-  const typeOptions = [{ label: t('filter.all'), value: '' }, ...Object.values(MediaType).map((value) => ({ label: value, value }))]
+  const typeOptions = Object.values(MediaType).map((value) => ({ label: value, value }))
 
   const filterItems = [
     ...(tab === 'sale' && channels.length > 1 ? [{ key: 'channel', label: t('manage.table.channel'), value: channel, options: channelOptions }] : []),
-    ...(tab === 'purchase' || tab === 'sale' ? [{ key: 'type', label: t('manage.table.type'), value: mediaType, options: typeOptions }] : []),
+    ...(tab === 'purchase' || tab === 'sale' ? [selectFilter(t, 'type', t('manage.table.type'), mediaType, typeOptions)] : []),
   ]
 
   const isMatch = (text: string): boolean => text.toLowerCase().includes(search.toLowerCase())
