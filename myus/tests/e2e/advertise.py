@@ -44,7 +44,7 @@ def create_ad(username: str, title: str, image: str, video: str = "", type: str 
         with Path(video).open("rb") as file:
             ad.video.save("video.mp4", File(file), save=False)
     ad.save()
-    print(ad.ulid)
+    sys.stdout.write(f"{ad.ulid}\n")
 
 
 def pay_ad(ulid: str) -> None:
@@ -58,11 +58,14 @@ def pay_ad(ulid: str) -> None:
 def payment_status(ulid: str) -> None:
     check_database()
     ad = Advertise.objects.get(ulid=ulid)
-    print(f"{ad.transaction.status}:{ad.price}")
+    if ad.transaction is None:
+        sys.exit("決済が無い")
+
+    sys.stdout.write(f"{ad.transaction.status}:{ad.price}\n")
 
 
 def today() -> None:
-    print(timezone.localdate().isoformat())
+    sys.stdout.write(f"{timezone.localdate().isoformat()}\n")
 
 
 def stop_ads() -> None:
