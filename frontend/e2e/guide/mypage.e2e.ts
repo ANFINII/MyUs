@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { login, runGuide, ui } from '../guide'
+import { createUser, login, runGuide, ui } from '../guide'
 
-test('マイページ設定', async ({ page }) => {
+test('マイページ設定', { tag: ['@SET-03'] }, async ({ page }) => {
   const bio = `UI テストの自己紹介 ${Date.now()}`
-  await login(page, 'souhi')
+  await login(page, createUser('mypage').username)
 
   await runGuide('mypage', {
     s1: async ([mypage = '', edit = '']) => {
@@ -29,6 +29,7 @@ test('マイページ設定', async ({ page }) => {
       await page.getByRole('button', { name: userpage, exact: true }).click()
       await expect(page).toHaveURL(/\/userpage\//)
       await expect(page.getByText(bio)).toBeVisible()
+      await expect(page.getByRole('main').locator('figure img')).toHaveAttribute('src', /\/media\//)
     },
   })
 })
