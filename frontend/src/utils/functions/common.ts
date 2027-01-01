@@ -52,7 +52,7 @@ export const saveIsMediaAside = (isAside: boolean): void => saveStorage(MEDIA_AS
 
 export const metaTitle = (title?: string, name?: string): string => [title, name].filter(Boolean).join(' | ')
 
-export const searchPathname = (pathname: string): string => pathname.match(/^\/media\/[^/]+/)?.[0] ?? pathname
+export const searchPathname = (pathname: string): string => pathname.match(/^\/media\/[^/]+|^\/quip/)?.[0] ?? pathname
 
 export const searchParams = (query: ParsedUrlQuery): { search?: string } => ({
   search: typeof query.search === 'string' && query.search ? query.search : undefined,
@@ -112,6 +112,8 @@ export const pinQuips = (quips: QuipOut[], ulid: string, pinnedAt?: Date): QuipO
 }
 
 export const quipHashtag = (query: ParsedUrlQuery): string => (typeof query.hashtag === 'string' ? query.hashtag : '')
+
+export const quipSearch = (query: ParsedUrlQuery): string => searchParams(query).search ?? ''
 
 const QUIP_HASHTAG_PATTERN = /#([^\s#]+)/g
 const QUIP_HASHTAG_ALLOWED = /^[ぁ-んァ-ヶー一-龯a-zA-Z]+$/

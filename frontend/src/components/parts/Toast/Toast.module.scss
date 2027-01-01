@@ -41,8 +41,24 @@
     }
   }
 
+  .toast.guide {
+    height: 52px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: rgb(35, 35, 35);
+    border: 1px solid rgb(230, 230, 230);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    background: rgb(255, 255, 255);
+  }
+
   .content {
     padding-left: 4px;
+  }
+
+  .action {
+    margin-left: 12px;
+    white-space: nowrap;
   }
 
   .cross {

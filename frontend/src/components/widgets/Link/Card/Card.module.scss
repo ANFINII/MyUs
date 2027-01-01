@@ -143,3 +143,23 @@
     }
   }
 }
+
+@media screen and (max-width: 760px) {
+  .wrap.large {
+    max-width: none;
+
+    .card {
+      flex-direction: column;
+      height: auto;
+
+      .thumb {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+      }
+
+      .title {
+        height: auto;
+      }
+    }
+  }
+}

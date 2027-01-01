@@ -42,7 +42,7 @@ export const queryKeys = {
   liveMe: (ulid: string) => ['live', ulid, 'me'] as const,
   live: (ulid: string) => ['live', ulid] as const,
   liveConfig: ['live', 'config'] as const,
-  quips: (tab: QuipTab, hashtag: string) => ['quip', tab, hashtag] as const,
+  quips: (tab: QuipTab, hashtag: string, search: string) => ['quip', tab, hashtag, search] as const,
   quipHashtagTrend: ['quip', 'hashtag', 'trend'] as const,
   quip: (ulid: string) => ['quip', 'item', ulid] as const,
   quipReplies: (ulid: string) => ['quip', 'replies', ulid] as const,

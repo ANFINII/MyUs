@@ -1401,7 +1401,21 @@
       "submit": "Add"
     },
     "more": "Show more",
-    "empty": "No quips yet",
+    "searchResult": "Search results for \"{{search}}\"",
+    "empty": {
+      "follow": "Quips from people you follow appear here",
+      "trend": "No Quips have had reactions in the last 7 days",
+      "new": "No quips yet",
+      "bookmark": "Quips you save appear here",
+      "search": "No matching Quips",
+      "toTrend": "See trending Quips",
+      "toNew": "See new Quips"
+    },
+    "login": {
+      "reply": "Log in to reply",
+      "repost": "Log in to repost",
+      "like": "Log in to like"
+    },
     "tab": {
       "follow": "Following",
       "trend": "Trending",
@@ -2745,7 +2759,8 @@
             "t7": "You can add up to 5 updates. You can’t change the images or the name you posted as.",
             "t8": "Tap the speech bubble to reply, and tap a Quip to read its replies. You can delete replies on your own Quips.",
             "t9": "You can pin one of your Quips to the top of your user page.",
-            "t10": "Save a Quip to read later. Only you can see the Saved tab."
+            "t10": "Save a Quip to read later. Only you can see the Saved tab.",
+            "t11": "Use the search box in the header to find Quips by their text."
           }
         },
         "related": {

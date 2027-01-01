@@ -19,6 +19,7 @@ export interface QuipListIn {
   author?: string
   parent?: string
   hashtag?: string
+  search?: string
   limit?: number
   offset?: number
 }

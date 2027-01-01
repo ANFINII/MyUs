@@ -22,6 +22,7 @@ class FilterOption:
     parent_id: int = 0
     bookmark_user_id: int = 0
     hashtag: str = ""
+    search: str = ""
     is_parent: bool | None = None
     is_pinned: bool | None = None
 

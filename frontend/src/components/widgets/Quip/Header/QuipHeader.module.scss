@@ -12,8 +12,12 @@
     align-items: center;
     width: 32px;
     height: 32px;
+    padding: 0;
     color: rgb(130, 135, 145);
+    border: 0;
     border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
 
     &:hover {
       color: rgb(30, 130, 230);
