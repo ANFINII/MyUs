@@ -2,6 +2,7 @@ import { ChangeEvent } from 'react'
 import { FilterItem } from 'types/internal/common'
 import IconSearch from 'components/parts/Icon/Search'
 import FilterButton from 'components/widgets/Filter/Button'
+import FilterResult from 'components/widgets/Filter/Result'
 import style from './ListCard.module.scss'
 
 interface Props {
@@ -46,6 +47,7 @@ export default function ListCard(props: Props): React.JSX.Element {
           <div className={style.right}>{filterButton}</div>
         </div>
       )}
+      {isFilter && <FilterResult items={filter.items} className={style.result} onApply={filter.onApply} />}
       {children}
     </div>
   )

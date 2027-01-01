@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { FilterItem } from 'types/internal/common'
+import cx from 'utils/functions/cx'
 import IconCross from 'components/parts/Icon/Cross'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Result.module.scss'
@@ -7,12 +8,13 @@ import style from './Result.module.scss'
 interface Props {
   items: FilterItem[]
   count?: number
+  className?: string
   children?: React.ReactNode
   onApply: (values: Record<string, string>) => void
 }
 
 export default function FilterResult(props: Props): React.JSX.Element {
-  const { items, count, children, onApply } = props
+  const { items, count, className, children, onApply } = props
 
   const { t } = useTranslation()
 
@@ -24,7 +26,7 @@ export default function FilterResult(props: Props): React.JSX.Element {
   return (
     <>
       {chips.length > 0 && (
-        <div className={style.chips}>
+        <div className={cx(style.chips, className)}>
           {chips.map((chip) => (
             <button key={chip.key} type="button" aria-label={t('filter.remove', { name: chip.label })} className={style.chip} onClick={() => onApply({ [chip.key]: '' })}>
               {chip.label}
