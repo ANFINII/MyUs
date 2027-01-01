@@ -4,7 +4,8 @@ import { ChannelOut } from 'api/schema/channel'
 import { HomeOut, RankingIn } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { QuipOut } from 'api/schema/quip'
-import { AdType, AnalyticsCompareMetric, AnalyticsPeriod, MediaColumn, MediaSort, MediaType, QuipTab, RankingPeriod, VideoType } from 'utils/constants/enum'
+import { FollowSearchIn } from 'api/schema/user/follow'
+import { AdType, AnalyticsCompareMetric, AnalyticsPeriod, FollowSort, MediaColumn, MediaSort, MediaType, QuipTab, RankingPeriod, VideoType } from 'utils/constants/enum'
 import { GuideKey } from 'utils/constants/guide'
 
 export const PAGE_SIZE = 50
@@ -52,6 +53,11 @@ export const searchPathname = (pathname: string): string => pathname.match(/^\/m
 export const searchParams = (query: ParsedUrlQuery): { search?: string } => ({
   search: typeof query.search === 'string' && query.search ? query.search : undefined,
 })
+
+export const followParams = (query: ParsedUrlQuery): FollowSearchIn => {
+  const sort = Object.values(FollowSort).find((value) => value === query.sort) ?? FollowSort.Latest
+  return { ...searchParams(query), sort }
+}
 
 export const homeParams = (query: ParsedUrlQuery): { search?: string; sort: MediaSort } => {
   const sort = Object.values(MediaSort).find((value) => value === query.sort) ?? MediaSort.Recommend

@@ -65,3 +65,9 @@ class PlayerColor(str, Enum):
     WHITE = "White"
     GRAY = "Gray"
     BLACK = "Black"
+
+
+class FollowSort(str, Enum):
+    LATEST = "Latest"
+    OLDEST = "Oldest"
+    FOLLOWER_COUNT = "FollowerCount"

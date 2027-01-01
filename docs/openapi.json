@@ -864,26 +864,6 @@
         "parameters": [
           {
             "in": "query",
-            "name": "channel",
-            "schema": {
-              "default": "",
-              "title": "Channel",
-              "type": "string"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "category",
-            "schema": {
-              "default": "",
-              "title": "Category",
-              "type": "string"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -900,95 +880,14 @@
                 {
                   "enum": [
                     "Latest",
-                    "Recommend",
-                    "Trending"
+                    "Oldest",
+                    "FollowerCount"
                   ],
-                  "title": "MediaSort",
+                  "title": "FollowSort",
                   "type": "string"
                 }
               ],
               "default": "Latest"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "column",
-            "schema": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/MediaColumn"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "limit",
-            "schema": {
-              "default": 50,
-              "maximum": 100,
-              "minimum": 1,
-              "title": "Limit",
-              "type": "integer"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "offset",
-            "schema": {
-              "default": 0,
-              "maximum": 10000,
-              "minimum": 0,
-              "title": "Offset",
-              "type": "integer"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "is_asc",
-            "schema": {
-              "default": false,
-              "title": "Is Asc",
-              "type": "boolean"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "is_limited",
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Is Limited"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "is_published",
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Is Published"
             },
             "required": false
           }
@@ -1041,26 +940,6 @@
         "parameters": [
           {
             "in": "query",
-            "name": "channel",
-            "schema": {
-              "default": "",
-              "title": "Channel",
-              "type": "string"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "category",
-            "schema": {
-              "default": "",
-              "title": "Category",
-              "type": "string"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
             "name": "search",
             "schema": {
               "default": "",
@@ -1077,95 +956,14 @@
                 {
                   "enum": [
                     "Latest",
-                    "Recommend",
-                    "Trending"
+                    "Oldest",
+                    "FollowerCount"
                   ],
-                  "title": "MediaSort",
+                  "title": "FollowSort",
                   "type": "string"
                 }
               ],
               "default": "Latest"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "column",
-            "schema": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/MediaColumn"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "limit",
-            "schema": {
-              "default": 50,
-              "maximum": 100,
-              "minimum": 1,
-              "title": "Limit",
-              "type": "integer"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "offset",
-            "schema": {
-              "default": 0,
-              "maximum": 10000,
-              "minimum": 0,
-              "title": "Offset",
-              "type": "integer"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "is_asc",
-            "schema": {
-              "default": false,
-              "title": "Is Asc",
-              "type": "boolean"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "is_limited",
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Is Limited"
-            },
-            "required": false
-          },
-          {
-            "in": "query",
-            "name": "is_published",
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Is Published"
             },
             "required": false
           }
@@ -15770,41 +15568,8 @@
         "title": "FollowIn",
         "type": "object"
       },
-      "MediaColumn": {
-        "enum": [
-          "Title",
-          "ViewCount",
-          "LikeCount",
-          "ThreadTotal",
-          "JoinedTotal",
-          "EndsOn",
-          "IsPublished",
-          "PublishedAt"
-        ],
-        "title": "MediaColumn",
-        "type": "string"
-      },
-      "MediaSort": {
-        "enum": [
-          "Latest",
-          "Recommend",
-          "Trending"
-        ],
-        "title": "MediaSort",
-        "type": "string"
-      },
-      "SearchIn": {
+      "FollowSearchIn": {
         "properties": {
-          "channel": {
-            "default": "",
-            "title": "Channel",
-            "type": "string"
-          },
-          "category": {
-            "default": "",
-            "title": "Category",
-            "type": "string"
-          },
           "search": {
             "default": "",
             "title": "Search",
@@ -15815,69 +15580,27 @@
               {
                 "enum": [
                   "Latest",
-                  "Recommend",
-                  "Trending"
+                  "Oldest",
+                  "FollowerCount"
                 ],
-                "title": "MediaSort",
+                "title": "FollowSort",
                 "type": "string"
               }
             ],
             "default": "Latest"
-          },
-          "column": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/MediaColumn"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "limit": {
-            "default": 50,
-            "maximum": 100,
-            "minimum": 1,
-            "title": "Limit",
-            "type": "integer"
-          },
-          "offset": {
-            "default": 0,
-            "maximum": 10000,
-            "minimum": 0,
-            "title": "Offset",
-            "type": "integer"
-          },
-          "is_asc": {
-            "default": false,
-            "title": "Is Asc",
-            "type": "boolean"
-          },
-          "is_limited": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Is Limited"
-          },
-          "is_published": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Is Published"
           }
         },
-        "title": "SearchIn",
+        "title": "FollowSearchIn",
         "type": "object"
+      },
+      "FollowSort": {
+        "enum": [
+          "Latest",
+          "Oldest",
+          "FollowerCount"
+        ],
+        "title": "FollowSort",
+        "type": "string"
       },
       "FollowUserOut": {
         "properties": {
@@ -16282,6 +16005,115 @@
           "channels"
         ],
         "title": "UserpageOut",
+        "type": "object"
+      },
+      "MediaColumn": {
+        "enum": [
+          "Title",
+          "ViewCount",
+          "LikeCount",
+          "ThreadTotal",
+          "JoinedTotal",
+          "EndsOn",
+          "IsPublished",
+          "PublishedAt"
+        ],
+        "title": "MediaColumn",
+        "type": "string"
+      },
+      "MediaSort": {
+        "enum": [
+          "Latest",
+          "Recommend",
+          "Trending"
+        ],
+        "title": "MediaSort",
+        "type": "string"
+      },
+      "SearchIn": {
+        "properties": {
+          "channel": {
+            "default": "",
+            "title": "Channel",
+            "type": "string"
+          },
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          },
+          "search": {
+            "default": "",
+            "title": "Search",
+            "type": "string"
+          },
+          "sort": {
+            "allOf": [
+              {
+                "enum": [
+                  "Latest",
+                  "Recommend",
+                  "Trending"
+                ],
+                "title": "MediaSort",
+                "type": "string"
+              }
+            ],
+            "default": "Latest"
+          },
+          "column": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MediaColumn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 10000,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "is_asc": {
+            "default": false,
+            "title": "Is Asc",
+            "type": "boolean"
+          },
+          "is_limited": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Limited"
+          },
+          "is_published": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Published"
+          }
+        },
+        "title": "SearchIn",
         "type": "object"
       },
       "AudioOut": {

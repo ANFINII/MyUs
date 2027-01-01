@@ -11,6 +11,7 @@ interface Props {
   metaTitle?: string
   type?: 'defalt' | 'table'
   size?: 's' | 'm' | 'l'
+  count?: string
   search?: Search
   isHeader?: boolean
   isFooter?: boolean
@@ -20,7 +21,7 @@ interface Props {
 }
 
 export default function Main(props: Props): React.JSX.Element {
-  const { title, metaTitle, type = 'defalt', size, search, isHeader = true, isFooter = type === 'table', tabs, button, children } = props
+  const { title, metaTitle, type = 'defalt', size, count, search, isHeader = true, isFooter = type === 'table', tabs, button, children } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -35,6 +36,7 @@ export default function Main(props: Props): React.JSX.Element {
           <div className={cx(style.header, !isHeader && style.pc_only)}>
             <div>
               {title && <h1 className={style.title}>{title}</h1>}
+              {count && !search?.name && <section className={style.search_message}>{count}</section>}
               {search?.name && <section className={style.search_message}>{t('search.result', { name: search.name, count: search.count })}</section>}
             </div>
             {button && <div className={style.button}>{button}</div>}

@@ -1,14 +1,29 @@
+from typing import assert_never
 from django.db.models import Q
 from django.db.models.query import QuerySet
 from myus.db.models.user import Follow
 from myus.domain.follow.data import FollowData
-from myus.domain.follow.interface import FilterOption, FollowInterface, PageOption, SortOption
+from myus.domain.follow.interface import FilterOption, FollowInterface, PageOption, SortOption, SortType
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
 FOLLOW_FIELDS = ["follower_id", "followee_id", "is_active"]
+
+
+def target_name(filter: FilterOption) -> str:
+    return "followee" if filter.follower_id else "follower"
+
+
+def sort_field_name(filter: FilterOption, sort_type: SortType) -> str:
+    match sort_type:
+        case SortType.CREATED_AT:
+            return "created_at"
+        case SortType.FOLLOWER_COUNT:
+            return f"{target_name(filter)}__mypage__follower_count"
+        case _:
+            assert_never(sort_type)
 
 
 def filter_queryset(filter: FilterOption) -> QuerySet[Follow]:
@@ -20,7 +35,7 @@ def filter_queryset(filter: FilterOption) -> QuerySet[Follow]:
     if filter.is_active is not None:
         q_list.append(Q(is_active=filter.is_active))
     if filter.search:
-        q_list.append(Q(followee__nickname__icontains=filter.search))
+        q_list.append(Q(**{f"{target_name(filter)}__nickname__icontains": filter.search}))
     return Follow.objects.filter(*q_list)
 
 
@@ -30,9 +45,9 @@ class FollowRepository(FollowInterface):
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
-        field_name = sort.sort_type.name.lower()
+        field_name = sort_field_name(filter, sort.sort_type)
         order_by_key = field_name if sort.is_asc else f"-{field_name}"
-        qs = filter_queryset(filter).order_by(order_by_key)
+        qs = filter_queryset(filter).order_by(order_by_key, "-id")
         qs = page_queryset(qs, page)
 
         return Result.ok(list(qs.values_list("id", flat=True)))

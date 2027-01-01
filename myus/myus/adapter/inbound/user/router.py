@@ -11,9 +11,9 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import create_url
-from .schema import FollowIn, FollowOut, FollowUserOut, NotificationContentOut, NotificationIn, NotificationItemOut, NotificationOut, NotificationUserOut, SearchTagIn, SearchTagOut, UserOut
+from .schema import FollowIn, FollowOut, FollowSearchIn, FollowUserOut, NotificationContentOut, NotificationIn, NotificationItemOut, NotificationOut, NotificationUserOut, SearchTagIn, SearchTagOut, UserOut
 from ..auth.router import auth_check
-from ..common.schema import ErrorOut, SearchIn, SuccessOut
+from ..common.schema import ErrorOut, SuccessOut
 from ..payment.schema import MoneyOut
 
 
@@ -153,7 +153,7 @@ class UserAPI:
 
     @staticmethod
     @router.get("/followers", response={200: list[FollowUserOut], 400: ErrorOut, 500: ErrorOut})
-    def list_follower(request: HttpRequest, input: Query[SearchIn]):
+    def list_follower(request: HttpRequest, input: Query[FollowSearchIn]):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -164,7 +164,7 @@ class UserAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        followers_ret = get_followers(user_id, input.search, 100)
+        followers_ret = get_followers(user_id, input.search, input.sort, 100)
         if followers_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -185,7 +185,7 @@ class UserAPI:
 
     @staticmethod
     @router.get("/followees", response={200: list[FollowUserOut], 400: ErrorOut, 500: ErrorOut})
-    def list_followee(request: HttpRequest, input: Query[SearchIn]):
+    def list_followee(request: HttpRequest, input: Query[FollowSearchIn]):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -196,7 +196,7 @@ class UserAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        followees_ret = get_followees(user_id, input.search, 100)
+        followees_ret = get_followees(user_id, input.search, input.sort, 100)
         if followees_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

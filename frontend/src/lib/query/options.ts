@@ -38,6 +38,7 @@ import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schem
 import { SearchIn } from 'api/schema/common'
 import { VideoSearchIn, RankingIn } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
+import { FollowSearchIn } from 'api/schema/user/follow'
 import { AnalyticsPeriod, MediaSort, MediaType, QuipTab } from 'utils/constants/enum'
 import { quipParams } from 'utils/functions/common'
 
@@ -119,8 +120,8 @@ export const userpageAdvertisesQuery = (ulid: string, params: SearchIn) =>
 export const globalAdvertisesQuery = (isVideo: boolean) =>
   queryOptions({ queryKey: queryKeys.globalAdvertises(isVideo), queryFn: () => toQuery(getGlobalAdvertises(isVideo)), refetchOnMount: false })
 
-export const followeesQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.followees(params), queryFn: () => toQuery(getFollowees(params)), refetchOnMount: false })
-export const followersQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.followers(params), queryFn: () => toQuery(getFollowers(params)), refetchOnMount: false })
+export const followeesQuery = (params: FollowSearchIn) => queryOptions({ queryKey: queryKeys.followees(params), queryFn: () => toQuery(getFollowees(params)), refetchOnMount: false })
+export const followersQuery = (params: FollowSearchIn) => queryOptions({ queryKey: queryKeys.followers(params), queryFn: () => toQuery(getFollowers(params)), refetchOnMount: false })
 export const settingProfileQuery = () => queryOptions({ queryKey: queryKeys.settingProfile, queryFn: () => toQuery(getSettingProfile()), refetchOnMount: false })
 export const settingMypageQuery = () => queryOptions({ queryKey: queryKeys.settingMypage, queryFn: () => toQuery(getSettingMypage()), refetchOnMount: false })
 export const settingCustomQuery = () => queryOptions({ queryKey: queryKeys.settingCustom, queryFn: () => toQuery(getSettingCustom()), refetchOnMount: false })

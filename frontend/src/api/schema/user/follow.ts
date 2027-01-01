@@ -1,6 +1,13 @@
+import { FollowSort } from 'utils/constants/enum'
+
 export interface FollowIn {
   ulid: string
   isFollow: boolean
+}
+
+export interface FollowSearchIn {
+  search?: string
+  sort: FollowSort
 }
 
 export interface FollowUserOut {

@@ -355,6 +355,12 @@ export enum CommentSort {
   Oldest = 'Oldest',
 }
 
+export enum FollowSort {
+  Latest = 'Latest',
+  Oldest = 'Oldest',
+  FollowerCount = 'FollowerCount',
+}
+
 export enum QuipTab {
   Follow = 'follow',
   Trend = 'trend',

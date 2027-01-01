@@ -3,6 +3,7 @@ import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schem
 import { SearchIn } from 'api/schema/common'
 import { VideoSearchIn, RankingIn } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
+import { FollowSearchIn } from 'api/schema/user/follow'
 import { AnalyticsPeriod, MediaSort, QuipTab } from 'utils/constants/enum'
 
 // invalidateQueries で前方一致させるため、配列の先頭から粒度が細かくなるように定義する
@@ -73,8 +74,8 @@ export const queryKeys = {
   subscribeChannels: ['subscribe', 'channels'] as const,
   watchLaterVideos: ['watchLater', 'videos'] as const,
   watchHistory: (params: WatchHistoryIn) => ['watchHistory', params] as const,
-  followees: (params: SearchIn) => ['followees', params] as const,
-  followers: (params: SearchIn) => ['followers', params] as const,
+  followees: (params: FollowSearchIn) => ['followees', params] as const,
+  followers: (params: FollowSearchIn) => ['followers', params] as const,
 
   manageVideoAll: ['manage', 'video'] as const,
   manageVideos: (params: VideoSearchIn) => ['manage', 'video', params] as const,
