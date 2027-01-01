@@ -25,10 +25,11 @@ interface Props {
   data: QuipOut[]
   tab: QuipTab
   hashtag: string
+  search: string
 }
 
 export default function Quips(props: Props): React.JSX.Element {
-  const { data, tab, hashtag } = props
+  const { data, tab, hashtag, search } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -47,7 +48,17 @@ export default function Quips(props: Props): React.JSX.Element {
     ...(user.isActive ? [{ key: QuipTab.Bookmark, label: t('quip.tab.bookmark') }] : []),
   ]
 
+  const empty = {
+    [QuipTab.Follow]: { text: t('quip.empty.follow'), next: QuipTab.Trend, action: t('quip.empty.toTrend') },
+    [QuipTab.Trend]: { text: t('quip.empty.trend'), next: QuipTab.New, action: t('quip.empty.toNew') },
+    [QuipTab.New]: { text: t('quip.empty.new'), next: undefined, action: '' },
+    [QuipTab.Bookmark]: { text: t('quip.empty.bookmark'), next: QuipTab.Trend, action: t('quip.empty.toTrend') },
+  }[tab]
+
+  const title = search ? t('quip.searchResult', { search }) : hashtag && `#${hashtag}`
+
   const handleTab = (key: QuipTab) => router.push({ pathname: '/quip', query: { tab: key } })
+  const handleNext = () => empty.next && handleTab(empty.next)
   const handlePin = (ulid: string) => (pinnedAt?: Date) => setQuips(pinQuips(quips, ulid, pinnedAt))
   const handleDelete = (ulid: string) => setQuips(quips.filter((q) => q.ulid !== ulid))
 
@@ -68,7 +79,7 @@ export default function Quips(props: Props): React.JSX.Element {
   const handleMore = async () => {
     handleLoading(true)
     const params = { limit: QUIP_PAGE_SIZE, offset: quips.length }
-    const ret = hashtag ? await getQuips({ hashtag, ...params }) : await getQuipsByTab(tab, params)
+    const ret = hashtag || search ? await getQuips({ hashtag, search, ...params }) : await getQuipsByTab(tab, params)
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Get), true)
     const items = ret.value.filter((item) => !quips.some((q) => q.ulid === item.ulid))
@@ -81,12 +92,17 @@ export default function Quips(props: Props): React.JSX.Element {
       <div className={style.page}>
         <div className={style.main}>
           <div className={style.quip}>
-            {hashtag ? (
-              <QuipHeader title={`#${hashtag}`} href="/quip" />
+            {title ? (
+              <QuipHeader title={title} href="/quip" />
             ) : (
               <Tabs items={tabItems} selected={tab} size="l" className={style.tabs} onSelect={handleTab} />
             )}
-            {quips.length === 0 && <p className={style.empty}>{t('quip.empty')}</p>}
+            {quips.length === 0 && (
+              <div className={style.empty}>
+                <p>{search ? t('quip.empty.search') : hashtag ? t('quip.empty.new') : empty.text}</p>
+                {!title && empty.next && <Button color="blue" name={empty.action} onClick={handleNext} />}
+              </div>
+            )}
             {quips.map((quip) => (
               <QuipItem key={quip.ulid} quip={quip} onPin={handlePin(quip.ulid)} onDelete={handleDelete} />
             ))}

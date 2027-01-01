@@ -40,7 +40,8 @@ export default function QuipDetail(props: Props): React.JSX.Element {
   const missing = target && !fetched.some((r) => r.ulid === target.ulid) ? [target] : []
   const items = [...fetched, ...missing].filter((r) => !deletedUlids.includes(r.ulid))
 
-  const handleBack = () => router.push('/quip')
+  const handleBack = () => (router.canBack() ? router.back() : router.push('/quip'))
+  const handleDeleted = () => router.push('/quip')
   const handleReply = (reply: QuipOut) => setCreatedReplies([...createdReplies, reply])
   const handlePin = (pinnedAt?: Date) => setQuip(pinQuips([quip], quip.ulid, pinnedAt)[0] ?? quip)
   const handleDelete = (ulid: string) => setDeletedUlids([...deletedUlids, ulid])
@@ -60,8 +61,8 @@ export default function QuipDetail(props: Props): React.JSX.Element {
       <div className={style.page}>
         <div className={style.main}>
           <div className={style.quip}>
-            <QuipHeader title="Quip" href="/quip" />
-            <QuipItem isDetail quip={quip} replyCount={quip.replyCount + createdReplies.length - deletedUlids.length} onPin={handlePin} onReply={handleReply} onDelete={handleBack} />
+            <QuipHeader title="Quip" href="/quip" onBack={handleBack} />
+            <QuipItem isDetail quip={quip} replyCount={quip.replyCount + createdReplies.length - deletedUlids.length} onPin={handlePin} onReply={handleReply} onDelete={handleDeleted} />
             {items.map((reply) => (
               <QuipItem key={reply.ulid} quip={reply} isParentAuthor={user.isActive && quip.author.ulid === user.ulid} onDelete={handleDelete} />
             ))}

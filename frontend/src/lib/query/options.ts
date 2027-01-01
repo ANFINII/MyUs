@@ -84,10 +84,10 @@ export const liveMeQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.
 export const liveQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.live(ulid), queryFn: () => toQuery(getLive(ulid)), refetchInterval: LIVE_REFETCH_MS })
 export const liveConfigQuery = () => queryOptions({ queryKey: queryKeys.liveConfig, queryFn: () => toQuery(getLiveConfig()), refetchOnMount: false })
 
-export const quipsQuery = (tab: QuipTab, hashtag: string) =>
+export const quipsQuery = (tab: QuipTab, hashtag: string, search: string) =>
   queryOptions({
-    queryKey: queryKeys.quips(tab, hashtag),
-    queryFn: () => toQuery(hashtag ? getQuips({ hashtag, ...quipParams }) : getQuipsByTab(tab, quipParams)),
+    queryKey: queryKeys.quips(tab, hashtag, search),
+    queryFn: () => toQuery(hashtag || search ? getQuips({ hashtag, search, ...quipParams }) : getQuipsByTab(tab, quipParams)),
     refetchOnMount: false,
   })
 export const quipHashtagTrendQuery = () => queryOptions({ queryKey: queryKeys.quipHashtagTrend, queryFn: () => toQuery(getQuipHashtagTrend()), refetchOnMount: false })

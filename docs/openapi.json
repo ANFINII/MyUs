@@ -2533,6 +2533,16 @@
           },
           {
             "in": "query",
+            "name": "search",
+            "schema": {
+              "default": "",
+              "title": "Search",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 20,
@@ -18557,6 +18567,11 @@
           "hashtag": {
             "default": "",
             "title": "Hashtag",
+            "type": "string"
+          },
+          "search": {
+            "default": "",
+            "title": "Search",
             "type": "string"
           },
           "limit": {

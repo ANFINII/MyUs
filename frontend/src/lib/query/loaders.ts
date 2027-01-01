@@ -89,6 +89,7 @@ import {
   mediaParams,
   pageParams,
   quipHashtag,
+  quipSearch,
   quipTab,
   rankingParams,
   searchParams,
@@ -231,7 +232,7 @@ export const watchLaterVideosLoader = ({ queryClient }: PageLoad<object>) => que
 export const watchHistoryLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(watchHistoryQuery(watchHistoryParams(search)))
 export const quipsLoader = async ({ queryClient, search }: PageLoad<object>) => {
   const userRet = await getUserMe()
-  return queryClient.query(quipsQuery(quipTab(search, !userRet.isErr()), quipHashtag(search)))
+  return queryClient.query(quipsQuery(quipTab(search, !userRet.isErr()), quipHashtag(search), quipSearch(search)))
 }
 export const quipLoader = async ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
   const data = await queryClient.query(quipQuery(params.ulid))

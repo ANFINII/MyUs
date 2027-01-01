@@ -86,11 +86,14 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const imageRows = Array.from({ length: Math.ceil(images.length / 2) }, (_, i) => images.slice(i * 2, i * 2 + 2))
   const isAuthor = author.ulid === user.ulid
   const poster = quipPoster(quip)
+  const deleteAuthor = { ...author, avatar: poster.avatar, nickname: poster.name }
   const isReply = !!parentUlid
   const isCard = !isReply && !isDetail
 
   const handleReplies = () => router.push(`/quip/${ulid}`)
+  const handleLoginToast = (content: string) => handleToast(content, false, { name: t('status.login'), href: '/account/login' })
   const handleReplyModal = () => setIsReplyModal(!isReplyModal)
+  const handleReplyClick = () => (user.isActive ? handleReplyModal() : handleLoginToast(t('quip.login.reply')))
   const handleEditModal = () => setIsEditModal(!isEditModal)
   const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
   const handleMenu = () => setIsMenu(!isMenu)
@@ -130,6 +133,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   }
 
   const handleLike = async () => {
+    if (!user.isActive) return handleLoginToast(t('quip.login.like'))
     const ret = await postLikeQuip({ ulid })
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     const data = ret.value
@@ -138,6 +142,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   }
 
   const handleRepost = async () => {
+    if (!user.isActive) return handleLoginToast(t('quip.login.repost'))
     const ret = await postQuipRepost(ulid)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     const data = ret.value
@@ -240,7 +245,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
               )}
               {hrefs.map((href) => (
                 <div key={href} className={style.media}>
-                  <LinkEmbed href={href} />
+                  <LinkEmbed href={href} isLarge />
                 </div>
               ))}
               {images.length > 0 && (
@@ -267,11 +272,11 @@ export default function QuipItem(props: Props): React.JSX.Element {
               <HStack className={cx(style.actions, 'fs_16')}>
                 {!isReply && (
                   <>
-                    <CountReply size="18" count={replyCount + createdCount} label={t('quip.reply.submit')} disable={!user.isActive} onClick={handleReplyModal} onCount={handleReplies} />
-                    <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} size="18" count={repostCount} label={t(isRepost ? 'quip.repost.cancel' : 'quip.repost.add')} onClick={handleRepost} />
+                    <CountReply size="18" count={replyCount + createdCount} label={t('quip.reply.submit')} onClick={handleReplyClick} onCount={handleReplies} />
+                    <CountRepost isRepost={isRepost} disable={isAuthor} size="18" count={repostCount} label={t(isRepost ? 'quip.repost.cancel' : 'quip.repost.add')} onClick={handleRepost} />
                   </>
                 )}
-                <CountLike isRing label={t(isLike ? 'quip.like.cancel' : 'quip.like.add')} isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
+                <CountLike isRing label={t(isLike ? 'quip.like.cancel' : 'quip.like.add')} isLike={isLike} count={likeCount} onClick={handleLike} />
                 {!isReply && user.isActive && (
                   <button type="button" className={cx(style.bookmark, isBookmark && style.on)} aria-label={t(isBookmark ? 'quip.bookmark.remove' : 'quip.bookmark.add')} onClick={handleBookmark}>
                     <IconBookmark size="15" type={isBookmark ? 'on' : 'off'} />
@@ -310,7 +315,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
           open
           title={t('modal.quipNoteDelete.title')}
           content={t('modal.quipNoteDelete.confirm')}
-          item={{ author, createdAt: deleteNote.createdAt, text: deleteNote.text }}
+          item={{ author: deleteAuthor, createdAt: deleteNote.createdAt, text: deleteNote.text }}
           loading={loading}
           onClose={handleNoteDeleteClose}
           onAction={handleNoteDelete}
@@ -320,7 +325,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
         open={isDeleteModal}
         title={t('modal.quipDelete.title')}
         content={t('modal.quipDelete.confirm')}
-        item={{ author, createdAt, text }}
+        item={{ author: deleteAuthor, createdAt, text }}
         loading={loading}
         onClose={handleDeleteModal}
         onAction={handleDelete}

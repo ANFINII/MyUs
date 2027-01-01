@@ -52,6 +52,8 @@ class QuipRepository(QuipInterface):
             q_list.append(Q(channel_id__in=filter.channel_ids))
         if filter.hashtag:
             q_list.append(Q(hashtags__name=filter.hashtag))
+        if filter.search:
+            q_list.append(Q(text__icontains=filter.search))
         if filter.parent_id:
             q_list.append(Q(parent_id=filter.parent_id))
         if filter.is_parent is not None:

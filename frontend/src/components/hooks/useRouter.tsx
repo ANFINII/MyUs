@@ -19,6 +19,7 @@ interface OutProps {
   replace: (url: Url) => Promise<boolean>
   buildUrl: (href: string) => string
   canBack: () => boolean
+  canBackBrowser: () => boolean
   back: () => void
   isOverlayEntry: () => boolean
   pushOverlay: () => void
@@ -88,7 +89,8 @@ export function useRouter(): OutProps {
     push: (url) => navigate(url, false),
     replace: (url) => navigate(url, true),
     buildUrl: (href) => `${window.location.origin}${locale ? `/${locale}` : ''}${href}`,
-    canBack: () => window.history.length > 1,
+    canBack: () => router.history.canGoBack(),
+    canBackBrowser: () => window.history.length > 1,
     back: () => router.history.back(),
     isOverlayEntry,
     pushOverlay,

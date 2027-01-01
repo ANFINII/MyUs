@@ -28,6 +28,7 @@ class QuipListIn(BaseModel):
     channel: str = ""
     parent: str = ""
     hashtag: str = ""
+    search: str = ""
     limit: Limit = 20
     offset: Offset = 0
 
