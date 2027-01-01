@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { FilterItem } from 'types/internal/common'
 import IconCross from 'components/parts/Icon/Cross'
 import Empty from 'components/widgets/Status/Empty'
-import style from './FilterResult.module.scss'
+import style from './Result.module.scss'
 
 interface Props {
   items: FilterItem[]

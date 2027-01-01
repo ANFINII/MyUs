@@ -4,7 +4,7 @@ import { deleteAdvertises } from 'api/internal/advertise'
 import { AdvertiseOut, AdvertiseListOut } from 'api/schema/advertise'
 import { AdStatus, AdType } from 'utils/constants/enum'
 import { isAdRunning } from 'utils/functions/advertise'
-import { adTypeParam } from 'utils/functions/common'
+import { adTypeParam, selectFilter } from 'utils/functions/common'
 import { dateLocal, toDate } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -44,12 +44,11 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageAdvertiseAll, (ulids) => deleteAdvertises({ ulids }))
 
   const typeOptions = [
-    { label: t('filter.all'), value: '' },
     { label: t('manage.advertise.allShort'), value: AdType.All },
     { label: t('manage.advertise.oneShort'), value: AdType.One },
   ]
 
-  const filterItems = [{ key: 'type', label: t('manage.table.type'), value: adTypeParam(router.query) ?? '', options: typeOptions }]
+  const filterItems = [selectFilter(t, 'type', t('manage.table.type'), adTypeParam(router.query), typeOptions)]
 
   const handleCreate = () => router.push('/manage/advertise/create')
 

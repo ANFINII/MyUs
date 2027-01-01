@@ -6,14 +6,14 @@ import { useClickOutside } from 'components/hooks/useClickOutside'
 import Button from 'components/parts/Button'
 import IconFilter from 'components/parts/Icon/Filter'
 import Select from 'components/parts/Input/Select'
-import style from './Filter.module.scss'
+import style from './Button.module.scss'
 
 interface Props {
   items: FilterItem[]
   onApply: (values: Record<string, string>) => void
 }
 
-export default function ListFilter(props: Props): React.JSX.Element {
+export default function FilterButton(props: Props): React.JSX.Element {
   const { items, onApply } = props
 
   const { t } = useTranslation()

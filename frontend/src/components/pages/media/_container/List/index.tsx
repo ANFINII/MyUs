@@ -7,8 +7,8 @@ import Main from 'components/layout/Main'
 import Pagination from 'components/parts/Pagination'
 import HStack from 'components/parts/Stack/Horizontal'
 import CardList from 'components/widgets/Card/List'
-import FilterResult from 'components/widgets/FilterResult'
-import ListFilter from 'components/widgets/ListCard/Filter'
+import FilterButton from 'components/widgets/Filter/Button'
+import FilterResult from 'components/widgets/Filter/Result'
 
 interface Props<T extends { ulid: string }> {
   title: string
@@ -35,7 +35,7 @@ export default function MediaList<T extends { ulid: string }>(props: Props<T>): 
   const button = (
     <HStack justify="end" gap="4" wrap>
       {tabs}
-      <ListFilter items={filterItems} onApply={handleFilter} />
+      <FilterButton items={filterItems} onApply={handleFilter} />
     </HStack>
   )
 
