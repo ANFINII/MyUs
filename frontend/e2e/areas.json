@@ -3,6 +3,7 @@
     "frontend/e2e/env.ts",
     "frontend/e2e/guide.ts",
     "frontend/e2e/mail.ts",
+    "frontend/e2e/media.ts",
     "frontend/playwright.config.ts",
     "frontend/src/api/",
     "frontend/src/components/hooks/",
@@ -73,6 +74,18 @@
       "myus/myus/usecase/channel/",
       "myus/myus/usecase/notification/",
       "myus/myus/usecase/setting/"
+    ],
+    "audio": [
+      "frontend/e2e/audio.e2e.ts",
+      "frontend/src/components/pages/manage/audio/",
+      "frontend/src/components/pages/media/audio/",
+      "frontend/src/components/widgets/AudioPlayer/",
+      "frontend/src/components/widgets/Card/Media/Audio/",
+      "frontend/src/components/widgets/Lyric/",
+      "frontend/src/components/widgets/MiniPlayer/",
+      "myus/myus/adapter/inbound/media/main/audio/",
+      "myus/myus/usecase/encode/",
+      "myus/myus/usecase/media/main/audio/"
     ],
     "mypage": [
       "frontend/e2e/guide/mypage.e2e.ts",
