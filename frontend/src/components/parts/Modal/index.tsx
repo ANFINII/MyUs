@@ -20,14 +20,15 @@ interface Props {
   footer?: React.ReactNode
   size?: 's' | 'm' | 'l' | 'xl'
   className?: string
+  isBackLocked?: boolean
   children: React.ReactNode
 }
 
 export default function Modal(props: Props): React.JSX.Element {
-  const { open, onClose, title, actions, footer, size = 'm', className, children } = props
+  const { open, onClose, title, actions, footer, size = 'm', className, isBackLocked, children } = props
 
   const handleBack = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget) onClose()
+    if (e.target === e.currentTarget && !isBackLocked) onClose()
   }
 
   return createPortal(
