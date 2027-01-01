@@ -135,6 +135,17 @@
       "myus/myus/usecase/media/interaction/message/",
       "myus/myus/usecase/media/main/chat/"
     ],
+    "social": [
+      "frontend/e2e/social.e2e.ts",
+      "frontend/src/components/pages/userpage/",
+      "frontend/src/components/widgets/Button/Follow/",
+      "frontend/src/components/widgets/Button/Subscribe/",
+      "frontend/src/components/widgets/Comment/",
+      "myus/myus/usecase/follow/",
+      "myus/myus/usecase/media/interaction/comment/",
+      "myus/myus/usecase/notification/",
+      "myus/myus/usecase/subscribe/"
+    ],
     "mypage": [
       "frontend/e2e/guide/mypage.e2e.ts",
       "frontend/src/components/pages/setting/mypage/",
