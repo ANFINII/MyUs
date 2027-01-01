@@ -62,6 +62,18 @@
       "myus/myus/usecase/auth/",
       "myus/templates/"
     ],
+    "setting": [
+      "frontend/e2e/setting.e2e.ts",
+      "frontend/src/components/pages/setting/profile/",
+      "frontend/src/components/pages/setting/notification/",
+      "frontend/src/components/pages/manage/channel/",
+      "frontend/src/components/pages/userpage/",
+      "myus/myus/adapter/inbound/channel/",
+      "myus/myus/adapter/inbound/setting/",
+      "myus/myus/usecase/channel/",
+      "myus/myus/usecase/notification/",
+      "myus/myus/usecase/setting/"
+    ],
     "mypage": [
       "frontend/e2e/guide/mypage.e2e.ts",
       "frontend/src/components/pages/setting/mypage/",

@@ -5,7 +5,7 @@ import { linkOf, waitMail } from '../mail'
 
 const NEW_PASSWORD = 'Zq7kRm2pXt9w'
 
-test('パスワード変更', { tag: ['@ACC-46'] }, async ({ page }) => {
+test('パスワード変更', { tag: ['@ACC-46', '@SET-12'] }, async ({ page }) => {
   const { username, email } = createUser('pass')
   await login(page, username)
 
@@ -22,6 +22,12 @@ test('パスワード変更', { tag: ['@ACC-46'] }, async ({ page }) => {
       await page.getByPlaceholder(ui.setting.password.confirm, { exact: true }).fill(NEW_PASSWORD)
     },
     s3: async ([save = '']) => {
+      const oldPassword = page.getByPlaceholder(ui.setting.password.old, { exact: true })
+      await oldPassword.fill(`${PASSWORD}x`)
+      await page.getByRole('button', { name: save, exact: true }).click()
+      await expect(page.getByText(ui.error.currentPasswordWrong)).toBeVisible()
+      await expect(page).toHaveURL(/\/setting\/password\/change$/)
+      await oldPassword.fill(PASSWORD)
       await page.getByRole('button', { name: save, exact: true }).click()
       await expect(page).toHaveURL(/\/setting\/password\/change-done$/)
     },
