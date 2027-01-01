@@ -6,6 +6,7 @@ interface Props {
   name: string
   placeholder: string
   error?: string
+  autoComplete?: string
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void
 }
 

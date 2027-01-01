@@ -56,8 +56,8 @@ export default function EmailChange(props: Props): React.JSX.Element {
         <form method="POST" action="" className={style.form_account} onSubmit={handleSubmit}>
           <VStack gap="8">
             <Input value={email} type="email" disabled />
-            <Input value={values.email} type="email" name="email" placeholder={t('setting.email.new')} error={error} maxLength={255} required onChange={handleInput} />
-            <Password value={values.password} name="password" placeholder={t('setting.password.old')} error={error} onChange={handleInput} />
+            <Input value={values.email} type="email" name="email" placeholder={t('setting.email.new')} error={error} autoComplete="off" maxLength={255} required onChange={handleInput} />
+            <Password value={values.password} name="password" placeholder={t('setting.password.old')} error={error} autoComplete="new-password" onChange={handleInput} />
             <Alert type="info">{t('setting.email.notice')}</Alert>
           </VStack>
 
