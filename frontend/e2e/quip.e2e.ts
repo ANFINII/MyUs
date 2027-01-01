@@ -147,7 +147,7 @@ test('返信すると相手に通知が届き、自分の Quip の返信は消�
   await third.context.close()
 })
 
-test('リポストはフォロワーのタイムラインに枠に包まれて出て、自分の Quip はできない', { tag: ['@QIP-11'] }, async ({ page, browser }) => {
+test('リポストはフォロワーのタイムラインに名前を付けて出て、自分の Quip はできない', { tag: ['@QIP-11'] }, async ({ page, browser }) => {
   test.setTimeout(120_000)
   const text = `リポストされる ${Date.now()}`
   await login(page, createUser('quipauthor').username)

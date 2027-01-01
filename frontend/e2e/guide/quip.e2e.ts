@@ -41,7 +41,7 @@ test.describe.serial('Quip', () => {
     await expect(page.getByRole('article').filter({ hasText: quipText })).toBeVisible()
   })
 
-  test('リポストは枠の中だけが押せて、色が変わる', async ({ browser }) => {
+  test('リポストは中身だけが押せて、色が変わる', async ({ browser }) => {
     const page = await openPage(browser, 'souhi')
     await page.goto('/quip?tab=new')
     await page.getByRole('article').filter({ hasText: quipText }).getByRole('button', { name: ui.quip.repost.add }).click()
