@@ -11,7 +11,7 @@ const dialogOf = (page: Page) => page.getByRole('dialog')
 const createSeries = async (page: Page, title: string): Promise<void> => {
   await page.goto('/manage/series')
   await page.getByRole('button', { name: ui.manage.button.new, exact: true }).click()
-  await dialogOf(page).locator('select').selectOption('Blog')
+  await dialogOf(page).locator('select').last().selectOption('Blog')
   await dialogOf(page).locator('input').fill(title)
   await dialogOf(page).getByRole('button', { name: ui.action.create, exact: true }).click()
 }

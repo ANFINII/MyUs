@@ -85,16 +85,20 @@ def get_series(user_id: int | None, ulid: str) -> Result[SeriesDetailDTO, FindEr
 
 @Result.shield_exception()
 def get_series_list_me(user_id: int, channel_ulid: str) -> Result[list[SeriesDTO], FindError]:
-    channel_ret = get_channel_data(channel_ulid)
-    if channel_ret.is_err:
-        return Result.err(channel_ret.err_value)
+    filter = FilterOption(owner_id=user_id)
+    if channel_ulid:
+        channel_ret = get_channel_data(channel_ulid)
+        if channel_ret.is_err:
+            return Result.err(channel_ret.err_value)
 
-    channel = channel_ret.ok_value
-    if channel is None or channel.owner.id != user_id:
-        log.info("not found", channel_ulid=channel_ulid, user_id=user_id)
-        return Result.err(NotFoundError("error.channelNotFound"))
+        channel = channel_ret.ok_value
+        if channel is None or channel.owner.id != user_id:
+            log.info("not found", channel_ulid=channel_ulid, user_id=user_id)
+            return Result.err(NotFoundError("error.channelNotFound"))
 
-    objs_ret = get_series_list_data(FilterOption(channel_id=channel.id))
+        filter = replace(filter, channel_id=channel.id)
+
+    objs_ret = get_series_list_data(filter)
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
 
