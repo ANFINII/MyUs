@@ -3,6 +3,7 @@ export interface FilterItem {
   label: string
   value: string
   options: Option[]
+  disabled?: boolean
 }
 
 export interface Option {

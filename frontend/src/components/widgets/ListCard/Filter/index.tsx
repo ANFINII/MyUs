@@ -47,7 +47,7 @@ export default function ListFilter(props: Props): React.JSX.Element {
           <p className={style.title}>{t('filter.title')}</p>
           <div className={cx(style.content, isWide && style.columns)}>
             {items.map((item) => (
-              <Select key={item.key} label={item.label} value={values[item.key] ?? item.value} options={item.options} full onChange={handleSelect(item.key)} />
+              <Select key={item.key} label={item.label} value={values[item.key] ?? item.value} options={item.options} full disabled={item.disabled} onChange={handleSelect(item.key)} />
             ))}
           </div>
           <div className={style.footer}>
