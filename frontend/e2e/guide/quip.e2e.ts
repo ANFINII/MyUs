@@ -14,7 +14,7 @@ const openPage = async (browser: Browser, username: string): Promise<Page> => {
 const quipText = `UI テストの Quip ${Date.now()}`
 
 test.describe.serial('Quip', () => {
-  test('ユーザーガイドの手順で発信する', async ({ page }) => {
+  test('ユーザーガイドの手順で発信する', { tag: ['@QIP-01'] }, async ({ page }) => {
     await login(page, 'xiaoyan')
     const dialog = page.getByRole('dialog', { name: ui.quip.create })
 
@@ -36,6 +36,9 @@ test.describe.serial('Quip', () => {
         await expect(page.getByRole('article').filter({ hasText: quipText })).toBeVisible()
       },
     })
+
+    await page.goto('/quip?tab=new')
+    await expect(page.getByRole('article').filter({ hasText: quipText })).toBeVisible()
   })
 
   test('リポストは枠の中だけが押せて、色が変わる', async ({ browser }) => {

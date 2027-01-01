@@ -1,5 +1,8 @@
+/// <reference types="node" />
+import { execFileSync } from 'node:child_process'
+import { randomInt } from 'node:crypto'
 import { Page, expect, test } from '@playwright/test'
-import { PASSWORD } from './env'
+import { BACKEND_DIR, PASSWORD, UV, backendEnv } from './env'
 import ja from '../src/lib/i18n/locales/ja/common.json' with { type: 'json' }
 
 export const ui = ja
@@ -28,10 +31,29 @@ export const runGuide = async (key: GuideKey, steps: Record<string, Step | Skip>
   }
 }
 
-export const login = async (page: Page, username: string): Promise<void> => {
+export const createUser = (prefix: string): { username: string; email: string } => {
+  const username = `${prefix}${randomInt(1_000_000)}`
+  execFileSync(UV, ['run', 'python', 'manage.py', 'shell', '--no-imports', '-c', `from tests.e2e.user import main; main('${username}')`], { cwd: BACKEND_DIR, env: { ...process.env, ...backendEnv } })
+  return { username, email: `${username}@example.com` }
+}
+
+export const freshIp = (page: Page): Promise<void> => page.setExtraHTTPHeaders({ 'X-Forwarded-For': `10.${randomInt(256)}.${randomInt(256)}.${randomInt(1, 255)}` })
+
+export const submitLogin = async (page: Page, username: string, password: string): Promise<void> => {
+  await freshIp(page)
   await page.goto('/account/login')
-  await page.getByPlaceholder(ui.account.login.username).fill(username)
-  await page.getByPlaceholder(ui.account.form.password).fill(PASSWORD)
+  await page.getByPlaceholder(ui.account.login.username, { exact: true }).fill(username)
+  await page.getByPlaceholder(ui.account.form.password, { exact: true }).fill(password)
   await page.getByRole('button', { name: ui.status.login, exact: true }).click()
+}
+
+export const login = async (page: Page, username: string, password: string = PASSWORD): Promise<void> => {
+  await submitLogin(page, username, password)
   await expect(page).toHaveURL(/\/setting\/profile$/)
+}
+
+export const openProfileMenu = async (page: Page, label: string): Promise<void> => {
+  const avatar = page.locator('header nav > div').last()
+  await avatar.click()
+  await avatar.getByText(label, { exact: true }).click()
 }
