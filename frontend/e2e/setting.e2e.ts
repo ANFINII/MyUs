@@ -52,7 +52,7 @@ test('アカウント設定を変える', { tag: ['@SET-01'] }, async ({ page })
     },
     s3: { skip: '住所の自動入力は外部の郵便番号の検索を使うので、確かめていない' },
     s4: async ([save = '']) => {
-      await main.getByRole('button', { name: save, exact: true }).or(page.getByRole('button', { name: save, exact: true })).first().click()
+      await page.getByRole('button', { name: save, exact: true }).click()
       await expect(page).toHaveURL(/\/setting\/profile$/)
     },
   })
@@ -110,21 +110,27 @@ test('オフにした通知は届かない', async ({ page, browser }) => {
 
   const followRow = page.getByRole('main').getByRole('row').filter({ hasText: ui.setting.notification.item.replace('{{name}}', 'Follow') })
   const toggles = page.getByRole('main').locator(TOGGLE)
+  const toggleCount = Object.keys(ui.setting.notification.itemDescription).length
   await runGuide('notification', {
     s1: async ([settings = '', edit = '']) => {
       await openNotice(page)
       await page.getByText(settings, { exact: true }).click()
-      await page.getByRole('main').getByRole('button', { name: edit, exact: true }).or(page.getByRole('button', { name: edit, exact: true })).first().click()
+      await expect(page).toHaveURL(/\/setting\/notification$/)
+      await expect(toggles).toHaveCount(toggleCount)
+      await page.getByRole('button', { name: edit, exact: true }).click()
       await expect(page).toHaveURL(/\/setting\/notification\/edit$/)
     },
     s2: async () => {
-      await expect(toggles).toHaveCount(Object.keys(ui.setting.notification.itemDescription).length)
+      await expect(page.getByRole('button', { name: ui.action.save, exact: true })).toBeVisible()
       await followRow.locator(TOGGLE).click()
+      await expect(followRow.locator(TOGGLE)).not.toHaveClass(/_active_/)
     },
     s3: { skip: '通知音の範囲は確かめていない' },
     s4: async ([save = '']) => {
       await page.getByRole('button', { name: save, exact: true }).click()
       await expect(page).toHaveURL(/\/setting\/notification$/)
+      await expect(page.getByRole('button', { name: ui.action.edit, exact: true })).toBeVisible()
+      await expect(followRow.locator(TOGGLE)).not.toHaveClass(/_active_/)
     },
   })
 
