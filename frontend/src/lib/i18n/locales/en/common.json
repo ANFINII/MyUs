@@ -423,10 +423,12 @@
   "search": {
     "result": "{{count}} results for \"{{name}}\""
   },
-  "mediaSort": {
+  "sort": {
     "Latest": "Newest",
+    "Oldest": "Oldest",
     "Recommend": "Recommended",
-    "Trending": "Trending"
+    "Trending": "Trending",
+    "FollowerCount": "Followers"
   },
   "videoType": {
     "Normal": "Videos",
@@ -1270,7 +1272,8 @@
   "follow": {
     "follow": "Follow",
     "followed": "Followed",
-    "followee": "Followee"
+    "followee": "Followee",
+    "follower": "Followers"
   },
   "share": {
     "button": "Share",
@@ -3689,7 +3692,6 @@
       "count": "Subscribed channels: {{count}}"
     },
     "followee": {
-      "follower": "Followers",
       "count": "Followee: {{count}}"
     },
     "follower": {

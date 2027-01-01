@@ -3,17 +3,18 @@ from myus.domain.user.data import UserAllData
 from myus.domain.user.interface import UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, InputError, NotFoundError, Result, ValidationError
+from myus.utils.enum.user import FollowSort
 from myus.utils.functions.transaction import atomic_result
-from .convert import convert_follow_user, save_follow_data
+from .convert import convert_follow_user, follow_sort_option, save_follow_data
 from .dto import FollowDTO, FollowUserDTO
 from ..user.core import get_user_data
 
 
 @Result.shield_exception()
-def get_followees(user_id: int, search: str, limit: int) -> Result[list[FollowUserDTO], FatalError]:
+def get_followees(user_id: int, search: str, sort: FollowSort, limit: int) -> Result[list[FollowUserDTO], FatalError]:
     repo = injector.get(FollowInterface)
     user_repo = injector.get(UserInterface)
-    ids_ret = repo.get_ids(FilterOption(follower_id=user_id, is_active=True, search=search), SortOption(), PageOption(limit=limit))
+    ids_ret = repo.get_ids(FilterOption(follower_id=user_id, is_active=True, search=search), follow_sort_option(sort), PageOption(limit=limit))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -33,10 +34,10 @@ def get_followees(user_id: int, search: str, limit: int) -> Result[list[FollowUs
 
 
 @Result.shield_exception()
-def get_followers(user_id: int, search: str, limit: int) -> Result[list[FollowUserDTO], FatalError]:
+def get_followers(user_id: int, search: str, sort: FollowSort, limit: int) -> Result[list[FollowUserDTO], FatalError]:
     repo = injector.get(FollowInterface)
     user_repo = injector.get(UserInterface)
-    ids_ret = repo.get_ids(FilterOption(followee_id=user_id, is_active=True, search=search), SortOption(), PageOption(limit=limit))
+    ids_ret = repo.get_ids(FilterOption(followee_id=user_id, is_active=True, search=search), follow_sort_option(sort), PageOption(limit=limit))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

@@ -7,6 +7,7 @@ from .data import FollowData
 
 class SortType(Enum):
     CREATED_AT = auto()
+    FOLLOWER_COUNT = auto()
 
 
 @dataclass(frozen=True, slots=True)

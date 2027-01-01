@@ -3,7 +3,7 @@ import { ApiOut, apiOut } from 'lib/error'
 import { AdvertiseListOut } from 'api/schema/advertise'
 import { SearchIn, SuccessOut } from 'api/schema/common'
 import { SearchTagIn, SearchTagOut, UserOut } from 'api/schema/user'
-import { FollowIn, FollowOut, FollowUserOut } from 'api/schema/user/follow'
+import { FollowIn, FollowOut, FollowSearchIn, FollowUserOut } from 'api/schema/user/follow'
 import { NotificationIn, NotificationOut } from 'api/schema/user/notification'
 import { UserpageMediaOut, UserpageOut } from 'api/schema/user/userpage'
 import {
@@ -36,11 +36,11 @@ export const postFollow = async (request: FollowIn): Promise<ApiOut<FollowOut>> 
   return await apiOut(apiClient('json').post(apiFollow, camelSnake(request)))
 }
 
-export const getFollowers = async (params: SearchIn): Promise<ApiOut<FollowUserOut[]>> => {
+export const getFollowers = async (params: FollowSearchIn): Promise<ApiOut<FollowUserOut[]>> => {
   return await apiOut(apiClient('json').get(apiFollowers, { params }))
 }
 
-export const getFollowees = async (params: SearchIn): Promise<ApiOut<FollowUserOut[]>> => {
+export const getFollowees = async (params: FollowSearchIn): Promise<ApiOut<FollowUserOut[]>> => {
   return await apiOut(apiClient('json').get(apiFollowees, { params }))
 }
 

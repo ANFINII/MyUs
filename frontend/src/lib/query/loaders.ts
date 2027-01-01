@@ -84,6 +84,7 @@ import {
   analyticsCompareParams,
   analyticsParams,
   capitalize,
+  followParams,
   homeParams,
   mediaParams,
   pageParams,
@@ -238,8 +239,8 @@ export const quipLoader = async ({ queryClient, params }: PageLoad<{ ulid: strin
   return Promise.all([queryClient.query(quipQuery(ulid)), queryClient.query(quipRepliesQuery(ulid))])
 }
 
-export const followeesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followeesQuery(searchParams(search)))
-export const followersLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followersQuery(searchParams(search)))
+export const followeesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followeesQuery(followParams(search)))
+export const followersLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followersQuery(followParams(search)))
 
 export const settingProfileLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingProfileQuery())
 export const settingMypageLoader = async ({ queryClient }: PageLoad<object>) => {

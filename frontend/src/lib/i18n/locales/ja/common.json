@@ -414,10 +414,12 @@
   "search": {
     "result": "「{{name}}」の検索結果「{{count}}」件"
   },
-  "mediaSort": {
+  "sort": {
     "Latest": "新しい",
+    "Oldest": "古い",
     "Recommend": "おすすめ",
-    "Trending": "急上昇"
+    "Trending": "急上昇",
+    "FollowerCount": "フォロワー数"
   },
   "videoType": {
     "Normal": "通常",
@@ -1258,7 +1260,8 @@
   "follow": {
     "follow": "フォローする",
     "followed": "フォロー済み",
-    "followee": "フォロー"
+    "followee": "フォロー",
+    "follower": "フォロワー"
   },
   "share": {
     "button": "共有",
@@ -3672,7 +3675,6 @@
       "count": "登録チャンネル数：{{count}}"
     },
     "followee": {
-      "follower": "フォロワー",
       "count": "フォロー数：{{count}}"
     },
     "follower": {

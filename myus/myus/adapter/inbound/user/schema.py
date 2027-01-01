@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import SoundMode
-from myus.utils.enum.user import BarColor, AudioBarColor, PlayerColor
+from myus.utils.enum.user import BarColor, AudioBarColor, PlayerColor, FollowSort
 from ..payment.schema import MoneyOut
 
 
@@ -49,6 +49,11 @@ class SearchTagOut(BaseModel):
 class FollowIn(BaseModel):
     ulid: str
     is_follow: bool
+
+
+class FollowSearchIn(BaseModel):
+    search: str = ""
+    sort: FollowSort = FollowSort.LATEST
 
 
 class FollowUserOut(BaseModel):
