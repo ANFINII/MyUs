@@ -100,6 +100,17 @@
       "myus/myus/adapter/inbound/media/main/blog/",
       "myus/myus/usecase/media/main/blog/"
     ],
+    "comic": [
+      "frontend/e2e/comic.e2e.ts",
+      "frontend/src/components/pages/manage/comic/",
+      "frontend/src/components/pages/media/comic/",
+      "frontend/src/components/widgets/ImageListEditor/",
+      "frontend/src/components/widgets/ImageViewer/",
+      "frontend/src/components/widgets/Media/Series/",
+      "frontend/src/components/widgets/Paywall/",
+      "myus/myus/adapter/inbound/media/main/comic/",
+      "myus/myus/usecase/media/main/comic/"
+    ],
     "mypage": [
       "frontend/e2e/guide/mypage.e2e.ts",
       "frontend/src/components/pages/setting/mypage/",
