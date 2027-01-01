@@ -124,6 +124,7 @@
     "chat": [
       "frontend/e2e/chat.e2e.ts",
       "frontend/src/components/hooks/useChatWebSocket.tsx",
+      "frontend/src/components/hooks/useMessageLinks.tsx",
       "frontend/src/components/hooks/useWebSocket.tsx",
       "frontend/src/components/pages/manage/chat/",
       "frontend/src/components/pages/media/chat/",

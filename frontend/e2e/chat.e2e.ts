@@ -144,9 +144,11 @@ test('URL がカードになり、参加していない人には中身が出な�
   await expect(card.getByText(messageUrl)).toHaveCount(0)
 
   const outsider = await openUser(browser, 'chatoutsider')
-  const loaded = outsider.page.waitForResponse((res) => res.url().includes(`/media/chat/${free}`) && res.request().resourceType() !== 'document')
+  const loaded = outsider.page.waitForResponse((res) => res.url().includes('/api/media/interaction/message/link'))
   await openRoom(outsider.page, free)
-  expect(JSON.stringify(await (await loaded).json())).not.toContain('参加者だけの話')
+  const [link] = await (await loaded).json()
+  expect(link.text).toBe('')
+  expect(link['is_joinable']).toBe(false)
   await expect(itemsOf(mainOf(outsider.page)).last().getByText(ui.message.linkNotJoined, { exact: true })).toBeVisible()
   await expect(outsider.page.getByText('参加者だけの話')).toHaveCount(0)
   await outsider.context.close()
