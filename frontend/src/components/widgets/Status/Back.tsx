@@ -14,7 +14,7 @@ export default function BackError(props: Props): React.JSX.Element {
   const { t } = useTranslation()
 
   const handleBack = () => {
-    if (router.canBack()) {
+    if (router.canBackBrowser()) {
       router.back()
     } else {
       router.replace('/')
