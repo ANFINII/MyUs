@@ -3,7 +3,24 @@
 .box {
   @include input.box;
 
+  .field {
+    position: relative;
+  }
+
   .input {
     @include input.control;
+
+    &.with_action {
+      padding-right: 40px;
+    }
+  }
+
+  .action {
+    position: absolute;
+    top: 0;
+    right: 4px;
+    display: flex;
+    align-items: center;
+    height: 100%;
   }
 }

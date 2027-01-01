@@ -1,4 +1,7 @@
-import { ChangeEvent } from 'react'
+import { ChangeEvent, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import IconEye from 'components/parts/Icon/Eye'
+import style from './Password.module.scss'
 import Input from '..'
 
 interface Props {
@@ -11,5 +14,27 @@ interface Props {
 }
 
 export default function Password(props: Props): React.JSX.Element {
-  return <Input type="password" minLength={8} maxLength={64} required {...props} />
+  const { t } = useTranslation()
+  const [isVisible, setIsVisible] = useState<boolean>(false)
+
+  const label = t(isVisible ? 'input.passwordHide' : 'input.passwordShow')
+
+  const handleVisible = () => setIsVisible(!isVisible)
+
+  return (
+    <Input
+      type={isVisible ? 'text' : 'password'}
+      autoCapitalize="none"
+      minLength={8}
+      maxLength={64}
+      required
+      spellCheck={false}
+      action={
+        <button type="button" aria-label={label} title={label} className={style.visible} onClick={handleVisible}>
+          <IconEye size="18" type={isVisible ? 'off' : 'on'} />
+        </button>
+      }
+      {...props}
+    />
+  )
 }
