@@ -90,6 +90,12 @@ test('ゲストは本編の前の全体広告を5秒で飛ばせて、予算を�
 
   await login(page, advertiser.username)
   await expect(await adRow(page, title)).toContainText(pages.statusEnded)
+
+  await page.context().clearCookies()
+  const global = page.waitForResponse((res) => res.url().includes('/advertise/global'))
+  await page.goto(`/media/video/${ulid}`)
+  const { items } = (await (await global).json()) as { items: { title: string }[] }
+  expect(items.map((item) => item.title)).not.toContain(title)
 })
 
 test('全体広告の申し込みの画面に、料金と支払・返金の条件が出る', { tag: ['@ADS-09'] }, async ({ page }, testInfo) => {
@@ -176,11 +182,11 @@ test('掲載中の全体広告の詳細に、再生・クリック・予算・�
   const main = page.getByRole('main')
   await expect(main.getByText(pages.budget, { exact: true })).toBeVisible()
   await expect(main.getByText(pages.budgetRest, { exact: false }).first()).toBeVisible()
-  await expect(main.locator('svg').first()).toBeVisible()
+  await expect(main.getByRole('img', { name: `${pages.play}の推移`, exact: true })).toBeVisible()
   const report = await main.innerText()
   expect(report).toContain(`${pages.play}\n0\n`)
   expect(report).toContain(`${pages.click}\n1\n`)
-  expect(report).toContain(`${pages.budgetRest}\n￥580`)
+  expect(report).toContain(`${pages.budget}\n${pages.play}\n￥0\n${pages.click}\n￥20\n${pages.budgetRest}\n￥580`)
 })
 
 test('条件を満たすチャンネルで広告収益を有効にすると、今日の日付が出る', { tag: ['@ADS-17'] }, async ({ page }) => {
@@ -217,14 +223,32 @@ test('広告収益の画面に、月ごとの分配と作品ごとの内訳が�
   }
 
   const shares = main.getByRole('table').first().locator('tbody tr')
-  await expect(shares).toHaveText([
-    new RegExp(`${month(0)}.*2,800.*${ui.manage.adShare.estimated}`),
-    new RegExp(`${month(1)}.*1,400.*${ui.manage.adShare.transferred}`),
-    new RegExp(`${month(2)}.*500.*${ui.manage.adShare.carriedOver}`),
-  ])
+  await expect(shares).toHaveCount(3)
+
+  const expected = [
+    [month(0), '￥2,800', '-', ui.manage.adShare.estimated],
+    [month(1), '￥1,400', '￥1,900', ui.manage.adShare.transferred],
+    [month(2), '￥500', '-', ui.manage.adShare.carriedOver],
+  ]
+
+  for (const [row, cells] of expected.entries()) {
+    for (const [column, text] of cells.entries()) await expect(shares.nth(row).getByRole('cell').nth(column)).toHaveText(text)
+  }
 
   const works = main.getByRole('table').last().locator('tbody tr')
-  await expect(works).toHaveText([/e2e作品 多い.*2,100/, /e2e作品 少ない.*700/])
+
+  const expectWorks = async (rows: string[][]) => {
+    await expect(works).toHaveCount(rows.length)
+    for (const [row, [title, play, click, amount]] of rows.entries()) {
+      const cells = works.nth(row).getByRole('cell')
+      await expect(cells.nth(0)).toHaveText(title!)
+      await expect(cells.nth(3)).toHaveText(play!)
+      await expect(cells.nth(4)).toHaveText(click!)
+      await expect(cells.nth(5)).toHaveText(amount!)
+    }
+  }
+
+  await expectWorks([['e2e作品 多い', '2', '1', '￥2,100'], ['e2e作品 少ない', '1', '0', '￥700']])
   await main.locator('select').filter({ has: page.locator('option', { hasText: month(1) }) }).selectOption({ label: month(1) })
-  await expect(works).toHaveText([/e2e作品 先月.*1,400/])
+  await expectWorks([['e2e作品 先月', '1', '0', '￥1,400']])
 })

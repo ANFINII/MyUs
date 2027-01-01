@@ -103,7 +103,14 @@ def seed_ad_shares(username: str) -> None:
     last_month_at = timezone.localtime(now).replace(day=1, hour=12) - timedelta(days=1)
     ad = build_ad(channel.owner, f"e2e広告 分配 {username}", AdType.ALL, AdStatus.ACTIVE, AdFormat.VIDEO, is_published=False)
     ad.save()
-    for title, amount, created_at in [("e2e作品 少ない", 1000, now), ("e2e作品 多い", 3000, now), ("e2e作品 先月", 2000, last_month_at)]:
-        AdvertiseLog.objects.create(advertise=ad, analytics=build_work(channel, title), type=AdLogType.PLAY, source=AdLogSource.VIDEO, ip_address="127.0.0.1", amount=amount, created_at=created_at)
-    AdvertiseShare.objects.create(user=channel.owner, external_id=f"tr_{username}", month=f"{last_month:%Y-%m}", amount=1400, transfer_amount=1400, transferred_at=now)
+    works = [
+        ("e2e作品 少ない", [(AdLogType.PLAY, 1000)], now),
+        ("e2e作品 多い", [(AdLogType.PLAY, 1000), (AdLogType.PLAY, 1980), (AdLogType.CLICK, 20)], now),
+        ("e2e作品 先月", [(AdLogType.PLAY, 2000)], last_month_at),
+    ]
+    for title, logs, created_at in works:
+        analytics = build_work(channel, title)
+        for type, amount in logs:
+            AdvertiseLog.objects.create(advertise=ad, analytics=analytics, type=type, source=AdLogSource.VIDEO, ip_address="127.0.0.1", amount=amount, created_at=created_at)
+    AdvertiseShare.objects.create(user=channel.owner, external_id=f"tr_{username}", month=f"{last_month:%Y-%m}", amount=1400, transfer_amount=1900, transferred_at=now)
     AdvertiseShare.objects.create(user=channel.owner, month=f"{month_before:%Y-%m}", amount=500, transfer_amount=0)
