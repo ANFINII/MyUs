@@ -957,7 +957,7 @@
       "title": "Change email address",
       "change": "Change",
       "new": "New email address",
-      "notice": "We'll send a confirmation link to your new email address."
+      "notice": "We'll send an email to your new address. Select the button in it to finish the change."
     },
     "password": {
       "title": "Change password",
@@ -2108,7 +2108,7 @@
           },
           "tips": {
             "t1": "The recommended avatar is 1:1, 180×180 to 360×360. JPEG, PNG, or WebP, up to 20MB.",
-            "t2": "To change your email address, select “Edit”, then “Change” next to your email address. Open the link sent to the new address to make the change. You will be logged out, so log in again. The link expires in 1 hour."
+            "t2": "To change your email address, select “Edit”, then “Change” next to your email address. Select the button in the email sent to the new address to make the change. You will be logged out, so log in again. The button expires in 1 hour."
           }
         },
         "mypage": {
