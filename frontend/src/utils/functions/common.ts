@@ -131,6 +131,8 @@ export const quipPoster = (quip: QuipOut): QuipPoster => {
   return channel ? { name: channel.name, avatar: channel.avatar, channelUlid: channel.ulid } : { name: author.nickname, avatar: author.avatar }
 }
 
+export const squeezeBlankLines = (text: string): string => text.replace(/(?:\r\n|\r|\n)(?:[^\S\r\n]*(?:\r\n|\r|\n)){2,}/g, '\n\n')
+
 export interface QuipTextPart {
   text: string
   hashtag?: string

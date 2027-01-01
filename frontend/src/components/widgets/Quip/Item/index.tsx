@@ -5,7 +5,7 @@ import { postLikeQuip } from 'api/internal/media/interaction/like'
 import { deleteQuip, deleteQuipNote, postQuipBookmark, postQuipPin, postQuipRepost } from 'api/internal/quip'
 import { QuipNoteOut, QuipOut } from 'api/schema/quip'
 import { FetchError, UserpageTab } from 'utils/constants/enum'
-import { QUIP_IMAGE_MAX_HEIGHT, quipPoster, quipTextParts } from 'utils/functions/common'
+import { QUIP_IMAGE_MAX_HEIGHT, quipPoster, quipTextParts, squeezeBlankLines } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { toDate } from 'utils/functions/datetime'
 import { removeMediaLinks } from 'utils/functions/media/common'
@@ -83,7 +83,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const [deleteNote, setDeleteNote] = useState<QuipNoteOut>()
 
   const hrefs = cardHrefs(text)
-  const bodyText = removeMediaLinks(text, hrefs.map((href) => ({ href })))
+  const bodyText = squeezeBlankLines(removeMediaLinks(text, hrefs.map((href) => ({ href }))))
   const imageRows = Array.from({ length: Math.ceil(images.length / 2) }, (_, i) => images.slice(i * 2, i * 2 + 2))
   const isAuthor = author.ulid === user.ulid
   const poster = quipPoster(quip)
