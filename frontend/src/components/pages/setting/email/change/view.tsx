@@ -31,7 +31,7 @@ export default function EmailChange(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [values, setValues] = useState<EmailChangeSendIn>({ email: '', password: '', locale: toLocale(router.locale) })
 
-  const handleBack = () => router.push('/setting/profile')
+  const handleBack = () => router.push('/setting/profile/edit')
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
 
   const handleSubmit = async (e: FormEvent) => {
