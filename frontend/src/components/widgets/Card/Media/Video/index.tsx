@@ -1,6 +1,6 @@
 import { VideoOut } from 'api/schema/media'
 import { MediaType, VideoType } from 'utils/constants/enum'
-import { videoPath } from 'utils/functions/media/video'
+import { shortQuery, videoPath } from 'utils/functions/media/video'
 import { useRouter } from 'components/hooks/useRouter'
 import Card from 'components/parts/Card'
 import WatchLaterAdd from 'components/widgets/WatchLaterAdd'
@@ -20,8 +20,7 @@ export default function VideoCard(props: Props): React.JSX.Element {
   const router = useRouter()
 
   const isShort = item.type === VideoType.Short
-  const { search, sort, page } = router.query
-  const href = videoPath(ulid, router.pathname === '/media/video' && isShort ? { search, sort, page } : undefined)
+  const href = videoPath(ulid, router.pathname === '/media/video' && isShort ? shortQuery(router.query) : undefined)
   const handleClick = () => router.push(href)
 
   return (

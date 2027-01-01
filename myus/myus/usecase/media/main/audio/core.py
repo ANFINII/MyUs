@@ -24,8 +24,8 @@ from myus.utils.functions.transaction import atomic_result
 from .convert import create_audio_data, create_hires_data, save_audio_data, delete_audio_data
 from .dto import AudioCreateDTO, AudioDetailDTO, AudioUpdateDTO
 from ...collection.series.convert import get_media_series_data
-from ...common import media_sort_option, media_sort_type, get_media_user_data, create_price_data, media_product_data
-from ...dto import MediaCreateDTO
+from ...common import media_filter_option, media_sort_option, media_sort_type, get_media_user_data, create_price_data, media_product_data
+from ...dto import MediaFilterDTO, MediaCreateDTO
 from ...interaction.comment.convert import get_comments_data
 from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
@@ -128,12 +128,12 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, thumb
 
 
 @Result.shield_exception()
-def get_audios(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int | None = None, media_ids: list[int] | None = None, search: str = "", sort: MediaSort = MediaSort.RECOMMEND, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[AudioData], int], FatalError]:
+def get_audios(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int | None = None, media_ids: list[int] | None = None, search: str = "", sort: MediaSort = MediaSort.RECOMMEND, limit: int = MEDIA_PAGE_SIZE, offset: int = 0, input: MediaFilterDTO | None = None) -> Result[tuple[list[AudioData], int], FatalError]:
     repo = injector.get(AudioInterface)
     if media_ids is not None and len(media_ids) == 0:
         return Result.ok(([], 0))
 
-    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_trending=sort == MediaSort.TRENDING)
+    filter = media_filter_option(FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_trending=sort == MediaSort.TRENDING), input)
     count_ret = repo.count(filter)
     if count_ret.is_err:
         return Result.err(count_ret.err_value)

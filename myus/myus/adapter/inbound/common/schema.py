@@ -4,7 +4,7 @@ from ninja import UploadedFile
 from pydantic import BaseModel, BeforeValidator, Field
 from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.utils.enum.error import ErrorType
-from myus.utils.enum.media import MediaColumn, MediaSort
+from myus.utils.enum.media import MediaColumn, MediaPeriod, MediaSort
 
 
 MAX_LIMIT = 100
@@ -24,10 +24,13 @@ class SearchIn(BaseModel):
     category: str = ""
     search: str = ""
     sort: MediaSort = MediaSort.LATEST
+    period: MediaPeriod | None = None
     column: MediaColumn | None = None
     limit: Limit = MEDIA_PAGE_SIZE
     offset: Offset = 0
     is_asc: bool = False
+    is_subscribed: bool = False
+    is_paid: bool | None = None
     is_limited: bool | None = None
     is_published: bool | None = None
 

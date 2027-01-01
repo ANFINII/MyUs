@@ -24,7 +24,7 @@ export default function ImageCard(props: Props): React.JSX.Element {
         <Link href={href}>
           <ExImage src={thumbnail} width="312" height="176" className={style.thumbnail} />
         </Link>
-        <CardMediaLabels isLimited={media.isLimited} badge={badge} />
+        <CardMediaLabels isLimited={media.isLimited} publishedAt={media.publishedAt} badge={badge} />
       </div>
       <CardMediaContent mediaType={mediaType} href={href} media={media} />
     </Card>

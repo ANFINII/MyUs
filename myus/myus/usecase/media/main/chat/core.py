@@ -22,8 +22,8 @@ from myus.utils.functions.transaction import atomic_result
 from .convert import create_chat_data, save_chat_data, delete_chat_data
 from .dto import ChatCreateDTO, ChatDetailDTO, ChatUpdateDTO
 from ...collection.series.convert import get_media_series_data
-from ...common import media_sort_option, media_sort_type, get_media_user_data, check_high_price_data, create_price_data, media_product_data
-from ...dto import MediaCreateDTO
+from ...common import media_filter_option, media_sort_option, media_sort_type, get_media_user_data, check_high_price_data, create_price_data, media_product_data
+from ...dto import MediaFilterDTO, MediaCreateDTO
 from ...interaction.message.convert import get_messages_data
 from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
@@ -130,12 +130,12 @@ def create_chat(user_id: int, input: ChatCreateDTO, thumbnail: UploadedFile) -> 
 
 
 @Result.shield_exception()
-def get_chats(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int | None = None, media_ids: list[int] | None = None, search: str = "", sort: MediaSort = MediaSort.RECOMMEND, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[ChatData], int], FatalError]:
+def get_chats(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int | None = None, media_ids: list[int] | None = None, search: str = "", sort: MediaSort = MediaSort.RECOMMEND, limit: int = MEDIA_PAGE_SIZE, offset: int = 0, input: MediaFilterDTO | None = None) -> Result[tuple[list[ChatData], int], FatalError]:
     repo = injector.get(ChatInterface)
     if media_ids is not None and len(media_ids) == 0:
         return Result.ok(([], 0))
 
-    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_trending=sort == MediaSort.TRENDING)
+    filter = media_filter_option(FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_trending=sort == MediaSort.TRENDING), input)
     count_ret = repo.count(filter)
     if count_ret.is_err:
         return Result.err(count_ret.err_value)

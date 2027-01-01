@@ -1,16 +1,14 @@
 import { ChatListOut } from 'api/schema/media'
-import { MediaSort } from 'utils/constants/enum'
 import ChatCard from 'components/widgets/Card/Media/Chat'
 import MediaList from '../_container/List'
 
 interface Props {
   data: ChatListOut
-  sort: MediaSort
   page: number
 }
 
 export default function Chats(props: Props): React.JSX.Element {
-  const { data, sort, page } = props
+  const { data, page } = props
 
-  return <MediaList title="Chat" data={data} sort={sort} page={page} Content={ChatCard} />
+  return <MediaList title="Chat" data={data} page={page} Content={ChatCard} />
 }

@@ -1,5 +1,5 @@
 from typing import assert_never
-from django.db.models import Q
+from django.db.models import Exists, OuterRef, Q
 from django.db.models.query import QuerySet
 from myus.db.models.user import Follow
 from myus.domain.follow.data import FollowData
@@ -34,6 +34,8 @@ def filter_queryset(filter: FilterOption) -> QuerySet[Follow]:
         q_list.append(Q(followee_id=filter.followee_id))
     if filter.is_active is not None:
         q_list.append(Q(is_active=filter.is_active))
+    if filter.is_mutual:
+        q_list.append(Q(Exists(Follow.objects.filter(follower_id=OuterRef("followee_id"), followee_id=OuterRef("follower_id"), is_active=True))))
     if filter.search:
         q_list.append(Q(**{f"{target_name(filter)}__nickname__icontains": filter.search}))
     return Follow.objects.filter(*q_list)

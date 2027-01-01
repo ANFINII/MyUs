@@ -338,6 +338,13 @@ export enum MediaSort {
   Trending = 'Trending',
 }
 
+export enum MediaPeriod {
+  Today = 'Today',
+  Week = 'Week',
+  Month = 'Month',
+  Year = 'Year',
+}
+
 export enum MediaColumn {
   Title = 'Title',
   ViewCount = 'ViewCount',

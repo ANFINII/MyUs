@@ -415,7 +415,22 @@
     "publishStatus": "Status",
     "publishScope": "Audience",
     "public": "Public",
-    "private": "Private"
+    "private": "Private",
+    "publishedAt": "Date posted",
+    "period": {
+      "Today": "Today",
+      "Week": "This week",
+      "Month": "This month",
+      "Year": "This year"
+    },
+    "subscribed": "Subscribed only",
+    "sale": "Price",
+    "free": "Free",
+    "paid": "Paid",
+    "relation": "Relationship",
+    "mutual": "Mutual follows",
+    "remove": "Remove {{name}}",
+    "empty": "Nothing matches these filters"
   },
   "table": {
     "empty": "No data"
@@ -2201,11 +2216,11 @@
           "steps": {
             "s1": "Open a media type from the left menu. To search across all media, open Home.",
             "s2": "Enter words in the search box at the top and press Enter.",
-            "s3": "Choose the order at the top right. Media lists have “Newest” and “Recommended”, and Home also has “Trending”."
+            "s3": "Select “Filter” at the top right, choose the order and filters, and select “Apply”. The filters you choose appear above the list. Select one to remove it."
           },
           "tips": {
             "t1": "“Recommended” puts popular works first. When you are logged in, works with categories and hashtags close to what you viewed also move up.",
-            "t2": "“Trending” shows works that have grown over the last 7 days.",
+            "t2": "“Trending” shows works that have grown over the last 7 days. You can choose it on Home.",
             "t3": "Select the microphone icon to search by voice. The icon does not appear in browsers that don’t support it.",
             "t4": "In the list of videos, use the switch at the top right to choose videos or Shorts."
           }
@@ -3722,6 +3737,7 @@
     }
   },
   "media": {
+    "new": "New",
     "saleClosed": "Sales have ended",
     "posts": "Posts",
     "series": {

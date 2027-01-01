@@ -3,5 +3,7 @@
   top: 8px;
   left: 8px;
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
+  max-width: calc(100% - 16px);
 }

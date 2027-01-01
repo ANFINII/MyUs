@@ -9,5 +9,5 @@ export default function HomesPage(): React.JSX.Element {
   const params = homeParams(router.query)
   const { data } = useSuspenseQuery(homeQuery(params))
 
-  return <Homes title="Home" data={data} sort={params.sort} />
+  return <Homes title="Home" data={data} />
 }

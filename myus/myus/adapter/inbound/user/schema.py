@@ -54,6 +54,7 @@ class FollowIn(BaseModel):
 class FollowSearchIn(BaseModel):
     search: str = ""
     sort: FollowSort = FollowSort.LATEST
+    is_mutual: bool = False
 
 
 class FollowUserOut(BaseModel):

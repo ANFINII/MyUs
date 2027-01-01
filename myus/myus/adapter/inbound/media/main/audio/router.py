@@ -9,6 +9,7 @@ from myus.utils.enum.error import ErrorType
 from .convert import convert_audios, convert_hires
 from .schema import AudioCreateIn, HiresListOut, HiresUrlOut, AudioListOut, AudioDetailOut, AudioDetailsOut, AudioUpdateIn, AudioOut
 from ..schema import MediaCreateOut, MediaSeriesOut
+from ...convert import convert_media_filter
 from ...interaction.comment.convert import convert_comments
 from ...metadata.category.convert import convert_category
 from ...metadata.hashtag.convert import convert_hashtags
@@ -114,7 +115,7 @@ class AudioAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        objs_ret = get_audios(user_id=user_id, search=input.search, sort=input.sort, limit=input.limit, offset=input.offset)
+        objs_ret = get_audios(user_id=user_id, search=input.search, sort=input.sort, limit=input.limit, offset=input.offset, input=convert_media_filter(input, user_id))
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

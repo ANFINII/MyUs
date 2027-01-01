@@ -111,9 +111,9 @@ const listParams = (query: Record<string, string>) => {
   return { search, limit, offset }
 }
 
-const mediaListParams = (query: Record<string, string>) => {
-  const { search, sort, limit, offset } = mediaParams(query)
-  return { search, sort, limit, offset }
+const withCategories = <T>(queryClient: QueryClient, load: Promise<T>): Promise<T> => {
+  queryClient.query(categoriesQuery()).catch(noop)
+  return load
 }
 
 const manageListParams = async (queryClient: QueryClient, search: Record<string, string>) => {
@@ -134,18 +134,18 @@ export const signupLoader = ({ queryClient, search }: PageLoad<object>) => verif
 export const passwordResetLoader = ({ queryClient, search }: PageLoad<object>) => verifyLoader(search.token, (token) => queryClient.query(passwordResetQuery(token)))
 export const withdrawalLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(userQuery())
 
-export const homeLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(homeQuery(homeParams(search)))
-export const videosLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(videosQuery({ ...mediaListParams(search), type: videoTypeParam(search) }))
-export const audiosLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(audiosQuery(mediaListParams(search)))
-export const blogsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(blogsQuery(mediaListParams(search)))
-export const comicsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(comicsQuery(mediaListParams(search)))
-export const picturesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(picturesQuery(mediaListParams(search)))
-export const chatsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(chatsQuery(mediaListParams(search)))
+export const homeLoader = ({ queryClient, search }: PageLoad<object>) => withCategories(queryClient, queryClient.query(homeQuery(homeParams(search))))
+export const videosLoader = ({ queryClient, search }: PageLoad<object>) => withCategories(queryClient, queryClient.query(videosQuery({ ...mediaParams(search), type: videoTypeParam(search) })))
+export const audiosLoader = ({ queryClient, search }: PageLoad<object>) => withCategories(queryClient, queryClient.query(audiosQuery(mediaParams(search))))
+export const blogsLoader = ({ queryClient, search }: PageLoad<object>) => withCategories(queryClient, queryClient.query(blogsQuery(mediaParams(search))))
+export const comicsLoader = ({ queryClient, search }: PageLoad<object>) => withCategories(queryClient, queryClient.query(comicsQuery(mediaParams(search))))
+export const picturesLoader = ({ queryClient, search }: PageLoad<object>) => withCategories(queryClient, queryClient.query(picturesQuery(mediaParams(search))))
+export const chatsLoader = ({ queryClient, search }: PageLoad<object>) => withCategories(queryClient, queryClient.query(chatsQuery(mediaParams(search))))
 
 export const videoLoader = async ({ queryClient, params, search }: PageLoad<{ ulid: string }>) => {
   const advertises = queryClient.query(globalAdvertisesQuery(true)).catch(noop)
   const data = await queryClient.query(videoQuery(params.ulid))
-  if (data.detail.type === VideoType.Short) return queryClient.query(videosQuery({ ...mediaListParams(search), type: VideoType.Short }))
+  if (data.detail.type === VideoType.Short) return queryClient.query(videosQuery({ ...mediaParams(search), type: VideoType.Short }))
   postMediaView({ ulid: params.ulid, mediaType: MediaType.Video, source: viewSource() })
   return advertises
 }

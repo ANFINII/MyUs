@@ -10,6 +10,7 @@ import { mediaPathMap } from 'utils/constants/map'
 import { MEDIA_SORTS } from 'utils/functions/common'
 import { relationItems } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
+import { useListQuery } from 'components/hooks/useListQuery'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Avatar from 'components/parts/Avatar'
@@ -21,7 +22,8 @@ import IconChevron from 'components/parts/Icon/Chevron'
 import Link from 'components/parts/Link'
 import HStack from 'components/parts/Stack/Horizontal'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
-import SortSelect from 'components/widgets/SortSelect'
+import FilterChips from 'components/widgets/FilterChips'
+import ListFilter from 'components/widgets/ListCard/Filter'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Relation.module.scss'
 
@@ -38,9 +40,12 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { handleToast } = useToast()
   const { formatNumericDate } = useDatetime()
+  const { handleFilter } = useListQuery()
   const [isRemove, setIsRemove] = useState<boolean>(false)
 
   const items = relationItems(children)
+  const sortOptions = MEDIA_SORTS.map((value) => ({ label: t(`sort.${value}`), value }))
+  const filterItems = [{ key: 'sort', label: t('action.sort'), value: sort, options: sortOptions }]
   const handleRemove = () => setIsRemove(!isRemove)
 
   const handleDelete = (item: RelationItemOut) => async () => {
@@ -62,12 +67,13 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
     items.length > 0 ? (
       <HStack gap="4">
         {isOwner && <Button name={isRemove ? t('status.back') : t('media.relation.removeList')} color="white" onClick={handleRemove} />}
-        <SortSelect value={sort} sorts={MEDIA_SORTS} />
+        <ListFilter items={filterItems} onApply={handleFilter} />
       </HStack>
     ) : undefined
 
   return (
     <Main title={t('media.relation.title')} button={button}>
+      <FilterChips items={filterItems} onApply={handleFilter} />
       <Link href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
         <ExImage src={parent.thumbnail} alt={parent.title} width="104" height="58" className={style.parent_thumbnail} />
         <span className={style.parent_text}>

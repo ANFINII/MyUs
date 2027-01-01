@@ -15,6 +15,7 @@ class FilterOption:
     follower_id: int = 0
     followee_id: int = 0
     is_active: bool | None = None
+    is_mutual: bool = False
     search: str = ""
 
 

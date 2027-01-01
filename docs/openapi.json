@@ -900,6 +900,16 @@
               "default": "Latest"
             },
             "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_mutual",
+            "schema": {
+              "default": false,
+              "title": "Is Mutual",
+              "type": "boolean"
+            },
+            "required": false
           }
         ],
         "responses": {
@@ -974,6 +984,16 @@
                 }
               ],
               "default": "Latest"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_mutual",
+            "schema": {
+              "default": false,
+              "title": "Is Mutual",
+              "type": "boolean"
             },
             "required": false
           }
@@ -1278,6 +1298,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -1322,6 +1357,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -1460,6 +1521,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -1504,6 +1580,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -4787,6 +4889,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -4831,6 +4948,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -6929,6 +7072,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -6973,6 +7131,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -7396,6 +7580,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -7440,6 +7639,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -7628,6 +7853,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -7672,6 +7912,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -8278,6 +8544,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -8322,6 +8603,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -8491,6 +8798,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -8535,6 +8857,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -9195,6 +9543,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -9239,6 +9602,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -9408,6 +9797,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -9452,6 +9856,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -10211,6 +10641,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -10255,6 +10700,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -10424,6 +10895,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -10468,6 +10954,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -10980,6 +11492,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -11024,6 +11551,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -11193,6 +11746,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -11237,6 +11805,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -11811,6 +12405,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -11855,6 +12464,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -12024,6 +12659,21 @@
           },
           {
             "in": "query",
+            "name": "period",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "column",
             "schema": {
               "anyOf": [
@@ -12068,6 +12718,32 @@
               "default": false,
               "title": "Is Asc",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_subscribed",
+            "schema": {
+              "default": false,
+              "title": "Is Subscribed",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "is_paid",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Paid"
             },
             "required": false
           },
@@ -12419,16 +13095,6 @@
                   },
                   "title": "Response",
                   "type": "array"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
                 }
               }
             }
@@ -15598,6 +16264,11 @@
               }
             ],
             "default": "Latest"
+          },
+          "is_mutual": {
+            "default": false,
+            "title": "Is Mutual",
+            "type": "boolean"
           }
         },
         "title": "FollowSearchIn",
@@ -16031,6 +16702,16 @@
         "title": "MediaColumn",
         "type": "string"
       },
+      "MediaPeriod": {
+        "enum": [
+          "Today",
+          "Week",
+          "Month",
+          "Year"
+        ],
+        "title": "MediaPeriod",
+        "type": "string"
+      },
       "MediaSort": {
         "enum": [
           "Latest",
@@ -16071,6 +16752,16 @@
             ],
             "default": "Latest"
           },
+          "period": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MediaPeriod"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "column": {
             "anyOf": [
               {
@@ -16099,6 +16790,22 @@
             "default": false,
             "title": "Is Asc",
             "type": "boolean"
+          },
+          "is_subscribed": {
+            "default": false,
+            "title": "Is Subscribed",
+            "type": "boolean"
+          },
+          "is_paid": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Paid"
           },
           "is_limited": {
             "anyOf": [
@@ -18839,6 +19546,16 @@
             ],
             "default": "Latest"
           },
+          "period": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MediaPeriod"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "column": {
             "anyOf": [
               {
@@ -18867,6 +19584,22 @@
             "default": false,
             "title": "Is Asc",
             "type": "boolean"
+          },
+          "is_subscribed": {
+            "default": false,
+            "title": "Is Subscribed",
+            "type": "boolean"
+          },
+          "is_paid": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Paid"
           },
           "is_limited": {
             "anyOf": [
@@ -20768,6 +21501,16 @@
             ],
             "default": "Latest"
           },
+          "period": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MediaPeriod"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "column": {
             "anyOf": [
               {
@@ -20796,6 +21539,22 @@
             "default": false,
             "title": "Is Asc",
             "type": "boolean"
+          },
+          "is_subscribed": {
+            "default": false,
+            "title": "Is Subscribed",
+            "type": "boolean"
+          },
+          "is_paid": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Paid"
           },
           "is_limited": {
             "anyOf": [

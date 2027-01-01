@@ -11,6 +11,7 @@ from myus.db.models.channel import Subscribe
 from myus.db.models.interaction import Like
 from myus.db.models.collection import WatchHistory
 from myus.db.models.metadata import MediaHashtag
+from myus.db.models.product import ProductItem
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.common import FilterOption, PageOption, SortOption, SortType
 from myus.utils.enum.analytics import AnalyticsMetric
@@ -49,6 +50,13 @@ def filter_search(search: str, media_type: MediaType) -> Q:
     return Q(title__icontains=search) | Q(id__in=object_ids)
 
 
+def filter_paid(is_paid: bool, media_type: MediaType) -> Q:
+    if media_type == MediaType.VIDEO:
+        return Q(pk__in=[]) if is_paid else Q()
+    is_product = Exists(ProductItem.objects.filter(**{media_type.value.lower(): OuterRef("pk")}))
+    return Q(is_product) if is_paid else ~Q(is_product)
+
+
 def filter_q_list(filter: FilterOption, media_type: MediaType) -> list[Q]:
     q_list: list[Q] = []
     if filter.ulid:
@@ -57,6 +65,8 @@ def filter_q_list(filter: FilterOption, media_type: MediaType) -> list[Q]:
         q_list.append(Q(id__in=filter.ids))
     if len(filter.ulids) > 0:
         q_list.append(Q(ulid__in=filter.ulids))
+    if filter.is_paid is not None:
+        q_list.append(filter_paid(filter.is_paid, media_type))
     if filter.is_limited is not None:
         q_list.append(Q(is_limited=filter.is_limited))
     if filter.is_published_setting is not None:
@@ -77,6 +87,10 @@ def filter_q_list(filter: FilterOption, media_type: MediaType) -> list[Q]:
         q_list.append(Q(category__id=filter.category_id))
     if filter.category_ulid:
         q_list.append(Q(category__ulid=filter.category_ulid))
+    if filter.subscriber_id:
+        q_list.append(Q(Exists(Subscribe.objects.filter(user_id=filter.subscriber_id, channel=OuterRef("channel"), is_active=True))))
+    if filter.published_from is not None:
+        q_list.append(Q(published_at__gte=filter.published_from))
     if filter.is_trending:
         q_list.append(filter_trending(media_type))
     if filter.search:

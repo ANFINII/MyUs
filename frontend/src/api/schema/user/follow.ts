@@ -8,6 +8,7 @@ export interface FollowIn {
 export interface FollowSearchIn {
   search?: string
   sort: FollowSort
+  isMutual?: boolean
 }
 
 export interface FollowUserOut {

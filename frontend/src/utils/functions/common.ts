@@ -1,11 +1,13 @@
 import { ParsedUrlQuery } from 'querystring'
+import { FilterItem } from 'types/internal/common'
 import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { ChannelOut } from 'api/schema/channel'
+import { SearchIn } from 'api/schema/common'
 import { HomeOut, RankingIn } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { QuipOut } from 'api/schema/quip'
 import { FollowSearchIn } from 'api/schema/user/follow'
-import { AdType, AnalyticsCompareMetric, AnalyticsPeriod, FollowSort, MediaColumn, MediaSort, MediaType, QuipTab, RankingPeriod, VideoType } from 'utils/constants/enum'
+import { AdType, AnalyticsCompareMetric, AnalyticsPeriod, FollowSort, MediaColumn, MediaPeriod, MediaSort, MediaType, QuipTab, RankingPeriod, VideoType } from 'utils/constants/enum'
 import { GuideKey } from 'utils/constants/guide'
 
 export const PAGE_SIZE = 50
@@ -17,6 +19,7 @@ export const QUIP_IMAGE_MAX_HEIGHT = 480
 export const QUIP_MEDIA_PAGE_SIZE = 20
 export const MEDIA_TITLE_MAX = 100
 export const MEDIA_SORTS = [MediaSort.Latest, MediaSort.Recommend]
+export const HOME_SORTS = [MediaSort.Recommend, MediaSort.Latest, MediaSort.Trending]
 export const WATCH_MEDIA_TYPES = [MediaType.Video, MediaType.Audio]
 
 const SIDEBAR_KEY = 'sidebar'
@@ -54,14 +57,24 @@ export const searchParams = (query: ParsedUrlQuery): { search?: string } => ({
   search: typeof query.search === 'string' && query.search ? query.search : undefined,
 })
 
-export const followParams = (query: ParsedUrlQuery): FollowSearchIn => {
-  const sort = Object.values(FollowSort).find((value) => value === query.sort) ?? FollowSort.Latest
-  return { ...searchParams(query), sort }
+const boolParam = (value: unknown): boolean | undefined => (value === 'true' ? true : value === 'false' ? false : undefined)
+
+const mediaFilterParams = (query: ParsedUrlQuery): Pick<SearchIn, 'category' | 'period' | 'isSubscribed' | 'isPaid' | 'isLimited'> => {
+  const category = typeof query.category === 'string' && query.category ? query.category : undefined
+  const period = Object.values(MediaPeriod).find((value) => value === query.period)
+  return { category, period, isSubscribed: boolParam(query.subscribed), isPaid: boolParam(query.paid), isLimited: boolParam(query.limited) }
 }
 
-export const homeParams = (query: ParsedUrlQuery): { search?: string; sort: MediaSort } => {
-  const sort = Object.values(MediaSort).find((value) => value === query.sort) ?? MediaSort.Recommend
-  return { ...searchParams(query), sort }
+export const activeFilters = (items: FilterItem[]): FilterItem[] => items.filter((item) => item.value !== item.options[0]?.value && item.options.some((option) => option.value === item.value))
+
+export const followParams = (query: ParsedUrlQuery): FollowSearchIn => {
+  const sort = Object.values(FollowSort).find((value) => value === query.sort) ?? FollowSort.Latest
+  return { ...searchParams(query), sort, isMutual: boolParam(query.mutual) }
+}
+
+export const homeParams = (query: ParsedUrlQuery): SearchIn => {
+  const sort = HOME_SORTS.find((value) => value === query.sort) ?? MediaSort.Recommend
+  return { ...searchParams(query), ...mediaFilterParams(query), sort }
 }
 
 export const pageParams = (query: ParsedUrlQuery): { search?: string; limit: number; offset: number; page: number } => {
@@ -121,14 +134,13 @@ export const quipTextParts = (text: string): QuipTextPart[] => {
   return parts
 }
 
-export const mediaParams = (query: ParsedUrlQuery): { search?: string; sort: MediaSort; limit: number; offset: number; page: number } => {
+export const mediaParams = (query: ParsedUrlQuery): SearchIn & { sort: MediaSort } => {
+  const { search, limit, offset } = pageParams(query)
   const sort = MEDIA_SORTS.find((value) => value === query.sort) ?? MediaSort.Latest
-  return { ...pageParams(query), sort }
+  return { ...mediaFilterParams(query), search, sort, limit, offset }
 }
 
 export const VIDEO_TYPES: VideoType[] = [VideoType.Normal, VideoType.Live, VideoType.Short]
-
-const boolParam = (value: unknown): boolean | undefined => (value === 'true' ? true : value === 'false' ? false : undefined)
 
 export const meParams = (query: ParsedUrlQuery): { category?: string; column?: MediaColumn; isAsc?: boolean; isLimited?: boolean; isPublished?: boolean } => {
   const category = typeof query.category === 'string' && query.category ? query.category : undefined

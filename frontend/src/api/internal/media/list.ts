@@ -23,7 +23,7 @@ import { assertUnexpected } from 'utils/functions/common'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getHome = async (params: SearchIn): Promise<ApiOut<HomeOut>> => {
-  return await apiOut(apiClient('json').get(apiHome, { params }))
+  return await apiOut(apiClient('json').get(apiHome, { params: camelSnake(params) }))
 }
 
 export const getRanking = async (params: RankingIn): Promise<ApiOut<RankingOut[]>> => {
@@ -74,25 +74,25 @@ export const getMediasMe = async (mediaType: MediaType, params: SearchIn): Promi
 }
 
 export const getVideos = async (params: VideoSearchIn): Promise<ApiOut<VideoListOut>> => {
-  return await apiOut(apiClient('json').get(apiVideos, { params }))
+  return await apiOut(apiClient('json').get(apiVideos, { params: camelSnake(params) }))
 }
 
 export const getAudios = async (params: SearchIn): Promise<ApiOut<AudioListOut>> => {
-  return await apiOut(apiClient('json').get(apiAudios, { params }))
+  return await apiOut(apiClient('json').get(apiAudios, { params: camelSnake(params) }))
 }
 
 export const getBlogs = async (params: SearchIn): Promise<ApiOut<BlogListOut>> => {
-  return await apiOut(apiClient('json').get(apiBlogs, { params }))
+  return await apiOut(apiClient('json').get(apiBlogs, { params: camelSnake(params) }))
 }
 
 export const getComics = async (params: SearchIn): Promise<ApiOut<ComicListOut>> => {
-  return await apiOut(apiClient('json').get(apiComics, { params }))
+  return await apiOut(apiClient('json').get(apiComics, { params: camelSnake(params) }))
 }
 
 export const getPictures = async (params: SearchIn): Promise<ApiOut<PictureListOut>> => {
-  return await apiOut(apiClient('json').get(apiPictures, { params }))
+  return await apiOut(apiClient('json').get(apiPictures, { params: camelSnake(params) }))
 }
 
 export const getChats = async (params: SearchIn): Promise<ApiOut<ChatListOut>> => {
-  return await apiOut(apiClient('json').get(apiChats, { params }))
+  return await apiOut(apiClient('json').get(apiChats, { params: camelSnake(params) }))
 }

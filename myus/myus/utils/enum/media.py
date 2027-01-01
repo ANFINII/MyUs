@@ -16,6 +16,13 @@ class MediaSort(str, Enum):
     TRENDING = "Trending"
 
 
+class MediaPeriod(str, Enum):
+    TODAY = "Today"
+    WEEK = "Week"
+    MONTH = "Month"
+    YEAR = "Year"
+
+
 class RankingPeriod(str, Enum):
     WEEKLY = "Weekly"
     MONTHLY = "Monthly"

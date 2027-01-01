@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from datetime import datetime
 from enum import Enum, auto
 from myus.utils.enum.media import EncodeStatus, VideoType
 
@@ -29,6 +30,7 @@ class FilterOption:
     ulids: list[str] = field(default_factory=list)
     exclude_id: int = 0
     type: VideoType | None = None
+    is_paid: bool | None = None
     is_limited: bool | None = None
     is_published: bool | None = None
     is_published_setting: bool | None = None
@@ -37,6 +39,8 @@ class FilterOption:
     channel_ulid: str = ""
     category_id: int = 0
     category_ulid: str = ""
+    subscriber_id: int = 0
+    published_from: datetime | None = None
     is_trending: bool = False
     encode_status: EncodeStatus | None = None
     search: str = ""

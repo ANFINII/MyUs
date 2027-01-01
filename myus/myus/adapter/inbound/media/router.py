@@ -8,7 +8,7 @@ from myus.utils.common.result import FatalError, NotFoundError
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
 from myus.utils.functions.common import get_client_ip
-from .convert import convert_rankings
+from .convert import convert_media_filter, convert_rankings
 from .main.audio.convert import convert_audios
 from .main.blog.convert import convert_blogs
 from .main.chat.convert import convert_chats
@@ -34,7 +34,7 @@ class HomeAPI:
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        ret = get_home(8, input.search, input.sort)
+        ret = get_home(8, input.search, input.sort, convert_media_filter(input, user_id_ret.ok_value))
         if ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
