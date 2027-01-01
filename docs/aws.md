@@ -125,6 +125,7 @@
 - 公開のメディアには 1 年の `Cache-Control` を CloudFront Functions の `media/cache.js` で付ける
 - 動画とオーディオのトークンは、`media/token.js` が KeyValueStore の `myus-media-prod` の鍵で確かめる。トークンの無い URL は、`images/`・`videos/advertise/`・`static/` だけを通す
 - フロントは `frontend/ogp.js` が `www.myus.media` を 301 で移し、クローラーを OGP の API に向ける。無いパスは 404
+- フロントのセキュリティのヘッダーは `frontend/csp.tf` で付ける。CSP は `Content-Security-Policy-Report-Only` で、止めずに Sentry へ報告だけを送る。画面から新しい外の接続先を使うときは、`csp.tf` の一覧に足す
 
 ## イメージ `common/ecr`
 

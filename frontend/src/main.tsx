@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from '@tanstack/react-router'
+import { applyFont } from 'lib/font'
 import { router } from 'lib/router'
 import { initSentry, sentryRootOptions } from 'lib/sentry'
 import { reloadOnPreloadError, watchVersion } from 'lib/version'
@@ -10,6 +11,7 @@ import 'styles/index.scss'
 import 'styles/scrollbar.scss'
 
 initSentry()
+applyFont()
 watchVersion()
 reloadOnPreloadError()
 

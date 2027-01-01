@@ -2,10 +2,6 @@ data "aws_cloudfront_cache_policy" "caching_optimized" {
   name = "Managed-CachingOptimized"
 }
 
-data "aws_cloudfront_response_headers_policy" "security_headers" {
-  name = "Managed-SecurityHeadersPolicy"
-}
-
 resource "aws_cloudfront_origin_access_control" "frontend" {
   name                              = "frontend-${local.p.env}"
   origin_access_control_origin_type = "s3"
@@ -29,7 +25,7 @@ module "frontend" {
   acm_certificate_arn                 = local.acm.cloudfront_certificate_arn
   cloudfront_origin_access_control_id = aws_cloudfront_origin_access_control.frontend.id
   cache_policy_id                     = data.aws_cloudfront_cache_policy.caching_optimized.id
-  response_headers_policy_id          = data.aws_cloudfront_response_headers_policy.security_headers.id
+  response_headers_policy_id          = aws_cloudfront_response_headers_policy.frontend.id
   is_spa                              = true
   viewer_request_function_arn         = aws_cloudfront_function.ogp.arn
   noncurrent_version_expiration_days  = 7
