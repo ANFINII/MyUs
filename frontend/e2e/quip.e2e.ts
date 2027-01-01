@@ -146,3 +146,33 @@ test('返信すると相手に通知が届き、自分の Quip の返信は消�
   await other.context.close()
   await third.context.close()
 })
+
+test('リポストはフォロワーのタイムラインに枠に包まれて出て、自分の Quip はできない', { tag: ['@QIP-11'] }, async ({ page, browser }) => {
+  test.setTimeout(120_000)
+  const text = `リポストされる ${Date.now()}`
+  await login(page, createUser('quipauthor').username)
+  await post(page, text)
+  await expect(quipOf(page, text).getByRole('button', { name: ui.quip.repost.add, exact: true })).toBeDisabled()
+
+  const reposter = await openUser(browser, 'quipreposter')
+  await reposter.page.goto('/setting/mypage')
+  await reposter.page.getByRole('button', { name: ui.setting.mypage.userpage, exact: true }).click()
+  await expect(reposter.page).toHaveURL(/\/userpage\//)
+  const userpage = new URL(reposter.page.url()).pathname
+
+  const follower = await openUser(browser, 'quipfollower')
+  await follower.page.goto(userpage)
+  await follower.page.getByRole('main').getByRole('button', { name: ui.follow.follow, exact: true }).click()
+  await expect(follower.page.getByRole('main').getByRole('button', { name: ui.follow.followed, exact: true })).toBeVisible()
+
+  await reposter.page.goto('/quip?tab=new')
+  await quipOf(reposter.page, text).getByRole('button', { name: ui.quip.repost.add, exact: true }).click()
+  await expect(reposter.page.getByText(ui.quip.repost.added, { exact: true })).toBeVisible()
+
+  await follower.page.goto('/quip?tab=follow')
+  const box = quipOf(follower.page, text).locator('[class*="_repost_box_"]')
+  await expect(box).toContainText(text)
+  await expect(quipOf(follower.page, text)).toContainText(ui.quip.reposted.replace('{{nickname}}', reposter.username))
+  await reposter.context.close()
+  await follower.context.close()
+})
