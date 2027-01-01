@@ -1,4 +1,5 @@
 import { ParsedUrlQuery } from 'querystring'
+import { TFunction } from 'i18next'
 import { FilterItem } from 'types/internal/common'
 import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { ChannelOut } from 'api/schema/channel'
@@ -65,7 +66,12 @@ const mediaFilterParams = (query: ParsedUrlQuery): Pick<SearchIn, 'category' | '
   return { category, period, isSubscribed: boolParam(query.subscribed), isPaid: boolParam(query.paid), isLimited: boolParam(query.limited) }
 }
 
-export const activeFilters = (items: FilterItem[]): FilterItem[] => items.filter((item) => item.value !== item.options[0]?.value && item.options.some((option) => option.value === item.value))
+export const sortFilter = (t: TFunction, value: string, sorts: (MediaSort | FollowSort)[]): FilterItem => ({
+  key: 'sort',
+  label: t('action.sort'),
+  value,
+  options: sorts.map((sort) => ({ label: t(`sort.${sort}`), value: sort })),
+})
 
 export const followParams = (query: ParsedUrlQuery): FollowSearchIn => {
   const sort = Object.values(FollowSort).find((value) => value === query.sort) ?? FollowSort.Latest

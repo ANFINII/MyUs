@@ -7,7 +7,7 @@ import { deleteRelationChild } from 'api/internal/media/metadata/relation'
 import { RelationChildrenOut, RelationItemOut } from 'api/schema/media/metadata/relation'
 import { Fetch, FetchError, MediaSort } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
-import { MEDIA_SORTS } from 'utils/functions/common'
+import { MEDIA_SORTS, sortFilter } from 'utils/functions/common'
 import { relationItems } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useListQuery } from 'components/hooks/useListQuery'
@@ -22,7 +22,7 @@ import IconChevron from 'components/parts/Icon/Chevron'
 import Link from 'components/parts/Link'
 import HStack from 'components/parts/Stack/Horizontal'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
-import FilterChips from 'components/widgets/FilterChips'
+import FilterResult from 'components/widgets/FilterResult'
 import ListFilter from 'components/widgets/ListCard/Filter'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Relation.module.scss'
@@ -44,8 +44,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
   const [isRemove, setIsRemove] = useState<boolean>(false)
 
   const items = relationItems(children)
-  const sortOptions = MEDIA_SORTS.map((value) => ({ label: t(`sort.${value}`), value }))
-  const filterItems = [{ key: 'sort', label: t('action.sort'), value: sort, options: sortOptions }]
+  const filterItems = [sortFilter(t, sort, MEDIA_SORTS)]
   const handleRemove = () => setIsRemove(!isRemove)
 
   const handleDelete = (item: RelationItemOut) => async () => {
@@ -73,7 +72,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
 
   return (
     <Main title={t('media.relation.title')} button={button}>
-      <FilterChips items={filterItems} onApply={handleFilter} />
+      <FilterResult items={filterItems} onApply={handleFilter} />
       <Link href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
         <ExImage src={parent.thumbnail} alt={parent.title} width="104" height="58" className={style.parent_thumbnail} />
         <span className={style.parent_text}>
