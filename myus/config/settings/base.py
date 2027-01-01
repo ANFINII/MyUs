@@ -147,7 +147,7 @@ CORS_ALLOWED_ORIGINS = env.cors_allowed_origins
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
 
-CORS_ALLOW_HEADERS = (
+CORS_ALLOW_HEADERS: tuple[str, ...] = (
     "accept",
     "authorization",
     "content-type",
