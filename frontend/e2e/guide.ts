@@ -1,6 +1,7 @@
 /// <reference types="node" />
 import { execFileSync } from 'node:child_process'
 import { randomInt } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { Page, expect, test } from '@playwright/test'
 import { BACKEND_DIR, PASSWORD, UV, backendEnv } from './env'
 import ja from '../src/lib/i18n/locales/ja/common.json' with { type: 'json' }
@@ -35,6 +36,11 @@ export const createUser = (prefix: string): { username: string; email: string } 
   const username = `${prefix}${randomInt(1_000_000)}`
   execFileSync(UV, ['run', 'python', 'manage.py', 'shell', '--no-imports', '-c', `from tests.e2e.user import main; main('${username}')`], { cwd: BACKEND_DIR, env: { ...process.env, ...backendEnv } })
   return { username, email: `${username}@example.com` }
+}
+
+export const fixtureUser = (pk: number): { username: string; email: string } => {
+  const users = JSON.parse(readFileSync(new URL('../../myus/fixtures/01-User.json', import.meta.url), 'utf8')) as { pk: number; fields: { username: string; email: string } }[]
+  return users.find((user) => user.pk === pk)!.fields
 }
 
 export const freshIp = (page: Page): Promise<void> => page.setExtraHTTPHeaders({ 'X-Forwarded-For': `10.${randomInt(256)}.${randomInt(256)}.${randomInt(1, 255)}` })

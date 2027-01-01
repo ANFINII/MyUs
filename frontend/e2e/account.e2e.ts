@@ -1,24 +1,25 @@
 import { expect, test } from '@playwright/test'
 import { PASSWORD } from './env'
-import { createUser, login, openProfileMenu, submitLogin, ui } from './guide'
+import { createUser, fixtureUser, login, openProfileMenu, submitLogin, ui } from './guide'
 
+const AVATAR = 'header img[class*="_account_"]'
 let username = ''
-let email = ''
 
 test.beforeAll(() => {
   const user = createUser('login')
   username = user.username
-  email = user.email
 })
 
 test('ユーザー名でログインすると、右上にアバターが出る', { tag: ['@ACC-20'] }, async ({ page }) => {
-  await login(page, username)
-  await expect(page.locator('header [class*="_account_"]')).toBeVisible()
+  await page.goto('/account/login')
+  await expect(page.locator(AVATAR)).toHaveCount(0)
+  await login(page, fixtureUser(3).username)
+  await expect(page.locator(AVATAR)).toBeVisible()
 })
 
 test('メールアドレスでログインできる', { tag: ['@ACC-21'] }, async ({ page }) => {
-  await login(page, email)
-  await expect(page.locator('header [class*="_account_"]')).toBeVisible()
+  await login(page, fixtureUser(3).email)
+  await expect(page.locator(AVATAR)).toBeVisible()
 })
 
 test('間違ったパスワードでは、ログインできない', { tag: ['@ACC-22'] }, async ({ page }) => {
