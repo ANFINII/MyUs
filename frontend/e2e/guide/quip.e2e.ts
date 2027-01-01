@@ -1,7 +1,7 @@
 import { Browser, Page, expect, test } from '@playwright/test'
 import { login, runGuide, ui } from '../guide'
 
-const BOX_COLOR = 'rgb(250, 251, 253)'
+const CARD_COLOR = 'rgb(255, 255, 255)'
 const HOVER_COLOR = 'rgb(245, 245, 245)'
 const CLEAR_COLOR = 'rgba(0, 0, 0, 0)'
 
@@ -53,8 +53,8 @@ test.describe.serial('Quip', () => {
     const label = article.getByText('がリポスト')
 
     await label.hover()
-    await expect(article).toHaveCSS('background-color', CLEAR_COLOR)
-    await expect(box).toHaveCSS('background-color', BOX_COLOR)
+    await expect(article).toHaveCSS('background-color', CARD_COLOR)
+    await expect(box).toHaveCSS('background-color', CLEAR_COLOR)
     await label.click()
     await expect(page).toHaveURL(/\/quip\?tab=follow$/)
 

@@ -4,7 +4,9 @@
   gap: 12px;
   height: 44px;
   padding: 0 16px;
-  border-bottom: 1px solid rgb(230, 230, 230);
+  border: 1px solid rgb(230, 235, 245);
+  border-radius: 12px;
+  background: rgb(255, 255, 255);
 
   .back {
     display: flex;

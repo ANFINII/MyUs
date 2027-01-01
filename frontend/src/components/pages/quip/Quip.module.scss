@@ -26,28 +26,23 @@
 .quip {
   display: flex;
   flex-direction: column;
-  gap: 0;
-  border: 1px solid rgb(230, 235, 245);
-  border-radius: 8px;
-  overflow: hidden;
+  gap: 12px;
 
   .tabs.tabs {
-    border-bottom: 1px solid rgb(230, 230, 230);
-
     a {
       flex: 1;
     }
   }
 
-  > :last-child {
-    margin-bottom: -1px;
-  }
-
   .empty {
-    padding: 32px 0;
+    padding: 32px 16px;
     font-size: 14px;
     text-align: center;
     color: rgb(120, 120, 120);
+    border: 1px solid rgb(230, 235, 245);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(20, 30, 60, 0.08);
+    background: rgb(255, 255, 255);
 
     p {
       margin-top: 0;
@@ -58,6 +53,10 @@
       margin-bottom: 0;
     }
   }
+}
+
+:global(main):has(.quip) {
+  background: rgb(245, 245, 250);
 }
 
 .fab {
@@ -103,19 +102,19 @@
   }
 
   .quip {
-    border: 0;
-    border-radius: 0;
-    overflow: visible;
+    padding-top: 12px;
+    padding-right: 12px;
+    padding-left: 12px;
 
-    .tabs.tabs {
+    .tabs_bar {
       position: sticky;
       top: -12px;
-      background: rgb(255, 255, 255);
+      padding-top: 12px;
+      padding-bottom: 8px;
+      margin-top: -12px;
+      margin-bottom: -8px;
+      background: rgb(245, 245, 250);
       z-index: 20;
-    }
-
-    > :last-child {
-      margin-bottom: 0;
     }
   }
 
