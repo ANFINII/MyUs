@@ -21,14 +21,14 @@ export function useMediaFilter(sorts: MediaSort[], isSale: boolean): FilterItem[
   const saleOptions = [all, { label: t('filter.free'), value: 'false' }, { label: t('filter.paid'), value: 'true' }]
   const limitOptions = [all, { label: t('mediaDetail.everyone'), value: 'false' }, { label: t('membership.limited'), value: 'true' }]
 
-  const channelItem = { key: 'subscribed', label: t('manage.table.channel'), value: String(router.query.subscribed ?? ''), options: channelOptions }
+  const channelValue = user.isActive ? String(router.query.subscribed ?? '') : ''
   const saleItem = { key: 'paid', label: t('filter.sale'), value: String(router.query.paid ?? ''), options: saleOptions }
 
   return [
     { key: 'sort', label: t('action.sort'), value: String(router.query.sort ?? sorts[0]), options: sortOptions },
     { key: 'period', label: t('filter.publishedAt'), value: String(router.query.period ?? ''), options: periodOptions },
     { key: 'category', label: t('manage.form.category'), value: String(router.query.category ?? ''), options: categoryOptions },
-    ...(user.isActive ? [channelItem] : []),
+    { key: 'subscribed', label: t('manage.table.channel'), value: channelValue, options: channelOptions, disabled: !user.isActive },
     ...(isSale ? [saleItem] : []),
     { key: 'limited', label: t('filter.publishScope'), value: String(router.query.limited ?? ''), options: limitOptions },
   ]
