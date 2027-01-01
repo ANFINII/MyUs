@@ -35,7 +35,6 @@ import {
   manageVideosQuery,
   audioQuery,
   audiosQuery,
-  emailChangeQuery,
   passwordResetQuery,
   paymentAdPriceQuery,
   paymentAdShareChannelQuery,
@@ -76,9 +75,10 @@ import {
   relationChildrenQuery,
 } from 'lib/query/options'
 import { viewSource } from 'lib/source'
+import { postEmailChange } from 'api/internal/auth'
 import { postMediaView } from 'api/internal/media/common'
 import { getUserMe, postUserpageView } from 'api/internal/user'
-import { MediaType, VideoType } from 'utils/constants/enum'
+import { ErrorType, MediaType, VideoType } from 'utils/constants/enum'
 import { AD_PRICE_PARAMS } from 'utils/functions/advertise'
 import {
   analyticsCompareParams,
@@ -249,7 +249,11 @@ export const settingMypageLoader = async ({ queryClient }: PageLoad<object>) => 
 export const settingMypageEditLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingMypageQuery())
 export const settingCustomLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingCustomQuery())
 export const settingNotificationLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingNotificationQuery())
-export const settingEmailConfirmLoader = ({ queryClient, search }: PageLoad<object>) => verifyLoader(search.token, (token) => queryClient.query(emailChangeQuery(token)))
+export const settingEmailConfirmLoader = async ({ search }: PageLoad<object>) => {
+  const ret = await postEmailChange({ token: search.token ?? '' })
+  if (ret.isErr() && ret.error.type !== ErrorType.Validation) throw ret.error
+  throw redirect({ href: '/account/login', reloadDocument: true })
+}
 export const settingPasswordLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(userQuery())
 export const settingPaymentLoader = ({ queryClient }: PageLoad<object>) =>
   Promise.all([

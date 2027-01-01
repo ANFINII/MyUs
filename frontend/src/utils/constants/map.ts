@@ -188,7 +188,6 @@ export const pageTitleMap: Record<string, (t: TFunction) => string> = {
   '/setting/notification': (t) => t('setting.notification.title'),
   '/setting/email/change': (t) => t('setting.email.title'),
   '/setting/email/confirm': (t) => t('setting.email.title'),
-  '/setting/email/done': (t) => t('setting.email.title'),
   '/setting/password/change': (t) => t('setting.password.title'),
   '/setting/password/change-done': (t) => t('setting.password.title'),
   '/setting/payment': (t) => t('setting.payment.title'),
