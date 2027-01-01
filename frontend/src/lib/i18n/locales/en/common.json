@@ -3185,7 +3185,7 @@
             "s1": "Open “Manage posts” from the cloud icon at the top right and choose a media type.",
             "s2": "Type in “Search by title” and press Enter.",
             "s3": "Select “Filter” and choose the channel, status, audience, and category.",
-            "s4": "Select “Apply”."
+            "s4": "Select “Apply”. The filters you choose appear above the list. Select one to remove it."
           },
           "tips": {
             "t1": "The list shows works from the selected channel. To see another channel, change it in “Filter”."

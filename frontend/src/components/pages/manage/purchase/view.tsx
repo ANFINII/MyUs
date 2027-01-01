@@ -80,7 +80,7 @@ export default function ManagePurchase(props: Props): React.JSX.Element {
 
   const handleFilter = (values: Record<string, string>) => {
     setChannel(values.channel ?? channel)
-    setMediaType(values.type ?? '')
+    setMediaType(values.type ?? mediaType)
   }
 
   const handleTab = (key: TabKey) => {
