@@ -146,6 +146,16 @@
       "myus/myus/usecase/notification/",
       "myus/myus/usecase/subscribe/"
     ],
+    "series": [
+      "frontend/e2e/series.e2e.ts",
+      "frontend/src/components/pages/manage/playlist/",
+      "frontend/src/components/pages/manage/series/",
+      "frontend/src/components/parts/Input/Search/",
+      "frontend/src/components/widgets/Media/Series/",
+      "frontend/src/components/widgets/PlaylistAdd/",
+      "myus/myus/adapter/inbound/media/collection/",
+      "myus/myus/usecase/media/collection/"
+    ],
     "mypage": [
       "frontend/e2e/guide/mypage.e2e.ts",
       "frontend/src/components/pages/setting/mypage/",
