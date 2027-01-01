@@ -109,15 +109,17 @@
     .tabs_bar {
       position: sticky;
       top: -12px;
-      padding-top: 12px;
+      padding-top: 8px;
       padding-right: 12px;
       padding-bottom: 12px;
       padding-left: 12px;
       margin-top: -12px;
       margin-right: -12px;
-      margin-bottom: -12px;
       margin-left: -12px;
-      background: linear-gradient(rgb(245, 245, 250) calc(100% - 12px), transparent);
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 4px 12px rgba(20, 30, 60, 0.1);
+      background: rgb(255, 255, 255);
+      transition: transform 0.2s;
       z-index: 20;
     }
   }
@@ -135,6 +137,10 @@
     .label {
       display: none;
     }
+  }
+
+  :global([data-hide-sidebar]) .tabs_bar {
+    transform: translateY(-100%);
   }
 
   :global([data-hide-sidebar]) .fab {
