@@ -11,13 +11,13 @@ from myus.db.models.log import AdvertiseLog
 from myus.db.models.media import Video
 from myus.db.models.metadata import Category
 from myus.db.models.payment import PaymentCustomer, PaymentTransaction
-from myus.db.models.user import User, UserPlan
+from myus.db.models.user import User
 from myus.utils.enum.advertise import AdFormat, AdGender, AdLogSource, AdLogType, AdStatus, AdType
 from myus.utils.enum.analytics import AnalyticsMetric, AnalyticsObjectType
 from myus.utils.enum.i18n import Currency, Region
 from myus.utils.enum.media import EncodeStatus, VideoType
 from myus.utils.enum.payment import PaymentProvider, PaymentStatus
-from myus.utils.enum.user import AgeGroup, PlanName
+from myus.utils.enum.user import AgeGroup
 
 
 def check_database() -> None:
@@ -71,11 +71,6 @@ def today() -> None:
 def stop_ads() -> None:
     check_database()
     Advertise.objects.filter(title__startswith="e2e広告", is_published=True).update(is_published=False)
-
-
-def set_plan(username: str, plan: str) -> None:
-    check_database()
-    UserPlan.objects.filter(user__username=username).update(plan=PlanName(plan))
 
 
 def build_work(channel: Channel, title: str) -> Analytics:

@@ -1,27 +1,11 @@
-import { Page, expect, test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { API_URL } from './env'
 import { createUser, login, makeSeller, ui } from './guide'
 import { ffmpeg } from './media'
 import { postBlog } from './post-blog'
+import { createPlaylist, createSeries, dialogOf } from './post-collection'
 
 const makeImage = (path: string): string => ffmpeg(path, ['-f', 'lavfi', '-i', 'color=c=red:size=640x360', '-frames:v', '1'])
-
-const dialogOf = (page: Page) => page.getByRole('dialog')
-
-const createSeries = async (page: Page, title: string): Promise<void> => {
-  await page.goto('/manage/series')
-  await page.getByRole('button', { name: ui.manage.button.new, exact: true }).click()
-  await dialogOf(page).locator('select').last().selectOption('Blog')
-  await dialogOf(page).locator('input').fill(title)
-  await dialogOf(page).getByRole('button', { name: ui.action.create, exact: true }).click()
-}
-
-const createPlaylist = async (page: Page, title: string): Promise<void> => {
-  await page.goto('/manage/playlist')
-  await page.getByRole('button', { name: ui.manage.button.new, exact: true }).click()
-  await dialogOf(page).locator('input:not([type="checkbox"])').fill(title)
-  await dialogOf(page).getByRole('button', { name: ui.action.create, exact: true }).click()
-}
 
 test('ヘッダーの検索で、タイトルの一部から作品が出る', { tag: ['@SRC-01'] }, async ({ page }, testInfo) => {
   const key = `${Date.now()}`

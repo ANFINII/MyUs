@@ -68,6 +68,10 @@ export const openProfileMenu = async (page: Page, label: string): Promise<void> 
   await avatar.getByText(label, { exact: true }).click()
 }
 
+export const setPlan = (username: string, plan: string): void => {
+  runBackend(`from tests.e2e.plan import set_plan; set_plan('${username}', '${plan}')`)
+}
+
 export const makeSeller = (username: string): void => {
   runBackend(`from tests.e2e.seller import main; main('${username}')`)
 }
