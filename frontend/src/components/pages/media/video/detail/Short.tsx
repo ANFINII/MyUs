@@ -15,8 +15,7 @@ export default function ShortDetailPage(props: Props): React.JSX.Element {
   const { ulid, title } = props
 
   const router = useRouter()
-  const { search, sort, limit, offset } = mediaParams(router.query)
-  const { data } = useSuspenseQuery(videosQuery({ search, sort, limit, offset, type: VideoType.Short }))
+  const { data } = useSuspenseQuery(videosQuery({ ...mediaParams(router.query), type: VideoType.Short }))
 
   return (
     <Main metaTitle={title}>

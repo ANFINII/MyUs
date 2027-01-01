@@ -1,4 +1,4 @@
-import { ParsedUrlQueryInput } from 'querystring'
+import { ParsedUrlQuery, ParsedUrlQueryInput } from 'querystring'
 import { SceneThumbnail } from 'types/internal/media/common'
 import { getStorage, saveStorage } from 'utils/functions/common'
 
@@ -50,6 +50,11 @@ export const videoPath = (ulid: string, query: ParsedUrlQueryInput = {}): string
   })
   const search = params.toString()
   return `/media/video/${ulid}${search ? `?${search}` : ''}`
+}
+
+export const shortQuery = (query: ParsedUrlQuery): ParsedUrlQueryInput => {
+  const { search, sort, period, category, subscribed, limited, page } = query
+  return { search, sort, period, category, subscribed, limited, page }
 }
 
 export const playShort = async (media: HTMLVideoElement, onMute: (isMuted: boolean) => void): Promise<void> => {

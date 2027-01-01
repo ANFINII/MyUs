@@ -37,11 +37,11 @@ export const postFollow = async (request: FollowIn): Promise<ApiOut<FollowOut>> 
 }
 
 export const getFollowers = async (params: FollowSearchIn): Promise<ApiOut<FollowUserOut[]>> => {
-  return await apiOut(apiClient('json').get(apiFollowers, { params }))
+  return await apiOut(apiClient('json').get(apiFollowers, { params: camelSnake(params) }))
 }
 
 export const getFollowees = async (params: FollowSearchIn): Promise<ApiOut<FollowUserOut[]>> => {
-  return await apiOut(apiClient('json').get(apiFollowees, { params }))
+  return await apiOut(apiClient('json').get(apiFollowees, { params: camelSnake(params) }))
 }
 
 export const getNotifications = async (): Promise<ApiOut<NotificationOut>> => {

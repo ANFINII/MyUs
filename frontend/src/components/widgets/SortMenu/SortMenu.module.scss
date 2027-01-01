@@ -10,27 +10,6 @@
     }
   }
 
-  .tool.labeled {
-    gap: 4px;
-    width: auto;
-    padding: 0 8px;
-    font-size: 14px;
-    white-space: nowrap;
-  }
-
-  .label {
-    display: grid;
-    justify-items: start;
-
-    > span {
-      grid-area: 1 / 1;
-    }
-
-    .hidden {
-      visibility: hidden;
-    }
-  }
-
   .list {
     position: absolute;
     top: calc(100% + 4px);

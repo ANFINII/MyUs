@@ -27,6 +27,13 @@ export const parseStartTime = (value: string): number => {
 
 export const isMemberLocked = (media: { isLimited: boolean; mediaUser: { isMember: boolean } }): boolean => media.isLimited && !media.mediaUser.isMember
 
+const NEW_MS = 24 * 60 * 60 * 1000
+
+export const isNewMedia = (publishedAt: Date): boolean => {
+  const elapsed = toDate().getTime() - toDate(publishedAt).getTime()
+  return elapsed >= 0 && elapsed < NEW_MS
+}
+
 export const formatCount = (count: number): string => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(count)
 
 const VOLUME_KEY = 'media_volume'

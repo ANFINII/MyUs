@@ -345,7 +345,7 @@ export default function ManageVideoEditPage(): React.JSX.Element {
 - `lib/query/options.ts` の `queryOptions` には `refetchOnMount: false` を含める。これを `lib/query/loaders.ts` の `xxxLoader` とページの `useSuspenseQuery` で共有し、`routes.tsx` に `page('/path', () => import(...), xxxLoader)` で登録する
 - ローダーは `queryClient.query(xxxQuery(...))` で取る
 - ローダーは取得の失敗を `.catch(noop)` で握りつぶさない
-- 表示を待たないデータだけは、ページで `useQuery` を使い、ローダーでは `.catch(noop)` を付ける: ユーザーページの投稿・Quip・シリーズ・プレイリスト・広告、メディア詳細の全体広告
+- 表示を待たないデータだけは、ページで `useQuery` を使い、ローダーでは `.catch(noop)` を付ける: ユーザーページの投稿・Quip・シリーズ・プレイリスト・広告、メディア詳細の全体広告、一覧の絞り込みのカテゴリ
 - 閲覧数の加算など、遷移のたびに1回だけ行う処理は `queryFn` ではなく `xxxLoader` の中で呼ぶ
 - チャットのスレッドとメッセージの URL は `chatThreadLoader` で取り、閲覧数を加算しない。加算は `chatLoader` だけで行う
 - 取得したデータは、`useState` の初期値に使う作成・編集のフォームでもそのまま使う

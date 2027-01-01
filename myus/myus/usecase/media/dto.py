@@ -9,9 +9,18 @@ from myus.domain.media.chat.data import ChatData
 from myus.domain.media.comic.data import ComicData
 from myus.domain.media.picture.data import PictureData
 from myus.domain.media.video.data import VideoData
-from myus.utils.enum.media import MediaType
+from myus.utils.enum.media import MediaPeriod, MediaType
 from .collection.series.dto import MediaSeriesDTO
 from ..user.dto import MediaUserDTO
+
+
+@dataclass(frozen=True, slots=True)
+class MediaFilterDTO:
+    subscriber_id: int
+    category_ulid: str
+    period: MediaPeriod | None
+    is_paid: bool | None
+    is_limited: bool | None
 
 
 @dataclass(frozen=True, slots=True)

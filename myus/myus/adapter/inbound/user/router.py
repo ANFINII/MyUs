@@ -164,7 +164,7 @@ class UserAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        followers_ret = get_followers(user_id, input.search, input.sort, 100)
+        followers_ret = get_followers(user_id, input.search, input.sort, input.is_mutual, 100)
         if followers_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -196,7 +196,7 @@ class UserAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        followees_ret = get_followees(user_id, input.search, input.sort, 100)
+        followees_ret = get_followees(user_id, input.search, input.sort, input.is_mutual, 100)
         if followees_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

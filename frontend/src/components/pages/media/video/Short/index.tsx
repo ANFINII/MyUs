@@ -5,7 +5,7 @@ import { viewSource } from 'lib/source'
 import { postMediaView } from 'api/internal/media/common'
 import { VideoOut } from 'api/schema/media'
 import { MediaType } from 'utils/constants/enum'
-import { videoPath } from 'utils/functions/media/video'
+import { shortQuery, videoPath } from 'utils/functions/media/video'
 import { useRouter } from 'components/hooks/useRouter'
 import ShortItem from './Item'
 import style from './Short.module.scss'
@@ -45,8 +45,7 @@ export default function ShortFeed(props: Props): React.JSX.Element {
     setActiveKey(key)
     setActiveUlid(ulid)
     setOpenUlid('')
-    const { search, sort, page } = router.query
-    router.replace(videoPath(ulid, { search, sort, page }))
+    router.replace(videoPath(ulid, shortQuery(router.query)))
     if (viewed.has(ulid)) return
     viewed.add(ulid)
     postMediaView({ ulid, mediaType: MediaType.Video, source: viewSource() })

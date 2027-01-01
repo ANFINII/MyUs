@@ -52,7 +52,7 @@ export default function AudioJacket(props: Props): React.JSX.Element {
       <ExImage src={thumbnail || channel.avatar} width={size} height={size} className={style.thumbnail} />
       {!isLocked && <span className={style.play} />}
       {duration > 0 && <span className={style.duration}>{formatTime(duration)}</span>}
-      <CardMediaLabels isLimited={item.isLimited} />
+      <CardMediaLabels isLimited={item.isLimited} publishedAt={item.publishedAt} />
     </div>
   )
 }

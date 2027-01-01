@@ -42,7 +42,7 @@ export default function VideoThumbnail(props: Props): React.JSX.Element {
     <div className={cx(style.thumbnail_box, isSide && style.side, isShort && style.short)} onClick={onClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
       <video ref={videoRef} src={convert || undefined} poster={thumbnail} muted loop playsInline preload="none" className={style.video} onLoadedMetadata={handleLoadedMetadata} />
       {duration > 0 && <span className={style.duration}>{formatTime(duration)}</span>}
-      <CardMediaLabels isLimited={item.isLimited} badge={badge} />
+      <CardMediaLabels isLimited={item.isLimited} publishedAt={item.publishedAt} badge={badge} />
     </div>
   )
 }

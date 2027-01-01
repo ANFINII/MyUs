@@ -14,7 +14,7 @@ from myus.utils.functions.file import create_thumbnail_url
 from myus.utils.functions.map import prefecture_region, product_media_type, ranking_period_days
 from myus.utils.functions.transaction import atomic_result
 from .common import get_media_repository, save_view_count_data
-from .dto import HomeDTO, MediaLinkDTO, RankingDTO
+from .dto import MediaFilterDTO, HomeDTO, MediaLinkDTO, RankingDTO
 from .main.audio.core import get_audios
 from .main.blog.core import get_blogs
 from .main.chat.core import get_chats
@@ -27,28 +27,28 @@ from ..user.core import get_user_data
 
 
 @Result.shield_exception()
-def get_home(limit: int, search: str, sort: MediaSort) -> Result[HomeDTO, FatalError]:
-    videos_ret = get_videos(search=search, sort=sort, limit=limit)
+def get_home(limit: int, search: str, sort: MediaSort, input: MediaFilterDTO) -> Result[HomeDTO, FatalError]:
+    videos_ret = get_videos(search=search, sort=sort, limit=limit, input=input)
     if videos_ret.is_err:
         return Result.err(videos_ret.err_value)
 
-    audios_ret = get_audios(search=search, sort=sort, limit=limit)
+    audios_ret = get_audios(search=search, sort=sort, limit=limit, input=input)
     if audios_ret.is_err:
         return Result.err(audios_ret.err_value)
 
-    blogs_ret = get_blogs(search=search, sort=sort, limit=limit)
+    blogs_ret = get_blogs(search=search, sort=sort, limit=limit, input=input)
     if blogs_ret.is_err:
         return Result.err(blogs_ret.err_value)
 
-    comics_ret = get_comics(search=search, sort=sort, limit=limit)
+    comics_ret = get_comics(search=search, sort=sort, limit=limit, input=input)
     if comics_ret.is_err:
         return Result.err(comics_ret.err_value)
 
-    pictures_ret = get_pictures(search=search, sort=sort, limit=limit)
+    pictures_ret = get_pictures(search=search, sort=sort, limit=limit, input=input)
     if pictures_ret.is_err:
         return Result.err(pictures_ret.err_value)
 
-    chats_ret = get_chats(search=search, sort=sort, limit=limit)
+    chats_ret = get_chats(search=search, sort=sort, limit=limit, input=input)
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 

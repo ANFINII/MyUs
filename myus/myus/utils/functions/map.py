@@ -1,15 +1,31 @@
-from datetime import date
+from datetime import date, datetime, timedelta
 from typing import assert_never
+from django.utils import timezone
 from ..enum.advertise import AdGender
 from ..enum.ai import AiBlogDesignKind, AiBlogDesignMood, AiProvider
 from ..enum.analytics import AnalyticsCompareMetric, AnalyticsMetric
 from ..enum.i18n import Country, Currency, Locale, Region
-from ..enum.media import CommentType, CommentTypeNo, MediaType, RankingPeriod
+from ..enum.media import CommentType, CommentTypeNo, MediaPeriod, MediaType, RankingPeriod
 from ..enum.payment import CheckoutError, PlanChangeError, PriceCreateError, ProductItemType, ProductType
 from ..enum.user import GenderType, AgeGroup
 
 
 AGE_GROUP_BOUNDS = [18, 25, 35, 45, 55]
+
+
+def media_period_from(period: MediaPeriod) -> datetime:
+    now = timezone.localtime()
+    match period:
+        case MediaPeriod.TODAY:
+            return now.replace(hour=0, minute=0, second=0, microsecond=0)
+        case MediaPeriod.WEEK:
+            return now - timedelta(days=7)
+        case MediaPeriod.MONTH:
+            return now - timedelta(days=30)
+        case MediaPeriod.YEAR:
+            return now - timedelta(days=365)
+        case _:
+            assert_never(period)
 
 
 def ranking_period_days(period: RankingPeriod) -> int:

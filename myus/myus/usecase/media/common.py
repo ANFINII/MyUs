@@ -1,3 +1,4 @@
+from dataclasses import replace
 from datetime import datetime
 from typing import assert_never
 from django.utils import timezone
@@ -6,7 +7,7 @@ from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.media.blog.interface import BlogInterface
 from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.comic.interface import ComicInterface
-from myus.domain.media.common import SortOption as MediaSortOption, SortType
+from myus.domain.media.common import FilterOption as MediaFilterOption, SortOption as MediaSortOption, SortType
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.interface import VideoInterface
 from myus.domain.product.data import PriceData, ProductData, ProductItemData
@@ -24,7 +25,8 @@ from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import MediaColumn, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import PriceType, ProductStatus, ProductType
-from myus.utils.functions.map import product_item_type
+from myus.utils.functions.map import media_period_from, product_item_type
+from .dto import MediaFilterDTO
 from .metadata.category.convert import get_category_data
 from ..access_log.convert import save_access_data
 from ..analytics.convert import save_analytics_daily_data
@@ -56,6 +58,13 @@ def get_media_repository(media_type: MediaType) -> MediaInterfaceType:
             return injector.get(ChatInterface)
         case _:
             assert_never(media_type)
+
+
+def media_filter_option(filter: MediaFilterOption, input: MediaFilterDTO | None) -> MediaFilterOption:
+    if input is None:
+        return filter
+    published_from = media_period_from(input.period) if input.period is not None else None
+    return replace(filter, is_paid=input.is_paid, is_limited=input.is_limited, category_ulid=input.category_ulid, subscriber_id=input.subscriber_id, published_from=published_from)
 
 
 def media_sort_type(sort: MediaSort) -> SortType:

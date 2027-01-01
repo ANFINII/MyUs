@@ -31,7 +31,7 @@ export default function MediaSide(props: Props): React.JSX.Element {
   const image = (
     <div className={style.thumbnail_box}>
       <CardThumbnail image={src} />
-      <CardMediaLabels isLimited={media.isLimited} />
+      <CardMediaLabels isLimited={media.isLimited} publishedAt={media.publishedAt} />
     </div>
   )
 
