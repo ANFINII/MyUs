@@ -28,7 +28,7 @@ test('間違ったパスワードでは、ログインできない', { tag: ['@A
   await expect(page).toHaveURL(/\/account\/login$/)
 })
 
-test('ログアウトすると、ログインが要る画面に入れない', { tag: ['@ACC-24'] }, async ({ page }) => {
+test('ログアウトすると、ログインが要る画面に入れない', { tag: ['@ACC-24', '@ACC-27'] }, async ({ page }) => {
   await login(page, username)
   await page.goto('/setting/mypage')
   await page.goto('/setting/profile')

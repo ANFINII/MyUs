@@ -6,7 +6,7 @@ import { linkOf, waitMail } from '../mail'
 const NEW_PASSWORD = 'e2eChanged9Qx'
 const RESET_SUBJECT = '【MyUs】パスワードを再設定しましょう'
 
-test('ログインとパスワード', { tag: ['@ACC-30', '@ACC-32', '@ACC-33'] }, async ({ page }) => {
+test('ログインとパスワード', { tag: ['@ACC-30', '@ACC-32', '@ACC-33', '@ACC-34'] }, async ({ page }) => {
   const { username, email } = createUser('reset')
   let link = ''
   await freshIp(page)
@@ -37,6 +37,7 @@ test('ログインとパスワード', { tag: ['@ACC-30', '@ACC-32', '@ACC-33'] 
       await page.getByPlaceholder(ui.account.form.passwordConfirm).fill(NEW_PASSWORD)
       await page.getByRole('button', { name: reset, exact: true }).click()
       await expect(page).toHaveURL(/\/account\/reset\/done$/)
+      await expect(page.getByText(ui.account.reset.done)).toBeVisible()
     },
   })
 

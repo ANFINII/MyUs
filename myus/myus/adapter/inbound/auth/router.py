@@ -107,11 +107,15 @@ class AuthAPI:
         return 200, SuccessOut(message="OK")
 
     @staticmethod
-    @router.get("/signup/verify", response={200: SignupVerifyOut, 400: ErrorOut})
+    @router.get("/signup/verify", response={200: SignupVerifyOut, 400: ErrorOut, 500: ErrorOut})
     def signup_verify(request: HttpRequest, token: str):
         log.info("request")
 
-        email = signup_verify_token(token)
+        ret = signup_verify_token(token)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        email = ret.ok_value
         if email is None:
             return 400, ErrorOut(type=ErrorType.VALIDATION, message="error.linkExpired")
 
@@ -122,7 +126,11 @@ class AuthAPI:
     def signup(request: HttpRequest, input: SignupIn):
         log.info("request", username=input.username)
 
-        token_email = signup_verify_token(input.token)
+        token_ret = signup_verify_token(input.token)
+        if token_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        token_email = token_ret.ok_value
         if token_email is None:
             log.warning("invalid token")
             return 400, ErrorOut(type=ErrorType.VALIDATION, message="error.linkExpired")
