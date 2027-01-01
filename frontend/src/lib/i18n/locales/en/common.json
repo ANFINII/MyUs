@@ -402,7 +402,9 @@
     "age_one": "{{count}} year old",
     "age_other": "{{count}} years old",
     "clear": "Clear",
-    "prefecture": "Prefecture"
+    "prefecture": "Prefecture",
+    "passwordShow": "Show password",
+    "passwordHide": "Hide password"
   },
   "filter": {
     "title": "Filter",

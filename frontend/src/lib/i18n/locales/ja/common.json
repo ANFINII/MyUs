@@ -393,7 +393,9 @@
     "minutes": "{{count}}分",
     "age": "満{{count}}歳",
     "clear": "消去",
-    "prefecture": "都道府県"
+    "prefecture": "都道府県",
+    "passwordShow": "パスワードを表示",
+    "passwordHide": "パスワードを隠す"
   },
   "filter": {
     "title": "絞り込み",

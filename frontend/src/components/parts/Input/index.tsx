@@ -13,17 +13,20 @@ interface Props {
   error?: string
   className?: string
   autoComplete?: string
+  autoCapitalize?: string
   minLength?: number
   maxLength?: number
   required?: boolean
   disabled?: boolean
   autoFocus?: boolean
+  spellCheck?: boolean
+  action?: React.ReactNode
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void
   onClick?: (event: React.MouseEvent<HTMLInputElement>) => void
 }
 
 export default function Input(props: Props): React.JSX.Element {
-  const { label, error, className, required = false, disabled = false, onChange, ...rest } = props
+  const { label, error, className, required = false, disabled = false, action, onChange, ...rest } = props
 
   const [isValue, setIsValue] = useState<boolean>(false)
 
@@ -42,14 +45,17 @@ export default function Input(props: Props): React.JSX.Element {
           {required && <span className={style.required}>*</span>}
         </label>
       )}
-      <input
-        {...rest}
-        id={label}
-        required={required}
-        disabled={disabled}
-        onChange={handleChange}
-        className={cx(style.input, isError && style.error)}
-      />
+      <div className={style.field}>
+        <input
+          {...rest}
+          id={label}
+          required={required}
+          disabled={disabled}
+          onChange={handleChange}
+          className={cx(style.input, isError && style.error, !!action && style.with_action)}
+        />
+        {action && <div className={style.action}>{action}</div>}
+      </div>
       {error && <p className={style.error_text}>{error}</p>}
     </div>
   )
