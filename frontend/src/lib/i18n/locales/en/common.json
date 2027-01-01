@@ -43,11 +43,11 @@
     "textRequired": "Enter some text",
     "textLength": "Text must be 300 characters or fewer",
     "passwordMismatch": "The passwords do not match",
-    "passwordInvalid": "Password must be at least 8 characters and include letters and numbers",
+    "passwordInvalid": "Password must be 8-64 characters and include letters and numbers",
     "passwordWrong": "Incorrect password",
     "currentPasswordWrong": "Incorrect current password",
     "newPasswordMismatch": "The new passwords don't match",
-    "newPasswordInvalid": "New password must be at least 8 characters and include letters and numbers",
+    "newPasswordInvalid": "New password must be 8-64 characters and include letters and numbers",
     "passwordWeak": "This password is too easy to guess. Please choose a different one",
     "mediaNotFound": "Media not found",
     "publishedAtPast": "The publish date cannot be before today",
@@ -904,7 +904,7 @@
     "form": {
       "email": "Email address",
       "password": "Password",
-      "passwordNew": "Password (8-16 letters and numbers)",
+      "passwordNew": "Password (8-64, letters & numbers)",
       "passwordConfirm": "Confirm password",
       "passwordMismatch": "The new passwords don't match",
       "send": "Send",
@@ -979,7 +979,7 @@
     "password": {
       "title": "Change password",
       "old": "Current password",
-      "new": "New password (8-16 letters and numbers)",
+      "new": "New password (8-64, letters & numbers)",
       "confirm": "Confirm new password",
       "done": "Your password has been changed"
     },
@@ -2153,7 +2153,7 @@
             "s3": "Select “Save”."
           },
           "tips": {
-            "t1": "Passwords are 8–16 letters and numbers."
+            "t1": "Passwords are 8–64 characters and must include letters and numbers. You can also use symbols."
           }
         },
         "withdrawal": {

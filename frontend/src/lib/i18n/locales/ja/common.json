@@ -43,11 +43,11 @@
     "textRequired": "本文を入力してください",
     "textLength": "本文は300字までです",
     "passwordMismatch": "パスワードが一致しません",
-    "passwordInvalid": "パスワードは半角8文字以上で英数字を含む必要があります",
+    "passwordInvalid": "パスワードは英字と数字を含む8〜64文字で入力してください",
     "passwordWrong": "パスワードが違います",
     "currentPasswordWrong": "現在のパスワードが違います",
     "newPasswordMismatch": "新規パスワードが一致しません",
-    "newPasswordInvalid": "新規パスワードは半角8文字以上で英数字を含む必要があります",
+    "newPasswordInvalid": "新規パスワードは英字と数字を含む8〜64文字で入力してください",
     "passwordWeak": "推測されやすいパスワードです。別のパスワードを入力してください",
     "mediaNotFound": "メディアが見つかりません",
     "publishedAtPast": "公開日時は今日より前の日付にできません",
@@ -894,7 +894,7 @@
     "form": {
       "email": "メールアドレス",
       "password": "パスワード",
-      "passwordNew": "パスワード（英数字8〜16文字）",
+      "passwordNew": "パスワード（英数字8〜64文字）",
       "passwordConfirm": "パスワード（確認用）",
       "passwordMismatch": "新規パスワードが一致しません",
       "send": "送信",
@@ -968,7 +968,7 @@
     "password": {
       "title": "パスワード変更",
       "old": "現在のパスワード",
-      "new": "パスワード（英数字8〜16文字）",
+      "new": "パスワード（英数字8〜64文字）",
       "confirm": "パスワード（確認用）",
       "done": "パスワードを変更しました"
     },
@@ -2136,7 +2136,7 @@
             "s3": "「保存」を押します。"
           },
           "tips": {
-            "t1": "パスワードは、英数字8〜16文字です。"
+            "t1": "パスワードは、英字と数字を含む8〜64文字です。記号も使えます。"
           }
         },
         "withdrawal": {
