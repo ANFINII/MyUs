@@ -95,7 +95,9 @@ export default function Quips(props: Props): React.JSX.Element {
             {title ? (
               <QuipHeader title={title} href="/quip" />
             ) : (
-              <Tabs items={tabItems} selected={tab} size="l" className={style.tabs} onSelect={handleTab} />
+              <div className={style.tabs_bar}>
+                <Tabs items={tabItems} selected={tab} type="pill" size="l" className={style.tabs} onSelect={handleTab} />
+              </div>
             )}
             {quips.length === 0 && (
               <div className={style.empty}>

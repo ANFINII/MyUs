@@ -2,6 +2,10 @@
   position: relative;
   max-width: 400px;
 
+  &.wide {
+    max-width: none;
+  }
+
   .card {
     position: relative;
     display: flex;
@@ -140,24 +144,6 @@
   .card {
     .thumb {
       width: 96px;
-    }
-  }
-
-  .wrap.large {
-    max-width: none;
-
-    .card {
-      flex-direction: column;
-      height: auto;
-
-      .thumb {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-      }
-
-      .title {
-        height: auto;
-      }
     }
   }
 }

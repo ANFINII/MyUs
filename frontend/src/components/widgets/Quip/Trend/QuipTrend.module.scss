@@ -1,29 +1,30 @@
 .box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
   border: 1px solid rgb(230, 235, 245);
-  border-radius: 8px;
-  overflow: hidden;
+  border-radius: 12px;
+  background: rgb(255, 255, 255);
 
   .title {
-    padding: 12px;
+    width: 100%;
     margin: 0;
     font-size: 16px;
-    border-bottom: 1px solid rgb(240, 240, 240);
   }
 
   .item {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 12px;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 12px;
     text-decoration: none;
-    border-bottom: 1px solid rgb(240, 240, 240);
-
-    &:last-child {
-      border-bottom: 0;
-    }
+    border-radius: calc(infinity * 1px);
+    background: rgb(240, 245, 255);
+    transition: background-color 0.1s;
 
     &:hover {
-      background: rgb(245, 245, 245);
+      background: rgb(230, 240, 255);
     }
   }
 
