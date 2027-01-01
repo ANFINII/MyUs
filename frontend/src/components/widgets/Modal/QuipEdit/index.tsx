@@ -55,6 +55,7 @@ export default function QuipEditModal(props: Props): React.JSX.Element {
       open={open}
       onClose={handleClose}
       title={t('quip.edit.title')}
+      isBackLocked
       actions={[
         { name: t('action.save'), color: 'blue', loading, disabled: isEmpty || isOver || isSame, onClick: handleSubmit },
         { name: t('action.cancel'), color: 'white', onClick: handleClose },
