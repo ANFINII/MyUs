@@ -32,7 +32,7 @@ export const runGuide = async (key: GuideKey, steps: Record<string, Step | Skip>
   }
 }
 
-const runBackend = (code: string): string => execFileSync(UV, ['run', 'python', 'manage.py', 'shell', '--no-imports', '-c', code], { cwd: BACKEND_DIR, env: { ...process.env, ...backendEnv }, encoding: 'utf8', stdio: 'pipe' })
+export const runBackend = (code: string): string => execFileSync(UV, ['run', 'python', 'manage.py', 'shell', '--no-imports', '-c', code], { cwd: BACKEND_DIR, env: { ...process.env, ...backendEnv }, encoding: 'utf8', stdio: 'pipe' })
 
 export const expireToken = (token: string): string => runBackend(`from tests.e2e.expire import main; main('${token}')`).trim().split('\n').at(-1) ?? ''
 

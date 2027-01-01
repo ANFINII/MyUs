@@ -156,6 +156,19 @@
       "myus/myus/adapter/inbound/media/collection/",
       "myus/myus/usecase/media/collection/"
     ],
+    "advertise": [
+      "frontend/e2e/advertise.e2e.ts",
+      "frontend/src/components/pages/manage/advertise/",
+      "frontend/src/components/pages/manage/channel/AdShareInput/",
+      "frontend/src/components/pages/manage/purchase/",
+      "frontend/src/components/widgets/Advertise/",
+      "frontend/src/components/widgets/AdvertiseVideo/",
+      "frontend/src/components/widgets/Card/Advertise/",
+      "myus/myus/adapter/inbound/advertise/",
+      "myus/myus/domain/advertise/",
+      "myus/myus/usecase/advertise/",
+      "myus/myus/usecase/payment/ad_share/"
+    ],
     "mypage": [
       "frontend/e2e/guide/mypage.e2e.ts",
       "frontend/src/components/pages/setting/mypage/",

@@ -2,18 +2,7 @@ import { Page, expect, test } from '@playwright/test'
 import { API_URL } from './env'
 import { createUser, login, makeSeller, ui } from './guide'
 import { ffmpeg } from './media'
-
-const postBlog = async (page: Page, title: string, image: string): Promise<string> => {
-  await page.goto('/manage/blog/create')
-  await page.locator('select[name="categoryUlid"]').selectOption({ index: 1 })
-  await page.locator('input[name="title"]').fill(title)
-  await page.locator('textarea[name="content"]').fill('UI テストで投稿した記事')
-  await page.locator('input[type="file"][accept^="image"]').first().setInputFiles(image)
-  await page.locator('.ProseMirror').first().fill('本文')
-  await page.getByRole('button', { name: ui.action.create, exact: true }).click()
-  await expect(page).toHaveURL(/\/manage\/blog\/(?!create)[0-9A-Z]{26}$/)
-  return page.url().split('/').pop()!
-}
+import { postBlog } from './post-blog'
 
 const makeImage = (path: string): string => ffmpeg(path, ['-f', 'lavfi', '-i', 'color=c=red:size=640x360', '-frames:v', '1'])
 
