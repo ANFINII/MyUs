@@ -12,6 +12,7 @@ interface Props {
   placeholder?: string
   error?: string
   className?: string
+  autoComplete?: string
   minLength?: number
   maxLength?: number
   required?: boolean
