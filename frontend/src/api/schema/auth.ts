@@ -36,10 +36,6 @@ export interface EmailChangeSendIn {
   locale: Locale
 }
 
-export interface EmailChangeVerifyOut {
-  email: string
-}
-
 export interface EmailChangeIn {
   token: string
 }

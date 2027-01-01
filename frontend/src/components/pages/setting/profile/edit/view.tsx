@@ -25,6 +25,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
 import AvatarInput from 'components/widgets/AvatarInput'
+import style from '../../Setting.module.scss'
 
 interface Props {
   profile: UserProfileOut
@@ -49,6 +50,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
   const avatarUrl = avatarPreview ?? profile.avatar
 
   const handleBack = () => router.push('/setting/profile')
+  const handleEmail = () => router.push('/setting/email/change')
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleBirthday = (date: Date) => setValues({ ...values, ...birthdayParts(date) })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
@@ -105,7 +107,10 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
           <AvatarInput src={avatarUrl} onChange={handleAvatar} />
         </TableRow>
         <TableRow label={t('setting.profile.email')} isIndent>
-          {profile.email}
+          <HStack justify="between" gap="2">
+            <span className={style.email}>{profile.email}</span>
+            <Button name={t('setting.email.change')} color="blue" size="s" onClick={handleEmail} />
+          </HStack>
         </TableRow>
         <TableRow label={t('setting.profile.username')}>
           <Input value={values.username} name="username" placeholder={t('setting.profile.usernamePlaceholder')} error={error} maxLength={20} required onChange={handleInput} />

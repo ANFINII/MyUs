@@ -40,10 +40,6 @@ class EmailChangeSendIn(BaseModel):
     locale: Locale
 
 
-class EmailChangeVerifyOut(BaseModel):
-    email: str
-
-
 class EmailChangeIn(BaseModel):
     token: str
 

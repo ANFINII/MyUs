@@ -188,7 +188,6 @@ export const routeTree = rootRoute.addChildren([
   page('/setting/notification/edit', () => import('components/pages/setting/notification/edit'), settingNotificationLoader),
   page('/setting/email/change', () => import('components/pages/setting/email/change'), settingProfileLoader),
   page('/setting/email/confirm', () => import('components/pages/setting/email/confirm'), settingEmailConfirmLoader),
-  page('/setting/email/done', () => import('components/pages/setting/email/done')),
   page('/setting/password/change', () => import('components/pages/setting/password/change'), settingPasswordLoader),
   page('/setting/password/change-done', () => import('components/pages/setting/password/change-done'), settingPasswordLoader),
   page('/setting/payment', () => import('components/pages/setting/payment'), settingPaymentLoader),
