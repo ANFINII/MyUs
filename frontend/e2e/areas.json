@@ -87,6 +87,19 @@
       "myus/myus/usecase/encode/",
       "myus/myus/usecase/media/main/audio/"
     ],
+    "blog": [
+      "frontend/e2e/blog.e2e.ts",
+      "frontend/src/components/pages/manage/blog/",
+      "frontend/src/components/pages/media/blog/",
+      "frontend/src/components/widgets/BlogArticle/",
+      "frontend/src/components/widgets/FormatHtml/",
+      "frontend/src/components/widgets/Paywall/",
+      "frontend/src/components/widgets/SaleInput/",
+      "frontend/src/components/widgets/TextEditor/",
+      "frontend/src/components/widgets/Toc/",
+      "myus/myus/adapter/inbound/media/main/blog/",
+      "myus/myus/usecase/media/main/blog/"
+    ],
     "mypage": [
       "frontend/e2e/guide/mypage.e2e.ts",
       "frontend/src/components/pages/setting/mypage/",
