@@ -246,7 +246,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
             )}
             {hrefs.map((href) => (
               <div key={href} className={style.media}>
-                <LinkEmbed href={href} isLarge />
+                <LinkEmbed href={href} isWide />
               </div>
             ))}
             {images.length > 0 && (
