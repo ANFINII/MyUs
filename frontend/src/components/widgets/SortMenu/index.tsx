@@ -24,7 +24,16 @@ export default function SortMenu(props: Props): React.JSX.Element {
   const icon = (
     <>
       <IconFilterLeft size={size} weight="bold" />
-      {label && <span>{label}</span>}
+      {label && (
+        <span className={style.label}>
+          <span>{label}</span>
+          {items.map((item) => (
+            <span key={item.label} className={style.hidden}>
+              {item.label}
+            </span>
+          ))}
+        </span>
+      )}
     </>
   )
 
