@@ -105,10 +105,19 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 
-    .hashtag {
-      text-decoration: none;
-      color: rgb(30, 130, 230);
-    }
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 15px;
+  }
+
+  .hashtag {
+    text-decoration: none;
+    color: rgb(30, 130, 230);
   }
 
   .media {

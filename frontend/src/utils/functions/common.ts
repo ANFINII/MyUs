@@ -152,6 +152,13 @@ export const quipTextParts = (text: string): QuipTextPart[] => {
   return parts
 }
 
+export const splitTailHashtags = (text: string): { bodyParts: QuipTextPart[]; tags: QuipTextPart[] } => {
+  const parts = quipTextParts(text)
+  const start = parts.findLastIndex((part) => !part.hashtag && part.text.trim()) + 1
+  const bodyParts = parts.slice(0, start).map((part, i) => (i === start - 1 && !part.hashtag ? { text: part.text.trimEnd() } : part))
+  return { bodyParts, tags: parts.slice(start).filter((part) => part.hashtag) }
+}
+
 export const mediaParams = (query: ParsedUrlQuery): SearchIn & { sort: MediaSort } => {
   const { search, limit, offset } = pageParams(query)
   const sort = MEDIA_SORTS.find((value) => value === query.sort) ?? MediaSort.Latest
