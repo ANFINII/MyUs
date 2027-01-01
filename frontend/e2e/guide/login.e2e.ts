@@ -40,6 +40,7 @@ test('ログインとパスワード', { tag: ['@ACC-30', '@ACC-32', '@ACC-33'] 
     },
   })
 
+  await waitMail(email, '【MyUs】パスワードを変更しました')
   await submitLogin(page, username, PASSWORD)
   await expect(page.getByText(ui.error.loginFailed)).toBeVisible()
   await login(page, username, NEW_PASSWORD)
