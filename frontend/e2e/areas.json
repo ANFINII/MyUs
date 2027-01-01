@@ -121,6 +121,20 @@
       "myus/myus/usecase/media/main/picture/",
       "myus/myus/utils/functions/media.py"
     ],
+    "chat": [
+      "frontend/e2e/chat.e2e.ts",
+      "frontend/src/components/hooks/useChatWebSocket.tsx",
+      "frontend/src/components/hooks/useMessageLinks.tsx",
+      "frontend/src/components/hooks/useWebSocket.tsx",
+      "frontend/src/components/pages/manage/chat/",
+      "frontend/src/components/pages/media/chat/",
+      "frontend/src/components/widgets/Message/",
+      "frontend/src/components/widgets/NoticeToast/",
+      "myus/myus/adapter/inbound/media/main/chat/",
+      "myus/myus/adapter/inbound/websocket/",
+      "myus/myus/usecase/media/interaction/message/",
+      "myus/myus/usecase/media/main/chat/"
+    ],
     "mypage": [
       "frontend/e2e/guide/mypage.e2e.ts",
       "frontend/src/components/pages/setting/mypage/",
