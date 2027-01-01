@@ -189,12 +189,8 @@ export default function QuipItem(props: Props): React.JSX.Element {
 
   const actionItems = [
     { icon: <IconCopy size="16" />, label: t('action.copyLink'), onClick: () => handleCopyLink(`/quip/${ulid}`) },
-    ...(isAuthor && !isReply
-      ? [
-          ...(onPin ? [{ icon: <IconPin size="16" />, label: pinnedAt ? t('quip.unpin') : t('quip.pin'), onClick: handlePin }] : []),
-          { icon: <IconPlus size="16" />, label: t('quip.note.add'), onClick: handleNoteModal },
-        ]
-      : []),
+    ...(isAuthor && !isReply ? [{ icon: <IconPlus size="16" />, label: t('quip.note.add'), onClick: handleNoteModal }] : []),
+    ...(isAuthor && !isReply && onPin ? [{ icon: <IconPin size="16" />, label: pinnedAt ? t('quip.unpin') : t('quip.pin'), onClick: handlePin }] : []),
     ...(isAuthor ? [{ icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEditModal }] : []),
     ...(isAuthor || isParentAuthor ? [{ icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleDeleteModal, danger: true }] : []),
   ]
