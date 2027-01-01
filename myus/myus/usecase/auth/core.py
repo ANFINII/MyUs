@@ -59,6 +59,10 @@ def verify_token(token: str, token_type: str) -> Result[int | None, FatalError]:
         log.warning("token invalidated by password change", user_id=user_id)
         return Result.ok(None)
 
+    if "current_email" in payload and not is_same_fingerprint(payload["current_email"], user.user.email):
+        log.warning("token invalidated by email change", user_id=user_id)
+        return Result.ok(None)
+
     return Result.ok(user_id)
 
 
@@ -72,8 +76,9 @@ def create_auth_tokens(user_id: int) -> Result[tuple[str, str] | None, FatalErro
     if user is None:
         return Result.ok(None)
 
+    email = user.user.email
     password_hash = user.user.password
-    return Result.ok((access_token(user_id, password_hash), refresh_token(user_id, password_hash)))
+    return Result.ok((access_token(user_id, email, password_hash), refresh_token(user_id, email, password_hash)))
 
 
 @Result.shield_exception()
