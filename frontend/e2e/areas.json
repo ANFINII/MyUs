@@ -169,6 +169,13 @@
       "myus/myus/usecase/advertise/",
       "myus/myus/usecase/payment/ad_share/"
     ],
+    "plan": [
+      "frontend/e2e/plan.e2e.ts",
+      "frontend/src/components/pages/setting/payment/",
+      "frontend/src/components/widgets/PurchaseModal/",
+      "myus/myus/domain/payment/plan.py",
+      "myus/myus/usecase/payment/subscription/"
+    ],
     "mypage": [
       "frontend/e2e/guide/mypage.e2e.ts",
       "frontend/src/components/pages/setting/mypage/",

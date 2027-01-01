@@ -1,5 +1,5 @@
 import { Page, TestInfo, expect, test } from '@playwright/test'
-import { createUser, login, makeSeller, runBackend, ui } from './guide'
+import { createUser, login, makeSeller, runBackend, setPlan, ui } from './guide'
 import { encodeAll, ffmpeg } from './media'
 import { postBlog } from './post-blog'
 import { makeMovie, postVideo } from './post-video'
@@ -43,7 +43,7 @@ test.afterEach(() => {
 
 test('Basic の個別広告は、自分の作品の詳細の横に1件出る', { tag: ['@ADS-01'] }, async ({ page }, testInfo) => {
   const user = createUser('adone')
-  callAd(`set_plan('${user.username}', 'Basic')`)
+  setPlan(user.username, 'Basic')
   await login(page, user.username)
   const image = makeImage(testInfo)
   const titles = [`e2e広告 個別1 ${Date.now()}`, `e2e広告 個別2 ${Date.now()}`]
