@@ -11,7 +11,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import create_url
-from .schema import FollowIn, FollowOut, FollowSearchIn, FollowUserOut, NotificationContentOut, NotificationIn, NotificationItemOut, NotificationOut, NotificationUserOut, SearchTagIn, SearchTagOut, UserOut
+from .schema import FollowIn, FollowListOut, FollowOut, FollowSearchIn, FollowUserOut, NotificationContentOut, NotificationIn, NotificationItemOut, NotificationOut, NotificationUserOut, SearchTagIn, SearchTagOut, UserOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut, SuccessOut
 from ..payment.schema import MoneyOut
@@ -152,7 +152,7 @@ class UserAPI:
         return 200, data
 
     @staticmethod
-    @router.get("/followers", response={200: list[FollowUserOut], 400: ErrorOut, 500: ErrorOut})
+    @router.get("/followers", response={200: FollowListOut, 400: ErrorOut, 500: ErrorOut})
     def list_follower(request: HttpRequest, input: Query[FollowSearchIn]):
         log.info("request", input=input)
 
@@ -164,12 +164,12 @@ class UserAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        followers_ret = get_followers(user_id, input.search, input.sort, input.is_mutual, 100)
+        followers_ret = get_followers(user_id, input.search, input.sort, input.is_mutual, input.limit, input.offset)
         if followers_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        followers = followers_ret.ok_value
-        data = [
+        followers, total = followers_ret.ok_value
+        items = [
             FollowUserOut(
                 ulid=x.ulid,
                 avatar=x.avatar,
@@ -180,11 +180,11 @@ class UserAPI:
             )
             for x in followers
         ]
-
+        data = FollowListOut(total=total, items=items)
         return 200, data
 
     @staticmethod
-    @router.get("/followees", response={200: list[FollowUserOut], 400: ErrorOut, 500: ErrorOut})
+    @router.get("/followees", response={200: FollowListOut, 400: ErrorOut, 500: ErrorOut})
     def list_followee(request: HttpRequest, input: Query[FollowSearchIn]):
         log.info("request", input=input)
 
@@ -196,12 +196,12 @@ class UserAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        followees_ret = get_followees(user_id, input.search, input.sort, input.is_mutual, 100)
+        followees_ret = get_followees(user_id, input.search, input.sort, input.is_mutual, input.limit, input.offset)
         if followees_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        followees = followees_ret.ok_value
-        data = [
+        followees, total = followees_ret.ok_value
+        items = [
             FollowUserOut(
                 ulid=x.ulid,
                 avatar=x.avatar,
@@ -212,7 +212,7 @@ class UserAPI:
             )
             for x in followees
         ]
-
+        data = FollowListOut(total=total, items=items)
         return 200, data
 
     @staticmethod
