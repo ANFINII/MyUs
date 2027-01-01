@@ -11,9 +11,10 @@ def fingerprint(value: str) -> str:
     return hmac.new(settings.SECRET_KEY.encode(), value.encode(), hashlib.sha256).hexdigest()[:16]
 
 
-def access_token(user_id: int, password_hash: str) -> str:
+def access_token(user_id: int, current_email: str, password_hash: str) -> str:
     payload = {
         "user_id": user_id,
+        "current_email": fingerprint(current_email),
         "type": "access",
         "jti": uuid.uuid4().hex,
         "pwd": fingerprint(password_hash),
@@ -23,9 +24,10 @@ def access_token(user_id: int, password_hash: str) -> str:
     return jwt.encode(payload, settings.SECRET_KEY, algorithm="HS256")
 
 
-def refresh_token(user_id: int, password_hash: str) -> str:
+def refresh_token(user_id: int, current_email: str, password_hash: str) -> str:
     payload = {
         "user_id": user_id,
+        "current_email": fingerprint(current_email),
         "type": "refresh",
         "jti": uuid.uuid4().hex,
         "pwd": fingerprint(password_hash),

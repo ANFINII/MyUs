@@ -351,58 +351,6 @@
         }
       }
     },
-    "/api/auth/email/change/verify": {
-      "get": {
-        "operationId": "myus_adapter_inbound_auth_router_verify_email_change",
-        "summary": "Verify Email Change",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "token",
-            "schema": {
-              "title": "Token",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EmailChangeVerifyOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "auth"
-        ]
-      }
-    },
     "/api/auth/email/change": {
       "post": {
         "operationId": "myus_adapter_inbound_auth_router_update_email",
@@ -15496,19 +15444,6 @@
           "locale"
         ],
         "title": "EmailChangeSendIn",
-        "type": "object"
-      },
-      "EmailChangeVerifyOut": {
-        "properties": {
-          "email": {
-            "title": "Email",
-            "type": "string"
-          }
-        },
-        "required": [
-          "email"
-        ],
-        "title": "EmailChangeVerifyOut",
         "type": "object"
       },
       "EmailChangeIn": {

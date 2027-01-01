@@ -3,7 +3,7 @@ import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
 import { getAdvertisesMe, getAdvertise, getAdvertiseReport, getGlobalAdvertises } from 'api/internal/advertise'
 import { getAnalytics, getAnalyticsAiHistory, getAnalyticsCompare, getAnalyticsMedia } from 'api/internal/analytics'
-import { getEmailChangeVerify, getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
+import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getChannels, getChannelSubscribe } from 'api/internal/channel'
 import { getLiveMe, getLive, getLiveConfig } from 'api/internal/live'
 import { getPlaylistsMe, getPlaylists, getPlaylist } from 'api/internal/media/collection/playlist'
@@ -45,7 +45,6 @@ const LIVE_REFETCH_MS = 10000
 
 export const userQuery = () => queryOptions({ queryKey: queryKeys.user, queryFn: () => toQuery(getUserMe()), refetchOnMount: false })
 export const signupQuery = (token: string) => queryOptions({ queryKey: queryKeys.signupVerify(token), queryFn: () => toQuery(getSignupVerify(token)) })
-export const emailChangeQuery = (token: string) => queryOptions({ queryKey: queryKeys.emailChangeVerify(token), queryFn: () => toQuery(getEmailChangeVerify(token)) })
 export const passwordResetQuery = (token: string) => queryOptions({ queryKey: queryKeys.passwordResetVerify(token), queryFn: () => toQuery(getPasswordResetVerify(token)) })
 export const channelsQuery = () => queryOptions({ queryKey: queryKeys.channels, queryFn: () => toQuery(getChannels()), refetchOnMount: false })
 export const subscribeChannelsQuery = () => queryOptions({ queryKey: queryKeys.subscribeChannels, queryFn: () => toQuery(getChannelSubscribe()), refetchOnMount: false })

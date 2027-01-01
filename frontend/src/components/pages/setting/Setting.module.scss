@@ -38,6 +38,11 @@
   }
 }
 
+.email {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .text_scroll {
   max-height: calc(4.5em + 8px);
   overflow-y: auto;
