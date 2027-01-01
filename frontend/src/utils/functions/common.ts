@@ -131,6 +131,8 @@ export const quipPoster = (quip: QuipOut): QuipPoster => {
   return channel ? { name: channel.name, avatar: channel.avatar, channelUlid: channel.ulid } : { name: author.nickname, avatar: author.avatar }
 }
 
+export const squeezeBlankLines = (text: string): string => text.replace(/(?:\r\n|\r|\n)(?:[^\S\r\n]*(?:\r\n|\r|\n)){2,}/g, '\n\n')
+
 export interface QuipTextPart {
   text: string
   hashtag?: string
@@ -148,6 +150,13 @@ export const quipTextParts = (text: string): QuipTextPart[] => {
   }
   if (last < text.length) parts.push({ text: text.slice(last) })
   return parts
+}
+
+export const splitTailHashtags = (text: string): { bodyParts: QuipTextPart[]; tags: QuipTextPart[] } => {
+  const parts = quipTextParts(text)
+  const start = parts.findLastIndex((part) => !part.hashtag && part.text.trim()) + 1
+  const bodyParts = parts.slice(0, start).map((part, i) => (i === start - 1 && !part.hashtag ? { text: part.text.trimEnd() } : part))
+  return { bodyParts, tags: parts.slice(start).filter((part) => part.hashtag) }
 }
 
 export const mediaParams = (query: ParsedUrlQuery): SearchIn & { sort: MediaSort } => {

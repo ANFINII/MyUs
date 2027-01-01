@@ -5,7 +5,7 @@ import { postLikeQuip } from 'api/internal/media/interaction/like'
 import { deleteQuip, deleteQuipNote, postQuipBookmark, postQuipPin, postQuipRepost } from 'api/internal/quip'
 import { QuipNoteOut, QuipOut } from 'api/schema/quip'
 import { FetchError, UserpageTab } from 'utils/constants/enum'
-import { QUIP_IMAGE_MAX_HEIGHT, quipPoster, quipTextParts } from 'utils/functions/common'
+import { QUIP_IMAGE_MAX_HEIGHT, quipPoster, splitTailHashtags, squeezeBlankLines } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { toDate } from 'utils/functions/datetime'
 import { removeMediaLinks } from 'utils/functions/media/common'
@@ -83,7 +83,8 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const [deleteNote, setDeleteNote] = useState<QuipNoteOut>()
 
   const hrefs = cardHrefs(text)
-  const bodyText = removeMediaLinks(text, hrefs.map((href) => ({ href })))
+  const bodyText = squeezeBlankLines(removeMediaLinks(text, hrefs.map((href) => ({ href }))))
+  const { bodyParts, tags } = splitTailHashtags(bodyText)
   const imageRows = Array.from({ length: Math.ceil(images.length / 2) }, (_, i) => images.slice(i * 2, i * 2 + 2))
   const isAuthor = author.ulid === user.ulid
   const poster = quipPoster(quip)
@@ -189,12 +190,8 @@ export default function QuipItem(props: Props): React.JSX.Element {
 
   const actionItems = [
     { icon: <IconCopy size="16" />, label: t('action.copyLink'), onClick: () => handleCopyLink(`/quip/${ulid}`) },
-    ...(isAuthor && !isReply
-      ? [
-          ...(onPin ? [{ icon: <IconPin size="16" />, label: pinnedAt ? t('quip.unpin') : t('quip.pin'), onClick: handlePin }] : []),
-          { icon: <IconPlus size="16" />, label: t('quip.note.add'), onClick: handleNoteModal },
-        ]
-      : []),
+    ...(isAuthor && !isReply ? [{ icon: <IconPlus size="16" />, label: t('quip.note.add'), onClick: handleNoteModal }] : []),
+    ...(isAuthor && !isReply && onPin ? [{ icon: <IconPin size="16" />, label: pinnedAt ? t('quip.unpin') : t('quip.pin'), onClick: handlePin }] : []),
     ...(isAuthor ? [{ icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEditModal }] : []),
     ...(isAuthor || isParentAuthor ? [{ icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleDeleteModal, danger: true }] : []),
   ]
@@ -232,9 +229,9 @@ export default function QuipItem(props: Props): React.JSX.Element {
             <ActionButton open={isMenu} onMenu={handleMenu} size="m" isRound isOnGray actionItems={actionItems} />
           </div>
           <VStack gap="2">
-            {bodyText && (
+            {bodyParts.length > 0 && (
               <QuipText className={style.text}>
-                {quipTextParts(bodyText).map((part, index) =>
+                {bodyParts.map((part, index) =>
                   part.hashtag ? (
                     <Link key={index} href={`/quip?hashtag=${encodeURIComponent(part.hashtag)}`} className={style.hashtag}>
                       {part.text}
@@ -244,6 +241,15 @@ export default function QuipItem(props: Props): React.JSX.Element {
                   ),
                 )}
               </QuipText>
+            )}
+            {tags.length > 0 && (
+              <div className={style.tags}>
+                {tags.map((tag, index) => (
+                  <Link key={index} href={`/quip?hashtag=${encodeURIComponent(tag.hashtag ?? '')}`} className={style.hashtag}>
+                    {tag.text}
+                  </Link>
+                ))}
+              </div>
             )}
             {hrefs.map((href) => (
               <div key={href} className={style.media}>
