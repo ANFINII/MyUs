@@ -85,6 +85,15 @@ test('飾りを付けた記事を投稿して、詳細の目次で移る', { tag
   await toc.getByRole('button', { name: /はじめの見出し/ }).click()
   await toc.getByRole('button', { name: '次の見出し', exact: true }).click()
   await expect(next).toBeInViewport()
+
+  await page.setViewportSize({ width: 1920, height: 900 })
+  await page.goto(`/media/blog/${ulid}`)
+  await page.getByRole('main').getByRole('button', { name: ui.mediaDetail.asideDown, exact: true }).first().click()
+  const side = page.getByRole('complementary').getByRole('navigation', { name: ui.toc })
+  await expect(side).toBeVisible()
+  await expect(next).not.toBeInViewport()
+  await side.getByRole('button', { name: '次の見出し' }).click()
+  await expect(next).toBeInViewport()
 })
 
 test('本文の script は動かない', { tag: ['@BLG-06'] }, async ({ page }, testInfo) => {
