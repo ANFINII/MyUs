@@ -156,6 +156,7 @@
     ],
     "quip": [
       "frontend/e2e/guide/quip.e2e.ts",
+      "frontend/e2e/quip.e2e.ts",
       "frontend/src/components/pages/quip/",
       "frontend/src/components/widgets/Modal/Quip",
       "frontend/src/components/widgets/Quip/",
