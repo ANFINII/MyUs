@@ -13,6 +13,7 @@ class SortType(Enum):
 @dataclass(frozen=True, slots=True)
 class FilterOption:
     ulid: str = ""
+    owner_id: int = 0
     channel_id: int = 0
     media_type: MediaType | None = None
     media_ids: list[int] = field(default_factory=list)

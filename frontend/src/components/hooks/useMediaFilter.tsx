@@ -61,7 +61,6 @@ export function useManageMediaFilter(channels: ChannelOut[]): FilterItem[] {
   const { t } = useTranslation()
   const { category, limited } = useCommonFilter()
 
-  const channelUlid = String(router.query.channel ?? '') || channels[0]!.ulid
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
 
   const publishOptions = [
@@ -70,7 +69,7 @@ export function useManageMediaFilter(channels: ChannelOut[]): FilterItem[] {
   ]
 
   return [
-    { key: 'channel', label: t('manage.table.channel'), value: channelUlid, options: channelOptions },
+    selectFilter(t, 'channel', t('manage.table.channel'), router.query.channel, channelOptions),
     selectFilter(t, 'published', t('filter.publishStatus'), router.query.published, publishOptions),
     limited,
     category,

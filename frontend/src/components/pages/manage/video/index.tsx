@@ -9,10 +9,9 @@ export default function ManageVideosPage(): React.JSX.Element {
   const { search, page, limit, offset } = pageParams(router.query)
 
   const { data: channels } = useSuspenseQuery(channelsQuery())
-  const channel = String(router.query.channel ?? '') || channels[0]?.ulid
   const type = videoTypeParam(router.query)
   const filters = meParams(router.query)
-  const params = { search, channel, limit, offset, type, ...filters }
+  const params = { search, limit, offset, type, ...filters }
   const { data } = useSuspenseQuery(manageVideosQuery(params))
 
   return <ManageVideos key={JSON.stringify(params)} channels={channels} data={data} page={page} />

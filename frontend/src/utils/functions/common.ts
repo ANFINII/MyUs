@@ -158,10 +158,11 @@ export const mediaParams = (query: ParsedUrlQuery): SearchIn & { sort: MediaSort
 
 export const VIDEO_TYPES: VideoType[] = [VideoType.Normal, VideoType.Live, VideoType.Short]
 
-export const meParams = (query: ParsedUrlQuery): { category?: string; column?: MediaColumn; isAsc?: boolean; isLimited?: boolean; isPublished?: boolean } => {
+export const meParams = (query: ParsedUrlQuery): { channel?: string; category?: string; column?: MediaColumn; isAsc?: boolean; isLimited?: boolean; isPublished?: boolean } => {
+  const channel = typeof query.channel === 'string' && query.channel ? query.channel : undefined
   const category = typeof query.category === 'string' && query.category ? query.category : undefined
   const column = Object.values(MediaColumn).find((value) => value === query.column)
-  return { category, column, isAsc: boolParam(query.asc), isLimited: boolParam(query.limited), isPublished: boolParam(query.published) }
+  return { channel, category, column, isAsc: boolParam(query.asc), isLimited: boolParam(query.limited), isPublished: boolParam(query.published) }
 }
 
 export const adTypeParam = (query: ParsedUrlQuery): AdType | undefined => Object.values(AdType).find((value) => value === query.type)

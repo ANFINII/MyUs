@@ -51,6 +51,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageSeriesAll, async (ulids) => Result.combine(await Promise.all(ulids.map((ulid) => deleteSeries(ulid)))))
   const [isModal, setIsModal] = useState<boolean>(false)
   const [search, setSearch] = useState<string>('')
+  const [channelUlid, setChannelUlid] = useState<string>(channel || channels.find((c) => c.isDefault)!.ulid)
   const [mediaType, setMediaType] = useState<MediaType>(MediaType.Video)
   const [title, setTitle] = useState<string>('')
 
@@ -58,12 +59,13 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   const type = Object.values(MediaType).find((value) => value === router.query.type)
 
   const filterItems = [
-    { key: 'channel', label: t('manage.table.channel'), value: channel, options: channelOptions },
+    selectFilter(t, 'channel', t('manage.table.channel'), channel, channelOptions),
     selectFilter(t, 'type', t('manage.series.mediaType'), type, mediaTypeOptions),
   ]
 
   const items = data.items.filter((s) => (type === undefined || s.mediaType === type) && s.title.toLowerCase().includes(search.toLowerCase()))
   const handleModal = () => setIsModal(!isModal)
+  const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannelUlid(e.target.value)
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => setMediaType(Object.values(MediaType).find((type) => type === e.target.value) ?? MediaType.Video)
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)
 
@@ -79,7 +81,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
 
   const handleCreate = async () => {
     handleLoading(true)
-    const ret = await postSeries({ channelUlid: channel, mediaType, title })
+    const ret = await postSeries({ channelUlid, mediaType, title })
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     router.push(`/manage/series/${ret.value.ulid}`)
@@ -159,6 +161,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
         size="s"
       >
         <VStack gap="6">
+          <Select label={t('manage.form.channel')} value={channelUlid} options={channelOptions} full onChange={handleChannel} />
           <Select label={t('manage.series.mediaType')} value={mediaType} options={mediaTypeOptions} full onChange={handleMediaType} />
           <Input label={t('manage.form.title')} value={title} maxLength={100} onChange={handleTitle} />
         </VStack>

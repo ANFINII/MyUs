@@ -2668,7 +2668,7 @@
           },
           "steps": {
             "s1": "In Manage, open Series and select “New”.",
-            "s2": "Choose the “Type”, enter a “Title”, then select “Create”.",
+            "s2": "Choose the “Channel” and “Type”, enter a “Title”, then select “Create”.",
             "s3": "Select the series title in the list to open its edit page.",
             "s4": "Choose a post in “Select post”, then select “Add”.",
             "s5": "Use the arrows to change the order.",
@@ -3188,7 +3188,7 @@
             "s4": "Select “Apply”. The filters you choose appear above the list. Select one to remove it."
           },
           "tips": {
-            "t1": "The list shows works from the selected channel. To see another channel, change it in “Filter”."
+            "t1": "The list shows works from all your channels. To see one channel only, choose it in “Filter”."
           }
         },
         "manageSort": {
@@ -3201,7 +3201,7 @@
           },
           "tips": {
             "t1": "You can sort by title, views, likes, public, and published at. Chats can also be sorted by threads, participants, and deadline.",
-            "t2": "All works on the selected channel are sorted. When you search or filter, the works found are sorted.",
+            "t2": "All works in the list are sorted. When you search or filter, the works found are sorted.",
             "t3": "The order resets when you reopen the page from Manage."
           }
         },

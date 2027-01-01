@@ -118,8 +118,8 @@ const withCategories = <T>(queryClient: QueryClient, load: Promise<T>): Promise<
 }
 
 const manageListParams = async (queryClient: QueryClient, search: Record<string, string>) => {
-  const [channels] = await Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
-  return { ...listParams(search), ...meParams(search), channel: search.channel || channels[0]?.ulid }
+  await Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
+  return { ...listParams(search), ...meParams(search) }
 }
 
 const verifyLoader = async <T>(token: string | undefined, load: (token: string) => Promise<T>): Promise<T> => {
@@ -305,10 +305,8 @@ export const manageAnalyticsMediaLoader = async ({ queryClient, params, search }
   if (!hasPlanFeature(mypage.plan, 'analytics')) return mypage
   return queryClient.query(manageAnalyticsMediaQuery(capitalize(params.type), params.ulid, analyticsParams(search).period))
 }
-export const manageSeriesListLoader = async ({ queryClient, search }: PageLoad<object>) => {
-  const channels = await queryClient.query(channelsQuery())
-  return queryClient.query(manageSeriesListQuery(search.channel || channels[0]?.ulid || ''))
-}
+export const manageSeriesListLoader = ({ queryClient, search }: PageLoad<object>) =>
+  Promise.all([queryClient.query(channelsQuery()), queryClient.query(manageSeriesListQuery(search.channel || ''))])
 
 export const manageVideoLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) =>
   Promise.all([queryClient.query(manageVideoQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])

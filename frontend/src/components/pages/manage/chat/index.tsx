@@ -9,9 +9,8 @@ export default function ManageChatsPage(): React.JSX.Element {
   const { search, page, limit, offset } = pageParams(router.query)
 
   const { data: channels } = useSuspenseQuery(channelsQuery())
-  const channel = String(router.query.channel ?? '') || channels[0]?.ulid
   const filters = meParams(router.query)
-  const params = { search, channel, limit, offset, ...filters }
+  const params = { search, limit, offset, ...filters }
   const { data } = useSuspenseQuery(manageChatsQuery(params))
 
   return <ManageChats key={JSON.stringify(params)} channels={channels} data={data} page={page} />

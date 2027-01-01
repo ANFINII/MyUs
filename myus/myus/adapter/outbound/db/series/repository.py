@@ -22,6 +22,8 @@ class SeriesRepository(SeriesInterface):
         q_list: list[Q] = [filter_ban_visible("channel__owner")]
         if filter.ulid:
             q_list.append(Q(ulid=filter.ulid))
+        if filter.owner_id:
+            q_list.append(Q(channel__owner_id=filter.owner_id))
         if filter.channel_id:
             q_list.append(Q(channel_id=filter.channel_id))
         if filter.media_type is not None:
