@@ -2231,7 +2231,7 @@
           "steps": {
             "s1": "Open a media type from the left menu. To search across all media, open Home.",
             "s2": "Enter words in the search box at the top and press Enter.",
-            "s3": "Select “Filter” at the top right, choose the order and filters, and select “Apply”. The filters you choose appear above the list. Select one to remove it."
+            "s3": "Select “Filter” at the top right, choose the order and filters, and select “Apply”. The filters you choose appear above the list. Select × on one to remove it."
           },
           "tips": {
             "t1": "“Recommended” puts popular works first. When you are logged in, works with categories and hashtags close to what you viewed also move up.",
@@ -3186,7 +3186,7 @@
             "s1": "Open “Manage posts” from the cloud icon at the top right and choose a media type.",
             "s2": "Type in “Search by title” and press Enter.",
             "s3": "Select “Filter” and choose the channel, status, audience, and category.",
-            "s4": "Select “Apply”. The filters you choose appear above the list. Select one to remove it."
+            "s4": "Select “Apply”. The filters you choose appear above the list. Select × on one to remove it."
           },
           "tips": {
             "t1": "The list shows works from all your channels. To see one channel only, choose it in “Filter”."
