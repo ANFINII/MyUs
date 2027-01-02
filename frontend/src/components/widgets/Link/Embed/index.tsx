@@ -8,22 +8,22 @@ import MessageEmbed from './Message'
 
 interface Props {
   href: string
-  isWide?: boolean
+  isFull?: boolean
   onRemove?: () => void
 }
 
 export default function LinkEmbed(props: Props): React.JSX.Element {
-  const { href, isWide, onRemove } = props
+  const { href, isFull, onRemove } = props
 
   const kind = linkKind(href)
   const media = mediaLinkItems(href)[0]
   const page = parsePageLink(href)
   const external = parseExternalLink(href)
 
-  if (kind === 'media' && media) return <MediaLink item={media} isWide={isWide} onRemove={onRemove} />
-  if (kind === 'message') return <MessageEmbed href={href} ulid={messageLinkUlid(href)} onRemove={onRemove} />
-  if (kind === 'page' && page) return <PageLink item={page} onRemove={onRemove} />
-  if (kind === 'external' && external) return <ExternalLink item={external} onRemove={onRemove} />
+  if (kind === 'media' && media) return <MediaLink item={media} isFull={isFull} onRemove={onRemove} />
+  if (kind === 'message') return <MessageEmbed href={href} ulid={messageLinkUlid(href)} isFull={isFull} onRemove={onRemove} />
+  if (kind === 'page' && page) return <PageLink item={page} isFull={isFull} onRemove={onRemove} />
+  if (kind === 'external' && external) return <ExternalLink item={external} isFull={isFull} onRemove={onRemove} />
 
   return <a href={href}>{href}</a>
 }

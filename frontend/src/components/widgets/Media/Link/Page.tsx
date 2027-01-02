@@ -5,14 +5,15 @@ import LinkCard from 'components/widgets/Link/Card'
 
 interface Props {
   item: PageLinkItem
+  isFull?: boolean
   onRemove?: () => void
 }
 
 export default function PageLink(props: Props): React.JSX.Element {
-  const { item, onRemove } = props
+  const { item, isFull, onRemove } = props
   const { title, to } = item
 
   const { t } = useTranslation()
 
-  return <LinkCard href={to} title={title(t)} badge="MyUs" icon={<IconGlobe size="28" />} onRemove={onRemove} />
+  return <LinkCard href={to} title={title(t)} badge="MyUs" icon={<IconGlobe size="28" />} isFull={isFull} onRemove={onRemove} />
 }
