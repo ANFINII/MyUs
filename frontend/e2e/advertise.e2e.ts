@@ -113,7 +113,14 @@ test('動画の広告は画面を押すと止まり、止めた間だけ「詳�
     if (req.method() === 'POST' && req.url().endsWith('/log') && req.postDataJSON().type === 'Click') clicks.push(req.url())
   })
   await context.route('https://example.com/**', (route) => route.fulfill({ contentType: 'text/html', body: title }))
+  await page.route(/\/advertise\/global/, async (route) => {
+    const response = await route.fetch()
+    const json = (await response.json()) as { items: { author: { avatar: string } }[] }
+    for (const item of json.items) item.author.avatar = '/image/ogp.png'
+    await route.fulfill({ response, json })
+  })
   await context.clearCookies()
+  await page.setViewportSize({ width: 1600, height: 900 })
   await page.goto(`/media/video/${ulid}`)
   const screen = page.locator('[class*="_media_detail_video_"]')
   const detail = screen.getByRole('button', { name: ui.advertise.detail, exact: true })
@@ -126,6 +133,7 @@ test('動画の広告は画面を押すと止まり、止めた間だけ「詳�
   await video.click({ force: true })
   await expect(detail).toBeVisible()
   await expect(screen.getByText(title, { exact: true })).toBeVisible()
+  await expect.poll(() => screen.locator('img').boundingBox()).toMatchObject({ width: 40, height: 40 })
   const stopped = await time()
   await page.waitForTimeout(1_000)
   expect(await time()).toBe(stopped)
