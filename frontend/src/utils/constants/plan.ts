@@ -1,5 +1,8 @@
 import { Plan } from 'types/internal/payment'
 
+export const PLATFORM_FEE_RATE = 17
+export const CREATOR_RATE = 100 - PLATFORM_FEE_RATE
+
 export const plans: Plan[] = [
   {
     name: 'Basic',

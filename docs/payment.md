@@ -22,7 +22,7 @@ MyUs で売るものは、プラン・メンバーシップ・有料コンテン
 | 買った人からの問い合わせ・返金 | MyUs。返金では、オーナーに送ったお金も送金の取り消しで取り戻す |
 | チャージバック | MyUs。負けたお金はまず MyUs の残高から引かれる |
 | Stripe の Product・Price・サブスクリプション | MyUs の Stripe のアカウントに作る |
-| 売上の受け取り | 商品のオーナーの口座 `PaymentSeller`。MyUs は利用料 15% `PLATFORM_FEE_RATE` を引く |
+| 売上の受け取り | 商品のオーナーの口座 `PaymentSeller`。MyUs は利用料 17% `PLATFORM_FEE_RATE`。画面の文言はフロントエンドの同じ名前の定数から出すので、変えるときは両方を直す を引く |
 
 投稿者が自分の Stripe のアカウントで売り手になる direct charge にはしない。
 
