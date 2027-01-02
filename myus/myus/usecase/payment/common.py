@@ -7,7 +7,7 @@ from myus.utils.enum.payment import PaymentProvider
 
 
 TAX_RATE = 10
-PLATFORM_FEE_RATE = 15
+PLATFORM_FEE_RATE = 17
 CHECKOUT_PROVIDER = PaymentProvider.STRIPE
 
 

@@ -1,5 +1,6 @@
 import { initReactI18next } from 'react-i18next'
 import { createInstance, i18n, ParseKeys } from 'i18next'
+import { CREATOR_RATE, PLATFORM_FEE_RATE } from 'utils/constants/plan'
 import en from './locales/en/common.json'
 import ja from './locales/ja/common.json'
 
@@ -23,7 +24,7 @@ export const createI18n = (locale: string): i18n => {
     fallbackLng: DEFAULT_LOCALE,
     defaultNS: 'common',
     resources,
-    interpolation: { escapeValue: false },
+    interpolation: { escapeValue: false, defaultVariables: { feeRate: PLATFORM_FEE_RATE, creatorRate: CREATOR_RATE } },
     returnEmptyString: true,
     initAsync: false,
   })
