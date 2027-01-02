@@ -1,6 +1,7 @@
 import os
 from config.env import BASE_DIR
 from config.settings.local import *
+from tests.e2e.ai import install
 
 
 E2E_DIR = os.path.join(BASE_DIR, "e2e_files")
@@ -20,3 +21,4 @@ ECS_CLUSTER = ""
 NINJA_NUM_PROXIES = 1
 CORS_ALLOW_HEADERS = (*CORS_ALLOW_HEADERS, "x-forwarded-for")
 PRIVATE_URL_EXPIRE = 20
+install()
