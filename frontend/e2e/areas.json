@@ -77,6 +77,7 @@
     ],
     "audio": [
       "frontend/e2e/audio.e2e.ts",
+      "frontend/e2e/post-audio.ts",
       "frontend/src/components/pages/manage/audio/",
       "frontend/src/components/pages/media/audio/",
       "frontend/src/components/widgets/AudioPlayer/",
@@ -89,6 +90,7 @@
     ],
     "blog": [
       "frontend/e2e/blog.e2e.ts",
+      "frontend/e2e/post-paid-blog.ts",
       "frontend/src/components/pages/manage/blog/",
       "frontend/src/components/pages/media/blog/",
       "frontend/src/components/widgets/BlogArticle/",
@@ -102,6 +104,7 @@
     ],
     "comic": [
       "frontend/e2e/comic.e2e.ts",
+      "frontend/e2e/post-comic.ts",
       "frontend/src/components/pages/manage/comic/",
       "frontend/src/components/pages/media/comic/",
       "frontend/src/components/widgets/ImageListEditor/",
@@ -113,6 +116,7 @@
     ],
     "picture": [
       "frontend/e2e/picture.e2e.ts",
+      "frontend/e2e/post-picture.ts",
       "frontend/src/components/pages/manage/picture/",
       "frontend/src/components/pages/media/picture/",
       "frontend/src/components/widgets/ImageListEditor/",
@@ -123,6 +127,7 @@
     ],
     "chat": [
       "frontend/e2e/chat.e2e.ts",
+      "frontend/e2e/post-chat.ts",
       "frontend/src/components/hooks/useChatWebSocket.tsx",
       "frontend/src/components/hooks/useMessageLinks.tsx",
       "frontend/src/components/hooks/useWebSocket.tsx",
@@ -148,6 +153,8 @@
     ],
     "series": [
       "frontend/e2e/series.e2e.ts",
+      "frontend/e2e/post-collection.ts",
+      "frontend/e2e/post-blog.ts",
       "frontend/src/components/pages/manage/playlist/",
       "frontend/src/components/pages/manage/series/",
       "frontend/src/components/parts/Input/Search/",
@@ -158,6 +165,8 @@
     ],
     "advertise": [
       "frontend/e2e/advertise.e2e.ts",
+      "frontend/e2e/post-video.ts",
+      "frontend/e2e/post-blog.ts",
       "frontend/src/components/pages/manage/advertise/",
       "frontend/src/components/pages/manage/channel/AdShareInput/",
       "frontend/src/components/pages/manage/purchase/",
@@ -171,6 +180,8 @@
     ],
     "plan": [
       "frontend/e2e/plan.e2e.ts",
+      "frontend/e2e/post-paid-blog.ts",
+      "frontend/e2e/post-collection.ts",
       "frontend/src/components/pages/setting/payment/",
       "frontend/src/components/widgets/PurchaseModal/",
       "myus/myus/domain/payment/plan.py",
@@ -187,6 +198,30 @@
       "myus/myus/usecase/payment/ledger/",
       "myus/myus/usecase/payment/seller/"
     ],
+    "purchase": [
+      "frontend/e2e/purchase.e2e.ts",
+      "myus/myus/usecase/media/main/",
+      "myus/myus/adapter/inbound/payment/",
+      "frontend/src/components/widgets/MiniPlayer/",
+      "frontend/src/components/widgets/AudioPlayer/",
+      "frontend/e2e/purchase.ts",
+      "frontend/e2e/post-picture.ts",
+      "frontend/e2e/post-paid-blog.ts",
+      "frontend/e2e/post-comic.ts",
+      "frontend/e2e/post-chat.ts",
+      "frontend/e2e/post-audio.ts",
+      "frontend/src/components/pages/manage/purchase/",
+      "frontend/src/components/pages/media/audio/",
+      "frontend/src/components/pages/media/blog/",
+      "frontend/src/components/pages/media/chat/",
+      "frontend/src/components/pages/media/comic/",
+      "frontend/src/components/pages/media/picture/",
+      "frontend/src/components/widgets/Paywall/",
+      "frontend/src/components/widgets/PurchaseModal/",
+      "frontend/src/components/widgets/SaleInput/",
+      "myus/myus/usecase/payment/",
+      "myus/myus/usecase/product/"
+    ],
     "mypage": [
       "frontend/e2e/guide/mypage.e2e.ts",
       "frontend/src/components/pages/setting/mypage/",
@@ -198,6 +233,7 @@
     ],
     "video": [
       "frontend/e2e/guide/video.e2e.ts",
+      "frontend/e2e/post-video.ts",
       "frontend/e2e/video.e2e.ts",
       "frontend/src/components/widgets/Video/",
       "frontend/src/components/pages/manage/video/",
