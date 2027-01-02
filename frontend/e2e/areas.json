@@ -278,6 +278,13 @@
       "myus/myus/usecase/payment/membership/",
       "myus/myus/usecase/payment/subscription/",
       "myus/myus/usecase/media/"
+    ],
+    "analytics": [
+      "frontend/e2e/analytics.e2e.ts",
+      "frontend/src/components/pages/manage/analytics/",
+      "myus/myus/adapter/inbound/analytics/",
+      "myus/myus/usecase/analytics/",
+      "myus/myus/domain/payment/plan.py"
     ]
   }
 }
