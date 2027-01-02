@@ -23,6 +23,7 @@ export default function ActionList(props: Props): React.JSX.Element {
   const { open, onClose, size = 'm', triggerRef, items } = props
 
   const actionRef = useRef<HTMLDivElement>(null)
+  const isSelectable = items.some((item) => item.isActive !== undefined)
   useClickOutside({ actionRef, triggerRef, isActive: open, onClick: () => onClose?.() })
 
   const handleItemClick = (item: ActionItem) => () => {
@@ -33,7 +34,7 @@ export default function ActionList(props: Props): React.JSX.Element {
   return (
     <>
       {open && (
-        <div ref={actionRef} className={cx(style.action_list, style[size])}>
+        <div ref={actionRef} className={cx(style.action_list, style[size], isSelectable && style.selectable)}>
           {items.map((item, index) => (
             <button key={index} className={cx(style.item, item.isActive && style.active, item.danger && style.danger)} onClick={handleItemClick(item)}>
               <span className={style.icon}>{item.icon}</span>

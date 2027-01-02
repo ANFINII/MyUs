@@ -44,7 +44,12 @@
     }
 
     &:hover {
-      background: rgb(240, 240, 240);
+      color: rgb(20, 100, 180);
+      background: rgb(235, 245, 255);
+
+      .icon {
+        color: rgb(20, 100, 180);
+      }
     }
 
     &.active {
@@ -66,6 +71,15 @@
       &:hover {
         background: rgb(255, 240, 240);
       }
+    }
+  }
+
+  &.selectable .item:not(.active, .danger):hover {
+    color: rgb(50, 50, 50);
+    background: rgb(240, 240, 240);
+
+    .icon {
+      color: rgb(110, 110, 110);
     }
   }
 
