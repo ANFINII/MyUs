@@ -4,4 +4,13 @@
   &:last-child {
     padding-bottom: 24px;
   }
+
+  .pinned {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: rgb(120, 120, 120);
+  }
 }

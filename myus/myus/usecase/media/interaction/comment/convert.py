@@ -144,6 +144,7 @@ def get_comments_data(type_no: CommentTypeNo, object_id: int, user_id: int | Non
             text=c.text,
             like_count=c.like_count,
             is_comment_like=c.id in liked_ids,
+            pinned_at=c.pinned_at,
             created_at=c.created_at,
             updated_at=c.updated_at,
             author=author_map[c.author_id],

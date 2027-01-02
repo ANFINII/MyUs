@@ -21,6 +21,7 @@ class CommentDTO:
     text: str
     like_count: int
     is_comment_like: bool
+    pinned_at: datetime | None
     created_at: datetime
     updated_at: datetime
     author: AuthorDTO
@@ -33,3 +34,8 @@ class CommentCreateDTO:
     object_ulid: str
     parent_ulid: str
     text: str
+
+
+@dataclass(frozen=True, slots=True)
+class CommentPinDTO:
+    is_pinned: bool

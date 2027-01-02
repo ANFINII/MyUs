@@ -9,7 +9,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, like_count_expression, page_queryset, sort_ids
 
 
-COMMENT_FIELDS = ["author_id", "parent_id", "type_no", "type_name", "object_id", "text", "deleted_at", "updated_at"]
+COMMENT_FIELDS = ["author_id", "parent_id", "type_no", "type_name", "object_id", "text", "pinned_at", "deleted_at", "updated_at"]
 
 
 class CommentRepository(CommentInterface):
@@ -31,6 +31,8 @@ class CommentRepository(CommentInterface):
             q_list.append(Q(author_id=filter.user_id))
         if filter.is_parent is not None:
             q_list.append(Q(parent__isnull=filter.is_parent))
+        if filter.is_pinned is not None:
+            q_list.append(Q(pinned_at__isnull=not filter.is_pinned))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"

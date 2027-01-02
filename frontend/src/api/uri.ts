@@ -170,6 +170,7 @@ export const apiLikeQuip = base + '/media/interaction/like/quip'
 
 export const apiComments = base + '/media/interaction/comment'
 export const apiComment = (ulid: string) => base + `/media/interaction/comment/${ulid}`
+export const apiCommentPin = (ulid: string) => base + `/media/interaction/comment/${ulid}/pin`
 
 export const apiMessages = base + '/media/interaction/message'
 export const apiMessage = (ulid: string) => base + `/media/interaction/message/${ulid}`

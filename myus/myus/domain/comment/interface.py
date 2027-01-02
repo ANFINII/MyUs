@@ -19,6 +19,7 @@ class FilterOption:
     object_ids: list[int] = field(default_factory=list)
     user_id: int = 0
     is_parent: bool | None = None
+    is_pinned: bool | None = None
 
 
 @dataclass(frozen=True, slots=True)

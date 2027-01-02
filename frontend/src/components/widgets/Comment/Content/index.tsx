@@ -1,16 +1,19 @@
 import { useState, SetStateAction, ChangeEvent, Dispatch } from 'react'
 import { useTranslation } from 'react-i18next'
-import { postComment } from 'api/internal/media/interaction/comment'
+import { errorMessage } from 'lib/error'
+import { postComment, postCommentPin } from 'api/internal/media/interaction/comment'
 import { ReplyOut, CommentOut, CommentCreateIn } from 'api/schema/media/interaction/comment'
 import { FetchError } from 'utils/constants/enum'
 import { pathMediaName } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
+import { toDate } from 'utils/functions/datetime'
 import { commentTypeNameEnum } from 'utils/functions/media/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import AvatarLink from 'components/parts/Avatar/Link'
+import IconPin from 'components/parts/Icon/Pin'
 import TextareaLine from 'components/parts/Input/Textarea/Line'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
@@ -23,12 +26,13 @@ import CommentItem from '../Item'
 interface Props {
   objectUlid: string
   comment: CommentOut
+  isOwner: boolean
   setFormState: Dispatch<SetStateAction<MediaDetailState>>
 }
 
 export default function CommentContent(props: Props): React.JSX.Element {
-  const { objectUlid, comment, setFormState } = props
-  const { ulid } = comment
+  const { objectUlid, comment, isOwner, setFormState } = props
+  const { ulid, pinnedAt } = comment
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -66,6 +70,13 @@ export default function CommentContent(props: Props): React.JSX.Element {
     handleReplyView()
   }
 
+  const handlePin = async () => {
+    const ret = await postCommentPin(ulid)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
+    const pinnedAt = ret.value.isPinned ? toDate() : undefined
+    setFormState((prev) => ({ ...prev, comments: prev.comments.map((c) => ({ ...c, pinnedAt: c.ulid === ulid ? pinnedAt : undefined })) }))
+  }
+
   const handleUpdate = (ulid: string, text: string) => {
     setFormState((prev) => ({ ...prev, comments: prev.comments.map((c) => (c.ulid === ulid ? { ...c, text } : c)) }))
   }
@@ -91,7 +102,13 @@ export default function CommentContent(props: Props): React.JSX.Element {
 
   return (
     <div className={style.content}>
-      <CommentItem comment={comment} actions={actions} onUpdate={handleUpdate} onDelete={handleDelete}>
+      {pinnedAt && (
+        <div className={style.pinned}>
+          <IconPin size="14" />
+          <span>{t('comment.pinned')}</span>
+        </div>
+      )}
+      <CommentItem comment={comment} isPinned={!!pinnedAt} actions={actions} onPin={isOwner ? handlePin : undefined} onUpdate={handleUpdate} onDelete={handleDelete}>
         {isReplyView && (
           <HStack align="start" gap="4">
             <AvatarLink size="s" src={user.avatar} ulid={user.ulid} title={user.nickname} className="m_2" />

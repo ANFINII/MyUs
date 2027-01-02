@@ -116,7 +116,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
         />
       </section>
 
-      <CommentSection ulid={media.ulid} comments={comments} className={style.comment} setFormState={setFormState} />
+      <CommentSection ulid={media.ulid} comments={comments} isOwner={isOwner} className={style.comment} setFormState={setFormState} />
     </div>
   )
 }

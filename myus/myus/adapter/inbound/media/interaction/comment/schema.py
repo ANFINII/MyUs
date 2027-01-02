@@ -30,7 +30,12 @@ class CommentOut(BaseModel):
     text: str
     like_count: int
     is_comment_like: bool
+    pinned_at: datetime | None
     created_at: datetime
     updated_at: datetime
     author: AuthorOut
     replys: list[ReplyOut]
+
+
+class CommentPinOut(BaseModel):
+    is_pinned: bool

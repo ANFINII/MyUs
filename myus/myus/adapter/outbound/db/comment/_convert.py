@@ -15,6 +15,7 @@ def convert_data(obj: Comment) -> CommentData:
         object_id=obj.object_id,
         text=obj.text,
         like_count=obj.like_count,
+        pinned_at=obj.pinned_at,
         deleted_at=obj.deleted_at,
         created_at=obj.created_at,
         updated_at=obj.updated_at,
@@ -31,6 +32,7 @@ def marshal_data(data: CommentData) -> Comment:
         type_no=data.type_no,
         type_name=data.type_name,
         text=data.text,
+        pinned_at=data.pinned_at,
         deleted_at=data.deleted_at,
     )
     return obj

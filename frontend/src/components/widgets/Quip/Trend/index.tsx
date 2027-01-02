@@ -24,10 +24,13 @@ export default function QuipTrend(props: Props): React.JSX.Element {
     <section className={className} onClick={onClick}>
       <div className={style.box}>
         <h2 className={style.title}>{title ?? t('quip.trend.title')}</h2>
-        {items.map((item) => (
+        {items.map((item, index) => (
           <Link key={item.name} href={`/quip?hashtag=${encodeURIComponent(item.name)}`} className={style.item}>
-            <span className={style.name}>#{item.name}</span>
-            <span className={style.count}>{t('quip.trend.count', { count: item.count })}</span>
+            <span className={style.rank}>{index + 1}</span>
+            <div className={style.info}>
+              <span className={style.name}>#{item.name}</span>
+              <span className={style.count}>{t('quip.trend.count', { count: item.count })}</span>
+            </div>
           </Link>
         ))}
       </div>

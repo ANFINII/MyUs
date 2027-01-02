@@ -27,8 +27,13 @@ export interface CommentOut {
   text: string
   likeCount: number
   isCommentLike: boolean
+  pinnedAt?: Date
   createdAt: Date
   updatedAt: Date
   author: AuthorOut
   replys: ReplyOut[]
+}
+
+export interface CommentPinOut {
+  isPinned: boolean
 }

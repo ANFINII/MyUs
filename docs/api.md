@@ -340,6 +340,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `create` | POST | `/api/media/interaction/comment` | `postComment`（media/interaction/comment.ts） |
 | `update` | PUT | `/api/media/interaction/comment/{comment_ulid}` | `putComment`（media/interaction/comment.ts） |
 | `delete` | DELETE | `/api/media/interaction/comment/{comment_ulid}` | `deleteComment`（media/interaction/comment.ts） |
+| `save_pin` | POST | `/api/media/interaction/comment/{comment_ulid}/pin` | `postCommentPin`（media/interaction/comment.ts） |
 
 ## MessageAPI
 

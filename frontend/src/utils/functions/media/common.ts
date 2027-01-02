@@ -56,13 +56,14 @@ export const gainVolume = (volume: number, gain: number): number => volume * Mat
 
 export const sortComments = (comments: CommentOut[], sort: CommentSort): CommentOut[] => {
   const time = (comment: CommentOut) => toDate(comment.createdAt).getTime()
+  const pin = (a: CommentOut, b: CommentOut) => Number(!!b.pinnedAt) - Number(!!a.pinnedAt)
   switch (sort) {
     case CommentSort.Popular:
-      return [...comments].sort((a, b) => b.likeCount - a.likeCount || time(b) - time(a))
+      return [...comments].sort((a, b) => pin(a, b) || b.likeCount - a.likeCount || time(b) - time(a))
     case CommentSort.Latest:
-      return [...comments].sort((a, b) => time(b) - time(a))
+      return [...comments].sort((a, b) => pin(a, b) || time(b) - time(a))
     case CommentSort.Oldest:
-      return [...comments].sort((a, b) => time(a) - time(b))
+      return [...comments].sort((a, b) => pin(a, b) || time(a) - time(b))
     default:
       return assertUnexpected(sort)
   }

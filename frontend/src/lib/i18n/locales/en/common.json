@@ -1452,7 +1452,10 @@
     "loginRequired": "Log in to comment",
     "submit": "Comment",
     "replys_one": "{{count}} reply",
-    "replys_other": "{{count}} replies"
+    "replys_other": "{{count}} replies",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "pinned": "Pinned comment"
   },
   "link": {
     "external": "External"
@@ -2730,7 +2733,8 @@
           },
           "tips": {
             "t1": "To like a work or a comment, select its heart.",
-            "t2": "Edit or delete your own comment from the three-dot button on its right."
+            "t2": "Edit or delete your own comment from the three-dot button on its right.",
+            "t3": "On your own works, you can pin one comment to the top from the three-dot button on its right."
           }
         },
         "share": {
