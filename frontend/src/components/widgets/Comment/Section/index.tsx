@@ -26,13 +26,14 @@ const COMMENT_PAGE_SIZE = 20
 interface Props {
   ulid: string
   comments: MediaDetailState['comments']
+  isOwner: boolean
   className?: string
   onClose?: () => void
   setFormState: Dispatch<SetStateAction<MediaDetailState>>
 }
 
 export default function CommentSection(props: Props): React.JSX.Element {
-  const { ulid, comments, className, onClose, setFormState } = props
+  const { ulid, comments, isOwner, className, onClose, setFormState } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -112,7 +113,7 @@ export default function CommentSection(props: Props): React.JSX.Element {
       {sortComments(comments, commentSort)
         .slice(0, commentLimit)
         .map((comment) => (
-          <CommentContent key={comment.ulid} objectUlid={ulid} comment={comment} setFormState={setFormState} />
+          <CommentContent key={comment.ulid} objectUlid={ulid} comment={comment} isOwner={isOwner} setFormState={setFormState} />
         ))}
       {comments.length > COMMENT_PAGE_SIZE && (
         <div className={style.more}>

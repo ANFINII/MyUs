@@ -10,6 +10,7 @@ def convert_comments(objs: list[CommentDTO]) -> list[CommentOut]:
             text=x.text,
             like_count=x.like_count,
             is_comment_like=x.is_comment_like,
+            pinned_at=x.pinned_at,
             created_at=x.created_at,
             updated_at=x.updated_at,
             author=convert_author(x.author),

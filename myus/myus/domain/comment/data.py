@@ -13,6 +13,7 @@ class CommentData:
     object_id: int
     text: str
     like_count: int
+    pinned_at: datetime | None
     deleted_at: datetime | None
     created_at: datetime
     updated_at: datetime

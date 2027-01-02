@@ -14934,6 +14934,58 @@
         ]
       }
     },
+    "/api/media/interaction/comment/{comment_ulid}/pin": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_interaction_comment_router_save_pin",
+        "summary": "Save Pin",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "comment_ulid",
+            "schema": {
+              "title": "Comment Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentPinOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Comment"
+        ]
+      }
+    },
     "/api/media/interaction/message": {
       "post": {
         "operationId": "myus_adapter_inbound_media_interaction_message_router_create",
@@ -21725,6 +21777,18 @@
             "title": "Is Comment Like",
             "type": "boolean"
           },
+          "pinned_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pinned At"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -21751,6 +21815,7 @@
           "text",
           "like_count",
           "is_comment_like",
+          "pinned_at",
           "created_at",
           "updated_at",
           "author",
@@ -25276,6 +25341,19 @@
           "text"
         ],
         "title": "CommentUpdateIn",
+        "type": "object"
+      },
+      "CommentPinOut": {
+        "properties": {
+          "is_pinned": {
+            "title": "Is Pinned",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "is_pinned"
+        ],
+        "title": "CommentPinOut",
         "type": "object"
       },
       "MessageCreateIn": {

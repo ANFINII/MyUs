@@ -1,19 +1,20 @@
 from dataclasses import replace
 from datetime import datetime
+from django.utils import timezone
 from myus.domain.comment.data import CommentData
 from myus.domain.comment.interface import CommentInterface, FilterOption, PageOption, SortOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.media.video.data import VideoData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import AccessError, ForbiddenError, NotFoundError, Result
+from myus.utils.common.result import AccessError, ForbiddenError, NotFoundError, Result, ValidationError, WriteError
 from myus.utils.enum.analytics import AnalyticsMetric
-from myus.utils.enum.media import LiveStatus, MediaType
+from myus.utils.enum.media import CommentTypeNo, LiveStatus, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.transaction import atomic_result
 from .convert import get_comment_data, save_comment_data, delete_comment_data
-from .dto import CommentCreateDTO, CommentDTO
+from .dto import CommentCreateDTO, CommentDTO, CommentPinDTO
 from ...common import get_media_repository
 from ....analytics.convert import media_analytics_data, save_analytics_daily_data
 from ....broadcast.convert import broadcast_create_comment
@@ -78,6 +79,7 @@ def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, 
         object_id=media_ids[0],
         text=input.text,
         like_count=0,
+        pinned_at=None,
         deleted_at=None,
         created_at=datetime.min,
         updated_at=datetime.min,
@@ -110,6 +112,7 @@ def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, 
         text=obj.text,
         like_count=obj.like_count,
         is_comment_like=False,
+        pinned_at=obj.pinned_at,
         created_at=obj.created_at,
         updated_at=obj.updated_at,
         author=author,
@@ -163,3 +166,51 @@ def delete_comment(user_id: int, comment_ulid: str) -> Result[None, AccessError]
         return Result.err(delete_ret.err_value)
 
     return Result.ok(None)
+
+
+@Result.shield_exception()
+def pin_comment(user_id: int, comment_ulid: str) -> Result[CommentPinDTO, WriteError]:
+    repo = injector.get(CommentInterface)
+    obj_ret = get_comment_data(comment_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj is None:
+        return Result.err(NotFoundError("error.commentNotFound"))
+
+    media_repo = get_media_repository(MediaType(obj.type_name))
+    medias_ret = media_repo.bulk_get([obj.object_id])
+    if medias_ret.is_err:
+        return Result.err(medias_ret.err_value)
+
+    medias = medias_ret.ok_value
+    if len(medias) == 0:
+        log.warning("not found", media_type=obj.type_name, media_id=obj.object_id)
+        return Result.err(NotFoundError("error.mediaNotFound"))
+
+    if medias[0].channel.owner.id != user_id:
+        log.warning("owner mismatch", comment_ulid=comment_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.pinFailed"))
+
+    if obj.parent_id is not None:
+        return Result.err(ValidationError("error.pinReply"))
+
+    ids_ret = repo.get_ids(FilterOption(type_no=CommentTypeNo(obj.type_no), object_id=obj.object_id, is_pinned=True), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    pinned_ret = repo.bulk_get(ids)
+    if pinned_ret.is_err:
+        return Result.err(pinned_ret.err_value)
+
+    pinned = pinned_ret.ok_value
+    is_pinned = obj.pinned_at is None
+    unpinned = [replace(o, pinned_at=None) for o in pinned if o.id != obj.id]
+    target = replace(obj, pinned_at=timezone.now() if is_pinned else None)
+    save_ret = repo.bulk_save([*unpinned, target])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(CommentPinDTO(is_pinned=is_pinned))

@@ -32,6 +32,7 @@ class Comment(models.Model):
     type_name  = models.CharField(max_length=7)
     object_id  = models.PositiveBigIntegerField()
     text       = models.TextField()
+    pinned_at  = models.DateTimeField(blank=True, null=True)
     deleted_at = models.DateTimeField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

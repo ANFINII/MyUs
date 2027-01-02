@@ -12,6 +12,7 @@ import ActionButton from 'components/parts/Action/Button'
 import AvatarLink from 'components/parts/Avatar/Link'
 import CountLike from 'components/parts/Count/Like'
 import IconEdit from 'components/parts/Icon/Edit'
+import IconPin from 'components/parts/Icon/Pin'
 import IconTrash from 'components/parts/Icon/Trash'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
@@ -22,14 +23,16 @@ import CommentInfo from '../Info'
 interface Props {
   comment: CommentOut | ReplyOut
   size?: 's' | 'm'
+  isPinned?: boolean
   actions?: React.ReactNode
   children?: React.ReactNode
+  onPin?: () => void
   onUpdate: (ulid: string, text: string) => void
   onDelete: (ulid: string) => void
 }
 
 export default function CommentItem(props: Props): React.JSX.Element {
-  const { comment, size = 'm', actions, children, onUpdate, onDelete } = props
+  const { comment, size = 'm', isPinned, actions, children, onPin, onUpdate, onDelete } = props
   const { ulid, author, text } = comment
 
   const { t } = useTranslation()
@@ -43,7 +46,7 @@ export default function CommentItem(props: Props): React.JSX.Element {
   const [likeCount, setLikeCount] = useState<number>(comment.likeCount)
   const [commentText, setCommentText] = useState<string>('')
 
-  const disabled = author.ulid !== user.ulid
+  const isAuthor = author.ulid === user.ulid
   const handleMenu = () => setIsMenu(!isMenu)
   const handleModal = () => setIsModal(!isModal)
   const handleEditToggle = () => setIsEdit(!isEdit)
@@ -91,8 +94,13 @@ export default function CommentItem(props: Props): React.JSX.Element {
   }
 
   const actionItems = [
-    { icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEdit },
-    { icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleModal, danger: true },
+    ...(onPin ? [{ icon: <IconPin size="16" />, label: isPinned ? t('comment.unpin') : t('comment.pin'), onClick: onPin }] : []),
+    ...(isAuthor
+      ? [
+          { icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEdit },
+          { icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleModal, danger: true },
+        ]
+      : []),
   ]
 
   return (
@@ -106,7 +114,7 @@ export default function CommentItem(props: Props): React.JSX.Element {
         </HStack>
         {children}
       </VStack>
-      <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={disabled} actionItems={actionItems} />
+      <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={actionItems.length === 0} actionItems={actionItems} />
       <DeleteModal open={isModal} title={t('modal.commentDelete.title')} content={t('modal.commentDelete.confirm')} item={comment} loading={loading} onClose={handleModal} onAction={handleDelete} />
     </HStack>
   )

@@ -137,7 +137,7 @@ export default function ShortDetail(props: Props): React.JSX.Element {
         )}
         {panel === 'comment' && (
           <div className={cx(style.panel, style.comment_panel)}>
-            <CommentSection ulid={ulid} comments={comments} className={style.comment_section} setFormState={setFormState} onClose={handleClose} />
+            <CommentSection ulid={ulid} comments={comments} isOwner={isOwner} className={style.comment_section} setFormState={setFormState} onClose={handleClose} />
           </div>
         )}
       </div>
