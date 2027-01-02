@@ -181,6 +181,9 @@
       "frontend/src/components/pages/manage/channel/AdShareInput/",
       "frontend/src/components/pages/manage/purchase/",
       "frontend/src/components/pages/setting/mypage/",
+      "frontend/src/components/pages/setting/payment/",
+      "myus/myus/adapter/inbound/payment/",
+      "myus/myus/usecase/payment/ad_share/",
       "myus/myus/usecase/payment/ledger/",
       "myus/myus/usecase/payment/seller/"
     ],
