@@ -226,7 +226,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
                 {editedAt && <time title={formatDatetime(editedAt)}>{t('quip.edited')}</time>}
               </div>
             </div>
-            <ActionButton open={isMenu} onMenu={handleMenu} size="m" isRound isOnGray actionItems={actionItems} />
+            <ActionButton open={isMenu} onMenu={handleMenu} size="m" isRound isOnGray isBlue actionItems={actionItems} />
           </div>
           <VStack gap="2">
             {bodyParts.length > 0 && (
@@ -300,7 +300,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
                 <time title={formatDatetime(note.createdAt)}>{formatTimeAgo(note.createdAt)}</time>
                 {isAuthor && (
                   <div className={style.note_menu}>
-                    <ActionButton open={menuNoteUlid === note.ulid} onMenu={handleNoteMenu(note.ulid)} size="s" isRound isOnGray actionItems={noteActionItems(note)} />
+                    <ActionButton open={menuNoteUlid === note.ulid} onMenu={handleNoteMenu(note.ulid)} size="s" isRound isOnGray isBlue actionItems={noteActionItems(note)} />
                   </div>
                 )}
               </div>

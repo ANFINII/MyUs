@@ -69,6 +69,15 @@
     }
   }
 
+  &.blue .item:not(.danger):hover {
+    color: rgb(20, 100, 180);
+    background: rgb(235, 245, 255);
+
+    .icon {
+      color: rgb(20, 100, 180);
+    }
+  }
+
   .icon {
     display: flex;
     justify-content: center;
