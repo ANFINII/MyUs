@@ -67,11 +67,11 @@
     }
   }
 
-  &.card:has(.media a:hover, .image:hover) {
+  &.card:has(.media a:hover, .image:hover, .note:hover) {
     background-color: rgb(255, 255, 255);
   }
 
-  .card:has(.media a:hover, .image:hover) {
+  .card:has(.media a:hover, .image:hover, .note:hover) {
     background-color: transparent;
   }
 
