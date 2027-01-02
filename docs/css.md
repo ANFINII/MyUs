@@ -58,7 +58,7 @@
 - フォーカス・選択・ドラッグ・ホバーの青い枠は `rgb(40, 130, 250)`
 - 文字のリンク・名前・ホバーの青は `rgb(30, 130, 230)`。アイコンのボタンのホバーは `rgb(40, 100, 200)`。詳細の矢印 `Button/Link` の `row_gray`・`blue` のホバーと、丸ボタン `Button/Circle` の `row_gray` のホバーだけ `rgb(40, 130, 250)`
 - 新しい色の値は足さず、既存の値から取る
-- メニュー・ボタンの文字は改行させない。幅は `white-space: nowrap` と `width: max-content`・`min-width` で文字に合わせ、固定の `width` にしない
+- メニュー・ボタンの文字は改行させない。幅は `white-space: nowrap` と `width: max-content`・`min-width` で文字に合わせ、固定の `width` にしない。動画の中の広告のスキップだけ、残り秒数と同じ `110px` にする
 - `disabled` などは、`cursor` を変えず背景の色などで表す。`cursor: not-allowed` を足さない
 - アイコンのボタンの色は、`parts/Button/mixin.scss` の `icon_colors` を使う
 - メニューを開いたとき、最初の項目に色を付けない。`data-highlighted` ではなく `:focus-visible` で、キーボードのときだけ付ける

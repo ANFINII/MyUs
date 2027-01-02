@@ -1771,7 +1771,7 @@
     "title": "Ads",
     "detail": "Learn more",
     "skipRest": "Skip in {{count}}s",
-    "skip": "Skip ad",
+    "skip": "Skip",
     "mute": "Mute",
     "unmute": "Unmute"
   },
