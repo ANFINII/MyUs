@@ -258,6 +258,33 @@
       "myus/myus/adapter/inbound/media/router.py",
       "myus/myus/adapter/inbound/media/schema.py",
       "myus/myus/usecase/media/core.py"
+    ],
+    "membership": [
+      "frontend/e2e/membership.e2e.ts",
+      "frontend/e2e/membership.ts",
+      "frontend/e2e/post-audio.ts",
+      "frontend/e2e/post-comic.ts",
+      "frontend/e2e/post-paid-blog.ts",
+      "frontend/e2e/post-picture.ts",
+      "frontend/e2e/post-video.ts",
+      "frontend/e2e/purchase.ts",
+      "frontend/src/components/pages/manage/channel/",
+      "frontend/src/components/pages/userpage/",
+      "frontend/src/components/widgets/MemberGate/",
+      "frontend/src/components/widgets/MembershipButton/",
+      "frontend/src/components/widgets/MembershipIntro/",
+      "frontend/src/components/widgets/Paywall/",
+      "myus/myus/adapter/inbound/payment/",
+      "myus/myus/usecase/payment/membership/",
+      "myus/myus/usecase/payment/subscription/",
+      "myus/myus/usecase/media/"
+    ],
+    "analytics": [
+      "frontend/e2e/analytics.e2e.ts",
+      "frontend/src/components/pages/manage/analytics/",
+      "myus/myus/adapter/inbound/analytics/",
+      "myus/myus/usecase/analytics/",
+      "myus/myus/domain/payment/plan.py"
     ]
   }
 }
