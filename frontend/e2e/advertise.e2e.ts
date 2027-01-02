@@ -98,6 +98,52 @@ test('ゲストは本編の前の全体広告を5秒で飛ばせて、予算を�
   expect(items.map((item) => item.title)).not.toContain(title)
 })
 
+test('動画の広告は画面を押すと止まり、止めた間だけ「詳しく見る」が出る', { tag: ['@ADS-26'] }, async ({ page, context }, testInfo) => {
+  test.setTimeout(240_000)
+  encodeAll()
+  const advertiser = createUser('adstop')
+  await login(page, createUser('adstoppost').username)
+  const ulid = await postVideo(page, testInfo, `広告を止める動画 ${Date.now()}`, makeMovie(testInfo, 'movie.mp4', { size: '640x360', seconds: 20 }))
+  encodeAll()
+  const title = `e2e広告 停止 ${Date.now()}`
+  callAd(`create_ad('${advertiser.username}', '${title}', '${makeImage(testInfo)}', '${makeMovie(testInfo, 'advertise.mp4', { size: '640x360', seconds: 30 })}')`)
+
+  const clicks: string[] = []
+  page.on('request', (req) => {
+    if (req.method() === 'POST' && req.url().endsWith('/log') && req.postDataJSON().type === 'Click') clicks.push(req.url())
+  })
+  await context.route('https://example.com/**', (route) => route.fulfill({ contentType: 'text/html', body: title }))
+  await context.clearCookies()
+  await page.goto(`/media/video/${ulid}`)
+  const screen = page.locator('[class*="_media_detail_video_"]')
+  const detail = screen.getByRole('button', { name: ui.advertise.detail, exact: true })
+  const video = screen.locator('video').first()
+  const time = () => video.evaluate((element: HTMLVideoElement) => element.currentTime)
+  const isPaused = () => video.evaluate((element: HTMLVideoElement) => element.paused)
+  await expect.poll(time, { timeout: 15_000 }).toBeGreaterThan(1)
+  await expect(detail).toBeHidden()
+
+  await video.click({ force: true })
+  await expect(detail).toBeVisible()
+  await expect(screen.getByText(title, { exact: true })).toBeVisible()
+  const stopped = await time()
+  await page.waitForTimeout(1_000)
+  expect(await time()).toBe(stopped)
+  expect(context.pages()).toHaveLength(1)
+  expect(clicks).toHaveLength(0)
+
+  await video.click({ force: true })
+  await expect(detail).toBeHidden()
+  await expect.poll(time).toBeGreaterThan(stopped)
+
+  await video.click({ force: true })
+  const opened = context.waitForEvent('page')
+  await detail.click()
+  await expect(await opened).toHaveURL('https://example.com/')
+  expect(await isPaused()).toBe(true)
+  expect(clicks).toHaveLength(1)
+})
+
 test('全体広告の申し込みの画面に、料金と支払・返金の条件が出る', { tag: ['@ADS-09'] }, async ({ page }, testInfo) => {
   await login(page, createUser('adform').username)
   await page.goto('/manage/advertise/create')

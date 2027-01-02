@@ -1753,6 +1753,7 @@
     "channelLabel": "CH PR",
     "title": "広告",
     "detail": "詳しく見る",
+    "skipRest": "あと{{count}}秒",
     "skip": "広告をスキップ",
     "mute": "音を消す",
     "unmute": "音を出す"

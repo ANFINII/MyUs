@@ -1770,6 +1770,7 @@
     "channelLabel": "CH PR",
     "title": "Ads",
     "detail": "Learn more",
+    "skipRest": "Skip in {{count}}s",
     "skip": "Skip ad",
     "mute": "Mute",
     "unmute": "Unmute"
