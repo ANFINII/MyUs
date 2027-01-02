@@ -117,10 +117,9 @@ const withCategories = <T>(queryClient: QueryClient, load: Promise<T>): Promise<
   return load
 }
 
-const manageListParams = async (queryClient: QueryClient, search: Record<string, string>) => {
-  await Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
-  return { ...listParams(search), ...meParams(search) }
-}
+const withManageFilters = <T>(queryClient: QueryClient, load: Promise<T>) => Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery()), load])
+
+const manageListParams = (search: Record<string, string>) => ({ ...listParams(search), ...meParams(search) })
 
 const verifyLoader = async <T>(token: string | undefined, load: (token: string) => Promise<T>): Promise<T> => {
   if (!token) throw redirect({ href: '/account/login' })
@@ -283,12 +282,12 @@ export const manageSaleCreateLoader = ({ queryClient }: PageLoad<object>) =>
 export const manageAdvertiseCreateLoader = ({ queryClient }: PageLoad<object>) =>
   Promise.all([queryClient.query(manageAdvertisesQuery({})), queryClient.query(paymentAdPriceQuery(AD_PRICE_PARAMS))])
 
-export const manageVideosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageVideosQuery({ ...(await manageListParams(queryClient, search)), type: videoTypeParam(search) }))
-export const manageAudiosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageAudiosQuery(await manageListParams(queryClient, search)))
-export const manageBlogsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageBlogsQuery(await manageListParams(queryClient, search)))
-export const manageComicsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageComicsQuery(await manageListParams(queryClient, search)))
-export const managePicturesLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(managePicturesQuery(await manageListParams(queryClient, search)))
-export const manageChatsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageChatsQuery(await manageListParams(queryClient, search)))
+export const manageVideosLoader = ({ queryClient, search }: PageLoad<object>) => withManageFilters(queryClient, queryClient.query(manageVideosQuery({ ...manageListParams(search), type: videoTypeParam(search) })))
+export const manageAudiosLoader = ({ queryClient, search }: PageLoad<object>) => withManageFilters(queryClient, queryClient.query(manageAudiosQuery(manageListParams(search))))
+export const manageBlogsLoader = ({ queryClient, search }: PageLoad<object>) => withManageFilters(queryClient, queryClient.query(manageBlogsQuery(manageListParams(search))))
+export const manageComicsLoader = ({ queryClient, search }: PageLoad<object>) => withManageFilters(queryClient, queryClient.query(manageComicsQuery(manageListParams(search))))
+export const managePicturesLoader = ({ queryClient, search }: PageLoad<object>) => withManageFilters(queryClient, queryClient.query(managePicturesQuery(manageListParams(search))))
+export const manageChatsLoader = ({ queryClient, search }: PageLoad<object>) => withManageFilters(queryClient, queryClient.query(manageChatsQuery(manageListParams(search))))
 export const manageAdvertisesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageAdvertisesQuery({ ...listParams(search), type: adTypeParam(search) }))
 export const manageAnalyticsLoader = async ({ queryClient, search }: PageLoad<object>) => {
   const mypage = await queryClient.query(settingMypageQuery())

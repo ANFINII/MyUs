@@ -51,7 +51,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   const { isDeleting, selectedKeys, handleSelect, handleClear, handleDelete } = useSelectDelete(queryKeys.manageSeriesAll, async (ulids) => Result.combine(await Promise.all(ulids.map((ulid) => deleteSeries(ulid)))))
   const [isModal, setIsModal] = useState<boolean>(false)
   const [search, setSearch] = useState<string>('')
-  const [channelUlid, setChannelUlid] = useState<string>(channel || channels.find((c) => c.isDefault)!.ulid)
+  const [channelUlid, setChannelUlid] = useState<string>('')
   const [mediaType, setMediaType] = useState<MediaType>(MediaType.Video)
   const [title, setTitle] = useState<string>('')
 
@@ -64,7 +64,12 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   ]
 
   const items = data.items.filter((s) => (type === undefined || s.mediaType === type) && s.title.toLowerCase().includes(search.toLowerCase()))
-  const handleModal = () => setIsModal(!isModal)
+
+  const handleModal = () => {
+    setChannelUlid(channel || channels.find((c) => c.isDefault)!.ulid)
+    setIsModal(!isModal)
+  }
+
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannelUlid(e.target.value)
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => setMediaType(Object.values(MediaType).find((type) => type === e.target.value) ?? MediaType.Video)
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)

@@ -13,5 +13,5 @@ export default function ManagePicturesPage(): React.JSX.Element {
   const params = { search, limit, offset, ...filters }
   const { data } = useSuspenseQuery(managePicturesQuery(params))
 
-  return <ManagePictures key={JSON.stringify(params)} channels={channels} data={data} page={page} />
+  return <ManagePictures channels={channels} data={data} page={page} />
 }

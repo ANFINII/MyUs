@@ -10,5 +10,5 @@ export default function ManageSeriesListPage(): React.JSX.Element {
   const channel = String(router.query.channel ?? '')
   const { data } = useSuspenseQuery(manageSeriesListQuery(channel))
 
-  return <ManageSeriesList key={channel} channels={channels} data={data} channel={channel} />
+  return <ManageSeriesList channels={channels} data={data} channel={channel} />
 }

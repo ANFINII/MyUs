@@ -11,5 +11,5 @@ export default function ManageAdvertisesPage(): React.JSX.Element {
   const params = { search, limit, offset, type }
   const { data } = useSuspenseQuery(manageAdvertisesQuery(params))
 
-  return <ManageAdvertises key={`${type}-${search}-${page}`} data={data} page={page} />
+  return <ManageAdvertises data={data} page={page} />
 }

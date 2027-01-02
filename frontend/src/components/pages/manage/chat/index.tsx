@@ -13,5 +13,5 @@ export default function ManageChatsPage(): React.JSX.Element {
   const params = { search, limit, offset, ...filters }
   const { data } = useSuspenseQuery(manageChatsQuery(params))
 
-  return <ManageChats key={JSON.stringify(params)} channels={channels} data={data} page={page} />
+  return <ManageChats channels={channels} data={data} page={page} />
 }

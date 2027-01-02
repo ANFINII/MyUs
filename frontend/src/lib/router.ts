@@ -47,6 +47,8 @@ const redirectLocale = (): void => {
 
 redirectLocale()
 
+const PENDING_MS = 1000
+
 export const router = createRouter({
   routeTree,
   parseSearch,
@@ -55,6 +57,7 @@ export const router = createRouter({
   context: { queryClient },
   InnerWrap: AppProvider,
   defaultPendingComponent: PageLoading,
+  defaultPendingMs: PENDING_MS,
   defaultNotFoundComponent: Custom404,
   defaultErrorComponent: RouteError,
   defaultStaleReloadMode: 'blocking',
@@ -62,6 +65,7 @@ export const router = createRouter({
 
 router.subscribe('onBeforeNavigate', ({ fromLocation, toLocation, pathChanged }) => {
   if (fromLocation === undefined) return
+  router.options.defaultPendingMs = pathChanged ? PENDING_MS : Infinity
   savePreviousLocation(fromLocation.pathname, Boolean(new URLSearchParams(fromLocation.searchStr).get('search')))
   if (!pathChanged || !isOutdated()) return
   window.location.assign(toLocation.publicHref)

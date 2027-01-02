@@ -18,7 +18,14 @@ interface OutProps {
 export function useListQuery(): OutProps {
   const router = useRouter()
   const { t } = useTranslation()
-  const [search, setSearch] = useState<string>(String(router.query.search ?? ''))
+  const querySearch = String(router.query.search ?? '')
+  const [prevSearch, setPrevSearch] = useState<string>(querySearch)
+  const [search, setSearch] = useState<string>(querySearch)
+
+  if (prevSearch !== querySearch) {
+    setPrevSearch(querySearch)
+    setSearch(querySearch)
+  }
 
   const { column, isAsc = false } = meParams(router.query)
 
