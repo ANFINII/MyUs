@@ -13,5 +13,5 @@ export default function ManageAudiosPage(): React.JSX.Element {
   const params = { search, limit, offset, ...filters }
   const { data } = useSuspenseQuery(manageAudiosQuery(params))
 
-  return <ManageAudios key={JSON.stringify(params)} channels={channels} data={data} page={page} />
+  return <ManageAudios channels={channels} data={data} page={page} />
 }

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { ApiOut, errorMessage } from 'lib/error'
 import { Fetch, FetchError } from 'utils/constants/enum'
+import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 
 interface OutProps {
@@ -13,13 +14,21 @@ interface OutProps {
 }
 
 export function useSelectDelete(queryKey: readonly string[], onDelete: (ulids: string[]) => Promise<ApiOut<unknown>>): OutProps {
+  const router = useRouter()
   const queryClient = useQueryClient()
   const { handleToast } = useToast()
   const [isDeleting, setIsDeleting] = useState<boolean>(false)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
+  const query = JSON.stringify(router.query)
+  const [prevQuery, setPrevQuery] = useState<string>(query)
 
   const handleSelect = (keys: Set<string>) => setSelectedKeys(keys)
   const handleClear = () => setSelectedKeys(new Set())
+
+  if (prevQuery !== query) {
+    setPrevQuery(query)
+    handleClear()
+  }
 
   const handleDelete = async () => {
     const ulids = Array.from(selectedKeys)

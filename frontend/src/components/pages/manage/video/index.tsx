@@ -14,5 +14,5 @@ export default function ManageVideosPage(): React.JSX.Element {
   const params = { search, limit, offset, type, ...filters }
   const { data } = useSuspenseQuery(manageVideosQuery(params))
 
-  return <ManageVideos key={JSON.stringify(params)} channels={channels} data={data} page={page} />
+  return <ManageVideos channels={channels} data={data} page={page} />
 }

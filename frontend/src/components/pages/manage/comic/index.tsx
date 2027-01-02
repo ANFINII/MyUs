@@ -13,5 +13,5 @@ export default function ManageComicsPage(): React.JSX.Element {
   const params = { search, limit, offset, ...filters }
   const { data } = useSuspenseQuery(manageComicsQuery(params))
 
-  return <ManageComics key={JSON.stringify(params)} channels={channels} data={data} page={page} />
+  return <ManageComics channels={channels} data={data} page={page} />
 }
