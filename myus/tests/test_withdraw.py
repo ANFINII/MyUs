@@ -2,6 +2,7 @@ import pytest
 from collections.abc import Callable
 from dataclasses import replace
 from datetime import datetime, timezone
+from django.core.mail import EmailMessage
 from myus.db.models.channel import Channel
 from myus.db.models.payment import Subscription
 from myus.db.models.product import Product, ProductItem, Price
@@ -153,3 +154,29 @@ def test_membership_cancel_failure_keeps_user_active(make_user: Callable[[str], 
     assert withdraw(user) == "error.cancelFailed"
 
     assert is_active(user)
+
+
+@pytest.mark.django_db
+def test_own_cancel_sends_notice_with_period_end(make_user: Callable[[str], User], fake_payment: FakePayment, mailoutbox: list[EmailMessage]) -> None:
+    user = make_user("alice")
+    add_subscription(fake_payment, user, "sub_1", SubscriptionStatus.ACTIVE, 9)
+    mailoutbox.clear()
+
+    ret = cancel_subscription(user.id)
+
+    assert ret.is_ok, ret
+    assert [m.subject for m in mailoutbox] == ["【MyUs】解約を受け付けました"]
+    assert "2026年11月1日" in mailoutbox[0].body
+
+
+@pytest.mark.django_db
+def test_withdraw_sends_only_withdrawn_notice(make_user: Callable[[str], User], fake_payment: FakePayment, mailoutbox: list[EmailMessage]) -> None:
+    user = make_user("alice")
+    add_subscription(fake_payment, user, "sub_1", SubscriptionStatus.ACTIVE, 9)
+    mailoutbox.clear()
+
+    assert withdraw(user) == ""
+
+    assert len(mailoutbox) == 1
+    assert "解約を受け付けました" not in mailoutbox[0].subject
+    assert "退会" in mailoutbox[0].subject

@@ -2,21 +2,7 @@ import { Browser, Locator, Page, expect, test } from '@playwright/test'
 import { API_URL } from './env'
 import { createUser, login, makeSeller, ui } from './guide'
 import { ffmpeg } from './media'
-
-const createChat = async (page: Page, title: string, image: string, price?: string): Promise<string> => {
-  await page.goto('/manage/chat/create')
-  await page.locator('select[name="categoryUlid"]').selectOption({ index: 1 })
-  await page.locator('input[name="title"]').fill(title)
-  await page.locator('textarea[name="content"]').fill('UI テストで作った部屋')
-  await page.locator('input[type="file"]').setInputFiles(image)
-  if (price) {
-    await page.getByText(ui.manage.form.sale, { exact: true }).locator('..').locator('[class*="_toggle_"]').click()
-    await page.locator('input[name="price"]').fill(price)
-  }
-  await page.getByRole('button', { name: ui.action.create, exact: true }).click()
-  await expect(page).toHaveURL(/\/manage\/chat\/(?!create)[0-9A-Z]{26}$/)
-  return page.url().split('/').pop()!
-}
+import { createChat } from './post-chat'
 
 const makeImage = (path: string): string => ffmpeg(path, ['-f', 'lavfi', '-i', 'color=c=red:size=640x360', '-frames:v', '1'])
 
