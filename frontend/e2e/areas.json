@@ -176,6 +176,17 @@
       "myus/myus/domain/payment/plan.py",
       "myus/myus/usecase/payment/subscription/"
     ],
+    "seller": [
+      "frontend/e2e/seller.e2e.ts",
+      "frontend/src/components/pages/manage/channel/AdShareInput/",
+      "frontend/src/components/pages/manage/purchase/",
+      "frontend/src/components/pages/setting/mypage/",
+      "frontend/src/components/pages/setting/payment/",
+      "myus/myus/adapter/inbound/payment/",
+      "myus/myus/usecase/payment/ad_share/",
+      "myus/myus/usecase/payment/ledger/",
+      "myus/myus/usecase/payment/seller/"
+    ],
     "mypage": [
       "frontend/e2e/guide/mypage.e2e.ts",
       "frontend/src/components/pages/setting/mypage/",
