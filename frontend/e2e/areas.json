@@ -298,6 +298,24 @@
       "myus/myus/usecase/ai/",
       "myus/myus/usecase/setting/",
       "myus/myus/adapter/inbound/setting/"
+    ],
+    "legal": [
+      "frontend/e2e/legal.e2e.ts",
+      "frontend/src/components/pages/menu/",
+      "frontend/src/components/pages/setting/payment/",
+      "frontend/src/components/layout/Footer/"
+    ],
+    "security": [
+      "frontend/e2e/security.e2e.ts",
+      "frontend/e2e/purchase.ts",
+      "frontend/e2e/post-audio.ts",
+      "frontend/e2e/post-comic.ts",
+      "frontend/e2e/post-paid-blog.ts",
+      "frontend/e2e/post-picture.ts",
+      "frontend/e2e/post-video.ts",
+      "frontend/src/utils/functions/sanitize.ts",
+      "myus/myus/adapter/",
+      "myus/myus/usecase/"
     ]
   }
 }
