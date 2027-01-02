@@ -67,11 +67,11 @@
     }
   }
 
-  &.card:has(.media a:hover, .image:hover) {
+  &.card:has(.media a:hover, .image:hover, .note:hover) {
     background-color: rgb(255, 255, 255);
   }
 
-  .card:has(.media a:hover, .image:hover) {
+  .card:has(.media a:hover, .image:hover, .note:hover) {
     background-color: transparent;
   }
 
@@ -164,9 +164,9 @@
     flex-direction: column;
     gap: 4px;
     padding: 12px;
+    border: 1px solid rgb(230, 235, 245);
     border-left: 4px solid rgb(40, 130, 255);
     border-radius: 8px;
-    background: rgb(245, 245, 250);
   }
 
   .note_head {
