@@ -29,6 +29,7 @@ def main() -> None:
     connection.close()
 
     shutil.rmtree(Path(settings.BASE_DIR) / "e2e_files", ignore_errors=True)
+    (Path(settings.BASE_DIR) / "e2e_files").mkdir()
     call_command("migrate", verbosity=0)
     fixtures = sorted(str(path) for path in (Path(settings.BASE_DIR) / "fixtures").glob("*.json") if path.name[:2] <= LAST_FIXTURE)
     call_command("loaddata", *fixtures, verbosity=0)

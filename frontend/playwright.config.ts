@@ -20,7 +20,7 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: `${UV} run python -m tests.e2e.setup && ${UV} run python manage.py runserver 127.0.0.1:${API_PORT} --noreload`,
+      command: `${UV} run python -m tests.e2e.setup && ${UV} run python manage.py runserver 127.0.0.1:${API_PORT} --noreload 2>&1 | tee e2e_files/server.log >&2`,
       cwd: BACKEND_DIR,
       env: backendEnv,
       url: `${API_URL}/api/media/home`,

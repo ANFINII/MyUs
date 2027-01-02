@@ -138,8 +138,12 @@ test('動画の広告は画面を押すと止まり、止めた間だけ「詳�
   for (const size of [{ width: 390, height: 800 }, { width: 1600, height: 900 }]) {
     await page.setViewportSize(size)
     await expect.poll(async () => (await corner.boundingBox())?.width).toBe(110)
-    const box = await detail.boundingBox()
-    await expect.poll(() => corner.boundingBox()).toMatchObject({ y: box?.y, height: box?.height })
+    await expect
+      .poll(async () => {
+        const [box, cornerBox] = [await detail.boundingBox(), await corner.boundingBox()]
+        return [(cornerBox?.y ?? 0) - (box?.y ?? 0), (cornerBox?.height ?? 0) - (box?.height ?? 0)]
+      })
+      .toEqual([0, 0])
   }
   await expect.poll(async () => (await screen.locator('[class*="_info_"]').boundingBox())?.width).toBe(400)
   const stopped = await time()
