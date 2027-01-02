@@ -8,12 +8,12 @@ import style from './MediaLink.module.scss'
 
 interface Props {
   item: MediaLinkItem
-  isWide?: boolean
+  isFull?: boolean
   onRemove?: () => void
 }
 
 export default function MediaLink(props: Props): React.JSX.Element {
-  const { item, isWide, onRemove } = props
+  const { item, isFull, onRemove } = props
   const { href, mediaType, ulid } = item
 
   const { data } = useQuery(mediaLinkQuery(mediaType, ulid))
@@ -28,7 +28,7 @@ export default function MediaLink(props: Props): React.JSX.Element {
       badge={mediaType}
       thumbnail={data.thumbnail || undefined}
       icon={<MediaTypeIcon mediaType={mediaType} size="28" />}
-      isWide={isWide}
+      isFull={isFull}
       onRemove={onRemove}
     />
   )

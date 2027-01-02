@@ -15,15 +15,15 @@ interface Props {
   isMessage?: boolean
   isExternal?: boolean
   isDisabled?: boolean
-  isWide?: boolean
+  isFull?: boolean
   onRemove?: () => void
 }
 
 export default function LinkCard(props: Props): React.JSX.Element {
-  const { href, title, sub, badge, thumbnail, icon, isMessage = false, isExternal = false, isDisabled = false, isWide = false, onRemove } = props
+  const { href, title, sub, badge, thumbnail, icon, isMessage = false, isExternal = false, isDisabled = false, isFull = false, onRemove } = props
 
   return (
-    <div className={cx(style.wrap, isWide && style.wide)}>
+    <div className={cx(style.wrap, isFull && style.full)}>
       <Link href={href} className={cx(style.card, isMessage && style.message, isDisabled && style.disabled, onRemove && style.removable)} isNewTab={isExternal}>
         {!isMessage && (
           <span className={cx(style.thumb, !thumbnail && style.none, isExternal && style.external)}>

@@ -188,13 +188,13 @@ export default function MessageItem(props: Props): React.JSX.Element {
         {!isEdit && (links.length > 0 || mediaLinks.length > 0 || externalLinks.length > 0) && (
           <div className={style.message_links}>
             {links.map((l) => (
-              <MessageLink key={l.href} href={l.href} link={l.link} />
+              <MessageLink key={l.href} href={l.href} link={l.link} isFull />
             ))}
             {mediaLinks.map((item) => (
-              <MediaLink key={item.href} item={item} />
+              <MediaLink key={item.href} item={item} isFull />
             ))}
             {externalLinks.map((item) => (
-              <ExternalLink key={item.href} item={item} />
+              <ExternalLink key={item.href} item={item} isFull />
             ))}
           </div>
         )}

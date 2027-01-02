@@ -8,11 +8,12 @@ import LinkCard from 'components/widgets/Link/Card'
 interface Props {
   href: string
   link: MessageLinkType
+  isFull?: boolean
   onRemove?: () => void
 }
 
 export default function MessageLink(props: Props): React.JSX.Element {
-  const { href, link, onRemove } = props
+  const { href, link, isFull, onRemove } = props
 
   const { t } = useTranslation()
 
@@ -24,5 +25,5 @@ export default function MessageLink(props: Props): React.JSX.Element {
     </>
   )
 
-  return <LinkCard href={messageLinkPath(href)} title={link.isJoinable ? messageFirstLine(link.text) : t('message.linkNotJoined')} sub={sub} isMessage isDisabled={!link.isJoinable} onRemove={onRemove} />
+  return <LinkCard href={messageLinkPath(href)} title={link.isJoinable ? messageFirstLine(link.text) : t('message.linkNotJoined')} sub={sub} isMessage isDisabled={!link.isJoinable} isFull={isFull} onRemove={onRemove} />
 }
