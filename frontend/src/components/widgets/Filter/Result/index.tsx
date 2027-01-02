@@ -28,10 +28,12 @@ export default function FilterResult(props: Props): React.JSX.Element {
       {chips.length > 0 && (
         <div className={cx(style.chips, className)}>
           {chips.map((chip) => (
-            <button key={chip.key} type="button" aria-label={t('filter.remove', { name: chip.label })} className={style.chip} onClick={() => onApply({ [chip.key]: '' })}>
+            <span key={chip.key} className={style.chip}>
               {chip.label}
-              <IconCross size="12" />
-            </button>
+              <button type="button" aria-label={t('filter.remove', { name: chip.label })} className={style.remove} onClick={() => onApply({ [chip.key]: '' })}>
+                <IconCross size="12" />
+              </button>
+            </span>
           ))}
         </div>
       )}
