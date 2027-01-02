@@ -67,6 +67,14 @@
     }
   }
 
+  &.card:has(.media a:hover) {
+    background-color: rgb(255, 255, 255);
+  }
+
+  .card:has(.media a:hover) {
+    background-color: transparent;
+  }
+
   .head {
     display: flex;
     align-items: center;
